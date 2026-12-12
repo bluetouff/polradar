@@ -229,6 +229,15 @@ def service_probes(version):
         tools["polradar_answer"] = {"question": "Que propose Gabriel Attal sur la suppression de la CSG sur les salaires ?"}
     if revision >= (1, 7, 0):
         tools["polradar_scenario"] = {"scenario": "electricite", "puissanceKva": 6, "consommationKwh": 2200, "transmissionPourcent": 50}
+    if revision >= (1, 9, 0):
+        tools.update({
+            "radar_find_scenarios": {"avec": ["attal"], "sans": ["philippe"], "limit": 1},
+            "radar_qualification": {"candidat": "philippe", "limit": 1},
+            "radar_candidate_sensitivity": {"candidat": "philippe", "type": "retrait", "limit": 1},
+            "radar_compare": {"paire": "paire-89b8f095286ad54e9a566945"},
+            "radar_replay": {"date": "2026-12-08", "limit": 1},
+            "radar_watch": {"mode": "candidat", "candidat": "philippe", "depuis": "2026-12-01", "limit": 1},
+        })
     return tools
 
 

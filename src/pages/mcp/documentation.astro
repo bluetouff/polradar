@@ -210,6 +210,56 @@ const steps = [
         gain maximal du gain au salaire médian.
       </p>
     </section>
+    <section class="dev-note" aria-labelledby="radar-mcp">
+      <h2 id="radar-mcp">Explorer les sondages</h2>
+      <p>
+        À partir du service 1.9, vérifiez les noms disponibles avec{' '}
+        <code>tools/list</code>. Les six outils renvoient les mêmes scénarios
+        que <a href="/radar/explorer/">l’explorateur</a>. Les identifiants des
+        personnes figurent dans <code>personnes</code>. Citez les tableaux
+        paginés dans <code>source</code>, puis reliez la vue avec{' '}
+        <code>url</code>.
+      </p>
+      <ul>
+        <li>
+          <code>radar_find_scenarios</code> accepte <code>avec: ["attal"]</code>
+          , <code>sans: ["philippe"]</code> et <code>tour: "premier"</code> ou{' '}
+          <code>"second"</code>. En l’absence de liste exacte,{' '}
+          <code>proches</code> distingue les critères manquants ou en trop.
+        </li>
+        <li>
+          <code>radar_candidate_sensitivity</code> avec{' '}
+          <code>candidat: "philippe"</code> et <code>type: "retrait"</code>{' '}
+          isole les changements de liste. Les autres types sont{' '}
+          <code>ajout</code>, <code>substitution</code> et <code>multiple</code>
+          . Passez l’identifiant obtenu dans <code>paire</code> à{' '}
+          <code>radar_compare</code> pour les deux tableaux.
+        </li>
+        <li>
+          <code>radar_qualification</code> avec{' '}
+          <code>candidat: "philippe"</code> donne les rangs et les écarts avec
+          le deuxième score, sans prédire le résultat.
+        </li>
+        <li>
+          <code>radar_replay</code> avec <code>date: "2026-12-08"</code> sépare
+          la reconstitution de l’édition archivée.
+        </li>
+        <li>
+          <code>radar_watch</code> avec <code>depuis: "2026-12-01"</code>,{' '}
+          <code>mode: "variation"</code> et <code>candidat: "philippe"</code>{' '}
+          filtre les écarts absolus supérieurs à deux points entre vagues
+          comparables. Les modes <code>candidat</code>, <code>liste</code> et{' '}
+          <code>scenarios</code> couvrent les nouvelles publications et les
+          changements de liste. La veille de l’agent fonctionne par
+          interrogation, sans accès au stockage du navigateur.
+        </li>
+      </ul>
+      <p>
+        Les dates de publication sont inclusives. Pour poursuivre, reprenez{' '}
+        <code>suivant</code> dans <code>offset</code> avec{' '}
+        <code>revisionDuSite</code> dans <code>expectedRevision</code>.
+      </p>
+    </section>
     <section class="dev-note" aria-labelledby="scenario-mcp">
       <h2 id="scenario-mcp">Calculer un scénario économique</h2>
       <p>

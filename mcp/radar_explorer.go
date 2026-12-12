@@ -1,0 +1,607 @@
+package main
+
+import (
+	"math"
+	"net/url"
+	"path/filepath"
+	"slices"
+	"strings"
+	"time"
+
+	"github.com/google/jsonschema-go/jsonschema"
+)
+
+const (
+	radarFind          = "radar_find_scenarios"
+	radarSensitivity   = "radar_candidate_sensitivity"
+	radarQualification = "radar_qualification"
+	radarWatch         = "radar_watch"
+	radarReplay        = "radar_replay"
+	radarCompare       = "radar_compare"
+	radarPageLimit     = 12
+)
+
+var radarNames = []string{radarFind, radarSensitivity, radarQualification, radarWatch, radarReplay, radarCompare}
+var radarDescriptions = map[string]string{
+	radarFind:          "Trouver les listes et les duels testés, avec ou sans certaines personnes. Distinguer les résultats exacts des configurations proches. Les identifiants sont dans personnes.",
+	radarSensitivity:   "Mesurer les écarts entre deux listes publiées dans une même enquête, séparément par type de modification. Un écart ne démontre aucun transfert de voix.",
+	radarQualification: "Lire les rangs observés au premier tour, les écarts au deuxième score, les franchissements et les duels testés. Ne pas en déduire une probabilité.",
+	radarWatch:         "Relever depuis une date les publications, les changements de liste ou les variations absolues de plus de deux points à périmètre comparable. Sans abonnement ni accès au navigateur.",
+	radarReplay:        "Reconstituer les publications à une date et retrouver la dernière édition vérifiée alors disponible. Les événements voisins ne prouvent aucun lien causal.",
+	radarCompare:       "Lire deux listes d’une même enquête avec leurs effectifs, écarts et pages sources. Fournir l’identifiant paire renvoyé par radar_candidate_sensitivity.",
+}
+
+type radarArgs struct {
+	Avec             []string `json:"avec,omitempty" jsonschema:"Identifiants ou noms complets requis dans la liste."`
+	Sans             []string `json:"sans,omitempty" jsonschema:"Identifiants ou noms complets à exclure."`
+	Tour             string   `json:"tour,omitempty" jsonschema:"Tour de scrutin, premier par défaut."`
+	Candidat         string   `json:"candidat,omitempty" jsonschema:"Identifiant ou nom complet, par exemple philippe."`
+	Institut         string   `json:"institut,omitempty" jsonschema:"Nom de l’institut."`
+	Type             string   `json:"type,omitempty" jsonschema:"Type de changement de liste, retrait par défaut."`
+	Retrait          string   `json:"retrait,omitempty" jsonschema:"Personne retirée pour un retrait isolé."`
+	Paire            string   `json:"paire,omitempty" jsonschema:"Identifiant exact de la paire."`
+	Mode             string   `json:"mode,omitempty" jsonschema:"candidat, liste ou variation exigent candidat. scenarios accepte avec, sans, institut et tour."`
+	Date             string   `json:"date,omitempty" jsonschema:"Dernière date de publication incluse, AAAA-MM-JJ."`
+	Depuis           string   `json:"depuis,omitempty" jsonschema:"Première date de publication incluse, AAAA-MM-JJ."`
+	Offset           int      `json:"offset,omitempty" jsonschema:"Valeur de suivant avec expectedRevision."`
+	Limit            int      `json:"limit,omitempty" jsonschema:"Taille de page de 1 à 12, 6 par défaut."`
+	ExpectedRevision string   `json:"expectedRevision,omitempty" jsonschema:"Révision complète renvoyée par la première requête."`
+}
+
+func radarSchema(name string, s *jsonschema.Schema) {
+	allowed := map[string][]string{
+		radarFind:          {"avec", "sans", "tour", "institut", "date", "depuis"},
+		radarSensitivity:   {"candidat", "type", "retrait", "institut", "date", "depuis"},
+		radarQualification: {"candidat", "institut", "date", "depuis"},
+		radarWatch:         {"candidat", "mode", "depuis", "date", "avec", "sans", "tour", "institut"},
+		radarReplay:        {"date"},
+		radarCompare:       {"paire"},
+	}[name]
+	for k, p := range s.Properties {
+		if k != "expectedRevision" && !(name != radarCompare && (k == "offset" || k == "limit")) && !slices.Contains(allowed, k) {
+			delete(s.Properties, k)
+			continue
+		}
+		switch k {
+		case "avec", "sans":
+			p.Type = "array"
+			p.Types = nil
+			p.MaxItems = jsonschema.Ptr(12)
+			p.UniqueItems = true
+			p.Items.MaxLength = jsonschema.Ptr(100)
+		case "tour":
+			p.Enum = []any{"premier", "second"}
+		case "type":
+			p.Enum = []any{"retrait", "ajout", "substitution", "multiple"}
+		case "mode":
+			p.Enum = []any{"scenarios", "candidat", "liste", "variation"}
+		case "depuis", "date":
+			p.Format = "date"
+		case "limit":
+			p.Minimum = jsonschema.Ptr(1.0)
+			p.Maximum = jsonschema.Ptr(float64(radarPageLimit))
+		case "candidat", "institut", "retrait", "paire":
+			p.MaxLength = jsonschema.Ptr(100)
+		}
+	}
+	s.Required = map[string][]string{radarWatch: {"mode", "depuis"}, radarQualification: {"candidat"}, radarReplay: {"date"}, radarCompare: {"paire"}}[name]
+}
+
+type explorerScore struct {
+	ID     string   `json:"id"`
+	Value  *float64 `json:"value"`
+	Below  *float64 `json:"below"`
+	Rank   *int     `json:"rank"`
+	Gap    *float64 `json:"gap"`
+	TopTwo *bool    `json:"topTwo"`
+}
+type explorerRow struct {
+	ID        string          `json:"id"`
+	Survey    string          `json:"survey"`
+	Title     string          `json:"title"`
+	Round     string          `json:"round"`
+	Institute string          `json:"institute"`
+	Start     string          `json:"start"`
+	End       string          `json:"end"`
+	Published string          `json:"published"`
+	Sample    *int            `json:"sample"`
+	Source    string          `json:"source"`
+	Notice    string          `json:"notice"`
+	URL       string          `json:"url"`
+	Results   []explorerScore `json:"results"`
+	Stamp     string          `json:"stamp"`
+}
+type explorerDelta struct {
+	ID    string  `json:"id"`
+	Delta float64 `json:"delta"`
+}
+type explorerPair struct {
+	ID      string          `json:"id"`
+	Kind    string          `json:"kind"`
+	A       string          `json:"aId"`
+	B       string          `json:"bId"`
+	ANumber int             `json:"aNumber"`
+	BNumber int             `json:"bNumber"`
+	Removed []string        `json:"removed"`
+	Added   []string        `json:"added"`
+	Deltas  []explorerDelta `json:"deltas"`
+	URL     string          `json:"url"`
+}
+type explorerChange struct {
+	ID    string  `json:"id"`
+	A     string  `json:"aId"`
+	B     string  `json:"bId"`
+	Delta float64 `json:"delta"`
+	URL   string  `json:"url"`
+}
+type explorerEvent struct {
+	Title     string `json:"title"`
+	Date      string `json:"date"`
+	DateKind  string `json:"dateKind"`
+	Category  string `json:"category"`
+	Published string `json:"published"`
+	Status    string `json:"status"`
+	Source    string `json:"source"`
+}
+type explorerArchive struct {
+	ID           string         `json:"id"`
+	AsOf         string         `json:"asOf"`
+	Available    string         `json:"available"`
+	Availability string         `json:"availability"`
+	URL          string         `json:"url"`
+	Counts       map[string]int `json:"counts"`
+}
+type explorerData struct {
+	Version                                       int
+	SourceCommit, AsOf, MethodVersion, EventStart string
+	People                                        []struct{ ID, Name string }
+	Rows                                          []explorerRow
+	Pairs                                         []explorerPair
+	Changes                                       []explorerChange
+	Events                                        []explorerEvent
+	Archives                                      []explorerArchive
+	rows                                          map[string]*explorerRow
+	names                                         map[string]string
+}
+
+func (r *explorerRow) score(id string) *explorerScore {
+	for i := range r.Results {
+		if r.Results[i].ID == id {
+			return &r.Results[i]
+		}
+	}
+	return nil
+}
+
+func validExplorerDay(day string) bool {
+	_, err := time.Parse(time.DateOnly, day)
+	return err == nil
+}
+
+func explorerSource(raw string) bool {
+	u, e := url.Parse(raw)
+	return e == nil && u.Scheme == "https" && u.Hostname() != "" && u.User == nil
+}
+
+// The generated document is pinned to the same immutable directory as the
+// rest of this snapshot. Never consult the live site to fill missing data.
+func (c *snapshot) radarExplorer() (*explorerData, error) {
+	c.extraMu.Lock()
+	defer c.extraMu.Unlock()
+	if c.explorer != nil {
+		return c.explorer, nil
+	}
+	d := new(explorerData)
+	if readData(filepath.Join(c.root, "api", "radar", "explorer.json"), 4<<20, d) != nil || d.Version != 1 || d.SourceCommit != c.commit || !validExplorerDay(d.AsOf) || len(d.Rows) == 0 || d.MethodVersion == "" {
+		return nil, invalidCorpus
+	}
+	d.names = map[string]string{}
+	for _, p := range d.People {
+		if p.ID == "" || p.Name == "" || d.names[p.ID] != "" {
+			return nil, invalidCorpus
+		}
+		d.names[p.ID] = p.Name
+	}
+	d.rows = map[string]*explorerRow{}
+	for i := range d.Rows {
+		r := &d.Rows[i]
+		if r.ID == "" || d.rows[r.ID] != nil || !validExplorerDay(r.Published) || r.Published > d.AsOf || !validExplorerDay(r.Start) || !validExplorerDay(r.End) || r.Start > r.End || r.End > r.Published || !explorerSource(r.Source) || !explorerSource(r.Notice) || r.URL != "/sondages/#enquete="+r.ID || len(r.Results) < 2 || r.Round != "premier" && r.Round != "second" {
+			return nil, invalidCorpus
+		}
+		for j, s := range r.Results {
+			if d.names[s.ID] == "" || r.score(s.ID) != &r.Results[j] || s.Value != nil && (*s.Value < 0 || *s.Value > 100 || s.Below != nil) {
+				return nil, invalidCorpus
+			}
+		}
+		r.URL = site + r.URL
+		d.rows[r.ID] = r
+	}
+	for i := range d.Pairs {
+		p := &d.Pairs[i]
+		a, b := d.rows[p.A], d.rows[p.B]
+		if a == nil || b == nil || a.Survey != b.Survey || a.Round != "premier" || b.Round != "premier" || p.URL != "/radar/enquetes/"+a.Survey+"/#"+p.ID {
+			return nil, invalidCorpus
+		}
+		for _, v := range p.Deltas {
+			x, y := a.score(v.ID), b.score(v.ID)
+			if x == nil || y == nil || x.Value == nil || y.Value == nil || math.Abs(*y.Value-*x.Value-v.Delta) > 1e-8 {
+				return nil, invalidCorpus
+			}
+		}
+		p.URL = site + p.URL
+	}
+	for i := range d.Changes {
+		v := &d.Changes[i]
+		a, b := d.rows[v.A], d.rows[v.B]
+		if a == nil || b == nil || a.Institute != b.Institute || a.End >= b.Start || a.Round != b.Round || !strings.HasPrefix(v.URL, "/radar/suivre/") {
+			return nil, invalidCorpus
+		}
+		x, y := a.score(v.ID), b.score(v.ID)
+		if x == nil || y == nil || x.Value == nil || y.Value == nil || math.Abs(*y.Value-*x.Value-v.Delta) > 1e-8 {
+			return nil, invalidCorpus
+		}
+		v.URL = site + v.URL
+	}
+	for i := range d.Archives {
+		a := &d.Archives[i]
+		if !validExplorerDay(a.AsOf) || !validExplorerDay(a.Available) || a.URL != "/radar/editions/"+a.ID+"/" {
+			return nil, invalidCorpus
+		}
+		a.URL = site + a.URL
+	}
+	for _, e := range d.Events {
+		if !explorerSource(e.Source) || !validExplorerDay(e.Published) || !validExplorerDay(e.Date) {
+			return nil, invalidCorpus
+		}
+	}
+	c.explorer = d
+	return d, nil
+}
+
+func (d *explorerData) person(raw string) string {
+	if d.names[raw] != "" {
+		return raw
+	}
+	for id, name := range d.names {
+		if normalize(raw) == normalize(name) {
+			return id
+		}
+	}
+	return ""
+}
+func (d *explorerData) filters(tool string, a *radarArgs) bool {
+	if a.Offset < 0 || a.Offset > maxPageOffset || a.Offset > 0 && a.ExpectedRevision == "" || a.Limit < 0 || a.Limit > radarPageLimit || len(a.Avec) > 12 || len(a.Sans) > 12 {
+		return false
+	}
+	if a.Limit == 0 {
+		a.Limit = 6
+	}
+	for _, key := range []*string{&a.Candidat, &a.Retrait} {
+		if *key != "" {
+			*key = d.person(*key)
+			if *key == "" {
+				return false
+			}
+		}
+	}
+	seen := map[string]bool{}
+	for _, list := range [][]string{a.Avec, a.Sans} {
+		for i, s := range list {
+			id := d.person(s)
+			if id == "" || seen[id] {
+				return false
+			}
+			seen[id] = true
+			list[i] = id
+		}
+	}
+	for _, day := range []string{a.Date, a.Depuis} {
+		if day != "" && (!validExplorerDay(day) || day > d.AsOf || day < d.Rows[len(d.Rows)-1].Published) {
+			return false
+		}
+	}
+	if a.Date != "" && a.Depuis > a.Date {
+		return false
+	}
+	if a.Institut != "" {
+		i := slices.IndexFunc(d.Rows, func(r explorerRow) bool { return normalize(r.Institute) == normalize(a.Institut) })
+		if i < 0 {
+			return false
+		}
+		a.Institut = d.Rows[i].Institute
+	}
+	if a.Tour != "" && a.Tour != "premier" && a.Tour != "second" {
+		return false
+	}
+	switch tool {
+	case radarWatch:
+		if a.Depuis == "" {
+			return false
+		}
+		if a.Mode == "scenarios" {
+			return a.Candidat == ""
+		}
+		return slices.Contains([]string{"liste", "variation", "candidat"}, a.Mode) && a.Candidat != "" && len(seen) == 0 && a.Tour == "" && a.Institut == ""
+	case radarCompare:
+		return a.Paire != "" && slices.ContainsFunc(d.Pairs, func(p explorerPair) bool { return p.ID == a.Paire })
+	case radarReplay:
+		return a.Date != ""
+	case radarQualification:
+		return a.Candidat != ""
+	case radarSensitivity:
+		if a.Type == "" {
+			a.Type = "retrait"
+		}
+		return slices.Contains([]string{"retrait", "ajout", "substitution", "multiple"}, a.Type) && (a.Retrait == "" || a.Type == "retrait")
+	case radarFind:
+		return true
+	}
+	return false
+}
+
+func (a radarArgs) matches(r *explorerRow) bool {
+	return (a.Date == "" || r.Published <= a.Date) && r.Published >= a.Depuis && (a.Institut == "" || r.Institute == a.Institut)
+}
+
+type explorerFields map[string]any
+
+func (d *explorerData) find(a radarArgs, summary explorerFields, near bool) []explorerFields {
+	results := []explorerFields{}
+	if a.Tour == "" {
+		a.Tour = "premier"
+	}
+	closest := len(a.Avec) + len(a.Sans) + 1
+	for i := range d.Rows {
+		r := &d.Rows[i]
+		if r.Round != a.Tour || !a.matches(r) {
+			continue
+		}
+		if r.score("sonde-le-pen-ou-bardella") != nil && (slices.Contains(a.Avec, "lepen") || slices.Contains(a.Sans, "lepen") || slices.Contains(a.Avec, "bardella") || slices.Contains(a.Sans, "bardella")) {
+			continue
+		}
+		missing, extra := []string{}, []string{}
+		for _, id := range a.Avec {
+			if r.score(id) == nil {
+				missing = append(missing, id)
+			}
+		}
+		for _, id := range a.Sans {
+			if r.score(id) != nil {
+				extra = append(extra, id)
+			}
+		}
+		distance := len(missing) + len(extra)
+		if distance > closest || !near && distance > 0 {
+			continue
+		}
+		if distance < closest {
+			results = results[:0]
+			closest = distance
+		}
+		results = append(results, explorerFields{"scenario": r, "manquants": missing, "enTrop": extra})
+	}
+	surveys := map[string]map[string]bool{}
+	for _, v := range results {
+		r := v["scenario"].(*explorerRow)
+		if surveys[r.Institute] == nil {
+			surveys[r.Institute] = map[string]bool{}
+		}
+		surveys[r.Institute][r.Survey] = true
+	}
+	counts := map[string]int{}
+	for inst, ids := range surveys {
+		counts[inst] = len(ids)
+	}
+	summary["enquetesParInstitut"] = counts
+	summary["proches"] = len(results) > 0 && closest != 0
+	return results
+}
+
+func (d *explorerData) qualify(a radarArgs, summary explorerFields) []explorerFields {
+	results := []explorerFields{}
+	best, worst, top, known := 0, 0, 0, 0
+	opponents := map[string]int{}
+	crossings := []string{}
+	for i := range d.Rows {
+		r := &d.Rows[i]
+		s := r.score(a.Candidat)
+		if s == nil || !a.matches(r) {
+			continue
+		}
+		if r.Round == "second" {
+			for _, o := range r.Results {
+				if o.ID != a.Candidat {
+					opponents[o.ID]++
+				}
+			}
+			continue
+		}
+		if s.Rank != nil {
+			if best == 0 || *s.Rank < best {
+				best = *s.Rank
+			}
+			worst = max(worst, *s.Rank)
+		}
+		if s.TopTwo != nil {
+			known++
+			if *s.TopTwo {
+				top++
+			}
+		}
+		results = append(results, explorerFields{"score": s, "scenario": r})
+	}
+	for _, p := range d.Pairs {
+		x, y := d.rows[p.A], d.rows[p.B]
+		l, r := x.score(a.Candidat), y.score(a.Candidat)
+		if a.matches(x) && a.matches(y) && l != nil && r != nil && l.TopTwo != nil && r.TopTwo != nil && *l.TopTwo != *r.TopTwo {
+			crossings = append(crossings, p.ID)
+		}
+	}
+	if best > 0 {
+		summary["meilleurRang"] = best
+		summary["pireRang"] = worst
+	}
+	summary["deuxPremiers"] = top
+	summary["tranches"] = known
+	summary["indecis"] = len(results) - known
+	summary["franchissements"] = crossings
+	summary["duelsParAdversaire"] = opponents
+	return results
+}
+
+func (d *explorerData) compare(tool string, a radarArgs, summary explorerFields) []explorerFields {
+	results := []explorerFields{}
+	maxima := map[string]float64{}
+	counts := map[string]int{}
+	for _, p := range d.Pairs {
+		x, y := d.rows[p.A], d.rows[p.B]
+		if !a.matches(x) || !a.matches(y) {
+			continue
+		}
+		if tool == radarCompare && p.ID != a.Paire {
+			continue
+		}
+		if tool == radarWatch && !slices.Contains(p.Removed, a.Candidat) && !slices.Contains(p.Added, a.Candidat) {
+			continue
+		}
+		if tool == radarSensitivity && (p.Kind != a.Type || a.Retrait != "" && !slices.Contains(p.Removed, a.Retrait)) {
+			continue
+		}
+		match := explorerFields{"paire": p, "a": x, "b": y}
+		for _, delta := range p.Deltas {
+			if tool == radarSensitivity && a.Candidat != "" && delta.ID != a.Candidat {
+				continue
+			}
+			counts[delta.ID]++
+			maxima[delta.ID] = max(maxima[delta.ID], math.Abs(delta.Delta))
+			if delta.ID == a.Candidat {
+				match["ecartPoints"] = delta.Delta
+			}
+		}
+		if tool == radarSensitivity && a.Candidat != "" && match["ecartPoints"] == nil {
+			continue
+		}
+		results = append(results, match)
+	}
+	summary["comparaisonsParCandidat"] = counts
+	summary["maximumAbsoluPoints"] = maxima
+	return results
+}
+
+func (d *explorerData) replay(a radarArgs, summary explorerFields) []explorerFields {
+	results := []explorerFields{}
+	for i := range d.Rows {
+		r := &d.Rows[i]
+		if a.matches(r) {
+			results = append(results, explorerFields{"scenario": r})
+		}
+	}
+	summary["edition"] = nil
+	for _, archive := range d.Archives {
+		if archive.Available <= a.Date && archive.AsOf <= a.Date {
+			summary["edition"] = archive
+			break
+		}
+	}
+	date, _ := time.Parse(time.DateOnly, a.Date)
+	start := date.AddDate(0, 0, -6).Format(time.DateOnly)
+	events := []explorerEvent{}
+	for _, e := range d.Events {
+		if e.Date >= start && e.Date <= a.Date && e.Published <= a.Date {
+			events = append(events, e)
+		}
+	}
+	summary["debutCouvertureEvenements"] = d.EventStart
+	summary["evenements"] = events
+	return results
+}
+
+func (d *explorerData) watch(a radarArgs, summary explorerFields) []explorerFields {
+	switch a.Mode {
+	case "scenarios":
+		return d.find(a, summary, false)
+	case "liste":
+		return d.compare(radarWatch, a, summary)
+	case "variation":
+		results := []explorerFields{}
+		for _, v := range d.Changes {
+			x, y := d.rows[v.A], d.rows[v.B]
+			if v.ID == a.Candidat && math.Abs(v.Delta) > 2 && a.matches(y) && x.Published <= y.Published {
+				results = append(results, explorerFields{"variation": v, "a": x, "b": y})
+			}
+		}
+		slices.SortStableFunc(results, func(x, y explorerFields) int {
+			return strings.Compare(y["b"].(*explorerRow).Published, x["b"].(*explorerRow).Published)
+		})
+		return results
+	default:
+		results := []explorerFields{}
+		for i := range d.Rows {
+			r := &d.Rows[i]
+			if a.matches(r) && r.score(a.Candidat) != nil {
+				results = append(results, explorerFields{"scenario": r})
+			}
+		}
+		return results
+	}
+}
+
+func (c *snapshot) explore(tool string, a radarArgs) (any, bool, error) {
+	if err := c.checkRevision(a.ExpectedRevision); err != nil {
+		return nil, false, err
+	}
+	d, err := c.radarExplorer()
+	if err != nil {
+		return nil, false, err
+	}
+	if !d.filters(tool, &a) {
+		return nil, false, errFilter
+	}
+	summary := explorerFields{}
+	var items []explorerFields
+	view, limit := "scenarios", "Les listes proches ne sont pas des réponses exactes. Seuls les scores publiés sont présentés."
+	switch tool {
+	case radarFind:
+		items = d.find(a, summary, true)
+	case radarQualification:
+		view = "classement"
+		items = d.qualify(a, summary)
+		limit = "gap mesure l’écart en points au deuxième score. topTwo nul indique une égalité à la limite ou un classement incertain. Ces décomptes ne sont pas des probabilités."
+	case radarSensitivity, radarCompare:
+		view = "sensibilite"
+		items = d.compare(tool, a, summary)
+		limit = "Écarts B moins A en points pour les scores exacts communs. Aucun transfert de voix ni effet causal ne peut être déduit."
+	case radarWatch:
+		view = "veille"
+		items = d.watch(a, summary)
+		if a.Mode == "scenarios" {
+			view = "scenarios"
+		}
+		limit = "Veille sans état depuis la date incluse. Variation absolue supérieure à deux points entre vagues comparables. Les changements de liste sont observés au sein d’une enquête."
+	case radarReplay:
+		view = "date"
+		items = d.replay(a, summary)
+		limit = "Reconstitution à partir des publications du corpus actuel, corrections comprises. Seule edition désigne une archive alors disponible. Les dates ne prouvent aucun lien causal."
+	}
+	params := url.Values{"vue": {view}}
+	for k, v := range map[string]string{"candidat": a.Candidat, "type": a.Type, "retrait": a.Retrait, "institut": a.Institut, "tour": a.Tour, "date": a.Date, "depuis": a.Depuis, "avec": strings.Join(a.Avec, ","), "sans": strings.Join(a.Sans, ",")} {
+		if v != "" {
+			params.Set(k, v)
+		}
+	}
+	if view == "veille" {
+		params.Set("mode", a.Mode)
+	}
+	link := site + "/radar/explorer/#" + params.Encode()
+	if tool == radarCompare {
+		link = items[0]["paire"].(explorerPair).URL
+	}
+	total := len(items)
+	start := min(a.Offset, total)
+	end := min(total, start+a.Limit)
+	var next *int
+	if end < total {
+		next = &end
+	}
+	return explorerFields{"arret": d.AsOf, "methode": d.MethodVersion, "personnes": d.names, "total": total, "offset": start, "suivant": next, "resultats": items[start:end], "resume": summary, "proches": summary["proches"] == true, "limites": limit, "url": link}, start == end, nil
+}

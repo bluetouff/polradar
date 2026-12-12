@@ -185,6 +185,9 @@ func TestPublishedBancDocumentaire(t *testing.T) {
 			t.Fatal("annotation incomplète", q.Question)
 		}
 		unique[q.Question] = true
+		if c.commit == answerLegacyCommit && slices.Contains(radarNames, q.Outil) {
+			continue
+		}
 		if q.Outil == answerTool && !answerAvailable {
 			continue
 		}
@@ -321,6 +324,9 @@ func TestPublishedBancDocumentaire(t *testing.T) {
 		t.Errorf("couverture insuffisante de %d familles et %d appels distincts", len(families), len(calls))
 	}
 	for _, name := range toolNames {
+		if c.commit == answerLegacyCommit && slices.Contains(radarNames, name) {
+			continue
+		}
 		if name == answerTool && !answerAvailable || name == scenarioTool && c.contract.major("scenarios-economiques") == 0 {
 			continue
 		}

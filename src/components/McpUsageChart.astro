@@ -110,8 +110,29 @@ const t = (fr: string, en: string) => (language === 'en' ? en : fr);
     ['dataUnavailable', t('Données indisponibles', 'Data unavailable')],
     ['responseTooLarge', t('Réponse trop volumineuse', 'Response too large')],
   ] as const;
-  const optionalTools = new Set(['polradar_answer', 'polradar_scenario']);
+  const optionalTools = new Set([
+    'polradar_answer',
+    'polradar_scenario',
+    'radar_find_scenarios',
+    'radar_candidate_sensitivity',
+    'radar_qualification',
+    'radar_watch',
+    'radar_replay',
+    'radar_compare',
+  ]);
   const names = new Map([
+    ['radar_find_scenarios', t('Listes testées', 'Tested lineups')],
+    [
+      'radar_candidate_sensitivity',
+      t('Sensibilité des scores', 'Score sensitivity'),
+    ],
+    [
+      'radar_qualification',
+      t('Classement du premier tour', 'First-round ranks'),
+    ],
+    ['radar_watch', t('Veille sur les sondages', 'Poll monitoring')],
+    ['radar_replay', t('Retour à une date', 'Historical review')],
+    ['radar_compare', t('Deux listes d’une enquête', 'Compare two lineups')],
     ['polradar_answer', t('Réponse avec preuves', 'Sourced answers')],
     ['polradar_scenario', t('Explorer les scénarios', 'Economic scenarios')],
     ['polradar_search', t('Recherche dans le corpus', 'Corpus search')],

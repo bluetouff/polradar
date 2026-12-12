@@ -4,6 +4,134 @@
   "conditions": "Révision du site identique, sources et identifiants documentés, tous les champs exigés présents et toutes les valeurs attendues exactes. Un résultat absent ou une erreur masquée fait échouer la question.",
   "questions": [
     {
+      "famille": "radar",
+      "question": "Quelles listes Odoxa du 8 décembre testent Philippe sans Lisnard ?",
+      "outil": "radar_find_scenarios",
+      "arguments": {
+        "depuis": "2026-12-08",
+        "date": "2026-12-08",
+        "institut": "Odoxa",
+        "avec": ["philippe"],
+        "sans": ["lisnard"]
+      },
+      "attendus": {
+        "/total": 1,
+        "/proches": false,
+        "/resultats/0/scenario/id": "odoxa-2026-12-02-philippe",
+        "/resultats/0/scenario/source": "https://www.odoxa.fr/wp-content/uploads/2026/12/Odoxa-pour-la-Presse-Regionale-Public-Senat-et-le-Nouvel-Obs-Intentions-de-vote-a-lelection-presidentielle-de-2027.pdf#page=16"
+      },
+      "sources": [
+        "https://www.odoxa.fr/wp-content/uploads/2026/12/Odoxa-pour-la-Presse-Regionale-Public-Senat-et-le-Nouvel-Obs-Intentions-de-vote-a-lelection-presidentielle-de-2027.pdf#page=16"
+      ],
+      "identifiants": ["odoxa-2026-12-02-philippe"],
+      "vide": false,
+      "erreur": false
+    },
+    {
+      "famille": "radar",
+      "question": "Quel écart pour Philippe en retirant seulement Lisnard chez Odoxa ?",
+      "outil": "radar_candidate_sensitivity",
+      "arguments": {
+        "depuis": "2026-12-08",
+        "date": "2026-12-08",
+        "institut": "Odoxa",
+        "candidat": "philippe",
+        "retrait": "lisnard",
+        "type": "retrait"
+      },
+      "attendus": {
+        "/resultats/0/paire/id": "paire-89b8f095286ad54e9a566945",
+        "/resultats/0/ecartPoints": 6.5,
+        "/resultats/0/a/source": "https://www.odoxa.fr/wp-content/uploads/2026/12/Odoxa-pour-la-Presse-Regionale-Public-Senat-et-le-Nouvel-Obs-Intentions-de-vote-a-lelection-presidentielle-de-2027.pdf#page=12"
+      },
+      "sources": [
+        "https://www.odoxa.fr/wp-content/uploads/2026/12/Odoxa-pour-la-Presse-Regionale-Public-Senat-et-le-Nouvel-Obs-Intentions-de-vote-a-lelection-presidentielle-de-2027.pdf#page=12"
+      ],
+      "identifiants": ["odoxa-2026-12-02-philippe-lisnard"],
+      "vide": false,
+      "erreur": false
+    },
+    {
+      "famille": "radar",
+      "question": "Quels rangs Édouard Philippe occupe-t-il dans les listes Odoxa du 8 décembre ?",
+      "outil": "radar_qualification",
+      "arguments": {
+        "depuis": "2026-12-08",
+        "date": "2026-12-08",
+        "institut": "Odoxa",
+        "candidat": "philippe"
+      },
+      "attendus": {
+        "/resume/meilleurRang": 3,
+        "/resume/pireRang": 5,
+        "/resume/deuxPremiers": 0,
+        "/total": 2,
+        "/resultats/0/scenario/source": "https://www.odoxa.fr/wp-content/uploads/2026/12/Odoxa-pour-la-Presse-Regionale-Public-Senat-et-le-Nouvel-Obs-Intentions-de-vote-a-lelection-presidentielle-de-2027.pdf#page=12"
+      },
+      "sources": [
+        "https://www.odoxa.fr/wp-content/uploads/2026/12/Odoxa-pour-la-Presse-Regionale-Public-Senat-et-le-Nouvel-Obs-Intentions-de-vote-a-lelection-presidentielle-de-2027.pdf#page=12"
+      ],
+      "identifiants": ["odoxa-2026-12-02-philippe-lisnard"],
+      "vide": false,
+      "erreur": false
+    },
+    {
+      "famille": "radar",
+      "question": "Quels relevés incluent Philippe le 8 décembre 2026 ?",
+      "outil": "radar_watch",
+      "arguments": {
+        "depuis": "2026-12-08",
+        "date": "2026-12-08",
+        "mode": "candidat",
+        "candidat": "philippe"
+      },
+      "attendus": {
+        "/resultats/0/scenario/source": "https://www.odoxa.fr/wp-content/uploads/2026/12/Odoxa-pour-la-Presse-Regionale-Public-Senat-et-le-Nouvel-Obs-Intentions-de-vote-a-lelection-presidentielle-de-2027.pdf#page=12",
+        "/resultats/0/scenario/id": "odoxa-2026-12-02-philippe-lisnard"
+      },
+      "sources": [
+        "https://www.odoxa.fr/wp-content/uploads/2026/12/Odoxa-pour-la-Presse-Regionale-Public-Senat-et-le-Nouvel-Obs-Intentions-de-vote-a-lelection-presidentielle-de-2027.pdf#page=12"
+      ],
+      "identifiants": ["odoxa-2026-12-02-philippe-lisnard"],
+      "vide": false,
+      "erreur": false
+    },
+    {
+      "famille": "radar",
+      "question": "Quelle publication Odoxa trouve-t-on au 8 décembre 2026 ?",
+      "outil": "radar_replay",
+      "arguments": { "date": "2026-12-08" },
+      "attendus": {
+        "/resultats/0/scenario/id": "odoxa-2026-12-02-philippe-lisnard",
+        "/resultats/0/scenario/source": "https://www.odoxa.fr/wp-content/uploads/2026/12/Odoxa-pour-la-Presse-Regionale-Public-Senat-et-le-Nouvel-Obs-Intentions-de-vote-a-lelection-presidentielle-de-2027.pdf#page=12"
+      },
+      "sources": [
+        "https://www.odoxa.fr/wp-content/uploads/2026/12/Odoxa-pour-la-Presse-Regionale-Public-Senat-et-le-Nouvel-Obs-Intentions-de-vote-a-lelection-presidentielle-de-2027.pdf#page=12"
+      ],
+      "identifiants": ["odoxa-2026-12-02-philippe-lisnard"],
+      "vide": false,
+      "erreur": false
+    },
+    {
+      "famille": "radar",
+      "question": "Quelles bases utiles pour les deux hypothèses Odoxa avec ou sans Lisnard ?",
+      "outil": "radar_compare",
+      "arguments": { "paire": "paire-89b8f095286ad54e9a566945" },
+      "attendus": {
+        "/resultats/0/a/sample": 929,
+        "/resultats/0/b/sample": 881,
+        "/resultats/0/a/source": "https://www.odoxa.fr/wp-content/uploads/2026/12/Odoxa-pour-la-Presse-Regionale-Public-Senat-et-le-Nouvel-Obs-Intentions-de-vote-a-lelection-presidentielle-de-2027.pdf#page=12",
+        "/resultats/0/b/source": "https://www.odoxa.fr/wp-content/uploads/2026/12/Odoxa-pour-la-Presse-Regionale-Public-Senat-et-le-Nouvel-Obs-Intentions-de-vote-a-lelection-presidentielle-de-2027.pdf#page=16"
+      },
+      "sources": [
+        "https://www.odoxa.fr/wp-content/uploads/2026/12/Odoxa-pour-la-Presse-Regionale-Public-Senat-et-le-Nouvel-Obs-Intentions-de-vote-a-lelection-presidentielle-de-2027.pdf#page=12",
+        "https://www.odoxa.fr/wp-content/uploads/2026/12/Odoxa-pour-la-Presse-Regionale-Public-Senat-et-le-Nouvel-Obs-Intentions-de-vote-a-lelection-presidentielle-de-2027.pdf#page=16"
+      ],
+      "identifiants": ["paire-89b8f095286ad54e9a566945"],
+      "vide": false,
+      "erreur": false
+    },
+    {
       "famille": "simulation",
       "question": "Quel serait le gain de CSG avant impôt pour un salaire de 2 000 euros bruts ?",
       "outil": "polradar_scenario",

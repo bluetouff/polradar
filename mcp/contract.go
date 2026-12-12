@@ -12,7 +12,7 @@ import (
 // Advertise the bounds the tools already enforce, so clients can build valid arguments.
 func toolInput[I any](name string) *jsonschema.Schema {
 	switch name {
-	case answerTool, scenarioTool, "polradar_search", "polradar_measure", "polradar_donnees",
+	case radarFind, radarSensitivity, radarQualification, radarWatch, radarReplay, radarCompare, answerTool, scenarioTool, "polradar_search", "polradar_measure", "polradar_donnees",
 		"polradar_question", "polradar_comparer", "polradar_votes", "polradar_changements", "polradar_territoires":
 	default:
 		return nil
@@ -35,6 +35,8 @@ func toolInput[I any](name string) *jsonschema.Schema {
 		}
 	}
 	switch name {
+	case radarFind, radarSensitivity, radarQualification, radarWatch, radarReplay, radarCompare:
+		radarSchema(name, schema)
 	case answerTool:
 		setEnum("mode", "", "recherche")
 		setEnum("format", "", "court", "dossier")
@@ -287,6 +289,8 @@ func toolOutput(name string) map[string]any {
 			}
 		}
 		data = schema
+	case radarFind, radarSensitivity, radarQualification, radarWatch, radarReplay, radarCompare:
+		data = fields(map[string]string{"arret": "string", "methode": "string", "total": "integer", "offset": "integer", "suivant": "integer|null", "personnes": "object", "resume": "object", "proches": "boolean", "url": "string", "limites": "string", "resultats": "array"})
 	case "polradar_question", "polradar_comparer":
 		data = alternatives(fields(paged), absent("question"))
 	case "polradar_votes", "polradar_changements":
