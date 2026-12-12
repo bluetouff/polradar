@@ -2450,25 +2450,51 @@
   {
     "id": "veille-98af94c5b58721df6558",
     "date": "2026-12-11",
-    "title": "« « Arrêter de sacrifier l'avenir au présent » : Gabriel Attal détaille son programme économique sur Aktionnaire »",
-    "description": "Publication de attalpresident.fr.",
+    "title": "Gabriel Attal défend un impôt minimum international sur les grandes fortunes",
+    "description": "Dans son compte rendu de l’entretien accordé à Aktionnaire, son équipe évoque un accord entre États sans préciser de taux ni de seuil.",
     "kind": "past",
     "category": "programme",
     "dateKind": "publication",
     "candidates": ["attal"],
     "sources": ["ed-src-98af94c5b58721df6558"],
-    "briefProposedOn": "2026-12-12"
+    "briefProposedOn": "2026-12-12",
+    "eventDate": "2026-12-02",
+    "publicationBrief": "2026-12-12"
   },
   {
     "id": "veille-7164760bd983e5517210",
     "date": "2026-12-11",
-    "title": "« Maelys et Aisha, les lycéennes qui ont marqué le meeting de Fabien Roussel »",
-    "description": "Publication de pcf.fr.",
+    "title": "À Avion, deux lycéennes prennent la parole au meeting de Fabien Roussel",
+    "description": "Le PCF revient sur les témoignages de Maelys et Aisha sur Parcoursup, le manque de professeurs et les inégalités entre élèves après la classe.",
     "kind": "past",
     "category": "meeting",
     "dateKind": "publication",
     "candidates": ["roussel"],
-    "sources": ["ed-src-7164760bd983e5517210"],
-    "briefProposedOn": "2026-12-12"
+    "sources": [
+      "ed-src-7164760bd983e5517210",
+      "roussel-avion-20261206-1742s",
+      "roussel-avion-20261206-1858s"
+    ],
+    "briefProposedOn": "2026-12-12",
+    "eventDate": "2026-12-06",
+    "publicationBrief": "2026-12-12"
+  },
+  {
+    "id": "attal-justice-protection-enfants-20261211",
+    "date": "2026-12-11",
+    "kind": "past",
+    "category": "programme",
+    "dateKind": "publication",
+    "candidates": ["attal"],
+    "sources": [
+      "attal-justice-enfants-20261211",
+      "attal-justice-20261125",
+      "attal-justice-20261125-613s",
+      "attal-justice-20261125-618s",
+      "attal-justice-20261125-659s"
+    ],
+    "title": "Gabriel Attal détaille ses propositions contre les violences sexuelles sur les enfants",
+    "description": "Dans sa vidéo du 25 novembre, reprise par sa campagne le 11 décembre, il distingue la peine que le procureur devrait demander, celle encourue pour un viol et les contrôles après la prison.",
+    "eventDate": "2026-11-25"
   }
 ]
