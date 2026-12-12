@@ -16,74 +16,93 @@ const displayDate = new Intl.DateTimeFormat(en ? 'en-GB' : 'fr-FR', {
 });
 ---
 
-<header class="election-cover">
-  <div class="cover-illustration">
-    <Image
-      src={palace}
-      alt=""
-      widths={[320, 560, 840, 1120]}
-      sizes="(max-width: 760px) 90vw, (max-width: 90rem) 57vw, 51rem"
-      format="webp"
-      quality={88}
-      loading="eager"
-      fetchpriority="high"
-      decoding="async"
-    />
+<header class="election-cover" id="front-preview">
+  <div class="cover-art">
+    <div class="cover-illustration">
+      <Image
+        src={palace}
+        alt=""
+        widths={[320, 560, 840, 1120]}
+        sizes="(max-width: 760px) 90vw, (max-width: 90rem) 57vw, 51rem"
+        format="webp"
+        quality={88}
+        loading="eager"
+        fetchpriority="high"
+        decoding="async"
+      />
+    </div>
   </div>
-  <div class="cover-title">
-    <h1>
-      {en ? 'French presidential election' : 'Présidentielle'} <span>2027</span>
-    </h1>
-    <a class="cover-compare" href={en ? '/en/compare/' : '/comparer/'}>
-      {en ? 'Compare platforms' : 'Comparer les programmes'}{' '}
-      <Icon name="arrow" />
-    </a>
-  </div>
-  {electionRounds.length > 0 && (
-    <div class="cover-calendar">
+  <div class="cover-calendar">
+    <div class="cover-copy" aria-live="polite" aria-atomic="true">
+      <div class="cover-default">
+        <p class="cover-kicker">
+          {en ? 'Election calendar' : 'Calendrier électoral'}
+        </p>
+        <h1>
+          {en ? 'French presidential election' : 'Présidentielle'}{' '}
+          <span>2027</span>
+        </h1>
+        {electionRounds.length > 0 && (
+          <div class="cover-dates">
+            <span>{en ? 'Announced dates' : 'Dates annoncées'}</span>
+            <dl>
+              {electionRounds.map(({ id, date, title }) => (
+                <div>
+                  <dt>
+                    <span class="round-label">
+                      {en
+                        ? id === 'premier-tour'
+                          ? 'First round (announced)'
+                          : 'Run-off (announced)'
+                        : title}
+                    </span>
+                    <span aria-hidden="true">
+                      {en
+                        ? id === 'premier-tour'
+                          ? 'First round'
+                          : 'Run-off'
+                        : id === 'premier-tour'
+                          ? '1ᵉʳ tour'
+                          : '2ᵉ tour'}
+                    </span>
+                  </dt>
+                  <dd>
+                    <time datetime={date}>
+                      {displayDate.format(new Date(date + 'T12:00:00Z'))}
+                    </time>
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        )}
+      </div>
+      <div class="cover-story" hidden>
+        <p class="cover-kicker"></p>
+        <h2></h2>
+        <p class="cover-deck"></p>
+      </div>
+    </div>
+    <div class="cover-actions">
       <a
+        class="cover-read"
         href={en ? '/en/election-calendar/' : '/reperes/'}
         aria-label={
           en ? 'Election calendar and deadlines' : 'Calendrier électoral'
         }
       >
-        <Icon name="calendar" />
-        {en ? 'Announced dates' : 'Dates annoncées'}
-        <span class="calendar-arrow">
-          <Icon name="arrow" />
-        </span>
+        {en ? 'View calendar' : 'Voir le calendrier'} <Icon name="arrow" />
       </a>
-      <dl>
-        {electionRounds.map(({ id, date, title }) => (
-          <div>
-            <dt>
-              <span class="round-label">
-                {en
-                  ? id === 'premier-tour'
-                    ? 'First round (announced)'
-                    : 'Run-off (announced)'
-                  : title}
-              </span>
-              <span aria-hidden="true">
-                {en
-                  ? id === 'premier-tour'
-                    ? 'First round'
-                    : 'Run-off'
-                  : id === 'premier-tour'
-                    ? '1ᵉʳ tour'
-                    : '2ᵉ tour'}
-              </span>
-            </dt>
-            <dd>
-              <time datetime={date}>
-                {displayDate.format(new Date(date + 'T12:00:00Z'))}
-              </time>
-            </dd>
-          </div>
-        ))}
-      </dl>
+      <a class="cover-read" hidden>
+        {en ? 'Read brief' : 'Lire la brève'} <Icon name="arrow" />
+      </a>
+      <button class="cover-save" type="button" aria-pressed="false" hidden>
+        <Icon name="bookmark" />
+        <span>{en ? 'Save' : 'Garder'}</span>
+      </button>
     </div>
-  )}
+    <p class="cover-status" role="status"></p>
+  </div>
 </header>
 <style>
   .election-cover {
@@ -138,103 +157,125 @@ const displayDate = new Intl.DateTimeFormat(en ? 'en-GB' : 'fr-FR', {
       0% 77%
     );
   }
-  .cover-title,
-  .cover-calendar,
-  .cover-calendar dl,
-  .cover-calendar dl div,
-  .cover-calendar a,
-  .cover-compare {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
+  .cover-art {
+    position: relative;
+    touch-action: pan-y pinch-zoom;
+    user-select: none;
   }
-  .cover-title {
-    justify-content: space-between;
-    gap: 0.65rem 1rem;
-    margin-block: clamp(0.65rem, 1.3vw, 1.2rem);
+  .cover-art :global(img) {
+    display: block;
+    pointer-events: none;
   }
-  .cover-title h1 {
+  .cover-art :global(.feature-drawing) {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    width: 100%;
+    object-fit: contain;
+    background: var(--paper, white);
+    z-index: 3;
+  }
+  .election-cover [hidden] {
+    display: none;
+  }
+  .cover-copy {
+    padding-block: 1.15rem 1rem;
+    overflow-wrap: anywhere;
+  }
+  .cover-kicker {
+    font: 680 0.73rem/1.35 var(--sans);
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    color: #983d36;
+    margin: 0 0 0.6rem;
+  }
+  .cover-copy h1,
+  .cover-copy h2 {
     margin: 0;
     font: 590 clamp(1.5rem, 2.2vw, 1.75rem)/1.13 var(--serif);
     letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+  .cover-actions,
+  .cover-dates,
+  .cover-dates dl,
+  .cover-dates dl div,
+  .cover-read,
+  .cover-save {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem 0.65rem;
+    min-inline-size: 0;
+  }
+  .cover-actions {
+    border-block-start: 1px solid var(--line);
+    justify-content: space-between;
+    padding-top: 0.62rem;
+    font: 570 0.91rem/1.3 var(--sans);
     overflow-wrap: anywhere;
   }
-  .cover-title h1 span {
-    font-weight: 400;
-    color: var(--muted);
-  }
-  .cover-compare {
+  .cover-read,
+  .cover-save {
+    min-height: 44px;
     justify-content: center;
-    padding: 0.7rem 1rem;
-    gap: 0.9rem;
-    min-block-size: var(--target-size);
-    font-size: 0.88rem;
-    font-weight: 570;
-    line-height: 1.3;
-    background: var(--ink);
-    border-radius: 0.23rem;
-    color: white;
+    text-align: center;
+    font: inherit;
+    cursor: pointer;
     text-decoration: none;
-    transition: background 0.15s;
   }
-  .cover-compare :global(.icon) {
+  .cover-read {
+    background: var(--ink);
+    color: white;
+    padding: 0.65rem 1rem;
+    border-radius: 0.23rem;
+  }
+  .cover-read :global(.icon) {
     rotate: -45deg;
-    width: 1rem;
-    height: 1rem;
   }
-  .cover-compare:is(:hover, :focus-visible) {
+  .cover-save {
+    background: transparent;
+    border: 0;
+    color: var(--ink);
+    padding: 0 0.25rem;
+  }
+  .cover-save[aria-pressed='true'] {
+    color: var(--blue);
+  }
+  .cover-actions :global(.icon) {
+    width: 1.13em;
+    height: 1.13em;
+  }
+  .cover-read:is(:hover, :focus-visible) {
     background: var(--blue);
     color: white;
+  }
+  .cover-save:is(:hover, :focus-visible) {
     text-decoration: underline;
-    text-underline-offset: 0.25em;
+    text-underline-offset: 0.2em;
   }
-  .cover-calendar {
-    border-block-start: 1px solid var(--line);
-    position: relative;
-    padding: 0.7rem 1.4rem 0 0;
-    line-height: 1.35;
-    font-size: clamp(0.8rem, 1.07vw, 0.93rem);
-    gap: 0.4rem clamp(0.8rem, 2.1vw, 1.5rem);
-    min-height: 44px;
-  }
-  .cover-calendar a {
+  .cover-deck,
+  .cover-dates {
+    font-size: clamp(0.925rem, 1.15vw, 1.02rem);
     color: var(--muted);
-    gap: 0.65rem;
-    text-decoration: none;
+    line-height: 1.45;
+    margin: 0.5rem 0 0;
+    text-wrap: pretty;
   }
-  .cover-calendar a::after {
-    position: absolute;
-    inset: 0;
-    content: '';
-  }
-  .cover-calendar a:is(:hover, :focus-visible) {
-    color: var(--ink);
-    text-decoration: underline;
-  }
-  .cover-calendar :global(.icon) {
-    flex: none;
-    color: var(--ink);
-    width: 1.14em;
-    height: 1.14em;
-  }
-  .calendar-arrow {
-    position: absolute;
-    right: 0;
-    display: grid;
-    place-items: center;
-  }
-  .cover-calendar dl {
-    gap: 0.4rem clamp(0.75rem, 1.8vw, 1.4rem);
+  .cover-dates dl {
     margin: 0;
+    column-gap: 1rem;
   }
-  .cover-calendar dl div {
+  .cover-dates dl div {
     gap: 0.25rem 0.4rem;
   }
-  .cover-calendar dl div + div {
-    border-left: 1px solid var(--line);
-    padding-left: clamp(0.75rem, 1.8vw, 1.4rem);
+  .cover-dates dd {
+    font-weight: 650;
+    margin: 0;
+    color: var(--ink);
   }
-  .round-label {
+  .round-label,
+  .cover-status:not(.error) {
     position: absolute;
     width: 1px;
     height: 1px;
@@ -242,47 +283,26 @@ const displayDate = new Intl.DateTimeFormat(en ? 'en-GB' : 'fr-FR', {
     clip-path: inset(50%);
     white-space: nowrap;
   }
-  .cover-calendar dd {
-    font-weight: 680;
+  .cover-status {
     margin: 0;
+    font-size: 0.88rem;
+  }
+  .cover-status.error {
+    margin: 0.5rem 0;
+    color: #933530;
   }
   @media (max-width: 760px) {
-    .cover-title {
-      margin-block: 0.85rem 0.25rem;
+    .cover-copy {
+      padding-block: 0.85rem;
     }
-    .cover-compare {
-      display: none;
+    .cover-dates {
+      font-size: 0.84rem;
     }
-    .cover-calendar {
-      gap: 0.2rem 0.55rem;
-      padding: 0 1.2rem 0 0;
-      border: 0;
-      font-size: clamp(0.75rem, 3.2vw, 0.9rem);
+    .cover-actions {
+      font-size: 0.86rem;
     }
-    .cover-calendar a {
-      gap: 0.45rem;
-    }
-    .cover-calendar dl {
-      gap: 0.5rem;
-    }
-    .cover-calendar dl div {
-      gap: 0.25rem;
-    }
-    .cover-calendar dl div + div {
-      padding-left: 0.5rem;
-    }
-  }
-  @media (max-width: 365px) {
-    .cover-calendar {
-      row-gap: 0.32rem;
-      margin-top: 0.5rem;
-    }
-    .cover-calendar dl {
-      flex-basis: 100%;
-    }
-    .calendar-arrow {
-      top: 50%;
-      transform: translateY(-50%);
+    .cover-read {
+      padding-inline: 0.75rem;
     }
   }
 </style>

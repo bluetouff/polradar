@@ -1,0 +1,638 @@
+---
+import Icon from './Icon.astro';
+import { specialStudies } from '../lib/poll-catalogue-data';
+
+interface Props {
+  language: 'fr' | 'en';
+}
+const en = Astro.props.language === 'en';
+const t = (fr: string, english: string) => (en ? english : fr);
+const study = specialStudies.find(
+  (row) => row.id === 'opinionway-presitrack-budget-2026-12-10',
+);
+const table = study?.tables.find((row) => row.page === 17);
+const sample = study?.population.match(/^([\d   ]+) inscrits /u)?.[1];
+const issues = [
+  [
+    'Pouvoir d’achat',
+    t('Pouvoir d’achat', 'Purchasing power'),
+    t('le pouvoir d’achat', 'purchasing power'),
+  ],
+  [
+    'Système de santé',
+    t('Santé', 'Healthcare'),
+    t('le système de santé', 'healthcare'),
+  ],
+  ['Sécurité', t('Sécurité', 'Security'), t('la sécurité', 'security')],
+].flatMap(([label, short, subject]) => {
+  const result = table?.results.find((row) => row.label === label);
+  if (result?.rawPercentage == null) return [];
+  return [
+    {
+      short,
+      subject,
+      label: en ? short : label,
+      raw: result.rawPercentage,
+      published: result.percentage,
+    },
+  ];
+});
+const dates = new Intl.DateTimeFormat(t('fr-FR', 'en-GB'), {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+  timeZone: 'Europe/Paris',
+});
+const num = new Intl.NumberFormat(t('fr-FR', 'en-GB'), {
+  maximumFractionDigits: 2,
+});
+const pct = (value: number) => num.format(value) + t(' %', '%');
+const graduations = (count: number) =>
+  Array.from(
+    { length: count },
+    (_, j) => 'M' + (1.5 + 3 * j) + ' 24v-' + (j % 5 === 4 ? 18 : 13),
+  ).join('');
+---
+
+{study && table && sample && issues.length > 0 && (
+  <section
+    id="enjeux-premier-tour"
+    class="issue"
+    aria-labelledby="issue-heading"
+  >
+    <header>
+      <p>
+        {study.institute} ·{' '}
+        {dates.formatRange(
+          new Date(study.fieldworkStart + 'T12:00:00Z'),
+          new Date(study.fieldworkEnd + 'T12:00:00Z'),
+        )}
+      </p>
+      <h2 id="issue-heading">
+        {t('Les enjeux du premier tour', 'First-round voting issues')}
+      </h2>
+    </header>
+    <div
+      class="issue-topics"
+      role="group"
+      aria-label={t('Enjeu cité', 'Issue mentioned')}
+      hidden
+    >
+      {issues.map(({ short }, i) => (
+        <button
+          type="button"
+          aria-pressed={i === 0 ? 'true' : 'false'}
+          aria-controls="issue-results"
+        >
+          {short}
+        </button>
+      ))}
+    </div>
+    <details id="issue-results">
+      <summary>
+        <span class="issue-preview">
+          <span aria-live="polite" aria-atomic="true">
+            {issues.map(({ subject, published }, i) => (
+              <span class="issue-reading" hidden={i !== 0}>
+                <span class="issue-figure">
+                  {num.format(published)}
+                  <small>%</small>
+                </span>
+                <svg
+                  class="issue-scale"
+                  aria-hidden="true"
+                  viewBox="0 0 300 24"
+                  preserveAspectRatio="none"
+                >
+                  <path
+                    d={graduations(100)}
+                    stroke="var(--line)"
+                    stroke-width="1.6"
+                  />
+                  <path
+                    d={graduations(published)}
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                  />
+                  <line
+                    x1={3 * published - 1.5}
+                    x2={3 * published - 1.5}
+                    y1="0"
+                    y2="24"
+                    stroke="#10b6df"
+                    stroke-width="2"
+                  />
+                </svg>
+                <span class="issue-caption">
+                  {t(
+                    'des inscrits interrogés citent ',
+                    'of registered voters surveyed cite ',
+                  )}
+                  <b>{subject}</b>
+                  {t(
+                    ' parmi les enjeux de leur vote.',
+                    ' as a factor in their vote.',
+                  )}
+                </span>
+              </span>
+            ))}
+          </span>
+          <span class="issue-sheet" aria-hidden="true">
+            <span class="issue-print">
+              <b>{study.institute}</b>
+              <span>{table.page}</span>
+            </span>
+            <strong>{t('Les résultats', 'Results')}</strong>
+            {issues.map(({ label, published }, i) => (
+              <span class:list={['issue-line', { highlight: i === 0 }]}>
+                <span>{label}</span>
+                <b>{pct(published)}</b>
+              </span>
+            ))}
+          </span>
+        </span>
+        <span class="issue-action issue-show">
+          <Icon name="source" />
+          {t(
+            'Retrouver le chiffre dans la notice',
+            'Find the figure in the survey document',
+          )}
+        </span>
+        <span class="issue-action issue-back">
+          <Icon name="arrow" />
+          {t('Revenir au chiffre', 'Back to the figure')}
+        </span>
+      </summary>
+      <div class="issue-original">
+        <div class="issue-print">
+          <b>{study.institute}</b>
+          <span>Page {table.page}</span>
+        </div>
+        <table>
+          <caption>
+            {t(
+              'Extrait recomposé de la notice. Les résultats publiés tiennent compte du redressement.',
+              'Reformatted excerpt. Published results include survey weighting.',
+            )}
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">{t('Enjeu', 'Issue')}</th>
+              <th scope="col">{t('Brut', 'Raw')}</th>
+              <th scope="col">{t('Publié', 'Published')}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {issues.map(({ label, raw, published }, i) => (
+              <tr class:list={{ highlight: i === 0 }}>
+                <th scope="row">{label}</th>
+                <td>{pct(raw)}</td>
+                <td>
+                  <strong>{pct(published)}</strong>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </details>
+    <footer>
+      <span>
+        {sample}{' '}
+        {t(
+          'inscrits · Plusieurs réponses possibles',
+          'registered voters · Multiple answers allowed',
+        )}
+      </span>
+      <a href={'#' + study.id}>
+        {t('Enquête complète', 'Full study')} <Icon name="arrow" />
+      </a>
+      <a href={study.pdfUrl + '#page=' + table.page} rel="noreferrer">
+        {t('PDF original', 'Original PDF')} · p. {table.page}{' '}
+        <Icon name="arrow" />
+      </a>
+    </footer>
+    <span class="issue-status" role="status"></span>
+  </section>
+)}
+<script>
+  const section = document.querySelector<HTMLElement>('#enjeux-premier-tour');
+  if (section) {
+    const topics = section.querySelector<HTMLElement>('.issue-topics')!;
+    const buttons = topics.querySelectorAll('button');
+    const results = section.querySelector('details')!;
+    const readings = results.querySelectorAll<HTMLElement>('.issue-reading');
+    const lines = results.querySelectorAll('.issue-line');
+    const rows = results.querySelectorAll<HTMLTableRowElement>('tbody tr');
+    const headers = results.querySelectorAll('thead th');
+    const status = section.querySelector<HTMLElement>('.issue-status')!;
+    const motion = matchMedia('(prefers-reduced-motion: no-preference)');
+    let active = 0;
+    function announce() {
+      status.textContent = results.open
+        ? Array.from(rows[active].cells, (cell, i) =>
+            i === 0
+              ? cell.textContent
+              : headers[i].textContent + ' ' + cell.textContent,
+          ).join(', ')
+        : '';
+    }
+    buttons.forEach((button, index) =>
+      button.addEventListener('click', () => {
+        if (active === index) return;
+        active = index;
+        buttons.forEach((b, i) => {
+          b.setAttribute('aria-pressed', String(i === index));
+          readings[i].hidden = i !== index;
+          rows[i].classList.toggle('highlight', i === index);
+          lines[i].classList.toggle('highlight', i === index);
+        });
+        if (motion.matches && !results.open)
+          readings[index].animate(
+            [
+              { opacity: 0, transform: 'translateY(6px)' },
+              { opacity: 1, transform: 'none' },
+            ],
+            { duration: 280, easing: 'ease-out' },
+          );
+        announce();
+      }),
+    );
+    topics.hidden = false;
+    const summary = results.querySelector('summary')!;
+    summary.addEventListener('click', (event) => {
+      if (!motion.matches) return;
+      event.preventDefault();
+      const big = readings[active].querySelector<HTMLElement>('.issue-figure')!;
+      const small = rows[active].querySelector<HTMLElement>('strong')!;
+      const from = (results.open ? small : big).getBoundingClientRect();
+      results.open = !results.open;
+      const target = results.open ? small : big;
+      const to = target.getBoundingClientRect();
+      const dx = from.x + from.width / 2 - to.x - to.width / 2;
+      const dy = from.y + from.height / 2 - to.y - to.height / 2;
+      target.animate(
+        [
+          {
+            transform:
+              'translate(' +
+              dx +
+              'px,' +
+              dy +
+              'px) scale(' +
+              from.width / to.width +
+              ')',
+          },
+          { transform: 'none' },
+        ],
+        { duration: 460, easing: 'cubic-bezier(.22,.75,.22,1)' },
+      );
+    });
+    results.addEventListener('toggle', announce);
+  }
+</script>
+<style>
+  .issue {
+    container-type: inline-size;
+    margin-block: 1.75rem;
+    border-block: 1px solid var(--ink);
+    padding: 1.75rem 0 0.45rem;
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+  .issue header p {
+    color: #983d36;
+    font: 680 0.74rem/1.35 var(--sans);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin: 0 0 0.6rem;
+  }
+  .issue h2 {
+    margin: 0;
+    font: 600 clamp(1.5rem, 3cqi, 1.75rem)/1.16 var(--serif);
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+  .issue-topics {
+    margin: 0.4rem auto 0;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0 clamp(0.8rem, 3cqi, 2rem);
+    width: fit-content;
+    border-bottom: 1px solid var(--line);
+  }
+  .issue-topics button {
+    background: none;
+    color: var(--muted);
+    border: 0;
+    min-height: 44px;
+    font: 560 0.94rem/1.25 var(--sans);
+    padding: 0;
+    cursor: pointer;
+  }
+  .issue-topics button[aria-pressed='true'] {
+    box-shadow: inset 0 -3px #10b6df;
+    color: var(--ink);
+  }
+  .issue-topics button:hover {
+    color: var(--blue);
+  }
+  .issue details {
+    margin: 0 auto;
+    padding-block: 1rem 1.4rem;
+    max-width: 57rem;
+  }
+  @supports selector(details::details-content) {
+    .issue details[open] {
+      display: flex;
+      flex-direction: column;
+    }
+    .issue details::details-content {
+      order: -1;
+    }
+  }
+  .issue summary {
+    display: block;
+    list-style: none;
+    cursor: pointer;
+    color: var(--ink);
+  }
+  .issue summary::-webkit-details-marker {
+    display: none;
+  }
+  .issue-preview {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    align-items: center;
+    justify-items: center;
+    padding: 1.5rem 0;
+    min-height: 20rem;
+  }
+  .issue-reading {
+    display: grid;
+    justify-items: center;
+    gap: 0.9rem;
+  }
+  .issue-figure {
+    display: inline-block;
+    font: 465 clamp(6.7rem, 13cqi, 9rem)/0.87 var(--serif);
+    letter-spacing: -0.06em;
+  }
+  .issue-figure small {
+    font-size: 0.53em;
+    letter-spacing: -0.04em;
+    margin-left: 0.06em;
+    color: #983d36;
+  }
+  .issue-scale {
+    display: block;
+    width: min(90%, 20rem);
+    height: 1.45rem;
+  }
+  .issue-caption {
+    font: 460 clamp(1.25rem, 2.4cqi, 1.5rem)/1.23 var(--serif);
+    max-width: 32ch;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+  .issue-sheet {
+    position: relative;
+    display: block;
+    width: min(78%, 17rem);
+    transform: rotate(5deg);
+    text-align: left;
+    isolation: isolate;
+    padding: 1.1rem;
+    font-size: 0.85rem;
+  }
+  .issue-sheet::before,
+  .issue-sheet::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: white;
+    box-shadow:
+      0 9px 26px #17374614,
+      0 1px 5px #1737460b;
+    border: 1px solid #dfe6e9;
+  }
+  .issue-sheet::before {
+    transform: rotate(-10deg);
+  }
+  .issue-print,
+  .issue-line {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    line-height: 1.3;
+    padding: 0.3rem 0.2rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .issue-print {
+    border-color: var(--ink);
+    padding-bottom: 0.55rem;
+  }
+  .issue-sheet strong {
+    display: block;
+    margin: 0.85rem 0 0.5rem;
+    font: 600 1.28rem/1.2 var(--serif);
+  }
+  .issue-sheet strong::after,
+  .issue-sheet .issue-line:last-child::after {
+    content: '';
+    display: block;
+    height: 1rem;
+    margin-top: 0.5rem;
+    background: repeating-linear-gradient(#d5dfe3 0 1px, transparent 1px 6px);
+    mask-image: linear-gradient(to right, #000 79%, transparent);
+  }
+  .issue-sheet .issue-line:last-child {
+    flex-wrap: wrap;
+    row-gap: 0;
+    border-bottom: 0;
+  }
+  .issue-sheet .issue-line:last-child::after {
+    width: 100%;
+  }
+  .issue .highlight {
+    background: linear-gradient(100deg, #caf2fb, #dff6fb 98%, transparent 98%)
+      no-repeat left 55%/100% 78%;
+  }
+  .issue-sheet .issue-line:last-child.highlight {
+    background-position: left 12%;
+    background-size: 100% 42%;
+  }
+  .issue-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    background: var(--ink);
+    color: white;
+    min-height: 44px;
+    padding: 0.65rem 1rem;
+    border-radius: 0.23rem;
+    font: 570 0.91rem/1.3 var(--sans);
+  }
+  .issue-action :global(.icon),
+  .issue footer :global(.icon) {
+    width: 1.13em;
+    height: 1.13em;
+    flex: none;
+  }
+  .issue summary:hover .issue-action,
+  .issue summary:focus-visible .issue-action {
+    background: var(--blue);
+  }
+  .issue details[open] .issue-preview,
+  .issue details[open] .issue-show,
+  .issue details:not([open]) .issue-back {
+    display: none;
+  }
+  .issue-back :global(.icon) {
+    rotate: 180deg;
+  }
+  .issue-original {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: left;
+    margin: 0 auto;
+    max-width: 36rem;
+    min-height: 20rem;
+    padding: 1rem 0;
+  }
+  .issue-original table {
+    width: 100%;
+    margin: 1rem 0 0;
+    border-collapse: collapse;
+    font: 480 1rem/1.3 var(--sans);
+  }
+  .issue-original caption {
+    caption-side: bottom;
+    padding-top: 0.85rem;
+    font-size: 0.85rem;
+    text-align: left;
+    color: var(--muted);
+  }
+  .issue-original :is(th, td) {
+    background: transparent;
+    text-align: right;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    padding: 0.68rem 0.5rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .issue-original th:first-child {
+    text-align: left;
+    font-weight: 500;
+  }
+  .issue-original thead th {
+    color: var(--muted);
+    font-size: 0.85rem;
+    font-weight: 570;
+  }
+  .issue-original strong {
+    display: inline-block;
+  }
+  .issue footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.3rem 1.2rem;
+    font-size: 0.88rem;
+    line-height: 1.4;
+    border-top: 1px solid var(--line);
+    padding-top: 0.55rem;
+    color: var(--muted);
+  }
+  .issue footer span {
+    margin-inline-end: auto;
+  }
+  .issue footer a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: 44px;
+    color: var(--ink);
+    font-weight: 610;
+    text-decoration: none;
+  }
+  .issue footer a:hover {
+    text-decoration: underline;
+  }
+  .issue footer a:last-child :global(.icon) {
+    rotate: -45deg;
+  }
+  .issue-status {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .issue-sheet {
+      transition: transform 0.32s ease;
+    }
+    .issue-sheet:hover {
+      transform: rotate(1deg) translateY(-4px);
+    }
+    .issue .highlight {
+      animation: read-across 0.43s ease-out;
+    }
+    @keyframes read-across {
+      from {
+        background-size: 0 78%;
+      }
+    }
+  }
+  @container (max-width:40rem) {
+    .issue-original {
+      min-height: 24rem;
+    }
+    .issue-preview {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      padding-block: 1rem 1.6rem;
+    }
+    .issue-figure {
+      font-size: 6rem;
+    }
+    .issue-sheet {
+      padding: 0.72rem 0.9rem;
+      transform: rotate(2deg);
+      width: min(88%, 17rem);
+    }
+    .issue-sheet::before {
+      transform: rotate(-5deg);
+    }
+    .issue-sheet strong,
+    .issue-sheet .issue-line:last-child::after {
+      display: none;
+    }
+    .issue-sheet .issue-line:last-child.highlight {
+      background-position: left 55%;
+      background-size: 100% 78%;
+    }
+    .issue footer span {
+      width: 100%;
+    }
+    .issue-topics button,
+    .issue-action,
+    .issue footer {
+      font-size: 0.84rem;
+    }
+    .issue-original table {
+      font-size: 0.92rem;
+    }
+    .issue-original :is(th, td) {
+      padding: 0.65rem 0.23rem;
+    }
+  }
+</style>

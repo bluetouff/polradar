@@ -78,6 +78,9 @@ function englishCard(
 
 function mountSavedViews(clearButton: HTMLButtonElement) {
   const section = document.querySelector<HTMLElement>('#saved-views')!;
+  const shortcut = document.querySelector<HTMLAnchorElement>(
+    'a[href="#saved-views"]',
+  )!;
   const title = document.querySelector<HTMLElement>('#saved-views-title')!;
   const list = document.querySelector<HTMLUListElement>('#saved-views-list')!;
   const status = document.querySelector<HTMLElement>('#saved-views-status')!;
@@ -97,7 +100,7 @@ function mountSavedViews(clearButton: HTMLButtonElement) {
     status.textContent = '';
     try {
       const views = readSavedViews();
-      section.hidden = !views.length;
+      shortcut.hidden = section.hidden = !views.length;
       for (const view of views) {
         const item = el('li');
         const link = anchor(view.title, savedViewLink(view));
@@ -105,9 +108,11 @@ function mountSavedViews(clearButton: HTMLButtonElement) {
         link.prepend(
           el(
             'span',
-            view.kind === 'search'
-              ? t('Recherche', 'Search')
-              : t('Comparaison', 'Comparison'),
+            view.kind === 'reading'
+              ? t('Lecture', 'Reading')
+              : view.kind === 'search'
+                ? t('Recherche', 'Search')
+                : t('Comparaison', 'Comparison'),
           ),
         );
         const button = el('button', t('Retirer', 'Remove'), 'button small');
@@ -145,10 +150,10 @@ function mountSavedViews(clearButton: HTMLButtonElement) {
       paginate(views.length, requested);
     } catch {
       paginate(0);
-      section.hidden = false;
+      shortcut.hidden = section.hidden = false;
       status.textContent = t(
-        'Le stockage local des recherches et comparaisons est indisponible.',
-        'Saved searches and comparisons are unavailable in this browser.',
+        'Le stockage local des sélections est indisponible.',
+        'Saved selections are unavailable in this browser.',
       );
     }
   }

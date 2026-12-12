@@ -12,7 +12,7 @@ export const savedViewsKey = 'polradar.follow.saved.v1';
 const limit = 40;
 const maximumStoredLength = 128 * 1024;
 
-type Kind = 'search' | 'compare';
+type Kind = 'search' | 'compare' | 'reading';
 export interface SavedView {
   kind: Kind;
   parameters: string;
@@ -37,6 +37,18 @@ export function savedParameters(
   language: 'fr' | 'en' = 'fr',
 ) {
   const parameters = new URLSearchParams();
+  if (kind === 'reading') {
+    const brief = input.get('brief');
+    if (
+      brief &&
+      brief.length <= 140 &&
+      /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(brief)
+    )
+      parameters.set('brief', brief);
+    else if (!input.has('brief') && input.get('calendar') === '1')
+      parameters.set('calendar', '1');
+    return parameters.toString();
+  }
   if (kind === 'search') {
     const query = plainText(
       input.get('q') ?? '',
@@ -95,7 +107,9 @@ export function readSavedViews(): SavedView[] {
   const views = new Map<string, SavedView>();
   for (const item of stored.slice(0, limit)) {
     if (
-      (item?.kind !== 'search' && item?.kind !== 'compare') ||
+      (item?.kind !== 'search' &&
+        item?.kind !== 'compare' &&
+        item?.kind !== 'reading') ||
       typeof item.parameters !== 'string' ||
       typeof item.title !== 'string'
     )
@@ -136,15 +150,17 @@ export async function saveView(
       'Choose a search or comparison to save.',
     );
   let message =
-    kind === 'search'
-      ? t(
-          'Recherche enregistrée dans Mon suivi.',
-          'Search saved to My watchlist.',
-        )
-      : t(
-          'Comparaison enregistrée dans Mon suivi.',
-          'Comparison saved to My watchlist.',
-        );
+    kind === 'reading'
+      ? t('Ajouté à Mon suivi.', 'Saved to My watchlist.')
+      : kind === 'search'
+        ? t(
+            'Recherche enregistrée dans Mon suivi.',
+            'Search saved to My watchlist.',
+          )
+        : t(
+            'Comparaison enregistrée dans Mon suivi.',
+            'Comparison saved to My watchlist.',
+          );
   try {
     await updateSavedViews(() => {
       const previous = readSavedViews();
@@ -176,6 +192,13 @@ export async function saveView(
 
 export function savedViewLink(view: SavedView) {
   const selection = new URLSearchParams(view.parameters);
+  if (view.kind === 'reading') {
+    const safe = new URLSearchParams(savedParameters('reading', selection));
+    const en = view.language === 'en';
+    const id = safe.get('brief');
+    if (id) return (en ? '/en/briefs/' : '/breves/') + id + '/';
+    return en ? '/en/election-calendar/' : '/reperes/';
+  }
   if (view.language === 'en') {
     return view.kind === 'search'
       ? englishQuestionPath(selection.get('q') ?? '', {

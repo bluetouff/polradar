@@ -19,6 +19,31 @@ const snapshot = catalogueSchema.parse(read('poll-catalogue')),
   polls = read('polls'),
   sources = read('sources'),
   audits = read('poll-notice-audits');
+
+test('Présitrack page 17 distingue les réponses brutes des résultats publiés', () => {
+  const raw = read('poll-special-studies');
+  const coverage = catalogueCoverage(snapshot, polls, sources, audits);
+  const table = (studies) =>
+    studies
+      .find((row) => row.id === 'opinionway-presitrack-budget-2026-12-10')
+      .tables.find((row) => row.page === 17);
+  const results = table(documentedSpecialStudies(raw, coverage)).results;
+  assert.deepEqual(
+    results
+      .filter((row) => row.rawPercentage != null)
+      .map((row) => [row.label, row.rawPercentage, row.percentage]),
+    [
+      ['Pouvoir d’achat', 65, 65],
+      ['Système de santé', 51, 52],
+      ['Sécurité', 49, 50],
+    ],
+  );
+  assert.equal(results[3].rawPercentage, undefined);
+  for (const invalid of [-1, 101, null, '52']) {
+    table(raw).results[0].rawPercentage = invalid;
+    assert.throws(() => documentedSpecialStudies(raw, coverage));
+  }
+});
 test('Le baromètre Odoxa reste hors des intentions de vote, et une notice est entièrement importée seulement après relecture des pages', () => {
   const byNumber = (p) =>
     new Map(
