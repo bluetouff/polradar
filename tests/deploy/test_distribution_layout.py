@@ -1,6 +1,5 @@
 """Public installation templates must stay independent of host settings."""
 from pathlib import Path
-import re
 import runpy
 import unittest
 
@@ -8,15 +7,23 @@ ROOT = Path(__file__).resolve().parents[2]
 
 
 class DistributionLayout(unittest.TestCase):
-    def test_operator_inputs_do_not_embed_an_installation(self):
-        for folder in ('deploy', 'mcp/deploy'):
-            for path in (ROOT / folder).rglob('*'):
-                if not path.is_file() or path.suffix not in {'.py', '.service', '.socket', '.conf', '.sh', '.md'}:
-                    continue
-                with self.subTest(file=path.name):
-                    text = path.read_text()
-                    self.assertFalse(re.search(r'/(?:var|etc|srv|opt|home|Users|usr/local)/|/run/[^ ]+\.sock\b', text))
-                    self.assertFalse(re.search(r'[a-z0-9.-]+(?:@|%40)[a-z0-9-]+\.iam\.gserviceaccount\.com', text))
+    def test_public_documentation_and_templates(self):
+        guard = runpy.run_path(ROOT / 'scripts/check-distribution.py')
+        guard['check_docs']()
+
+    def test_rejects_host_details_without_echoing_them(self):
+        check = runpy.run_path(ROOT / 'scripts/check-distribution.py')['check']
+        for payload in (b'/var/example/private', b'%2Fhome%2Fexample', b'node.internal',
+                        b'file:///tmp/example', b'usage sur ExampleMachine',
+                        b'example%40example%2Eiam.gserviceaccount.com', b'/run/example.sock'):
+            with self.assertRaises(ValueError) as rejected:
+                check('index.html', payload)
+            self.assertNotIn(payload.decode(), str(rejected.exception))
+        with self.assertRaises(ValueError):
+            check('sub/layout.json', b'{}')
+        with self.assertRaises(ValueError):
+            check('program', b'/var/example/polradar-private', binary=True)
+        check('index.html', b'https://example.org/home/page /api/v1/corpus')
 
     def test_profile_is_not_a_package_input(self):
         layout = runpy.run_path(ROOT / 'deploy/layout.py')

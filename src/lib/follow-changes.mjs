@@ -100,7 +100,7 @@ export function ballotStates(data, measures) {
   return result;
 }
 
-export function revisionChanges(kind, previous, current, sha, at) {
+export function revisionChanges(kind, previous, current, token, at) {
   const changes = [];
   for (const key of new Set([...previous.keys(), ...current.keys()])) {
     const a = previous.get(key),
@@ -135,7 +135,7 @@ export function revisionChanges(kind, previous, current, sha, at) {
             : 'Vote documenté'
           : 'Vote retiré du corpus';
     const change = {
-      id: kind + '-' + sha.slice(0, 12) + '-' + key,
+      id: kind + '-' + token.slice(0, 12) + '-' + key,
       day: civilDateInParis(new Date(at)),
       at,
       candidate: row.candidate,

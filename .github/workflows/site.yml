@@ -121,6 +121,7 @@ jobs:
           go -C mcp run . precompile-index ../dist
           python3 scripts/package-release.py --format "$SITE_TRANSPORT"
           python3 scripts/package-stats.py
+          python3 scripts/check-distribution.py site
           python3 scripts/package-corpus.py
           cp dist/api/radar/v1.json artifacts/radar-v1.json
           node scripts/preparer-datagouv.mjs > artifacts/datagouv-documents.json

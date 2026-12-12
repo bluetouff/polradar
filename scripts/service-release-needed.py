@@ -5,7 +5,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-INPUTS = ('mcp', 'deploy/layout.py', 'deploy/operations', 'deploy/goaccess', '.github/workflows/services.yml',
+INPUTS = ('mcp', 'deploy/layout.py', 'scripts/check-distribution.py', 'deploy/operations', 'deploy/goaccess', '.github/workflows/services.yml',
           'scripts/test-mcp-release.py', 'scripts/test-mcp-compatibility.py',
           'scripts/service-release-needed.py', 'scripts/test-apache-privacy.py', 'tests/deploy/test_private_services.py')
 

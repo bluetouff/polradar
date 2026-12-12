@@ -1,3 +1,4 @@
+import { journalToken } from '../src/lib/follow-journal.mjs';
 import { measureChanges } from '../src/lib/follow-measures.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -364,4 +365,25 @@ test('le journal local exige les mêmes adresses de source publiques que le corp
     assert.equal(isPublicSourceUrl(url), allowed);
     assert.equal(publicUrlSchema.safeParse(url).success, allowed);
   }
+});
+
+test('les liens publics du suivi restent indépendants des révisions Git', () => {
+  assert.equal(
+    journalToken('agenda', '2026-11-20T00:18:31+01:00', {}),
+    '48ba981444d0',
+  );
+  assert.equal(
+    journalToken('agenda', '2026-11-22T18:33:00+01:00', {}),
+    '063cb7900107',
+  );
+  assert.equal(
+    journalToken('vote', '2026-11-20T00:18:31+01:00', {}),
+    '48ba981444d0',
+  );
+  const model = { entries: [1, 2] };
+  const id = journalToken('agenda', at, model);
+  assert.match(id, /^[a-f0-9]{12}$/);
+  assert.equal(journalToken('agenda', at, { ...model }), id);
+  assert.notEqual(journalToken('vote', at, model), id);
+  assert.notEqual(journalToken('agenda', at, { entries: [2] }), id);
 });

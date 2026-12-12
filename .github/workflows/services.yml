@@ -15,6 +15,7 @@ on:
         'tests/deploy/test_socket_handover.py',
         'deploy/operations/**',
         'deploy/layout.py',
+        'scripts/check-distribution.py',
         'deploy/goaccess/**',
         '.github/workflows/services.yml',
         'tests/deploy/test_private_services.py',
@@ -143,6 +144,7 @@ jobs:
           done
           python3 deploy/operations/package.py gsc --out artifacts/
           python3 deploy/operations/package.py launcher --out artifacts/
+          python3 scripts/check-distribution.py services
           cd artifacts
           sha256sum --check ./*.sha256
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
