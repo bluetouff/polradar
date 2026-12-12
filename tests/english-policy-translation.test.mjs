@@ -523,3 +523,32 @@ test('reviewed pension summaries keep thresholds and contribution conditions', (
     assert.match(translations[id][2], summary, id);
   }
 });
+
+test('English summaries distinguish public bodies from individual office holders', () => {
+  for (const id of [
+    'philippot-institutions-commissariat-numerique',
+    'hatchikian-publication-frais-elus-et-cabinets-commissariat',
+  ]) {
+    const [, title, summary] = translations[id];
+    assert.match(title, /\bcommission\b/i, id);
+    assert.match(summary, /\bcommission\b/i, id);
+    assert.doesNotMatch(title + ' ' + summary, /\bcommissioner\b/i, id);
+  }
+  assert.match(
+    translations[
+      'melenchon-feminisme-cellule-urgence-commissariat-victimes'
+    ][1],
+    /police station/i,
+  );
+});
+
+test('English housing proposals distinguish land leases from joint ownership', () => {
+  const [, title, summary] =
+    translations['glucksmann-developper-bail-reel-solidaire-acces-propriete'];
+  assert.match(summary, /own the home and lease the land/i);
+  assert.doesNotMatch(title + ' ' + summary, /shared[- ]equity/i);
+  assert.match(
+    translations['tinland-mobiliser-logements-vides'][1],
+    /temporary accommodation and permanent housing/i,
+  );
+});

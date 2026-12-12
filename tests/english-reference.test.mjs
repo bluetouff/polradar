@@ -127,3 +127,43 @@ test('English and French brief cards share the drawing and carry separate headli
       ),
     );
 });
+
+test('English source labels preserve the meaning of French policy terms', () => {
+  for (const dictionary of labels) {
+    for (const [original, english] of Object.entries(dictionary)) {
+      if (/commandes? publiques?/i.test(original))
+        assert.doesNotMatch(english, /\bpublic orders?\b/i, original);
+      if (/parc HLM/i.test(original))
+        assert.match(english, /social housing/i, original);
+      if (/droit du sol/i.test(original))
+        assert.match(english, /citizenship|nationality/i, original);
+      if (/bifurcation/i.test(original))
+        assert.doesNotMatch(english, /\bfork(lift)?(ing)?\b/i, original);
+      if (/notes chiffrées/i.test(original))
+        assert.match(
+          english,
+          /(?:numerical|numeric) (?:grades|marks)/i,
+          original,
+        );
+    }
+  }
+
+  const [, , sections, notes] = labels;
+  const heading = 'Commande publique et filières industrielles · p. 13 du PDF';
+  assert.match(notes[heading], /public procurement/i);
+  assert.equal(notes[heading], sections[heading]);
+  assert.match(
+    notes['Dossier initial : 65 ans et 45 annuités'],
+    /45 years of contributions/i,
+  );
+  assert.match(
+    notes['Santé · réponse sur les arrêts de travail'],
+    /sick leave/i,
+  );
+  assert.match(
+    notes[
+      'Ces émissions éclaireraient le débat de société en amont des travaux de la constituante.'
+    ],
+    /broadcasts.*constituent assembly/i,
+  );
+});
