@@ -1,19 +1,34 @@
 ---
-import { explorer } from '../lib/radar/explorer-data';
-import { feed } from '../lib/radar/signals';
+import { explorer as frExplorer } from '../lib/radar/explorer-data';
+import { feed as frFeed, englishFeed } from '../lib/radar/signals';
 import {
   qualificationMap,
   selectRows,
   cellText,
-  symbols,
+  symbols as frSymbols,
   periodStart,
   dateLabel,
-  types,
+  types as frTypes,
 } from '../lib/radar/signal-model.mjs';
-import { formatDate, candidates } from '../lib/data';
+import { formatDate as frDate, candidates } from '../lib/data';
 import CandidatePortrait from './CandidatePortrait.astro';
 import '../styles/radar-board.css';
 
+import { englishDate } from '../lib/english';
+import { englishExplorer } from '../lib/radar/english-explorer';
+import {
+  englishSymbols,
+  englishTypes,
+  englishSections,
+} from '../lib/radar/signal-english.mjs';
+const { language = 'fr' } = Astro.props as { language?: 'fr' | 'en' };
+const en = language === 'en';
+const t = (fr: string, english: string) => (en ? english : fr);
+const formatDate = en ? englishDate : frDate;
+const explorer = en ? englishExplorer : frExplorer;
+const feed = en ? englishFeed : frFeed;
+const types = en ? englishTypes : frTypes;
+const symbols = en ? englishSymbols : frSymbols;
 const { asOf } = explorer;
 const matrix = qualificationMap(
   selectRows(explorer, 30, 'end'),
@@ -26,7 +41,8 @@ const venues = new Map([
   ['Ipsos BVA', 'Ipsos'],
 ]);
 const link = (vue: string, opts: Record<string, string> = {}) =>
-  '/radar/signaux/#' + new URLSearchParams({ vue, ...opts });
+  t('/radar/signaux/#', '/en/radar/signals/#') +
+  new URLSearchParams({ vue, ...opts });
 const periods = [1, 7, 30].map((days) => ({
   days,
   items: feed.signals.filter((item) => item.date >= periodStart(asOf, days)),
@@ -37,35 +53,43 @@ const paths = [
   ['conditions', 'Selon les candidatures'],
   ['instituts', 'Convergences'],
   ['couverture', 'Angles morts'],
-];
+] as const;
 ---
 
 <div class="rb" id="qualifications">
   <section aria-labelledby="rb-title" class="rb-map">
     <div class="rb-heading">
-      <h2 id="rb-title">Carte des qualifications</h2>
-      <a href={link('carte')}>Tout voir ↗</a>
+      <h2 id="rb-title">
+        {t('Carte des qualifications', 'Who polled in the top two?')}
+      </h2>
+      <a href={link('carte')}>{t('Tout voir ↗', 'Full table ↗')}</a>
     </div>
     <p>
-      Présences dans les deux premiers / listes testées. Dates de fin de
-      terrain.
+      {t(
+        'Présences dans les deux premiers / listes testées. Dates de fin de terrain.',
+        'Each fraction shows how often a candidate placed in the top two when listed. Dates show when fieldwork ended.',
+      )}
     </p>
     {latest.length ? (
       <div
         class="rb-table-wrap"
         role="region"
-        aria-label="Qualifications par enquête récente"
+        aria-label={t(
+          'Qualifications par enquête récente',
+          'Top-two finishes by recent survey',
+        )}
         tabindex="0"
       >
         <table class="rb-table">
           <caption class="rb-sr">
-            Premier tour, cinq terrains récents au maximum. Chaque fraction
-            compte les listes où la candidature figure parmi les deux premières,
-            sur les listes la testant.
+            {t(
+              'Premier tour, cinq terrains récents au maximum. Chaque fraction compte les listes où la candidature figure parmi les deux premières, sur les listes la testant.',
+              'First round, up to five recent surveys. Each fraction shows how often a candidate placed in the top two out of the lists that included them.',
+            )}
           </caption>
           <thead>
             <tr>
-              <th scope="col">Candidature</th>
+              <th scope="col">{t('Candidature', 'Candidate')}</th>
               {latest.map((s) => (
                 <th scope="col" title={s.institute}>
                   <span>{venues.get(s.institute) ?? s.institute}</span>
@@ -82,7 +106,11 @@ const paths = [
                   <th scope="row">
                     <a href={link('carte', { candidat: line.id })}>
                       {person && (
-                        <CandidatePortrait candidate={person} compact />
+                        <CandidatePortrait
+                          candidate={person}
+                          compact
+                          {language}
+                        />
                       )}
                       <span>{line.name}</span>
                     </a>
@@ -100,10 +128,12 @@ const paths = [
                       (cell.total
                         ? ' · ' +
                           cell.yes +
-                          ' sur ' +
+                          t(' sur ', ' out of ') +
                           cell.total +
                           (cell.unresolved
-                            ? ', ' + cell.unresolved + ' indécis'
+                            ? ', ' +
+                              cell.unresolved +
+                              t(' indécis', ' inconclusive')
                             : '')
                         : '');
                     return (
@@ -123,7 +153,7 @@ const paths = [
                         ) : (
                           <span
                             class="rb-cell rb-absent"
-                            aria-label="Non testé"
+                            aria-label={t('Non testé', 'Not tested')}
                           >
                             ·
                           </span>
@@ -138,7 +168,12 @@ const paths = [
         </table>
       </div>
     ) : (
-      <p>Aucun terrain documenté sur les 30 derniers jours.</p>
+      <p>
+        {t(
+          'Aucun terrain documenté sur les 30 derniers jours.',
+          'No fieldwork recorded in the past 30 days.',
+        )}
+      </p>
     )}
     <div class="rb-key">
       {Object.entries(symbols).map(([k, v]) => (
@@ -147,24 +182,38 @@ const paths = [
           {v}
         </span>
       ))}
-      <span>* Au moins une liste indéterminée</span>
+      <span>
+        {t(
+          '* Au moins une liste indéterminée',
+          '* At least one inconclusive result',
+        )}
+      </span>
     </div>
     <a class="rb-more" href={link('carte')}>
-      Les {matrix.surveys.length} enquêtes des 30 derniers jours →
+      {en
+        ? 'Surveys in the past 30 days (' + matrix.surveys.length + ')'
+        : 'Les ' +
+          matrix.surveys.length +
+          ' enquêtes des 30 derniers jours'}{' '}
+      →
     </a>
   </section>
   <section class="rb-log" id="journal" aria-labelledby="rb-log-title">
     <div class="rb-heading">
-      <h2 id="rb-log-title">Journal des signaux</h2>
+      <h2 id="rb-log-title">{t('Journal des signaux', 'Polling signals')}</h2>
     </div>
-    <div class="rb-days" aria-label="Période du journal" role="group">
+    <div
+      class="rb-days"
+      aria-label={t('Période du journal', 'Signal log period')}
+      role="group"
+    >
       {periods.map(({ days }) => (
         <a
           href={link('journal', { jours: String(days) })}
           aria-current={days === initial ? 'true' : undefined}
           data-rb-days={days}
         >
-          {days === 1 ? '24 h' : days + ' jours'}
+          {days === 1 ? '24 h' : days + t(' jours', ' days')}
         </a>
       ))}
     </div>
@@ -193,24 +242,28 @@ const paths = [
             </ol>
           ) : (
             <p>
-              Aucun signal pour{' '}
+              {t('Aucun signal pour', 'No signals for')}{' '}
               {days === 1
-                ? 'la journée du ' + formatDate(asOf)
-                : 'cette période'}
+                ? t('la journée du ', '') + formatDate(asOf)
+                : t('cette période', 'this period')}
               .
             </p>
           )}
           <a class="rb-more" href={link('journal', { jours: String(days) })}>
-            Ouvrir le journal{items.length ? ' (' + items.length + ')' : ''} →
+            {t('Ouvrir le journal', 'View signal log')}
+            {items.length ? ' (' + items.length + ')' : ''} →
           </a>
         </div>
       ))}
     </div>
   </section>
 </div>
-<nav class="rb-paths" aria-label="Analyses du premier tour">
+<nav
+  class="rb-paths"
+  aria-label={t('Analyses du premier tour', 'First-round analysis')}
+>
   {paths.map(([id, label]) => (
-    <a href={link(id)}>{label} ↗</a>
+    <a href={link(id)}>{t(label, englishSections[id])} ↗</a>
   ))}
 </nav>
 <script>

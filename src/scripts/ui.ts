@@ -51,6 +51,7 @@ export const number = (value: number) => value.toLocaleString('fr-FR');
 export async function publicData<T>(
   path:
     | '/api/radar/signaux.json'
+    | '/en/radar/signals/data.json'
     | '/data/choix-suivi.json'
     | '/data/enquetes.json'
     | '/api/corpus.json'

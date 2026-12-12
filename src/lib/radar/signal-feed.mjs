@@ -1,3 +1,4 @@
+import { englishRank, englishTypes, englishChange } from './signal-english.mjs';
 import { createHash } from 'node:crypto';
 import { scoreOf, combined } from './exploration.mjs';
 import {
@@ -19,13 +20,15 @@ const position = (s) =>
       : 'hors des deux premiers'
     : rank(s.rank);
 
-export function buildSignalFeed(data) {
+const percentage = (x) => x.value.toLocaleString('en-GB') + '%';
+/** @param {(url:string)=>string} [englishLink] */
+export function buildSignalFeed(data, englishLink) {
   const rows = new Map(data.rows.map((row) => [row.id, row]));
   const names = new Map(data.people.map((p) => [p.id, p.name]));
   const events = [];
   // A content identifier survives a rebuild. A corrected observation replaces
   // the old signal and is visible in a subsequent agent diff, even if backdated.
-  function emit(kind, people, evidence, headline, detail, link) {
+  function emit(kind, people, evidence, headline, detail, link, translated) {
     const unique = [...new Set(evidence)];
     const date = unique
       .map((r) => r.published)
@@ -41,7 +44,10 @@ export function buildSignalFeed(data) {
       rows: unique.map((r) => r.id),
     };
     const id = fingerprint([event, unique.map((r) => r.stamp)]);
-    events.push({ id, ...event });
+    // The public ID is based on the canonical record in both languages.
+    if (englishLink)
+      events.push({ id, ...event, ...translated, link: englishLink(link) });
+    else events.push({ id, ...event });
   }
   const waves = comparableWaves(data);
   for (const w of waves) {
@@ -77,6 +83,16 @@ export function buildSignalFeed(data) {
       names.get(id) + ' · ' + label,
       b.institute + ' · ' + score(left) + ' → ' + score(right),
       w.url,
+      {
+        headline:
+          names.get(id) +
+          ' · ' +
+          (kind === 'variation'
+            ? englishChange(delta)
+            : englishRank(left) + ' → ' + englishRank(right)),
+        detail:
+          b.institute + ' · ' + percentage(left) + ' → ' + percentage(right),
+      },
     );
   }
 
@@ -137,6 +153,20 @@ export function buildSignalFeed(data) {
           ? ' comparaison documentée'
           : ' comparaisons documentées'),
       pair.url,
+      {
+        headline:
+          names.get(id) +
+          ' · ' +
+          alternatives.map(englishRank).join(' or ') +
+          ', depending on the candidate list',
+        detail:
+          a.institute +
+          ' · ' +
+          items.length +
+          (items.length === 1
+            ? ' documented comparison'
+            : ' documented comparisons'),
+      },
     );
   }
   const duels = new Set();
@@ -153,6 +183,11 @@ export function buildSignalFeed(data) {
       ids.map((id) => names.get(id)).join(' face à '),
       row.institute + ' · premier duel retrouvé dans le corpus',
       row.url,
+      {
+        headline: ids.map((id) => names.get(id)).join(' vs '),
+        detail:
+          row.institute + ' · First time this matchup appears in our records',
+      },
     );
   }
 
@@ -177,6 +212,18 @@ export function buildSignalFeed(data) {
           ' instituts',
         'Même liste testée, évolutions mesurées séparément.',
         series.items[0].url,
+        {
+          headline:
+            names.get(series.id) +
+            ' · ' +
+            series.institutes +
+            (series.direction > 0
+              ? ' pollsters report a rise'
+              : ' pollsters report a fall') +
+            ' in support',
+          detail:
+            'Each pollster measured the change separately using the same candidate list.',
+        },
       );
     }
   }
@@ -193,7 +240,7 @@ export function buildSignalFeed(data) {
     version: 1,
     sourceCommit: data.sourceCommit,
     asOf: data.asOf,
-    kinds: types,
+    kinds: englishLink ? englishTypes : types,
     signals: events,
   };
 }

@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import RadarSignals from '../../components/RadarSignals.astro';
 import RadarSearch from '../../components/RadarSearch.astro';
 import Icon from '../../components/Icon.astro';
 import '../../styles/radar.css';
@@ -62,14 +63,14 @@ const paths = [
   {
     href: '/en/polls/',
     icon: 'historique',
-    label: 'Polling surveys',
+    label: 'Poll archive',
     detail: 'All surveys, scenarios and official notices',
   },
   {
     href: '#method',
     icon: 'source',
     label: 'Method',
-    detail: 'Fieldwork, original notices and survey archive',
+    detail: 'Fieldwork dates, official notices and survey records',
   },
 ];
 ---
@@ -77,7 +78,7 @@ const paths = [
 <Base
   language="en"
   title="French presidential polling Radar"
-  description="Read first-round voting scenarios and run-off matchups for France’s 2027 presidential election, with the original official notices."
+  description="Explore first-round scenarios and run-off matchups in the polls for France’s 2027 presidential election. Read the official notices filed by pollsters."
   mainClass="radar en-shell"
 >
   <header class="radar-intro">
@@ -86,23 +87,24 @@ const paths = [
       Through <time datetime={asOf}>{englishDate(asOf)}</time>
     </p>
     <p class="radar-intro-description">
-      French presidential polls and their original notices.
+      French presidential polls and the official notices filed by pollsters.
     </p>
     <RadarSearch home language="en" />
-    <nav class="radar-paths" aria-label="Explore the polling Radar">
-      {paths.map(({ href, icon, label, detail }) => (
-        <a href={href}>
-          <span class="radar-path-icon" aria-hidden="true">
-            <Icon name={icon} />
-          </span>
-          <span>
-            <strong>{label}</strong>
-            <small>{detail}</small>
-          </span>
-        </a>
-      ))}
-    </nav>
   </header>
+  <RadarSignals language="en" />
+  <nav class="radar-paths" aria-label="Explore the polling Radar">
+    {paths.map(({ href, icon, label, detail }) => (
+      <a href={href}>
+        <span class="radar-path-icon" aria-hidden="true">
+          <Icon name={icon} />
+        </span>
+        <span>
+          <strong>{label}</strong>
+          <small>{detail}</small>
+        </span>
+      </a>
+    ))}
+  </nav>
 
   <div class="en-columns en-radar-columns">
     <section class="en-panel en-stack" id="first-round">
@@ -195,13 +197,13 @@ const paths = [
       the first publication date where it could be verified.
     </p>
     <p>
-      Comparisons over time require comparable candidate lists, election rounds,
-      questions, populations, respondent bases and survey modes. Within a
-      survey, the Radar also shows how published scores differ across candidate
-      lists. Scores below a reporting threshold, missing figures and untested
-      candidates are unavailable for calculation. Polls describe voting
-      intentions during fieldwork. Individual changes of mind and election
-      outcomes are outside their scope.
+      To compare polls over time, we check that the candidate lists, election
+      rounds, questions, populations, groups of respondents and survey methods
+      are comparable. Within a survey, the Radar also shows how published scores
+      differ across candidate lists. Scores below a reporting threshold, missing
+      figures and untested candidates are unavailable for calculation. Polls
+      describe voting intentions during fieldwork. They cannot tell us whether
+      individual voters changed their minds or who will win the election.
     </p>
     <p>
       The featured first-round pair is the one with the largest sum of absolute
@@ -241,7 +243,16 @@ const paths = [
         </dl>
       </details>
     )}
+    <p>
+      The top-two table groups scenarios by survey and uses the last day of
+      fieldwork. The signal log uses the publication date. A tie that leaves
+      second place unresolved is marked as inconclusive.{' '}
+      <a href="/en/radar/signals/#method">How we identify and date signals</a>
+    </p>
     <nav class="en-chips" aria-label="Reuse Radar data">
+      <a class="en-action" href="/en/radar/signals/data.json">
+        Signal log (JSON)
+      </a>
       <a class="en-action" href="/en/radar/editions/">
         Earlier editions
       </a>

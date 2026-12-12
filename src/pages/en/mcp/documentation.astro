@@ -217,19 +217,16 @@ const steps = [
           stateless query with no access to browser preferences.
         </li>
         <li>
-          For the{' '}
-          <a href="/radar/signaux/#vue=journal" hreflang="fr">
-            signal log
-          </a>{' '}
-          (MCP 1.10), call <code>radar_watch</code> with{' '}
-          <code>mode: "signaux"</code>, <code>depuis: "2026-12-01"</code> and
-          optionally <code>candidat</code>. Save <code>resume.repere</code> from
-          the last page. On the next poll, send this <code>repere</code> with
-          the same mode and candidate, without pinning the previous revision.
-          The response includes new signals and withdrawn IDs. Corrections
-          withdraw the old version and add its replacement. The{' '}
-          <a href="/api/radar/signaux.json">JSON log</a> references the{' '}
-          <a href="/api/radar/explorer.json">source rows</a>.
+          For the <a href="/en/radar/signals/#vue=journal">signal log</a> (MCP
+          1.10), call <code>radar_watch</code> with <code>mode: "signaux"</code>
+          , <code>depuis: "2026-12-01"</code> and optionally{' '}
+          <code>candidat</code>. Save <code>resume.repere</code> from the last
+          page. On the next poll, send this <code>repere</code> with the same
+          mode and candidate, without pinning the previous revision. The
+          response includes new signals and withdrawn IDs. Corrections withdraw
+          the old version and add its replacement. The{' '}
+          <a href="/en/radar/signals/data.json">JSON log</a> references the{' '}
+          <a href="/en/radar/explorer/data.json">source rows</a>.
         </li>
       </ul>
       <p>

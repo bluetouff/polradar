@@ -165,5 +165,95 @@ test('Sans JavaScript la lecture des résultats et les liens de preuves restent 
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(
     320,
   );
+  await page.goto('/en/radar/');
+  await expect(page.locator('#radar-question')).toBeHidden();
+  await page.locator('[data-rb-days="30"]').click();
+  await expect(page.locator('#rs-static h2')).toHaveCount(2);
+  await expect(page.locator('#rs-static th a').first()).toHaveAttribute(
+    'href',
+    /^\/en\/polls\//,
+  );
   await page.close();
+});
+
+test('English signals share the same observations and support keyboard navigation in all six views', async ({
+  page,
+  request,
+}) => {
+  type Signal = {
+    id: string;
+    date: string;
+    kind: string;
+    people: string[];
+    rows: string[];
+    headline: string;
+    detail: string;
+    link: string;
+  };
+  const load = async (
+    path: string,
+  ): Promise<{ sourceCommit: string; asOf: string; signals: Signal[] }> => {
+    const response = await request.get(path);
+    expect(response.ok()).toBe(true);
+    return response.json();
+  };
+  const fr = await load('/api/radar/signaux.json');
+  const en = await load('/en/radar/signals/data.json');
+  const evidence = ({ id, date, kind, people, rows }: Signal) => ({
+    id,
+    date,
+    kind,
+    people,
+    rows,
+  });
+  expect(en.sourceCommit).toBe(fr.sourceCommit);
+  expect(en.asOf).toBe(fr.asOf);
+  expect(en.signals.map(evidence)).toEqual(fr.signals.map(evidence));
+  expect(
+    en.signals.every(
+      (e, i) =>
+        e.link.startsWith('/en/') &&
+        e.headline !== fr.signals[i].headline &&
+        e.detail !== fr.signals[i].detail,
+    ),
+  ).toBe(true);
+  await page.setViewportSize({ width: 320, height: 780 });
+  await page.goto('/en/radar/');
+  await expect(page.locator('.rb-table tbody a.rb-cell').first()).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(
+    320,
+  );
+  await page.locator('.rb-table td a').first().press('Enter');
+  const panel = page.locator('.rs-inspector');
+  await expect(panel).toBeFocused();
+  await expect(
+    panel.getByRole('link', { name: 'View rankings' }),
+  ).toHaveAttribute('href', /^\/en\/radar\/explorer\//);
+  await expect(
+    panel.getByRole('link', { name: 'Poll details' }).first(),
+  ).toHaveAttribute('href', /^\/en\/polls\//);
+  await panel.getByRole('button', { name: 'Close' }).press('Enter');
+  await expect(page.locator('.rs-map button').first()).toBeFocused();
+  const first = en.signals[0];
+  await page.goto('/en/radar/signals/#vue=journal&signal=' + first.id);
+  const content = page.locator('#rs-content');
+  await expect(content.locator('.rs-entry h3')).toHaveText(first.headline);
+  await expect(content.locator('summary')).toHaveText('Results and sources');
+  for (const view of [
+    'carte',
+    'journal',
+    'basculements',
+    'conditions',
+    'instituts',
+    'couverture',
+  ]) {
+    const tab = page.locator('[data-rs-tab="' + view + '"]');
+    await tab.press('Enter');
+    await expect(tab).toHaveAttribute('aria-current', 'page');
+    await expect(tab).toBeFocused();
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBe(320);
+  }
+  await expect(content).toContainText('run-off');
 });

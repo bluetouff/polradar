@@ -31,7 +31,9 @@ const t = (fr: string, english: string) => (en ? english : fr);
       required
       placeholder={
         en
-          ? 'Attal without Philippe?'
+          ? home
+            ? 'Attal vs Le Pen?'
+            : 'Attal without Philippe?'
           : home
             ? 'Attal sans Philippe ?'
             : 'Ex. Attal sans Philippe'
@@ -125,6 +127,8 @@ const t = (fr: string, english: string) => (en ? english : fr);
     outline: 0;
   }
   button {
+    flex: none;
+    white-space: nowrap;
     color: white;
     background: #1a615b;
     border: none;

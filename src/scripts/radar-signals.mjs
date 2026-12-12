@@ -2,8 +2,8 @@ import { el, anchor, publicData } from './ui';
 import { scoreOf, combined } from '../lib/radar/exploration.mjs';
 import {
   windows,
-  types,
-  symbols,
+  types as frTypes,
+  symbols as frSymbols,
   periodStart,
   dateLabel,
   cellText,
@@ -16,12 +16,23 @@ import {
   sign,
 } from '../lib/radar/signal-model.mjs';
 
+import {
+  englishTypes,
+  englishSymbols,
+  englishRank,
+  englishChange,
+} from '../lib/radar/signal-english.mjs';
+const en = document.documentElement.lang === 'en';
+const t = (fr, english) => (en ? english : fr);
+const locale = t('fr-FR', 'en-GB');
+const types = en ? englishTypes : frTypes;
+const symbols = en ? englishSymbols : frSymbols;
 const root = document.querySelector('#radar-signals');
 const get = (id) => document.getElementById('rs-' + id);
 const output = get('content'),
   filters = get('filters'),
   message = get('alert');
-const dates = new Intl.DateTimeFormat('fr-FR', {
+const dates = new Intl.DateTimeFormat(locale, {
   day: 'numeric',
   month: 'short',
   year: 'numeric',
@@ -30,19 +41,22 @@ const dates = new Intl.DateTimeFormat('fr-FR', {
 const day = (d) => dates.format(new Date(d + 'T12:00:00Z'));
 const pct = (x) =>
   x.value != null
-    ? x.value.toLocaleString('fr-FR') + ' %'
+    ? x.value.toLocaleString(locale) + t(' %', '%')
     : x.below != null
-      ? '< ' + x.below + ' %'
-      : 'score non publié';
+      ? '< ' + x.below.toLocaleString(locale) + t(' %', '%')
+      : t('score non publié', 'not reported');
 const rank = (s) =>
-  s.rank === 1
-    ? '1er'
-    : s.rank
-      ? s.rank + 'e'
-      : s.topTwo === false
-        ? 'hors des deux premiers'
-        : 'rang indéterminé';
-const plural = (n, one, many = one + 's') => n + ' ' + (n > 1 ? many : one);
+  en
+    ? englishRank(s)
+    : s.rank === 1
+      ? '1er'
+      : s.rank
+        ? s.rank + 'e'
+        : s.topTwo === false
+          ? 'hors des deux premiers'
+          : 'rang indéterminé';
+const plural = (n, one, many = one + 's') =>
+  n + ' ' + ((en ? n !== 1 : n > 1) ? many : one);
 const block = (tag, cls, ...nodes) => {
   const box = el(tag, undefined, cls);
   box.append(...nodes);
@@ -72,7 +86,11 @@ function appendList(parent, items, render, step = 10) {
     if (i < items.length) {
       const b = el(
         'button',
-        'Voir la suite (' + i + ' sur ' + items.length + ')',
+        t('Voir la suite (', 'Show more (') +
+          i +
+          t(' sur ', ' out of ') +
+          items.length +
+          ')',
         'rs-load',
       );
       b.type = 'button';
@@ -155,8 +173,8 @@ function mount(data, feed) {
   const candidate = (all = true) =>
     pick(
       'candidat',
-      'Candidature',
-      all ? [['', 'Toutes'], ...options] : options,
+      t('Candidature', 'Candidate'),
+      all ? [['', t('Toutes', 'All candidates')], ...options] : options,
       state.candidat,
     );
   const view = (label, vue, opts = {}) =>
@@ -184,10 +202,16 @@ function mount(data, feed) {
     if (row.round === 'premier' && score && score.topTwo === null) {
       const reason =
         score.rank === 2
-          ? 'Égalité à la deuxième place.'
+          ? t('Égalité à la deuxième place.', 'Tie for second place.')
           : score.value === null
-            ? 'Aucun score exact publié pour ce nom.'
-            : 'Un score manquant ou borné empêche de trancher.';
+            ? t(
+                'Aucun score exact publié pour ce nom.',
+                'No exact figure was published for this candidate.',
+              )
+            : t(
+                'Un score manquant ou borné empêche de trancher.',
+                'We can’t determine the rank because a figure is missing or only a limit was published.',
+              );
       li.append(el('span', reason));
     }
     if (!score && row.round === 'second')
@@ -196,24 +220,24 @@ function mount(data, feed) {
       );
     const base =
       row.sample == null
-        ? 'base utile inconnue'
-        : plural(row.sample, 'répondant');
+        ? t('base utile inconnue', 'sample size for this question unavailable')
+        : plural(row.sample, t('répondant', 'respondent'));
     li.append(
       el(
         'small',
-        'Terrain du ' +
+        t('Terrain du ', 'Fieldwork from ') +
           day(row.start) +
-          ' au ' +
+          t(' au ', ' to ') +
           day(row.end) +
-          ' · publié le ' +
+          t(' · publié le ', ' · published on ') +
           day(row.published) +
           ' · ' +
           base,
       ),
       links(
-        anchor('Tableau source', row.source),
-        anchor('Notice', row.notice),
-        anchor('Fiche du sondage', row.url),
+        anchor(t('Tableau source', 'Original results table'), row.source),
+        anchor(t('Notice', 'Official notice'), row.notice),
+        anchor(t('Fiche du sondage', 'Poll details'), row.url),
       ),
     );
     return li;
@@ -223,9 +247,9 @@ function mount(data, feed) {
   function displayMap(selected) {
     pick(
       'base',
-      'Date retenue',
+      t('Date retenue', 'Group by'),
       [
-        ['end', 'Fin de terrain'],
+        ['end', t('Fin de terrain', 'End of fieldwork')],
         ['published', 'Publication'],
       ],
       state.base,
@@ -236,17 +260,27 @@ function mount(data, feed) {
       (l) => !state.candidat || state.candidat === l.id,
     );
     header(
-      'Carte des qualifications',
-      plural(surveys.length, 'enquête') +
+      t('Carte des qualifications', 'Top-two finishes by survey'),
+      plural(surveys.length, t('enquête', 'survey')) +
         ' · ' +
         plural(
           surveys.reduce((s, r) => s + r.rows.length, 0),
-          'liste',
+          t('liste', 'list'),
         ) +
-        ' au premier tour. Chaque case compte les présences dans les deux premiers sur les listes qui testent le nom.',
+        t(
+          ' au premier tour. Chaque case compte les présences dans les deux premiers sur les listes qui testent le nom.',
+          ' in the first round. Each cell shows how often a candidate placed in the top two across the lists that included them.',
+        ),
     );
     if (!shown.length) {
-      output.append(text('Aucune candidature testée pour ces critères.'));
+      output.append(
+        text(
+          t(
+            'Aucune candidature testée pour ces critères.',
+            'No candidate matches these filters.',
+          ),
+        ),
+      );
       return;
     }
     if (state.candidat) {
@@ -254,11 +288,14 @@ function mount(data, feed) {
       output.append(
         text(
           l.name +
-            ' figure parmi les deux premiers sur au moins une liste dans ' +
+            t(
+              ' figure parmi les deux premiers sur au moins une liste dans ',
+              ' placed in the top two on at least one list in ',
+            ) +
             l.qualified +
-            ' des ' +
-            plural(l.tests, 'enquête') +
-            ' qui testent ce nom.',
+            t(' des ', ' of the ') +
+            plural(l.tests, t('enquête', 'survey')) +
+            t(' qui testent ce nom.', ' that included this candidate.'),
         ),
       );
     }
@@ -274,14 +311,19 @@ function mount(data, feed) {
     box.setAttribute('role', 'region');
     box.setAttribute(
       'aria-label',
-      'Matrice des enquêtes, défilement horizontal',
+      t(
+        'Matrice des enquêtes, défilement horizontal',
+        'Survey table, scroll horizontally',
+      ),
     );
     const table = el('table', undefined, 'rs-map');
     table.createCaption().className = 'rb-sr';
-    table.caption.textContent =
-      'Nombre de listes dans les deux premiers par candidature et par enquête';
+    table.caption.textContent = t(
+      'Nombre de listes dans les deux premiers par candidature et par enquête',
+      'Top-two finishes by candidate and survey',
+    );
     const head = table.createTHead().insertRow();
-    head.append(el('th', 'Candidature'));
+    head.append(el('th', t('Candidature', 'Candidate')));
     for (const s of surveys) {
       const th = el('th');
       th.scope = 'col';
@@ -298,7 +340,7 @@ function mount(data, feed) {
       for (const node of table.querySelectorAll('[aria-pressed=true]'))
         node.setAttribute('aria-pressed', 'false');
       button.setAttribute('aria-pressed', 'true');
-      const close = el('button', 'Fermer');
+      const close = el('button', t('Fermer', 'Close'));
       close.type = 'button';
       close.onclick = () => {
         inspector.hidden = true;
@@ -307,7 +349,7 @@ function mount(data, feed) {
         history.replaceState(null, '', url({ ...state, enquete: '' }));
       };
       const detailLink = anchor(
-        'Lien de cette case',
+        t('Lien de cette case', 'Link to this cell'),
         url({ ...state, enquete: s.id, candidat: l.id }),
       );
       history.replaceState(null, '', detailLink.getAttribute('href'));
@@ -315,13 +357,13 @@ function mount(data, feed) {
         links(el('h3', l.name + ' · ' + s.institute), close),
         text(
           c.yes +
-            ' dans les deux premiers, ' +
+            t(' dans les deux premiers, ', ' in the top two, ') +
             c.no +
-            ' hors des deux premiers, ' +
+            t(' hors des deux premiers, ', ' outside the top two, ') +
             c.unresolved +
             (c.unresolved > 1
-              ? ' classements indéterminés.'
-              : ' classement indéterminé.'),
+              ? t(' classements indéterminés.', ' inconclusive.')
+              : t(' classement indéterminé.', ' inconclusive.')),
         ),
         proofs(
           s.rows.filter((r) => scoreOf(r, l.id)),
@@ -329,10 +371,17 @@ function mount(data, feed) {
         ),
         links(
           detailLink,
-          view('Comparer les candidatures', 'conditions', { candidat: l.id }),
+          view(
+            t('Comparer les candidatures', 'Compare candidate lists'),
+            'conditions',
+            { candidat: l.id },
+          ),
           anchor(
-            'Son classement',
-            '/radar/explorer/#vue=classement&candidat=' + l.id,
+            t('Son classement', 'View rankings'),
+            t(
+              '/radar/explorer/#vue=classement&candidat=',
+              '/en/radar/explorer/#vue=classement&candidat=',
+            ) + l.id,
           ),
         ),
       );
@@ -353,7 +402,7 @@ function mount(data, feed) {
           td = tr.insertCell();
         if (!c.total) {
           td.append(el('span', '·', 'rb-cell rb-absent'));
-          td.setAttribute('aria-label', 'Non testé');
+          td.setAttribute('aria-label', t('Non testé', 'Not tested'));
           continue;
         }
         const b = el('button', cellText(c), 'rb-cell rb-' + c.status);
@@ -365,8 +414,8 @@ function mount(data, feed) {
             s.institute,
             day(s[state.base]),
             symbols[c.status],
-            c.yes + ' sur ' + c.total,
-            c.unresolved + ' indécis',
+            c.yes + t(' sur ', ' out of ') + c.total,
+            c.unresolved + t(' indécis', ' inconclusive'),
           ].join(' · '),
         );
         b.setAttribute('aria-pressed', 'false');
@@ -380,13 +429,21 @@ function mount(data, feed) {
     output.append(
       box,
       text(
-        'Ouvrez une case pour les scores et les sources. Un astérisque indique au moins une liste indécise parmi des résultats déjà contrastés.',
+        t(
+          'Ouvrez une case pour les scores et les sources. Un astérisque indique au moins une liste indécise parmi des résultats déjà contrastés.',
+          'Select a cell for results and sources. An asterisk means at least one scenario is inconclusive and the remaining scenarios show different outcomes.',
+        ),
       ),
       inspector,
     );
     if (target) target();
     else if (state.enquete)
-      alert('Cette case ne figure pas dans la période sélectionnée.');
+      alert(
+        t(
+          'Cette case ne figure pas dans la période sélectionnée.',
+          'This cell falls outside the selected period.',
+        ),
+      );
   }
   function journal(flipOnly) {
     candidate();
@@ -396,7 +453,7 @@ function mount(data, feed) {
     pick(
       'type',
       'Signal',
-      [['', 'Tous'], ...relevant.map((k) => [k, types[k]])],
+      [['', t('Tous', 'All signals')], ...relevant.map((k) => [k, types[k]])],
       state.type,
     );
     const dayStart = periodStart(asOf, state.jours);
@@ -409,15 +466,20 @@ function mount(data, feed) {
     );
     const target = entries.get(state.signal);
     header(
-      flipOnly ? 'Basculements entre vagues' : 'Journal des signaux',
-      plural(events.length, 'signal', 'signaux') +
-        ' du ' +
+      flipOnly
+        ? t('Basculements entre vagues', 'Rank changes between polls')
+        : t('Journal des signaux', 'Signal log'),
+      plural(events.length, 'signal', t('signaux', 'signals')) +
+        t(' du ', ' from ') +
         day(dayStart) +
-        ' au ' +
+        t(' au ', ' to ') +
         day(asOf) +
-        ' par date de publication.' +
+        t(' par date de publication.', ' by publication date.') +
         (flipOnly
-          ? ' Seules les vagues comparables d’un même institut sont rapprochées.'
+          ? t(
+              ' Seules les vagues comparables d’un même institut sont rapprochées.',
+              ' We compare only equivalent polls by the same pollster.',
+            )
           : ''),
     );
     function article(e) {
@@ -430,7 +492,7 @@ function mount(data, feed) {
       const details = block(
         'details',
         '',
-        el('summary', 'Scores et sources'),
+        el('summary', t('Scores et sources', 'Results and sources')),
         proofs(
           e.rows.map((id) => rows.get(id)),
           e.people.length === 1 ? e.people[0] : '',
@@ -440,38 +502,60 @@ function mount(data, feed) {
       const nav = links(
         anchor(
           e.kind === 'liste'
-            ? 'Comparer les listes'
+            ? t('Comparer les listes', 'Compare candidate lists')
             : e.kind === 'duel'
-              ? 'Voir le duel'
-              : 'Lire la série',
+              ? t('Voir le duel', 'View matchup')
+              : t('Lire la série', 'View polling history'),
           e.link,
         ),
-        view('Lien du signal', 'journal', { signal: e.id }),
+        view(t('Lien du signal', 'Link to this signal'), 'journal', {
+          signal: e.id,
+        }),
       );
       if (e.kind === 'liste')
         nav.append(
-          view('Toutes ses comparaisons', 'conditions', {
-            candidat: e.people[0],
-          }),
+          view(
+            t('Toutes ses comparaisons', 'All comparisons for this candidate'),
+            'conditions',
+            {
+              candidat: e.people[0],
+            },
+          ),
         );
       item.append(details, nav);
       return item;
     }
     if (target) {
       if (target.date < dayStart)
-        output.append(text('Ce signal est antérieur à la période affichée.'));
-      output.append(article(target), view('Retour au journal', 'journal'));
+        output.append(
+          text(
+            t(
+              'Ce signal est antérieur à la période affichée.',
+              'This signal predates the period shown.',
+            ),
+          ),
+        );
+      output.append(
+        article(target),
+        view(t('Retour au journal', 'Back to the signal log'), 'journal'),
+      );
       return;
     }
     if (!events.length) {
       output.append(
         text(
-          'Aucun signal de ce type sur la période. Les jours sans publication comparable restent vides.',
+          t(
+            'Aucun signal de ce type sur la période. Les jours sans publication comparable restent vides.',
+            'No signals of this kind in the selected period. Days without comparable results are left blank.',
+          ),
         ),
       );
       if (state.jours < 90)
         output.append(
-          anchor('Étendre à 90 jours', url({ ...state, jours: 90 })),
+          anchor(
+            t('Étendre à 90 jours', 'Show the past 90 days'),
+            url({ ...state, jours: 90 }),
+          ),
         );
     }
     appendList(output, events, article, perPage);
@@ -494,20 +578,30 @@ function mount(data, feed) {
     const qualified = first.filter((r) => scoreOf(r, id).topTwo === true);
     const count = pairs.filter((w) => w.switches).length;
     header(
-      name(id) + ' selon les candidatures',
-      plural(count, 'bascule') +
-        ' sur ' +
+      name(id) + t(' selon les candidatures', ' across candidate lists'),
+      plural(
+        count,
+        t('bascule', 'change in top-two status'),
+        t('bascules', 'changes in top-two status'),
+      ) +
+        t(' sur ', ' out of ') +
         plural(
           pairs.length,
-          'comparaison documentée',
-          'comparaisons documentées',
+          t('comparaison documentée', 'documented comparison'),
+          t('comparaisons documentées', 'documented comparisons'),
         ) +
-        '. Deux listes testées dans la même enquête ne prouvent aucun transfert de voix.',
+        t(
+          '. Deux listes testées dans la même enquête ne prouvent aucun transfert de voix.',
+          '. Comparing lists within a single survey cannot tell us whether individual voters switched candidates.',
+        ),
     );
     if (!first.length) {
       output.append(
         text(
-          'Cette candidature n’a pas été testée au premier tour sur la période.',
+          t(
+            'Cette candidature n’a pas été testée au premier tour sur la période.',
+            'This candidate did not appear in first-round polling during this period.',
+          ),
         ),
       );
       return;
@@ -517,11 +611,11 @@ function mount(data, feed) {
       'rs-all',
       el(
         'summary',
-        'Dans les deux premiers sur ' +
+        t('Dans les deux premiers sur ', 'In the top two on ') +
           qualified.length +
-          ' des ' +
-          plural(first.length, 'liste') +
-          ' qui testent ce nom',
+          t(' des ', ' of the ') +
+          plural(first.length, t('liste', 'list')) +
+          t(' qui testent ce nom', ' that included this candidate'),
       ),
     );
     if (qualified.length)
@@ -529,14 +623,20 @@ function mount(data, feed) {
     else
       status.append(
         text(
-          'Aucune présence établie aux deux premières places. Une liste indéterminée ne compte pas comme un échec.',
+          t(
+            'Aucune présence établie aux deux premières places. Une liste indéterminée ne compte pas comme un échec.',
+            'No confirmed top-two finishes. An inconclusive result does not count as a finish outside the top two.',
+          ),
         ),
       );
     output.append(status);
     if (!pairs.length)
       output.append(
         text(
-          'Aucune paire de listes documentée ne permet de trancher les deux classements.',
+          t(
+            'Aucune paire de listes documentée ne permet de trancher les deux classements.',
+            'No pair of lists establishes the candidate’s top-two status in both scenarios.',
+          ),
         ),
       );
     appendList(
@@ -545,28 +645,30 @@ function mount(data, feed) {
       ({ a, b, pair, left, right, switches }) => {
         const change =
           pair.kind === 'multiple'
-            ? 'Plusieurs changements'
+            ? t('Plusieurs changements', 'Multiple changes')
             : pair.kind === 'substitution'
-              ? 'Substitution'
+              ? t('Substitution', 'One candidate replaced')
               : pair.removed.length
-                ? 'Retrait'
-                : 'Ajout';
+                ? t('Retrait', 'Candidate removed')
+                : t('Ajout', 'Candidate added');
         const diff = [
           pair.removed.length
-            ? 'Sans ' + pair.removed.map(name).join(', ')
+            ? t('Sans ', 'Without ') + pair.removed.map(name).join(', ')
             : '',
-          pair.added.length ? 'Avec ' + pair.added.map(name).join(', ') : '',
+          pair.added.length
+            ? t('Avec ', 'With ') + pair.added.map(name).join(', ')
+            : '',
         ]
           .filter(Boolean)
           .join(' · ');
         const title =
-          'Liste ' +
+          t('Liste ', 'List ') +
           pair.aNumber +
           ' · ' +
           rank(left) +
           ' (' +
           pct(left) +
-          ')  /  Liste ' +
+          t(')  /  Liste ', ')  /  List ') +
           pair.bNumber +
           ' · ' +
           rank(right) +
@@ -582,15 +684,17 @@ function mount(data, feed) {
               ' · ' +
               day(a.published) +
               ' · ' +
-              (switches ? 'Bascule' : 'Position maintenue'),
+              (switches
+                ? t('Bascule', 'Top-two status changed')
+                : t('Position maintenue', 'Top-two status unchanged')),
             'rs-tag',
           ),
           el('h3', title),
           text(
             change +
-              ' entre les listes ' +
+              t(' entre les listes ', ' between lists ') +
               pair.aNumber +
-              ' et ' +
+              t(' et ', ' and ') +
               pair.bNumber +
               '. ' +
               diff +
@@ -599,10 +703,15 @@ function mount(data, feed) {
           block(
             'details',
             '',
-            el('summary', 'Scores et sources'),
+            el('summary', t('Scores et sources', 'Results and sources')),
             proofs([a, b], id),
           ),
-          links(anchor('Comparer les deux listes', pair.url)),
+          links(
+            anchor(
+              t('Comparer les deux listes', 'Compare both lists'),
+              pair.url,
+            ),
+          ),
         );
       },
       perPage,
@@ -615,18 +724,27 @@ function mount(data, feed) {
     );
     const n = all.filter((v) => v.matched).length;
     header(
-      'Convergences entre instituts',
-      (n ? plural(n, 'convergence') : 'Aucune convergence') +
-        ' pour ' +
-        plural(all.length, 'candidature') +
-        ' suivie' +
-        (all.length > 1 ? 's' : '') +
-        ' par au moins deux instituts. Chaque institut compte une fois, même si plusieurs listes sont testées.',
+      t('Convergences entre instituts', 'Where pollsters agree'),
+      en
+        ? 'Pollsters report matching trends for ' +
+            n +
+            ' out of ' +
+            plural(all.length, 'candidate') +
+            ' tracked by at least two pollsters. Each pollster counts once, even when it tests several lists.'
+        : (n ? plural(n, 'convergence') : 'Aucune convergence') +
+            ' pour ' +
+            plural(all.length, 'candidature') +
+            ' suivie' +
+            (all.length > 1 ? 's' : '') +
+            ' par au moins deux instituts. Chaque institut compte une fois, même si plusieurs listes sont testées.',
     );
     if (!all.length)
       output.append(
         text(
-          'Il manque des vagues comparables pour rapprocher les évolutions sur cette période.',
+          t(
+            'Il manque des vagues comparables pour rapprocher les évolutions sur cette période.',
+            'There are too few comparable polls to assess changes over this period.',
+          ),
         ),
       );
     appendList(
@@ -634,25 +752,29 @@ function mount(data, feed) {
       all,
       (v) => {
         const title = v.matched
-          ? 'Convergence'
+          ? t('Convergence', 'Matching trend')
           : v.direction
-            ? 'Même direction'
+            ? t('Même direction', 'Same direction')
             : v.direction === 0
-              ? 'Scores inchangés'
-              : 'Évolutions différentes';
+              ? t('Scores inchangés', 'No change in support')
+              : t('Évolutions différentes', 'Mixed trends');
         const item = block(
           'article',
           'rs-entry',
           el(
             'span',
-            title + ' · ' + plural(v.institutes, 'institut'),
+            title + ' · ' + plural(v.institutes, t('institut', 'pollster')),
             'rs-tag',
           ),
           el('h3', name(v.id)),
           text(
             [
-              v.same ? 'Même liste' : 'Listes différentes',
-              v.aligned ? 'dates proches' : 'dates trop éloignées',
+              v.same
+                ? t('Même liste', 'Same candidate list')
+                : t('Listes différentes', 'Different candidate lists'),
+              v.aligned
+                ? t('dates proches', 'fieldwork dates within 14 days')
+                : t('dates trop éloignées', 'fieldwork dates too far apart'),
             ].join(' · '),
           ),
         );
@@ -664,14 +786,14 @@ function mount(data, feed) {
             ' → ' +
             dateLabel(w.b.end) +
             ' · ' +
-            sign(w.delta);
+            (en ? englishChange(w.delta) : sign(w.delta));
           item.append(
             block(
               'details',
               '',
               el('summary', label),
               proofs([w.a, w.b], w.id),
-              anchor('Lire la série', w.url),
+              anchor(t('Lire la série', 'View polling history'), w.url),
             ),
           );
         }
@@ -692,16 +814,31 @@ function mount(data, feed) {
       (ids) => !state.candidat || ids.includes(state.candidat),
     );
     header(
-      'Angles morts du premier tour',
-      plural(surveyCount, 'enquête') +
-        ' sur la période. Chaque enquête compte une fois pour chaque personne, même si elle teste plusieurs listes.',
+      t('Angles morts du premier tour', 'Gaps in first-round polling'),
+      plural(surveyCount, t('enquête', 'survey')) +
+        t(
+          ' sur la période. Chaque enquête compte une fois pour chaque personne, même si elle teste plusieurs listes.',
+          ' in this period. We count each survey once per candidate, even when it tests several lists.',
+        ),
     );
     if (!surveyCount) {
-      output.append(text('Aucune enquête de premier tour pour ces dates.'));
+      output.append(
+        text(
+          t(
+            'Aucune enquête de premier tour pour ces dates.',
+            'No first-round polls for these dates.',
+          ),
+        ),
+      );
       return;
     }
     output.append(
-      el('h3', 'Testés dans une seule enquête (' + rare.length + ')'),
+      el(
+        'h3',
+        t('Testés dans une seule enquête (', 'Tested in only one survey (') +
+          rare.length +
+          ')',
+      ),
     );
     for (const p of rare)
       output.append(
@@ -716,29 +853,59 @@ function mount(data, feed) {
       output.append(
         text(
           available[0].name +
-            ' apparaît dans ' +
-            plural(available[0].count, 'enquête') +
+            t(' apparaît dans ', ' appears in ') +
+            plural(available[0].count, t('enquête', 'survey')) +
             '.',
         ),
       );
     output.append(
-      el('h3', 'Absents sur la période (' + missing.length + ')'),
-      text('Noms déjà testés au premier tour dans le corpus.'),
+      el(
+        'h3',
+        t('Absents sur la période (', 'Not tested in this period (') +
+          missing.length +
+          ')',
+      ),
+      text(
+        t(
+          'Noms déjà testés au premier tour dans le corpus.',
+          'These candidates appear in other first-round polls in our records.',
+        ),
+      ),
     );
     if (missing.length)
       output.append(
         links(
           ...missing.map((p) =>
-            anchor(p.name, '/radar/explorer/#vue=classement&candidat=' + p.id),
+            anchor(
+              p.name,
+              t(
+                '/radar/explorer/#vue=classement&candidat=',
+                '/en/radar/explorer/#vue=classement&candidat=',
+              ) + p.id,
+            ),
           ),
         ),
       );
     output.append(
-      el('h3', 'Duels jamais recensés (' + duels.length + ')'),
+      el(
+        'h3',
+        t(
+          'Duels jamais recensés (',
+          'Run-off matchups missing from our records (',
+        ) +
+          duels.length +
+          ')',
+      ),
       text(
-        'Parmi les noms testés au premier tour pendant la période, ces duels de second tour sont absents de l’ensemble du corpus au ' +
+        t(
+          'Parmi les noms testés au premier tour pendant la période, ces duels de second tour sont absents de l’ensemble du corpus au ',
+          'These candidates appeared in first-round scenarios during this period. We have no record of these run-off pairings in any survey through ',
+        ) +
           day(asOf) +
-          '. Cette liste ne préjuge pas de leur plausibilité.',
+          t(
+            '. Cette liste ne préjuge pas de leur plausibilité.',
+            '. This list says nothing about how likely these matchups are.',
+          ),
       ),
     );
     const list = block('div', 'rs-missing');
@@ -746,7 +913,7 @@ function mount(data, feed) {
     appendList(
       list,
       duels,
-      (ids) => el('p', ids.map(name).join(' face à ')),
+      (ids) => el('p', ids.map(name).join(t(' face à ', ' vs '))),
       12,
     );
   }
@@ -755,7 +922,10 @@ function mount(data, feed) {
     alert(
       state
         ? ''
-        : 'Lien incomplet ou signal retiré. La carte sur 30 jours est affichée.',
+        : t(
+            'Lien incomplet ou signal retiré. La carte sur 30 jours est affichée.',
+            'The link is incomplete or the signal has been withdrawn. Showing the 30-day table.',
+          ),
     );
     state ||= { vue: 'carte', jours: 30, candidat: '', base: 'end' };
     for (const tab of tabs) {
@@ -772,8 +942,13 @@ function mount(data, feed) {
     output.replaceChildren();
     pick(
       'jours',
-      'Période',
-      windows.map((n) => [n, n === 1 ? '24 h · jour clos' : n + ' jours']),
+      t('Période', 'Period'),
+      windows.map((n) => [
+        n,
+        n === 1
+          ? t('24 h · jour clos', 'Last full day')
+          : n + t(' jours', ' days'),
+      ]),
       state.jours,
     );
     const selected = selectRows(data, state.jours, state.base);
@@ -821,7 +996,7 @@ function mount(data, feed) {
   render();
   revealTarget();
   window.addEventListener('hashchange', () => {
-    if (location.hash === '#methode') return;
+    if (location.hash === t('#methode', '#method')) return;
     render();
     if (
       !revealTarget() &&
@@ -836,12 +1011,21 @@ function mount(data, feed) {
 }
 if (root)
   Promise.all([
-    publicData('/api/radar/explorer.json', root.dataset.explorer),
-    publicData('/api/radar/signaux.json', root.dataset.journal),
+    publicData(
+      t('/api/radar/explorer.json', '/en/radar/explorer/data.json'),
+      root.dataset.explorer,
+    ),
+    publicData(
+      t('/api/radar/signaux.json', '/en/radar/signals/data.json'),
+      root.dataset.journal,
+    ),
   ])
     .then(([data, feed]) => mount(data, feed))
     .catch(() =>
       alert(
-        'Données interactives indisponibles. La carte et le journal des 30 derniers jours restent consultables ci-dessous.',
+        t(
+          'Données interactives indisponibles. La carte et le journal des 30 derniers jours restent consultables ci-dessous.',
+          'Interactive data are unavailable. You can still read the table and signal log for the past 30 days below.',
+        ),
       ),
     );

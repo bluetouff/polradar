@@ -13,6 +13,10 @@ import {
   periodStart,
 } from '../src/lib/radar/signal-model.mjs';
 import { buildSignalFeed } from '../src/lib/radar/signal-feed.mjs';
+import {
+  englishRank,
+  englishChange,
+} from '../src/lib/radar/signal-english.mjs';
 import polls from '../src/data/polls.json' with { type: 'json' };
 
 const people = ['a', 'b', 'c', 'd', combined].map((id) => ({
@@ -238,5 +242,32 @@ test('Les duels déjà documentés restent connus hors fenêtre et dans les deux
   assert.deepEqual(
     buildSignalFeed(data).signals.map((e) => e.rows),
     [['duel']],
+  );
+});
+
+test('English signals keep the original evidence, IDs, units and ranking uncertainty', () => {
+  const data = doc([one, two], [move(one, two), move(one, two, 'c')]);
+  const fr = buildSignalFeed(data);
+  const en = buildSignalFeed(data, (url) => '/en' + url);
+  assert.deepEqual(
+    en.signals.map((e) => e.id),
+    fr.signals.map((e) => e.id),
+  );
+  assert.deepEqual(
+    en.signals.map((e) => e.rows),
+    fr.signals.map((e) => e.rows),
+  );
+  assert.equal(en.signals[0].headline, 'C · 3rd → 2nd');
+  assert.equal(en.signals[0].detail, 'X · 20% → 24%');
+  assert.equal(en.signals[0].link, '/en/radar/suivre/c/');
+  assert.equal(englishChange(2.5), '+2.5 pp');
+  assert.deepEqual(
+    [1, 2, 3, 11, 12, 13, 21].map((rank) => englishRank({ rank })),
+    ['1st', '2nd', '3rd', '11th', '12th', '13th', '21st'],
+  );
+  assert.equal(englishRank({ rank: null, topTwo: null }), 'rank unknown');
+  assert.equal(
+    englishRank({ rank: null, topTwo: false }),
+    'outside the top two',
   );
 });

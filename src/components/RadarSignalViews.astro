@@ -1,0 +1,243 @@
+---
+import Base from '../layouts/Base.astro';
+import { explorer as frExplorer } from '../lib/radar/explorer-data';
+import { feed as frFeed, englishFeed } from '../lib/radar/signals';
+import { digest } from '../lib/radar/polls.mjs';
+import { formatDate as frDate } from '../lib/data';
+import {
+  dateLabel,
+  cellText,
+  selectRows,
+  qualificationMap,
+  periodStart,
+  symbols as frSymbols,
+  types as frTypes,
+} from '../lib/radar/signal-model.mjs';
+import '../styles/radar-board.css';
+import '../styles/radar-signals.css';
+
+import { englishDate } from '../lib/english';
+import { englishExplorer } from '../lib/radar/english-explorer';
+import {
+  englishSymbols,
+  englishTypes,
+  englishSections,
+} from '../lib/radar/signal-english.mjs';
+
+const sections = [
+  ['carte', 'Qualifications'],
+  ['journal', 'Journal'],
+  ['basculements', 'Basculements'],
+  ['conditions', 'Selon les candidatures'],
+  ['instituts', 'Convergences'],
+  ['couverture', 'Angles morts'],
+] as const;
+const { language = 'fr' } = Astro.props as { language?: 'fr' | 'en' };
+const en = language === 'en';
+const t = (fr: string, english: string) => (en ? english : fr);
+const formatDate = en ? englishDate : frDate;
+const explorer = en ? englishExplorer : frExplorer;
+const feed = en ? englishFeed : frFeed;
+const types = en ? englishTypes : frTypes;
+const symbols = en ? englishSymbols : frSymbols;
+const { asOf } = explorer;
+const recent = qualificationMap(
+  selectRows(explorer, 30, 'end'),
+  explorer.people,
+);
+const latest = feed.signals.filter((s) => s.date >= periodStart(asOf, 30));
+---
+
+<Base
+  {language}
+  title={t(
+    'Qualifications et signaux du Radar',
+    'Top-two finishes and polling signals',
+  )}
+  section={t('/radar/', '/en/radar/')}
+  description={t(
+    'Retrouvez les rangs par liste, les basculements, les variations comparables et les duels absents des sondages de la présidentielle de 2027.',
+    'Compare first-round rankings, changes in support and gaps in run-off polling for the 2027 French presidential election.',
+  )}
+>
+  <div
+    class="rb rs"
+    id="radar-signals"
+    data-explorer={digest(explorer)}
+    data-journal={digest(feed)}
+  >
+    <div class="rs-head">
+      <a href={t('/radar/', '/en/radar/')}>
+        ← {t('Le Radar', 'Polling Radar')}
+      </a>
+      <span>
+        {t('Au', 'As of')} {formatDate(asOf)}
+      </span>
+    </div>
+    <h1>
+      {t('Qualifications et signaux', 'Top-two finishes and polling signals')}
+    </h1>
+    <nav
+      class="rs-tabs"
+      aria-label={t('Analyses du Radar', 'Polling analysis')}
+      hidden
+    >
+      {sections.map(([key, label]) => (
+        <a data-rs-tab={key} href={'#vue=' + key}>
+          {t(label, englishSections[key])}
+        </a>
+      ))}
+    </nav>
+    <p id="rs-alert" role="alert" hidden></p>
+    <div id="rs-filters" hidden></div>
+    <div id="rs-status" class="rb-sr" role="status"></div>
+    <div id="rs-content" hidden></div>
+    <section id="rs-static">
+      <h2>
+        {t(
+          'Carte des qualifications sur 30 jours',
+          'Top-two finishes over the past 30 days',
+        )}
+      </h2>
+      <p>
+        {t(
+          'Pour chaque fin de terrain, nombre de listes où la candidature figure aux deux premières places sur celles qui la testent. Le point marque une absence, le point d’interrogation une incertitude et l’astérisque un résultat partiellement indéterminé.',
+          'Each column shows when fieldwork ended. Each fraction shows how often the candidate placed in the top two across the lists that included them. A dot means the candidate was absent. A question mark means the result is inconclusive. An asterisk flags a mix of definite and unresolved results.',
+        )}
+      </p>
+      <div
+        class="rs-scroll"
+        role="region"
+        aria-label={t('Classements par enquête', 'Rankings by survey')}
+        tabindex="0"
+      >
+        <table class="rs-map">
+          <caption class="rb-sr">
+            {t(
+              'Premier tour par date de fin de terrain',
+              'First round by fieldwork end date',
+            )}
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">{t('Candidature', 'Candidate')}</th>
+              {recent.surveys.map((s) => (
+                <th scope="col">
+                  <a href={s.rows[0].url}>
+                    {s.institute}
+                    <br />
+                    {dateLabel(s.end)}
+                  </a>
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {recent.lines.map((l) => (
+              <tr>
+                <th scope="row">{l.name}</th>
+                {l.cells.map(
+                  (c: { status: keyof typeof symbols; total: number }) => (
+                    <td>
+                      <span
+                        class={'rb-cell rb-' + c.status}
+                        title={symbols[c.status]}
+                      >
+                        {cellText(c)}
+                      </span>
+                    </td>
+                  ),
+                )}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <h2>
+        {t('Journal des 30 derniers jours', 'Signals over the past 30 days')}
+      </h2>
+      {!latest.length && (
+        <p>
+          {t('Aucun signal dans cette période.', 'No signals in this period.')}
+        </p>
+      )}
+      {latest.map((item) => (
+        <p>
+          <time datetime={item.date}>{formatDate(item.date)}</time> ·{' '}
+          {types[item.kind as keyof typeof types]} ·{' '}
+          <a href={item.link}>{item.headline}</a> · {item.detail}
+        </p>
+      ))}
+      <p>
+        {t(
+          'Activez JavaScript pour filtrer les périodes et examiner chaque configuration.',
+          'Enable JavaScript to filter by period and explore individual scenarios.',
+        )}
+      </p>
+    </section>
+    <section id={t('methode', 'method')} class="rs-method">
+      <h2>{t('Comment lire les signaux', 'How to read polling signals')}</h2>
+      <p>
+        {t(
+          'Chaque colonne de la carte représente une enquête. Seules les listes qui proposent le nom entrent au dénominateur. Une candidature peut figurer dans les deux premiers sur toutes ces listes, sur certaines ou sur aucune. Ces décomptes ne mesurent pas une probabilité.',
+          'Each column represents one survey. We count only the lists that included the candidate. A candidate may place in the top two on all, some or none of those lists. The count tells you how often this happened in the polls. It does not give the probability of reaching the run-off.',
+        )}
+      </p>
+      <p>
+        {t(
+          'Une égalité qui empêche de départager la deuxième place reste indéterminée. Si deux scores publiés sont strictement supérieurs, la candidature est hors des deux premières places, même si son rang précis manque. Les réponses combinées ne sont pas attribuées à une personne.',
+          'A tie that leaves second place undecided counts as inconclusive. If two published results are strictly higher, the candidate is outside the top two even if their exact rank is unknown. We never assign a combined response to an individual.',
+        )}
+      </p>
+      <p>
+        {t(
+          'La carte peut suivre les dates de terrain ou de publication. Le journal retient le jour de publication des résultats, sur des journées civiles closes à Paris. Une fenêtre de 24 h correspond à la dernière journée close. Les publications tardives peuvent porter sur un terrain antérieur.',
+          'The table can use the end of fieldwork or the publication date. The log uses the day the results were published. The 24-hour filter covers the last full calendar day in Paris. Results may be published well after fieldwork ended.',
+        )}
+      </p>
+      <p>
+        {t(
+          'Entre deux vagues comparables d’un institut, le journal signale d’abord les entrées et sorties des deux premières places, puis les changements de rang qui touchent les trois premières places. À défaut, il relève les écarts strictement supérieurs à deux points en valeur absolue. Un signal décrit une observation, sans test de significativité.',
+          'For two comparable polls from the same pollster, we first flag candidates moving into or out of the top two. Next we look for other changes in rank involving the top three. Otherwise we flag rises or falls of more than two percentage points. We do not test these differences for statistical significance.',
+        )}
+      </p>
+      <p>
+        {t(
+          'Les bascules selon la liste reposent sur les comparaisons documentées d’une même enquête. Elles ne démontrent aucun transfert de voix. Les duels inédits sont les premières occurrences dans le corpus. Une absence peut tenir aux limites de sa couverture.',
+          'Comparisons between candidate lists in a single survey can show different top-two finishes. They cannot establish that voters switched candidates. A new run-off matchup is one that appears in our records for the first time. We may not cover every poll.',
+        )}
+      </p>
+      <p>
+        {t(
+          'Pour une convergence, chaque institut compte une fois, avec ses dernières vagues comparables. Tous les écarts doivent avoir le même signe non nul, à liste identique. Les fins des terrains actuels doivent se situer dans un intervalle de 14 jours, de même pour les terrains précédents. Aucun score n’est agrégé entre instituts.',
+          'We count each pollster once using its latest comparable polls. We flag agreement when all changes are in the same direction, none is zero and every poll tests the same candidates. The latest fieldwork end dates must fall within 14 days of one another. The same rule applies to the earlier polls. We keep each pollster’s results separate.',
+        )}
+      </p>
+      <p>
+        <a href={t('/radar/#methode', '/en/radar/#method')}>
+          {t('Méthode du Radar', 'Polling methodology')}
+        </a>{' '}
+        ·{' '}
+        <a href={t('/api/radar/signaux.json', '/en/radar/signals/data.json')}>
+          {t('Signaux JSON', 'Signals (JSON)')}
+        </a>{' '}
+        ·{' '}
+        <a href={t('/api/radar/explorer.json', '/en/radar/explorer/data.json')}>
+          {t('Données sources', 'Source data')}
+        </a>{' '}
+        ·{' '}
+        <a
+          href={t(
+            '/mcp/documentation/#radar-mcp',
+            '/en/mcp/documentation/#radar-mcp',
+          )}
+        >
+          {t('Veille MCP', 'Tracking polls with MCP')}
+        </a>
+      </p>
+    </section>
+  </div>
+</Base>
+<script>
+  import '../scripts/radar-signals.mjs';
+</script>
