@@ -1,0 +1,70 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://www.pcf.fr/en_martinique_l_eau_n_est_pas_un_privilege_cest_un_droit",
+  "sha256Original": "5bac8e3c737f7b35691cd1c72ec428c05664e7ca6c3686bc2ea62860993d030e",
+  "passages": [
+    {
+      "texte": "réduire les fuites et de moderniser",
+      "repere": "Liste des mesures du plan, premier point sur la rénovation des réseaux.",
+      "fragment": "main"
+    },
+    {
+      "texte": "Un accompagnement immédiat des familles et des agriculteurs, confrontés aux conséquences sanitaires, sociales et économiques des restrictions et des coupures.",
+      "repere": "Liste des mesures du plan, troisième point sur l’accompagnement.",
+      "fragment": "main"
+    },
+    {
+      "texte": "collectivités, les opérateurs publics et les associations d'usagers",
+      "repere": "Paragraphe sur la réunion des collectivités, des opérateurs et des usagers.",
+      "fragment": "main"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "roussel-renover-reseaux-eau-martinique",
+      "version": 1,
+      "repere": "Liste des mesures du plan, premier point sur la rénovation des réseaux.",
+      "ancreFiche": "",
+      "fragment": "main",
+      "empreinte": "ba7bc87ac5fac67d678922396cbefdc25f940347019d42103756c9743498a3ab",
+      "termes": ["fuites", "moderniser", "réduire"]
+    },
+    {
+      "fiche": "roussel-accompagner-familles-agriculteurs-eau-martinique",
+      "version": 1,
+      "repere": "Liste des mesures du plan, troisième point sur l’accompagnement.",
+      "ancreFiche": "",
+      "fragment": "main",
+      "empreinte": "3af8181c40fa81d0e14ead3d76f6a4b2239674a8bccaf6fdbe98bc452f86ab6d",
+      "termes": [
+        "accompagnement",
+        "agriculteurs",
+        "confrontés",
+        "conséquences",
+        "coupures",
+        "familles",
+        "immédiat",
+        "restrictions",
+        "sanitaires",
+        "sociales",
+        "économiques"
+      ]
+    },
+    {
+      "fiche": "roussel-concerter-plan-eau-martinique",
+      "version": 1,
+      "repere": "Paragraphe sur la réunion des collectivités, des opérateurs et des usagers.",
+      "ancreFiche": "",
+      "fragment": "main",
+      "empreinte": "f34a4f93636fbae8d4002534bd90b74c42a1f56a20bb2a33ce73c7095e9bbbc9",
+      "termes": [
+        "associations",
+        "collectivités",
+        "opérateurs",
+        "publics",
+        "usagers"
+      ]
+    }
+  ]
+}
