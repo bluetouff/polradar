@@ -23,27 +23,25 @@ const paths = [
     href: '#hypotheses',
     icon: 'exchange',
     label: 'Comparer le premier tour',
-    detail: 'Deux listes de candidats dans le même sondage',
+    short: 'Premier tour',
   },
   {
-    href: latestDuels
-      ? '/radar/enquetes/' + latestDuels.id + '/#duels'
-      : '/radar/enquetes/',
+    href: latestDuels ? '#duels' : '/radar/enquetes/',
     icon: 'sondages',
     label: 'Lire les duels du second tour',
-    detail: 'Les scores dans la dernière enquête qui teste des duels',
+    short: 'Duels',
   },
   {
     href: '#series',
     icon: 'people',
     label: 'Suivre un candidat',
-    detail: 'Son dernier score et les mesures comparables',
+    short: 'Suivre',
   },
   {
     href: '#chronologie',
     icon: 'clock',
     label: 'Consulter les dates d’un sondage',
-    detail: 'Dates des entretiens et de publication',
+    short: 'Dates',
   },
 ];
 const changes = edition.changes;
@@ -65,24 +63,24 @@ const previous = radarCore.archives.find(
     href="/radar/rss.xml"
   />
   <div class="radar">
-    <header class="radar-intro">
-      <h1>Le Radar</h1>
+    <header class="radar-intro radar-overview">
+      <div class="radar-edition">
+        <h1>Le Radar</h1>
+        <span>Présidentielle 2027</span>
+      </div>
       <p class="radar-cutoff">
-        Au <time datetime={asOf}>{formatDate(asOf)}</time>
-      </p>
-      <p class="radar-intro-description">
-        Les sondages de la présidentielle et leurs sources.
+        <a href="/radar/editions/">
+          Au <time datetime={asOf}>{formatDate(asOf)}</time>
+        </a>
       </p>
       <nav class="radar-paths" aria-label="Parcours du Radar">
-        {paths.map(({ href, icon, label, detail }) => (
-          <a href={href}>
+        {paths.map(({ href, icon, label, short }) => (
+          <a href={href} aria-label={label}>
             <span class="radar-path-icon" aria-hidden="true">
               <Icon name={icon} />
             </span>
-            <span>
-              <strong>{label}</strong>
-              <small>{detail}</small>
-            </span>
+            <span class="radar-path-label">{label}</span>
+            <span class="radar-path-short">{short}</span>
           </a>
         ))}
       </nav>
@@ -151,9 +149,9 @@ const previous = radarCore.archives.find(
         indisponibles pour le calcul.
       </p>
       <p>
-        La vitrine retient, parmi les paires de premier tour des quatorze
-        derniers jours, celle qui maximise la somme des écarts absolus entre
-        scores chiffrés en commun. En l’absence de paire récente, la règle
+        Le Radar affiche par défaut, parmi les paires de premier tour des
+        quatorze derniers jours, celle qui maximise la somme des écarts absolus
+        entre scores chiffrés en commun. En l’absence de paire récente, la règle
         s’applique aux terrains disponibles. Dans chaque enquête, l’hypothèse de
         référence est celle qui teste le plus de candidatures.
       </p>

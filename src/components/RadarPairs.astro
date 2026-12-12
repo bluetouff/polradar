@@ -1,4 +1,5 @@
 ---
+import RadarCompareMenu from './RadarCompareMenu.astro';
 import RadarChooser from './RadarChooser.astro';
 import RadarDuels from './RadarDuels.astro';
 import RadarPairTable from './RadarPairTable.astro';
@@ -64,7 +65,7 @@ if (recentDuelSurvey && !recent.some(({ duels }) => duels.length))
     aria-labelledby="titre-hypotheses"
   >
     <div class="radar-follow-nav">
-      <h2 id="titre-hypotheses">Comparer les listes du premier tour</h2>
+      <h2 id="titre-hypotheses">Premier tour</h2>
       {!survey && <a href="/radar/enquetes/">Toutes les enquêtes</a>}
       {survey && survey.duels.length > 0 && <a href="#duels">Voir les duels</a>}
     </div>
@@ -84,34 +85,6 @@ if (recentDuelSurvey && !recent.some(({ duels }) => duels.length))
         fixedGroup
       />
     )}
-    {survey && survey.referenceId && survey.referencePairs.length > 1 && (
-      <nav
-        class="radar-reference-list"
-        aria-label="Comparaisons avec la liste de départ"
-      >
-        <h3>Comparer avec la liste de départ</h3>
-        <p class="radar-note">{hypothesisName(survey.referenceId)}</p>
-        <ul role="list">
-          {survey.referencePairs.map((pair) => {
-            const against =
-              pair.aId === survey.referenceId ? pair.bId : pair.aId;
-            const againstNumber =
-              pair.aId === survey.referenceId ? pair.bNumber : pair.aNumber;
-            const againstTitle = hypothesisName(against);
-            return (
-              <li>
-                <a
-                  href={'#' + pair.id}
-                  aria-label={`Hypothèse ${againstNumber} · ${againstTitle}`}
-                >
-                  {againstTitle}
-                </a>
-              </li>
-            );
-          })}
-        </ul>
-      </nav>
-    )}
     <div data-radar-panels>
       {ordered.map((pair) => {
         const a = evidenceFor(pair.aId);
@@ -124,6 +97,20 @@ if (recentDuelSurvey && !recent.some(({ duels }) => duels.length))
         const rosterByScore = orderedPairRows(pair.results).map(
           ({ name }) => name,
         );
+        const lists = [
+          {
+            evidence: a,
+            number: pair.aNumber,
+            name: names[0],
+            only: pair.removed,
+          },
+          {
+            evidence: b,
+            number: pair.bNumber,
+            name: names[1],
+            only: pair.added,
+          },
+        ];
         const largestChanges = pair.results
           .filter(
             (
@@ -150,112 +137,140 @@ if (recentDuelSurvey && !recent.some(({ duels }) => duels.length))
             id={pair.id}
             data-default={pair.id === selected?.id || undefined}
           >
-            <header class="radar-comparison-heading">
+            <div class="radar-comparison-heading">
               <p class="radar-dateline">
                 <strong>{pair.institute}</strong>
-                <span>Premier tour</span>
                 <span>
-                  Terrain terminé le{' '}
+                  Fin du terrain le{' '}
                   <time datetime={pair.end}>{formatDate(pair.end)}</time>
                 </span>
               </p>
-              <dl class="radar-hypothesis-names">
-                {[
-                  {
-                    evidence: a,
-                    number: pair.aNumber,
-                    name: names[0],
-                    only: pair.removed,
-                  },
-                  {
-                    evidence: b,
-                    number: pair.bNumber,
-                    name: names[1],
-                    only: pair.added,
-                  },
-                ].map(({ evidence, number, name, only }) => {
-                  const count = candidateCounts.get(evidence.id);
-                  const sample = rosterByScore
-                    .filter((person) => only.includes(person))
-                    .slice(0, 3);
-                  return (
+              {!survey && (
+                <RadarCompareMenu
+                  selected={pair}
+                  hypothesisName={hypothesisName}
+                />
+              )}
+            </div>
+            <div class="radar-comparison-body">
+              <div class="radar-comparison-main">
+                <dl class="radar-hypothesis-names">
+                  {lists.map(({ evidence, number, name }, index) => (
                     <div>
-                      <dt>Hypothèse {number}</dt>
+                      <dt class={index === 0 ? 'radar-key-a' : 'radar-key-b'}>
+                        Hypothèse {number}
+                      </dt>
                       <dd>
                         <strong>{name}</strong>
-                        {count !== undefined &&
-                          name !== `${count} noms proposés` && (
-                            <span>{count} noms proposés dans cette liste.</span>
-                          )}
-                        {only.length > 3 ? (
-                          <>
-                            <span>
-                              {only.length} noms proposés ici seulement, dont{' '}
-                              {listNames.format(sample)}.
-                            </span>
-                            <details>
-                              <summary>Voir les {only.length} noms</summary>
-                              <p>{listNames.format(only)}</p>
-                            </details>
-                          </>
-                        ) : (
-                          only.length > 0 && (
-                            <span>
-                              Dans cette liste seulement ·{' '}
-                              {listNames.format(only)}
-                            </span>
-                          )
-                        )}
                         <a href={evidence.result.url} rel="noreferrer">
                           Résultats, p. {evidence.result.page}
                           <span class="radar-sr"> de l’hypothèse {number}</span>
                         </a>
                       </dd>
                     </div>
+                  ))}
+                </dl>
+                <RadarPairTable
+                  pair={pair}
+                  names={names}
+                  threshold={threshold}
+                />
+              </div>
+              <div class="radar-comparison-summary">
+                <h3>Les écarts entre ces hypothèses</h3>
+                {highlighted.length ? (
+                  <ul role="list">
+                    {highlighted.map((row) => (
+                      <li>
+                        <strong>{row.name}</strong>
+                        <b>{points(row.delta)}</b>
+                        <span>
+                          Hyp. {pair.aNumber} · {percent(row.a)}{' '}
+                          <span aria-hidden="true">/</span> Hyp. {pair.bNumber}{' '}
+                          · {percent(row.b)}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                ) : threshold !== null && largest?.delta ? (
+                  <p>
+                    {`Le plus grand écart publié est de ${pointLabel(Math.abs(largest.delta))}. Il se situe dans le repère indicatif d’environ ${rounded.format(threshold)} points.`}
+                  </p>
+                ) : largest ? (
+                  <p>
+                    Les scores chiffrés dans les deux hypothèses sont
+                    identiques.
+                  </p>
+                ) : (
+                  <p>
+                    Les scores disponibles ne permettent pas de chiffrer un
+                    écart.
+                  </p>
+                )}
+                <p class="radar-note">
+                  L’écart se lit en points, de l’hypothèse {pair.aNumber} à
+                  l’hypothèse {pair.bNumber}. Les deux listes ont été testées
+                  dans la même enquête.
+                </p>
+                <h3>Composition des listes</h3>
+                {lists.map(({ evidence, number, name, only }) => {
+                  const count = candidateCounts.get(evidence.id);
+                  const sample = rosterByScore
+                    .filter((person) => only.includes(person))
+                    .slice(0, 3);
+                  return (
+                    <div class="radar-roster">
+                      <strong>Hypothèse {number}</strong>
+                      {count !== undefined &&
+                        name === `${count} noms proposés` && (
+                          <span>{count} candidatures testées.</span>
+                        )}
+                      {count !== undefined &&
+                        name !== `${count} noms proposés` && (
+                          <span>{count} noms proposés dans cette liste.</span>
+                        )}
+                      {only.length > 3 ? (
+                        <>
+                          <span>
+                            {only.length} noms proposés ici seulement, dont{' '}
+                            {listNames.format(sample)}.
+                          </span>
+                          <details>
+                            <summary>Voir les {only.length} noms</summary>
+                            <p>{listNames.format(only)}</p>
+                          </details>
+                        </>
+                      ) : (
+                        only.length > 0 && (
+                          <span>
+                            Dans cette liste seulement ·{' '}
+                            {listNames.format(only)}
+                          </span>
+                        )
+                      )}
+                    </div>
                   );
                 })}
-              </dl>
-            </header>
-            <div class="radar-comparison-summary">
-              <h3>Les écarts entre ces hypothèses</h3>
-              {highlighted.length ? (
-                <ul role="list">
-                  {highlighted.map((row) => (
-                    <li>
-                      <strong>{row.name}</strong> obtient {percent(row.b)} dans
-                      l’hypothèse {pair.bNumber}, contre {percent(row.a)} dans
-                      l’hypothèse {pair.aNumber}{' '}
-                      <b>{`(${row.delta > 0 ? '+' : ''}${pointLabel(row.delta)}).`}</b>
-                    </li>
-                  ))}
-                </ul>
-              ) : threshold !== null && largest?.delta ? (
-                <p>
-                  {`Le plus grand écart publié est de ${pointLabel(Math.abs(largest.delta))}. Il se situe dans le repère indicatif d’environ ${rounded.format(threshold)} points.`}
+                <h3>Comment lire les scores</h3>
+                <p class="radar-note">
+                  Les pourcentages portent sur les intentions de vote exprimées.
+                  « Non testé » indique une absence de la liste.
                 </p>
-              ) : largest ? (
-                <p>
-                  Les scores chiffrés dans les deux hypothèses sont identiques.
-                </p>
-              ) : (
-                <p>
-                  Les scores disponibles ne permettent pas de chiffrer un écart.
-                </p>
-              )}
-            </div>
-            <RadarPairTable pair={pair} names={names} threshold={threshold} />
-            <div class="radar-panel-footer">
-              <p class="radar-note">
-                L’écart compare l’hypothèse {pair.bNumber} à l’hypothèse{' '}
-                {pair.aNumber} en points de pourcentage. De 20 % à 22 %, l’écart
-                est de 2 points.
-              </p>
-              <div class="radar-actions">
-                {!survey && (
-                  <a href={href}>Voir toutes les hypothèses de l’enquête</a>
+                {threshold !== null && (
+                  <p class="radar-note">
+                    Les écarts jusqu’à environ {rounded.format(threshold)}{' '}
+                    points sont grisés. Ce repère est indicatif.
+                  </p>
                 )}
-                <a href={'/studio/#radar-' + pair.id}>Ouvrir au Studio</a>
+                <div class="radar-actions">
+                  {!survey && (
+                    <a href={href}>Voir toutes les hypothèses de l’enquête</a>
+                  )}
+                  <a href={'/studio/#radar-' + pair.id}>Ouvrir au Studio</a>
+                </div>
               </div>
+            </div>
+            <div class="radar-panel-footer">
               <details class="radar-evidence">
                 <summary>Voir les preuves et les bases</summary>
                 <p>{pair.protocol}</p>
@@ -309,6 +324,34 @@ if (recentDuelSurvey && !recent.some(({ duels }) => duels.length))
         );
       })}
     </div>
+    {survey && survey.referenceId && survey.referencePairs.length > 1 && (
+      <nav
+        class="radar-reference-list"
+        aria-label="Comparaisons avec la liste de départ"
+      >
+        <h3>Comparer avec la liste de départ</h3>
+        <p class="radar-note">{hypothesisName(survey.referenceId)}</p>
+        <ul role="list">
+          {survey.referencePairs.map((pair) => {
+            const against =
+              pair.aId === survey.referenceId ? pair.bId : pair.aId;
+            const againstNumber =
+              pair.aId === survey.referenceId ? pair.bNumber : pair.aNumber;
+            const againstTitle = hypothesisName(against);
+            return (
+              <li>
+                <a
+                  href={'#' + pair.id}
+                  aria-label={`Hypothèse ${againstNumber} · ${againstTitle}`}
+                >
+                  {againstTitle}
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      </nav>
+    )}
     {survey && items.length > 1 && (
       <details
         class="radar-catalogue radar-pair-fallback"
@@ -359,7 +402,7 @@ if (recentDuelSurvey && !recent.some(({ duels }) => duels.length))
         ))}
   </section>
 )}
-{survey && <RadarDuels duels={survey.duels} />}
+<RadarDuels survey={survey} />
 
 <script>
   function restorePairLink() {

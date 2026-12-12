@@ -133,6 +133,132 @@ test('le parcours de comparaison nomme les hypothèses, les scores et les source
   expect(thirdParties).toEqual([]);
 });
 
+test('le sélecteur limite les listes à une enquête et ouvre la paire dans son ordre publié', async ({
+  page,
+  request,
+}) => {
+  const data = await (await request.get('/api/radar/v1.json')).json();
+  const id = 'ifop-2026-11-27';
+  const pairs: {
+    id: string;
+    aId: string;
+    bId: string;
+    aNumber: number;
+    bNumber: number;
+  }[] = data.pairs.filter((p: { surveyId: string }) => p.surveyId === id);
+  const target = pairs.find((p) => p.aNumber === 1 && p.bNumber === 4)!;
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/radar/');
+  await expect(page.locator('[data-radar-pair-row]').first()).toBeInViewport();
+  const menu = page.locator('[data-comparison-menu]');
+  await menu.locator(':scope > summary').press('Enter');
+  await page.keyboard.press('Tab');
+  const survey = menu.locator('#radar-survey');
+  await expect(survey).toBeFocused();
+  await survey.selectOption('harris-2026-12-02');
+  await expect(menu.locator('#radar-second option')).toHaveCount(1);
+  await survey.selectOption(id);
+  await menu.locator('#radar-first').selectOption(target.bId);
+  const available = menu.locator('#radar-second option');
+  const expected = pairs.flatMap((p) =>
+    p.aId === target.bId ? [p.bId] : p.bId === target.bId ? [p.aId] : [],
+  );
+  expect(
+    await available.evaluateAll((options) =>
+      options.map((node) => (node as HTMLOptionElement).value),
+    ),
+  ).toEqual(expected);
+  await menu.locator('#radar-second').selectOption(target.aId);
+  const link = menu.getByRole('link', { name: 'Comparer 1 et 4' });
+  const path = '/radar/enquetes/' + id + '/#' + target.id;
+  await expect(link).toHaveAttribute('href', new URL(path, page.url()).href);
+  await link.press('Enter');
+  await expect(page).toHaveURL(path);
+  const panel = page.locator('#' + target.id);
+  await expect(panel).toBeVisible();
+  await expect(panel.locator('.radar-hypothesis-names dt')).toHaveText([
+    'Hypothèse 1',
+    'Hypothèse 4',
+  ]);
+  const sort = panel.getByLabel('Trier par');
+  await sort.selectOption('gap');
+  const rows = panel.locator('tbody tr');
+  await expect(rows.first()).toContainText('Gabriel Attal');
+  await expect(rows.first().locator('.radar-score-a')).toHaveAttribute(
+    'width',
+    '3',
+  );
+  await expect(rows.first().locator('.radar-score-b')).toHaveAttribute(
+    'width',
+    '13',
+  );
+  await sort.selectOption('first');
+  await expect(rows.nth(2)).toContainText('David Lisnard');
+  await sort.selectOption('second');
+  await expect(rows.nth(2)).toContainText('Raphaël Glucksmann');
+  await sort.selectOption('top');
+  await expect(rows.nth(3)).toContainText('David Lisnard');
+  await page.setViewportSize({ width: 320, height: 800 });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(
+    320,
+  );
+});
+
+test('un score sous le seuil reste distinct d’un écart nul, même après filtrage', async ({
+  page,
+}) => {
+  await page.goto('/radar/enquetes/opinionway-presitrack-2026-12-08/');
+  await page.locator('#hypotheses-selection').selectOption({ index: 0 });
+  const table = page.locator('[data-radar-scores]:visible');
+  const records = table.locator('tbody');
+  const riner = records.getByRole('row', { name: /Teddy Riner/ });
+  await expect(riner.locator('[data-score]')).toHaveText(['< 1 %', '< 1 %']);
+  await expect(riner.locator('rect')).toHaveCount(0);
+  const absent = records.getByRole('row', { name: /Gabriel Attal/ });
+  await expect(absent).toContainText('Non testé');
+  await expect(absent.locator('rect')).toHaveCount(1);
+  const count = await table.locator('tbody tr').count();
+  const filter = table.getByRole('checkbox');
+  await filter.press('Space');
+  await expect(filter).toBeFocused();
+  await expect(table.locator('tbody tr')).toHaveCount(count - 2);
+  await expect(riner).toHaveCount(0);
+  await expect(absent).toHaveCount(0);
+  await expect(
+    records
+      .getByRole('row', { name: /Marine Le Pen/ })
+      .locator('.radar-delta-mark'),
+  ).toHaveText(/0\s*pt/);
+  await filter.press('Space');
+  await expect(table.locator('tbody tr')).toHaveCount(count);
+});
+
+test('les duels restent consultables sur le Radar et retrouvent leur enquête au rechargement', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 844 });
+  await page.goto('/radar/');
+  await page
+    .getByRole('navigation', { name: 'Parcours du Radar' })
+    .getByRole('link', { name: /duels/ })
+    .press('Enter');
+  await expect(page).toHaveURL('/radar/#duels');
+  const select = page.locator('#duels-selection');
+  const id = 'duels-opinionway-cnews-2026-11-25';
+  await select.selectOption(id);
+  await expect(page).toHaveURL('/radar/#' + id);
+  await page.reload();
+  await expect(select).toHaveValue(id);
+  const duels = page.locator('#duels [data-duel]:visible');
+  await expect(duels).toHaveCount(4);
+  await expect(duels.filter({ hasText: 'Édouard Philippe' })).toContainText(
+    '41 %',
+  );
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(
+    320,
+  );
+});
+
 test('les choix de la page et les anciens liens restent lisibles sans JavaScript', async ({
   browser,
   request,
@@ -168,6 +294,14 @@ test('les choix de la page et les anciens liens restent lisibles sans JavaScript
   await expect(
     page.locator('#hypotheses [data-radar-pair-chart]:visible'),
   ).toBeVisible();
+  await page.locator('[data-comparison-menu] > summary').press('Enter');
+  const comparisonLinks = page.locator('[data-survey="ifop-2026-11-27"]');
+  await comparisonLinks.locator('summary').press('Enter');
+  await expect(comparisonLinks.getByRole('link')).toHaveCount(21);
+  await expect(comparisonLinks.getByRole('link').first()).toHaveAttribute(
+    'href',
+    /^\/radar\/enquetes\/ifop-2026-11-27\/#paire-/,
+  );
   const otherPair = data.pairs.find(
     (row: { aId: string; bId: string }) =>
       row.aId === 'elabe-2026-11-14-philippe' &&
@@ -217,6 +351,48 @@ test('les choix de la page et les anciens liens restent lisibles sans JavaScript
     .poll(() => page.evaluate(() => document.documentElement.scrollWidth))
     .toBeLessThanOrEqual(320);
   await page.close();
+});
+
+test('le nom dans le graphique ouvre la mesure correspondante au clavier', async ({
+  page,
+  request,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  const data = await (await request.get('/api/radar/v1.json')).json();
+  await page.goto('/radar/');
+  const panel = page.locator('#hypotheses .radar-comparison');
+  const id = await panel.getAttribute('id');
+  const pair = data.pairs.find((row: { id: string }) => row.id === id);
+  const related = data.series.filter(
+    (row: { referenceObservationId: string }) =>
+      [pair.aId, pair.bId].includes(row.referenceObservationId),
+  );
+  const links = panel.locator('.radar-person a');
+  if (!related.length) {
+    await expect(links).toHaveCount(0);
+    return;
+  }
+  const link = links.first();
+  const name = (await link.innerText()).trim();
+  await link.press('Enter');
+  const target = new URL(page.url()).hash;
+  const series = related.find((row: { id: string }) => '#' + row.id === target);
+  expect(series.name).toBe(name);
+  await expect(page.locator('#series-group')).toHaveValue(series.candidateId);
+  await expect(page.locator('#series-selection')).toHaveValue(series.id);
+  const active = page.locator(target);
+  await expect(
+    active.getByRole('heading', { name, exact: true }),
+  ).toBeInViewport();
+  if (series.observations.length === 1) {
+    const single = active.locator('[data-radar-follow-reading]');
+    await expect(single.locator('time')).toHaveAttribute(
+      'datetime',
+      series.observations[0].end,
+    );
+    await expect(single.getByRole('link')).toBeVisible();
+    await expect(active.locator('.radar-follow-plot')).toHaveCount(0);
+  }
 });
 
 test('Suivre affiche les dates et les pages sources sur mobile, y compris pour un seul terrain', async ({
@@ -396,7 +572,32 @@ test('les séries et la frise conservent leurs observations, dates et sources', 
   await expect(eventControl).toHaveValue('');
   await expect(page.locator('[data-chron-step="event"]')).toBeHidden();
   await survey.selectOption('terrain-' + terrain.id);
+  const during = eventControl.locator(
+    'optgroup[label="Pendant les entretiens"] option',
+  );
+  const duringIds = data.chronology.events
+    .filter(
+      (row: { date: string }) =>
+        row.date >= terrain.start && row.date <= terrain.end,
+    )
+    .map((row: { id: string }) => 'evenement-' + row.id);
+  expect(
+    await during.evaluateAll((options) =>
+      options.map((node) => (node as HTMLOptionElement).value),
+    ),
+  ).toEqual(duringIds);
   await eventControl.selectOption('evenement-' + event.id);
+  const marker = page.locator('[data-chron-scale] [data-event]');
+  await expect(marker).toHaveAttribute('visibility', 'visible');
+  const ends = await page
+    .locator('[data-chron-scale] [data-period]')
+    .evaluate((line) => [
+      Number(line.getAttribute('x1')),
+      Number(line.getAttribute('x2')),
+    ]);
+  const position = Number(await marker.getAttribute('x1'));
+  expect(position < ends[0]).toBe(event.date < terrain.start);
+  expect(position > ends[1]).toBe(event.date > terrain.end);
   await expect(
     page
       .locator('article#terrain-' + terrain.id)
@@ -428,6 +629,7 @@ test('les séries et la frise conservent leurs observations, dates et sources', 
     [terrain.start, terrain.published, event.date].sort(),
   );
   await eventControl.selectOption('');
+  await expect(marker).toHaveAttribute('visibility', 'hidden');
   await expect(page.locator('[data-chron-step="event"]')).toBeHidden();
   await expect(page.locator('[data-chron-relation]')).toBeHidden();
   await page.goBack();

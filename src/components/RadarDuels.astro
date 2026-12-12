@@ -1,96 +1,166 @@
 ---
 import { documentedPolls, formatDate } from '../lib/data';
-import type { comparisonSurveys } from '../lib/radar/data';
-import { evidenceFor } from '../lib/radar/data';
+import RadarChooser from './RadarChooser.astro';
+import { comparisonSurveys, evidenceFor } from '../lib/radar/data';
 import { percent, reading } from '../lib/radar/graphics.mjs';
 
 interface Props {
-  duels: (typeof comparisonSurveys)[number]['duels'];
+  survey?: (typeof comparisonSurveys)[number];
 }
-const { duels } = Astro.props;
-const common =
-  duels.length > 1
-    ? duels[0].rows.find(({ id }) =>
-        duels.every(({ rows }) => rows.some((row) => row.id === id)),
-      )
-    : undefined;
+const { survey } = Astro.props;
+const groups = (survey ? [survey] : comparisonSurveys)
+  .filter((item) => item.duels.length > 0)
+  .map((item) => ({
+    id: 'duels-' + item.id,
+    label: item.institute + ' · ' + formatDate(item.end),
+    end: item.end,
+    institute: item.institute,
+    duels: item.duels,
+    href: '/radar/enquetes/' + item.id + '/#duels',
+  }));
+const choose = !survey && groups.length > 1;
 ---
 
-{duels.length > 0 && (
+{groups.length > 0 && (
   <section class="radar-section" id="duels" aria-labelledby="titre-duels">
     <h2 id="titre-duels">Duels de second tour</h2>
-    <ul class="radar-duels" role="list">
-      {duels.map(({ id, rows, noIntention, usefulSample }) => {
-        const evidence = evidenceFor(id);
-        const [left, right] =
-          common && rows[1].id === common.id ? [rows[1], rows[0]] : rows;
-        const exactSplit =
-          left.percentage !== null &&
-          right.percentage !== null &&
-          left.below === undefined &&
-          right.below === undefined &&
-          Math.abs(left.percentage + right.percentage - 100) < 1e-8;
-        const noIntentionNote =
-          noIntention === null
-            ? null
-            : documentedPolls.find((poll) => poll.id === id)?.noIntentionNote;
+    {choose && (
+      <RadarChooser
+        scope="duels"
+        groupLabel="Tour"
+        itemLabel="Sondage de second tour et fin du terrain"
+        groups={[{ id: 'second', label: 'Second tour', items: groups }]}
+        selectedId={groups[0].id}
+        fixedGroup
+      />
+    )}
+    <div data-radar-panels>
+      {groups.map((group, index) => {
+        const { duels } = group;
+        const common =
+          duels.length > 1
+            ? duels[0].rows.find(({ id }) =>
+                duels.every(({ rows }) => rows.some((row) => row.id === id)),
+              )
+            : undefined;
         return (
-          <li id={id} data-duel>
-            <dl class="radar-duel-pair">
-              {[left, right].map((row) => (
-                <div data-duel-score>
-                  <dt>{row.name}</dt>
-                  <dd>
-                    {reading(row.percentage, 'non-publie', row.below ?? null)}
-                  </dd>
-                </div>
-              ))}
-            </dl>
-            {exactSplit && (
-              <meter
-                class="radar-duel-split"
-                aria-hidden="true"
-                min="0"
-                max="100"
-                value={left.percentage}
-              />
-            )}
-            <p class="radar-duel-base">
-              {usefulSample === null ? (
-                'Scores parmi les personnes ayant exprimé un choix. Le nombre de personnes est inconnu.'
-              ) : (
-                <>
-                  Scores calculés sur{' '}
-                  <strong>
-                    {`${usefulSample.toLocaleString('fr-FR')} intentions de vote exprimées.`}
-                  </strong>
-                </>
-              )}
-            </p>
-            {noIntention !== null && (
-              <p class="radar-duel-base">
-                <strong>{percent(noIntention)}</strong> sans intention exprimée.{' '}
-                {noIntentionNote}
+          <div
+            class="radar-panel radar-duel-group"
+            id={group.id}
+            data-default={index === 0 || undefined}
+          >
+            {!survey && (
+              <p class="radar-dateline">
+                <strong>{group.label}</strong>
+                <a href={group.href}>Ouvrir l’enquête</a>
               </p>
             )}
-            <p class="radar-duel-references">
-              <span>
-                {evidence.institute} · Terrain terminé le{' '}
-                <time datetime={evidence.end}>{formatDate(evidence.end)}</time>
-              </span>
-              <a href={evidence.result.url} rel="noreferrer">
-                Résultats, p. {evidence.result.page}
-              </a>
-              {evidence.notice.url !== evidence.result.url && (
-                <a href={evidence.notice.url} rel="noreferrer">
-                  Notice, p. {evidence.notice.page}
-                </a>
-              )}
-              <a href={evidence.url}>Détail du duel</a>
-            </p>
-          </li>
+            <ul class="radar-duels" role="list">
+              {duels.map(({ id, rows, noIntention, usefulSample }) => {
+                const evidence = evidenceFor(id);
+                const [left, right] =
+                  common && rows[1].id === common.id
+                    ? [rows[1], rows[0]]
+                    : rows;
+                const exactSplit =
+                  left.percentage !== null &&
+                  right.percentage !== null &&
+                  left.below === undefined &&
+                  right.below === undefined &&
+                  Math.abs(left.percentage + right.percentage - 100) < 1e-8;
+                const noIntentionNote =
+                  noIntention === null
+                    ? null
+                    : documentedPolls.find((poll) => poll.id === id)
+                        ?.noIntentionNote;
+                return (
+                  <li id={id} data-duel>
+                    <dl class="radar-duel-pair">
+                      {[left, right].map((row) => (
+                        <div data-duel-score>
+                          <dt>{row.name}</dt>
+                          <dd>
+                            {reading(
+                              row.percentage,
+                              'non-publie',
+                              row.below ?? null,
+                            )}
+                          </dd>
+                        </div>
+                      ))}
+                    </dl>
+                    {exactSplit && (
+                      <svg
+                        class="radar-duel-split"
+                        aria-hidden="true"
+                        viewBox="0 0 100 14"
+                        preserveAspectRatio="none"
+                      >
+                        <rect width="100" y="3" height="8" />
+                        <rect width={left.percentage} y="3" height="8" />
+                        <line x1="50" x2="50" y1="0" y2="14" />
+                      </svg>
+                    )}
+                    <p class="radar-duel-base">
+                      {usefulSample === null ? (
+                        'Scores parmi les personnes ayant exprimé un choix. Le nombre de personnes est inconnu.'
+                      ) : (
+                        <>
+                          Scores calculés sur{' '}
+                          <strong>
+                            {`${usefulSample.toLocaleString('fr-FR')} intentions de vote exprimées.`}
+                          </strong>
+                        </>
+                      )}
+                    </p>
+                    {noIntention !== null && (
+                      <p class="radar-duel-base">
+                        <strong>{percent(noIntention)}</strong> sans intention
+                        exprimée. {noIntentionNote}
+                      </p>
+                    )}
+                    <p class="radar-duel-references">
+                      {(survey ||
+                        evidence.end !== group.end ||
+                        evidence.institute !== group.institute) && (
+                        <span>
+                          {evidence.institute} · Terrain terminé le{' '}
+                          <time datetime={evidence.end}>
+                            {formatDate(evidence.end)}
+                          </time>
+                        </span>
+                      )}
+                      <a href={evidence.result.url} rel="noreferrer">
+                        Résultats, p. {evidence.result.page}
+                      </a>
+                      {evidence.notice.url !== evidence.result.url && (
+                        <a href={evidence.notice.url} rel="noreferrer">
+                          Notice, p. {evidence.notice.page}
+                        </a>
+                      )}
+                      <a href={evidence.url}>Détail du duel</a>
+                    </p>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
         );
       })}
-    </ul>
+    </div>
+    {choose && (
+      <details class="radar-catalogue radar-pair-fallback" id="duels-catalogue">
+        <summary>Toutes les enquêtes de second tour</summary>
+        <div data-radar-option-group="second">
+          <ul>
+            {groups.map(({ id, label }) => (
+              <li>
+                <a href={'#' + id}>{label}</a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </details>
+    )}
   </section>
 )}

@@ -1,0 +1,136 @@
+---
+import { comparisonSurveys, type pairs } from '../lib/radar/data';
+import { formatDate } from '../lib/data';
+import Icon from './Icon.astro';
+
+interface Props {
+  selected: (typeof pairs)[number];
+  hypothesisName: (id: string) => string;
+}
+const { selected, hypothesisName } = Astro.props;
+const surveys = comparisonSurveys.filter(
+  (survey) => survey.firstRoundPairs.length,
+);
+---
+
+<details class="radar-compare-menu" data-comparison-menu>
+  <summary>
+    <Icon name="exchange" />
+    Changer la comparaison
+  </summary>
+  <div class="radar-selector" hidden>
+    <div>
+      <label for="radar-survey">Enquête et fin du terrain</label>
+      <select id="radar-survey">
+        {surveys.map((survey) => (
+          <option value={survey.id} selected={survey.id === selected.surveyId}>
+            {survey.institute} · {formatDate(survey.end)}
+          </option>
+        ))}
+      </select>
+    </div>
+    <div>
+      <label for="radar-first">Liste à tester</label>
+      <select id="radar-first"></select>
+    </div>
+    <div>
+      <label for="radar-second">Comparer avec</label>
+      <select id="radar-second"></select>
+    </div>
+    <a class="button primary">Comparer</a>
+  </div>
+  <div data-comparison-links>
+    {surveys.map((survey) => (
+      <details data-survey={survey.id}>
+        <summary>
+          {survey.institute} · {formatDate(survey.end)}
+        </summary>
+        <ul>
+          {survey.firstRoundPairs.map((pair) => (
+            <li>
+              <a
+                href={'/radar/enquetes/' + survey.id + '/#' + pair.id}
+                data-current={pair.id === selected.id || undefined}
+                data-label={`Comparer ${pair.aNumber} et ${pair.bNumber}`}
+              >
+                <span data-choice={pair.aId}>
+                  {pair.aNumber} · {hypothesisName(pair.aId)}
+                </span>
+                {' / '}
+                <span data-choice={pair.bId}>
+                  {pair.bNumber} · {hypothesisName(pair.bId)}
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </details>
+    ))}
+  </div>
+</details>
+
+<script>
+  const menu = document.querySelector<HTMLElement>('[data-comparison-menu]');
+  if (menu) {
+    const controls = menu.querySelector<HTMLElement>('.radar-selector')!;
+    const [survey, first, second] = controls.querySelectorAll('select');
+    const destination = controls.querySelector('a')!;
+    const links = menu.querySelector<HTMLElement>('[data-comparison-links]')!;
+    const groups = new Map(
+      Array.from(
+        links.querySelectorAll<HTMLElement>('[data-survey]'),
+        (group) => {
+          const pairs = Array.from(group.querySelectorAll('a'), (link) => {
+            const [a, b] = link.querySelectorAll<HTMLElement>('[data-choice]');
+            return { link, a, b };
+          });
+          return [group.dataset.survey!, pairs] as const;
+        },
+      ),
+    );
+    const option = (element: HTMLElement) =>
+      new Option(element.textContent!.trim(), element.dataset.choice!);
+    function refreshSurvey() {
+      const pairs = groups.get(survey.value)!;
+      const selected =
+        pairs.find((pair) => pair.link.hasAttribute('data-current')) ??
+        pairs[0];
+      const choices = new Map(
+        pairs
+          .flatMap(({ a, b }) => [a, b])
+          .map((node) => [node.dataset.choice!, node]),
+      );
+      first.replaceChildren(...Array.from(choices.values(), option));
+      first.value = selected.a.dataset.choice!;
+      refreshAlternatives(selected.b.dataset.choice!);
+    }
+    function refreshAlternatives(preferred: string) {
+      const options = groups.get(survey.value)!.flatMap(({ a, b, link }) => {
+        const other =
+          a.dataset.choice === first.value
+            ? b
+            : b.dataset.choice === first.value
+              ? a
+              : null;
+        if (!other) return [];
+        const choice = option(other);
+        choice.selected = choice.value === preferred;
+        choice.dataset.href = link.href;
+        choice.dataset.label = link.dataset.label;
+        return [choice];
+      });
+      second.replaceChildren(...options);
+      updateLink();
+    }
+    function updateLink() {
+      destination.href = second.selectedOptions[0].dataset.href!;
+      destination.textContent = second.selectedOptions[0].dataset.label!;
+    }
+    survey.addEventListener('change', refreshSurvey);
+    first.addEventListener('change', () => refreshAlternatives(second.value));
+    second.addEventListener('change', updateLink);
+    refreshSurvey();
+    links.hidden = true;
+    controls.hidden = false;
+  }
+</script>

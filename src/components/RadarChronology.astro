@@ -3,6 +3,7 @@ import Icon from './Icon.astro';
 import { radarCore } from '../lib/radar/data';
 import {
   chronologyDateLabel,
+  chronologyFrame,
   shortTimelineDate,
 } from '../lib/radar/graphics.mjs';
 import {
@@ -35,6 +36,7 @@ const short = (day: string) =>
   english ? shorter.format(new Date(day)) : shortTimelineDate(day);
 const { terrains, events } = radarCore.chronology;
 const first = terrains[0];
+const initialFrame = first && chronologyFrame(first);
 const polls = new Map(documentedPolls.map((poll) => [poll.id, poll]));
 const terrainTitle = (terrain: (typeof terrains)[number]) => {
   const poll = polls.get(terrain.observationId);
@@ -175,6 +177,30 @@ const status = {
               <time data-chron-label="event"></time>
             </li>
           </ol>
+          <div class="radar-chron-scale" data-chron-scale aria-hidden="true">
+            <svg viewBox="0 0 320 44" preserveAspectRatio="none">
+              <line class="track" x1="12" x2="308" y1="22" y2="22" />
+              <line
+                data-period
+                x1={initialFrame.begin}
+                x2={initialFrame.finish}
+                y1="22"
+                y2="22"
+              />
+              <line
+                data-publication
+                x1={initialFrame.publication}
+                x2={initialFrame.publication}
+                y1="6"
+                y2="25"
+              />
+              <line data-event visibility="hidden" y1="22" y2="39" />
+            </svg>
+            <div>
+              <span data-from>{short(initialFrame.from)}</span>
+              <span data-until>{short(initialFrame.until)}</span>
+            </div>
+          </div>
           <p class="radar-note" data-chron-relation role="status" hidden></p>
         </div>
         <div class="radar-chron-sources">
@@ -358,6 +384,7 @@ const status = {
   import {
     chronologyDateLabel,
     chronologyRelation,
+    chronologyFrame,
     shortTimelineDate,
   } from '../lib/radar/graphics.mjs';
   import { english, t } from '../scripts/browser-copy';
@@ -412,23 +439,43 @@ const status = {
         : fullDate.format(new Date(date));
     }
     const eventSelect = selectors[1];
-    if (eventSelect && panels[1]) {
-      const current = eventSelect.value;
-      eventSelect.replaceChildren(
-        new Option(t('Sans événement ni document', 'No event or document'), ''),
-        ...Array.from(
-          panels[1].querySelectorAll<HTMLElement>('.radar-chron-row'),
-          (row) =>
-            new Option(
-              short(row.dataset.date!) +
-                ' · ' +
-                chronologyDateLabel(row.dataset.dateKind, language) +
-                ' · ' +
-                row.querySelector('h3')!.textContent!.trim(),
-              row.id,
-              row.id === current,
-            ),
+    const scale = chronology.querySelector<HTMLElement>('[data-chron-scale]')!;
+    const eventRows = Array.from(
+      panels[1]?.querySelectorAll<HTMLElement>('.radar-chron-row') ?? [],
+      (row) => ({
+        date: row.dataset.date!,
+        option: new Option(
+          short(row.dataset.date!) +
+            ' · ' +
+            chronologyDateLabel(row.dataset.dateKind, language) +
+            ' · ' +
+            row.querySelector('h3')!.textContent!.trim(),
+          row.id,
         ),
+      }),
+    );
+    // Keep every event selectable and keep direct links valid when the survey changes.
+    eventSelect.append(...eventRows.map((row) => row.option));
+    function groupByPeriod(start: string, end: string) {
+      const current = eventSelect.value;
+      const periods = [
+        t('Pendant les entretiens', 'During fieldwork'),
+        t('Avant les entretiens', 'Before fieldwork'),
+        t('Après les entretiens', 'After fieldwork'),
+      ].map((label) => {
+        const group = document.createElement('optgroup');
+        group.label = label;
+        return group;
+      });
+      for (const { date, option } of eventRows)
+        periods[date < start ? 1 : date > end ? 2 : 0].append(option);
+      eventSelect.replaceChildren(
+        new Option(
+          t('Sans événement ni document', 'No event or document'),
+          '',
+          true,
+        ),
+        ...periods.filter((group) => group.children.length),
       );
       eventSelect.value = current;
     }
@@ -457,6 +504,28 @@ const status = {
         return;
       const date = event?.dataset.date;
       const kind = event?.dataset.dateKind;
+      if (scale.dataset.survey !== survey?.id) {
+        groupByPeriod(start, end);
+        scale.dataset.survey = survey?.id;
+      }
+      const frame = chronologyFrame(
+        { start, end, published },
+        date ? { date } : undefined,
+      );
+      function segment(selector: string, from: number, to: number) {
+        const line = scale.querySelector(selector)!;
+        line.setAttribute('x1', String(from));
+        line.setAttribute('x2', String(to));
+      }
+      segment('[data-period]', frame.begin, frame.finish);
+      segment('[data-publication]', frame.publication, frame.publication);
+      if (frame.event !== null)
+        segment('[data-event]', frame.event, frame.event);
+      scale
+        .querySelector('[data-event]')!
+        .setAttribute('visibility', date ? 'visible' : 'hidden');
+      scale.querySelector('[data-from]')!.textContent = short(frame.from);
+      scale.querySelector('[data-until]')!.textContent = short(frame.until);
       labelDate(
         'start',
         start,
@@ -528,6 +597,7 @@ const status = {
     restore();
     chronology.dataset.timelineReady = '';
     for (const select of selectors) select.disabled = false;
+    if (!eventRows.length) eventSelect.disabled = true;
     if (location.hash.startsWith('#terrain-') && location.hash.includes('~'))
       document.getElementById('chronologie')?.scrollIntoView();
   }
