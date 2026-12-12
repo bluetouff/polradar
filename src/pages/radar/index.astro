@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Icon from '../../components/Icon.astro';
+import RadarSearch from '../../components/RadarSearch.astro';
 import RadarSeries from '../../components/RadarSeries.astro';
 import RadarPairs from '../../components/RadarPairs.astro';
 import RadarChronology from '../../components/RadarChronology.astro';
@@ -84,6 +85,7 @@ const previous = radarCore.archives.find(
           </a>
         ))}
       </nav>
+      <RadarSearch home />
     </header>
     <RadarPairs />
     <RadarSeries />

@@ -1,0 +1,106 @@
+---
+import Base from '../../../layouts/Base.astro';
+import RadarSearch from '../../../components/RadarSearch.astro';
+import { explorer } from '../../../lib/radar/explorer-data';
+import { digest } from '../../../lib/radar/polls.mjs';
+import { formatDate } from '../../../lib/data';
+import '../../../styles/radar-explorer.css';
+const tabs = [
+  ['scenarios', 'Scénarios'],
+  ['sensibilite', 'Sensibilité'],
+  ['classement', 'Classement'],
+  ['date', 'Rejouer'],
+  ['veille', 'Ma veille'],
+];
+const questions = [
+  'Qui a testé Attal sans Philippe ?',
+  'Philippe arrive-t-il au second tour ?',
+  'Quels scores sont les plus sensibles ?',
+];
+const names = new Map(explorer.people.map(({ id, name }) => [id, name]));
+---
+
+<Base
+  title="Explorer les sondages du Radar"
+  section="/radar/"
+  description="Retrouvez les listes testées, les écarts entre hypothèses d’une même enquête et les rangs aux premier et second tours."
+>
+  <div class="rx" id="radar-explorer" data-digest={digest(explorer)}>
+    <div class="rx-head">
+      <a href="/radar/">← Le Radar</a>
+      <span>Au {formatDate(explorer.asOf)}</span>
+    </div>
+    <h1>Explorer les sondages</h1>
+    <RadarSearch />
+    <details class="rx-help" hidden>
+      <summary>Exemples de questions</summary>
+      <div class="rx-examples">
+        {questions.map((q) => (
+          <a href={'#' + new URLSearchParams({ q })}>{q}</a>
+        ))}
+      </div>
+    </details>
+    <p role="alert" id="rx-alert" hidden></p>
+    <nav class="rx-views" aria-label="Vues des sondages" hidden>
+      {tabs.map(([id, label]) => (
+        <a href={'#vue=' + id} data-view={id}>
+          {label}
+        </a>
+      ))}
+    </nav>
+    <p role="status" id="rx-status" class="rx-status"></p>
+    <div class="rx-space" hidden>
+      <details class="rx-panel" open>
+        <summary></summary>
+        <div id="rx-controls"></div>
+      </details>
+      <section
+        aria-label="Résultats de l’exploration"
+        id="rx-results"
+        tabindex="-1"
+      ></section>
+    </div>
+    <section id="rx-static">
+      <h2>Dernières hypothèses publiées</h2>
+      <p>
+        Les filtres interactifs utilisent JavaScript.{' '}
+        <a href="/radar/enquetes/">Toutes les comparaisons par enquête</a> ·{' '}
+        <a href="/radar/editions/">Éditions archivées</a>
+      </p>
+      {explorer.rows.slice(0, 8).map((row) => (
+        <details>
+          <summary>
+            {row.institute} · {formatDate(row.published)} · {row.title}
+          </summary>
+          <ul>
+            {row.results.map(
+              (s: {
+                id: string;
+                value: number | null;
+                below: number | null;
+              }) => (
+                <li>
+                  {names.get(s.id)} ·{' '}
+                  {s.value !== null
+                    ? s.value.toLocaleString('fr-FR') + ' %'
+                    : s.below
+                      ? 'moins de ' + s.below + ' %'
+                      : 'score non publié'}
+                </li>
+              ),
+            )}
+          </ul>
+          <a href={row.source}>Tableau publié</a>
+        </details>
+      ))}
+    </section>
+    <footer class="rx-foot">
+      <a href="/radar/#methode">Méthode du Radar</a> ·{' '}
+      <a href="/api/radar/explorer.json">Données de l’explorateur (JSON)</a> ·{' '}
+      <a href="/mcp/documentation/">Accès pour les agents</a>
+    </footer>
+  </div>
+</Base>
+<script>
+  import '../../../scripts/radar-explorer.mjs';
+</script>

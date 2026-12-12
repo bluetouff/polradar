@@ -46,6 +46,15 @@ const themeLabel = (theme: (typeof themes)[number]) =>
       {t('Mes dossiers d’enquête', 'My research folders')} <Icon name="arrow" />
     </a>
   </header>
+  {!en && (
+    <p class="follow-radar">
+      <a href="/radar/explorer/#vue=veille">
+        <strong>Ma veille Radar</strong> <span data-radar-count></span>{' '}
+        <Icon name="arrow" />
+      </a>{' '}
+      Candidats, duels et changements de liste sur cet appareil.
+    </p>
+  )}
   <div id="follow-app" data-revision={sourceCommit}>
     <div class="follow-workspace-bar">
       <nav aria-label={t('Dans Mon suivi', 'My watchlist sections')}>
