@@ -26,8 +26,8 @@ for (const width of [320, 1440]) {
         'data-policy-version',
         version,
       );
-      await expect(page.locator('main')).toContainText(
-        'Groupe Rassemblement national',
+      await expect(page.locator('[data-offline-author]')).toHaveText(
+        'Rassemblement national parliamentary group',
       );
       await expect(
         page.getByText('300,000 euros', { exact: true }),
@@ -54,6 +54,9 @@ for (const width of [320, 1440]) {
         .click();
       await expect(page).toHaveURL(
         new RegExp('/mesures/' + record + '/#version-2$'),
+      );
+      await expect(page.locator('main .breadcrumbs')).toContainText(
+        'Groupe Rassemblement national',
       );
       await expect(
         page.locator('link[rel="alternate"][hreflang="en"]'),
