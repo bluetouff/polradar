@@ -218,60 +218,7 @@ const status = {
             ))}
           </div>
           {events.length ? (
-            <div data-radar-panels data-chron-group="event">
-              {events.map((event) => (
-                <article
-                  id={'evenement-' + event.id}
-                  class="radar-panel radar-chron-row"
-                  data-date={event.date}
-                  data-date-kind={event.dateKind}
-                >
-                  <span class="radar-chron-kind radar-event-kind">
-                    <Icon name="clock" />{' '}
-                    {chronologyDateLabel(event.dateKind, language)}
-                  </span>
-                  <h3 lang={eventLabels.get(event.id)?.language}>
-                    {eventLabels.get(event.id)?.text}
-                  </h3>
-                  <p>
-                    <time datetime={event.date}>{formatDate(event.date)}</time>
-                    {event.time &&
-                      t(' à ', ' at ') +
-                        event.time +
-                        ' (' +
-                        event.timezone +
-                        ')'}
-                    {' · '}
-                    {status[event.status as keyof typeof status] ??
-                      event.status}
-                  </p>
-                  {event.dateKind !== 'evenement' && event.eventDate && (
-                    <p>
-                      <b>
-                        {t(
-                          'Date annoncée de l’événement',
-                          'Announced date of the event',
-                        )}
-                      </b>{' '}
-                      <time datetime={event.eventDate}>
-                        {formatDate(event.eventDate)}
-                      </time>
-                    </p>
-                  )}
-                  <p class="radar-actions">
-                    {event.sources.map((ref) => (
-                      <a
-                        href={ref.url}
-                        lang={sourceTitle(ref.title, language).lang}
-                        rel="noreferrer"
-                      >
-                        {sourceTitle(ref.title, language).text}
-                      </a>
-                    ))}
-                  </p>
-                </article>
-              ))}
-            </div>
+            <div data-radar-panels data-chron-group="event"></div>
           ) : (
             <p class="radar-absence">
               {t(
@@ -328,7 +275,7 @@ const status = {
             <h3>{t('Événements et documents', 'Events and documents')}</h3>
             <ol>
               {events.map((event) => (
-                <li>
+                <li data-radar-panels>
                   <a href={'#evenement-' + event.id}>
                     {formatDate(event.date)} ·{' '}
                     {chronologyDateLabel(event.dateKind, language)} ·{' '}
@@ -336,6 +283,58 @@ const status = {
                       {eventLabels.get(event.id)?.text}
                     </span>
                   </a>
+                  <article
+                    id={'evenement-' + event.id}
+                    class="radar-panel radar-chron-row"
+                    data-date={event.date}
+                    data-date-kind={event.dateKind}
+                  >
+                    <span class="radar-chron-kind radar-event-kind">
+                      <Icon name="clock" />{' '}
+                      {chronologyDateLabel(event.dateKind, language)}
+                    </span>
+                    <h3 lang={eventLabels.get(event.id)?.language}>
+                      {eventLabels.get(event.id)?.text}
+                    </h3>
+                    <p>
+                      <time datetime={event.date}>
+                        {formatDate(event.date)}
+                      </time>
+                      {event.time &&
+                        t(' à ', ' at ') +
+                          event.time +
+                          ' (' +
+                          event.timezone +
+                          ')'}
+                      {' · '}
+                      {status[event.status as keyof typeof status] ??
+                        event.status}
+                    </p>
+                    {event.dateKind !== 'evenement' && event.eventDate && (
+                      <p>
+                        <b>
+                          {t(
+                            'Date annoncée de l’événement',
+                            'Announced date of the event',
+                          )}
+                        </b>{' '}
+                        <time datetime={event.eventDate}>
+                          {formatDate(event.eventDate)}
+                        </time>
+                      </p>
+                    )}
+                    <p class="radar-actions">
+                      {event.sources.map((ref) => (
+                        <a
+                          href={ref.url}
+                          lang={sourceTitle(ref.title, language).lang}
+                          rel="noreferrer"
+                        >
+                          {sourceTitle(ref.title, language).text}
+                        </a>
+                      ))}
+                    </p>
+                  </article>
                 </li>
               ))}
             </ol>
@@ -405,6 +404,11 @@ const status = {
     }
     const eventSelect = selectors[1];
     const scale = chronology.querySelector<HTMLElement>('[data-chron-scale]')!;
+    // Without JS each source opens under its catalogue link via :target.
+    // Reuse the same articles for the interactive timeline.
+    panels[1]?.append(
+      ...chronology.querySelectorAll('#chronologie-catalogue .radar-chron-row'),
+    );
     const eventRows = Array.from(
       panels[1]?.querySelectorAll<HTMLElement>('.radar-chron-row') ?? [],
       (row) => ({

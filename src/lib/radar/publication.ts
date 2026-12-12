@@ -63,6 +63,7 @@ export const radarEntries = {
   version: 1,
   ...outline,
   emptyHistory,
+  archiveRegister: '/api/radar/archives.json',
   items: [
     {
       ...outline,
@@ -211,7 +212,8 @@ export const radarEntries = {
       url: '/radar/editions/',
       firstVerifiedAt: radarCore.archives.at(-1)?.observedAt ?? null,
     },
-    ...radarCore.archives.map((entry) => ({
+    // The register carries the full campaign context of each frozen edition.
+    ...radarCore.archives.map(({ context, ...entry }) => ({
       ...entry,
       export: entry.data,
     })),

@@ -662,25 +662,16 @@ function mount(data) {
       const header = table.createTHead().insertRow();
       header.append(el('th', t('Candidature', 'Candidate')));
       keys.replaceChildren();
-      for (const [i, p] of slice.entries()) {
+      const comparisons = slice.map((p, i) => {
         const code = String(offset + i + 1);
         const head = el('th', code);
         head.scope = 'col';
         header.append(head);
         const r = rows.get(p.aId);
-        keys.append(
-          anchor(
-            code +
-              ' · ' +
-              pairLabel(p) +
-              ' · ' +
-              r.institute +
-              ' · ' +
-              day(r.end),
-            p.url,
-          ),
-        );
-      }
+        const label = [pairLabel(p), r.institute, day(r.end)].join(' · ');
+        keys.append(anchor(code + ' · ' + label, p.url));
+        return { pair: p, label };
+      });
       const body = table.createTBody();
       for (const row of values) {
         const tr = body.insertRow(),
@@ -688,7 +679,7 @@ function mount(data) {
         th.scope = 'row';
         th.append(route(name(row.id), { vue: 'classement', candidat: row.id }));
         tr.append(th);
-        for (const p of slice) {
+        for (const { pair: p, label } of comparisons) {
           const td = tr.insertCell(),
             delta = row.values.get(p.id);
           if (delta == null) {
@@ -700,7 +691,7 @@ function mount(data) {
             'aria-label',
             name(row.id) +
               ' · ' +
-              pairLabel(p) +
+              label +
               ' · ' +
               sign(delta) +
               t(

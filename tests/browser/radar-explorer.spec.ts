@@ -1,6 +1,29 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 
 const path = '/radar/explorer/';
+async function checkLisnardComparisons(page: Page, english = false) {
+  const base = english ? '/en/radar/surveys/' : '/radar/enquetes/';
+  const month = english ? 'Dec' : 'déc.';
+  for (const [label, change, target] of [
+    [
+      `Odoxa · 3 ${month} 2026`,
+      english ? '+6.5' : '+6,5',
+      'odoxa-2026-12-02/#paire-89b8f095286ad54e9a566945',
+    ],
+    [
+      `Elabe · 11 ${month} 2026`,
+      '+6',
+      'elabe-2026-12-10/#paire-317510528501a8f6b72eb524',
+    ],
+  ]) {
+    const link = page.getByRole('link', {
+      name: 'Édouard Philippe · − David Lisnard · ' + label,
+    });
+    await expect(link).toHaveText(change);
+    await expect(link).toHaveAttribute('href', base + target);
+  }
+}
+
 test('une question ouvre une recherche reproductible sans requête nominative', async ({
   page,
 }) => {
@@ -45,14 +68,7 @@ test('la matrice donne accès aux deux listes et le classement distingue égalit
 }) => {
   await page.setViewportSize({ width: 1280, height: 840 });
   await page.goto(path + '#vue=sensibilite');
-  const link = page
-    .getByRole('link', { name: /Édouard Philippe · − David Lisnard/ })
-    .and(page.locator('a[href*="/odoxa-2026-12-02/"]'));
-  await expect(link).toHaveText('+6,5');
-  await expect(link).toHaveAttribute(
-    'href',
-    '/radar/enquetes/odoxa-2026-12-02/#paire-89b8f095286ad54e9a566945',
-  );
+  await checkLisnardComparisons(page);
   await page.locator('#rx-type').selectOption('multiple');
   await page.getByRole('button', { name: 'Suivantes' }).click();
   await expect(page.locator('.rx-matrix thead th').nth(1)).toHaveText('6');
@@ -186,14 +202,7 @@ test('English Radar supports keyboard searches, survey links and all five views 
   await page.locator('#rx-top').selectOption('incertain');
   await expect(page.locator('.rx-rank').first()).toContainText('Inconclusive');
   await page.locator('[data-view=sensibilite]').click();
-  const link = page
-    .getByRole('link', { name: /Édouard Philippe · − David Lisnard/ })
-    .and(page.locator('a[href*="/odoxa-2026-12-02/"]'));
-  await expect(link).toHaveText('+6.5');
-  await expect(link).toHaveAttribute(
-    'href',
-    '/en/radar/surveys/odoxa-2026-12-02/#paire-89b8f095286ad54e9a566945',
-  );
+  await checkLisnardComparisons(page, true);
   await page.locator('[data-view=date]').click();
   await page.locator('#rx-date').fill('2026-12-07');
   const slider = page.locator('#rx-slider');

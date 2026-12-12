@@ -70,4 +70,6 @@ Chaque institut canonique contribue une fois. Le dernier terrain dans les 14 jou
 
 Dans `/api/radar/index.json`, une série dont le tableau `history` est vide reprend le calendrier commun `emptyHistory` à la racine de l’index. Chaque semaine de ce calendrier compte zéro institut et une médiane indisponible (`null`). Dès qu’une semaine comporte une observation, la série conserve tout son calendrier. L’export `/api/radar/v1.json` fournit toujours les historiques complets dans `series[].history`.
 
+Le champ `archiveRegister` de l’index renvoie à `/api/radar/archives.json`. Pour retrouver le contexte de campagne d’une édition, chercher son identifiant `id` dans ce registre et lire `context`. L’index garde les dates, les comptes, les aperçus et les éventuels avis de retrait.
+
 Le registre de disponibilité historique se base sur l’instant de publication attestée ou, à défaut, le premier constat public. L’arrêt des données et la disponibilité de l’édition sont conservés séparément. Le Studio publie des SVG par empreinte pour les paires qualifiées. La commande de conservation peut les archiver avec leurs données et leur provenance dans les limites déjà fixées.

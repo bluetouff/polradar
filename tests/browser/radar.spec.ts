@@ -36,6 +36,15 @@ test('le catalogue Radar garde les preuves et renvoie à la formulation complèt
       entry,
     ]),
   );
+  expect(catalogue.archiveRegister).toBe('/api/radar/archives.json');
+  const archives = await (await request.get(catalogue.archiveRegister)).json();
+  const byId = new Map(
+    catalogue.items.map((row: { id: string }) => [row.id, row]),
+  );
+  for (const { id, context, ...entry } of archives) {
+    expect(byId.get(id)).toMatchObject({ id, ...entry });
+    expect(byId.get(id)).not.toHaveProperty('context');
+  }
   let documentedQuestions = 0;
   for (const item of catalogue.items) {
     if (!item.evidence) continue;
@@ -368,6 +377,17 @@ test('les choix de la page et les anciens liens restent lisibles sans JavaScript
   const event = data.chronology.events[1];
   await page.goto('/radar/#evenement-' + event.id);
   await expect(page.locator('#evenement-' + event.id)).toBeVisible();
+  const nextEvent = data.chronology.events[0];
+  const nextId = 'evenement-' + nextEvent.id;
+  const nextLink = page.locator(
+    '#chronologie-catalogue a[href="#' + nextId + '"]',
+  );
+  await nextLink.press('Enter');
+  await expect(page.locator('#evenement-' + event.id)).toBeHidden();
+  await expect(
+    page.locator('#' + nextId + ' .radar-actions a').first(),
+  ).toHaveAttribute('href', nextEvent.sources[0].url);
+  await expect(page.locator('#' + nextId)).toBeVisible();
   await expect
     .poll(() => page.evaluate(() => document.documentElement.scrollWidth))
     .toBeLessThanOrEqual(320);
