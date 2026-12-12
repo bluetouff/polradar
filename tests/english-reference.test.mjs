@@ -191,3 +191,81 @@ test('English source references use the same terminology in programme headings a
     /workers and jobseekers/i,
   );
 });
+
+test('reading notes keep amendment, catalogue and subsection identifiers intact', () => {
+  const notes = labels[3];
+  const references =
+    /\b(?:[A-Z]+\d+(?:-\d+)?(?:\/\d+)?|(?:I|II)-(?:CF)?\d+|\d+ bis|IGPN|IGGN)\b/g;
+  for (const [original, english] of Object.entries(notes)) {
+    const identifiers = original.match(references);
+    if (identifiers)
+      assert.deepEqual(
+        english.match(references)?.sort(),
+        identifiers.sort(),
+        original,
+      );
+    if (/\bOTAN\b/.test(original)) assert.match(english, /\bNATO\b/, original);
+    if (/\bGuyane\b/.test(original))
+      assert.match(english, /French Guiana/, original);
+  }
+  assert.match(
+    notes[
+      'Modification de l’article 17 et exposé sommaire de l’amendement CE488.'
+    ],
+    /Article 17.*CE488/,
+  );
+  assert.match(notes['Notice d’autorité FRBNF12468111'], /FRBNF12468111/);
+});
+
+test('reading notes preserve the direction and scope of the proposal', () => {
+  const notes = labels[3];
+  const cases = [
+    [
+      'La demande porte sur le déploiement de militaires, et non sur la totalité de l’aide française.',
+      /withdrawal.*troops.*believes.*Ukraine.*does not extend to all French aid/i,
+    ],
+    [
+      'La proposition concerne la revalorisation des prestations sociales. Cet entretien ne répartit pas l’effort entre les autres postes de dépenses.',
+      /freezing social benefits/i,
+    ],
+    [
+      'Le programme veut reprendre le contrôle public d’opérateurs et revenir sur la libéralisation. Il ne fixe pas de tarif dans ce passage.',
+      /back under public control.*reversing liberalisation/i,
+    ],
+    [
+      'PDF, page 20. Repère : Prévoir l’inéligibilité définitive pour les atteintes graves à la probité.',
+      /lifetime ban on standing for election/i,
+    ],
+    [
+      'p. 11, Faire de la dépendance une grande cause nationale, ligne sur les travaux.',
+      /independence.*home adaptations/i,
+    ],
+    [
+      'p. 25, § 2.1, « Aligner la rémunération des heures complémentaires sur celle des heures supplémentaires » (objet du passage).',
+      /part-time.*extra hours.*overtime/i,
+    ],
+  ];
+  for (const [original, meaning] of cases)
+    assert.match(notes[original], meaning, original);
+});
+
+test('the same French locator has the same English reading note across records and document sections', () => {
+  const [sources, , headings, notes] = labels;
+  for (const dictionary of [
+    sources,
+    headings,
+    data('english-document-sections'),
+    data('english-source-titles'),
+    data('english-programme-editions'),
+  ])
+    for (const [original, translation] of Object.entries(dictionary))
+      if (Object.hasOwn(notes, original))
+        assert.equal(translation, notes[original], original);
+  const details = data('english-policy-details');
+  for (const { id, sourceRefs } of data('measures')) {
+    if (!Object.hasOwn(details, id)) continue;
+    for (const [index, { locator }] of sourceRefs.entries())
+      if (Object.hasOwn(notes, locator))
+        assert.equal(details[id].locators[index], notes[locator], id);
+  }
+});

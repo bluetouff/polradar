@@ -31,14 +31,14 @@
     "from": "f098dc0fa24e3b9c4021b7f2f50a2eb42eccb12c6582dbf76c0438554d346936",
     "edition": "Opening speech, summary published on 30 September 2026",
     "locators": [
-      "Official summary of the opening speech, section on the war in Ukraine."
+      "Official summary of the speech opening the political season · Section on the war in Ukraine."
     ],
     "timing": "From the time the candidate takes office."
   },
   "asselineau-baisser-cotisations-pme-premiers-jours": {
     "from": "1142af9f7ee20a06b1ad5c3152acf8bde51df883923c060344881ee265decbdf",
     "edition": "Georges Kuzmanovic’s interview with François Asselineau",
-    "locators": ["The first 100 days programme."],
+    "locators": ["Plans for the first hundred days"],
     "timing": "In the first 100 days in office"
   },
   "asselineau-cannabis-prevention-usagers-sanctions-trafic": {
@@ -56,7 +56,7 @@
   "asselineau-revaloriser-salaire-minimum-premiers-jours": {
     "from": "aeef537914a24c6444ba2f17309e35967fa93922e3a6ba59248ae7afb8b2ff4d",
     "edition": "Georges Kuzmanovic’s interview with François Asselineau",
-    "locators": ["The first 100 days programme."],
+    "locators": ["Plans for the first hundred days"],
     "timing": "In the first 100 days in office"
   },
   "attal-boitiers-e85": {
@@ -82,7 +82,7 @@
     "from": "7734ff1e322827866e42b9bb20b981a8ecbf22131033e4c41f2e5125e8069a25",
     "edition": "Renaissance, plan for a new pension system",
     "locators": [
-      "First bullet under making funded pensions accessible to everyone."
+      "First bullet point under “Making funded pensions accessible to everyone”."
     ],
     "beneficiaries": "Lower-income households saving into funded pensions."
   },
@@ -93,11 +93,11 @@
     "timing": "The campaign’s policy paper says the plan would start in early 2027. Its account of the debate does not say when the levy would end.",
     "financing": "The campaign policy sheet cites savings on unemployment insurance and statutory sick pay. It does not break down how much each saving would contribute to replacing CSG revenue.",
     "locators": [
-      "Live broadcast of 16 November at 8:30 pm Paris time, remarks by Gabriel Attal.",
-      "Discussion of household purchasing power, Gabriel Attal’s proposal on take-home pay.",
-      "Discussion of pay, abolition of the CSG levy on wages.",
-      "Estimated gain at the campaign’s benchmark salary and paragraph on financing the plan.",
-      "3 min 42 sec–4 min 06 sec. Proposed abolition of CSG and example at €2,200 monthly take-home pay."
+      "Live coverage on 16 November at 20:30 (Paris time) · Remarks by Gabriel Attal",
+      "Gabriel Attal’s proposal on take-home pay in the section on purchasing power.",
+      "Section on pay · Abolishing the CSG levy on wages.",
+      "The campaign’s estimate of the gain for someone on the median wage and the paragraph on funding the proposed pay increase.",
+      "3:42–4:06 · Proposal to abolish the CSG social levy, with an example for someone taking home €2,200 a month"
     ],
     "amounts": [
       {
@@ -167,9 +167,7 @@
   "attal-orienter-nouvelles-places-superieur-avec-partenaires-sociaux": {
     "from": "fdec9df1a5338faf261435df1c2d340e1577f81b11444413793a5a6c50cb88bb",
     "edition": "franceinfo 8:30 interview · 9 December 2026",
-    "locators": [
-      "11 min 25 sec–11 min 51 sec. Choice of fields and employment prospects."
-    ]
+    "locators": ["11:25–11:51 · Answer on courses and job prospects"]
   },
   "attal-reconversion-geoenergie": {
     "from": "eff4adcdf0fbdf35ebeb8a6ccdb8d5f5e1c309ec6d6755a12478d33a2fb3eaaa",
@@ -181,7 +179,7 @@
     "from": "d6f985d7e1585f0365d9a9d79e20c7e888de1138cb26fea32dfc699fd9a56541",
     "edition": "2027 presidential campaign",
     "locators": [
-      "Presentation of the number of people to train and the deadline.",
+      "Training target and deadline",
       "Section on creating a childcare savings account."
     ],
     "timing": "By 2030.",
@@ -196,8 +194,8 @@
     "from": "834f1ad53f2c354c76094a164f3bc4b6a130b24d20492d35d046a5b63a55f348",
     "edition": "2027 presidential campaign",
     "locators": [
-      "Target and terms for expanding computing capacity.",
-      "Target of the measure on European computing capacity."
+      "Target and conditions for expanding computing capacity",
+      "Target in the proposal on European computing capacity"
     ],
     "metrics": {
       "part-calcul-europeen": {
@@ -210,7 +208,7 @@
     "from": "8ac630be1d2ec53fd1771d4d3e0bd5d4c0026c1f6aa4eda57fd93b945a946612",
     "edition": "Address to Unicancer, 24 November 2026",
     "locators": [
-      "Section on reaching people sooner to offer screening, final paragraph, second proposal."
+      "Reaching people earlier for screening · Second proposal in the final paragraph."
     ],
     "timing": "By 2030."
   },
@@ -246,7 +244,7 @@
     "from": "5d4263648923b029c03f2fb325a511cd9b1a4957122bf7d4d6e713987eefd7a2",
     "edition": "Address to Unicancer, 24 November 2026",
     "locators": [
-      "Section on speeding up access to innovative treatments, paragraph on enrolling the first patient."
+      "Section on speeding up access to new treatments · Paragraph on how long it takes to enrol the first patient."
     ],
     "metrics": {
       "delai-cible-inclusion": {
@@ -274,14 +272,16 @@
   "batho-cofinancer-chefs-projet-resilience-locaux": {
     "from": "56606c9a12e7c0460e23717441d677e3aa081f90da3a355cc6dbb05443b2a374",
     "edition": "Pour un État-résilience",
-    "locators": ["Proposal 1, planning law."],
+    "locators": [
+      "Proposal 1 · Legislation on long-term climate resilience planning"
+    ],
     "financing": "Co-funded by the state."
   },
   "batho-renouveler-actee-renovation-batiments-publics": {
     "from": "fbef92e69ec66a0f43b9a1de99bc9d26edc8d2530eb3baeaab60d3563ce80595",
     "edition": "Delphine Batho’s statement of 30 November 2026",
     "locators": [
-      "Passage on backing the FNCCR and call to sign the letter to the prime minister.",
+      "Passage supporting the FNCCR and calling on readers to sign the letter to the prime minister.",
       "Letter to the prime minister requesting renewal of the programme beyond 2026.",
       "Annex, duration and funding of the ACTEE+ programme."
     ],
@@ -303,15 +303,13 @@
   "becht-dotation-investissement-territoires": {
     "from": "fc238f5a0d78956eb6eceb8114f79d12788438d5d0109ac25cee7c0a9478ac34",
     "edition": "Le Projet France, five proposed reforms",
-    "locators": ["Section on a new pact for local areas."],
+    "locators": ["A new pact for local areas"],
     "timing": "Over five years."
   },
   "becht-garantir-une-pension-mensuelle-de-1-200-euros-dans-certaines-situations": {
     "from": "f86008aed63b248474ab330f6adf9beda1f0901410a362202e088be7f7a54e02",
     "edition": "Olivier Becht, Le Projet France",
-    "locators": [
-      "Section titled Vivre et vieillir dans la dignité, on living and ageing with dignity."
-    ],
+    "locators": ["Living and ageing with dignity"],
     "amounts": [
       {
         "label": "Proposed monthly minimum pension",
@@ -334,7 +332,7 @@
     "from": "f9102c8b9fa7e6773c66ddf42d924c118b76c9f315725a21b42b9cc5bf27af65",
     "edition": "Le Projet France",
     "locators": [
-      "Passage on giving the justice system the resources to act and cutting waiting times.",
+      "Giving courts the resources to cut delays.",
       "Section on improving the efficiency of the justice system."
     ],
     "metrics": {
@@ -388,14 +386,14 @@
     "from": "cc9210923b937a67bc3f6d6500ff0e5010e1ff80d6f87ca5c582bb6134b3c58a",
     "edition": "La Voie, Juan Branco’s programme",
     "locators": [
-      "La Voie, p. 28, separate passages on school benefits, the national manufacturer and merging benefits including the back-to-school allowance (ARS)."
+      "La Voie, p. 28, separate passages on school benefits, a national factory for school supplies and merging benefits including the back-to-school allowance (ARS)."
     ],
     "financing": "The programme puts the combined savings at €3 billion a year. No figure is given for individual benefits."
   },
   "branco-climat-nouveaux-reacteurs": {
     "from": "e0ad2365e5dafe77679359488fbe46e4eec2964c7471f4b143ecef6526c73178",
     "edition": "La Voie, 2027 presidential programme",
-    "locators": ["Energy, environment and housing, p. 52."],
+    "locators": ["Energy, the environment and housing, p. 52"],
     "metrics": {
       "nouveaux-epr2": {
         "label": "EPR2 reactors to build",
@@ -406,7 +404,7 @@
   "branco-education-budget-universites": {
     "from": "fb2203438baf039b74dfbe90920ce06e3d988f875661ba9b86a0794f95a6983e",
     "edition": "La Voie, 2027 presidential programme",
-    "locators": ["Education, higher education section, p. 36."],
+    "locators": ["Higher education, p. 36"],
     "timing": "Immediate increase under the programme.",
     "financing": "Abolition of the research tax credit, under the programme.",
     "metrics": {
@@ -420,7 +418,7 @@
     "from": "57e856c440c399c84c0256e3ba42ed4000bd7ad1aada9d380cdaa7e334de6ead",
     "edition": "La Voie, 2027 presidential programme",
     "locators": [
-      "PDF p. 8, proposal to elect a defender of the peoples for nine years."
+      "PDF p. 8 · Elect a Defender of the Peoples for a nine-year term"
     ],
     "timing": "Nine-year term."
   },
@@ -428,7 +426,7 @@
     "from": "a1cc69e5902464fee3b4ed52163e2888c61a76f542f69e79e9fa0b4888c5401d",
     "edition": "La Voie, 2027 presidential programme",
     "locators": [
-      "PDF p. 50, proposal to fund citizen media with a tax on internet service providers."
+      "PDF p. 50 · Fund citizen media through a tax on internet service providers"
     ],
     "financing": "Earmarked tax on internet service providers."
   },
@@ -436,7 +434,7 @@
     "from": "f4d1332682bd360d0e7405d738a5ef292d0dce7038990fab3ab6914a68bb7c2d",
     "edition": "La Voie, full programme",
     "locators": [
-      "Education, secondary, primary and early years section, p. 39, proposal for at least 13 hours and 30 minutes of French a week in the first year of primary school."
+      "Secondary, primary and early years education, p. 39 · Provide at least 13 hours and 30 minutes of French a week in the first year of primary school"
     ],
     "metrics": {
       "francais-cp-hebdomadaire": {
@@ -448,16 +446,14 @@
   "branco-indemniser-les-victimes-des-pesticides": {
     "from": "0957593b99e195886bf69345679eb4fadcd5f674144cd4b1b53568b5f2685bd3",
     "edition": "La Voie, 2027 presidential programme",
-    "locators": [
-      "PDF p. 49, passage on compensating people harmed by pesticides."
-    ],
+    "locators": ["PDF p. 49 · Compensate people harmed by pesticides"],
     "beneficiaries": "People harmed by pesticides, starting with those affected by chlordecone."
   },
   "branco-instaurer-un-delai-avant-le-passage-des-elus-nationaux-dans-la-haute-fonction-pu": {
     "from": "24d30a671a4c1017b2e6e5180d70c2a9b28b777b30414085aaa778a1900f8028",
     "edition": "La Voie, 2027 presidential programme",
     "locators": [
-      "PDF p. 16, proposal for a waiting period before national elected officials can join the senior civil service."
+      "PDF p. 16 · Introduce a waiting period before nationally elected officials can join the senior civil service"
     ],
     "timing": "Five years before entering the senior civil service."
   },
@@ -465,7 +461,7 @@
     "from": "35a8b59ca34948651131d4b7f11f9e8d3816a74fbfcd613ee96f6c09e144c857",
     "edition": "La Voie, 2027 presidential programme",
     "locators": [
-      "PDF p. 48, proposal to ban certain categories of pesticides within five years."
+      "PDF p. 48 · Ban certain categories of pesticides within five years"
     ],
     "timing": "Five-year deadline for the announced ban."
   },
@@ -487,7 +483,7 @@
     "from": "01c9b6dedc35b7df00f3309bc6fe788bc4282278157f5e34f2a68bf3cc29a29c",
     "edition": "La Voie, 2027 presidential programme",
     "locators": [
-      "PDF p. 49, passage on opening maritime schools in mainland France and the overseas territories."
+      "PDF p. 49 · Open maritime schools in mainland France and the overseas territories"
     ],
     "beneficiaries": "France’s four mainland coastal areas and the overseas territories."
   },
@@ -495,7 +491,7 @@
     "from": "4edf72b150424411ab1bab11f4e9ef83d1b6b0f7691366138f3eebd3827b9cdc",
     "edition": "La Voie, 2027 presidential programme",
     "locators": [
-      "PDF p. 17, passage on opening a single point of contact for court users."
+      "PDF p. 17 · Create a single point of contact for court users"
     ],
     "beneficiaries": "People starting legal proceedings."
   },
@@ -523,9 +519,7 @@
   "branco-retablir-un-mandat-presidentiel-de-sept-ans": {
     "from": "a5fdec04a6dbaf2110827766b3ac12a053454caa0740714fec3ad7c824c3103d",
     "edition": "La Voie, 2027 presidential programme",
-    "locators": [
-      "PDF p. 9, proposal to restore a seven-year presidential term."
-    ],
+    "locators": ["PDF p. 9 · Restore a seven-year presidential term"],
     "timing": "Seven years per term, up to three terms."
   },
   "branco-suppression-prime-partage-valeur": {
@@ -548,8 +542,8 @@
     "from": "dd5752e80e1b7aab77dfe77ba972f2bd5810a008150ec5b4c41fb9b06aa24101",
     "edition": "Preliminary feasibility report on the Remontée citoyenne platform, January 2025",
     "locators": [
-      "Report p. 10, setup phase, digital infrastructure line.",
-      "Report p. 11, operating phase, platform maintenance line."
+      "Report, p. 10 · Set-up phase, row on digital infrastructure.",
+      "Report, p. 11 · Operating phase, row on platform maintenance."
     ],
     "metrics": {
       "cout-plateforme-initial": {
@@ -572,42 +566,40 @@
   "collovati-attendre-2031-pour-renegocier-les-concessions-dautoroutes": {
     "from": "f427dfeb42cd0d74eceb6f736502e9d284fe3c56e46d0efd685ea369a6f26b0e",
     "edition": "Christian Collovati’s presidential programme",
-    "locators": ["Section on motorway concessions."],
+    "locators": ["Section or passage · Motorway concessions"],
     "timing": "Renegotiations envisaged from 2031."
   },
   "collovati-europe-suspension-traites": {
     "from": "134543febab6d12e8f1d539de2fa3a9ce09ec0a7a227549e62313e7f7ea84648",
     "edition": "2027 campaign website, proposals in development",
-    "locators": ["Policy areas, Europe."],
+    "locators": ["Proposals by topic · Europe"],
     "timing": "Until the end of 2027, according to the campaign website."
   },
   "collovati-exonerer-de-cotisations-le-salaire-des-retraites-qui-travaillent": {
     "from": "3ba902a7cb0f52d4a03c74701b2f87cff4280be46c039c5960cc1bd0caf9bcd3",
     "edition": "Christian Collovati’s presidential programme",
-    "locators": ["Pensions, passage on people who work after retirement."],
+    "locators": ["Section or passage · Pensions · Working after retirement"],
     "beneficiaries": "Pensioners in paid employment."
   },
   "collovati-faire-recenser-les-habitants-et-logements-par-les-communes": {
     "from": "b132f850ef84802fdafbe79f6fbc49651b5c7c560f71fd37ee99b2e932dd050c",
     "edition": "Christian Collovati’s presidential programme",
-    "locators": [
-      "Section titled Recensement des citoyens, on the population census."
-    ],
+    "locators": ["Section or passage · The population census"],
     "timing": "Municipalities would conduct the census over two months."
   },
   "darboux-budget-europeen-defense-100-milliards": {
     "from": "26853f3f9c6d49c99ea69eb3d495c3b0c24d90a1abe9e987f6e1f0c4f1753eba",
     "edition": "France 2027, Vers une politique innovante",
     "locators": [
-      "Booklet, PDF p. 298, section on a common defence budget.",
-      "Section titled Approfondir notre vision presenting the party booklet."
+      "Booklet, PDF p. 298 · Section on a common defence budget",
+      "“Our policies in more detail” · Introduction to the party’s booklet."
     ],
     "financing": "EU tax on Big Tech announced in the booklet."
   },
   "delmur-aidants-remuneration-minimale": {
     "from": "b740e9e2fc1ca0af908f025db7cec67a4d77203f2fd45d4207a5cf06d6f09d34",
     "edition": "As de Cœur’s 2027 programme",
-    "locators": ["P. 25, older age and care needs."],
+    "locators": ["p. 25 · Old age and care needs"],
     "metrics": {
       "salaire-aidants": {
         "label": "Announced minimum wage",
@@ -618,7 +610,7 @@
   "delmur-bilan-sante-deux-ans": {
     "from": "fdba78f0c2115b25cd2770465fa9def73f12317aa6b8ada0c6b98a072e336db9",
     "edition": "As de Cœur’s 2027 programme",
-    "locators": ["Health and well-being, p. 16."],
+    "locators": ["p. 16 · Health and well-being"],
     "metrics": {
       "frequence": {
         "label": "Time between check-ups",
@@ -629,7 +621,7 @@
   "delmur-cantines-locales-bio": {
     "from": "9def1c0ad9ade494329204b83364e136e2551f1db88610e19263029b0c17519d",
     "edition": "As de Cœur’s 2027 programme",
-    "locators": ["P. 19, canteens and short supply chains."],
+    "locators": ["p. 19 · Canteens and short supply chains"],
     "metrics": {
       "part-francaise": {
         "label": "French products",
@@ -644,7 +636,7 @@
   "delmur-pension-minimale": {
     "from": "9fa400c223b2a30c26efc4fb952cb5e7bf0efff784bea177ce2bc011647e716f",
     "edition": "As de Cœur’s 2027 programme",
-    "locators": ["Page 18, section on small pensions"],
+    "locators": ["p. 18 · Low pensions"],
     "metrics": {
       "minimal-pension": {
         "label": "Announced minimum",
@@ -655,7 +647,7 @@
   "delmur-protection-victimes-conjugal": {
     "from": "315f4ae3d06eed614cd6e4a59f6ba78b42ec5d517b9298a30a1123eddd9cfc39",
     "edition": "As de Cœur’s 2027 programme",
-    "locators": ["P. 17, domestic violence."],
+    "locators": ["p. 17 · Domestic violence"],
     "metrics": {
       "distance-protection": {
         "label": "Proposed minimum distance",
@@ -666,7 +658,7 @@
   "delmur-tva-zero-hygiene": {
     "from": "c5891490878a34564294a3ec71d8e349675ea114a8b64d59fd2cc985f245f359",
     "edition": "As de Cœur’s 2027 programme",
-    "locators": ["P. 19, basic hygiene."],
+    "locators": ["p. 19 · Basic hygiene"],
     "metrics": {
       "tva-hygiene": {
         "label": "Proposed VAT rate",
@@ -704,9 +696,7 @@
   "dlf-bourse-medecins-zones-sous-dotees": {
     "from": "ed58eb0cfd77421ac01b389d8bb486978cb95d5a4582e6a0114784604f83e342",
     "edition": "Debout la France’s 2027 programme, regional balance",
-    "locators": [
-      "Section on equality between rural and urban residents, point 20."
-    ],
+    "locators": ["Equal treatment for rural and urban residents · Point 20"],
     "metrics": {
       "duree-exercice-zone-sous-dotee": {
         "label": "Length of the commitment to practise locally",
@@ -739,9 +729,7 @@
   "dlf-hopital-quarante-cinq-minutes": {
     "from": "70c8a0bcefaf4158b4d06afb841cd274c67698a61c120e71c9415ef14e06491d",
     "edition": "Debout la France’s 2027 programme, regional balance",
-    "locators": [
-      "Section on equality between rural and urban residents, point 18."
-    ],
+    "locators": ["Equal treatment for rural and urban residents · Point 18"],
     "metrics": {
       "trajet-maximal-hopital": {
         "label": "Target maximum journey time by car",
@@ -752,7 +740,7 @@
   "dlf-places-creches-cinq-ans": {
     "from": "0eec2f350ea34d7ec61c08de340ad0d48433c53e0bfed896077f11cc8054b3e6",
     "edition": "Debout la France’s family policy booklet, 2026 edition",
-    "locators": ["Family booklet, p. 3, childcare section."],
+    "locators": ["Family policy booklet, p. 3 · Childcare"],
     "timing": "Over five years.",
     "metrics": {
       "places-creche-cinq-ans": {
@@ -778,9 +766,7 @@
   "dlf-ric-millions-inscrits": {
     "from": "de74162ad39f80f51139ef2dab9f01b416df0f18fb3c5d4de0b751820233f475",
     "edition": "Debout la France’s 2027 programme, section on democratic reform and public integrity",
-    "locators": [
-      "Section on putting citizens at the centre of democracy, point 1."
-    ],
+    "locators": ["Putting citizens at the centre of democracy · Point 1"],
     "metrics": {
       "seuil-petition": {
         "label": "Supporters registered to vote",
@@ -791,7 +777,7 @@
   "dlf-salaires-nets-professeurs-quinze": {
     "from": "140a6fab2cb58e86a35104910abe9cfa65613b818fba428dc1f537dcdb4db2df",
     "edition": "Debout la France’s 2027 programme, education",
-    "locators": ["Training, point 41."],
+    "locators": ["Training, point 41"],
     "metrics": {
       "hausse-salaire-net": {
         "label": "Increase in take-home pay",
@@ -840,7 +826,7 @@
     "from": "d7de5940570f39ddf708a1c5be0f5178784e1aa46b696eab36e1c50f8e611108",
     "edition": "Emmanuel Dubuisson’s programme",
     "locators": [
-      "Section Ma vision du monde du travail et de l’économie, paragraph beginning En tant que Président."
+      "“My views on work and the economy” · Paragraph beginning “As President”"
     ],
     "beneficiaries": "Businesses"
   },
@@ -848,22 +834,20 @@
     "from": "2aac8cc18b9d0381e64839d975298d9b5777d3c5a6a5cb0c791b8ba540715f1b",
     "edition": "Emmanuel Dubuisson’s programme",
     "locators": [
-      "Section titled 15 solutions qui se rejoignent, card 03 on schools and creativity."
+      "“15 proposals with common ground” · Card 03 on education and creativity"
     ],
     "beneficiaries": "Pupils and young people in training"
   },
   "dubuisson-tva-achats-communaux": {
     "from": "a7cbaa52e464289df0efc6365bc73fb286528f5c9f95cb32a5bc5b5940f38d83",
     "edition": "Emmanuel Dubuisson’s 2027 presidential programme",
-    "locators": ["Section covering all territories."],
+    "locators": ["All regions"],
     "beneficiaries": "Municipalities, for eligible purchases."
   },
   "dupont-aignan-climat-gaz": {
     "from": "c0723169ca69c35c368a61204cbe0709b1546ba634a4b1e79df99ae8b124ae23",
     "edition": "Debout la France economic plan · version accessed on 17 November 2026",
-    "locators": [
-      "Measures to create jobs and bring them back to France, passage on gas."
-    ],
+    "locators": ["Creating jobs and bringing them back to France · Gas prices"],
     "metrics": {
       "baisse-prix-gaz": {
         "label": "Proposed tariff reduction",
@@ -906,7 +890,7 @@
   "dupont-aignan-education-recherche": {
     "from": "c7e1c6ee8f0993346e3aea17001bc4716b683d8dce56e802c9aebb7a0f51ca3c",
     "edition": "Debout la France economic plan · version accessed on 17 November 2026",
-    "locators": ["Public finance measures, research."],
+    "locators": ["Public finances · Research"],
     "metrics": {
       "depenses-recherche-pib": {
         "label": "Threshold the 2029 target would exceed",
@@ -918,8 +902,8 @@
     "from": "5e6f15ce9da6ce0779eafbbd9be6a5427607b1cd7bb3955738ffc3f269b62fcb",
     "edition": "Debout la France economic plan · version accessed on 17 November 2026",
     "locators": [
-      "List of social justice measures, point 10, pledge reaffirmed by the candidate.",
-      "Purchasing power measures, VAT and bank charges."
+      "Social justice proposals, point 10. The candidate reaffirmed this pledge.",
+      "Measures to boost purchasing power · VAT and bank charges"
     ],
     "metrics": {
       "produits-tva-zero": {
@@ -960,9 +944,9 @@
     "from": "baf0958e3c5aecf6852a4b2afce42fa223ff472a7ff0f4cda1687091b303877e",
     "edition": "Presidential programme presented on 12 November 2026",
     "locators": [
-      "Point 8 in the list of measures to restore order, reaffirmed by the candidate.",
+      "Measures to restore public order, point 8. The candidate reaffirmed this pledge.",
       "PDF p. 9, table of state resources, line on prison places.",
-      "Presentation of the economic programme and its costing at campaign headquarters."
+      "Presentation of the economic programme and its cost estimates at campaign headquarters."
     ],
     "metrics": {
       "places-prison-supplementaires": {
@@ -976,7 +960,7 @@
     "edition": "Presidential programme presented on 12 November 2026",
     "locators": [
       "PDF p. 9, table of state resources, recruitment line.",
-      "Presentation of the economic programme and its costing at campaign headquarters."
+      "Presentation of the economic programme and its cost estimates at campaign headquarters."
     ],
     "metrics": {
       "recrutements-forces-ordre": {
@@ -1000,7 +984,9 @@
   "dupont-aignan-retraites-age-maintien": {
     "from": "fd5d12bbc9cf5f48847106d374104d139d1a484c6c6969405f3614211e57e1a6",
     "edition": "Debout la France, economy and work",
-    "locators": ["Economy and work, item 14 on ensuring a decent pension"],
+    "locators": [
+      "Economy and employment · Point 14 on ensuring a dignified retirement"
+    ],
     "metrics": {
       "age-depart": {
         "label": "Target retirement age",
@@ -1014,7 +1000,7 @@
     "beneficiaries": "Each French newborn. The money would be locked away until retirement.",
     "locators": [
       "Social justice proposals, point 4. The candidate reaffirmed this pledge.",
-      "Purchasing power measures, capital for newborns."
+      "Measures to boost purchasing power · A lump sum for each newborn"
     ],
     "amounts": [
       {
@@ -1028,7 +1014,7 @@
     "edition": "Presidential programme presented on 12 November 2026",
     "locators": [
       "PDF p. 9, table of state resources, line on civic service.",
-      "Presentation of the economic programme and its costing at campaign headquarters."
+      "Presentation of the economic programme and its cost estimates at campaign headquarters."
     ],
     "metrics": {
       "duree-service-civique": {
@@ -1041,7 +1027,7 @@
     "from": "77daab117a9db49c7a5c256e0c016087d306420ddc7ae0f9876a151b6cf88ea8",
     "edition": "Debout la France economic plan · version accessed on 17 November 2026",
     "locators": [
-      "Measures to create jobs and bring them back to France, investment fund."
+      "Creating jobs and bringing them back to France · Investment fund"
     ],
     "amounts": [
       {
@@ -1053,7 +1039,7 @@
   "dupont-aignan-travail-heures": {
     "from": "46a5c0d20f6e98d28cc72b3f3b4a0e02c5b354cca38561fc56d14feca658de6d",
     "edition": "Debout la France economic plan · version accessed on 17 November 2026",
-    "locators": ["Purchasing power measures, overtime."],
+    "locators": ["Measures to boost purchasing power · Overtime"],
     "metrics": {
       "heures-supplementaires-exonerees": {
         "label": "Proposed annual cap",
@@ -1064,7 +1050,7 @@
   "dupont-aignan-travail-smic": {
     "from": "ed62c49ce601e7d4993ce6775c8f42abdf7c850393af1c696726c4d54d433617",
     "edition": "Debout la France economic plan · version accessed on 17 November 2026",
-    "locators": ["Purchasing power measures, minimum wage."],
+    "locators": ["Measures to boost purchasing power · Minimum wage (SMIC)"],
     "amounts": [
       {
         "label": "Proposed minimum wage",
@@ -1076,7 +1062,7 @@
     "from": "dcde66eb83ea47638f5e292431f357f1d9e2b0dfad7f49917373de47e076f9cd",
     "edition": "The Greens’ 2027 programme",
     "locators": [
-      "Chapter 23 on helping every pupil succeed, measure 2, PDF p. 90."
+      "Chapter 23, “Helping every pupil succeed”, measure 2, PDF p. 90."
     ],
     "metrics": {
       "revalorisation-enseignants": {
@@ -1089,7 +1075,7 @@
     "from": "c4ef0b65480ccb2c8260cef95cdf8248fc4b02ae8e839f1b4387484d0f9fc220",
     "edition": "The Greens’ 2027 programme",
     "locators": [
-      "Chapter 35 on helping young people become independent, measure 6, PDF p. 126."
+      "Chapter 35, “Helping young people become independent”, measure 6, PDF p. 126."
     ],
     "metrics": {
       "places-logement": {
@@ -1102,7 +1088,7 @@
     "from": "1ca3d1ee2ae3cd970cfe536af16e86a033b67f8394c2fa350b6142ea29ac9b73",
     "edition": "The Greens’ 2027 programme",
     "locators": [
-      "Chapter 45 on equality between towns and rural areas, measure 1, PDF p. 150."
+      "Chapter 45, “Equality between urban and rural areas”, measure 1, PDF p. 150."
     ],
     "metrics": {
       "maisons-france-services": {
@@ -1115,7 +1101,7 @@
     "from": "1bb33d9ca15d93e44558c25d9d8d2add7eee587785b1855e004951f0f9ced0a8",
     "edition": "The Greens’ 2027 programme",
     "locators": [
-      "Chapter 30 on access to quality care, measure 1, PDF p. 114."
+      "Chapter 30, “Access to high-quality healthcare”, measure 1, PDF p. 114."
     ],
     "metrics": {
       "centres-sante": {
@@ -1127,7 +1113,9 @@
   "ecologistes-passer-a-32-heures-sans-baisse-de-salaire-pour-les-metiers-penibles-ou-de-nu": {
     "from": "310bbb310aca4d3790faa3cc0138f2e259c4232d6f6cc4176370a03225293299",
     "edition": "The Greens’ 2027 programme",
-    "locators": ["Chapter 14 on improving work, measure 1, PDF p. 57."],
+    "locators": [
+      "Chapter 14, “Improving working conditions”, measure 1, PDF p. 57."
+    ],
     "metrics": {
       "temps-travail": {
         "label": "Proposed weekly hours",
@@ -1139,7 +1127,7 @@
     "from": "afcbdb07aa0f6afa582d9ef85ce057df912a4fa6bba9c2bf2038b0d242e62381",
     "edition": "The Greens’ 2027 programme",
     "locators": [
-      "Chapter 29 on prevention and care pathways, measure 5, PDF p. 111."
+      "Chapter 29, “Improving preventive care and the patient journey”, measure 5, PDF p. 111."
     ],
     "metrics": {
       "plafond-depassement": {
@@ -1152,7 +1140,7 @@
     "from": "854f00a1a1f5172852b5478ca452149e0e6c30211733081935b00ec778b934ad",
     "edition": "The Greens’ 2027 programme",
     "locators": [
-      "Chapter 60 on moving towards a federal Europe, measure 5, PDF p. 190."
+      "Chapter 60, “Moving towards a federal Europe”, measure 5, PDF p. 190."
     ],
     "metrics": {
       "budget-ue-2035": {
@@ -1169,15 +1157,15 @@
     "from": "6752d019b1a3f2ac4a5ef5afa3eeafdeb6391b334e252b0d8def7834b3a76c9a",
     "edition": "Solution Démocratique’s 2027 programme",
     "locators": [
-      "P. 11, section 1 A.",
-      "Presentation of Solution Démocratique’s programme and link to the full text."
+      "p. 11, § 1 A",
+      "Overview of Solution Démocratique’s programme and link to the full text."
     ],
     "timing": "In the week following the appointment of the prime minister."
   },
   "egger-immigration-bilan-politiques": {
     "from": "0c3047272452bff24f3bf3b19a3d3e873cac82ff518c702d90db6855fdcad2dc",
     "edition": "Solution Démocratique’s 2027 programme",
-    "locators": ["Section 9, Immigration, point B, pp. 20–21."],
+    "locators": ["§ 9, Immigration, point B, pp. 20–21"],
     "timing": "From the first year."
   },
   "egger-institutions-ric": {
@@ -1197,9 +1185,7 @@
   "egger-social-outre-mer-consultations": {
     "from": "a5a401a85e54e6e9edb3359e8cbaf7a054f2205e0399b67a66abed8a087e00a3",
     "edition": "Solution Démocratique’s 2027 programme",
-    "locators": [
-      "Section 5 on social and territorial divides, point C, p. 17."
-    ],
+    "locators": ["§ 5, Social and regional divides, point C, p. 17"],
     "timing": "From the first year."
   },
   "equinoxe-compagnons-ia-mineurs": {
@@ -1217,7 +1203,7 @@
     "from": "024e587a825412146d478024b95e434f1c8061aa05cc6f461e73dd1f73c95363",
     "edition": "Renouer, Équinoxe’s presidential programme",
     "locators": [
-      "PDF p. 14, proposal to elect the president by majority judgment for a single seven-year term."
+      "PDF p. 14 · Elect the president by majority judgment for a single seven-year term"
     ],
     "timing": "One seven-year term."
   },
@@ -1236,7 +1222,7 @@
     "from": "30744fc18658538ee7a63b066586cb2bd828ac4e6a4e279249263c2400e30611",
     "edition": "Renouer, Équinoxe’s presidential programme",
     "locators": [
-      "Renouer, p. 16, development plan for the pays de France local areas."
+      "Renouer, p. 16 · Development plan for local areas known as pays."
     ],
     "timing": "By 2040."
   },
@@ -1244,7 +1230,7 @@
     "from": "8bec9e70e296a67a0d7cc731e092bdad310b4250b70d690089e10e282959e70e",
     "edition": "Renouer, Équinoxe’s presidential programme",
     "locators": [
-      "PDF p. 48, passage on offering medical students public service commitment contracts by default."
+      "PDF p. 48 · Offer public service commitment contracts to medical students by default"
     ],
     "beneficiaries": "Medical students, who may accept, decline or leave the scheme."
   },
@@ -1252,7 +1238,7 @@
     "from": "494de28566021179119d37435fec2849644057bcfbee78f0f0360562ccd5de27",
     "edition": "Renouer, Équinoxe’s presidential programme",
     "locators": [
-      "Renouer, PDF p. 44, proposal on vegetarian meals in institutional catering."
+      "Renouer, PDF p. 44 · Proposal on vegetarian meals in canteens."
     ],
     "metrics": {
       "repas-vegetariens-minimum": {
@@ -1265,7 +1251,7 @@
     "from": "40992a82cd8f82d9d5af0c4f9dc569a5614871f9fe107d8f8ea2c57c1de973fe",
     "edition": "Renouer, Équinoxe’s presidential programme",
     "locators": [
-      "Renouer, PDF p. 48, passage on local consultations and mobile units."
+      "Renouer, PDF p. 48 · Passage on local consultations and mobile clinics."
     ],
     "metrics": {
       "structures-mobiles-multiplicateur": {
@@ -1286,7 +1272,7 @@
     "from": "c7fed805b2869fa252f903773c5a1b6aac50b06218e2b8b1fc3748ab010787dd",
     "edition": "Raphaël Glucksmann and Yannick Jadot’s booklet, presented on 9 November 2026",
     "locators": [
-      "State–region contracts on renewables, PDF p. 12.",
+      "Agreements between central and regional governments on renewables · PDF p. 12",
       "The first 100 days, section on phasing out fossil fuels to regain energy sovereignty, p. 12."
     ],
     "timing": "Capacity target for 2035."
@@ -1294,16 +1280,16 @@
   "glucksmann-climat-location-sociale": {
     "from": "7933a4120723ea370eeecac3be3ad4c45465596d1c134526ddecb272f8dade14",
     "edition": "Raphaël Glucksmann and Yannick Jadot’s booklet, presented on 9 November 2026",
-    "locators": ["The first 100 days, p. 10, subsidised car leasing."],
+    "locators": ["The first 100 days, p. 10 · Subsidised car leasing"],
     "timing": "Target of one million vehicles over five years."
   },
   "glucksmann-csg-salaires": {
     "from": "27194a0ab72cc45dd4cee8315b0e77c8308578d75c917eb6b1ee411da4303fca",
     "edition": "2027 presidential election, Restos du Cœur debate and EBRA group interview",
     "locators": [
-      "Pay pledge.",
-      "Live coverage on 16 November, 8.37 p.m. Paris time, remarks by Raphaël Glucksmann.",
-      "Candidate’s answers on the first measure of the term and how to fund it.",
+      "Pay pledge",
+      "Live coverage on 16 November at 20:37 (Paris time) · Remarks by Raphaël Glucksmann",
+      "The candidate’s answers on the first measure of the five-year term and how to pay for it.",
       "2:20:13–2:20:35, announced monthly gain of €85 to €150, timetable and funding."
     ],
     "beneficiaries": "Employees earning between the minimum wage and €4,000 net a month.",
@@ -1320,7 +1306,7 @@
     "from": "9688cac00cc752d7acb780f6979548ba00cfc327453d4ef8c285d1dd6733a6ae",
     "edition": "Place publique’s L’Acte I programme",
     "locators": [
-      "PDF Les 42 chantiers du projet, part I, action 8 on open-source digital alternatives."
+      "The plan’s 42 priorities (PDF), part I, priority 8 on open-source digital alternatives"
     ],
     "timing": "The party sets a five-year deadline for ending dependence on the largest US tech companies."
   },
@@ -1329,7 +1315,7 @@
     "edition": "BFMTV Grand Oral, 8 November 2026",
     "locators": [
       "30:46–31:18, Raphaël Glucksmann on the EU Digital Services Act.",
-      "38:47–39:19, applying the rules to major platforms."
+      "38:47–39:19 · Applying the rules to major platforms"
     ],
     "beneficiaries": "Social media users and major platforms operating in France."
   },
@@ -1352,9 +1338,7 @@
   "glucksmann-pass-mobilite-jeunes": {
     "from": "6862d5ab64c41bd5aa3e7a5278b54c469865cbbf6fc8705c6c9fd7766094e144",
     "edition": "Raphaël Glucksmann and Yannick Jadot’s booklet, presented on 9 November 2026",
-    "locators": [
-      "Ecological programme booklet, PDF p. 13, everyday transport."
-    ],
+    "locators": ["Green revolution booklet, PDF p. 13 · Everyday travel"],
     "beneficiaries": "Young people under 25",
     "metrics": {
       "tarif-journalier-mobilite-jeunes": {
@@ -1375,8 +1359,8 @@
     "from": "26f665dd5a3077945878a56b36cde59fd6ff67892c50c5954be7ad4313da3fb8",
     "edition": "Pay plan for the 2027 presidential election",
     "locators": [
-      "Pay pledge.",
-      "9:24–10:07, CSG cut at the minimum wage and example of a €2,000 monthly salary."
+      "Pay pledge",
+      "9:24–10:07 · Cutting the CSG social levy for minimum wage earners, with an example based on a monthly salary of €2,000"
     ],
     "metrics": {
       "gain-csg-au-smic": {
@@ -1389,7 +1373,7 @@
     "from": "031386725d78e072895b04ee0c50e150dcea4628ab6cd3bf76fc30c01320c4c9",
     "edition": "National Rally group’s 2027 alternative budget in the National Assembly",
     "locators": [
-      "Alternative budget table, p. 12, 2027 column in billions of euros, line for the Competition Authority."
+      "Alternative budget table, p. 12, 2027 column (billions of euros) · Competition Authority"
     ],
     "timing": "2027 alternative budget.",
     "metrics": {
@@ -1402,14 +1386,14 @@
   "groupe-rn-baisser-la-tva-sur-les-frais-veterinaires": {
     "from": "6faff361946f398904780a69a1b9df3b15b4d4e9d3b143002f115d7b1af10353",
     "edition": "2027 parliamentary alternative budget, October 2026 dossier",
-    "locators": ["PDF p. 12, proposal to cut VAT on veterinary bills."],
+    "locators": ["PDF p. 12 · Cut VAT on veterinary bills"],
     "beneficiaries": "Animal shelters and individuals paying veterinary bills."
   },
   "groupe-rn-banques-accessibilite-bancaire": {
     "from": "06b8e18eb3c1e93a013d681242f46b78d0c6e60056663e0eb196b1d8b01b038b",
     "edition": "National Rally group’s 2027 alternative budget",
     "locators": [
-      "Alternative budget table, p. 11, 2027 column in billions of euros, line for funding access to banking."
+      "Alternative budget table, p. 11, 2027 column (billions of euros) · Funding access to banking services"
     ],
     "timing": "2027 alternative budget.",
     "metrics": {
@@ -1423,7 +1407,7 @@
     "from": "b55febc26db59add97f758969114a22c6c87f6967087e97a2fda140a2a4bcfcc",
     "edition": "National Assembly amendment of 26 October 2026",
     "locators": [
-      "Amendment by Roger Chudeau and its co-signatories, subject, explanatory statement and record of withdrawal."
+      "Amendment by Roger Chudeau and his co-signatories, including its purpose, explanatory statement and record of withdrawal."
     ],
     "beneficiaries": "Support assistants for pupils with disabilities (AESH)."
   },
@@ -1467,7 +1451,7 @@
     "from": "61882de2b3adef7b34c4cd7b8c51ae98aed525d81a80bd25582f977141b429f3",
     "edition": "2027 parliamentary alternative budget, October 2026 dossier",
     "locators": [
-      "Alternative budget table, p. 11, 2027 column in billions of euros, line for EDF exports and dividends."
+      "Alternative budget table, p. 11, 2027 column (billions of euros) · EDF exports and dividends"
     ],
     "timing": "2027 alternative budget.",
     "metrics": {
@@ -1481,7 +1465,7 @@
     "from": "2ced54a569ccc1e2c09bcd34f5bda78fec82426c95154cce3f1fd3fb2860b916",
     "edition": "2027 parliamentary alternative budget, October 2026 dossier",
     "locators": [
-      "Alternative budget table, p. 11, 2027 column in billions of euros, line for wind energy taxation."
+      "Alternative budget table, p. 11, 2027 column (billions of euros) · Wind power taxation"
     ],
     "timing": "2027 alternative budget.",
     "metrics": {
@@ -1495,7 +1479,7 @@
     "from": "28fd988888d7e24bf677e69f506751cca54543a1142c92591732dda3f64d701a",
     "edition": "2027 parliamentary alternative budget, October 2026 dossier",
     "locators": [
-      "PDF p. 12, proposal to extend the extra half-share in the tax calculation to all widowed people."
+      "PDF p. 12 · Extend the extra half share for income tax purposes to all widowed taxpayers"
     ],
     "beneficiaries": "Widowed people."
   },
@@ -1518,7 +1502,7 @@
     "from": "e240c312d68dd11d8494038d5250ae0da310ac1f2d953295d51c421734886927",
     "edition": "2027 parliamentary alternative budget, October 2026 dossier",
     "locators": [
-      "Alternative budget table, p. 12, 2027 column in billions of euros, line for the corporation tax adjustment."
+      "Alternative budget table, p. 12, 2027 column (billions of euros) · Corporation tax adjustment"
     ],
     "timing": "2027 alternative budget.",
     "metrics": {
@@ -1551,7 +1535,7 @@
     "from": "ba8aef27a9339242dc54e962b4ae8556df44f36f6ec2329305f2e368b81a6a03",
     "edition": "2027 parliamentary alternative budget, October 2026 dossier",
     "locators": [
-      "Alternative budget table, p. 11, 2027 column in billions of euros, line for access to electricity and gas markets."
+      "Alternative budget table, p. 11, 2027 column (billions of euros) · Access to electricity and gas markets"
     ],
     "timing": "2027 alternative budget.",
     "metrics": {
@@ -1565,7 +1549,7 @@
     "from": "10dcba52b591b37f84035d38134a03c2f9422a9ca6c22aceeaab2f881cc5e4d2",
     "edition": "2027 parliamentary alternative budget, October 2026 dossier",
     "locators": [
-      "Alternative budget table, p. 11, 2027 column in billions of euros, line for corporate philanthropy."
+      "Alternative budget table, p. 11, 2027 column (billions of euros) · Corporate philanthropy"
     ],
     "timing": "2027 alternative budget.",
     "metrics": {
@@ -1587,7 +1571,7 @@
     "from": "7592c4d9e73ffb65a8461a7017ec074b0bdce7c318466b8dd9a1c8bb6f09e6db",
     "edition": "2027 parliamentary alternative budget, October 2026 dossier",
     "locators": [
-      "PDF p. 4, proposal to reserve family allowances for households with a French parent."
+      "PDF p. 4 · Limit family benefits to households with at least one French parent"
     ],
     "beneficiaries": "Households with at least one parent who is a French citizen."
   },
@@ -1595,7 +1579,7 @@
     "from": "8a6564f71a2a0559ff16a764a6fdcd7e7f6177f0fd6f76e3acedcc462e206f04",
     "edition": "National Rally group’s 2027 alternative budget in the National Assembly",
     "locators": [
-      "Annex, p. 11, line on the frequency of mutually agreed terminations."
+      "Annex, p. 11, row on how often employment contracts end by mutual agreement."
     ],
     "metrics": {
       "delai-rupture": {
@@ -1609,7 +1593,7 @@
     "edition": "2027 parliamentary alternative budget · October 2026 dossier",
     "timing": "2027 alternative budget.",
     "locators": [
-      "Page 12 of the alternative budget table. The 2027 column uses billions of euros. Row on inherited real estate."
+      "Alternative budget table, p. 12, 2027 column (billions of euros) · Inherited property"
     ],
     "metrics": {
       "exoneration-immobilier": {
@@ -1626,7 +1610,7 @@
     "from": "e4da7cf59361ada4da1c621d6db419114848784e19d4490d27ca01ec0b7defe5",
     "edition": "National Rally group’s 2027 alternative budget in the National Assembly",
     "locators": [
-      "Alternative budget table, p. 11, 2027 column in billions of euros, line for the tourist visa stamp duty."
+      "Alternative budget table, p. 11, 2027 column (billions of euros) · Stamp duty on tourist visas"
     ],
     "timing": "2027 alternative budget.",
     "metrics": {
@@ -1640,7 +1624,7 @@
     "from": "c26007a87e25a2831a59a9b04b351ccf0505499f6029426a62cc1170a28d274e",
     "edition": "2027 parliamentary alternative budget, October 2026 dossier",
     "locators": [
-      "Alternative budget table, p. 12, 2027 column in billions of euros, line for VAT collected at source."
+      "Alternative budget table, p. 12, 2027 column (billions of euros) · VAT collected at source"
     ],
     "timing": "2027 alternative budget.",
     "metrics": {
@@ -1654,7 +1638,7 @@
     "from": "f3d734747121705d6b08e8648ffcd1ab1690810bd6270137611d189c21ecd5dd",
     "edition": "2027 presidential election",
     "locators": [
-      "Economic section, pensions, first paragraph.",
+      "Economy · Pensions, opening paragraph",
       "Pensions, first paragraph.",
       "14:50–15:09, respective roles of pay-as-you-go and funded pensions."
     ],
@@ -1663,9 +1647,7 @@
   "herlin-places-prison": {
     "from": "0fbce9c1695b73d72fac94307242250544524cb68d9d86882860b9e63d3f64fe",
     "edition": "2027 presidential election",
-    "locators": [
-      "Section on the state’s core functions, first justice measure."
-    ],
+    "locators": ["Core functions of the state · Justice, first measure."],
     "metrics": {
       "places-prison-supplementaires-minimum": {
         "label": "Announced minimum",
@@ -1687,13 +1669,15 @@
   "herlin-reconstruire-tuileries": {
     "from": "77e72aade49de34072baaaede8339b0a57c0bf6542e51c805e449df4fa1cc3ab",
     "edition": "2027 presidential election",
-    "locators": ["Déprogramme régalien, culture section, second point."],
+    "locators": [
+      "Programme on the core functions of the state, second point on culture."
+    ],
     "financing": "Public and private funds."
   },
   "herlin-semaine-40-heures": {
     "from": "ec176d5083aa84b97a13e06f50e67ca343413c6a20220ffd5edddce121e80962",
     "edition": "2027 presidential election",
-    "locators": ["Labour and unemployment, first paragraph."],
+    "locators": ["Employment and unemployment · Opening paragraph."],
     "metrics": {
       "duree-hebdomadaire": {
         "label": "Proposed duration",
@@ -1705,7 +1689,7 @@
     "from": "be7f74c508a0c3943fd870cae34db075a2ce481286cd409b455c147cc5a94f3a",
     "edition": "2027 presidential election",
     "locators": [
-      "State functions, democracy section, passage on a seven-year term."
+      "Core functions of the state · Democracy, passage on a seven-year presidential term."
     ],
     "metrics": {
       "duree-mandat": {
@@ -1718,7 +1702,7 @@
     "from": "6093c7c6b3e75840b0151df05d67acc78484c7a52882b5dbc5701fd396778be2",
     "edition": "Statement of 15 September 2026",
     "locators": [
-      "Reproduced statement of 15 September, passage on the pension calculation.",
+      "Quoted statement of 15 September, passage on how pensions are calculated.",
       "Applicable rules, section on the 25 highest-earning years for private-sector employees."
     ],
     "metrics": {
@@ -1739,7 +1723,7 @@
   "kazib-hausse-generale-salaires": {
     "from": "bcad70054e1750500bf0fb16cdcc96f3cfb1f9d489fa2115c85fdbae455d3985",
     "edition": "First measures of the 2027 campaign",
-    "locators": ["Workstream 1, first list, point on wages."],
+    "locators": ["Priority 1, first list, point on wages."],
     "metrics": {
       "augmentation": {
         "label": "Announced increase",
@@ -1750,7 +1734,7 @@
   "kazib-retraites-age": {
     "from": "566d38a61f48fca57e02d05b18e032a19a3378699d98da32784b61fb4e278bfb",
     "edition": "2027 presidential campaign",
-    "locators": ["Quel programme pour affronter le patronat, pensions section"],
+    "locators": ["How should workers take on employers? · Pensions"],
     "metrics": {
       "age-retraite": {
         "label": "Proposed general retirement age",
@@ -1765,7 +1749,7 @@
   "kazib-revenu-etudiant-smic": {
     "from": "69eed97ab746e37139bedb54b30fd6b65bec3c60727175ddbfdc88c2624e16cc",
     "edition": "First measures of the 2027 campaign",
-    "locators": ["First measures for 2027, workstream 1, student income."],
+    "locators": ["Initial measures for 2027, priority 1 · Student income"],
     "beneficiaries": "Students.",
     "financing": "Employers would fund it, according to the campaign."
   },
@@ -1773,7 +1757,7 @@
     "from": "74691e3ab45b492c641e07561bc6392901bd8c05e1fb2abe39fc1f11a59507e9",
     "edition": "2027 presidential campaign",
     "locators": [
-      "Quel programme pour affronter le patronat, passage on the minimum wage.",
+      "How should workers take on employers? · Minimum wage (SMIC)",
       "Anasse Kazib’s remarks, first point on the list of demands."
     ],
     "amounts": [
@@ -1787,7 +1771,7 @@
     "from": "5f29f5a543b98b8df6e3efcf1d27e0a83653381b8f3ca72dfc8ec7cfdae8aa2e",
     "edition": "2027 presidential campaign",
     "locators": [
-      "Quel programme pour affronter le patronat, passage on working hours.",
+      "How should workers take on employers? · Working hours",
       "1:56:04, Anasse Kazib sets out the terms of a 28-hour week."
     ],
     "metrics": {
@@ -1849,9 +1833,7 @@
   "lassalle-indexation-retraites-2022": {
     "from": "78097b97731e31ffac486623e0d55dd045db0a4b968e3a7ea8574294463171af",
     "edition": "2022 presidential election · first-round election statement",
-    "locators": [
-      "Election statement, sheet 1, section on young people and pensioners"
-    ]
+    "locators": ["Election statement, leaflet 1 · Young people and pensioners."]
   },
   "lassalle-lits-hopital-2022": {
     "from": "f316c216a321cc4ab1ae4f2d37893766f6b1279631dd5990c4adf3cc66635656",
@@ -1919,7 +1901,7 @@
   "legendre-creation-entreprise": {
     "from": "f05fa3971515b02d179c9cacc309e40e43e477a20178f76ed47b90a983555373",
     "edition": "64 %, manifesto signed by Jean-François Legendre",
-    "locators": ["Passage on starting a business and the first three years."],
+    "locators": ["Passage on starting a business and its first three years."],
     "metrics": {
       "exoneration-creation": {
         "label": "Announced duration",
@@ -1930,14 +1912,14 @@
   "legendre-exiger-une-demande-prealable-a-lambassade-pour-limmigration-economique": {
     "from": "df2cb3f43af3c35206e68b20dfdbd60bae45ee05dce6e135da47ec91f1bc2c71",
     "edition": "64 %, manifesto signed by Jean-François Legendre",
-    "locators": ["Immigration section, passage on economic migrants."],
+    "locators": ["Section or passage · Immigration · Economic migrants"],
     "beneficiaries": "People applying to come to France through an economic immigration route."
   },
   "legendre-reduction-duree-scolarite": {
     "from": "788cc0bacc123c1f1b820423785575e9d2b38677ebd35886270a169240a9eea8",
     "edition": "64 %, manifesto signed by Jean-François Legendre",
     "locators": [
-      "64 % manifesto, education section, first suggested curriculum change."
+      "64% manifesto, education section, first suggested change to the curriculum"
     ],
     "metrics": {
       "duree-cursus-envisage": {
@@ -1967,17 +1949,15 @@
   "lepen-abroger-reforme-retraites-2023-en-2028": {
     "from": "4929a3ca21847f96a495ab7b2b632e04905ebb0c8d012f80081ef8d9a9f9751d",
     "edition": "2027 presidential campaign · Marine Le Pen",
-    "locators": [
-      "Written presentation of the pension reform, first job section."
-    ]
+    "locators": ["Written outline of the pension reform · First job"]
   },
   "lepen-apprentissage-remuneration": {
     "from": "8e7b5f6cabb68bedaff9c8bfa5fd609d7625bada5f944815c014443c95c4ccb5",
     "edition": "2027 presidential election, LCI and Restos du Cœur debate of 16 November 2026",
     "locators": [
-      "37:13–38:05, division of support between apprentice and employer.",
-      "Broadcaster’s announcement of the programme scheduled for Wednesday 25 November at 9 p.m.",
-      "Live coverage on 16 November, 9.41 p.m. Paris time, remarks by Marine Le Pen."
+      "37:13–38:05 · How support is shared between the apprentice and employer",
+      "Broadcaster’s announcement of the programme scheduled for 21h on Wednesday 25 November",
+      "Live coverage on 16 November at 21:41 (Paris time) · Remarks by Marine Le Pen"
     ],
     "beneficiaries": "Apprentices, other work-study participants and employers providing training."
   },
@@ -1986,7 +1966,7 @@
     "edition": "Marine Le Pen’s statement of 8 December 2026",
     "locators": [
       "3:24, announced range of fines as a share of fees wrongly charged.",
-      "Section on excessive charges, minor incidents and tariffs."
+      "Section on excessive bank charges, minor incidents and fees."
     ],
     "metrics": {
       "amende-basse": {
@@ -2025,9 +2005,7 @@
   "lepen-campagne-retablir-decouvert-200-euros": {
     "from": "a0ba1728771b728753e81a623b90b80f712c20a060663bbd9d7ede7b7cba8c6c",
     "edition": "Marine Le Pen’s statement of 8 December 2026",
-    "locators": [
-      "2:38, announced return of the right to a small €200 overdraft."
-    ],
+    "locators": ["2:38 · Plans to restore the right to a €200 overdraft"],
     "metrics": {
       "montant-decouvert": {
         "label": "Proposed small overdraft amount",
@@ -2049,7 +2027,7 @@
     "from": "df43e204916db6d8d88dcd82b651df087c7498bab1d460b513f2b9b9a1cf83c1",
     "edition": "2027 presidential election, BFMTV debate of 4 December 2026",
     "locators": [
-      "1:17:53–1:18:21, Marine Le Pen illustrates the siting condition with a 250 MW additional centre for a 1 GW project."
+      "1:17:53–1:18:21 · Marine Le Pen gives an example of the condition for approving a data centre. A 1 GW project would require an additional 250 MW centre."
     ],
     "beneficiaries": "The armed forces, businesses and researchers named as potential tenants.",
     "metrics": {
@@ -2082,7 +2060,7 @@
     "from": "53d54bdb0fdf36c585adb2b5263518d3af3e64318996a1250b85474c7660bfb0",
     "edition": "Marine Le Pen’s 2027 presidential campaign",
     "locators": [
-      "Pay-as-you-go pensions, last item under working life, eligibility threshold and reduction."
+      "Pay-as-you-go pensions · Last item under “During working life”, on when people can claim a pension and how it would be reduced"
     ],
     "metrics": {
       "retraite-minimum-trimestres": {
@@ -2103,7 +2081,7 @@
     "from": "078d8bc30cd60874fda81fcab6da49e1e299a61bf946e0ec7276d97cc2f79e50",
     "edition": "LCI–U2P debate, 25 November 2026",
     "locators": [
-      "LCI debate in Reims on 25 November, 8:07–8:34 in the candidate’s replay."
+      "LCI debate in Reims on 25 November, 8 min 7 s to 8 min 34 s in the candidate’s recording."
     ],
     "beneficiaries": "Employees paid up to three times the minimum wage whose employers decide to raise their pay.",
     "timing": "Five-year freeze on the rise in contributions due to the pay increase."
@@ -2117,8 +2095,8 @@
     "from": "58bc6fef4692033ad286dcc7f95149f4053ca95e882fc7ac813ae170c710892a",
     "edition": "Discussion with the U2P employers’ organisation in Reims, 25 November 2026",
     "locators": [
-      "1:09:57–1:10:40, five corporation tax brackets.",
-      "1:12:44–1:13:22, top bracket and exceptional contribution."
+      "1:09:57–1:10:40 · Five corporation tax bands",
+      "1:12:44–1:13:22 · Top tax band and exceptional levy"
     ],
     "beneficiaries": "Businesses liable to corporation tax, with an intended reduction for microbusinesses."
   },
@@ -2162,7 +2140,7 @@
     "edition": "Pension reform conference, 17 November 2026",
     "locators": [
       "Campaign recording, chapter at 17:28",
-      "Section on using a person’s first job to calculate their pension"
+      "How your first job would count towards your pension"
     ],
     "timing": "Repeal of the 2023 reform planned for 1 January 2028."
   },
@@ -2195,7 +2173,7 @@
     "from": "310722a3d2084dc1adfd2615913defa1f5c69622c4622bc9da58637b33ef4127",
     "edition": "David Lisnard interview with Le Crayon, October 2026",
     "locators": [
-      "Paragraph on the difference in income under the single benefit."
+      "Paragraph on how much better off people in work should be under the single benefit."
     ],
     "metrics": {
       "ecart-revenu": {
@@ -2209,7 +2187,7 @@
     "edition": "Objectif Élysée 2027 interview of 27 October 2026",
     "locators": [
       "Section on purchasing power, taxation and pensions, paragraph on the CSG cut in the 10 November DLive broadcast.",
-      "Purchasing power.",
+      "Purchasing power",
       "Section on purchasing power, taxation and pensions, paragraph on the CSG cut in the 10 November DLive broadcast."
     ],
     "metrics": {
@@ -2227,7 +2205,7 @@
     "from": "02f0f2d6b2f3cce6964b0df50b70e38317fbbc3ce7754728d2b15f6799f30f83",
     "edition": "Nouvelle Énergie’s 2027 programme",
     "locators": [
-      "Immigration section, point on centres under restoring state authority."
+      "Immigration, point on detention centres in the section on restoring state authority."
     ],
     "metrics": {
       "duree-retention": {
@@ -2249,7 +2227,7 @@
     "edition": "Nouvelle Énergie’s 2027 programme",
     "locators": [
       "7:35–7:48, David Lisnard announces a 20% pay increase for contract teachers in response to a question on attracting staff.",
-      "Part III, the teaching profession."
+      "Part III · The teaching profession"
     ],
     "timing": "Within five years.",
     "metrics": {
@@ -2263,9 +2241,9 @@
     "from": "9e10543982473bba3ffd79fdf369e553f0ecb4ef9c0dcb61d028f2ef7e487792",
     "edition": "BFMTV and Le Figaro interview, 22 November 2026",
     "locators": [
-      "15:52–16:31, proposed threshold and priority of balancing the system.",
-      "Conditional proposal on pensions.",
-      "53:02–54:34, possibility of a partial pension uprating."
+      "15:52–16:31 · The proposed threshold and why balancing the pension system’s finances comes first",
+      "Conditional proposal on pensions",
+      "53:02–54:34 · Possibility of raising pensions by less than inflation"
     ],
     "beneficiaries": "Pensions above the monthly threshold discussed, if the system remains in deficit after the reform."
   },
@@ -2273,10 +2251,10 @@
     "from": "1e129b093c7bbda344608a2bd9264d2c890bf57e93545b065bff931fef51ce78",
     "edition": "David Lisnard interview with Le Crayon, October 2026",
     "locators": [
-      "13:50–14:41, proposed funding and eventual target share for funded pensions.",
+      "13:50–14:41 · Proposed financing and the long-term target for the share of pensions funded through investments",
       "Pay-as-you-go and funded pensions",
       "Section on work, pensions and schools.",
-      "51:52–52:29, contributions and financing the transition."
+      "51:52–52:29 · Contributions and how to finance the transition"
     ],
     "financing": "David Lisnard would use savings in public spending equivalent to one percentage point of GDP a year. He does not say how much each measure would save."
   },
@@ -2301,7 +2279,7 @@
   "lisnard-places-prison": {
     "from": "a2bccebbf59fa15b19009a996d7ded0c417e7674b4c74fc042129b84d356a8f7",
     "edition": "David Lisnard interview with Le Crayon, October 2026",
-    "locators": ["Security section, construction programme."],
+    "locators": ["Public safety section · Prison building programme."],
     "metrics": {
       "places-prison": {
         "label": "Places to be built",
@@ -2313,7 +2291,7 @@
     "from": "ede05d604dfa39a18dd46ef06b24bc854dc4afa97eeb8a2c6fe069add1acee4b",
     "edition": "Nouvelle Énergie’s 2027 programme",
     "locators": [
-      "Immigration, final point in the section En finir avec l’angélisme."
+      "Immigration, final point in the section on abandoning a naïve approach."
     ],
     "metrics": {
       "duree-residence": {
@@ -2327,7 +2305,7 @@
     "edition": "Nouvelle Énergie’s 2027 programme",
     "locators": [
       "Section on nuclear power and hydroelectricity, second paragraph, operating life of existing plants and safety oversight.",
-      "Low-carbon section, nuclear generation."
+      "Low-carbon policy · Nuclear power generation"
     ],
     "metrics": {
       "reacteurs-duree-exploitation-maximale": {
@@ -2340,7 +2318,7 @@
     "from": "1bbead26e5b2d14b490d982d1f8c7a18d5639457c16d0e201c2f980586076116",
     "edition": "Ainsi va la France, excerpt presented by Nouvelle Énergie",
     "locators": [
-      "Section Que changerait sa réforme ?, presentation of Ainsi va la France."
+      "“What would his reform change?” · Introduction to the book Ainsi va la France."
     ],
     "metrics": {
       "taux-marginal-succession": {
@@ -2361,7 +2339,7 @@
     "from": "556452c97f1da078ba7486648bc603ef35a22c7dc29341ea04d405775911fce4",
     "edition": "Nouvelle Énergie’s 2027 programme",
     "locators": [
-      "Part 3, training for healthcare professionals.",
+      "Part 3 · Training healthcare professionals",
       "PDF p. 8, supervised practice and a wider range of placements."
     ],
     "metrics": {
@@ -2383,7 +2361,7 @@
   "lisnard-securite-majorite-penale": {
     "from": "8bc3f867d9216e6fb1944843c2cf1501399ae68cd88207f7d1964f428f43e68c",
     "edition": "Nouvelle Énergie’s 2027 programme",
-    "locators": ["Part 4, violence involving minors."],
+    "locators": ["Part 4 · Violence by minors"],
     "metrics": {
       "majorite-penale": {
         "label": "Announced age",
@@ -2394,7 +2372,7 @@
   "lisnard-securite-terrain": {
     "from": "bb136063581c1e581d6745404181059b5599b173dca2018c9ecb0f3be483792c",
     "edition": "Nouvelle Énergie’s 2027 programme",
-    "locators": ["Part 1, organisation of public security."],
+    "locators": ["Part 1 · How public safety services are organised"],
     "metrics": {
       "presence-terrain": {
         "label": "Announced minimum presence",
@@ -2406,7 +2384,7 @@
     "from": "b2fc33ccbecaee850c40373674b86064335ec975a5aec7b0ac0aac0b5f1d3e5f",
     "edition": "Réarmer notre agriculture, Les Républicains’ 2026 agriculture programme",
     "locators": [
-      "Réarmer notre agriculture, p. 23, separating ownership of land and farm assets."
+      "Strengthening French agriculture, p. 23 · Separating ownership of farmland from ownership of the assets used to farm it."
     ],
     "beneficiaries": "Young farmers starting out."
   },
@@ -2421,7 +2399,7 @@
   "marchal-depart-60-penibilite": {
     "from": "de33949e712b10083fbc6f56682c8858c3a25c856dc93c272c116fbb6c684340",
     "edition": "Nicolas Marchal’s 2027 working paper",
-    "locators": ["Page 2, section 8, pensions"],
+    "locators": ["p. 2, § 8, pensions"],
     "metrics": {
       "age-minimal": {
         "label": "Possible retirement age for arduous work",
@@ -2436,14 +2414,14 @@
   "marchal-transports-gratuits-residents": {
     "from": "4036720c5be0efc634e4923217d27b865c56ebbb5721f747fdd99e55b9204a4e",
     "edition": "Nicolas Marchal’s 2027 working paper",
-    "locators": ["P. 2, section 8, transport."],
+    "locators": ["p. 2, § 8, transport"],
     "financing": "The proposal calls for local funding without explaining how the money would be raised."
   },
   "markovic-controles-video-abattoirs": {
     "from": "758ff255f1523a49c0f5cabc0e779251d588602ed9eeaecaa5717312de0829f7",
     "edition": "2022 national programme of the Animalist Party",
     "locators": [
-      "2022 national programme, section on strengthening the law to protect animals, video monitoring in slaughterhouses"
+      "2022 national programme · Strengthening legal protection for animals, video monitoring in slaughterhouses."
     ]
   },
   "markovic-parti-chasse-suspension-climat": {
@@ -2456,7 +2434,7 @@
     "from": "f6b9e70708f82586bc4b30409add9628fde17f26f4c99a751ef22b24bbe80e18",
     "edition": "Interview with Sud Radio, May 2026",
     "locators": [
-      "Interview, section Une volonté de participation citoyenne, statement on the membership and role of more frequent citizens’ conventions."
+      "Interview, section on citizen participation. The speaker discusses who would sit on citizens’ conventions and what role they would play if held more often."
     ],
     "metrics": {
       "participants": {
@@ -2505,7 +2483,7 @@
     "from": "33b1f0aa119a93287c2efb8bf535f2f5d36619bde3dd977d2f6ce6abd5b9f222",
     "edition": "Health policy plan, 2027 presidential election",
     "locators": [
-      "Section 3.2.6 on social and environmental determinants of health, passage on establishing a dedicated compensation fund."
+      "3.2.6 – Addressing the social and environmental causes of ill health. See the paragraph on a dedicated compensation fund."
     ],
     "beneficiaries": "People whose illness results from occupational or environmental exposure to chlordecone."
   },
@@ -2521,7 +2499,7 @@
     "from": "9f4d3338ce5dbff32d504241d5bdbbdcce2afb2c29377ce306e169858e6cbc13",
     "edition": "L’Avenir en commun, 2027 programme",
     "locators": [
-      "Chapter 2 on rebuilding schools to promote equality and opportunity, point on class sizes.",
+      "Chapter 2, rebuilding an inclusive school system for equality and emancipation, point on class sizes",
       "Same section, point on repealing the Choc des savoirs school reforms."
     ],
     "beneficiaries": "Pupils, with priority for nursery schools and priority education networks."
@@ -2540,7 +2518,7 @@
   "melenchon-fiscalite-1": {
     "from": "c33752d3edf54cf29bc0288e074354244712f7de9e96a6f7508158b246d9ae00",
     "edition": "L’Avenir en commun, 2027 programme",
-    "locators": ["Section on overhauling taxation, headline measure."],
+    "locators": ["Overhauling the tax system · Key measure"],
     "metrics": {
       "tranches-ir": {
         "label": "Brackets in the proposed schedule",
@@ -2606,7 +2584,9 @@
   "melenchon-institutions-petitions": {
     "from": "9627c2e625e192beb021448efa32525b87cb3107a7dd7403eace247c335f87ea",
     "edition": "2027 presidential campaign",
-    "locators": ["Section on permanent popular sovereignty, petitions."],
+    "locators": [
+      "A republic in which power always rests with the people · Petitions"
+    ],
     "metrics": {
       "seuil-petition": {
         "label": "Signature threshold cited",
@@ -2618,7 +2598,7 @@
     "from": "250f598ad183c270a2fc9faba20210e32af68dddb01685de3026272bf8e25b44",
     "edition": "2027 presidential campaign",
     "locators": [
-      "Section on permanent popular sovereignty, voting rights.",
+      "A republic in which power always rests with the people · Voting rights",
       "34:00–34:52, case for voting at 16."
     ],
     "metrics": {
@@ -2632,7 +2612,7 @@
     "from": "4cb944c40ca254e2d78ecd8f68d52ba5d5bc41534f7dce253659ac507f326c7e",
     "edition": "Children’s rights plan for the 2027 presidential election",
     "locators": [
-      "Section on rebuilding child welfare services, paragraph on staffing and professions."
+      "Paragraph on the workforce in the section on rebuilding child welfare services."
     ],
     "metrics": {
       "nombre-juges-enfants": {
@@ -2649,7 +2629,7 @@
     "from": "3fad51a9a6d74621163bb8f8bd51f1380d650db5144a5107cba341a1b8ec408b",
     "edition": "Health policy plan, 2027 presidential election",
     "locators": [
-      "Section 3.2.9 on protecting health from birth and throughout school, passage on establishing a public service."
+      "3.2.9 – Protecting children’s health from birth through their school years. See the paragraph on setting up a public service for preventive care around childbirth."
     ],
     "timing": "From planning a family until the child turns two."
   },
@@ -2742,7 +2722,7 @@
   "melenchon-retraites-1": {
     "from": "ac74b10afbfd6034a31f46a389bd228c8e689301f30dddd4dd14baef9cc97eee",
     "edition": "L’Avenir en commun, 2027 programme",
-    "locators": ["Section on guaranteeing a decent pension, key proposal"],
+    "locators": ["Ensuring a dignified retirement · Key measure"],
     "beneficiaries": "People covered by the general pension rules.",
     "timing": "Repeal the 2023 reform, then move back to the announced target.",
     "metrics": {
@@ -2759,27 +2739,25 @@
   "melenchon-retraites-2": {
     "from": "95cd3890b2d4368126330f28c40aa99a3fa70a5d85068ca157b648f68a6167eb",
     "edition": "L’Avenir en commun, 2027 programme",
-    "locators": ["Section on guaranteeing a decent pension, first point"],
+    "locators": ["Ensuring a dignified retirement · First point"],
     "beneficiaries": "Employees, self-employed workers and farmers with a full contribution record."
   },
   "melenchon-revaloriser-salaires-personnels-creches": {
     "from": "ed08596f953009df8cfe65327698ec162f31d45397264501aeaabe63eb87e582",
     "edition": "Franceinfo Grand oral, 12 November 2026",
-    "locators": ["28:44–29:23, nursery staff pay."],
+    "locators": ["28:44–29:23 · Nursery staff pay"],
     "beneficiaries": "Nursery staff."
   },
   "melenchon-sante-cannabis": {
     "from": "9c5225432e13f23de46815efe3da9082de158e4b77d47c47a06b8276925d6b38",
     "edition": "2027 presidential campaign",
-    "locators": ["Section on addiction and drugs, main proposal."],
+    "locators": ["Addiction and drugs · Key proposal"],
     "financing": "Cannabis tax revenue would fund efforts to prevent and address addiction."
   },
   "melenchon-sante-proximite-trente-minutes": {
     "from": "65aca2064e220722a39e18ff9f5bbe1513d7b9f70d33b4de8f578ecfc25d63c4",
     "edition": "2027 presidential campaign",
-    "locators": [
-      "Section on rebuilding healthcare facilities, passage on local access."
-    ],
+    "locators": ["Rebuilding healthcare services · Local access to care"],
     "metrics": {
       "proximite-soins": {
         "label": "Maximum stated travel time",
@@ -2801,7 +2779,7 @@
   "melenchon-travail-1": {
     "from": "74ed1199af780a35d58f86d4c42e542c82caa800b145f4a90047e0bcbe121a60",
     "edition": "L’Avenir en commun, 2027 programme",
-    "locators": ["Section on raising pay, headline measure."],
+    "locators": ["Raising wages · Key measure"],
     "beneficiaries": "Employees on the minimum wage. The announced indexation covers both the private sector and public service.",
     "timing": "Immediate implementation announced.",
     "amounts": [
@@ -2814,7 +2792,7 @@
   "melenchon-travail-2": {
     "from": "f04eee3fa2210c11a52e9908d56f1c31fd8e6b1d731aaf9aee8a197c952234f1",
     "edition": "L’Avenir en commun, 2027 programme",
-    "locators": ["Section on cutting working hours, headline measure."],
+    "locators": ["Cutting working hours · Key measure"],
     "beneficiaries": "Employees doing arduous work or working at night. Wider application would be negotiated.",
     "metrics": {
       "heures-semaine": {
@@ -2832,7 +2810,7 @@
   "melenchon-travail-sixieme-semaine": {
     "from": "434ddd4eea66f2320fecd0115e3016f68afbe065a85247a145140c4515c83e28",
     "edition": "2027 presidential campaign",
-    "locators": ["Section on cutting working hours, paid leave."],
+    "locators": ["Shorter working hours · Paid leave"],
     "beneficiaries": "All employees.",
     "metrics": {
       "semaines-conges": {
@@ -2857,7 +2835,7 @@
   "mikolajczak-affecter-un-milliard-deuros-supplementaire-a-la-protection-de-lenfance": {
     "from": "d4c13709c3dc1d213ecfb0949895d59c98e99f798e9ea27699e2f6088ca8ab1d",
     "edition": "2027 alternative budget presented by Équinoxe",
-    "locators": ["Investment section."],
+    "locators": ["Investment"],
     "amounts": [
       {
         "label": "Additional funding announced for 2027",
@@ -2868,7 +2846,7 @@
   "mikolajczak-augmenter-de-100-euros-nets-par-mois-le-salaire-des-infirmiers-et-aides-soigna": {
     "from": "4eed9d90be36950ae2ae8294c279025e2b5ee6e422e42d153799ad1112da53d4",
     "edition": "2027 alternative budget presented by Équinoxe",
-    "locators": ["Investment section."],
+    "locators": ["Investment"],
     "amounts": [
       {
         "label": "Announced pay increase",
@@ -2905,7 +2883,7 @@
   "mikolajczak-climat-carbone": {
     "from": "51fae33af2ce0ecb1de9e5323496a759633e31d0a792ab7bd3c20da75aa1801a",
     "edition": "Équinoxe’s twelve priorities for 2027, with the full programme and costings still in preparation",
-    "locators": ["Section on rewarding households that use the least energy."],
+    "locators": ["Rewarding households that use the least energy"],
     "metrics": {
       "redistribution-taxe-carbone": {
         "label": "Share of revenue returned to households",
@@ -2916,7 +2894,7 @@
   "mikolajczak-climat-chambre": {
     "from": "7486283b7fa756b2242afd1fb6015eeb6c000869670a6719f477f19cd5522e31",
     "edition": "Équinoxe’s twelve priorities for 2027, with the full programme and costings still in preparation",
-    "locators": ["Section on protecting the climate beyond one term."],
+    "locators": ["Protecting the climate beyond a single term in office"],
     "metrics": {
       "membres-chambre-ecologie": {
         "label": "Members chosen by lot",
@@ -2955,7 +2933,7 @@
   "mikolajczak-consacrer-un-milliard-deuros-supplementaire-a-la-lutte-contre-les-violences-se": {
     "from": "f14dda7aa55804e54b7106048067b594703a03181de01444e35e1fef777048bf",
     "edition": "2027 alternative budget presented by Équinoxe",
-    "locators": ["Investment section."],
+    "locators": ["Investment"],
     "amounts": [
       {
         "label": "Additional funding announced for 2027",
@@ -3000,7 +2978,7 @@
   "mikolajczak-installer-des-pompes-a-chaleur-reversibles-dans-les-etablissements-sensibles": {
     "from": "7bfef27eb0e51e5e3cff0c978535ca0bb8d88500b504c84d6a2b7a159ffafdb7",
     "edition": "2027 alternative budget presented by Équinoxe",
-    "locators": ["Investment section."],
+    "locators": ["Investment"],
     "amounts": [
       {
         "label": "Announced funding for 2027",
@@ -3047,7 +3025,7 @@
   "mikolajczak-reduire-les-credits-aux-chambres-de-commerce": {
     "from": "0611f38a67ce2a9a9fbefcf04a55bbdd42310ab7a309e1f3a60adafe7a1a7d3c",
     "edition": "2027 alternative budget presented by Équinoxe",
-    "locators": ["Spending."],
+    "locators": ["Public spending"],
     "amounts": [
       {
         "label": "Reduction in appropriations announced for 2027",
@@ -3058,7 +3036,7 @@
   "mikolajczak-relever-le-salaire-des-professeurs-des-ecoles-de-200-euros-nets-par-mois": {
     "from": "b83c491a66cb91bd5ce87adc91610505f9daa2c777ff99f7f6d5b5aeb82f95fe",
     "edition": "2027 alternative budget presented by Équinoxe",
-    "locators": ["Investment section."],
+    "locators": ["Investment"],
     "amounts": [
       {
         "label": "Announced pay increase",
@@ -3090,7 +3068,7 @@
     "from": "9652b80c898646e918a07f74a1a9929bfa4584af16e5ed5f72ef16aff4305972",
     "edition": "Équinoxe’s 2027 alternative budget",
     "locators": [
-      "2027 alternative budget, section on capping high unemployment benefits."
+      "2027 alternative budget, section on capping the highest unemployment benefit payments."
     ],
     "timing": "For 2027 only.",
     "metrics": {
@@ -3110,7 +3088,7 @@
     "from": "526104a6d03ab0f0f26595f93d55b84e9c981bbab94c4523ee87c7224ec1658b",
     "edition": "Équinoxe’s 2027 alternative budget",
     "locators": [
-      "2027 alternative budget, section on expanding the energy voucher and raising its value."
+      "2027 alternative budget, section on extending eligibility for energy vouchers and increasing their value."
     ],
     "timing": "For 2027 only.",
     "amounts": [
@@ -3161,7 +3139,7 @@
     "edition": "Trajectoire, working version of Démocratie Ouverte’s white paper",
     "locators": [
       "White paper, p. 12, section on appointing guarantors for the constituent process.",
-      "Trajectoire programme page, work timetable and credits section of the detailed programme."
+      "Trajectoire’s programme page, timetable and credits for the detailed programme"
     ],
     "metrics": {
       "garants-constituante": {
@@ -3191,7 +3169,7 @@
     "from": "3b887aeaa15ec3caba67914dd5508bf5ea8560a3facfff6426ee547b130b2b1e",
     "edition": "Alain Mourguy and the UDG’s 2027 presidential programme",
     "locators": [
-      "Item 20 on social protection, pensions and housing, pensions subsection, first proposal."
+      "Point 20 · Social protection, pensions and housing · First proposal under “Pensions”."
     ],
     "metrics": {
       "part-economies-prive": {
@@ -3204,7 +3182,7 @@
     "from": "095a4b42dd0b904ec8d76f1f357fd92a1077812f0ca40ab89c230aeb90d1c697",
     "edition": "Alain Mourguy and the UDG’s 2027 presidential programme",
     "locators": [
-      "Item 20 on social protection, pensions and housing, first pension proposal on unifying the calculation and phasing it in over ten years.",
+      "Point 20 · Social protection, pensions and housing · Point 1 under “Pensions”, proposal for a common calculation method and a ten-year plan.",
       "My vision for society · Pensions section, paragraph on the final ten years of work."
     ],
     "metrics": {
@@ -3287,7 +3265,7 @@
     "from": "bf6b496e5f2400096fcaccc9fb6457b63d434077cf49fa57718a1b0edfc52258",
     "edition": "Les Patriotes’ 2026–27 positions, conditional on France leaving the EU",
     "locators": [
-      "PDF p. 6, proposal to expand early years provision for children with disabilities."
+      "PDF p. 6 · Expand childcare provision for young children with disabilities"
     ],
     "beneficiaries": "Young children with disabilities and their parents."
   },
@@ -3295,26 +3273,24 @@
     "from": "85cb97c3605c2a31ee042a4c30771af56d30ee069e40bed3ff9fb96b0b8d42bc",
     "edition": "Les Patriotes’ energy emergency plan of 20 March 2026",
     "locators": [
-      "Emergency plan, first point, excise duties.",
-      "Call to mobilise, demand for immediate tax cuts."
+      "Emergency plan · First point on excise duties",
+      "Call for action · Demand for immediate tax cuts"
     ],
     "timing": "Immediate cut under the plan of 20 March 2026."
   },
   "patriotes-renforcer-les-solutions-de-repit-pour-les-proches-aidants": {
     "from": "21e133fe559e674c13970633874129963459b9b51e8104f5d3860b54bae84f56",
     "edition": "Les Patriotes’ 2026–27 positions, conditional on France leaving the EU",
-    "locators": [
-      "PDF p. 6, proposal to expand respite options for unpaid carers."
-    ],
+    "locators": ["PDF p. 6 · Expand respite options for unpaid carers"],
     "beneficiaries": "Families and unpaid carers."
   },
   "patriotes-tva-carburants-55-sortie-ue": {
     "from": "1aa61a2454e1f67960d304da90a82117ac39a1fb78cb3f1961c00009e6df3257",
     "edition": "Les Patriotes’ energy emergency plan of 20 March 2026",
     "locators": [
-      "Emergency plan, second point, VAT on fuel.",
-      "0:59–1:15, interview of 9 May 2026, fuel VAT and leaving the EU.",
-      "Call to mobilise, demand for immediate tax cuts."
+      "Emergency plan · Second point on VAT on fuel",
+      "0:59–1:15 · Interview on 9 May 2026 about VAT on fuel and leaving the EU",
+      "Call for action · Demand for immediate tax cuts"
     ],
     "timing": "After France leaves the EU, under the plan of 20 March 2026."
   },
@@ -3322,7 +3298,7 @@
     "from": "bebfd9b0f9b8804b3030981301db2318c958e43e58da96a2326dc2670ddad3ed",
     "edition": "Croire en nous, 2027 presidential programme",
     "locators": [
-      "Housing section, question on assigning VAT on new homes to municipalities.",
+      "Housing · What would it mean for mayors to receive the VAT collected on new homes?",
       "11:29–11:39. The municipality would receive a share of the VAT on the first sale of a new property."
     ],
     "beneficiaries": "Municipalities where the new homes are built.",
@@ -3340,7 +3316,7 @@
     "from": "daed06731843d75d9797c5722ac319c46d953ed21f4c86103208c45775ae712e",
     "edition": "Face à Face on BFMTV and RMC, 9 December 2026",
     "locators": [
-      "11:11–12:30, annual consultations on policy directions outside the legislative process."
+      "11:11–12:30 · He proposes consulting voters every year on broad policy choices rather than on specific bills."
     ],
     "timing": "Consultations every year."
   },
@@ -3354,7 +3330,7 @@
     "from": "4091accb71c7bb472eca493a2415f58ebe3c3fe8edcae387d7020debd7c71746",
     "edition": "2027 presidential campaign",
     "locators": [
-      "Question on the number of nuclear reactors, first sentence, additional reactors and total.",
+      "Question on the number of nuclear reactors · The first sentence gives both the number to be added and the total.",
       "Original policy brief · Nuclear power and climate adaptation"
     ],
     "metrics": {
@@ -3372,7 +3348,7 @@
     "from": "3b15a8e68fd1ec3b99f5e4ed14a1a8f0fc40e67c68f482dffdfe1c86b577e9e1",
     "edition": "Croire en nous, 2027 presidential programme",
     "locators": [
-      "Housing section, question on why Édouard Philippe plans to deliver four million homes in ten years.",
+      "Housing · Why does Édouard Philippe want to build 4 million homes in ten years?",
       "8:50–9:29. Édouard Philippe includes new construction and building conversions in the ten-year target and gives offices as an example."
     ],
     "timing": "Ten years.",
@@ -3387,7 +3363,7 @@
     "from": "5d3cc9994f25a3cf3e6a049480297be6bf4618576a1aaa6d21273b0735985521",
     "edition": "Croire en nous, 2027 presidential programme",
     "locators": [
-      "Climate adaptation section, question on how much Édouard Philippe would spend on adaptation."
+      "Climate adaptation · How much would Édouard Philippe spend on adapting to climate change?"
     ],
     "metrics": {
       "fonds-adaptation-annuel": {
@@ -3400,7 +3376,7 @@
     "from": "44ec7b2112aa8d22a29c8e7fcf73fdd79a205f4a0c9b3befc9df5987a04234ee",
     "edition": "Croire en nous, 2027 presidential programme",
     "locators": [
-      "Disability section, question on whether people returning to work could keep their adult disability allowance (AAH)."
+      "Disability · Could people returning to work keep their adult disability allowance (AAH)?"
     ],
     "metrics": {
       "duree-cumul-integral-aah-revenus-travail": {
@@ -3412,9 +3388,7 @@
   "philippe-education-ingenieurs": {
     "from": "fad6be67252f6826562169daa34e732370f748705c18504a9180a6ae576ec441",
     "edition": "2027 presidential campaign",
-    "locators": [
-      "Q&A, question on whether Édouard Philippe wants to train more engineers."
-    ],
+    "locators": ["Q&A · Does Édouard Philippe want to train more engineers?"],
     "timing": "Target to be reached within five years.",
     "metrics": {
       "ingenieurs-par-an": {
@@ -3439,14 +3413,14 @@
   "philippe-education-soutien": {
     "from": "ac37e07a7abd9ff9808c313323be58c163cc947ccb88f38f6e61c536748b8d48",
     "edition": "2027 presidential campaign",
-    "locators": ["Answer on academic support."],
+    "locators": ["Answer on extra help with schoolwork."],
     "beneficiaries": "All pupils."
   },
   "philippe-evaluer-lecture-ecriture-cp-individuellement": {
     "from": "644570692cf5007c9e68d8de1f7fbcb483bbced9cfea2d67ec4249eddbc408ee",
     "edition": "Programme presentation, 18 November 2026",
     "locators": [
-      "20:35–21:07, reading, writing and individual assessments in the first year of primary school."
+      "20:35–21:07 · Reading, writing and individual assessments in the first year of primary school"
     ],
     "beneficiaries": "Pupils in the first year of primary school (CP)."
   },
@@ -3461,7 +3435,7 @@
     "from": "b2c10285a9dc8121233d6600bc09ae8f5ccd031d18d86d9645d9453cc7b0b767",
     "edition": "2027 presidential campaign",
     "locators": [
-      "Headline proposals, second point, and first answer on reducing debt."
+      "Second of the key proposals and first answer on reducing the debt"
     ],
     "timing": "End of the five-year presidential term.",
     "metrics": {
@@ -3487,7 +3461,7 @@
     "from": "12a6398a083ac6d70aa42f94a73f2256cfe791e7e223d9113213d42ecf69da69",
     "edition": "Croire en nous, 2027 presidential programme",
     "locators": [
-      "Question on response times at the departmental disability office (MDPH), first sentence, deadlines and exception."
+      "Question on response times at the departmental disability office (MDPH) · The opening sentence gives the deadlines and the exception."
     ],
     "metrics": {
       "mdph-premiere-reponse": {
@@ -3535,7 +3509,7 @@
     "from": "8ac88dfcd23306faba4850f20750c1f92c68de1ee751e222ec6ad7d9c7288244",
     "edition": "Croire en nous, 2027 presidential programme",
     "locators": [
-      "Disability section, question on what Édouard Philippe would do for unpaid carers."
+      "Disability · What support would Édouard Philippe offer family carers?"
     ],
     "metrics": {
       "repit-aidants": {
@@ -3569,7 +3543,7 @@
     "from": "37a3cd614e01d72983f1510d295c44f5b357cf03a1faf0e8f578d66c40303240",
     "edition": "2027 presidential election",
     "locators": [
-      "Pensions, answer to the question about Édouard Philippe’s proposed €500 pension contribution."
+      "Pensions · Answer to “What is the €500 payment Édouard Philippe proposes for retirement savings?”"
     ],
     "metrics": {
       "dotation-premier-emploi": {
@@ -3581,7 +3555,9 @@
   "philippe-privilegier-heures-supplementaires-hausse-smic-novembre": {
     "from": "919952cca2b258949af30d1e78317dd84005ef715703716cdeeb60e761dedd6c",
     "edition": "TF1 evening news, 1 November 2026",
-    "locators": ["5:08–5:46, minimum wage increase and purchasing power."],
+    "locators": [
+      "5:08–5:46 · Raising the minimum wage and protecting purchasing power"
+    ],
     "beneficiaries": "Employees, particularly those on the statutory minimum wage."
   },
   "philippe-reseaux-froid-logements-sociaux": {
@@ -3614,7 +3590,7 @@
     "edition": "2027 presidential campaign",
     "locators": [
       "Questions about early retirement, disability and collective funded pensions.",
-      "2:46–3:10. The candidate links a balanced pay-as-you-go system to longer working lives and a new funded component. He mentions an exception to longer working for one third of employees."
+      "2:46–3:10 · The candidate says balancing the pay-as-you-go pension system would involve working longer and introducing a funded pension scheme. He suggests exempting a third of employees from having to work longer."
     ],
     "beneficiaries": "Employees for the funded scheme. Early retirement would address health and long careers."
   },
@@ -3622,7 +3598,7 @@
     "from": "1bec963b26ced6fcc67e56bade8c902853e42372fb292d1c354282219108b554",
     "edition": "Croire en nous, 2027 presidential programme",
     "locators": [
-      "Climate adaptation section, question on what Édouard Philippe would do about water shortages."
+      "Climate adaptation · How would Édouard Philippe tackle water shortages?"
     ],
     "metrics": {
       "reutilisation-eaux-usees": {
@@ -3635,7 +3611,7 @@
     "from": "8e88fc8bf293927cbaebbd4af60bff1013588ba1cee3fadf4464b3b18de7ad3d",
     "edition": "2027 presidential campaign",
     "locators": [
-      "Answers on the amount, tapering and merger of benefits.",
+      "Answers on how much people would receive, how benefits would taper off and which benefits would be combined",
       "Discussion at the toy library, paragraph on single-parent families."
     ],
     "amounts": [
@@ -3663,7 +3639,7 @@
     "edition": "2027 presidential campaign",
     "locators": [
       "Answer on the interest-free loan.",
-      "Headline proposals, point 2.",
+      "Key proposals · Point 2",
       "27:26–28:33, Édouard Philippe on the loan for families welcoming a child."
     ],
     "beneficiaries": "Families welcoming a child."
@@ -3688,7 +3664,7 @@
   "philippe-travail-carence": {
     "from": "2327be93c1bc6ac9783ca2da9b87623f270bdf6f4fc999d9e5c8d29a225d2f75",
     "edition": "2027 presidential campaign",
-    "locators": ["Answer on sick leave days."],
+    "locators": ["Answer on days off work through illness"],
     "metrics": {
       "jours-carence": {
         "label": "Waiting period",
@@ -3699,7 +3675,7 @@
   "philippe-travail-chomage-douze-mois": {
     "from": "fb1c5b001a17f15c026fc8ba2b6fcd0e95e571cb138dd61e0cde3e49144667e5",
     "edition": "2027 presidential campaign",
-    "locators": ["Answer on the duration of unemployment benefits."],
+    "locators": ["Answer on how long unemployment benefits would last"],
     "beneficiaries": "Jobseekers under 50.",
     "metrics": {
       "duree-indemnisation": {
@@ -3712,7 +3688,7 @@
     "from": "7d2c2e26f0f941254023d6720d6ad768ada856aed8e5764216337fff009252bb",
     "edition": "2027 presidential campaign",
     "locators": [
-      "Question on the Horizon 2050 plan, first sentence on co-funding."
+      "Question on the Horizon 2050 plan · First sentence on sharing costs."
     ],
     "metrics": {
       "cofinancement-prive-par-euro-public": {
@@ -3726,7 +3702,7 @@
     "edition": "2027 presidential campaign",
     "locators": [
       "Answer on employees whose jobs are at risk from artificial intelligence.",
-      "Headline proposals, point 4."
+      "Key proposals · Point 4"
     ],
     "beneficiaries": "Employees whose jobs are at risk from artificial intelligence."
   },
@@ -3734,7 +3710,7 @@
     "from": "2a0a2886269a1f5b69cb41a7b7981c531ec209cd66dbf5551c0de57f6327d767",
     "edition": "Positions signed by Florian Philippot, 2026 leaflet",
     "locators": [
-      "Back of the leaflet (PDF p. 2), French defence section, military budget target and Florian Philippot’s signature."
+      "Back of the leaflet (PDF p. 2) · Military spending target in the section on French defence and Florian Philippot’s signature."
     ],
     "metrics": {
       "defense-pib": {
@@ -3787,7 +3763,7 @@
   "philippot-s-opposer-obligation-vaccinale-grippe-soignants": {
     "from": "fd5c86fa0fd99457bcc01be1b44dfb873182e63dcdfebf4ffc1cd3d128e2841d",
     "edition": "Health programme presentation, 26 November 2026",
-    "locators": ["3:45–4:17. Opposition to new vaccination requirements."],
+    "locators": ["3:45–4:17 · Opposition to new vaccination requirements"],
     "beneficiaries": "Healthcare professionals."
   },
   "philippot-social-agriculture": {
@@ -3795,7 +3771,7 @@
     "edition": "Les Patriotes’ 2026–27 positions, conditional on France leaving the EU",
     "locators": [
       "PDF p. 4, agriculture.",
-      "Fifth point, agricultural funding and redirection of the contribution to the EU budget."
+      "Fifth point, farm funding and how the contribution to the EU budget would be redirected."
     ],
     "beneficiaries": "Farm operators in France.",
     "timing": "Pledge for the period after France leaves the EU.",
@@ -3812,7 +3788,7 @@
     "from": "96afb6d1781a72459cebcef25703f944dc20ec6e801000d27ba1aaf786da0d11",
     "edition": "Place publique’s L’Acte I programme, 2025",
     "locators": [
-      "Page 41, action 17 on making workplaces more democratic, proposal on employee representatives on company boards."
+      "p. 41 · Policy area 17 on workplace democracy, proposal on employee representation on company boards"
     ],
     "metrics": {
       "seuil-effectif-representation-conseil-administration": {
@@ -3849,7 +3825,7 @@
     "from": "7f4ca09a24a3b4c38aa8f1c86074c6a3c758cc5e2022087160c6a755bcab219e",
     "edition": "Candidacy announcement, 9 October 2026",
     "locators": [
-      "Priorities in the candidacy announcement.",
+      "Priorities in the statement announcing the candidacy",
       "Signed statement, second point, passage on budget choices."
     ],
     "timing": "Starting this year, according to the statement published on 19 October 2026.",
@@ -3859,7 +3835,7 @@
     "from": "c610d05b3f1c7415d94dd4a7ca7045875675f5a89f3f18bc5f07775af6d84550",
     "edition": "Report from Gilles Platret’s campaign launch",
     "locators": [
-      "Passage titled L’Algérie et l’Iran en ligne de mire in the 8 October 2026 statement.",
+      "“Algeria and Iran in the spotlight” in the statement of 8 October 2026.",
       "Signed statement, final point, passage on diplomatic relations and embassy staff."
     ],
     "timing": "Immediately, according to the statement published on 19 October 2026."
@@ -3906,7 +3882,7 @@
     "from": "22f285894a5343f0bc0954b6f69c45ca97462652f94c95d50bef1549e6f5edff",
     "edition": "Overseas territories programme, version 9, 29 November 2026",
     "locators": [
-      "Section on food self-sufficiency, passage on the overseas public health law."
+      "Food self-sufficiency · Passage on the public health law for France’s overseas territories."
     ],
     "beneficiaries": "Children in the overseas territories and the brands and restaurant chains running the ads or promotions."
   },
@@ -3914,8 +3890,8 @@
     "from": "126a3ccd8722c3f224c105e0a53dd642e0aa726f1e3dcecb211180887573cd26",
     "edition": "Natacha Polony’s 2027 presidential campaign",
     "locators": [
-      "Page 32, sovereign fund, structure and capitalisation.",
-      "Production in the overseas territories."
+      "p. 32 · Sovereign wealth fund, structure and capitalisation",
+      "Production in France’s overseas territories"
     ],
     "metrics": {
       "hypothese-capacite-intervention": {
@@ -3944,7 +3920,7 @@
   "polony-handicap-depistage-remboursement-integral": {
     "from": "272016f7baecfa5c48eddbefcc5abc55c93cc7aa5d93f3607c71738bbb6b9fc6",
     "edition": "Natacha Polony’s disability plan, version 4",
-    "locators": ["P. 12, pledge 6, coverage of screening costs."],
+    "locators": ["p. 12 · Pledge 6, covering the cost of assessments"],
     "metrics": {
       "prise-en-charge-bilan": {
         "label": "Proposed share of screening costs covered",
@@ -3955,7 +3931,7 @@
   "polony-handicap-loi-programmation-grand-age": {
     "from": "be241636b11e178165f3e69d79648a487ef8cf08ddac357b014a060205a2385a",
     "edition": "Natacha Polony’s disability plan, version 4",
-    "locators": ["Page 16, pledge 10, planning law."],
+    "locators": ["p. 16 · Pledge 10, legislation on multi-year funding"],
     "timing": "The proposal would be adopted in the first year of the term.",
     "metrics": {
       "duree-programmation": {
@@ -3974,8 +3950,8 @@
     "from": "737e8b139fd1dce827eb12f2ad57d48fa3b570f623fceceee23da7495a322f8b",
     "edition": "Natacha Polony’s 2027 presidential campaign",
     "locators": [
-      "Page 30, the 2027–37 law and the local commitments to maintain a presence.",
-      "Section on a funding catch-up law, statement on maritime planning and naval presence."
+      "p. 30 · 2027–2037 legislation, agreements on naval presence in each maritime region",
+      "Section on legislation to address funding shortfalls · Statement on maritime planning and naval presence"
     ],
     "timing": "Proposed planning law for 2027–37."
   },
@@ -3983,8 +3959,8 @@
     "from": "e2941a7c40b63be5229de38c02d2884321ca8a43528bce7fe4bdfbc01ff66250",
     "edition": "Natacha Polony · 15 proposals for France",
     "locators": [
-      "Page 5 · Proposal 2",
-      "05:30–05:52, household savings, industrial sectors and the sovereign fund.",
+      "Page 5 · Measure 2",
+      "05:30–05:52 · Household savings, industrial sectors and a sovereign wealth fund",
       "22:31–22:45, French household savings and equity funding."
     ],
     "timing": "Investment over 15 years. Jobs target for 2040.",
@@ -4019,7 +3995,7 @@
     "from": "1e1f1be04dd475088498111177b7391bcb329cfdfccc112e83a681f4684fabb1",
     "edition": "2027 campaign, presentation of remarks made on 23 November 2026",
     "locators": [
-      "Section on finding a doctor or care team within six months, video at 1:52."
+      "A family doctor or primary care team within 6 months · Video at 1:52"
     ],
     "timing": "Within six months for the most vulnerable patients."
   },
@@ -4035,7 +4011,7 @@
     "from": "8836e1777e77d10d25ba7d15e3edb70dcbbfc3c9c030f0b87c4549fc1cac5d77",
     "edition": "2027 campaign, presentation of remarks made on 17 November 2026",
     "locators": [
-      "Section on raising rail’s share of freight from 9% to 25%, video at 2:14."
+      "Raising rail’s share of freight from 9% to 25% · Video at 2:14"
     ],
     "financing": "The passage calls for at least €2 billion in additional investment without setting a timetable.",
     "metrics": {
@@ -4048,14 +4024,16 @@
   "polony-psychiatrie-transition-jeunes-16-25-ans": {
     "from": "aa7c4c882b81e5f87091a7b97eb5c5cd55c990204182dea5074329055884e7e2",
     "edition": "Natacha Polony’s disability plan, version 4",
-    "locators": ["P. 13, pledge 7, coordinated transition."],
+    "locators": [
+      "p. 13 · Pledge 7, coordinating the transition between services"
+    ],
     "beneficiaries": "Young people aged 16 to 25 receiving psychiatric care."
   },
   "polony-suivre-egalite-reelle-outre-mer": {
     "from": "7017b66fc69ff0f8134f3305e0f34278971556bceb90d6b87765f6febdd1d9f8",
     "edition": "Overseas territories programme, version 9, 29 November 2026",
     "locators": [
-      "Proposed annual public dashboard on substantive equality and list of indicators."
+      "Proposal for a public dashboard tracking progress towards equality in practice each year, with a list of the indicators it would use."
     ],
     "beneficiaries": "Residents and local authorities in the overseas territories.",
     "timing": "Published annually."
@@ -4077,7 +4055,7 @@
     "from": "c6ff5ec8e12ad6664f7b86c34bce3b1158b9235674f93c9322537c3297b0f011",
     "edition": "Coalition proposal put to members of the Greens from 10 to 13 December 2026",
     "locators": [
-      "Page 7, section 3, social protection, passage on wages and public service."
+      "p. 7 · Section 3, social protection, passage on pay and the civil service"
     ],
     "metrics": {
       "revalorisation-point-indice": {
@@ -4121,7 +4099,7 @@
     "from": "7d0c17fb404c0babb46300c50162cdbb940a771df74969042eedb7c5e1d18761",
     "edition": "Coalition proposal put to members of the Greens from 10 to 13 December 2026",
     "locators": [
-      "Page 5, section 1, environmental measures, paragraph on marine biodiversity and marine protected areas."
+      "p. 5 · Section 1, environment · Paragraph on marine biodiversity and marine protected areas"
     ],
     "metrics": {
       "surface-strictement-protegee-2030": {
@@ -4134,7 +4112,7 @@
     "from": "e1ac7b13c2a6932b19cab8c0c1fda813a90d64859fd461edb7dc7aabb91b9481",
     "edition": "Socialist Party programme adopted on 25 June 2026",
     "locators": [
-      "Chapter 16 on rebuilding common bonds, first point under ending extreme poverty."
+      "Chapter 16 – Rebuilding community ties. Ending extreme poverty, point 1."
     ],
     "metrics": {
       "tva-panier": {
@@ -4160,7 +4138,7 @@
     "from": "d454647e1d6977d78914d92195e310e1e53533a8ee7c1ac79304b782f7d1e3d0",
     "edition": "Socialist Party programme adopted on 25 June 2026",
     "locators": [
-      "Chapter 6 on health, proposals section, passage beginning Développer et généraliser le recours aux, on expanding patient peer support."
+      "Chapter 6 on health. Under “Proposals”, see the paragraph on expanding patient peer support."
     ],
     "beneficiaries": "Current and former patients trained to provide peer support."
   },
@@ -4168,7 +4146,7 @@
     "from": "616ff8227a378aceea7e663da31ce17b25c883f27a49fd81b3155a6d4c3bb7d3",
     "edition": "Socialist Party programme adopted on 25 June 2026",
     "locators": [
-      "S’épanouir à égalité, first point of the higher education plan."
+      "Equal opportunities to thrive · First point of the higher education plan"
     ],
     "timing": "Over ten years."
   },
@@ -4176,7 +4154,7 @@
     "from": "f73713df5f3e379a569d7b56dd0445c9206fce9886d8f25b1f8fdedf49b32236",
     "edition": "Socialist Party programme adopted on 25 June 2026",
     "locators": [
-      "Chapter 14 on sustainable agriculture and a decent income for all farmers, item 13 in the income section."
+      "Chapter 14 – Sustainable farming and a decent income for all farmers. Farm incomes, point 13."
     ],
     "metrics": {
       "pension-smic": {
@@ -4189,14 +4167,16 @@
     "from": "3eb7024c5a66374dd6696c20b9081e926c07756bb59e5a1f90e8bbacdb76e2d0",
     "edition": "Socialist Party programme adopted on 25 June 2026",
     "locators": [
-      "Chapter 6 on health, proposals section, passage beginning Garantir la présence d’au moins une, on availability of specialist units."
+      "Chapter 6 on health. Under “Proposals”, see the paragraph on ensuring access to a palliative care unit."
     ],
     "beneficiaries": "Patients who need care in a specialist palliative care unit."
   },
   "ps-loi-integrale-budget-trois-milliards": {
     "from": "eecdf12b37b7a62659887de9090898215b4f211257384925ff402f0dbcd5e0f2",
     "edition": "Socialist Party, comprehensive law on sexist and sexual violence and the 2027 budget, 25 November 2026",
-    "locators": ["Paragraph on the 2027 budget before the four priorities."],
+    "locators": [
+      "Paragraph on the 2027 budget, just before the four priorities."
+    ],
     "metrics": {
       "budget-application-loi-2027": {
         "label": "Budget requested for 2027",
@@ -4208,7 +4188,7 @@
     "from": "9c7a57f379844991673e076794637698f337083a59b8242cc73300029b4fb6e3",
     "edition": "Socialist Party programme adopted on 25 June 2026",
     "locators": [
-      "Chapter 6 on health, proposals section, passage beginning Rembourser temporairement les soins de santé, on temporary reimbursement."
+      "Chapter 6 on health. Under “Proposals”, see the paragraph on maintaining reimbursement temporarily after a patient’s regular doctor leaves."
     ],
     "beneficiaries": "Patients whose regular doctor has left."
   },
@@ -4229,7 +4209,7 @@
     "from": "37a358934a29f20a54b974b9efdafe83ba1242983924d62bba98f961d922063d",
     "edition": "Socialist Party programme adopted on 25 June 2026",
     "locators": [
-      "Chapter 20 on international security, third point under investment in development and education."
+      "Chapter 20 – A new approach to international security. Investing in development and education, point 3."
     ],
     "metrics": {
       "aide-rnb": {
@@ -4242,7 +4222,7 @@
     "from": "c69e62ee1068d701fc5de34140c25f71ecea217bd42481a17ab3fbebce8701d7",
     "edition": "Socialist Party programme adopted on 25 June 2026",
     "locators": [
-      "Chapter 4 on European sovereignty, first point under giving Europe the means to deliver its plans."
+      "Chapter 4 – Building European sovereignty. Giving Europe the resources to achieve its goals, point 1."
     ],
     "metrics": {
       "budget-ue": {
@@ -4264,7 +4244,7 @@
     "from": "ab55c3446bab6b17e604b957478b3efca514c647619849100955091486ef5275",
     "edition": "Socialist Party programme adopted on 25 June 2026",
     "locators": [
-      "Chapter 6 on health, proposals section, passage beginning Élaborer un plan spécifique de prévention, on a dedicated prevention plan."
+      "Chapter 6 on health. Under “Proposals”, see the paragraph on a dedicated prevention plan for women."
     ],
     "timing": "Check-ups at ages 25, 45 and 65."
   },
@@ -4279,9 +4259,7 @@
   "ps-retraites-age-cotisation": {
     "from": "e312fb825cae33fe7098e34d038bd826ae2c3befa1a78c21a021c9f3e25b9eaa",
     "edition": "Socialist Party programme adopted on 25 June 2026",
-    "locators": [
-      "Vivre libres, chapter 1, section on enjoying retirement, first point"
-    ],
+    "locators": ["Living freely, chapter 1 · Enjoying retirement, first point"],
     "metrics": {
       "age-depart": {
         "label": "Target retirement age",
@@ -4297,7 +4275,7 @@
     "from": "c078a0e7b3e2893ef7c5cf2b36399d0194970fa83621063b9c0adb10f50f3023",
     "edition": "Socialist Party programme adopted on 25 June 2026",
     "locators": [
-      "Chapter 5 on using technology to improve lives, ninth point in the section on reducing digital dependence."
+      "Chapter 5 – Using technology to improve people’s lives. Breaking free of new forms of digital dependence, point 9."
     ],
     "metrics": {
       "taxe-par-gigaoctet": {
@@ -4310,7 +4288,7 @@
     "from": "6706299bda6b5f5fb2b14736b5f30ec78ad059f41d0ab9faf5231081be771299",
     "edition": "Socialist Party programme adopted on 25 June 2026",
     "locators": [
-      "Chapter 16 on rebuilding common bonds, second point under tax fairness."
+      "Chapter 16 – Rebuilding community ties. Making the tax system fairer, point 2."
     ],
     "metrics": {
       "seuil-patrimoine": {
@@ -4327,7 +4305,7 @@
     "from": "19a6227f2a7785ff7685f9b7e3af0287cc5faa1899229d7749ae6b92119d8289",
     "edition": "Socialist Party programme adopted on 25 June 2026",
     "locators": [
-      "Vivre libres, chapter 1, first point in the section on making work more meaningful and better rewarded."
+      "Living freely, chapter 1 · Making work meaningful and rewarding, first point"
     ],
     "amounts": [
       {
@@ -4340,7 +4318,7 @@
     "from": "b87eb687b4220e71d0f6d7c386ba20ab1e0bbcbe5903dbc4dbe26f12806c8973",
     "edition": "Socialist Party programme adopted on 25 June 2026",
     "locators": [
-      "Chapter 11 on learning, training and equal opportunity, class-size target and simulation."
+      "Chapter 11 on education, training and equal opportunities, class size target and simulation."
     ],
     "metrics": {
       "eleves-par-classe-max": {
@@ -4352,7 +4330,9 @@
   "retailleau-climat-relance-epr2": {
     "from": "6616a89c121334d6d9bc5278952e76cc723372e8d883f834de2b0bdf8a9541d1",
     "edition": "Bruno Retailleau’s 2027 programme",
-    "locators": ["FAQ, question 10 on nuclear power and renewables."],
+    "locators": [
+      "Frequently asked questions, Q10 · Nuclear power or renewables?"
+    ],
     "metrics": {
       "nouveaux-epr2": {
         "label": "EPR2 reactors to build",
@@ -4371,7 +4351,7 @@
   "retailleau-diviser-par-deux-le-seuil-citoyen-du-referendum-dinitiative-partagee": {
     "from": "5b1f1bcc58d8c2abbbb1c2aa5661968cc8526ce31b4011db4d381296e4b14f39",
     "edition": "Bruno Retailleau’s presidential programme",
-    "locators": ["Proposal 12 in the section Pour le peuple et par le peuple."],
+    "locators": ["For the people and by the people · Measure 12"],
     "metrics": {
       "seuil-rip": {
         "label": "Share of the electorate asked to support the referendum",
@@ -4382,7 +4362,7 @@
   "retailleau-education-1": {
     "from": "d77de3c1391ac4a422965893e1ad9ff2ca855254036f543a3d43b58fdcd14751",
     "edition": "2027 campaign",
-    "locators": ["Measure 02.02, section headed L’engagement."],
+    "locators": ["Measure 02.02 · The pledge"],
     "financing": "The campaign plans to keep the overall budget level and agree resources by contract with each regional education authority."
   },
   "retailleau-former-un-gouvernement-de-quinze-ministres": {
@@ -4397,7 +4377,7 @@
     "from": "86e5846d82f36ed3240a54b5e96842029472cedb7e98123d786d37e5deb51dd8",
     "edition": "2027 campaign",
     "locators": [
-      "Measure on administrative procedures, management and monitoring."
+      "Proposal on administrative procedures · Oversight and monitoring"
     ],
     "timing": "Target for 2032. The campaign plans to publish annual gains by service.",
     "financing": "The campaign estimates eventual savings at around €15 billion a year and sets them aside for deficit reduction. It allocates €5 billion to the transformation over the five-year term.",
@@ -4430,7 +4410,7 @@
     "from": "2188131c58a42b355fc5d04970c0468f90bb47c3f054ac54e6e3b1d636381c39",
     "edition": "2027 campaign",
     "locators": [
-      "Measure 97, trial scheme and advance declaration.",
+      "Measure 97 · Trial scheme and prior notification",
       "42:16–42:50, Bruno Retailleau seeks EU exemptions lasting two or three years to train AI models, including medical models."
     ],
     "timing": "Three-year trial scheme."
@@ -4460,26 +4440,23 @@
     "from": "4c4ad1328f847a639e4615dbc5fff119df788a020e7b1c48842f9be005f67c40",
     "edition": "LCI–U2P debate, 20 November 2026",
     "locators": [
-      "54:12–55:26, investment reserve followed by a reminder of the rate and how it would be used."
+      "54:12–55:26 · How the investment reserve would work, the rate and how it would apply"
     ],
     "beneficiaries": "Sole traders who set aside a share of profits for investment."
   },
   "retailleau-logement-normes": {
     "from": "707a0fed1f3a815395501771a6b5121f2661477c8d31e3633ea3d083cc530b5e",
     "edition": "2027 presidential campaign",
-    "locators": [
-      "Section titled L’engagement, on the commitment.",
-      "Proposal 61, building standards."
-    ],
+    "locators": ["The commitment", "Measure 61 · Building standards"],
     "timing": "For ten years."
   },
   "retailleau-retraites-1": {
     "from": "ca3a13d4ee9ebe4e02697ade4819b662e4fc5313c2a42cba5fa538e24159bdad",
     "edition": "2027 campaign",
     "locators": [
-      "Proposal 108, commitment and funding sections covering the calculation, age rules, transitional caps and estimate for 2032.",
-      "1:03:27–1:04:07, retirement at 63, pension reduction and full rate at 65.",
-      "Proposal 108, eligibility and guaranteed full rate."
+      "Measure 108 · Pledge and funding sections covering the calculation, retirement age scale, transitional caps and the announcement for 2032",
+      "1:03:27–1:04:07 · Retiring on a reduced pension at 63 or a full pension at 65",
+      "Measure 108 · Eligibility to retire and the guarantee of a full-rate pension"
     ],
     "beneficiaries": "Private-sector employees and public servants affected by the proposed reform.",
     "timing": "Current law would apply to people retiring in 2027. In 2028, 2029 and 2030, the gap between the two pension calculations would be capped at 3%, 6% and 12%, in either direction. Full implementation is planned from 2031.",
@@ -4529,7 +4506,7 @@
     "from": "e0454f15b7bcb71c2facd71c9b5b0c1a96bc78346cb508c773295a1ace614b74",
     "edition": "2027 presidential campaign",
     "locators": [
-      "Measure 99, independent computing capacity and connection timeframe."
+      "Measure 99 · Sovereign computing capacity and connection times"
     ],
     "timing": "Target of around 1 GW by 2030.",
     "metrics": {
@@ -4542,7 +4519,7 @@
   "retailleau-travail-formation-actifs-ia": {
     "from": "aac7ab5284402266f5922d972c4a38f1822cc97dab0bc9bf7796b257d6b42b02",
     "edition": "2027 presidential campaign",
-    "locators": ["Measure 94, section headed L’engagement."],
+    "locators": ["Measure 94 · The pledge"],
     "timing": "Two-year target.",
     "metrics": {
       "duree-formation-ia": {
@@ -4555,7 +4532,7 @@
     "from": "384280f0ea78211cf9ef2250c6e589ce04abd9fb9660e9475359bb1d07c48ee0",
     "edition": "Salon des maires, 25 November 2026",
     "locators": [
-      "4:16–4:29, powers available to mayors.",
+      "4:16–4:29 · Powers available to mayors",
       "4:18–4:28, mayors’ responsibilities and resources."
     ],
     "beneficiaries": "Mayors and municipalities."
@@ -4573,7 +4550,7 @@
     "from": "926ad850d7bf053d5d5596d22c18b81bd76542203da627d0059294a4a12d4447",
     "edition": "Presentation at the Forum des Outremers, 27 August 2026",
     "locators": [
-      "Paragraph on renegotiating the overseas dock dues (octroi de mer)."
+      "Paragraph on renegotiating the octroi de mer tax on goods in France’s overseas territories."
     ],
     "timing": "By 31 December 2027, according to the statement."
   },
@@ -4597,7 +4574,7 @@
     "from": "066545bd240f75220d441b983345904f5e4e8435e62fc80717405a0155cf1708",
     "edition": "Fabien Roussel 2027, campaign proposals",
     "locators": [
-      "Section on bringing one million vacant homes back into use, third paragraph.",
+      "Bringing 1 million empty homes back into use · Third paragraph.",
       "Final paragraph, construction targets, timetable, construction aid and a new SRU housing law."
     ],
     "timing": "Two million homes over five years, including 200,000 social homes a year.",
@@ -4628,7 +4605,7 @@
     "from": "c22ab17e77e7cfbb556f5cad30ea7d9a6f5da4ecf341848454e8c32d790ce7a6",
     "edition": "Fabien Roussel’s statement of 10 December 2026",
     "locators": [
-      "Paragraph on a meeting with local authorities, operators and users."
+      "Paragraph on bringing together local authorities, service providers and water users."
     ],
     "timing": "A meeting was requested without delay on 10 December 2026."
   },
@@ -4637,14 +4614,14 @@
     "edition": "Rally in Avion, 6 December 2026",
     "locators": [
       "25:50–26:20, example about bringing factories back and the cost of electricity.",
-      "1:31:04–1:31:36, doubling by 2050, nuclear power and renewables."
+      "1:31:04–1:31:36 · Doubling low-carbon electricity generation by 2050 using nuclear power and renewables"
     ],
     "timing": "By 2050."
   },
   "roussel-doubler-production-energie-decarbonee": {
     "from": "997d17029e2c4b3b815d9a11adb83e449996c89b45590db3d585866a206200b7",
     "edition": "Un pacte national pour l’avenir de la France",
-    "locators": ["Objective 3, energy, climate and food."],
+    "locators": ["Objective 3 · Energy, climate and food"],
     "timing": "By 2050."
   },
   "roussel-ess-epargne-salariale-reprises": {
@@ -4659,7 +4636,7 @@
     "from": "e17bdeafac6fe8254a12d4089be76447900cea6655809bcc878744929ed1c2cf",
     "edition": "Fabien Roussel’s 2027 presidential campaign",
     "locators": [
-      "Wealth taxation.",
+      "Wealth taxation",
       "Speech, passage on the proposed inheritance scheme based on solidarity."
     ],
     "metrics": {
@@ -4673,7 +4650,7 @@
     "from": "e64de971c6addf3a5db4fa5241e63885a8229f0cef953e8d523b866c06e6e320",
     "edition": "FNAIM property industry conference, BFM Business, 8 December 2026",
     "locators": [
-      "28:05–28:46. Scope of the funding and the announced €5 billion annual increase."
+      "28:05–28:46 · What the funding covers and the proposed increase of €5 billion a year"
     ],
     "beneficiaries": "Homeowners who need to carry out renovation work.",
     "timing": "The announced increase would apply each year.",
@@ -4710,8 +4687,8 @@
     "from": "48af13584be99bec43c03e878b1eb76178ef3363260956fb8c0aff0fe7d51bac",
     "edition": "Loos branch of the French Communist Party’s priorities for 2027",
     "locators": [
-      "Vivre, passage on pay.",
-      "August 2026 speech, passage on the minimum wage and a general pay increase from the start of the autumn term."
+      "Vivre · Passage on pay",
+      "August 2026 speech, passage on the minimum wage and an across-the-board pay rise from the autumn."
     ],
     "metrics": {
       "hausse-salaires": {
@@ -4724,8 +4701,8 @@
     "from": "1e2ae34798968736acd1aad5ad352713978a881b50770d0d3d56625334b32f38",
     "edition": "Fabien Roussel’s 2027 presidential campaign",
     "locators": [
-      "Parliamentary candidacies.",
-      "Speech, section on social representation in Parliament."
+      "Candidates for the parliamentary elections",
+      "Speech · Equal representation of different social groups in Parliament"
     ],
     "metrics": {
       "candidatures-ouvriers-employes": {
@@ -4738,7 +4715,7 @@
     "from": "a84547a89fec98d83a5433ab2f91ab8a239bdd8b1f47ea8cda6b00afbc1de49c",
     "edition": "Objectif 2027, LCI, 25 November 2026",
     "locators": [
-      "47:29–48:43, annual investment plan and funding through borrowing.",
+      "47:29–48:43 · Annual investment plan and funding through borrowing",
       "Investment pact, passage on borrowing €500 billion over five years."
     ],
     "timing": "Five years according to the 25 November announcement.",
@@ -4779,7 +4756,7 @@
     "from": "f9e7e1d8be6813c7f1029af58cd3fc47b9ea5cc92b8853f973e4ad4752e522ac",
     "edition": "Cahier des Jours heureux, transport booklet",
     "locators": [
-      "Page 6, item 1, earmarked revenue and leverage from borrowing."
+      "p. 6 · 1 · Earmarked revenue and how borrowing can increase the funds available"
     ],
     "timing": "Estimated annual revenue",
     "financing": "Review the rates and tax bases of the levies named"
@@ -4787,7 +4764,7 @@
   "roussel-paix-irlande-referendum-unite": {
     "from": "bc996892ad8e5e79342736e3c6fbabda10eeee55b0cd015de2fadb4c3e6821dc",
     "edition": "Cahier des Jours heureux, booklet on peace and national defence",
-    "locators": ["PDF p. 39."],
+    "locators": ["PDF p. 39"],
     "timing": "By 2030, according to the booklet."
   },
   "roussel-plafonner-carburants-1-euro-60": {
@@ -4795,8 +4772,8 @@
     "edition": "Fabien Roussel’s campaign, autumn 2026",
     "locators": [
       "First sentence for the amount and fuels covered. Third paragraph for the measure targeting refiners’ margins.",
-      "First and third paragraphs, including the one beginning C’est auprès de cette population.",
-      "Paragraph beginning L’heure est à augmenter les salaires."
+      "First and third paragraphs, including the one beginning “It is among these people…”.",
+      "Paragraph beginning “It’s time to raise wages”"
     ],
     "beneficiaries": "Drivers using diesel or unleaded petrol.",
     "metrics": {
@@ -4811,9 +4788,9 @@
     "from": "35f4f1cac23f6aa5f83046c437e842a2696ebd3ffff6473ed807f67013186d70",
     "edition": "Franceinfo interview of 12 November 2026",
     "locators": [
-      "Grand oral on public services, answer on staff pay.",
+      "Public services Q&A, answer on staff pay.",
       "Second statement reproduced, on the immediate increase and the five-year timeframe.",
-      "58:13–58:18, announced 10% increase in the pay index point."
+      "58:13–58:18 · Proposed 10% rise in the value of the index point used to calculate public sector pay"
     ],
     "metrics": {
       "hausse-immediate-point-indice": {
@@ -4851,7 +4828,7 @@
     "edition": "Rally in Avion, 6 December 2026",
     "locators": [
       "Section on reducing gas and electricity prices by 30%.",
-      "1:02:53–1:03:11, 30% reduction target and taxes on electricity, gas and petrol."
+      "1:02:53–1:03:11 · Target of cutting energy bills by 30% and taxes on electricity, gas and petrol"
     ],
     "beneficiaries": "Households and businesses.",
     "timing": "Roussel said the change would come after the elections, without setting a date.",
@@ -4866,7 +4843,7 @@
     "from": "18065e423de5fc7baf858bf82fcc1172f3e5011f9f584584b100f7ac0756c3a2",
     "edition": "Youth plan for 2027–32",
     "locators": [
-      "Workstream 2, recruitment by level of education, p. 6.",
+      "Priority 2, recruitment by level of education, p. 6.",
       "Five-year timetable, first school year and pace of job creation, p. 10.",
       "Funding and phasing of the new posts, p. 11."
     ],
@@ -4882,13 +4859,13 @@
   "roussel-remplacer-otan-architecture-securite-europeenne": {
     "from": "da4a5a3e679366477f418efa2dc412908466f62bf015fd5d02ccf1b9a1787d09",
     "edition": "Objectif 2027, LCI, 25 November 2026",
-    "locators": ["19:56–21:04, Europe’s security arrangements and NATO."],
+    "locators": ["19:56–21:04 · Europe’s security arrangements and NATO"],
     "timing": "He would replace NATO in the longer term and wants to put the question back on the agenda soon."
   },
   "roussel-renover-reseaux-eau-martinique": {
     "from": "fe5a29285a56eb705e97388f41f8707bba114cbac1625c0a39bc2ed1a7c56437",
     "edition": "Fabien Roussel’s statement of 10 December 2026",
-    "locators": ["First item in the proposed plan, on repairing networks."],
+    "locators": ["First item in the plan, on upgrading water networks."],
     "financing": "Fabien Roussel calls for long-term government funding without saying how much is needed."
   },
   "roussel-retraites-1": {
@@ -4962,7 +4939,7 @@
     "from": "d5bc5427def64ee48a0009a3ce2fd9ab21bbf85385225bf2a9aaf036c64d7ad6",
     "edition": "Fabien Roussel’s 2027 presidential campaign",
     "locators": [
-      "Funding for social protection.",
+      "Funding for social protection",
       "Speech, passage on investment income."
     ],
     "financing": "Contributions on investment income and dividends."
@@ -4997,8 +4974,8 @@
     "edition": "Rally in Avion, 6 December 2026",
     "locators": [
       "55:32–55:42 for the annual target and prices, 56:09–56:38 for the French production requirement.",
-      "Section on producing one million electric vehicles in France and making them available at €100 per month.",
-      "Energy transition, automotive section.",
+      "Producing a million electric vehicles in France and making them available for €100 a month",
+      "Energy transition · Cars",
       "1:34:14–1:34:23 for production and prices, 1:34:53–1:35:19 for the French manufacturing requirement."
     ],
     "beneficiaries": "Lower- and middle-income households identified on the campaign website.",
@@ -5026,7 +5003,7 @@
     "edition": "François Ruffin’s recovery plan",
     "locators": [
       "Recovery plan, proposal 3, annex 1 and note 9 on the parliamentary estimate.",
-      "First sitting on 6 November 2025, amendment 246, introduction by Yannick Monnet and answer from budget rapporteur Thibault Bazin."
+      "First sitting on 6 November 2025 · Yannick Monnet presents amendment 246 and general rapporteur Thibault Bazin replies."
     ],
     "financing": "His team uses a figure of about €6 billion a year. It cites an estimate given in the National Assembly by the budget rapporteur Thibault Bazin."
   },
@@ -5075,7 +5052,7 @@
   "ruffin-logement-construction-publique": {
     "from": "243b1e60920aad1bd0883f2a2ebb1fa4baa70bc64bf112228c8c8ec99631233f",
     "edition": "2027 presidential campaign",
-    "locators": ["Summary of proposals, construction of public housing."],
+    "locators": ["Summary of proposals · Providing public housing"],
     "metrics": {
       "logements-abordables-annuels": {
         "label": "Announced annual output",
@@ -5098,7 +5075,7 @@
   "ruffin-logement-renovations": {
     "from": "25cc0b9f7839dacc93ea43cdeb5c4d70cbb6ea6acee5ec0628feeae5f42e6d5a",
     "edition": "2027 presidential campaign",
-    "locators": ["Summary of proposals, housing renovation."],
+    "locators": ["Summary of proposals · Housing renovation"],
     "metrics": {
       "renovations-annuelles": {
         "label": "Announced annual renovations",
@@ -5119,7 +5096,7 @@
   "ruffin-travail-formation": {
     "from": "1d716da2dcfacce29ef4ad3a50aaabeb5b37f7b615c78a464683e9c5d9033cd8",
     "edition": "2027 presidential campaign",
-    "locators": ["Internal promotion, proposal 2."],
+    "locators": ["Promotion from within · Proposal 2"],
     "beneficiaries": "Essential workers with five years’ service in these occupations."
   },
   "ruffin-travail-volontariat-ia": {
@@ -5143,37 +5120,37 @@
   "saforcada-developper-lycees-binationaux-et-lycee-francophone-numerique": {
     "from": "533581cb66e16b651d25dc507ea5b29eb2e89102e13babc79d8330376562e5a3",
     "edition": "Charter on the French language and the Francophone world, August 2026",
-    "locators": ["Article 16, PDF p. 10."],
+    "locators": ["Article 16 · page 10 of the PDF"],
     "timing": "Ten years"
   },
   "saforcada-effort-recherche-developpement-plus-3-pib": {
     "from": "3639e7822f0c7e1bd245570018fc0211179e49760d9a2068fc47ee58ed3054a8",
     "edition": "Charter on economic sovereignty, August 2026",
-    "locators": ["Article 16, PDF p. 8."],
+    "locators": ["Article 16 · page 8 of the PDF"],
     "timing": "Five years"
   },
   "saforcada-instruction-projets-industriels-strategiques-120-jours": {
     "from": "1e33d0142abaf696251e06f9dc6f3b9dbb65c9cf024aed7fbb3391dccb40de0b",
     "edition": "Charter on economic sovereignty, August 2026",
-    "locators": ["Article 10, PDF p. 6."],
+    "locators": ["Article 10 · page 6 of the PDF"],
     "timing": "Target of 120 days"
   },
   "saforcada-part-manufacturiere-15-pourcent-dix-ans": {
     "from": "4313486243922a77c27cfe8d15ac0ed9f733638b966cf4919a6266b05f7813f9",
     "edition": "Charter on economic sovereignty, August 2026",
-    "locators": ["Article 4, PDF p. 5."],
+    "locators": ["Article 4 · page 5 of the PDF"],
     "timing": "Ten years"
   },
   "saforcada-plan-competences-dix-ans-filieres-strategiques": {
     "from": "8d1f2eae6d2c00d32178011aee18660ab2fcbe2b8059bc56d614b89debea3e3f",
     "edition": "Charter on economic sovereignty, August 2026",
-    "locators": ["Article 31, PDF p. 11."],
+    "locators": ["Article 31 · page 11 of the PDF"],
     "timing": "Ten years"
   },
   "saforcada-programmer-culture-sur-dix-ans": {
     "from": "11c52dd22b95c61c0379dfcad5b7d081bd4ab7a80b24db3de8e6b76f543f1171",
     "edition": "Charter on cultural sovereignty, August 2026",
-    "locators": ["Article 5, PDF p. 5."],
+    "locators": ["Article 5 · page 5 of the PDF"],
     "timing": "Ten years"
   },
   "saforcada-reserve-operationnelle": {
@@ -5190,7 +5167,7 @@
   "saforcada-titre-probatoire-immigration-travail-3-6-mois": {
     "from": "d385d987204fd2ea1fecbc7236c4fa6df8fe24ec0173ca155eb09d1455f079ea",
     "edition": "Charter of rights and duties, August 2026",
-    "locators": ["Article 25, PDF p. 9."],
+    "locators": ["Article 25 · page 9 of the PDF"],
     "timing": "Initial permit for three to six months"
   },
   "tondelier-fnaim-consigner-loyers-passoires-thermiques": {
@@ -5213,7 +5190,7 @@
   "tondelier-livret-maintien-salaire-deux-ans-secteurs-climat": {
     "from": "00f4698eff994b9484f649271e9cfbcb701bf5ded0719569796bcbcadfc097df",
     "edition": "Pour un État-providence climatique, 24 November 2026",
-    "locators": ["Page 11, proposal 5, right to income continuity."],
+    "locators": ["p. 11 · Proposal 5, the right to continued income"],
     "metrics": {
       "duree-continuite-revenu": {
         "label": "Period of income continuity",
@@ -5372,7 +5349,7 @@
     "from": "51118bc876a1ed8a727340c92f7b2f32adc00eab98f93ee4d5e32d502ed59d17",
     "edition": "Réussir à nouveau, 2027 presidential programme",
     "locators": [
-      "Chapter 22, proposal 227, food supply operators and continuity of distribution."
+      "Chapter 22, proposal 227, food industry operators and keeping supplies moving."
     ],
     "beneficiaries": "Businesses and organisations in the food supply chain."
   },
@@ -5648,7 +5625,7 @@
     "from": "7121d5f0d665f0d453461aaef3db84d41d03d9c29f22f5293154647d06bc12f2",
     "edition": "2027 presidential election, priorities and November interview",
     "locators": [
-      "Economic section on taxes and contributions, passage on income from work and the CSG.",
+      "Economic policy section on taxes and contributions · Passage on earnings and the CSG levy.",
       "Interview, answer on tax and contribution cuts and how to fund them."
     ],
     "beneficiaries": "People earning income from work.",
@@ -5681,7 +5658,7 @@
   "zemmour-prisons-100000-places": {
     "from": "7a7046f4caf638266f756c881b0e62207f4f5630b863460d6a1d4fb45cd96aeb",
     "edition": "Éric Zemmour’s campaign priorities",
-    "locators": ["1:01:44–1:01:53, Éric Zemmour.", "Priority 3, prisons."],
+    "locators": ["1:01:44–1:01:53, Éric Zemmour.", "Priority 3 · Prisons"],
     "timing": "24 months",
     "metrics": {
       "places": {
@@ -5712,7 +5689,7 @@
     "edition": "Extended interview with Éric Zemmour, 45:40–49:36",
     "locators": [
       "45:40–49:36, public service staffing.",
-      "1:04:26–1:06:09, duties and types of departures cited, and leaving vacancies unfilled over the presidential term.",
+      "1:04:26–1:06:09 · Which public sector jobs would be affected, why staff might leave and which vacancies would go unfilled over the five-year term",
       "1:15:16–1:15:21, Sarah Knafo rules out redundancies."
     ],
     "timing": "Over five years"
@@ -5732,7 +5709,7 @@
     "from": "3aceddd2492b04cb68968218f6339b95e68f6ac67ac9e88d8ead3731389411ec",
     "edition": "UPR live Q&A No. 138, 9 December 2026",
     "locators": [
-      "First question, from 17 min 12 sec. In the answer, look for the discussion of local authorities and public spending after the passage on debt servicing.",
+      "Question 1 in the live broadcast, from 17:12. In the answer, look for the discussion of local authorities and public spending just after the cost of servicing the debt.",
       "General Code of Local Authorities, article L. 4134-1. Current advisory status and responsibilities."
     ]
   },
@@ -5740,7 +5717,7 @@
     "from": "8e3c0f012683b228ffa82055f138abd79ed0ff73bda9dfdc9979ac4c8b69896f",
     "edition": "La parole est à vous, France 3, 8 December 2026",
     "locators": [
-      "2 min 44 sec to 6 min 03 sec in the Socialist Party replay. Reindustrialisation measures and the target for the end of the term."
+      "2:44–6:03 in the Socialist Party recording · Plans to rebuild industry and the target for the end of the presidential term"
     ],
     "timing": "By the end of the presidential term if elected.",
     "metrics": {
@@ -5755,8 +5732,8 @@
     "from": "b412320c39f269f0dcb74649e204c707b50924ea855919c31020f79349743cac",
     "edition": "La parole est à vous, France 3, 8 December 2026",
     "locators": [
-      "34 min 21 sec to 36 min 21 sec in the Socialist Party replay. Early in the answer, he discusses customs and small parcels.",
-      "Sections on customs duty and EU handling fees on small parcels. Current European charges."
+      "34:21–36:21 in the Socialist Party recording · Start of the answer on customs checks and small parcels",
+      "Sections on customs duties for small parcels and new EU handling fees · Charges currently in force in the EU."
     ]
   },
   "attal-imposition-minimale-grandes-fortunes": {
@@ -5771,7 +5748,7 @@
     "edition": "Gabriel Attal, video on the justice system, 25 November 2026",
     "locators": [
       "10:13 to 10:18, on the sentence prosecutors must request.",
-      "First sentence of the paragraph on sentencing, on requests by prosecutors."
+      "First sentence of the paragraph on sentencing, on the penalties prosecutors should seek."
     ]
   },
   "attal-peine-viol-mineur-meurtre": {
@@ -5779,7 +5756,7 @@
     "edition": "Gabriel Attal, video on the justice system, 25 November 2026",
     "locators": [
       "10:18 to 10:30, on the penalty for raping a child.",
-      "Second sentence of the paragraph on sentencing, comparing the penalties for rape of a minor and murder."
+      "Second sentence of the paragraph on sentencing. “The penalty for raping a minor will be the same as for murder.”"
     ]
   },
   "attal-controle-sortie-prison-crimes-sexuels-enfants": {
@@ -5794,9 +5771,9 @@
     "from": "bade954b4f42e8f7751c2a8428649761ed489b2434dd62fc7565171a8ca772ad",
     "edition": "Natacha Polony · 15 proposals for France",
     "locators": [
-      "Page 4 · Proposal 1",
-      "Page 19 · Timetable for full costings and funding social protection",
-      "7:59 to 9:42 · Contributions, CSG and estimated cost"
+      "Page 4 · Measure 1",
+      "Page 19 · Timetable for cost estimates and funding for social protection",
+      "7:59–9:42 · Social contributions, CSG and estimated cost"
     ],
     "beneficiaries": "Employees earning up to €4,500 gross a month.",
     "financing": "Extend the CSG to more sources of income to replace some payroll contributions.",
@@ -5817,17 +5794,17 @@
     "from": "f6688498ae1fc7a0f97a912250a8c1c83772ef1bc2242bdbab197ef746f3acb0",
     "edition": "Natacha Polony · 15 proposals for France",
     "locators": [
-      "Page 6 · Proposal 3",
+      "Page 6 · Measure 3",
       "Summary of the interview on France Inter · Proposals on production.",
-      "28:43 to 29:15 · Public purchases of agricultural goods",
-      "Priority for Réunion produce in public canteens",
-      "French sourcing for public canteens, video at 10:20"
+      "28:43–29:15 · Public procurement of agricultural products",
+      "Question on giving priority to produce from Réunion in public canteens.",
+      "Buying French food for public sector canteens · Video at 10:20"
     ]
   },
   "polony-plafonner-geler-loyers": {
     "from": "b50eef7cd38793d90cac2612a00838c8ce4fbcee51aa9e28fa0ed417250a178a",
     "edition": "Natacha Polony · 15 proposals for France",
-    "locators": ["Page 7 · Proposal 4"],
+    "locators": ["Page 7 · Measure 4"],
     "timing": "Five years from the date of the cap unless the home is improved.",
     "metrics": {
       "gel": {
@@ -5840,14 +5817,14 @@
   "polony-contribution-automatisation-dividendes": {
     "from": "8bb8a1ab488b1164c1232662b56f87a018082ea92f6e474175d3da5a1feffc51",
     "edition": "Natacha Polony · 15 proposals for France",
-    "locators": ["Page 8 · Proposal 5"]
+    "locators": ["Page 8 · Measure 5"]
   },
   "polony-ecoles-normales-formation-enseignants": {
     "from": "5412ebf13e108952584998ab84725cc931e128a241f118d063df67a0388f12c8",
     "edition": "Natacha Polony · 15 proposals for France",
     "locators": [
-      "Page 9 · Proposal 6",
-      "18:26 to 18:59 · Teacher training",
+      "Page 9 · Measure 6",
+      "18:26–18:59 · Teacher training",
       "0:59–1:05 · Overview of teacher training colleges and the training they provide"
     ],
     "beneficiaries": "Primary and secondary school teachers.",
@@ -5863,9 +5840,9 @@
     "from": "ebadf048657dbae8faf06025578a656c3f10aba70a6c0cab69ce8488fe8fb5bd",
     "edition": "Natacha Polony · 15 proposals for France",
     "locators": [
-      "Page 9 · Proposal 6",
+      "Page 9 · Measure 6",
       "Teachers’ pay",
-      "2:18 to 2:24 · Proposed 20% increase for teachers"
+      "2:18–2:24 · Proposed 20% pay rise for teachers"
     ],
     "beneficiaries": "Teachers, particularly those in mid-career.",
     "metrics": {
@@ -5880,21 +5857,21 @@
     "from": "8c3e31bac22477987519641c69cb2b235b2b6242b26d4ea2ff8295b6fe6471f5",
     "edition": "Natacha Polony · 15 proposals for France",
     "locators": [
-      "Page 10 · Proposal 7",
-      "19:32 to 19:43 · Assessment and anonymous certification",
-      "37:37 to 37:49 · Assessing students’ progress"
+      "Page 10 · Measure 7",
+      "19:32–19:43 · Anonymous assessments and certifications",
+      "37:37–37:49 · Anonymously marked assessments to gauge pupils’ progress"
     ],
     "timing": "Throughout secondary school, at each student’s own pace."
   },
   "polony-ouvrir-disciplines-technologiques-lycee": {
     "from": "e8fceb1798d6c088a8b5b0e7028f555d23018ed9d88858892c6c2333bf25593b",
     "edition": "Natacha Polony · 15 proposals for France",
-    "locators": ["Page 11 · Proposal 8"]
+    "locators": ["Page 11 · Measure 8"]
   },
   "polony-places-superieur-metiers-prioritaires": {
     "from": "7ca677e4ac22042de00ff4801ea85fafcbdd9dd7489de0d69f2bd4d8a3f58bee",
     "edition": "Natacha Polony · 15 proposals for France",
-    "locators": ["Page 11 · Proposal 8"],
+    "locators": ["Page 11 · Measure 8"],
     "beneficiaries": "Students in designated priority courses.",
     "timing": "A 15-year planning law."
   },
@@ -5902,8 +5879,8 @@
     "from": "2085913941507a5e6874ab15e1cc6e6ed756193628791ffcc415b8b6905b9bd6",
     "edition": "Natacha Polony · 15 proposals for France",
     "locators": [
-      "Page 12 · Proposal 9",
-      "Campaign statement on consulting voters and respecting referendum outcomes"
+      "Page 12 · Measure 9",
+      "My vision · Consulting voters and respecting referendum results"
     ],
     "timing": "18 months for a constitutional amendment, one year for legislation and 100 days for repeal.",
     "metrics": {
@@ -5927,12 +5904,12 @@
   "polony-prison-ferme-premiere-condamnation": {
     "from": "36296dff5b354803dd4b22e357999e8aefb21a44f7f04f93046faf5399b85b28",
     "edition": "Natacha Polony · 15 proposals for France",
-    "locators": ["Page 13 · Proposal 10"]
+    "locators": ["Page 13 · Measure 10"]
   },
   "polony-regroupement-familial-residence-revenus": {
     "from": "3e6a5af7ad6133cd8c699bf3e10ede408145bd22f271ef3f356d7137d4f375de",
     "edition": "Natacha Polony · 15 proposals for France",
-    "locators": ["Page 14 · Proposal 11"],
+    "locators": ["Page 14 · Measure 11"],
     "metrics": {
       "residence": {
         "label": "Residence",
@@ -5949,17 +5926,17 @@
   "polony-retablir-delit-sejour-irregulier": {
     "from": "5c6534194a722ba44497b9c3abb678e776f1d40d7c3317bb95baacdaf0f632ee",
     "edition": "Natacha Polony · 15 proposals for France",
-    "locators": ["Page 14 · Proposal 11"]
+    "locators": ["Page 14 · Measure 11"]
   },
   "polony-immigration-etudiante-besoins-economiques": {
     "from": "fe3e0a953e6f25c089d5c04769df9130b7a62313afc307f528de8ed8c90e26f9",
     "edition": "Natacha Polony · 15 proposals for France",
-    "locators": ["Page 14 · Proposal 11"]
+    "locators": ["Page 14 · Measure 11"]
   },
   "polony-service-territorial-medecins": {
     "from": "271a726e14b95e9a951eda2ec00f908a5e4436e4ddc6363bb3c25daff0c4e3eb",
     "edition": "Natacha Polony · 15 proposals for France",
-    "locators": ["Page 15 · Proposal 12"],
+    "locators": ["Page 15 · Measure 12"],
     "beneficiaries": "People living in areas with too few doctors.",
     "timing": "Three years for new doctors in shortage specialties.",
     "metrics": {
@@ -5978,7 +5955,7 @@
   "polony-places-medecine": {
     "from": "7c2b3b1785f22d5d19d732a90f4fe6094262068e64f8405e4136772ae41b99be",
     "edition": "Natacha Polony · 15 proposals for France",
-    "locators": ["Page 15 · Proposal 12"],
+    "locators": ["Page 15 · Measure 12"],
     "metrics": {
       "places": {
         "label": "Additional medical school places",
@@ -5989,7 +5966,7 @@
   "polony-remuneration-internes-medecine": {
     "from": "5088b311f3564dfce59351eb0e08426612cf19e713fb139ae40b452ea855b3b7",
     "edition": "Natacha Polony · 15 proposals for France",
-    "locators": ["Page 15 · Proposal 12"],
+    "locators": ["Page 15 · Measure 12"],
     "beneficiaries": "Doctors in specialist training.",
     "amounts": [
       {
@@ -6007,7 +5984,7 @@
   "polony-droit-garde-six-mois-creches": {
     "from": "a79a13cdf7334eea5141088a88e4cdf74c34838ddf3be3d6e7375f828fd03312",
     "edition": "Natacha Polony · 15 proposals for France",
-    "locators": ["Page 16 · Proposal 13"],
+    "locators": ["Page 16 · Measure 13"],
     "beneficiaries": "Children from six months old, with priority for single-parent families.",
     "timing": "New places by 2032.",
     "metrics": {
@@ -6022,9 +5999,9 @@
     "from": "500708f69d329c5b1dca7ac5b4466f98002887858462a7a918df04c5f5657035",
     "edition": "Natacha Polony · 15 proposals for France",
     "locators": [
-      "Page 17 · Proposal 14",
-      "52:20 to 52:52 · Networks, greywater and storage",
-      "Watershed management and water reuse, video from 1:48 to 1:59"
+      "Page 17 · Measure 14",
+      "52:20–52:52 · Water networks, greywater and storage",
+      "River basin policy and water reuse strategy · Video, 1:48–1:59"
     ],
     "timing": "Reuse target for 2030.",
     "metrics": {
@@ -6038,7 +6015,7 @@
   "polony-eau-potable-outre-mer-2032": {
     "from": "a945adc0099f3a6bc9d1f2bfda3cc3211db1d6c6cff201873df4763220b04850",
     "edition": "Natacha Polony · 15 proposals for France",
-    "locators": ["Page 17 · Proposal 14"],
+    "locators": ["Page 17 · Measure 14"],
     "beneficiaries": "All French citizens living in overseas France.",
     "timing": "Continuous access by 2032.",
     "financing": "Central government funding, amount unspecified.",
@@ -6053,24 +6030,24 @@
   "polony-imprescriptibilite-violences-sexuelles-mineurs": {
     "from": "883846930eb23fffded8e8c8a1523b2159a9908cc1b196345febe566136354e3",
     "edition": "Natacha Polony · 15 proposals for France",
-    "locators": ["Page 18 · Proposal 15"]
+    "locators": ["Page 18 · Measure 15"]
   },
   "polony-ordonnance-surete-enfant": {
     "from": "23b0203aba2f3e37f87a2a52903829ebfec1f2111fc8db007f038c24f7e9bd4f",
     "edition": "Natacha Polony · 15 proposals for France",
-    "locators": ["Page 18 · Proposal 15"],
+    "locators": ["Page 18 · Measure 15"],
     "beneficiaries": "Children at risk.",
     "timing": "Protection within 24 hours."
   },
   "polony-interdire-travail-contact-enfants": {
     "from": "fbbdb49cbefe2c056354d3700b1f019399b9315ee09fd22ee371f0feedc98f00",
     "edition": "Natacha Polony · 15 proposals for France",
-    "locators": ["Page 18 · Proposal 15"]
+    "locators": ["Page 18 · Measure 15"]
   },
   "polony-doubler-unites-accueil-pediatrique": {
     "from": "44f7f995bbbeb05173e7e1e059667762acb10c551028e6dea2151bbcb1d8937b",
     "edition": "Natacha Polony · 15 proposals for France",
-    "locators": ["Page 18 · Proposal 15"],
+    "locators": ["Page 18 · Measure 15"],
     "metrics": {
       "unites": {
         "label": "Target number of units",
@@ -6082,7 +6059,7 @@
   "polony-soins-avocat-enfants-victimes": {
     "from": "12ff0a819c5861428f03e1c627e933115fd441c3e670c434d0139ce6a8f5fc11",
     "edition": "Natacha Polony · 15 proposals for France",
-    "locators": ["Page 18 · Proposal 15"],
+    "locators": ["Page 18 · Measure 15"],
     "beneficiaries": "Every child who has experienced sexual violence."
   },
   "polony-desindexer-pensions-2500-euros": {
@@ -6125,7 +6102,7 @@
   "polony-deficit-public-2032": {
     "from": "99b96276035ba07ae48d42e6ea2976bfee2fdbaf34fd6afa412ede3078781b13",
     "edition": "Natacha Polony · 15 proposals for France",
-    "locators": ["Page 3 · Fiscal targets"],
+    "locators": ["Page 3 · Budget framework"],
     "timing": "Target for 2032, fiscal path due in January 2027.",
     "metrics": {
       "deficit": {
