@@ -58,6 +58,23 @@ test('Un changement d’édition seul ou une nouvelle ligne hors sélection ne c
   );
 });
 
+test('Une candidature absente reste suivie sans élargir le bilan à toutes les autres', () => {
+  const missing = {
+    ...data,
+    people: people.filter(({ id }) => id !== 'a'),
+    rows: [data.rows[1]],
+  };
+  const none = { signals: [] };
+  const ref = visitSnapshot(missing, none, [], start.selection, Date.now());
+  assert.deepEqual(ref.selection, ['a']);
+  const unrelated = {
+    ...missing,
+    rows: [...missing.rows, row('new', 'three', 'bc')],
+  };
+  assert.deepEqual(visitChanges(ref, unrelated, none, []), unchanged);
+  assert.equal(visitChanges(ref, data, none, []).added.length, 1);
+});
+
 test('Les ajouts antidatés distinguent terrains, configurations, pièces révisées et retraits', () => {
   const current = {
     ...data,

@@ -17,7 +17,7 @@ export const compactSearchLimits = {
   expanded: 64 * 1024 * 1024,
 };
 const version = 1;
-const catalogueVersion = 5;
+const catalogueVersion = 6;
 
 /** @typedef {import('./search').SearchEntry} SearchEntry */
 /** @typedef {[string, string, string, string | [number, string], number, number, number, number, number, number]} PackedMeasure */
@@ -46,6 +46,57 @@ const wordPattern = /[a-zA-Z\u00c0-\u01ff]{3,}/g;
 const escapeWordCode = '\u0200';
 const firstWordCode = 0x0201;
 const maxWords = 0x2000 - firstWordCode;
+
+// V6 uses A…Z as positions in the measure title. A literal slug is lowercase,
+// so "AC-2027" reads as the first and third words, then the literal "2027".
+// Keep this independent of search tokenisation: older editions must stay readable.
+const maxSlugLength = 512;
+/** @param {string} title */
+function slugWords(title) {
+  return (
+    title
+      .replace(/[^ a-zA-Z0-9À-ÿŒœŸ\u0300-\u036f'’]+/g, ' ')
+      .normalize('NFD')
+      .toLowerCase()
+      .replace(/[\u0300-\u036f'’]/g, '')
+      .replace(/œ/g, 'oe')
+      .match(/[a-z0-9]+/g)
+      ?.slice(0, 26) ?? []
+  );
+}
+
+/** @param {string} slug @param {string} title */
+function packSlug(slug, title) {
+  const words = slugWords(title);
+  return slug
+    .split('-')
+    .map((term) => {
+      const position = words.indexOf(term);
+      return position < 0 ? term : String.fromCharCode(65 + position);
+    })
+    .join('-')
+    .replace(/([A-Z])-(?=[A-Z])/g, '$1');
+}
+
+/** @param {string} code @param {string} title */
+function unpackSlug(code, title) {
+  if (!/^(?:[a-z0-9]+|[A-Z]+)(?:-(?:[a-z0-9]+|[A-Z]+))*$/.test(code))
+    throw Error('Identifiant de mesure invalide');
+  if (!/[A-Z]/.test(code)) return code;
+  const words = slugWords(title);
+  const parts = code.match(/[a-z0-9]+|[A-Z]/g) ?? [];
+  let length = parts.length - 1;
+  for (let i = 0; i < parts.length; i++) {
+    const token = parts[i];
+    const position = token.charCodeAt(0) - 65;
+    const word = position >= 0 && position < 26 ? words[position] : token;
+    if (!word) throw Error('Référence au titre inconnue');
+    length += word.length;
+    if (length > maxSlugLength) throw Error('Identifiant de mesure trop long');
+    parts[i] = word;
+  }
+  return parts.join('-');
+}
 
 /** @param {string[]} values */
 function frequentWords(values) {
@@ -104,13 +155,15 @@ export function packSearchCatalogue(rows) {
     const slug = id.slice('mesure-'.length);
     if (
       url !== `/mesures/${slug}/` ||
+      slug.length > maxSlugLength ||
+      !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug) ||
       Object.keys(row).some((field) => !measureFields.has(field))
     )
       return row;
     // Canonical measures can recover their id and URL from the same slug.
     // Keep the summary once when it is also a verbatim part of the text.
     const offset = summary ? text.indexOf(summary) : -1;
-    measures.slugs.push(slug);
+    measures.slugs.push(packSlug(slug, title));
     measures.titles.push(title);
     measures.summaries.push(summary);
     /** @type {ColumnMeasure} */
@@ -158,7 +211,8 @@ export function packSearchCatalogue(rows) {
  * @returns {SearchEntry[]}
  */
 export function unpackSearchCatalogue(catalogue) {
-  const shared = catalogue.version === catalogueVersion;
+  const positional = catalogue.version === catalogueVersion;
+  const shared = positional || catalogue.version === 5;
   const columnar = shared || catalogue.version === 4;
   const indexed = columnar || catalogue.version === 3;
   if (
@@ -184,13 +238,17 @@ export function unpackSearchCatalogue(catalogue) {
     ? /\u0200[\u0200-\u1fff]|[\u0200-\u1fff]/g
     : /\uf000[\ue000-\uf000]|[\ue000-\uefff]/g;
   const base = shared ? firstWordCode : 0xe000;
-  /** @param {string} value */
-  const decode = (value) => {
+  /** @param {string} value @param {number} [limit] */
+  const decode = (value, limit = Infinity) => {
     if (typeof value !== 'string') throw Error('Texte d’index inconnu');
+    let length = value.length;
+    if (length > limit) throw Error('Identifiant de mesure trop long');
     return value.replace(codes, (code) => {
       if (code.length === 2) return code[1];
       const word = columns?.words[code.charCodeAt(0) - base];
       if (typeof word !== 'string') throw Error('Mot d’index inconnu');
+      length += word.length - 1;
+      if (length > limit) throw Error('Identifiant de mesure trop long');
       return word;
     });
   };
@@ -206,17 +264,21 @@ export function unpackSearchCatalogue(catalogue) {
   let measureIndex = 0;
   const rows = catalogue.rows.map((row) => {
     if (!Array.isArray(row)) return row;
-    const [slug, title, summary, ...fields] =
+    const [storedSlug, title, summary, ...fields] =
       columns && columnar
         ? [
             shared
-              ? decode(columns.slugs[measureIndex])
+              ? decode(
+                  columns.slugs[measureIndex],
+                  positional ? maxSlugLength : Infinity,
+                )
               : columns.slugs[measureIndex],
             decode(columns.titles[measureIndex]),
             decode(columns.summaries[measureIndex++]),
             .../** @type {ColumnMeasure} */ (row),
           ]
         : /** @type {PackedMeasure | LegacyPackedMeasure} */ (row);
+    const slug = positional ? unpackSlug(storedSlug, title) : storedSlug;
     const [body, candidate, author, theme, year, scope, date, themes] =
       /** @type {[string | [number, string], ...Array<string|number|number[]>]} */ (
         fields

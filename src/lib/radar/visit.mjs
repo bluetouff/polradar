@@ -105,9 +105,9 @@ export function visitSnapshot(data, feed, readings, selection, at) {
     version: 1,
     day: data.asOf,
     at,
-    selection: data.people
-      .filter(({ id }) => id !== combined && selection.includes(id))
-      .map(({ id }) => id),
+    // A missing candidate can return. Dropping the last id would silently
+    // subscribe the reader to every candidate when the reference is renewed.
+    selection: [...new Set(selection.filter((id) => id !== combined))],
     rows: data.rows.map((r) => [r.id, r.survey, r.stamp, lineup(r)]),
     signals: feed.signals.map((s) => [s.id, signalKey(s)]),
     alerts: readings.map(({ url, state, stamp }) => [url, state, stamp]),
