@@ -17,8 +17,20 @@ import '../styles/radar-board.css';
 import { englishDate } from '../lib/english';
 import { englishExplorer } from '../lib/radar/english-explorer';
 import { englishSymbols, englishTypes } from '../lib/radar/signal-english.mjs';
+import { stabilityExample } from '../lib/radar/coverage.mjs';
+import { understanding } from '../lib/radar/understanding';
+import { atlas } from '../lib/radar/atlas.mjs';
 const { language = 'fr' } = Astro.props as { language?: 'fr' | 'en' };
 const en = language === 'en';
+const example = !en && stabilityExample(understanding);
+const feature = en
+  ? null
+  : atlas(understanding).pivots.find(
+      (p) =>
+        p.rows.length === 2 &&
+        p.total === 2 &&
+        p.rows.every((r: { graph: unknown }) => r.graph),
+    );
 const t = (fr: string, english: string) => (en ? english : fr);
 const formatDate = en ? englishDate : frDate;
 const explorer = en ? englishExplorer : frExplorer;
@@ -233,26 +245,61 @@ const menu = [
         )}
       </span>
     </div>
-    <a class="rb-more" href={link('carte')}>
-      {en
-        ? 'Surveys in the past 30 days (' + matrix.surveys.length + ')'
-        : 'Les ' + matrix.surveys.length + ' enquêtes'}{' '}
-      →
-    </a>
-    {!en && (
-      <a class="rb-more" href="/radar/comprendre/#vue=configurations">
-        Configurations →
+    {feature && (
+      <a class="rb-pair" href={'/radar/bascules/#pivot=' + feature.id}>
+        <strong>Avec ou sans {feature.name} →</strong>
+        {feature.rows.map((r: { change: boolean; a: { institut: string } }) => (
+          <span>
+            <svg
+              viewBox="0 0 42 20"
+              width="42"
+              height="20"
+              fill="none"
+              stroke-width="2.5"
+              aria-hidden="true"
+            >
+              <path
+                d={r.change ? 'M1 3C21 3 21 17 41 17' : 'M1 3H41'}
+                stroke="#16675c"
+              />
+              <path
+                d={r.change ? 'M1 17C21 17 21 3 41 3' : 'M1 17H41'}
+                stroke="#a23a17"
+              />
+            </svg>
+            {r.a.institut} · {r.change ? 'Inversion' : 'Même deuxième'}
+          </span>
+        ))}
       </a>
     )}
-    {!en && (
-      <a class="rb-more" href="#deuxieme">
-        Deuxième place ↓
+    <div class="rb-tools">
+      <a class="rb-more" href={link('carte')}>
+        {en
+          ? 'Surveys in the past 30 days (' + matrix.surveys.length + ')'
+          : 'Les ' + matrix.surveys.length + ' enquêtes'}{' '}
+        →
       </a>
-    )}
+      {!en && (
+        <a class="rb-more" href="/radar/comprendre/#vue=configurations">
+          Configurations →
+        </a>
+      )}
+      {example && (
+        <a class="rb-more" href={'/radar/bascules/#candidat=' + example.id}>
+          Indicateurs →
+        </a>
+      )}
+      {!en && (
+        <a class="rb-more" href="#deuxieme">
+          Deuxième place ↓
+        </a>
+      )}
+    </div>
   </section>
   <section class="rb-log" id="journal" aria-labelledby="rb-log-title">
     <div class="rb-heading">
       <h2 id="rb-log-title">{t('Journal des signaux', 'Polling signals')}</h2>
+      {!en && <a href="/radar/memoire/">Rejouer ↗</a>}
     </div>
     <div
       class="rb-days"
@@ -340,8 +387,10 @@ const menu = [
   </nav>
 </Options>
 <style>
-  .rb-more + .rb-more {
-    margin-left: 0.9rem;
+  .rb-tools {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 0.95rem;
   }
   .rb-options {
     border: 0;

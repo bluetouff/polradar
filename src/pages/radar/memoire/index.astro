@@ -1,0 +1,375 @@
+---
+import Base from '../../../layouts/Base.astro';
+import CandidatePortrait from '../../../components/CandidatePortrait.astro';
+import { candidates, formatDate } from '../../../lib/data';
+import { memory as doc } from '../../../lib/radar/memory-data';
+import {
+  chart,
+  readMemory,
+  timeline,
+  statements,
+} from '../../../lib/radar/memory.mjs';
+import { digest } from '../../../lib/radar/polls.mjs';
+import '../../../styles/radar-memory.css';
+
+type Person = { id: string; nom: string };
+const json = '/api/radar/memoire.json';
+const current = readMemory(doc, '');
+const people: Person[] = doc.candidats;
+const person = people.find((c) => c.id === current?.candidat);
+const faces = new Map(candidates.map((c) => [c.id, c]));
+const days = timeline(doc, person?.id, doc.asOf);
+const last = days.at(-1)!;
+const graph = chart(days);
+const title = 'Mémoire du premier tour';
+---
+
+<Base
+  title={title}
+  section="/radar/"
+  description="Retrouvez les hypothèses de premier tour publiées à chaque date. Comparez les classements sur trente jours et ouvrez les résultats de chaque enquête."
+>
+  <div id="rm" data-empreinte={digest(doc)}>
+    <header>
+      <a href="/radar/">← Le Radar</a>
+      <a href="/radar/editions/">Éditions archivées</a>
+    </header>
+    <h1>{title}</h1>
+    <p class="rm-deck">
+      Retrouvez les classements à deux dates, à partir des sondages publiés
+      jusque-là.
+    </p>
+    <p id="rm-notice" role="status"></p>
+    <div id="rm-controls" hidden>
+      <div class="rm-person">
+        <div id="rm-portrait" aria-hidden="true"></div>
+        <label>
+          Candidature
+          <select id="rm-person">
+            {people.map((p) => (
+              <option value={p.id} selected={p.id === person?.id}>
+                {p.nom}
+              </option>
+            ))}
+          </select>
+        </label>
+      </div>
+      <label>
+        Comparer depuis
+        <input
+          type="date"
+          id="rm-from"
+          min={doc.debut}
+          max={doc.asOf}
+          value={current?.depuis}
+        />
+        <small id="rm-from-label"></small>
+      </label>
+      <label>
+        Jour consulté
+        <input
+          type="date"
+          id="rm-to"
+          min={doc.debut}
+          max={doc.asOf}
+          value={doc.asOf}
+        />
+        <small id="rm-to-label"></small>
+      </label>
+    </div>
+    <template id="rm-faces">
+      {people.map(
+        (p) =>
+          faces.has(p.id) && (
+            <div data-person={p.id}>
+              <CandidatePortrait candidate={faces.get(p.id)!} compact />
+            </div>
+          ),
+      )}
+    </template>
+    <div id="rm-panel" hidden>
+      <div class="rm-main">
+        <section class="rm-timeline" aria-labelledby="rm-graphic">
+          <div class="rm-row">
+            <h2 id="rm-graphic">Parmi les deux premiers ?</h2>
+            <strong id="rm-total"></strong>
+          </div>
+          <div class="rm-key">
+            <span>
+              Oui <b id="rm-yes"></b>
+            </span>
+            <span>
+              Non <b id="rm-no"></b>
+            </span>
+            <span>
+              Indéterminé <b id="rm-unresolved"></b>
+            </span>
+          </div>
+          <div class="rm-scale">
+            <span id="rm-max"></span>
+            <span>30 jours glissants</span>
+          </div>
+          <div id="rm-drawing">
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 900 212"
+              preserveAspectRatio="none"
+            >
+              <defs>
+                <pattern
+                  id="rm-hatch"
+                  width="10"
+                  height="10"
+                  patternUnits="userSpaceOnUse"
+                >
+                  <rect width="10" height="10" fill="#ffdf9a" />
+                  <path
+                    d="M-1 1L1 -1M0 10L10 0M9 11L11 9"
+                    fill="none"
+                    stroke="#9e6124"
+                    stroke-width="2"
+                  />
+                </pattern>
+              </defs>
+              <path
+                d="M0 15H900M0 95H900M0 175H900"
+                stroke="#c1cccc"
+                fill="none"
+              />
+              <g id="rm-areas">
+                <path fill="url(#rm-hatch)" />
+                <path fill="#ad4522" />
+                <path fill="#0b655b" />
+              </g>
+              <path id="rm-future" fill="#fff" />
+              <use href="#rm-reference" color="#fff" stroke-dashoffset="4" />
+              <path
+                id="rm-reference"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-dasharray="4 4"
+              />
+              <path id="rm-polls" stroke="#173746" />
+              <path id="rm-events" stroke="#3163a2" />
+              <g id="rm-cursor">
+                <line y1="8" y2="212" stroke="white" stroke-width="5" />
+                <line y1="5" y2="212" stroke="#142f3e" stroke-width="2" />
+                <line
+                  stroke="#162e39"
+                  stroke-linecap="round"
+                  stroke-width="11"
+                />
+                <line stroke="#fff" stroke-linecap="round" stroke-width="6" />
+              </g>
+            </svg>
+            <input
+              id="rm-range"
+              type="range"
+              min="0"
+              max="89"
+              step="1"
+              aria-label="Jour consulté sur la frise"
+            />
+          </div>
+          <div class="rm-axis">
+            <span id="rm-start"></span>
+            <div class="rm-day-picker">
+              <button type="button" id="rm-prev" aria-label="Jour précédent">
+                ←
+              </button>
+              <strong id="rm-day"></strong>
+              <button type="button" id="rm-next" aria-label="Jour suivant">
+                →
+              </button>
+            </div>
+            <span id="rm-end"></span>
+          </div>
+          <div class="rm-navigation">
+            <button type="button" id="rm-play">
+              Rejouer
+            </button>
+            <button type="button" id="rm-last">
+              Dernier jour
+            </button>
+            <label>
+              <input id="rm-context" type="checkbox" checked /> Campagne
+            </label>
+          </div>
+          <p id="rm-caption">
+            Les pointillés indiquent la date de comparaison si elle est visible.
+            Les traits sous le graphique marquent les publications.{' '}
+            <span>Les points bleus situent les faits de campagne.</span>
+          </p>
+        </section>
+        <section class="rm-summary" aria-labelledby="rm-heading">
+          <h2 id="rm-heading"></h2>
+          <div id="rm-count" role="status"></div>
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Sur 30 jours</th>
+                <th scope="col"></th>
+                <th scope="col"></th>
+              </tr>
+            </thead>
+            <tbody>
+              {[
+                'Dans les deux',
+                'Hors des deux',
+                'Indéterminé',
+                'Tests',
+                'Enquêtes',
+              ].map((label) => (
+                <tr>
+                  <th scope="row">{label}</th>
+                  <td></td>
+                  <td></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p id="rm-delta"></p>
+          <a id="rm-permalink">Lien vers cette comparaison</a>
+        </section>
+      </div>
+      <p class="rm-limit">
+        Chaque jour, la frise compte les listes testées au premier tour. Une
+        enquête peut en tester plusieurs. Ces nombres ne donnent aucune
+        probabilité de qualification.
+      </p>
+      <div id="rm-dates"></div>
+      <section class="rm-ledger" aria-labelledby="rm-journal-title">
+        <div class="rm-row">
+          <h2 id="rm-journal-title">Journal des classements</h2>
+          <select id="rm-filter" aria-label="Filtrer le journal">
+            <option value="">Tous les constats</option>
+            <option value="bascule">Bascules</option>
+            <option value="contradiction">Contradictions</option>
+            <option value="confirmation">Confirmations</option>
+            <option value="incertitude">Incertitudes</option>
+          </select>
+        </div>
+        <div id="rm-journal"></div>
+        <button type="button" id="rm-more">
+          Afficher la suite
+        </button>
+      </section>
+      <section class="rm-ledger" id="rm-facts" aria-labelledby="rm-facts-title">
+        <h2 id="rm-facts-title">En parallèle dans la campagne</h2>
+        <p>
+          Les dates servent de repères. Une proximité dans le temps ne démontre
+          aucun effet sur le vote.
+        </p>
+        <div id="rm-news"></div>
+      </section>
+    </div>
+    <section id="rm-default">
+      <h2>Reconstitution au {formatDate(doc.asOf)}</h2>
+      {person ? (
+        <>
+          <h3>{person.nom}</h3>
+          <p>
+            {statements[last.status as keyof typeof statements]} · {last.yes}{' '}
+            sur {last.total} tests en 30 jours, dont {last.unresolved} résultats
+            indéterminés sur l’ensemble.
+          </p>
+          <svg
+            class="rm-static"
+            viewBox="0 0 900 180"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            {graph.paths.map((d, i) => (
+              <path d={d} fill={['#ddaa42', '#ad4522', '#0b655b'][i]} />
+            ))}
+          </svg>
+          <p>
+            Du {formatDate(days[0].date)} au {formatDate(last.date)}. À chaque
+            date, les tests des 30 derniers jours avec la candidature parmi les
+            deux premiers en vert, hors des deux premiers en orange et
+            indéterminés en jaune.
+          </p>
+          <details>
+            <summary>
+              Résultats et questionnaires au {formatDate(doc.asOf)}
+            </summary>
+            <ul>
+              {last.rows.map(
+                ({
+                  proof,
+                  score,
+                }: {
+                  proof: {
+                    publication: string;
+                    institut: string;
+                    titre: string;
+                    source: string;
+                    questionnaire: string;
+                  };
+                  score: { qualifie: boolean | null };
+                }) => (
+                  <li>
+                    {formatDate(proof.publication)} · {proof.institut} ·{' '}
+                    {proof.titre} ·{' '}
+                    {score.qualifie == null
+                      ? 'Indéterminé'
+                      : score.qualifie
+                        ? 'Dans les deux premiers'
+                        : 'Hors des deux premiers'}{' '}
+                    · <a href={proof.source}>Résultats</a> ·{' '}
+                    <a href={proof.questionnaire}>Questionnaire</a>
+                  </li>
+                ),
+              )}
+            </ul>
+          </details>
+          <noscript>
+            Cette lecture présente l’exemple du jour. Le curseur et la sélection
+            d’un lien partagé nécessitent JavaScript.
+          </noscript>
+        </>
+      ) : (
+        <p>Aucun test de premier tour documenté.</p>
+      )}
+    </section>
+    <footer>
+      <details>
+        <summary>Comment lire les classements ?</summary>
+        <p>
+          La frise reconstitue chaque journée avec le corpus vérifié au{' '}
+          {formatDate(doc.asOf)}, corrections comprises. Les éditions conservées
+          indiquent séparément les données effectivement archivées.
+        </p>
+        <p>
+          À chaque date, seules comptent les enquêtes alors publiées dont le
+          terrain s’est terminé ce jour-là ou dans les 29 jours précédents. Une
+          candidature absente ne compte pas comme un échec. Une égalité à la
+          limite du second tour reste indéterminée.
+        </p>
+        <p>
+          Une bascule compare deux listes de la même enquête. Une confirmation
+          ou une contradiction concerne deux vagues comparables de même
+          institut, à liste et périmètre constants. Le journal date ces constats
+          par la dernière publication nécessaire.
+        </p>
+        <p>
+          Les événements de campagne sont documentés de façon partielle. Les
+          points bleus signalent les dates de la candidature et les sujets
+          communs dans la période affichée.
+        </p>
+        <p>
+          Méthode {doc.methodVersion} ·{' '}
+          <a href="/radar/#methode">Méthode du Radar</a>
+        </p>
+      </details>
+      <nav aria-label="Données de la mémoire du Radar">
+        <a href={json}>Données et preuves (JSON)</a>
+        <a href="/mcp/documentation/#radar">MCP</a>
+        <a href="/radar/signaux/#vue=journal">Journal des signaux</a>
+      </nav>
+    </footer>
+  </div>
+</Base>
+<script>
+  import '../../../scripts/radar-memory.mjs';
+</script>

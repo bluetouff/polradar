@@ -4,6 +4,7 @@ import { explorer as frExplorer } from '../lib/radar/explorer-data';
 import { feed as frFeed, englishFeed } from '../lib/radar/signals';
 import { digest } from '../lib/radar/polls.mjs';
 import { understanding } from '../lib/radar/understanding';
+import { memory } from '../lib/radar/memory-data';
 import { switchPairs } from '../lib/radar/switch.mjs';
 import { formatDate as frDate } from '../lib/data';
 import {
@@ -67,6 +68,18 @@ const latest = feed.signals.filter((s) => s.date >= periodStart(asOf, 30));
     id="radar-signals"
     data-explorer={digest(explorer)}
     data-journal={digest(feed)}
+    data-profiles={
+      en ? undefined : JSON.stringify(recent.lines.map((l) => l.id))
+    }
+    data-milestones={
+      en
+        ? undefined
+        : JSON.stringify(
+            memory.journal
+              .filter((e) => e.date >= periodStart(asOf, 30))
+              .map((e) => [e.date, e.candidat, e.type, e.id]),
+          )
+    }
     data-switches={
       en
         ? undefined

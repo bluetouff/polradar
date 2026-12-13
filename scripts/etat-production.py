@@ -313,7 +313,37 @@ def check_radar_citations(data, claim, edition):
             raise ValueError("Décompte de stabilité incohérent")
 
 
-def extended_probe(corpus, expected, *, citations=False):
+def check_radar_summary(register, claim, corpus):
+    def summary(view, detail, **filters):
+        data = verify_call("radar_watch", {"mode": "synthese", "vue": view,
+                           "expectedRevision": corpus["revisionDuSite"], **filters}, corpus)
+        if (data["resume"]["complet"] is not True or data["suivant"] is not None
+                or data["offset"] != 0 or data["resultats"] != [] or not data["limites"]
+                or any(data[k] != detail[k] for k in ("arret", "methode", "total"))):
+            raise ValueError("Synthèse incomplète ou différente du détail")
+        return data
+
+    tally = summary("registre", register)
+    counts = tally["resume"]["effectifs"]
+    expected = register["resume"]["effectifs"]
+    if (counts != {k: expected.get(k, 0) for k in ("etablie", "partielle", "impossible")}
+            or sum(counts.values()) != register["total"]
+            or tally["resume"]["donnees"] != SITE + "/api/radar/comprendre.json"):
+        raise ValueError("Décompte différent du registre complet")
+    compact = summary("affirmation", claim, candidat="lepen", adversaire="melenchon", frequence="constat", jours=90)
+    def bound(key):
+        source = claim["resume"]["ecarts"][key]
+        return None if source is None else {k: source[k] for k in ("id", "points")}
+
+    if (any(compact[k] != claim[k] for k in ("aCiter", "contradiction"))
+            or any(compact["resume"][k] != claim["resume"][k]
+                   for k in ("verdict", "oui", "non", "indetermines", "enquetes"))
+            or any(compact["resume"]["ecarts"][key] != bound(key)
+                   for key in ("minimum", "maximum"))):
+        raise ValueError("Verdict, bornes ou citations différents du détail")
+
+
+def extended_probe(corpus, expected, *, citations=False, summaries=False):
     results = {}
     for name, args in expected.items():
         try:
@@ -333,6 +363,8 @@ def extended_probe(corpus, expected, *, citations=False):
                     raise ValueError("Décompte d’affirmation incohérent")
                 if citations:
                     check_radar_citations(data, check, corpus["revisionDuSite"])
+                if summaries:
+                    check_radar_summary(data, check, corpus)
             results[name] = {"etat": "ok"}
         except (ValueError, KeyError, TypeError) as exc:
             results[name] = {"etat": "erreur", "detail": str(exc)}
@@ -457,8 +489,9 @@ def main(full=False, revision=None):
             or listing["remotes"] != [{"type": "streamable-http", "url": SITE + "/api/mcp"}]):
         raise ValueError("Fiche du registre différente du service public")
     exports = fetch(SITE + "/api/exports-v1.json")
-    citations = tuple(map(int, server["version"].split("."))) >= (1, 14, 0)
-    probes = extended_probe(status, expected, citations=citations) if full else None
+    version = tuple(map(int, server["version"].split(".")))
+    probes = extended_probe(status, expected, citations=version >= (1, 14, 0),
+                            summaries=version >= (1, 15, 0)) if full else None
     answer_parity = None
     if full and "polradar_answer" in expected:
         verify_answer_parity(status, expected["polradar_answer"])

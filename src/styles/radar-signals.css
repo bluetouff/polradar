@@ -32,6 +32,20 @@
   color: var(--rb-quiet);
   font-size: 0.86rem;
 }
+.rs-replay {
+  border-left: 3px solid var(--rb-green);
+  padding: 0.6rem 1rem;
+  background: #f1f7f5;
+}
+.rs-replay h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+.rs-replay .rs-links {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  margin-bottom: 0;
+}
 .rs a {
   color: var(--rb-green);
   text-underline-offset: 0.2em;

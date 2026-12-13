@@ -3,7 +3,9 @@ import Base from '../../../layouts/Base.astro';
 import { explorer } from '../../../lib/radar/explorer-data';
 import { analysisIndex } from '../../../lib/radar/analyses';
 import { digest } from '../../../lib/radar/polls.mjs';
-import { formatDate } from '../../../lib/data';
+import { formatDate, sourceById } from '../../../lib/data';
+import { observations } from '../../../lib/radar/data';
+import { periodStart } from '../../../lib/radar/signal-model.mjs';
 import {
   verifierAffirmation,
   verdicts,
@@ -17,6 +19,22 @@ const exemple = {
   jours: 30,
 };
 const apercu = verifierAffirmation(explorer, exemple);
+const eligible = new Set(
+  explorer.rows
+    .filter(
+      (r: { round: string; end: string }) =>
+        r.round === 'premier' && r.end >= periodStart(explorer.asOf, 90),
+    )
+    .map((r: { id: string }) => r.id),
+);
+const pages = observations
+  .filter((r) => eligible.has(r.id))
+  .map((r) => [
+    r.id,
+    sourceById(r.question.sourceId).url.split('#')[0] +
+      '#page=' +
+      r.question.page,
+  ]);
 const { oui, non, indetermines, enquetes, verdict } = apercu.resume;
 const exceptions = apercu.resultats.filter(
   (row: { etat: string }) => row.etat === 'non',
@@ -34,6 +52,7 @@ const exceptions = apercu.resultats.filter(
     data-explorer={digest(explorer)}
     data-methodes={digest(analysisIndex)}
     data-edition={explorer.sourceCommit}
+    data-pages={JSON.stringify(pages)}
   >
     <header>
       <div class="rv-line">
@@ -60,7 +79,7 @@ const exceptions = apercu.resultats.filter(
               maxlength="220"
               required
               autocomplete="off"
-              placeholder="Attal est-il devant Philippe ?"
+              placeholder="Lisnard progresse-t-il ?"
             />
             <button type="submit">Vérifier</button>
           </div>
@@ -75,20 +94,34 @@ const exceptions = apercu.resultats.filter(
           action="/radar/verifier/"
         >
           <label>
-            Candidature<select id="rv-a" required></select>
-          </label>
-          <label>
             Critère
             <select id="rv-type">
               <option value="rang">Dans les deux premiers</option>
               <option value="duo">Devant une autre candidature</option>
+              <option value="progression">Hausse entre deux vagues</option>
+              <option value="deuxieme">Accord sur la deuxième place</option>
             </select>
+          </label>
+          <label id="rv-personne">
+            Candidature<select id="rv-a" required></select>
           </label>
           <label id="rv-duo">
             Devant qui ?<select id="rv-b"></select>
           </label>
-          <label>
+          <label id="rv-frequence">
             Fréquence<select id="rv-freq"></select>
+          </label>
+          <label id="rv-condition" hidden>
+            Listes
+            <select id="rv-presence">
+              <option value="">Toutes</option>
+              <option value="avec">Avec une candidature</option>
+              <option value="sans">Sans une candidature</option>
+            </select>
+          </label>
+          <label id="rv-personne-pivot" hidden>
+            <span id="rv-avec">Avec qui ?</span>
+            <select id="rv-pivot"></select>
           </label>
           <label>
             Période<select id="rv-jours"></select>
@@ -97,8 +130,8 @@ const exceptions = apercu.resultats.filter(
         </form>
       </details>
       <p class="rv-hint">
-        Lecture locale · 30 jours par défaut. Vous pouvez préciser 7 ou 90
-        jours.
+        Vérification sur cet appareil · 30 jours par défaut. Choisissez la
+        période dans « Construire ma question ».
       </p>
     </div>
     <div id="rv-error" role="alert" hidden></div>
@@ -140,7 +173,9 @@ const exceptions = apercu.resultats.filter(
         terrain, sur 7, 30 ou 90 jours inclus. La publication doit être connue à
         la date d’arrêt. Une liste sans la candidature recherchée est exclue.
         Les deux candidatures doivent figurer sur la même liste pour comparer
-        leurs scores.
+        leurs scores. Les lectures avec ou sans une candidature excluent les
+        listes où un libellé collectif empêche de savoir si elle figure dans les
+        choix proposés.
       </p>
       <p>
         « Devant » exige un score strictement supérieur. Une égalité ne suffit
@@ -161,6 +196,20 @@ const exceptions = apercu.resultats.filter(
         de l’opinion.
       </p>
       <p>
+        Pour une progression, les deux fins de terrain doivent être dans la
+        période choisie, y compris pour trois semaines (21 jours). Seules les
+        vagues comparables de la même série sont retenues. Une hausse dans
+        toutes les paires est vérifiée sur ces paires uniquement. Une hausse
+        dans une partie des paires donne « Partiellement vérifié ».
+      </p>
+      <p>
+        Pour la deuxième place, le Radar rapproche les instituts à liste et
+        périmètre documenté identiques, en conservant la dernière vague de
+        chacun. Un désaccord établi suffit à contredire l’unanimité. Une égalité
+        à la deuxième place, un seul institut ou une comparaison manquante
+        empêchent de la confirmer.
+      </p>
+      <p>
         Le JSON du dossier comprend les données, les identifiants, les liens
         sources et l’appel MCP. L’empreinte est le SHA-256 du champ{' '}
         <code>donnees</code> sérialisé avec <code>JSON.stringify</code> en
@@ -170,6 +219,7 @@ const exceptions = apercu.resultats.filter(
       <nav class="rv-links" aria-label="Approfondir la méthode">
         <a href="/radar/comprendre/">Comparer les méthodes</a>
         <a href="/api/radar/explorer.json">Listes en JSON</a>
+        <a href="/api/radar/verifier.json">Vérifications en JSON</a>
         <a href="/mcp/documentation/">Interroger le Radar par MCP</a>
       </nav>
     </details>

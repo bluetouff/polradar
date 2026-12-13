@@ -170,6 +170,35 @@ class PublicEditionTests(unittest.TestCase):
             proof['resume']['preuves'] = {}
             self.assertEqual(state(), 'erreur')
 
+    def test_radar_summary_keeps_full_counts_extrema_and_citations(self):
+        check = public['check_radar_summary']
+        corpus = {'revisionDuSite': REVISION}
+        page = {'arret': '2026-12-01', 'total': 4, 'suivant': None, 'offset': 0,
+                'resultats': [], 'limites': 'Premier tour'}
+        register = dict(page, methode='lecture-premier-tour-v1',
+                        resume={'effectifs': {'etablie': 1, 'partielle': 3}})
+        bounds = {'minimum': {'id': 'a', 'points': 2}, 'maximum': {'id': 'b', 'points': 4}}
+        claim = dict(page, methode='affirmation-v1', aCiter=[{'id': 'a'}, {'id': 'b'}],
+                     contradiction={'oui': 'a'}, resume={'oui': 4, 'non': 0, 'indetermines': 0,
+                     'verdict': 'verifie', 'enquetes': 2,
+                     'ecarts': {k: dict(v, institut='A') for k, v in bounds.items()}})
+        counts = dict(register, resume={'complet': True,
+                      'donnees': 'https://polradar.fr/api/radar/comprendre.json',
+                      'effectifs': {'etablie': 1, 'partielle': 3, 'impossible': 0}})
+        compact = dict(claim, resume=dict(claim['resume'], complet=True, ecarts=bounds))
+
+        def verify(name, args, edition):
+            self.assertEqual((name, args['mode'], args['expectedRevision']), ('radar_watch', 'synthese', REVISION))
+            return counts if args['vue'] == 'registre' else compact
+
+        with patch.dict(check.__globals__, {'verify_call': verify}):
+            check(register, claim, corpus)
+            for target, change in [(counts, {'suivant': 1}), (counts['resume'], {'complet': False}),
+                                   (counts['resume']['effectifs'], {'etablie': 4}),
+                                   (compact, {'aCiter': []}), (bounds['minimum'], {'id': 'b'})]:
+                with patch.dict(target, change), self.assertRaises(ValueError):
+                    check(register, claim, corpus)
+
     def test_radar_citations_cover_both_sides_and_the_complete_selection(self):
         check = public['check_radar_citations']
         pieces = [{'id': key, 'source': 'https://example.org/a#page=1',

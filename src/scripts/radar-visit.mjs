@@ -29,7 +29,11 @@ export async function searchRadar(text) {
   const claim = analyserPhrase(text, people);
   if (claim) return lienAffirmation(claim);
   // Don't silently reinterpret a failed fact check as a search for a list.
-  if (/\b(?:toujours|jamais|devant|systématiquement)\b/i.test(text))
+  if (
+    /\b(?:toujours|jamais|devant|systématiquement|progresse|progression|hausse|baisse|tous les instituts|lorsque|quand)\b/i.test(
+      text,
+    )
+  )
     return null;
   const question = parseQuestion(text, people, [
     ...new Set(rows.map((r) => r.institute)),

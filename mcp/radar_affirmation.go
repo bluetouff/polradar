@@ -142,9 +142,19 @@ func gapBounds(rows []*explorerRow, a radarArgs) explorerFields {
 func (d *explorerData) affirmation(a radarArgs, doc *analysisDocument) (any, bool, error) {
 	start := windowStart(d.AsOf, *a.Jours)
 	rows := []*explorerRow{}
+	uncertain := 0
 	for i := range d.Rows {
 		r := &d.Rows[i]
 		if r.Round == "premier" && r.End >= start && r.End <= d.AsOf && r.Published <= d.AsOf && r.score(a.Candidat) != nil && (a.Adversaire == "" || r.score(a.Adversaire) != nil) {
+			if a.Pivot != "" {
+				if (a.Pivot == "lepen" || a.Pivot == "bardella") && r.score(collective) != nil && r.score(a.Pivot) == nil {
+					uncertain++
+					continue
+				}
+				if (r.score(a.Pivot) != nil) != (a.Famille == "avec") {
+					continue
+				}
+			}
 			rows = append(rows, r)
 		}
 	}
@@ -161,7 +171,13 @@ func (d *explorerData) affirmation(a radarArgs, doc *analysisDocument) (any, boo
 		limits = "Avance stricte du candidat sur son adversaire. Le champ score décrit le candidat, adversaire la personne comparée. Une égalité ne suffit pas. Les écarts sont exprimés en points."
 	}
 	limits += " Chaque liste publiée compte une fois, même si plusieurs listes interrogent les mêmes personnes. Aucune probabilité ni tendance déduite. Dans contradiction, oui et non portent sur le fait observé avant application de la fréquence. Une enquête ou une liste est variable si elle réunit les deux. Citez les résultats et questionnaires de aCiter, témoins et bornes de toute la sélection."
-	link += "&frequence=" + a.Frequence + "&jours=" + strconv.Itoa(*a.Jours) + "&edition=" + d.SourceCommit
+	link += "&frequence=" + a.Frequence + "&jours=" + strconv.Itoa(*a.Jours)
+	if a.Pivot != "" {
+		names[a.Pivot] = d.names[a.Pivot]
+		limits += " Une présence groupée incertaine est exclue des deux sélections. Aucun effet causal déduit."
+		link += "&pivot=" + url.QueryEscape(a.Pivot) + "&presence=" + a.Famille
+	}
+	link += "&edition=" + d.SourceCommit
 	items := make([]explorerFields, len(rows))
 	for i, r := range rows {
 		if doc != nil && doc.questionnaires[r.ID] == "" {
@@ -199,6 +215,9 @@ func (d *explorerData) affirmation(a radarArgs, doc *analysisDocument) (any, boo
 	}
 	verdict := assertionVerdict(a.Frequence, counts)
 	summary := explorerFields{"candidat": a.Candidat, "adversaire": a.Adversaire, "frequence": a.Frequence, "jours": *a.Jours, "debut": start, "verdict": verdict, "oui": counts["oui"], "non": counts["non"], "indetermines": counts["indetermine"], "enquetes": studyCount(rows, false)}
+	if a.Pivot != "" {
+		summary["pivot"], summary["presence"], summary["presenceIncertaineExclue"] = a.Pivot, a.Famille, uncertain
+	}
 	var bounds explorerFields
 	if a.Adversaire != "" {
 		bounds = gapBounds(rows, a)

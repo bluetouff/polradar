@@ -152,6 +152,8 @@ type snapshot struct {
 	retrieval    retrievalCache
 	pollNotices  *pollNoticeCatalogue
 	reading      *readingDocument
+	memory       *radarMemory
+	verification map[string]verification
 	analysis     *analysisDocument
 	explorer     *explorerData
 	pollPassages *pollPassageRegistry

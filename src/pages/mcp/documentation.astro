@@ -219,6 +219,86 @@ const steps = [
     <section class="dev-note" aria-labelledby="radar-mcp">
       <h2 id="radar-mcp">Explorer les sondages</h2>
       <p>
+        <strong>Un bilan en un appel (MCP 1.15).</strong> Pour savoir si
+        Jean-Luc Mélenchon figure toujours parmi les deux premiers sans Édouard
+        Philippe, envoyez à <code>radar_watch</code> les arguments{' '}
+        <code>
+          {JSON.stringify({
+            mode: 'synthese',
+            vue: 'affirmation',
+            candidat: 'melenchon',
+            frequence: 'toujours',
+            pivot: 'philippe',
+            famille: 'sans',
+            jours: 30,
+          })}
+        </code>
+        . Pour tester une avance stricte, remplacez <code>pivot</code> et{' '}
+        <code>famille</code> par <code>adversaire</code>.
+      </p>
+      <p>
+        Quand <code>resume.complet</code> vaut vrai, les décomptes couvrent
+        toute la sélection. Les exemples éclairent le résultat. Inutile de
+        demander une autre page. Lisez les limites et citez <code>url</code>
+        avec les pages <code>source</code> et <code>questionnaire</code> de
+        chaque pièce de <code>aCiter</code>. Pour une nouvelle question sur la
+        même édition, passez <code>revisionDuSite</code> dans{' '}
+        <code>expectedRevision</code>.
+      </p>
+      <ul>
+        <li>
+          <a href="/radar/bascules/">
+            Quels choix de liste changent le classement ?
+          </a>{' '}
+          Choisissez <code>vue: "indicateurs"</code> et une candidature. La
+          distance au deuxième concerne uniquement les troisièmes sans égalité.
+        </li>
+        <li>
+          <a href="/radar/memoire/">Quand le classement a-t-il changé ?</a> La
+          vue <code>memoire</code> prend une candidature et une{' '}
+          <code>date</code> facultative, ou la référence d’un événement. Elle
+          distingue les changements entre vagues et les différences entre listes
+          d’une même enquête.
+        </li>
+        <li>
+          <a href="/radar/analyses/">Les instituts convergent-ils ?</a> Donnez{' '}
+          <code>vue: "convergence"</code>, <code>candidat</code> et{' '}
+          <code>adversaire</code>. Sur 7, 30 ou 90 jours,{' '}
+          <code>minimumAtteint</code> compte les périmètres qui réunissent assez
+          d’instituts et <code>avancesConfirmees</code> ceux où tous constatent
+          une avance.
+        </li>
+        <li>
+          <a href="/radar/comprendre/">Quelles comparaisons sont possibles ?</a>{' '}
+          La vue <code>registre</code> donne les effectifs par état. Citez{' '}
+          <code>resume.donnees</code> pour ce total. Pour un cas précis,
+          fournissez sa <code>ref</code> à la place de la vue.
+        </li>
+        <li>
+          <a href="/radar/verifier/">Comment tester une progression ?</a>{' '}
+          Essayez{' '}
+          <code>
+            {JSON.stringify({
+              mode: 'synthese',
+              ref: 'progression-lisnard-21',
+            })}
+          </code>
+          . Les durées admises sont 7, 21, 30 et 90 jours. Pour l’accord des
+          instituts sur la deuxième place, utilisez <code>deuxieme-30</code>
+          sur 30 jours, ou remplacez 30 par 7 ou 90.
+        </li>
+      </ul>
+      <p>
+        Les vues <code>affirmation</code> sans référence,{' '}
+        <code>convergence</code>
+        et <code>memoire</code> acceptent une date au format AAAA-MM-JJ. Elles
+        reconstituent la période avec les enquêtes publiées à cette date dans le
+        corpus actuel. Pour retrouver une archive, utilisez{' '}
+        <code>radar_replay</code>. En cas d’hésitation, passez seulement{' '}
+        <code>mode: "synthese"</code> et votre <code>question</code> en français
+        pour identifier le calcul à demander.
+      </p>
+      <p>
         À partir du service 1.9, vérifiez les noms disponibles avec{' '}
         <code>tools/list</code>. Les six outils renvoient les mêmes scénarios
         que <a href="/radar/explorer/">l’explorateur</a>. Les identifiants des

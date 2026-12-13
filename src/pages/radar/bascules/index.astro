@@ -1,0 +1,205 @@
+---
+import Base from '../../../layouts/Base.astro';
+import type { ComponentProps } from 'astro/types';
+import RadarRunoff from '../../../components/RadarRunoff.astro';
+import RadarIndicators from '../../../components/RadarIndicators.astro';
+import CandidatePortrait from '../../../components/CandidatePortrait.astro';
+import { candidates, formatDate } from '../../../lib/data';
+import { understanding as doc } from '../../../lib/radar/understanding';
+import { atlas } from '../../../lib/radar/atlas.mjs';
+import { namesOf } from '../../../lib/radar/reading.mjs';
+import { buildIndicators } from '../../../lib/radar/indicators.mjs';
+import '../../../styles/radar-atlas.css';
+
+const { pivots, other } = atlas(doc);
+const names = namesOf(doc);
+const profiles = buildIndicators(doc).candidats.sort((a, b) =>
+  a.nom.localeCompare(b.nom, 'fr'),
+);
+const portraits = new Map(candidates.map((p) => [p.id, p]));
+const initial = profiles
+  .slice()
+  .sort(
+    (a, b) =>
+      b.sensibilite.bascules - a.sensibilite.bascules ||
+      b.stabilite.enquetes.total - a.stabilite.enquetes.total,
+  )[0];
+const short = (full: string) => full.slice(full.indexOf(' ') + 1);
+const title = 'La carte des bascules';
+const revision = '&edition=' + doc.sourceCommit;
+---
+
+<Base
+  {title}
+  section="/radar/"
+  description="Avec ou sans une candidature, qui arrive deuxième dans chaque sondage ? Comparez les listes testées et les cinq indicateurs du premier tour."
+>
+  <div class="ba" data-revision={doc.sourceCommit}>
+    <header class="ba-top">
+      <a href="/radar/#deuxieme">← Le Radar</a>
+      <span>Premier tour · Au {formatDate(doc.asOf)}</span>
+    </header>
+    <h1>{title}</h1>
+    <nav class="ba-views" aria-label="Explorer les bascules">
+      {pivots.length > 0 && (
+        <a data-nav="pivot" href={'#pivot=' + pivots[0].id}>
+          Avec ou sans
+        </a>
+      )}
+      {initial && (
+        <a data-nav="candidat" href={'#candidat=' + initial.id}>
+          Par candidat
+        </a>
+      )}
+      <a href="/radar/memoire/">Dans le temps ↗</a>
+    </nav>
+    <div data-error hidden role="alert" tabindex="-1">
+      Cette sélection est inconnue ou se rapporte à une autre édition.
+      <a href="/radar/bascules/">Voir les listes actuelles</a> ·{' '}
+      <a href="/radar/editions/">Archives</a>
+    </div>
+    <noscript>
+      Les résultats de l’édition courante sont tous affichés. Les liens datés
+      nécessitent JavaScript pour vérifier l’édition.
+    </noscript>
+    <section class="ba-panel" data-mode="pivot">
+      {pivots.length ? (
+        <>
+          <h2>Quel nom change dans la liste ?</h2>
+          <nav class="ba-pivots" aria-label="Nom présent ou absent">
+            {pivots.map((p) => (
+              <a href={'#pivot=' + p.id} data-choice={p.id}>
+                {portraits.has(p.id) && (
+                  <CandidatePortrait candidate={portraits.get(p.id)!} compact />
+                )}
+                <span>
+                  {p.name}
+                  <small>
+                    {p.total} {p.total > 1 ? 'enquêtes' : 'enquête'}
+                  </small>
+                </span>
+              </a>
+            ))}
+          </nav>
+          {pivots.map((p) => (
+            <div data-pivot={p.id} id={'pivot=' + p.id} class="ba-group">
+              <h2>
+                <span>Avec et sans {p.name}</span>
+                <small>
+                  {p.changes
+                    ? p.changes +
+                      ' ' +
+                      (p.changes > 1 ? 'changements' : 'changement') +
+                      ' de deuxième place'
+                    : p.unknown === p.rows.length
+                      ? 'Deuxième place indéterminée'
+                      : 'La deuxième place reste inchangée'}
+                  {p.unknown > 0 && p.unknown < p.rows.length
+                    ? ' · ' +
+                      p.unknown +
+                      (p.unknown > 1 ? ' cas incertains' : ' cas incertain')
+                    : ''}
+                </small>
+              </h2>
+              <div class="ba-grid">
+                {p.rows.map(
+                  (row: ComponentProps<typeof RadarRunoff>['row']) => (
+                    <RadarRunoff {row} pivot={short(p.name)} {names} />
+                  ),
+                )}
+              </div>
+              <p class="ba-note">
+                Chaque enquête teste deux listes qui diffèrent d’un seul nom.
+                Les autres candidatures peuvent varier d’une enquête à l’autre.
+                Les traits relient les rangs, sans mesurer de transferts de
+                voix.
+              </p>
+              <nav
+                class="ba-links"
+                aria-label={'Poursuivre la lecture avec ' + p.name}
+              >
+                <a href={'#candidat=' + p.id}>
+                  Les indicateurs de {short(p.name)}
+                </a>
+                <a href={'#pivot=' + p.id + revision} data-pin>
+                  Lien de cette édition
+                </a>
+              </nav>
+            </div>
+          ))}
+        </>
+      ) : (
+        <p>
+          Aucun cas documenté avec un seul nom de différence sur la période.
+        </p>
+      )}
+      {other.length > 0 && (
+        <details class="ba-other">
+          <summary>
+            Autres comparaisons de la deuxième place ({other.length})
+          </summary>
+          <p>
+            Plusieurs noms ou d’autres paramètres changent entre les deux
+            listes.
+          </p>
+          <ul role="list">
+            {other.map((o) => (
+              <li>
+                <a href={o.url}>
+                  <span>
+                    <b>{o.terrain}</b>
+                    <small>{o.delta}</small>
+                  </span>
+                  <span>{o.flip ? 'Inversion' : 'Même deuxième'} →</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </details>
+      )}
+    </section>
+    <section data-mode="candidat" class="ba-panel">
+      {initial && (
+        <label class="ba-select" hidden>
+          Les cinq indicateurs
+          <select id="ba-person">
+            {profiles.map((c) => (
+              <option value={c.id}>{c.nom}</option>
+            ))}
+          </select>
+        </label>
+      )}
+      {profiles.map((profile) => (
+        <RadarIndicators {profile} />
+      ))}
+    </section>
+    <div class="ba-live" role="status" aria-atomic="true"></div>
+    <footer>
+      <h2>Les listes retenues</h2>
+      <p>
+        Terrains terminés du {formatDate(doc.debut)} au {formatDate(doc.asOf)}.
+        La comparaison avec ou sans une personne exige le même institut, la même
+        enquête et les mêmes dates, sans différence documentée de question, de
+        population, de recueil ou de base.
+      </p>
+      <p>
+        Une égalité à la limite du second tour reste indéterminée. Le tracé
+        requiert les trois mêmes personnes aux trois premières places sans ex
+        æquo et le même premier. Les autres résultats restent consultables dans
+        les listes.
+      </p>
+      <div class="ba-links">
+        <a href="/radar/comprendre/#vue=comparaisons">
+          Questions et périmètres
+        </a>
+        <a href="/radar/verifier/#lecture=deuxieme&jours=30">
+          Comparer les instituts
+        </a>
+        <a href="/mcp/documentation/#radar">Méthode MCP</a>
+      </div>
+    </footer>
+  </div>
+</Base>
+<script>
+  import '../../../scripts/radar-atlas.mjs';
+</script>

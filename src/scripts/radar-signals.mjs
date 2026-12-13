@@ -29,6 +29,8 @@ const types = en ? englishTypes : frTypes;
 const symbols = en ? englishSymbols : frSymbols;
 const root = document.querySelector('#radar-signals');
 const switches = JSON.parse(root?.dataset.switches || '[]');
+const profiles = new Set(JSON.parse(root?.dataset.profiles || '[]'));
+const milestones = JSON.parse(root?.dataset.milestones || '[]');
 const get = (id) => document.getElementById('rs-' + id);
 const output = get('content'),
   filters = get('filters'),
@@ -460,6 +462,15 @@ function mount(data, feed) {
               'Stabilité sur 30 jours',
               '/radar/comprendre/#vue=configurations&candidat=' + l.id,
             ),
+            ...(profiles.has(l.id)
+              ? [
+                  anchor(
+                    'Les cinq indicateurs',
+                    '/radar/bascules/#candidat=' + l.id,
+                  ),
+                ]
+              : []),
+            anchor('Rejouer les enquêtes', '/radar/memoire/#candidat=' + l.id),
           );
       }
       inspector.hidden = false;
@@ -559,6 +570,44 @@ function mount(data, feed) {
             )
           : ''),
     );
+    if (
+      !en &&
+      !flipOnly &&
+      !target &&
+      !state.type &&
+      dayStart >= periodStart(asOf, 30)
+    ) {
+      const recent = milestones.filter(
+        ([date, id]) =>
+          date >= dayStart && (!state.candidat || id === state.candidat),
+      );
+      const list = links();
+      for (const [type, label] of [
+        ['bascule', 'Bascule entre listes'],
+        ['contradiction', 'Changement entre vagues'],
+        ['confirmation', 'Confirmation'],
+        ['incertitude', 'Rang incertain'],
+      ]) {
+        const first = recent.find((entry) => entry[2] === type);
+        if (!first) continue;
+        const [date, id, , ref] = first;
+        list.append(
+          anchor(
+            label + ' · ' + name(id) + ' · ' + day(date),
+            '/radar/memoire/#ref=' + ref,
+          ),
+        );
+      }
+      if (list.childElementCount)
+        output.append(
+          block(
+            'aside',
+            'rs-replay',
+            el('h3', 'Premier tour, dernier cas par catégorie'),
+            list,
+          ),
+        );
+    }
     function article(e) {
       const item = el('article', undefined, 'rs-entry');
       item.append(

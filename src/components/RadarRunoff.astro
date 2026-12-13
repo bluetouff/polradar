@@ -1,0 +1,162 @@
+---
+import CandidatePortrait from './CandidatePortrait.astro';
+import { candidates } from '../lib/data';
+import { scoreText } from '../lib/radar/reading.mjs';
+import { combined } from '../lib/radar/exploration.mjs';
+interface Score {
+  id: string;
+  name: string;
+  short: string;
+  value: string;
+}
+interface Survey {
+  institut: string;
+  source: string;
+  liste: string[];
+}
+interface Side {
+  scores: Score[];
+  margin: string;
+  page: string | null;
+}
+interface Props {
+  row: {
+    a: Survey;
+    b: Survey;
+    date: string;
+    change: boolean | null;
+    proof: string;
+    left: { id: string } | null;
+    right: { id: string } | null;
+    graph: { a: Side; b: Side; url: string; flip: boolean } | null;
+  };
+  names: Map<string, string>;
+  pivot: string;
+}
+const { row, names, pivot } = Astro.props;
+const { graph } = row;
+const profiles = new Map(candidates.map((p) => [p.id, p]));
+const label = (s: { id: string } | null) =>
+  s ? names.get(s.id) : 'Rang incertain';
+const sources = [row.a, row.b];
+const page = (source: string) =>
+  new URLSearchParams(new URL(source).hash.slice(1)).get('page');
+---
+
+<article class="ba-race">
+  <header>
+    <div>
+      <h3>{row.a.institut}</h3>
+      <span>Terrain du {row.date}</span>
+    </div>
+    <b data-flip={String(row.change)}>
+      {row.change === null
+        ? 'Rang incertain'
+        : row.change
+          ? 'Inversion'
+          : 'Même deuxième'}
+    </b>
+  </header>
+  <div class="ba-sides">
+    {sources.map((p, i) => (
+      <a href={p.source} rel="noreferrer">
+        <strong>
+          {i ? 'Sans' : 'Avec'} {pivot}
+        </strong>
+        <span>
+          {p.liste.length} noms ·{' '}
+          {page(p.source) ? 'p. ' + page(p.source) : 'Résultats'} ↗
+        </span>
+      </a>
+    ))}
+  </div>
+  {graph ? (
+    <>
+      <div class="ba-track">
+        {[graph.a, graph.b].map((side, i) => (
+          <ol
+            start="2"
+            role="list"
+            aria-label={(i ? 'Sans ' : 'Avec ') + pivot}
+          >
+            {side.scores.slice(1).map((s, k) => (
+              <li data-line={s.id === graph.a.scores[1].id ? 'a' : 'b'}>
+                <span>{k + 2}ᵉ</span>
+                {s.id === combined ? (
+                  <div>
+                    <b>{s.name}</b> <strong>{s.value}</strong>
+                  </div>
+                ) : (
+                  <a
+                    href={'#candidat=' + s.id}
+                    aria-label={
+                      s.name + ' ' + s.value + ', consulter les indicateurs'
+                    }
+                  >
+                    <b>{s.short}</b>
+                    <strong>{s.value}</strong>
+                  </a>
+                )}
+                {profiles.has(s.id) && (
+                  <CandidatePortrait candidate={profiles.get(s.id)!} compact />
+                )}
+              </li>
+            ))}
+          </ol>
+        ))}
+        <svg
+          viewBox="0 0 220 160"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <path
+            pathLength="1"
+            class="ba-first"
+            d={graph.flip ? 'M2 40 C110 40 110 120 218 120' : 'M2 40H218'}
+          />
+          {graph.flip && (
+            <path
+              pathLength="1"
+              class="ba-bridge"
+              d="M2 120 C110 120 110 40 218 40"
+            />
+          )}
+          <path
+            pathLength="1"
+            class="ba-next"
+            d={graph.flip ? 'M2 120 C110 120 110 40 218 40' : 'M2 120H218'}
+          />
+        </svg>
+      </div>
+      <div class="ba-gaps">
+        <b>{graph.a.margin}</b>
+        <span>Écart 2ᵉ / 3ᵉ</span>
+        <b>{graph.b.margin}</b>
+      </div>
+      <p class="ba-lead">{graph.a.scores[0].name} en tête des deux listes.</p>
+    </>
+  ) : (
+    <div class="ba-fallback">
+      <p>
+        Deuxième avec {pivot}{' '}
+        <strong>
+          {label(row.left)} {row.left && scoreText(row.left)}
+        </strong>
+      </p>
+      <p>
+        Deuxième sans {pivot}{' '}
+        <strong>
+          {label(row.right)} {row.right && scoreText(row.right)}
+        </strong>
+      </p>
+      <small>
+        Le même trio ne peut pas être classé sans ambiguïté dans les deux
+        listes.
+      </small>
+    </div>
+  )}
+  <footer>
+    <a href={row.proof}>Comparer les listes</a>
+    {graph && <a href={graph.url}>Ouvrir le graphique →</a>}
+  </footer>
+</article>

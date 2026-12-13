@@ -15,6 +15,7 @@ export const verdicts = {
   indetermine: 'Indéterminé',
 };
 export const fenetres = [7, 30, 90];
+export const periodesProgression = [7, 21, 30, 90];
 export const candidats = (people) => people.filter((p) => p.id !== combined);
 const normalise = (text) =>
   text
@@ -35,13 +36,13 @@ export function analyserPhrase(text, people) {
     .trim()
     .replace(/^est ce que /, '');
   const window = input.match(
-    / (?:sur(?: les)?|ces|depuis(?: les)?|dans les) (7|30|90)(?: derniers)? jours$/,
+    / (?:sur(?: les)?|ces|depuis(?: les)?|dans les) (?:(7|21|30|90)(?: derniers)? jours|(?:3|trois)(?: dernieres)? semaines)$/,
   );
-  const jours = window ? Number(window[1]) : 30;
+  const jours = window ? Number(window[1] ?? 21) : 30;
   if (
     window &&
     window[0].startsWith(' dans les') &&
-    !window[0].includes('derniers')
+    !window[0].includes('dernier')
   )
     return null;
   if (window) input = input.slice(0, -window[0].length);
@@ -52,6 +53,31 @@ export function analyserPhrase(text, people) {
     for (const n of [full, surname])
       if (n) noms.set(n, noms.has(n) && noms.get(n) !== id ? null : id);
   }
+  const progression =
+    input.match(/^(.+) (?:progresse(?: t (?:il|elle))?|(?:est )?en hausse)$/) ??
+    input.match(
+      /^le score (?:de |d')(.+) progresse t il entre les vagues comparables$/,
+    );
+  if (progression) {
+    const candidat = noms.get(progression[1]);
+    return candidat ? { lecture: 'progression', candidat, jours } : null;
+  }
+  if (!fenetres.includes(jours)) return null;
+  if (
+    /^(?:(?:tous )?les instituts (?:donnent|placent)(?: ils)? (?:le meme candidat|la meme personne) (?:deuxieme|second|en (?:deuxieme|seconde) (?:place|position))|meme deuxieme pour tous les instituts)$/.test(
+      input,
+    )
+  )
+    return { lecture: 'deuxieme', jours };
+  const condition = input.match(
+    /,? (?:(?:lorsque|quand|si) (.+) est (absente?|presente?)|(avec|sans) (.+))$/,
+  );
+  const pivot = condition && noms.get(condition[1] ?? condition[4]);
+  if (condition && !pivot) return null;
+  const presence =
+    condition &&
+    (condition[3] ?? (condition[2].startsWith('absent') ? 'sans' : 'avec'));
+  if (condition) input = input.slice(0, -condition[0].length);
   const matches = [];
   for (const [nom, candidat] of noms) {
     if (!candidat || !input.startsWith(nom + ' ')) continue;
@@ -90,8 +116,14 @@ export function analyserPhrase(text, people) {
         objet,
       )
     ) {
-      matches.push({ candidat, frequence, jours });
-    } else if (objet.startsWith('devant ')) {
+      if (candidat !== pivot)
+        matches.push({
+          candidat,
+          frequence,
+          jours,
+          ...(pivot ? { pivot, presence } : {}),
+        });
+    } else if (!pivot && objet.startsWith('devant ')) {
       const adversaire = noms.get(objet.slice(7));
       if (adversaire && adversaire !== candidat)
         matches.push({ candidat, adversaire, frequence, jours });
@@ -103,7 +135,14 @@ export function analyserPhrase(text, people) {
 export function lireSelection(hash, people) {
   if (!hash || hash.length > 500) return null;
   const p = new URLSearchParams(hash.replace(/^#/, ''));
-  const keys = ['candidat', 'adversaire', 'frequence', 'jours', 'edition'];
+  const lecture = p.get('lecture');
+  const keys = [
+    'jours',
+    'edition',
+    ...(lecture !== null
+      ? ['lecture', ...(lecture === 'progression' ? ['candidat'] : [])]
+      : ['candidat', 'adversaire', 'frequence', 'pivot', 'presence']),
+  ];
   for (const k of p.keys())
     if (!keys.includes(k) || p.getAll(k).length !== 1) return null;
   const candidat = p.get('candidat'),
@@ -112,12 +151,31 @@ export function lireSelection(hash, people) {
   const jours = p.get('jours') ?? '30',
     edition = p.get('edition');
   const known = (id) => candidats(people).some((x) => x.id === id);
+  if (edition !== null && !/^[a-f0-9]{40}$/.test(edition)) return null;
+  if (lecture !== null) {
+    if (lecture === 'progression' ? !known(candidat) : lecture !== 'deuxieme')
+      return null;
+    const periods = lecture === 'progression' ? periodesProgression : fenetres;
+    if (!periods.some((n) => String(n) === jours)) return null;
+    return {
+      lecture,
+      ...(candidat ? { candidat } : {}),
+      jours: Number(jours),
+      ...(edition ? { edition } : {}),
+    };
+  }
+  const pivot = p.get('pivot'),
+    presence = p.get('presence');
   if (
     !known(candidat) ||
     (adversaire !== null && (!known(adversaire) || adversaire === candidat)) ||
     !Object.hasOwn(frequences, frequence) ||
     !fenetres.some((n) => String(n) === jours) ||
-    (edition !== null && !/^[a-f0-9]{40}$/.test(edition))
+    ((pivot !== null || presence !== null) &&
+      (!known(pivot) ||
+        pivot === candidat ||
+        adversaire !== null ||
+        !['avec', 'sans'].includes(presence)))
   )
     return null;
   return {
@@ -125,34 +183,51 @@ export function lireSelection(hash, people) {
     ...(adversaire ? { adversaire } : {}),
     frequence,
     jours: Number(jours),
+    ...(pivot ? { pivot, presence } : {}),
     ...(edition ? { edition } : {}),
   };
 }
 
-export function lienAffirmation({
-  candidat,
-  adversaire,
-  frequence,
-  jours,
-  edition,
-}) {
+export function lienAffirmation(q) {
+  const {
+    candidat,
+    adversaire,
+    frequence,
+    jours,
+    edition,
+    lecture,
+    pivot,
+    presence,
+  } = q;
   return (
     '/radar/verifier/#' +
     new URLSearchParams({
-      candidat,
+      ...(lecture ? { lecture } : {}),
+      ...(candidat ? { candidat } : {}),
       ...(adversaire ? { adversaire } : {}),
-      frequence,
+      ...(frequence ? { frequence } : {}),
       jours,
+      ...(pivot ? { pivot } : {}),
+      ...(presence ? { presence } : {}),
       ...(edition ? { edition } : {}),
     })
   );
 }
 
 export function libelleAffirmation(
-  { candidat, adversaire, frequence },
+  { candidat, adversaire, frequence, pivot, presence, lecture },
   people,
 ) {
   const name = (id) => people.find((p) => p.id === id).name;
+  if (lecture === 'progression')
+    return (
+      'Le score ' +
+      (/^[aeiouy]/.test(normalise(name(candidat))) ? 'd’' : 'de ') +
+      name(candidat) +
+      ' progresse-t-il entre les vagues comparables ?'
+    );
+  if (lecture === 'deuxieme')
+    return 'Les instituts placent-ils la même personne en deuxième position ?';
   const freq = {
     constat: 'est',
     toujours: 'est toujours',
@@ -164,7 +239,8 @@ export function libelleAffirmation(
     ' ' +
     freq +
     ' ' +
-    (adversaire ? 'devant ' + name(adversaire) : 'dans les deux premiers')
+    (adversaire ? 'devant ' + name(adversaire) : 'dans les deux premiers') +
+    (pivot ? ' ' + presence + ' ' + name(pivot) + ' ?' : '')
   );
 }
 
@@ -193,9 +269,9 @@ export function verifierAffirmation(data, selection) {
     lienAffirmation(selection).split('#')[1],
     data.people,
   );
-  if (!s || (s.edition && data.sourceCommit !== s.edition))
+  if (!s || s.lecture || (s.edition && data.sourceCommit !== s.edition))
     throw Error('Sélection ou édition non disponible');
-  const { candidat, adversaire, frequence, jours } = s;
+  const { candidat, adversaire, frequence, jours, pivot, presence } = s;
   const debut = periodStart(data.asOf, jours);
   const scope = data.rows.filter(
     (r) =>
@@ -205,14 +281,22 @@ export function verifierAffirmation(data, selection) {
       r.published <= data.asOf,
   );
   const resultats = [];
+  const retenues = [];
   const excluded = [];
   for (const r of scope.sort(ordre)) {
     const a = scoreOf(r, candidat),
       b = adversaire ? scoreOf(r, adversaire) : null;
-    if (!a || (adversaire && !b)) {
+    if (
+      !a ||
+      (adversaire && !b) ||
+      (pivot &&
+        ((['lepen', 'bardella'].includes(pivot) && scoreOf(r, combined)) ||
+          Boolean(scoreOf(r, pivot)) !== (presence === 'avec')))
+    ) {
       excluded.push(r.id);
       continue;
     }
+    retenues.push(r);
     const ecart =
       b &&
       a.value != null &&
@@ -253,7 +337,7 @@ export function verifierAffirmation(data, selection) {
             ? 'verifie'
             : 'contredit';
   } else if (!adversaire) {
-    const value = verifyClaim(scope, candidat, frequence).verdict;
+    const value = verifyClaim(retenues, candidat, frequence).verdict;
     verdict = {
       verified: 'verifie',
       refuted: 'contredit',
@@ -283,6 +367,7 @@ export function verifierAffirmation(data, selection) {
       candidat,
       adversaire: adversaire ?? '',
       frequence,
+      ...(pivot ? { pivot, presence } : {}),
       jours,
       debut,
       verdict,

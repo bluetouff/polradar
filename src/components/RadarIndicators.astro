@@ -1,0 +1,298 @@
+---
+import CandidatePortrait from './CandidatePortrait.astro';
+import { candidates } from '../lib/data';
+import { understanding as doc } from '../lib/radar/understanding';
+import { namesOf, fmt } from '../lib/radar/reading.mjs';
+import { dateLabel } from '../lib/radar/signal-model.mjs';
+import { readingUrl } from '../lib/radar/atlas.mjs';
+import { gapText } from '../lib/radar/switch.mjs';
+import { points } from '../lib/radar/exploration.mjs';
+import type { buildIndicators } from '../lib/radar/indicators.mjs';
+interface Props {
+  profile: ReturnType<typeof buildIndicators>['candidats'][number];
+}
+const { profile } = Astro.props;
+const {
+  nom,
+  id,
+  stabilite,
+  dependance,
+  sensibilite,
+  distance,
+  reproductibilite,
+} = profile;
+const candidate = candidates.find((p) => p.id === id);
+const people = namesOf(doc);
+const count = (n: number, s: string, plural = s + 's') =>
+  fmt(n) + ' ' + (n > 1 ? plural : s);
+const state = (key: string) =>
+  ({
+    toujours: 'Toujours parmi les deux premiers',
+    variable: 'Selon la liste ou le terrain',
+    indetermine: 'Classement incertain',
+    absent: 'Aucun autre test',
+    jamais: 'Jamais parmi les deux premiers',
+  })[key];
+const groups = stabilite.listes;
+const categories = [
+  ['Toujours', groups.toujours, 'yes'],
+  ['Variable', groups.variable, 'both'],
+  ['Jamais', groups.jamais, 'no'],
+  ['Indéterminé', groups.indetermine, 'unknown'],
+] as const;
+const list = '/radar/comprendre/#vue=configurations&candidat=' + id;
+const revision = '&edition=' + doc.sourceCommit;
+const moving = dependance.instituts.filter((r) => r.sans !== dependance.etat);
+const summary = {
+  name: 'radar_watch',
+  arguments: {
+    mode: 'synthese',
+    vue: 'indicateurs',
+    candidat: id,
+    expectedRevision: doc.sourceCommit,
+  },
+};
+const comparisons = new Map(doc.comparaisons.map((c) => [c.id, c]));
+const proofs = new Map(doc.preuves.map((p) => [p.id, p]));
+const label = (p: { institut: string; fin: string }) =>
+  p.institut + ' · ' + dateLabel(p.fin);
+---
+
+<section class="ba-profile" id={'candidat=' + id} data-person={id}>
+  <div class="ba-portrait">
+    {candidate && <CandidatePortrait candidate={candidate} compact />}
+    <div>
+      <h2>{nom}</h2>
+      <p>
+        {count(stabilite.tests.total, 'test')} ·{' '}
+        {count(stabilite.enquetes.total, 'enquête')} ·{' '}
+        {count(groups.total, 'liste distincte', 'listes distinctes')}
+      </p>
+    </div>
+  </div>
+  <div class="ba-stability">
+    <div>
+      <h3>Parmi les deux premiers</h3>
+      <p>
+        <strong>
+          {groups.toujours} <small>sur {groups.total}</small>
+        </strong>{' '}
+        listes à chaque test
+      </p>
+    </div>
+    <div>
+      <div class="ba-strips" aria-hidden="true">
+        {categories.map(([, n, key]) =>
+          Array.from({ length: n }, () => <span class={'ba-' + key} />),
+        )}
+      </div>
+      <ul class="ba-legend" role="list">
+        {categories.map(([text, n, key]) => (
+          <li>
+            <i class={'ba-' + key} aria-hidden="true" />
+            {text} <b>{n}</b>
+          </li>
+        ))}
+      </ul>
+      <a href={list + revision}>Consulter chaque liste →</a>
+    </div>
+  </div>
+  <p class="ba-note">
+    Un trait par liste distincte. Une liste testée plusieurs fois compte une
+    seule fois. Cette répartition ne donne pas une probabilité.
+  </p>
+  <div class="ba-findings">
+    <details>
+      <summary>
+        <span>
+          Changements de rang<small>Quand un seul autre nom change</small>
+        </span>
+        <b>
+          {sensibilite.paires
+            ? sensibilite.changementsRang + ' sur ' + sensibilite.paires
+            : 'Aucune paire'}
+        </b>
+      </summary>
+      <p>
+        {sensibilite.paires
+          ? count(
+              sensibilite.bascules,
+              'entrée ou sortie',
+              'entrées ou sorties',
+            ) +
+            ' des deux premiers. ' +
+            count(
+              sensibilite.indetermine,
+              'comparaison indéterminée',
+              'comparaisons indéterminées',
+            ) +
+            '.'
+          : 'Aucune enquête ne permet d’isoler une seule différence de candidature pour cette personne.'}
+      </p>
+      {sensibilite.pivots.map((p) => (
+        <div class="ba-check">
+          <b>
+            <a href={'#pivot=' + p.id}>{people.get(p.id)}</a>
+          </b>
+          <span>
+            {p.changementsRang} sur {p.paires}
+          </span>
+          <div>
+            {p.comparaisons.map((key: string) => {
+              const c = comparisons.get(key);
+              return (
+                <a href={readingUrl(c, doc.sourceCommit)}>
+                  {label(proofs.get(c.a))}
+                </a>
+              );
+            })}
+            <a
+              href={
+                '/radar/verifier/#candidat=' +
+                id +
+                '&frequence=toujours&jours=30&pivot=' +
+                p.id +
+                '&presence=sans' +
+                revision
+              }
+            >
+              Vérifier sans {people.get(p.id)} →
+            </a>
+          </div>
+        </div>
+      ))}
+    </details>
+    <details>
+      <summary>
+        <span>
+          Séries au résultat constant<small>Même liste et même périmètre</small>
+        </span>
+        <b>
+          {reproductibilite.groupes
+            ? reproductibilite.constants + ' sur ' + reproductibilite.groupes
+            : 'Sans répétition'}
+        </b>
+      </summary>
+      <p>
+        Pour chaque série comparable, la présence parmi les deux premiers ou
+        l’absence de ces deux places doit se retrouver dans toutes les enquêtes
+        reliées. Une vague de référence peut précéder les 30 jours.
+      </p>
+      {reproductibilite.groupes > 0 && (
+        <p>
+          {count(
+            reproductibilite.variables,
+            'série variable',
+            'séries variables',
+          )}{' '}
+          ·{' '}
+          {count(
+            reproductibilite.indetermine,
+            'série indéterminée',
+            'séries indéterminées',
+          )}
+        </p>
+      )}
+      <div class="ba-links">
+        {reproductibilite.comparaisons.map((key: string, i: number) => {
+          const c = comparisons.get(key);
+          return (
+            <a href={readingUrl(c, doc.sourceCommit)}>
+              {i + 1}. {label(proofs.get(c.a))} / {label(proofs.get(c.b))}
+            </a>
+          );
+        })}
+        <a href={list + '&famille=repetees' + revision}>
+          Voir aussi les répétitions à protocole différent →
+        </a>
+      </div>
+    </details>
+    <details>
+      <summary>
+        <span>
+          Dépendance aux instituts
+          <small>Retraits qui changent le constat</small>
+        </span>
+        <b>
+          {moving.length} sur {dependance.instituts.length}
+        </b>
+      </summary>
+      <p>
+        Tous instituts réunis · {state(dependance.etat)}. Chaque ligne refait le
+        calcul sur l’ensemble des tests en écartant un institut.
+      </p>
+      {dependance.instituts.map((r) => (
+        <p class="ba-check">
+          <b>Sans {r.nom}</b>
+          <span>{state(r.sans)}</span>
+          <small>
+            {count(r.enquetes, 'enquête retirée', 'enquêtes retirées')}
+          </small>
+        </p>
+      ))}
+    </details>
+    <details>
+      <summary>
+        <span>
+          Retard sur le deuxième<small>Médiane en troisième position</small>
+        </span>
+        <b>
+          {distance.mediane == null
+            ? 'Non mesurable'
+            : gapText(distance.mediane)}
+        </b>
+      </summary>
+      <p>
+        {distance.tests
+          ? count(distance.tests, 'test') +
+            ' dans ' +
+            count(distance.enquetes, 'enquête') +
+            '. Un même sondage peut comprendre plusieurs listes. Les écarts ci-dessous sont classés du plus petit au plus grand.'
+          : 'Aucune troisième place avec trois premiers rangs certains et sans ex æquo dans les tests retenus.'}
+      </p>
+      {distance.preuves.map((key: string) => {
+        const p = proofs.get(key);
+        const second = p.resultats.find((s: { rang: number }) => s.rang === 2);
+        const third = p.resultats.find((s: { rang: number }) => s.rang === 3);
+        return (
+          <div class="ba-check">
+            <a href={p.source}>{label(p)} ↗</a>
+            <b>{gapText(points(third.score, second.score))}</b>
+            <small>
+              {people.get(second.id)} {fmt(second.score)} % · {nom}{' '}
+              {fmt(third.score)} %
+            </small>
+          </div>
+        );
+      })}
+    </details>
+  </div>
+  <nav class="ba-links" aria-label={'Poursuivre la lecture pour ' + nom}>
+    <a href={'/radar/memoire/#candidat=' + id}>Rejouer les enquêtes</a>
+    <a
+      href={
+        '/radar/verifier/#candidat=' +
+        id +
+        '&frequence=constat&jours=30' +
+        revision
+      }
+    >
+      Vérifier le classement
+    </a>
+    <a href={'#candidat=' + id + revision} data-pin>
+      Lien de cette édition
+    </a>
+  </nav>
+  <details class="ba-api">
+    <summary>Reprendre ces chiffres avec le MCP</summary>
+    <label>
+      Requête pour le MCP 1.15
+      <textarea
+        readonly
+        rows="4"
+        spellcheck="false"
+      >{JSON.stringify(summary)}</textarea>
+    </label>
+    <a href="/api/radar/indicateurs.json">Les cinq indicateurs en JSON</a>
+  </details>
+</section>

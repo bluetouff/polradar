@@ -2,7 +2,7 @@ import { points } from './exploration.mjs';
 
 // Le registre tranche déjà les égalités et les scores sous un seuil.
 // Une ligne ne peut relier deux rangs que si chaque rang est unique.
-function podium(p) {
+export function podium(p) {
   if (!p?.dansFenetre) return null;
   const top = p.resultats
     .filter((s) => s.rang >= 1 && s.rang <= 3)

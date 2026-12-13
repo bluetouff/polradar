@@ -3,6 +3,7 @@ import {
   analyserPhrase,
   candidats,
   fenetres,
+  periodesProgression,
   frequences,
   libelleAffirmation,
   lireSelection,
@@ -10,8 +11,13 @@ import {
   verdicts,
   verifierAffirmation,
 } from '../lib/radar/affirmations.mjs';
+import {
+  verifierLecture,
+  deuxieme,
+} from '../lib/radar/affirmations-lectures.mjs';
 import { dossier } from '../lib/radar/dossier.mjs';
 import { adresse } from '../lib/radar/dossier-data.mjs';
+import { canonicalInstitute } from '../lib/radar/institute.mjs';
 
 const $ = (id) => document.getElementById('rv-' + id);
 const root = document.getElementById('rv');
@@ -29,7 +35,7 @@ const score = (s) =>
       ? s.value.toLocaleString('fr-FR') + ' %'
       : 'score inconnu';
 const count = (n, label) =>
-  n.toLocaleString('fr-FR') + ' ' + label + (n === 1 ? '' : 's');
+  n.toLocaleString('fr-FR') + ' ' + label + (n > 1 ? 's' : '');
 const cat = { oui: 'Oui', non: 'Non', indetermine: 'Indéterminé' };
 function button(label, fn) {
   const b = el('button', label);
@@ -42,7 +48,16 @@ function block(tag, style, ...nodes) {
   node.append(...nodes);
   return node;
 }
+function reference(label, url) {
+  const href = adresse(url);
+  if (!href) return el('span', label);
+  const link = anchor(label, href);
+  link.rel = 'noreferrer';
+  return link;
+}
 function error(text) {
+  $('saisie').removeAttribute('aria-invalid');
+  $('saisie').removeAttribute('aria-describedby');
   $('error').textContent = text;
   $('error').hidden = !text;
   if (text) $('resultat').replaceChildren();
@@ -125,6 +140,7 @@ function observation(row, method, name) {
   return {
     ...row,
     valeur,
+    questionnaire: method.questionnaire,
     question: method.wording,
     base: method.base,
     population: method.population,
@@ -133,7 +149,7 @@ function observation(row, method, name) {
 }
 function evidence(row, name) {
   const item = el('details', undefined, 'rv-item');
-  const label = el('span', cat[row.etat], 'rv-badge');
+  const label = el('span', cat[row.etat] ?? row.etat, 'rv-badge');
   label.dataset.etat = row.etat;
   const brief = block(
     'summary',
@@ -150,12 +166,17 @@ function evidence(row, name) {
   const links = block(
     'div',
     'rv-links',
-    anchor('Source', row.source),
-    anchor('Voir la liste complète', row.url),
+    reference('Source', row.source),
+    reference('Voir la liste complète', row.url),
   );
   if (row.notice && row.notice !== row.source)
-    links.append(anchor('Notice', row.notice));
-  for (const a of links.children) a.rel = 'noreferrer';
+    links.append(reference('Notice', row.notice));
+  if (
+    row.questionnaire &&
+    row.questionnaire !== row.source &&
+    row.questionnaire !== row.notice
+  )
+    links.append(reference('Questionnaire', row.questionnaire));
   const more = block(
     'div',
     'rv-more',
@@ -177,6 +198,388 @@ function evidence(row, name) {
   item.append(brief, more);
   return item;
 }
+function addShare(head, exportData) {
+  const share = button('Citer ou exporter', () => {
+    exportData.open = true;
+    exportData.querySelector('summary').focus();
+    exportData.scrollIntoView({ block: 'center' });
+  });
+  share.className = 'rv-share';
+  head.querySelector('.rv-outcome').append(share);
+}
+function readingHeader(title, start, end, verdict, explanation) {
+  const state = el('strong', verdicts[verdict], 'rv-state');
+  state.dataset.verdict = verdict;
+  return block(
+    'section',
+    'rv-report',
+    el('h2', title),
+    el(
+      'p',
+      'Terrains terminés du ' + date(start) + ' au ' + date(end),
+      'rv-period',
+    ),
+    block('div', 'rv-outcome', state, el('span', explanation)),
+  );
+}
+
+// Equal-height marks count observations. Text carries all quantities, including
+// unresolved positions, so no decision relies on color or a hover interaction.
+function counts(label, values, active, action) {
+  const [yes, no, unknown] = values;
+  const n = yes + no + unknown;
+  const item = button('', action);
+  item.className = 'rv-comparison';
+  item.setAttribute('aria-pressed', String(active));
+  const marks = el('span', undefined, 'rv-marks');
+  marks.setAttribute('aria-hidden', 'true');
+  for (const [number, category] of [
+    [yes, 'oui'],
+    [no, 'non'],
+    [unknown, 'indetermine'],
+  ])
+    for (let i = 0; i < number; i++)
+      marks.append(el('span', undefined, 'rv-mark-' + category));
+  const note = unknown
+    ? unknown + ' indéterminé' + (unknown > 1 ? 's' : '')
+    : '';
+  item.append(
+    block('span', 'rv-condition', el('strong', label), el('small', note)),
+    marks,
+    el('strong', n ? yes + ' / ' + n : 'Aucun test', 'rv-fraction'),
+  );
+  return item;
+}
+
+function varyPresence(data, q, name, navigate) {
+  const group = block(
+    'section',
+    'rv-compare',
+    el('h3', 'Dans les deux premiers'),
+  );
+  for (const presence of ['avec', 'sans']) {
+    const option = { ...q, presence };
+    const { resume: r } = verifierAffirmation(data, option);
+    group.append(
+      counts(
+        (presence === 'avec' ? 'Avec ' : 'Sans ') + name(q.pivot),
+        [r.oui, r.non, r.indetermines],
+        presence === q.presence,
+        () => navigate(option),
+      ),
+    );
+  }
+  group.append(
+    el(
+      'p',
+      'Un trait long pour chaque place dans les deux premiers, court pour les autres, rayé en cas de doute. D’autres candidatures changent aussi entre les listes.',
+      'rv-hint',
+    ),
+  );
+  return group;
+}
+
+function showWaves(heading, results, rows, candidate) {
+  const items = el('ol', undefined, 'rv-waves');
+  heading.append(el('h3', 'Écarts entre deux vagues'), items);
+  const endpoint = (r) => {
+    const link = reference('', r.source);
+    link.append(
+      el('small', date(r.end)),
+      el('strong', score(r.results.find((s) => s.id === candidate))),
+    );
+    return link;
+  };
+  for (const { avant, apres, ecart } of results) {
+    const left = rows.get(avant),
+      right = rows.get(apres);
+    const icon = svg('svg', { viewBox: '0 0 100 32', 'aria-hidden': 'true' });
+    const start = ecart === 0 ? 16 : ecart > 0 ? 25 : 7;
+    icon.append(
+      svg('line', {
+        x1: '5',
+        y1: String(start),
+        x2: '95',
+        y2: String(32 - start),
+        stroke: 'currentColor',
+        'stroke-width': '2.5',
+      }),
+      svg('circle', {
+        cx: '5',
+        cy: String(start),
+        r: '4',
+        fill: 'currentColor',
+      }),
+      svg('circle', {
+        cx: '95',
+        cy: String(32 - start),
+        r: '4',
+        fill: 'currentColor',
+      }),
+    );
+    const delta =
+      ecart.toLocaleString('fr-FR', { signDisplay: 'exceptZero' }) +
+      (Math.abs(ecart) >= 2 ? ' points' : ' point');
+    const change = block('span', 'rv-change', icon, el('strong', delta));
+    change.dataset.sens = String(Math.sign(ecart));
+    items.append(
+      block(
+        'li',
+        '',
+        el('strong', left.institute),
+        endpoint(left),
+        change,
+        endpoint(right),
+      ),
+    );
+  }
+  heading.append(
+    el(
+      'p',
+      'Chaque ligne relie deux vagues d’une même série. Sélectionnez un score pour ouvrir sa source.',
+      'rv-hint',
+    ),
+  );
+}
+function pieces(title, observations, name) {
+  const list = block('details', 'rv-observations', title);
+  list.addEventListener('toggle', () => {
+    if (list.open && list.childElementCount === 1)
+      list.append(...observations.map((obs) => evidence(obs, name)));
+  });
+  return list;
+}
+
+// Show the individual results even when matching the protocols is impossible.
+// One mark means one retained list, never a vote by an institute.
+function showInstitutes(target, observations, rows, name) {
+  const groups = new Map();
+  for (const obs of observations) {
+    const institute = canonicalInstitute(obs.institut);
+    if (!groups.has(institute)) groups.set(institute, []);
+    groups.get(institute).push(obs);
+  }
+  target.append(
+    el('h3', 'Qui arrive deuxième dans chaque liste ?'),
+    el(
+      'p',
+      'Un trait par liste retenue. Les candidatures et les méthodes varient. Ouvrez un institut pour lire les résultats.',
+      'rv-hint',
+    ),
+  );
+  for (const [institute, tests] of groups) {
+    const names = new Map();
+    for (const obs of tests) {
+      const id = deuxieme(rows.get(obs.id))?.id;
+      names.set(id, (names.get(id) ?? 0) + 1);
+    }
+    const items = el('span', undefined, 'rv-places');
+    for (const [id, n] of names) {
+      const marks = el('span', undefined, 'rv-marks');
+      marks.setAttribute('aria-hidden', 'true');
+      for (let i = 0; i < n; i++)
+        marks.append(el('span', undefined, id ? '' : 'rv-mark-indetermine'));
+      items.append(
+        block(
+          'span',
+          'rv-place',
+          marks,
+          el('span', id ? name(id) : 'Rang incertain'),
+          el('strong', String(n)),
+        ),
+      );
+    }
+    const title = block(
+      'summary',
+      'rv-institute',
+      el('strong', institute),
+      items,
+    );
+    target.append(pieces(title, tests, name));
+  }
+}
+
+function reading(data, methods, name, q, navigate) {
+  const trend = q.lecture === 'progression';
+  const result = verifierLecture(data, methods, q);
+  const { detail, limites, libelle, conclusion, verdict, debut } = result;
+  const head = readingHeader(libelle, debut, data.asOf, verdict, conclusion);
+  const byId = new Map(data.rows.map((row) => [row.id, row]));
+  const observations = result.preuves.map((id) => {
+    const row = byId.get(id);
+    const method = methods.get(id);
+    const value = trend
+      ? row.results.find((s) => s.id === q.candidat)
+      : deuxieme(row);
+    return {
+      id,
+      enquete: row.survey,
+      institut: row.institute,
+      debut: row.start,
+      fin: row.end,
+      publication: row.published,
+      source: row.source,
+      url: row.url,
+      notice: row.notice,
+      liste: row.results.map((r) => r.id),
+      etat: trend ? 'Mesure' : value ? '2ᵉ place' : 'Indéterminé',
+      valeur: value
+        ? name(value.id) + ' · ' + score(value)
+        : 'Deuxième place indéterminée',
+      question: method.wording,
+      questionnaire: method.questionnaire,
+      base: method.base,
+      population: method.population,
+      recueil: method.method,
+    };
+  });
+  const rule = block(
+    'section',
+    'rv-compare',
+    el(
+      'h3',
+      trend
+        ? 'Paires comparables par période'
+        : 'Périmètres comparés entre instituts',
+    ),
+  );
+  if (trend) {
+    const periods = periodesProgression.map((jours) => ({
+      jours,
+      detail:
+        jours === q.jours
+          ? detail
+          : verifierLecture(data, methods, { ...q, jours }).detail,
+    }));
+    const max = Math.max(1, ...periods.map((r) => r.detail.paires.length));
+    for (const { jours, detail: d } of periods) {
+      const item = button(jours + ' jours', () => navigate({ ...q, jours }));
+      item.className = 'rv-comparison';
+      item.setAttribute('aria-pressed', String(jours === q.jours));
+      const mark = svg('svg', {
+        viewBox: '0 0 500 10',
+        'aria-hidden': 'true',
+        preserveAspectRatio: 'none',
+      });
+      mark.append(
+        svg('rect', {
+          x: '0',
+          y: '0',
+          width: '500',
+          height: '10',
+          fill: '#d9e3e1',
+        }),
+        svg('rect', {
+          x: '0',
+          y: '0',
+          width: String((500 * d.paires.length) / max),
+          height: '10',
+          fill: '#165f57',
+        }),
+      );
+      item.append(mark, el('strong', count(d.paires.length, 'paire')));
+      rule.append(item);
+    }
+    rule.append(
+      el(
+        'p',
+        'Deux terrains de la même série, tous deux dans la période. Les périodes se recouvrent.',
+        'rv-hint',
+      ),
+    );
+    if (detail.paires.length) showWaves(rule, detail.paires, byId, q.candidat);
+  } else {
+    const matches = detail.groupes.filter((g) => g.statut !== 'isole');
+    const counts = block(
+      'p',
+      'rv-volume',
+      el(
+        'strong',
+        detail.groupes.length
+          ? matches.length + ' / ' + detail.groupes.length
+          : 'Aucun',
+      ),
+      el('span', 'avec plusieurs instituts'),
+    );
+    rule.append(counts);
+    if (detail.ecartes.length)
+      rule.append(
+        el(
+          'p',
+          count(detail.ecartes.length, 'liste') + ' sans périmètre documenté.',
+          'rv-hint',
+        ),
+      );
+    for (const g of matches) {
+      const group = block(
+        'section',
+        'rv-agreement',
+        el(
+          'h3',
+          {
+            desaccord: 'Désaccord',
+            accord: 'Accord',
+            incertain: 'Classement incertain',
+          }[g.statut],
+        ),
+      );
+      for (const i of g.instituts) {
+        const row = block(
+          'div',
+          'rv-links',
+          el('b', i.institut),
+          el('span', i.deuxieme ? name(i.deuxieme) : 'Indéterminé'),
+        );
+        for (const [n, id] of i.preuves.entries()) {
+          row.append(reference('Résultats ' + (n + 1), byId.get(id).source));
+        }
+        group.append(row);
+      }
+      rule.append(group);
+    }
+    if (observations.length) showInstitutes(rule, observations, byId, name);
+  }
+  const exportData = dossier({
+    titre: libelle,
+    conclusion: verdicts[verdict] + '. ' + conclusion,
+    methode: result.methode,
+    edition: data.sourceCommit,
+    date: data.asOf,
+    debut,
+    url: lienAffirmation(q),
+    observations,
+    limites,
+    analyse: { ...detail, total: observations.length },
+    outil: { mode: 'synthese', vue: 'affirmation', ref: result.id },
+  });
+  addShare(head, exportData);
+  const target = $('resultat');
+  target.append(head, rule, ...limites.map((t) => el('p', t, 'rv-hint')));
+  if (trend && observations.length)
+    target.append(
+      pieces(
+        el('summary', 'Examiner les résultats (' + observations.length + ')'),
+        observations,
+        name,
+      ),
+    );
+  target.append(
+    exportData,
+    block(
+      'nav',
+      'rv-links',
+      anchor(
+        trend ? 'Examiner les méthodes des vagues' : 'Comparer les instituts',
+        '/radar/comprendre/#' +
+          new URLSearchParams(
+            trend
+              ? { vue: 'mouvements', candidat: q.candidat }
+              : { vue: 'comparaisons', famille: 'instituts' },
+          ),
+      ),
+    ),
+  );
+}
 function start(data, doc) {
   if (
     data.sourceCommit !== root.dataset.edition ||
@@ -187,7 +590,13 @@ function start(data, doc) {
   const people = candidats(data.people).sort((a, b) =>
     a.name.localeCompare(b.name, 'fr'),
   );
-  const methods = new Map(doc.methods.map((m) => [m.id, m]));
+  const pages = new Map(JSON.parse(root.dataset.pages));
+  const methods = new Map(
+    doc.methods.map((m) => [
+      m.id,
+      { ...m, questionnaire: adresse(pages.get(m.id)) },
+    ]),
+  );
   const names = new Map(data.people.map((p) => [p.id, p.name]));
   const name = (id) => names.get(id);
   const dest = $('resultat');
@@ -200,27 +609,46 @@ function start(data, doc) {
   for (const p of people) {
     $('a').add(new Option(p.name, p.id));
     $('b').add(new Option(p.name, p.id));
+    $('pivot').add(new Option(p.name, p.id));
   }
   for (const [key, label] of Object.entries(frequences))
     $('freq').add(new Option(label, key));
-  for (const days of fenetres)
+  for (const days of periodesProgression)
     $('jours').add(new Option(days + ' jours', String(days)));
-  const duo = () => {
-    $('duo').hidden = $('type').value !== 'duo';
-    for (const opt of $('b').options) opt.disabled = opt.value === $('a').value;
-    if ($('b').value === $('a').value)
-      $('b').value = people.find((p) => p.id !== $('a').value).id;
+  const fields = () => {
+    const type = $('type').value;
+    $('duo').hidden = type !== 'duo';
+    $('personne').hidden = type === 'deuxieme';
+    $('frequence').hidden = type !== 'rang' && type !== 'duo';
+    $('condition').hidden = type !== 'rang';
+    $('personne-pivot').hidden = type !== 'rang' || !$('presence').value;
+    $('avec').textContent =
+      $('presence').value === 'sans' ? 'Sans qui ?' : 'Avec qui ?';
+    for (const field of [$('b'), $('pivot')]) {
+      for (const opt of field.options)
+        opt.disabled = opt.value === $('a').value;
+      if (field.value === $('a').value)
+        field.value = people.find((p) => p.id !== $('a').value).id;
+    }
+    for (const option of $('jours').options) {
+      option.hidden = option.disabled =
+        type !== 'progression' && !fenetres.includes(Number(option.value));
+    }
+    if (type !== 'progression' && $('jours').value === '21')
+      $('jours').value = '30';
   };
   const preset = (q) => {
-    $('a').value = q.candidat;
-    $('type').value = q.adversaire ? 'duo' : 'rang';
+    if (q.candidat) $('a').value = q.candidat;
+    $('type').value = q.lecture ?? (q.adversaire ? 'duo' : 'rang');
     if (q.adversaire) $('b').value = q.adversaire;
-    $('freq').value = q.frequence;
+    $('freq').value = q.frequence ?? 'constat';
+    $('presence').value = q.presence ?? '';
+    if (q.pivot) $('pivot').value = q.pivot;
     $('jours').value = String(q.jours);
-    duo();
+    fields();
   };
-  $('a').addEventListener('change', duo);
-  $('type').addEventListener('change', duo);
+  for (const field of [$('a'), $('type'), $('presence')])
+    field.addEventListener('change', fields);
   function show(q, focus) {
     error('');
     dest.replaceChildren();
@@ -241,6 +669,11 @@ function start(data, doc) {
       );
       return;
     }
+    if (q.lecture) {
+      reading(data, methods, name, q, navigate);
+      if (focus) dest.focus();
+      return;
+    }
     const result = verifierAffirmation(data, q);
     const { resume: r, total, excluded, methode } = result;
     const observations = result.resultats.map((row) =>
@@ -248,20 +681,15 @@ function start(data, doc) {
     );
     const libelle = verdicts[r.verdict];
     const explanation = resumeTexte(r, total);
-    const head = block(
-      'section',
-      'rv-report',
-      el('h2', titre),
-      el(
-        'p',
-        'Terrains terminés du ' + date(r.debut) + ' au ' + date(data.asOf),
-        'rv-period',
-      ),
+    const head = readingHeader(
+      titre,
+      r.debut,
+      data.asOf,
+      r.verdict,
+      explanation,
     );
-    const state = el('strong', libelle, 'rv-state');
-    state.dataset.verdict = r.verdict;
-    head.append(block('div', 'rv-outcome', state, el('span', explanation)));
-    if (total) head.append(proportion(r, total));
+    if (q.pivot) head.append(varyPresence(data, q, name, navigate));
+    else if (total) head.append(proportion(r, total));
     if (r.ecarts?.connus) {
       const { minimum, maximum, egalites } = r.ecarts;
       const gap = (p) => {
@@ -297,10 +725,27 @@ function start(data, doc) {
         ? 'Un score doit être strictement supérieur pour conclure à une avance. Une égalité ne suffit pas.'
         : 'Une égalité qui empêche de départager les deux premières places reste indéterminée.',
       count(excluded.length, 'liste') +
-        (excluded.length === 1 ? ' exclue' : ' exclues') +
-        ' pour absence de candidature.',
+        (excluded.length > 1 ? ' exclues' : ' exclue') +
+        (q.pivot
+          ? ' hors sélection ou présence indéterminée.'
+          : ' pour absence de candidature.'),
+      ...(q.pivot
+        ? [
+            'La présence ou l’absence de la candidature ne suffit pas à expliquer les écarts entre les listes.',
+          ]
+        : []),
     ];
-    const tool = { mode: 'affirmation', ...q, format: 'dossier' };
+    const tool = q.pivot
+      ? {
+          mode: 'synthese',
+          vue: 'affirmation',
+          candidat: q.candidat,
+          frequence: q.frequence,
+          jours: q.jours,
+          pivot: q.pivot,
+          famille: q.presence,
+        }
+      : { mode: 'affirmation', ...q, format: 'dossier' };
     delete tool.edition;
     const exportData = dossier({
       titre,
@@ -331,7 +776,7 @@ function start(data, doc) {
             }),
         ),
       );
-    } else if (q.frequence !== 'constat') {
+    } else if (!q.pivot && q.frequence !== 'constat') {
       links.append(
         anchor(
           'Suivre cette affirmation',
@@ -348,9 +793,15 @@ function start(data, doc) {
     }
     links.append(
       anchor(
-        'Voir les configurations sur 30 jours',
+        q.pivot
+          ? 'Comparer les deux groupes sur 30 jours'
+          : 'Voir les configurations sur 30 jours',
         '/radar/comprendre/#' +
-          new URLSearchParams({ vue: 'configurations', candidat: q.candidat }),
+          new URLSearchParams({
+            vue: 'configurations',
+            candidat: q.candidat,
+            ...(q.pivot ? { pivot: q.pivot } : {}),
+          }),
       ),
     );
     if (!total) {
@@ -436,13 +887,7 @@ function start(data, doc) {
           'rv-period',
         ),
       );
-      const share = button('Citer ou exporter', () => {
-        exportData.open = true;
-        exportData.querySelector('summary').focus();
-        exportData.scrollIntoView({ block: 'center' });
-      });
-      share.className = 'rv-share';
-      head.querySelector('.rv-outcome').append(share);
+      addShare(head, exportData);
       dest.append(
         head,
         tabs,
@@ -480,6 +925,9 @@ function start(data, doc) {
       show(s, false);
     }
   }
+  $('saisie').addEventListener('input', () => {
+    if ($('saisie').hasAttribute('aria-invalid')) error('');
+  });
   $('texte').addEventListener('submit', (e) => {
     e.preventDefault();
     const q = analyserPhrase($('saisie').value, people);
@@ -490,7 +938,7 @@ function start(data, doc) {
         )
       ) {
         error(
-          'Pour une évolution, il faut rapprocher deux vagues. Vérifiez la candidature et la méthode dans le détail des mouvements.',
+          'Cette évolution ne peut pas être vérifiée telle quelle. Essayez « Lisnard progresse depuis trois semaines » ou choisissez une candidature et une période.',
         );
         dest.append(
           anchor(
@@ -498,11 +946,12 @@ function start(data, doc) {
             '/radar/comprendre/#vue=mouvements',
           ),
         );
-        return;
-      }
-      error(
-        'Phrase non reconnue. Précisez une place ou une avance avec le formulaire. Aucun terme n’a été ignoré.',
-      );
+      } else
+        error(
+          'Phrase non reconnue. Choisissez un critère et une période avec le formulaire. Aucun terme n’a été ignoré.',
+        );
+      $('saisie').setAttribute('aria-invalid', 'true');
+      $('saisie').setAttribute('aria-describedby', 'rv-error');
       $('aide').open = true;
       return;
     }
@@ -510,9 +959,21 @@ function start(data, doc) {
   });
   $('guide').addEventListener('submit', (e) => {
     e.preventDefault();
+    const type = $('type').value;
+    if (type === 'progression' || type === 'deuxieme') {
+      navigate({
+        lecture: type,
+        ...(type === 'progression' ? { candidat: $('a').value } : {}),
+        jours: Number($('jours').value),
+      });
+      return;
+    }
     navigate({
       candidat: $('a').value,
       ...($('duo').hidden ? {} : { adversaire: $('b').value }),
+      ...($('personne-pivot').hidden
+        ? {}
+        : { pivot: $('pivot').value, presence: $('presence').value }),
       frequence: $('freq').value,
       jours: Number($('jours').value),
     });
@@ -520,8 +981,22 @@ function start(data, doc) {
   for (const [title, query] of [
     ['Mélenchon toujours devant Lisnard ?', initial],
     [
-      'Le Pen dans les deux premiers ?',
-      { candidat: 'lepen', frequence: 'constat', jours: 30 },
+      'Mélenchon toujours qualifié sans Philippe ?',
+      {
+        candidat: 'melenchon',
+        pivot: 'philippe',
+        presence: 'sans',
+        frequence: 'toujours',
+        jours: 30,
+      },
+    ],
+    [
+      'Lisnard en hausse sur trois semaines ?',
+      { lecture: 'progression', candidat: 'lisnard', jours: 21 },
+    ],
+    [
+      'Même deuxième pour tous les instituts ?',
+      { lecture: 'deuxieme', jours: 30 },
     ],
   ]) {
     $('exemples').append(button(title, () => navigate(query)));
