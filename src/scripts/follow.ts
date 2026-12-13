@@ -25,7 +25,7 @@ import type { PageRange } from '../lib/pagination';
 import { english, t } from './browser-copy';
 import { collectiveLabel, unspecifiedCollective } from '../lib/attribution.mjs';
 
-import { watchKey } from '../lib/radar/watch-key.mjs';
+import { visitKey, watchKey } from '../lib/radar/watch-key.mjs';
 const key = 'polradar.follow.v1';
 type EnglishRecord = {
   id: string;
@@ -202,6 +202,7 @@ async function start() {
       try {
         localStorage.removeItem(key);
         localStorage.removeItem(watchKey);
+        localStorage.removeItem(visitKey);
         showRadarCount();
       } catch {
         failed = true;

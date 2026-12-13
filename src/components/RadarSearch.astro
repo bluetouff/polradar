@@ -51,10 +51,22 @@ const t = (fr: string, english: string) => (en ? english : fr);
     >
       {!en ? (
         <>
-          <a href="/radar/analyses/#vue=lecture">Lire une enquête</a>
-          <a href="/radar/analyses/#vue=face">Comparer les listes</a>
-          <a href="/radar/analyses/#vue=origine">Vérifier un chiffre</a>
-          <a href="#journal">Suivre un signal</a>
+          <a href="/radar/comprendre/#vue=mouvements">
+            <Icon name="sondages" />
+            Comprendre une évolution
+          </a>
+          <a href="/radar/analyses/#vue=face">
+            <Icon name="exchange" />
+            Comparer deux candidats
+          </a>
+          <a href="/radar/verifier/">
+            <Icon name="check" />
+            Vérifier une affirmation
+          </a>
+          <a href="/suivi/" id="ouvrir-bilan">
+            <Icon name="suivi" />
+            <span>Suivre mes candidats</span>
+          </a>
         </>
       ) : (
         explorerViews.map(([view, fr, english]) => (
@@ -67,20 +79,64 @@ const t = (fr: string, english: string) => (en ? english : fr);
   )}
 </div>
 {home && <script>
+  import { visitKey } from '../lib/radar/watch-key.mjs';
   const form = document.querySelector<HTMLFormElement>(
     '[data-radar-question][data-explorer-home]',
   );
   if (form) {
-    form.addEventListener('submit', (e) => {
+    const visit = () => import('../scripts/radar-visit.mjs');
+    const field = form.querySelector('input')!;
+    const link = document.getElementById('ouvrir-bilan');
+    if (link) {
+      link.setAttribute('href', '#bilan-radar');
+      link.setAttribute('aria-controls', 'bilan-radar');
+      link.setAttribute('aria-expanded', 'false');
+      link.addEventListener('click', async (e) => {
+        e.preventDefault();
+        try {
+          await (await visit()).visit(true);
+        } catch {
+          location.assign('/suivi/');
+        }
+      });
+      const resume = () => {
+        try {
+          if (localStorage.getItem(visitKey))
+            void visit()
+              .then((m) => m.visit(false))
+              .catch(() => {});
+        } catch {
+          /* Le formulaire reste accessible. */
+        }
+      };
+      resume();
+      window.addEventListener('pageshow', (e) => {
+        if (e.persisted) resume();
+      });
+    }
+    field.oninput = () => field.setCustomValidity('');
+    form.addEventListener('submit', async (e) => {
       e.preventDefault();
-      const q = form.querySelector('input')!.value.trim();
-      if (q) {
-        const path =
-          document.documentElement.lang === 'en'
-            ? '/en/radar/explorer/'
-            : '/radar/explorer/';
-        location.assign(path + '#' + new URLSearchParams({ q }));
+      const q = field.value.trim();
+      if (!q) return;
+      if (!link) {
+        location.assign('/en/radar/explorer/#' + new URLSearchParams({ q }));
+        return;
       }
+      try {
+        const url = await (await visit()).searchRadar(q);
+        if (field.value.trim() !== q) return;
+        if (url) {
+          location.assign(url);
+          return;
+        }
+        field.setCustomValidity(
+          'Question non reconnue. Essayez « Attal sans Philippe » ou choisissez un parcours.',
+        );
+      } catch {
+        field.setCustomValidity('Recherche indisponible. Rechargez la page.');
+      }
+      field.reportValidity();
     });
     form.hidden = false;
   }
@@ -175,16 +231,32 @@ const t = (fr: string, english: string) => (en ? english : fr);
       font-size: 0.84rem;
     }
   }
-  @media (max-width: 40rem) {
+  .intentions a {
+    display: flex;
+    align-items: center;
+    gap: 0.42rem;
+    color: var(--radar-a);
+    font-weight: 580;
+    text-decoration: none;
+    line-height: 1.25;
+    min-height: 2.6rem;
+  }
+  .intentions :global(.icon) {
+    color: var(--radar-a);
+    flex-shrink: 0;
+  }
+  .intentions a:is(:hover, :focus-visible) {
+    text-decoration: underline;
+  }
+  @media (max-width: 64rem) {
     .intentions {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
     nav.intentions a {
-      font-size: clamp(0.85rem, 3.9vw, 0.96rem);
-      line-height: 1.25;
-      padding-block: 0.58rem;
-      font-weight: 550;
+      font-size: 0.9rem;
+      padding-block: 0.4rem;
+      text-wrap: balance;
     }
   }
   @media (max-width: 26rem) {

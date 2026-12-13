@@ -16,6 +16,11 @@ import {
   radarCore,
 } from '../../lib/radar/data';
 import { radarCitation } from '../../lib/radar/publication';
+import { explorer } from '../../lib/radar/explorer-data';
+import { feed } from '../../lib/radar/signals';
+import { analysisIndex } from '../../lib/radar/analyses';
+import { pathData } from '../../lib/radar/path-index';
+import { digest } from '../../lib/radar/polls.mjs';
 import '../../styles/radar.css';
 
 const n = new Intl.NumberFormat('fr-FR');
@@ -77,6 +82,16 @@ const previous = radarCore.archives.find(
       </p>
       <RadarSearch home />
     </header>
+    <section
+      id="bilan-radar"
+      aria-label="Bilan personnel du Radar"
+      tabindex="-1"
+      data-explorer={digest(explorer)}
+      data-signals={digest(feed)}
+      data-methods={digest(analysisIndex)}
+      data-paths={digest(pathData)}
+      hidden
+    ></section>
     <RadarSignals />
     <div class="radar-overview">
       <nav class="radar-paths" aria-label="Parcours du Radar">

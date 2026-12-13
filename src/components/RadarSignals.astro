@@ -110,7 +110,7 @@ const menu = [
     </div>
     <p>
       {t(
-        'Présences dans les deux premiers / listes testées. Dates de fin de terrain.',
+        'Présences dans les deux premiers / listes testées. Fin du terrain sur les 30 derniers jours.',
         'Each fraction shows how often a candidate placed in the top two when listed. Dates show when fieldwork ended.',
       )}
     </p>
@@ -236,11 +236,14 @@ const menu = [
     <a class="rb-more" href={link('carte')}>
       {en
         ? 'Surveys in the past 30 days (' + matrix.surveys.length + ')'
-        : 'Les ' +
-          matrix.surveys.length +
-          ' enquêtes des 30 derniers jours'}{' '}
+        : 'Les ' + matrix.surveys.length + ' enquêtes'}{' '}
       →
     </a>
+    {!en && (
+      <a class="rb-more" href="/radar/comprendre/#vue=configurations">
+        Configurations →
+      </a>
+    )}
   </section>
   <section class="rb-log" id="journal" aria-labelledby="rb-log-title">
     <div class="rb-heading">
@@ -319,6 +322,8 @@ const menu = [
     {!en && (
       <div>
         <strong>Explorer</strong>
+        <a href="/radar/comprendre/#vue=comparaisons">Questions et bases</a>
+        <a href="#journal">Journal des signaux</a>
         <a href="/radar/explorer/">Scénarios testés</a>
         <a href="/radar/explorer/#vue=sensibilite">Effet de la liste</a>
         <a href="/radar/explorer/#vue=classement">Classement</a>
@@ -329,6 +334,9 @@ const menu = [
   </nav>
 </Options>
 <style>
+  .rb-more + .rb-more {
+    margin-left: 0.9rem;
+  }
   .rb-options {
     border: 0;
     padding: 0;
