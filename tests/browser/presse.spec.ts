@@ -101,11 +101,19 @@ test('le soutien reste accessible dans le bandeau et le pied sur mobile et ordin
       ).toBe(true);
       await link.focus();
       await page.keyboard.press('Tab');
+      if (!mobile) {
+        await expect(search).toBeFocused();
+        await page.keyboard.press('Tab');
+      }
       await expect(
-        mobile
-          ? navigation.getByRole('link', { name: 'Le Radar', exact: true })
-          : search,
+        header.getByRole('button', { name: 'Mode sombre Carbone' }),
       ).toBeFocused();
+      if (mobile) {
+        await page.keyboard.press('Tab');
+        await expect(
+          navigation.getByRole('link', { name: 'Le Radar', exact: true }),
+        ).toBeFocused();
+      }
     }
   }
 });
