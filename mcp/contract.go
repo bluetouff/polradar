@@ -222,16 +222,56 @@ func fields(spec map[string]string) map[string]any {
 	required := []string{}
 	for name, description := range spec {
 		types := strings.Split(description, "|")
-		properties[name] = map[string]any{"type": types}
+		if len(types) == 1 {
+			properties[name] = map[string]any{"type": types[0]}
+		} else {
+			properties[name] = map[string]any{"type": types}
+		}
 		required = append(required, name)
 	}
 	sort.Strings(required)
 	return map[string]any{"type": "object", "properties": properties, "required": required}
 }
 
+// Keep repeated result types local to this tool. Resolve the references
+// against the envelope, just like the single-question and batch inputs.
+// In particular nullable versions and non-null versions are distinct.
+func sharedAnswerTypes(s *jsonschema.Schema) map[string]*jsonschema.Schema {
+	p := s.Properties
+	row := p["resultats"].Items.Properties
+	history := p["historiqueDate"].Properties["fiches"].Items.Properties
+	versions := p["historiqueVersions"].Properties
+	part := p["volets"].Items.Properties
+	defs := map[string]*jsonschema.Schema{
+		"source":        row["sources"].Items,
+		"relation":      row["relation"],
+		"lien":          p["liens"].Items,
+		"version":       versions["avant"],
+		"option":        history["avant"],
+		"modifications": versions["champsModifies"],
+		"intention":     p["intention"],
+	}
+	ref := func(key string) *jsonschema.Schema { return &jsonschema.Schema{Ref: "#/$defs/" + key} }
+	row["sources"].Items = ref("source")
+	for _, entry := range []*jsonschema.Schema{row["biographie"].Items, row["passageIndexe"], row["passagesComplementaires"].Items, history["retraitDeCandidature"]} {
+		entry.Properties["source"] = ref("source")
+	}
+	row["relation"] = ref("relation")
+	row["comparaison"].Properties["supplementaires"].Items.Properties["relation"] = ref("relation")
+	for _, collection := range []*jsonschema.Schema{p["liens"], p["pistes"], part["pistes"], p["clarifications"], row["passageIndexe"].Properties["references"], row["passagesComplementaires"].Items.Properties["references"]} {
+		collection.Items = ref("lien")
+	}
+	versions["avant"], versions["apres"], history["etapes"].Items = ref("version"), ref("version"), ref("version")
+	history["avant"], history["apres"] = ref("option"), ref("option")
+	versions["champsModifies"], history["champsModifies"] = ref("modifications"), ref("modifications")
+	p["intention"], part["volet"] = ref("intention"), ref("intention")
+	return defs
+}
+
 func toolOutput(name string) map[string]any {
 	paged := map[string]string{"total": "integer", "offset": "integer", "resultats": "array", "suivant": "integer|null", "aucunResultat": "boolean", "finDeListe": "boolean"}
 	var data any
+	var defs map[string]*jsonschema.Schema
 	absent := func(key string) map[string]any { return fields(map[string]string{key: "null"}) }
 	alternatives := func(items ...map[string]any) map[string]any { return map[string]any{"type": "object", "oneOf": items} }
 	switch name {
@@ -256,9 +296,6 @@ func toolOutput(name string) map[string]any {
 		}
 		part["id"].Pattern = answerConstraintID.String()
 		part["id"].MaxLength = jsonschema.Ptr(40)
-		for _, intent := range slices.Sorted(maps.Keys(answerRoutes)) {
-			part["volet"].Enum = append(part["volet"].Enum, intent)
-		}
 		part["candidatures"].MaxItems = jsonschema.Ptr(answerComparisonLimit)
 		part["indicesResultats"].MaxItems = jsonschema.Ptr(answerBundleItems)
 		part["indicesResultats"].Items.Minimum = jsonschema.Ptr(0.0)
@@ -293,6 +330,7 @@ func toolOutput(name string) map[string]any {
 				Else: &jsonschema.Schema{Properties: map[string]*jsonschema.Schema{"resultats": {MaxItems: jsonschema.Ptr(answerLimit)}}},
 			}
 		}
+		defs = sharedAnswerTypes(schema)
 		data = schema
 	case radarFind, radarSensitivity, radarQualification, radarWatch, radarReplay, radarCompare:
 		data = fields(map[string]string{"arret": "string", "methode": "string", "total": "integer", "offset": "integer", "suivant": "integer|null", "personnes": "object", "resume": "object", "proches": "boolean", "url": "string", "limites": "string", "resultats": "array"})
@@ -325,7 +363,7 @@ func toolOutput(name string) map[string]any {
 			"description": "string", "chiffres": "array|null", "montants": "array|null",
 			"beneficiaires": "string|null", "echeance": "string|null", "financement": "string|null", "sources": "array",
 		})
-		evidence["properties"].(map[string]any)["sources"].(map[string]any)["items"] = source
+		evidence["properties"].(map[string]any)["sources"].(map[string]any)["items"] = map[string]any{"$ref": "#/properties/donnees/properties/resultats/items/properties/source"}
 		evidence["description"] = "Présent avec mode=preuves. Les valeurs nulles signalent une information absente de la fiche."
 		props["preuves"] = evidence
 		props["urlVersion"].(map[string]any)["description"] = "Lien Polradar vers la version citée. Utilisez url si la version manque."
@@ -343,7 +381,7 @@ func toolOutput(name string) map[string]any {
 		rows := group["properties"].(map[string]any)["fiches"].(map[string]any)
 		rows["maxItems"] = measureBatchLimit
 		entry := fields(map[string]string{"id": "string", "etat": "string", "fiche": "object|null"})
-		entry["properties"].(map[string]any)["fiche"] = map[string]any{"oneOf": []map[string]any{fiche, {"type": "null"}}}
+		entry["properties"].(map[string]any)["fiche"] = map[string]any{"oneOf": []map[string]any{{"$ref": "#/properties/donnees/oneOf/0"}, {"type": "null"}}}
 		rows["items"] = entry
 		data = alternatives(fiche, absent("fiche"), group)
 	case "polradar_donnees":
@@ -354,7 +392,7 @@ func toolOutput(name string) map[string]any {
 		rows["items"] = fields(map[string]string{"id": "string", "collection": "string", "etat": "string", "publication": "object|null"})
 		data = alternatives(index, fields(map[string]string{"collection": "string", "publication": "object", "rubrique": "string"}), fields(map[string]string{"collection": "string", "publication": "null"}), group)
 	}
-	return map[string]any{"type": "object", "required": []string{"versionContrat", "revisionDuSite", "revisionDuService", "corpusVerifieLe", "sansResultat", "donnees"}, "properties": map[string]any{
+	out := map[string]any{"type": "object", "required": []string{"versionContrat", "revisionDuSite", "revisionDuService", "corpusVerifieLe", "sansResultat", "donnees"}, "properties": map[string]any{
 		"versionContrat":    map[string]any{"type": "integer", "const": dataMajor},
 		"revisionDuSite":    map[string]any{"type": "string", "pattern": "^[0-9a-f]{40}$"},
 		"revisionDuService": map[string]any{"type": []string{"string", "null"}},
@@ -362,4 +400,8 @@ func toolOutput(name string) map[string]any {
 		"sansResultat":      map[string]any{"type": "boolean"},
 		"donnees":           data,
 	}}
+	if defs != nil {
+		out["$defs"] = defs
+	}
+	return out
 }

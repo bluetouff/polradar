@@ -5,6 +5,7 @@ import RadarSearch from '../../components/RadarSearch.astro';
 import RadarSeries from '../../components/RadarSeries.astro';
 import RadarSignals from '../../components/RadarSignals.astro';
 import RadarSwitch from '../../components/RadarSwitch.astro';
+import RadarVariationLink from '../../components/RadarVariationLink.astro';
 import RadarPairs from '../../components/RadarPairs.astro';
 import RadarChronology from '../../components/RadarChronology.astro';
 import RadarContext from '../../components/RadarContext.astro';
@@ -94,6 +95,7 @@ const previous = radarCore.archives.find(
       hidden
     ></section>
     <RadarSignals>
+      <RadarVariationLink />
       <RadarSwitch />
     </RadarSignals>
     <div class="radar-overview">

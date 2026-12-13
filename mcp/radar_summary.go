@@ -14,7 +14,7 @@ func (d *explorerData) summaryFilters(a *radarArgs) bool {
 	if a.Offset != 0 || a.Limit != 0 || a.Format != "" || a.Tour != "" || a.Institut != "" ||
 		a.Type != "" || a.Retrait != "" || a.Paire != "" || a.Avec != nil || a.Sans != nil || a.Empreinte != "" ||
 		a.Scores != nil || a.Enquete != "" || a.Repetee || a.Regle != "" || a.Seuil != 0 || a.Mesure != "" ||
-		a.Base != "" || a.Repere != "" || a.Depuis != "" || len(a.Ref) > 160 {
+		a.Base != "" || a.Repere != "" || len(a.Ref) > 160 {
 		return false
 	}
 	for _, id := range []*string{&a.Candidat, &a.Adversaire, &a.Pivot} {
@@ -27,12 +27,34 @@ func (d *explorerData) summaryFilters(a *radarArgs) bool {
 	}
 	if a.Question != "" {
 		return normalize(a.Question) != "" && utf8.RuneCountInString(a.Question) <= 400 && a.Vue == "" && a.Ref == "" &&
-			a.Candidat == "" && a.Adversaire == "" && a.Pivot == "" && a.Famille == "" && a.Minimum == 0 && a.Jours == nil && a.Date == "" && a.Frequence == ""
+			a.Candidat == "" && a.Adversaire == "" && a.Pivot == "" && a.Famille == "" && a.Minimum == 0 && a.Jours == nil && a.Date == "" && a.Depuis == "" && a.Frequence == ""
 	}
-	if a.Date != "" && (!validExplorerDay(a.Date) || a.Date > d.AsOf || !slices.ContainsFunc(d.Rows, func(r explorerRow) bool {
-		return r.Round == "premier" && r.Published <= a.Date
-	})) {
+	for _, day := range []string{a.Depuis, a.Date} {
+		if day != "" && (!validExplorerDay(day) || day > d.AsOf || !slices.ContainsFunc(d.Rows, func(r explorerRow) bool {
+			return r.Round == "premier" && r.Published <= day
+		})) {
+			return false
+		}
+	}
+	if a.Depuis != "" && (a.Vue != "variations" && evolutionSection(a.Vue) == "" || a.Date != "" && a.Depuis > a.Date) {
 		return false
+	}
+	if a.Vue == "variations" || evolutionSection(a.Vue) != "" || strings.HasPrefix(a.Ref, "evo-") {
+		if a.Adversaire != "" || a.Pivot != "" || a.Minimum != 0 || a.Jours != nil || a.Famille != "" && (a.Vue != "genealogie" || !evolutionFamily(a.Famille)) {
+			return false
+		}
+		if a.Ref != "" {
+			return a.Vue == "" && strings.HasPrefix(a.Ref, "evo-") && a.Candidat == "" && a.Frequence == "" && a.Date == ""
+		}
+		if a.Vue == "variations" {
+			return a.Frequence == "" && a.Candidat != "" && slices.ContainsFunc(d.Rows, func(r explorerRow) bool {
+				return r.Round == "premier" && r.score(a.Candidat) != nil
+			})
+		}
+		if a.Vue == "historique" {
+			return slices.Contains([]string{"", "toujours", "jamais", "parfois"}, a.Frequence)
+		}
+		return a.Frequence == "" && (a.Vue != "duree" || a.Date == "" && a.Depuis == "")
 	}
 	if a.Vue == "" {
 		switch {
@@ -103,7 +125,12 @@ func (c *snapshot) radarSummary(d *explorerData, a radarArgs) (any, bool, error)
 		page := d.summaryRoute(a.Question)
 		return page, page["total"] == 0, nil
 	}
+	if evolutionSection(a.Vue) != "" || strings.HasPrefix(a.Ref, "evo-") {
+		return c.evolutionSummary(d, a)
+	}
 	switch a.Vue {
+	case "variations":
+		return c.variationSummary(d, a)
 	case "registre":
 		return c.registrySummary(d, a)
 	case "indicateurs":
@@ -274,6 +301,18 @@ func (d *explorerData) summaryRoute(text string) explorerFields {
 		options = append(options, item)
 	}
 	switch {
+	case has("variation", "variations", "entre deux dates", "depuis hier", "calendrier", "sortie de periode", "echeance", "expire", "expiration", "pourquoi le radar", "pourquoi ca change", "pourquoi ca bouge"):
+		add(radarWatch, "synthese", "variations", "candidat, depuis et date facultatifs pour les fenêtres de 30 jours et leurs échéances sans nouvelle publication")
+	case has("duree de vie", "duree", "devenir des signaux", "signaux confirmes", "signal confirme", "vague suivante"):
+		add(radarWatch, "synthese", "duree", "candidat facultatif pour le suivi des signaux à la vague comparable suivante")
+	case has("historique des affirmations", "historique d une affirmation", "suivi des affirmations", "changements de verdict", "verdicts"):
+		add(radarWatch, "synthese", "historique", "candidat, frequence, depuis et date facultatifs pour les changements de verdict à la date du constat")
+	case has("questionnaires", "questionnaire", "libelles des questions"):
+		add(radarWatch, "synthese", "questionnaires", "candidat facultatif pour comparer les conditions et libellés")
+	case has("genealogie", "famille de scenarios", "familles de scenarios", "candidature unique"):
+		add(radarWatch, "synthese", "genealogie", "candidat facultatif pour les familles d’hypothèses, sans inférer de variation")
+	case has("tendance", "tendances", "perimetre constant", "liste constante", "vagues comparables"):
+		add(radarWatch, "synthese", "tendance", "candidat facultatif pour les vagues strictement comparables")
 	case has("registre", "rapprochement", "rapprochements", "comparabilite", "comparaisons", "reg", "mvt", "cfg"):
 		add(radarWatch, "synthese", "registre", "ref facultative, identifiant reg-, mvt- ou cfg-")
 	case has("journal", "signal", "signaux"):

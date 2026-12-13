@@ -1,0 +1,337 @@
+---
+import Base from '../../../layouts/Base.astro';
+import RadarSeriesReview from '../../../components/RadarSeriesReview.astro';
+import RadarDuree from '../../../components/RadarDuree.astro';
+import { memory as doc } from '../../../lib/radar/memory-data';
+import { digest } from '../../../lib/radar/polls.mjs';
+import { readings, selections } from '../../../lib/radar/variation-data';
+import {
+  headings,
+  staircase,
+  day,
+  ratio,
+  summary,
+  plural,
+  path,
+} from '../../../lib/radar/variations.mjs';
+import { memoryLink } from '../../../lib/radar/memory.mjs';
+import CandidatePortrait from '../../../components/CandidatePortrait.astro';
+import { formatDate, candidates as people } from '../../../lib/data';
+import '../../../styles/radar-variations.css';
+const title = 'Évolutions du premier tour';
+const initial = readings[0];
+const chart = initial && staircase(initial.b, initial.calendar);
+type Item = {
+  proof: {
+    institut: string;
+    publication: string;
+    titre: string;
+    source: string;
+    questionnaire: string;
+  };
+  score: { qualifie: boolean | null };
+};
+const views = [
+  ['variations', 'Pourquoi ça change'],
+  ['series', 'Listes et questionnaires'],
+  ['duree', 'Suivi des signaux'],
+];
+const candidates: { id: string; nom: string }[] = doc.candidats;
+const marks = [
+  ['yes', 'Dans les deux premiers'],
+  ['no', 'Au-delà'],
+  ['unresolved', 'Indéterminé'],
+] as const;
+---
+
+<Base
+  {title}
+  section="/radar/"
+  description="Retrouvez les tests qui modifient le bilan du premier tour, comparez les questionnaires et suivez chaque signal à la parution des vagues suivantes."
+>
+  <div id="ev" data-edition={doc.sourceCommit}>
+    <header class="ev-top">
+      <a href="/radar/">← Le Radar</a>
+      <span>Au {formatDate(doc.asOf)}</span>
+    </header>
+    <h1>{title}</h1>
+    <nav aria-label="Évolutions du premier tour" class="ev-tabs">
+      {views.map(([key, label]) => (
+        <a href={'#vue=' + key} data-view={key}>
+          {label}
+        </a>
+      ))}
+    </nav>
+    <div id="ev-invalid" role="alert" hidden>
+      <p>Ce lien est invalide ou cite une autre édition du Radar.</p>
+      <a href="/radar/evolutions/">Ouvrir l’édition actuelle</a> ·{' '}
+      <a href="/radar/editions/">Archives</a>
+    </div>
+    <noscript>
+      Les exemples présentés correspondent à l’édition du {formatDate(doc.asOf)}
+      . La sélection des candidatures, des dates et des liens partagés nécessite
+      JavaScript.
+    </noscript>
+    <section
+      id="rv"
+      data-panel="variations"
+      aria-label="Variation entre deux dates"
+      data-digest={digest(doc)}
+      data-initial={JSON.stringify(selections[0])}
+    >
+      {initial ? (
+        <>
+          <div id="rv-controls" hidden>
+            <nav class="rv-examples" aria-label="Exemples de variations">
+              {readings.map((row, i) => {
+                const person = people.find((p) => p.id === row.id);
+                return (
+                  <a
+                    href={path(selections[i])}
+                    aria-label={row.name}
+                    aria-current={i === 0 ? 'true' : undefined}
+                  >
+                    {person && <CandidatePortrait candidate={person} compact />}
+                    <span>{row.name}</span>
+                  </a>
+                );
+              })}
+            </nav>
+            <details id="rv-select">
+              <summary>Changer de candidature ou de dates</summary>
+              <div class="rv-fields">
+                <label>
+                  Candidature
+                  <select id="rv-who">
+                    {candidates
+                      .slice()
+                      .sort((a, b) => a.nom.localeCompare(b.nom, 'fr'))
+                      .map((c) => (
+                        <option value={c.id} selected={c.id === initial.id}>
+                          {c.nom}
+                        </option>
+                      ))}
+                  </select>
+                </label>
+                <label>
+                  Comparer depuis
+                  <input
+                    id="rv-from"
+                    type="date"
+                    min={doc.debut}
+                    max={doc.asOf}
+                    value={initial.a.date}
+                    required
+                  />
+                </label>
+                <label>
+                  Jusqu’au
+                  <input
+                    id="rv-to"
+                    type="date"
+                    min={doc.debut}
+                    max={doc.asOf}
+                    value={initial.b.date}
+                    required
+                  />
+                </label>
+                <button id="rv-week" type="button">
+                  7 derniers jours
+                </button>
+              </div>
+            </details>
+          </div>
+          <div id="rv-notice" role="status"></div>
+          <div id="rv-result">
+            <div class="rv-lead" aria-live="polite" aria-atomic="true">
+              <div id="rv-kind">
+                {headings[initial.cause as keyof typeof headings]}
+              </div>
+              <h2 id="rv-title">{initial.title}</h2>
+              <p id="rv-detail">{initial.detail}</p>
+            </div>
+            <div class="rv-grid">
+              <div class="rv-chart">
+                <h3>Présence dans les deux premiers</h3>
+                <p>Tests des 30 derniers jours à chaque date</p>
+                <div class="rv-pair">
+                  {[initial.a, initial.b].map((s, i) => (
+                    <>
+                      {i === 1 && (
+                        <span class="rv-arrow" aria-hidden="true">
+                          →
+                        </span>
+                      )}
+                      <div class="rv-day">
+                        <time datetime={s.date}>{day(s.date)}</time>
+                        <strong>{ratio(s)}</strong>
+                        <span>{plural(s.surveys, 'enquête')}</span>
+                      </div>
+                    </>
+                  ))}
+                </div>
+                <div class="rv-breakdown">
+                  {initial.groups.map(([label, group]) => (
+                    <div class="rv-group">
+                      <div>
+                        {label} <b>{group.total}</b>
+                      </div>
+                      <div
+                        class="rv-dots"
+                        role="img"
+                        aria-label={summary(group)}
+                      >
+                        {marks.map(([key]) =>
+                          Array.from({ length: group[key] }, () => (
+                            <i class={'rv-' + key}></i>
+                          )),
+                        )}
+                        {!group.total && <small>Aucun</small>}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+                <div class="rv-legend">
+                  {marks.map(([k, label]) => (
+                    <span>
+                      <i class={'rv-' + k}></i>
+                      {label}
+                    </span>
+                  ))}
+                </div>
+                <p>
+                  Un symbole par test. Une enquête peut tester plusieurs listes.
+                  Ces décomptes ne mesurent pas les chances de qualification.
+                </p>
+                <div id="rv-proofs">
+                  {initial.groups
+                    .filter(([, g]) => g.total)
+                    .map(([label, g]) => (
+                      <details>
+                        <summary>
+                          {label} · {plural(g.total, 'test')}
+                        </summary>
+                        <ul>
+                          {g.rows.map(({ proof: p, score: s }: Item) => (
+                            <li>
+                              <b>
+                                {p.institut} · {day(p.publication)}
+                              </b>{' '}
+                              · {p.titre} ·{' '}
+                              {s.qualifie == null
+                                ? 'Indéterminé'
+                                : s.qualifie
+                                  ? 'Dans les deux premiers'
+                                  : 'Au-delà'}{' '}
+                              · <a href={p.source}>Résultats</a> ·{' '}
+                              <a href={p.questionnaire}>Questionnaire</a>
+                            </li>
+                          ))}
+                        </ul>
+                      </details>
+                    ))}
+                </div>
+              </div>
+              <aside class="rv-calendar" aria-labelledby="rv-cal-title">
+                <h3 id="rv-cal-title">Sans nouvelle enquête</h3>
+                <p id="rv-cal-intro">
+                  Dates de sortie des tests retenus le {day(initial.b.date)}.
+                  Seul l’effet du calendrier est calculé.
+                </p>
+                <div id="rv-plot" hidden={!chart}>
+                  <div class="rv-axis">
+                    <span>{initial.b.total} tests</span>
+                    <span>0 test</span>
+                  </div>
+                  <svg
+                    viewBox="0 0 400 102"
+                    role="img"
+                    aria-label="Nombre de tests restants sur les trente jours suivants, détail par date ci-dessous"
+                  >
+                    <path class="rv-fill" d={chart?.fill} />
+                    <path class="rv-line" fill="none" d={chart?.line} />
+                    <g>
+                      {chart?.points.map((p: { x: number; y: number }) => (
+                        <circle cx={p.x} cy={p.y} r="3.5" />
+                      ))}
+                    </g>
+                  </svg>
+                  <div class="rv-axis">
+                    <span>{day(initial.b.date)}</span>
+                    <span>{chart && day(chart.end)}</span>
+                  </div>
+                </div>
+                <div class="rv-cal-key">
+                  <span>Échéance</span>
+                  <span>Sorties</span>
+                  <span>Bilan restant</span>
+                </div>
+                <div id="rv-steps">
+                  {initial.calendar.map((step) => (
+                    <div class="rv-step">
+                      <time datetime={step.date}>{day(step.date)}</time>
+                      <span>−{step.removed.total}</span>
+                      <b>{ratio(step.after)}</b>
+                    </div>
+                  ))}
+                </div>
+              </aside>
+            </div>
+            <nav class="rv-links" aria-label="Reprendre la comparaison">
+              <a id="rv-link" href={path(selections[0], doc.sourceCommit)}>
+                Lien de cette édition
+              </a>
+              <a
+                id="rv-memory"
+                href={memoryLink(
+                  { ...selections[0], ref: '' },
+                  doc.sourceCommit,
+                )}
+              >
+                Voir la chronologie →
+              </a>
+            </nav>
+          </div>
+        </>
+      ) : (
+        <p>Aucun test de premier tour disponible.</p>
+      )}
+      <details class="ev-method">
+        <summary>Méthode et limites</summary>
+        <p>
+          Pour chaque date, le Radar retient les enquêtes déjà publiées dont le
+          terrain s’est terminé ce jour-là ou dans les 29 jours précédents. Une
+          candidature absente de la liste ne compte pas comme un échec. Les
+          égalités à la limite du second tour restent indéterminées.
+        </p>
+        <p>
+          Les deux bilans sont reconstitués avec les données vérifiées au{' '}
+          {formatDate(doc.asOf)}, corrections comprises. Les tests qui arrivent
+          et ressortent entre les deux dates sont recensés à part. La prochaine
+          échéance d’un test est fixée 30 jours après la fin du terrain, même si
+          sa publication a été plus tardive.
+        </p>
+        <p>
+          Les exemples privilégient les derniers changements de conclusion avec
+          des tests communs, puis les variations sur sept jours où le nombre et
+          la part évoluent en sens contraire.{' '}
+          <a href="/radar/editions/">Consulter les éditions conservées</a>.
+        </p>
+      </details>
+    </section>
+    <div data-panel="series">
+      <RadarSeriesReview />
+    </div>
+    <div data-panel="duree">
+      <RadarDuree />
+    </div>
+    <footer class="ev-foot">
+      <a href="/mcp/documentation/#radar-mcp">Interroger le Radar par MCP</a>
+      <a href="/api/radar/evolutions.json">Fiches d’évolution (JSON)</a>
+      <a href="/api/radar/memoire.json">Tests et sources (JSON)</a>
+    </footer>
+  </div>
+</Base>
+<script>
+  import '../../../scripts/radar-variations.mjs';
+</script>

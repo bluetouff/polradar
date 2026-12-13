@@ -241,6 +241,15 @@ function setup(doc) {
       }
     });
     find('delta').textContent = steps(added, removed);
+    find('explain').href =
+      '/radar/evolutions/#' +
+      new URLSearchParams({
+        vue: 'variations',
+        candidat: selection.candidat,
+        depuis: a.date,
+        date: b.date,
+        edition: doc.sourceCommit,
+      });
     find('permalink').href = memoryLink(selection, doc.sourceCommit);
     const changes = transitions.filter((c) => c.date <= b.date);
     const current = changes[0];

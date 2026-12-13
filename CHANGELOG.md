@@ -2,6 +2,10 @@
 
 Le journal des données rend compte de chaque collecte. Cette page consigne les modifications du code et de la méthode. [Journal quotidien des données](https://polradar.fr/mises-a-jour/)
 
+## 13 décembre 2026
+
+- **Évolutions du premier tour et MCP 1.16.** Le [Radar](https://polradar.fr/radar/evolutions/) distingue les tests qui arrivent, ceux qui restent et ceux qui sortent des 30 jours observés. Il compare les listes et les questionnaires, suit la première vague après chaque signal et reconstitue les changements de verdict. Les [synthèses du MCP](https://polradar.fr/mcp/documentation/#radar-mcp) donnent accès aux mêmes constats, aux dates et aux sources.
+
 ## 28 novembre 2026
 
 - **Recherche et lecture des preuves.** Les questions proposées ouvrent une réponse en un clic. Le statut partiel reste visible, chaque fait mène à sa preuve et le lecteur peut reprendre la question ou rejoindre le catalogue. Les comparaisons à deux entrées se lisent côte à côte sur les grands écrans.

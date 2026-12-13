@@ -153,6 +153,7 @@ type snapshot struct {
 	pollNotices  *pollNoticeCatalogue
 	reading      *readingDocument
 	memory       *radarMemory
+	evolutions   *radarEvolutions
 	verification map[string]verification
 	analysis     *analysisDocument
 	explorer     *explorerData

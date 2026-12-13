@@ -218,10 +218,69 @@ const steps = [
     </section>
     <section class="dev-note" aria-labelledby="radar-mcp">
       <h2 id="radar-mcp">Explorer les sondages</h2>
+      <h3>Expliquer une variation avec le MCP 1.16</h3>
       <p>
-        <strong>Un bilan en un appel (MCP 1.15).</strong> Pour savoir si
-        Jean-Luc Mélenchon figure toujours parmi les deux premiers sans Édouard
-        Philippe, envoyez à <code>radar_watch</code> les arguments{' '}
+        Pour reconstituer le{' '}
+        <a href="/radar/evolutions/#vue=variations&candidat=philippe&depuis=2026-12-03&date=2026-12-04">
+          bilan d’Édouard Philippe les 3 et 4 décembre
+        </a>
+        , envoyez à <code>radar_watch</code>{' '}
+        <code>
+          {JSON.stringify({
+            mode: 'synthese',
+            vue: 'variations',
+            candidat: 'philippe',
+            depuis: '2026-12-03',
+            date: '2026-12-04',
+          })}
+        </code>
+        . Comparez <code>resume.avant</code> et <code>resume.apres</code>. Les
+        groupes
+        <code>sortis</code>, <code>conserves</code> et <code>entrants</code>{' '}
+        détaillent le renouvellement des tests. Les <code>passagers</code>{' '}
+        entrent et ressortent entre les deux dates. Les tests{' '}
+        <code>horsFenetre</code> sont déjà trop anciens le jour de leur
+        publication. Le <code>calendrier</code> suppose qu’aucune autre enquête
+        ne paraît. Une sortie de période ne mesure aucun changement d’opinion.
+      </p>
+      <ul>
+        <li>
+          <a href="/radar/evolutions/#vue=series">Listes et questionnaires</a>.
+          Avec <code>mode: "synthese"</code>, la vue <code>tendance</code>{' '}
+          compare les vagues à périmètre constant. La vue{' '}
+          <code>genealogie</code> rassemble les hypothèses explicitement
+          nommées. Filtrez avec <code>famille</code> parmi{' '}
+          <code>droite-centre</code>, <code>centre</code>,
+          <code>gauche-hors-lfi</code> et <code>gauche-hors-npa</code>. La vue{' '}
+          <code>questionnaires</code> distingue les variations de liste, de
+          question et de méthode. Les dates filtrent la publication de la
+          dernière pièce de chaque fiche.
+        </li>
+        <li>
+          <a href="/radar/evolutions/#vue=duree">Suivi des signaux</a>. La vue{' '}
+          <code>duree</code> cherche la première vague comparable suivante sur
+          toute la série. La vue <code>historique</code> suit les verdicts à
+          chaque date de constat (<code>observation</code>), avec{' '}
+          <code>frequence</code> parmi <code>toujours</code>,{' '}
+          <code>parfois</code> ou <code>jamais</code>. La publication des pièces
+          peut être antérieure au changement de verdict.
+        </li>
+      </ul>
+      <p>
+        Pour ces cinq vues, les effectifs couvrent la sélection, les exemples
+        sont limités. Reprenez un identifiant <code>evo-</code> dans{' '}
+        <code>ref</code> avec <code>mode: "synthese"</code>
+        et <code>expectedRevision</code>, sans autre filtre. Ouvrez la fiche à
+        son adresse ou consultez le{' '}
+        <a href="/api/radar/evolutions.json">registre complet des évolutions</a>
+        . Les identifiants de <code>preuves</code> correspondent aux tests du
+        <a href="/api/radar/memoire.json">premier tour</a>.
+      </p>
+      <h3>Vérifier une affirmation</h3>
+      <p>
+        Pour savoir si Jean-Luc Mélenchon figure toujours parmi les deux
+        premiers sans Édouard Philippe, envoyez à <code>radar_watch</code> les
+        arguments{' '}
         <code>
           {JSON.stringify({
             mode: 'synthese',

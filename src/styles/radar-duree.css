@@ -1,0 +1,241 @@
+#rd {
+  --rd-sea: #0b6458;
+  --rd-fire: #a13b1f;
+  --rd-muted: #435f6d;
+  --rd-rule: #c9d6d7;
+  container-type: inline-size;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.45;
+}
+#rd :is(h2, h3, p) {
+  margin: 0 0 0.45rem;
+}
+#rd h3 {
+  font-size: clamp(1.12rem, 1rem + 0.55cqi, 1.42rem);
+}
+#rd-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+#rd a {
+  color: var(--rd-sea);
+}
+#rd a:hover {
+  color: var(--rd-fire);
+}
+#rd :is(summary, select, a):focus-visible {
+  outline: 3px solid #995010;
+  outline-offset: 3px;
+  scroll-margin-block: 6rem;
+}
+#rd summary {
+  cursor: pointer;
+  font-weight: 650;
+  color: var(--rd-sea);
+  padding-block: 0.7rem;
+  min-height: 44px;
+}
+#rd :is(ul, ol) {
+  list-style: none;
+  padding: 0;
+}
+#rd li {
+  border-top: 1px solid var(--rd-rule);
+  padding: 0.55rem 0;
+  display: grid;
+  gap: 0.25rem;
+  color: var(--rd-muted);
+  font-size: 0.925rem;
+}
+#rd li b {
+  color: var(--ink);
+}
+#rd .rd-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+  gap: 0.65rem 1rem;
+  align-items: end;
+  margin: 0.85rem 0 1.15rem;
+}
+#rd-track .rd-controls {
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+}
+#rd .rd-controls label {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.24rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+#rd select {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  max-width: 100%;
+  color: inherit;
+  font-size: 1rem;
+  font-weight: 500;
+  background: #fff;
+  border: 1px solid #77919a;
+  border-radius: 0.3rem;
+  padding: 0.46rem 0.4rem;
+  cursor: pointer;
+  text-overflow: ellipsis;
+}
+#rd-graph {
+  margin-top: 0.9rem;
+}
+#rd .rd-kind {
+  color: var(--rd-muted);
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+#rd .rd-figure {
+  margin: 0;
+  background: #173746;
+  color: #fff;
+  padding: 1rem clamp(0.35rem, 2cqi, 1.25rem) 0.6rem;
+  border-radius: 0.42rem;
+}
+#rd .rd-figure svg {
+  width: 100%;
+  height: clamp(4rem, 14cqi, 7rem);
+  margin: 0.2rem 0 0.4rem;
+}
+#rd .rd-columns {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  text-align: center;
+}
+#rd .rd-col {
+  display: grid;
+  gap: 0.2rem;
+  align-content: space-between;
+  padding-inline: 0.15rem;
+  font-size: 0.9rem;
+  line-height: 1.25;
+}
+#rd .rd-col strong {
+  font-size: clamp(1.12rem, 0.88rem + 2.3cqi, 1.85rem);
+  font-weight: 650;
+  letter-spacing: -0.03em;
+}
+#rd .rd-col:nth-child(2) strong {
+  color: #83e1c4;
+}
+#rd .rd-col:nth-child(3) strong {
+  color: #f2ca8b;
+}
+#rd .rd-col time,
+#rd figcaption {
+  font-size: 0.825rem;
+  color: #d5e4ec;
+}
+#rd figcaption {
+  text-align: center;
+  padding-top: 0.6rem;
+}
+#rd-graph p {
+  margin-top: 0.5rem;
+}
+#rd .rd-links,
+#rd .rd-legend,
+#rd .rd-axis {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  align-items: center;
+  font-size: 0.91rem;
+}
+#rd .rd-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+#rd-track,
+#rd .rd-method {
+  border-top: 1px solid var(--rd-rule);
+  margin-top: 0.85rem;
+}
+#rd-track {
+  padding-top: 1rem;
+}
+#rd .rd-track {
+  margin: 0.75rem 0;
+}
+#rd .rd-track svg {
+  width: 100%;
+  height: 1.9rem;
+}
+#rd .rd-axis {
+  justify-content: space-between;
+  color: var(--rd-muted);
+  font-size: 0.84rem;
+}
+#rd .rd-legend {
+  margin-top: 0.35rem;
+  font-size: 0.85rem;
+}
+#rd .rd-legend span {
+  display: flex;
+  align-items: center;
+  gap: 0.32rem;
+}
+#rd .rd-legend i {
+  width: 0.67rem;
+  height: 0.67rem;
+}
+#rd .rd-verifie {
+  fill: var(--rd-sea);
+  background: var(--rd-sea);
+}
+#rd .rd-contredit {
+  fill: var(--rd-fire);
+  background: var(--rd-fire);
+}
+#rd .rd-indetermine {
+  fill: #d8aa43;
+  background: #d8aa43;
+}
+#rd .rd-absent {
+  fill: #ced7d7;
+  background: #ced7d7;
+}
+#rd .rd-result strong {
+  font-size: 1.15rem;
+}
+#rd .rd-method p,
+#rd .rd-method li {
+  color: var(--rd-muted);
+}
+#rd .rd-breakdown {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  margin-block: 0.6rem;
+}
+#rd .rd-breakdown li {
+  display: block;
+  border: 0;
+  padding: 0;
+}
+@container (max-width:50rem) {
+  #rd .rd-controls,
+  #rd-track .rd-controls {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@container (max-width:22rem) {
+  #rd .rd-col {
+    font-size: 0.83rem;
+  }
+  #rd .rd-col time {
+    font-size: 0.8rem;
+  }
+}

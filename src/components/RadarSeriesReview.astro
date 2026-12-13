@@ -1,0 +1,149 @@
+---
+import { series } from '../lib/radar/series-data';
+import { digest } from '../lib/radar/polls.mjs';
+import {
+  reviewContext,
+  formatDay,
+  percent,
+  pts,
+  differences,
+} from '../lib/radar/series-review.mjs';
+import '../styles/radar-series-review.css';
+
+const ctx = reviewContext(series);
+const trend = ctx.trends[0];
+const group = ctx.groups[0];
+const pair = (group && ctx.example(group)) || ctx.questions[0];
+const tests = pair ? ctx.rows(pair) : [];
+---
+
+<section
+  class="rsr"
+  aria-labelledby="rsr-title"
+  data-empreinte={digest(series)}
+>
+  <h2 id="rsr-title">Séries et hypothèses de premier tour</h2>
+  <div role="status" class="rsr-status"></div>
+  <div class="rsr-panel">
+    {trend && (
+      <>
+        <h3>{trend.titre}</h3>
+        <p>
+          {trend.constat} {trend.limite}
+        </p>
+        <p class="rsr-links">
+          {ctx.rows(trend).map((r: { source: string; end: string }) => (
+            <a href={r.source} rel="noreferrer">
+              Terrain du {formatDay(r.end)}
+            </a>
+          ))}
+        </p>
+        <details>
+          <summary>Toutes les candidatures comparables</summary>
+          <ul>
+            {ctx
+              .options(trend)
+              .map(
+                (o: {
+                  name: string;
+                  left: unknown;
+                  right: unknown;
+                  change: number;
+                }) => (
+                  <li>
+                    {o.name} · {percent(o.left)} puis {percent(o.right)} (
+                    {pts(o.change)})
+                  </li>
+                ),
+              )}
+          </ul>
+        </details>
+      </>
+    )}
+    {group && (
+      <details>
+        <summary>{group.label}</summary>
+        <p>{group.limite}</p>
+        <ul>
+          {ctx.groups
+            .filter((f: { family: string }) => f.family === group.family)
+            .map((f: { titre: string; constat: string; preuves: string[] }) => (
+              <li>
+                {f.titre} · {f.constat}
+                <div class="rsr-links">
+                  {ctx.rows(f).map((r: { source: string }, i: number) => (
+                    <a href={r.source} rel="noreferrer">
+                      Test {i + 1}
+                    </a>
+                  ))}
+                </div>
+              </li>
+            ))}
+        </ul>
+      </details>
+    )}
+    {pair && (
+      <details>
+        <summary>Comparer deux questionnaires · {pair.titre}</summary>
+        <p>
+          {pair.constat} {pair.limite}
+        </p>
+        <div class="rsr-links">
+          {tests.map((p: { questionnaire: string }, i: number) => (
+            <a href={p.questionnaire} rel="noreferrer">
+              Questionnaire {i + 1}
+            </a>
+          ))}
+        </div>
+        {differences(tests[0], tests[1]).map(({ key, label, status }) => (
+          <div class="rsr-field">
+            <h4>
+              {label} · {status}
+            </h4>
+            <div class="rsr-sides">
+              {tests.map((r: Record<string, string>, i: number) => (
+                <p>
+                  {i + 1}. {r[key] || 'Non renseigné'}
+                </p>
+              ))}
+            </div>
+          </div>
+        ))}
+      </details>
+    )}
+    <noscript>
+      Exemples de l’édition courante. Activez JavaScript pour ouvrir une autre
+      sélection.
+    </noscript>
+  </div>
+</section>
+<script>
+  const root = document.querySelector<HTMLElement>('.rsr');
+  if (root) {
+    const status = root.querySelector<HTMLElement>('.rsr-status')!;
+    const panel = root.querySelector<HTMLElement>('.rsr-panel')!;
+    let request = 0;
+    async function update() {
+      const seq = ++request;
+      const hash = location.hash;
+      if (new URLSearchParams(hash.slice(1)).get('vue') !== 'series') return;
+      if (!root!.contains(document.activeElement)) panel.hidden = true;
+      status.textContent = 'Vérification des séries…';
+      try {
+        const { review } = await import('../scripts/radar-series-review.mjs');
+        const show = await review(root!, hash);
+        if (seq !== request) return;
+        status.textContent = '';
+        show();
+        panel.hidden = false;
+      } catch {
+        if (seq !== request) return;
+        panel.hidden = true;
+        status.textContent =
+          'Séries indisponibles. Rechargez la page pour vérifier l’édition.';
+      }
+    }
+    window.addEventListener('hashchange', update);
+    void update();
+  }
+</script>

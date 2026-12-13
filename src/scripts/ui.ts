@@ -55,6 +55,8 @@ export async function publicData<T>(
     | '/api/radar/analyses.json'
     | '/api/radar/comprendre.json'
     | '/api/radar/memoire.json'
+    | '/api/radar/series.json'
+    | '/api/radar/duree.json'
     | '/en/radar/analysis/data.json'
     | '/en/radar/signals/data.json'
     | '/en/proposals/references.json'

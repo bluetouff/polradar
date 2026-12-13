@@ -1,0 +1,123 @@
+---
+import { readings, selections } from '../lib/radar/variation-data';
+import { path, ratio, day } from '../lib/radar/variations.mjs';
+const main = readings[0];
+---
+
+{main && (
+  <section class="rv-home" aria-label="Évolutions du premier tour">
+    <a class="rv-feature" href={path(selections[0])}>
+      <div>
+        <strong>Pourquoi le bilan change-t-il ?</strong>
+        <span>{main.title}</span>
+      </div>
+      <div class="rv-sample">
+        {[main.a, main.b].map((s, i) => (
+          <>
+            {i === 1 && <span aria-hidden="true">→</span>}
+            <div>
+              <time datetime={s.date}>{day(s.date)}</time>
+              <b>{ratio(s)}</b>
+            </div>
+          </>
+        ))}
+      </div>
+      <span class="rv-open">Voir les tests ↗</span>
+    </a>
+    <nav aria-label="Suivre les évolutions">
+      <a href="/radar/evolutions/#vue=series">Listes et questionnaires →</a>
+      <a href="/radar/evolutions/#vue=duree">Suivi des signaux →</a>
+    </nav>
+  </section>
+)}
+<style>
+  .rv-home {
+    margin: 1rem 0 1.3rem;
+    container-type: inline-size;
+  }
+  .rv-feature {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    gap: 1.55rem;
+    align-items: center;
+    color: #fff;
+    text-decoration: none;
+    background: #173746;
+    border-radius: 0.35rem;
+    padding: 1.1rem 1.3rem;
+  }
+  .rv-feature:hover {
+    background: #104b50;
+  }
+  .rv-feature strong,
+  .rv-feature b {
+    display: block;
+    color: #fff;
+    font: 600 1.24rem/1.26 var(--serif);
+  }
+  .rv-feature strong {
+    margin-bottom: 0.22rem;
+  }
+  .rv-feature span {
+    color: #e0efed;
+    font-size: 0.95rem;
+    line-height: 1.4;
+  }
+  .rv-feature .rv-open {
+    font-weight: 650;
+    color: #a6efdb;
+  }
+  .rv-sample {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+  .rv-sample time {
+    font-size: 0.85rem;
+    color: #c2d5d9;
+  }
+  .rv-sample span {
+    font-size: 1.35rem;
+  }
+  .rv-home nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.1rem;
+    justify-content: flex-end;
+  }
+  .rv-home nav a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: 0.94rem;
+    color: #0b6257;
+    font-weight: 600;
+  }
+  .rv-home a:focus-visible {
+    outline: 3px solid #aa4b15;
+    outline-offset: 3px;
+  }
+  @container (max-width:50rem) {
+    .rv-feature {
+      grid-template-columns: 1fr auto;
+      gap: 0.9rem;
+    }
+    .rv-feature > div:first-child {
+      grid-column: 1/-1;
+    }
+    .rv-sample {
+      justify-content: start;
+    }
+  }
+  @container (max-width:31rem) {
+    .rv-feature {
+      grid-template-columns: 1fr;
+      padding: 1rem;
+    }
+    .rv-home nav {
+      justify-content: start;
+    }
+  }
+</style>

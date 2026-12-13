@@ -1,0 +1,146 @@
+---
+import { dureeData as doc, dureeFacts } from '../lib/radar/duree-data';
+import { digest } from '../lib/radar/polls.mjs';
+import { states } from '../lib/radar/duree.mjs';
+import '../styles/radar-duree.css';
+
+type Fact = { id: string; titre: string; constat: string; preuves: string[] };
+type Proof = { id: string; titre: string; publication: string; source: string };
+const facts: Fact[] = dureeFacts;
+const proofs: Proof[] = doc.preuves;
+const initial = facts.find((item) => item.id === doc.selection);
+const history = doc.historique.findLast(
+  (event: { candidat: string; frequence: string }) =>
+    event.candidat === doc.defaut && event.frequence === 'parfois',
+);
+const example = facts.find((item) => item.id === history?.id);
+const people: { id: string; nom: string }[] = doc.candidats;
+const initialCases = [initial, example].filter((f): f is Fact => Boolean(f));
+---
+
+<div id="rd" data-empreinte={digest(doc)}>
+  <h2>Suivi des signaux et des affirmations</h2>
+  <div id="rd-notice" role="status"></div>
+  <div id="rd-sr" role="status"></div>
+  <div id="rd-static">
+    {initialCases.map((f) => (
+      <div>
+        <h3>{f.titre}</h3>
+        <p>{f.constat}</p>
+        <details>
+          <summary>Résultats publiés</summary>
+          <ul>
+            {f.preuves.map((id) => {
+              const proof = proofs.find((p) => p.id === id)!;
+              return (
+                <li>
+                  <a href={proof.source}>
+                    {proof.publication.split('-').reverse().join('/')} ·{' '}
+                    {proof.titre}
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </details>
+      </div>
+    ))}
+    <a href="/radar/parcours/#vue=suivi">Tous les signaux</a> ·{' '}
+    <a href="/radar/verifier/">Vérifier une affirmation</a>
+  </div>
+  <div id="rd-live" hidden>
+    <div class="rd-controls">
+      <label>
+        Candidature
+        <select id="rd-person">
+          {people
+            .toSorted((a, b) => a.nom.localeCompare(b.nom, 'fr'))
+            .map((p) => (
+              <option value={p.id} selected={p.id === doc.defaut}>
+                {p.nom}
+              </option>
+            ))}
+        </select>
+      </label>
+      <label id="rd-picker">
+        Signal de premier tour
+        <select id="rd-signal"></select>
+      </label>
+    </div>
+    <div id="rd-signal-panel">
+      <h3 id="rd-verdict"></h3>
+      <p id="rd-explain"></p>
+      <div id="rd-graph"></div>
+      <div id="rd-evidence"></div>
+    </div>
+    <div id="rd-track">
+      <h3>
+        Historique d’une affirmation · <span id="rd-name"></span>
+      </h3>
+      <div class="rd-controls">
+        <label>
+          Dans les deux premiers sur 30 jours
+          <select id="rd-freq">
+            <option value="toujours">À chaque test</option>
+            <option value="parfois">Au moins une fois</option>
+            <option value="jamais">Jamais</option>
+          </select>
+        </label>
+        <label>
+          Changements de verdict
+          <select id="rd-event"></select>
+        </label>
+      </div>
+      <div id="rd-history"></div>
+    </div>
+    <details class="rd-method">
+      <summary>Règles de suivi et couverture</summary>
+      <p>
+        Pour chaque entrée ou sortie des deux premières places, le Radar vérifie
+        le classement à la vague suivante. Une égalité au seuil peut empêcher de
+        conclure.
+      </p>
+      <p>
+        Pour un changement de rang ou de score, la référence reste la vague qui
+        précède le signal. Un écart dans le même sens confirme le mouvement, un
+        écart opposé l’inverse. Le score ou le rang peut aussi revenir à son
+        niveau initial.
+      </p>
+      <p>
+        Les vagues retenues proviennent du même institut avec la même liste, des
+        méthodes comparables et des terrains distincts sans chevauchement. Le
+        délai sépare les publications. Les valeurs entre deux enquêtes restent
+        inconnues.
+      </p>
+      <p>
+        Premier constat après chacun des {doc.signaux.length} signaux de ce type
+        dans l’historique.
+      </p>
+      <ul class="rd-breakdown">
+        {Object.entries(states).map(([key, title]) => (
+          <li>
+            {title} ·{' '}
+            <b>
+              {
+                doc.signaux.filter((s: { etat: string }) => s.etat === key)
+                  .length
+              }
+            </b>
+          </li>
+        ))}
+      </ul>
+      <p>
+        L’historique reconstitue chaque verdict avec les résultats disponibles
+        dans cette édition, publiés au jour considéré et dont le terrain s’est
+        terminé dans les 30 jours précédents, jour inclus. Plusieurs tests
+        peuvent venir de la même enquête. Une sortie de période peut modifier le
+        verdict à elle seule.
+      </p>
+      <a href="/radar/editions/">Consulter les éditions archivées</a>
+    </details>
+  </div>
+</div>
+
+<script>
+  import '../scripts/radar-duree.mjs';
+</script>
