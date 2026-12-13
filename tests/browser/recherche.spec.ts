@@ -287,3 +287,34 @@ test('une année de naissance mène à la bonne grille de retraite sans envoyer 
   await results.locator('a').press('Enter');
   await expect(page).toHaveURL(first);
 });
+
+test('Une requête remplacée pendant le chargement ne réaffiche pas un ancien résultat', async ({
+  page,
+}) => {
+  let resume!: () => void;
+  const wait = new Promise<void>((resolve) => {
+    resume = resolve;
+  });
+  await page.route('**/api/recherche-compacte.bin', async (route) => {
+    await wait;
+    await route.continue();
+  });
+  await page.goto('/recherche/');
+  const input = page.getByRole('searchbox');
+  const loading = page.waitForRequest(
+    /\/api\/recherche(?:-compacte\.bin|\.json)$/,
+  );
+  await input.fill('soins de proximité');
+  await loading;
+  await input.fill('petites voitures électriques produites en France');
+  await input.clear();
+  await input.fill('retraite mars 1965');
+  resume();
+  const results = page.locator('#search-results article');
+  await expect(results).toHaveCount(1);
+  await expect(results.locator('a')).toHaveAttribute(
+    'href',
+    '/comparer/retraites/1963-mars-1965/',
+  );
+  await expect(input).toBeFocused();
+});

@@ -933,6 +933,29 @@ test('le catalogue compact restitue tous les champs et le texte littéral', () =
   const decoded = unpackSearchCatalogue(JSON.parse(JSON.stringify(encoded)));
   assert.deepEqual(decoded, rows);
   assert.ok(encoded.dictionary.includes('👥 Mobilité. '));
+  const literal = 'Ȁȁ\u0200\u0201\u1fff français 中文 Greek Ω \uE000';
+  const edge = {
+    ...canonical,
+    title: literal,
+    summary: literal,
+    text: literal,
+  };
+  assert.deepEqual(unpackSearchCatalogue(packSearchCatalogue([edge])), [edge]);
+  const v4 = {
+    version: 4,
+    dictionary: encoded.dictionary,
+    rows: [encoded.rows[0]],
+    measures: {
+      words: ['services'],
+      slugs: ['exemple'],
+      titles: ['Les \ue000 de proximité'],
+      summaries: [canonical.summary],
+    },
+  };
+  assert.deepEqual(unpackSearchCatalogue(v4), [canonical]);
+  const malformed = structuredClone(encoded);
+  malformed.measures.slugs[0] = '\u1fff';
+  assert.throws(() => unpackSearchCatalogue(malformed), /Mot d’index inconnu/);
   assert.deepEqual(
     unpackSearchCatalogue({
       version: 3,

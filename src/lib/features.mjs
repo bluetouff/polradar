@@ -188,12 +188,17 @@ function searchTokens(normalized, index = false) {
     searchable += ' prix';
   const words = searchable.match(/[\p{L}\p{N}]+(?:[.,]\d+)?|[%€]/gu) || [];
   const folded = canonicalWords(words, index);
-  return Array.from(
-    index ? new Set(words.concat(folded)) : folded,
-    (word) =>
+  // The two index callers already insert the tokens into sets. Fold in
+  // place instead of building and traversing a second set for every field.
+  const tokens = index ? words : folded;
+  if (index) for (const word of folded) tokens.push(word);
+  for (let i = 0; i < tokens.length; i++) {
+    const word = tokens[i];
+    tokens[i] =
       wordForms.get(word) ??
-      (word.includes(',') ? word.replace(/(\d),(\d)/g, '$1.$2') : word),
-  );
+      (word.includes(',') ? word.replace(/(\d),(\d)/g, '$1.$2') : word);
+  }
+  return tokens;
 }
 /** @param {import('./data').Measure} measure */
 export function measureSearchText(measure, candidateName, themeLabel) {

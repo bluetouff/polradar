@@ -117,6 +117,10 @@ def fixture(source, scratch, target, marker, search, corpus, graph, seeds, versi
         "pagesAjoutees": len(new_index) - len(search),
         "octetsPagesAjoutees": pages_bytes,
         "mesures": measured,
+        "marges": {name: {"reste": limit - measured[name],
+                          "unite": "fichiers" if name == "fichiers" else "octets",
+                          "utilisePct": round(100 * measured[name] / limit, 2)}
+                    for name, limit in limits.items()},
         "depassements": {name: {"observes": measured[name], "plafond": limit}
                          for name, limit in limits.items() if measured[name] > limit},
     }

@@ -16,6 +16,7 @@ import {
 } from '../src/lib/search-inverted.mjs';
 
 const root = resolve(process.argv[2] ?? 'dist');
+const targets = { coldBytes: 500 * 1024, warmP95Ms: 50 };
 const realOnly = process.argv.includes('--real-only');
 const partitions = process.argv.includes('--partitions');
 const compactPath = resolve(root, compactSearchPath);
@@ -135,6 +136,11 @@ function profile(rows, original) {
     entries: rows.length,
     original,
     compressedBytes: bytes.length,
+    coldMarginBytes: targets.coldBytes - bytes.length,
+    coldTargetExceeded: bytes.length > targets.coldBytes,
+    warmTargetExceeded: percentile(queryMs, 0.95) > targets.warmP95Ms,
+    warmSamples: queryMs.length,
+    compactWarmP50Ms: percentile(queryMs, 0.5),
     expandedBytes,
     legacyBytes: Buffer.byteLength(legacyJson),
     legacyLoadMs: round(legacy.ms),
@@ -217,7 +223,10 @@ console.log(
       publishedArtifact: Boolean(artifact),
       referenceQueries: allQueries.length,
       sampleQueriesPerSimulatedVolume: sampling.length,
-      targets: { coldBytes: 500 * 1024, warmP95Ms: 50 },
+      targets,
+      targetScope:
+        'Cibles indicatives · données gzip avant le premier résultat complet, puis calcul en mémoire (ms)',
+      hardLimitsBytes: compactSearchLimits,
       ...(partitions ? { partitionsByType: studyPartitions(base) } : {}),
       volumes: [real, ...simulated],
     },

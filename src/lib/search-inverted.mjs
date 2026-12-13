@@ -17,7 +17,7 @@ export const compactSearchLimits = {
   expanded: 64 * 1024 * 1024,
 };
 const version = 1;
-const catalogueVersion = 4;
+const catalogueVersion = 5;
 
 /** @typedef {import('./search').SearchEntry} SearchEntry */
 /** @typedef {[string, string, string, string | [number, string], number, number, number, number, number, number]} PackedMeasure */
@@ -40,12 +40,12 @@ const measureFields = new Set([
   'date',
 ]);
 
-// Gzip's window cannot reuse words far apart in the catalogue. Intern
-// frequent words in the two prose columns, retaining their spelling and case.
-const wordPattern = /[\p{L}]{4,}/gu;
-const firstWordCode = 0xe000;
-const maxWords = 4096;
-const escapeWordCode = '\uf000';
+// V5 shares words with slugs. The most frequent codes use two UTF-8 bytes.
+// Reserve the entire range, including the escape itself, even in literal text.
+const wordPattern = /[a-zA-Z\u00c0-\u01ff]{3,}/g;
+const escapeWordCode = '\u0200';
+const firstWordCode = 0x0201;
+const maxWords = 0x2000 - firstWordCode;
 
 /** @param {string[]} values */
 function frequentWords(values) {
@@ -55,14 +55,10 @@ function frequentWords(values) {
     for (const [word] of value.matchAll(wordPattern))
       counts.set(word, (counts.get(word) ?? 0) + 1);
   return [...counts]
-    .map(([word, count]) => ({
-      word,
-      saving: (word.length - 3) * (count - 1) - 4,
-    }))
-    .filter(({ saving }) => saving > 0)
-    .sort((a, b) => b.saving - a.saving)
+    .filter(([, n]) => n > 1)
+    .sort((a, b) => b[1] - a[1])
     .slice(0, maxWords)
-    .map(({ word }) => word);
+    .map(([word]) => word);
 }
 
 /** @param {SearchEntry[]} rows */
@@ -132,7 +128,9 @@ export function packSearchCatalogue(rows) {
     if (themes !== undefined) measure.push(themes.map(intern));
     return measure;
   });
-  measures.words = frequentWords(measures.titles.concat(measures.summaries));
+  measures.words = frequentWords(
+    measures.titles.concat(measures.summaries, measures.slugs),
+  );
   const codes = new Map(
     measures.words.map((word, i) => [
       word,
@@ -141,11 +139,10 @@ export function packSearchCatalogue(rows) {
   );
   /** @param {string} value */
   const encode = (value) =>
-    value.replace(/[\ue000-\uf000]|[\p{L}]{4,}/gu, (word) =>
-      word.charCodeAt(0) >= firstWordCode && word.charCodeAt(0) <= 0xf000
-        ? escapeWordCode + word
-        : (codes.get(word) ?? word),
+    value.replace(/[\u0200-\u1fff]|[a-zA-Z\u00c0-\u01ff]{3,}/g, (word) =>
+      word.length === 1 ? escapeWordCode + word : (codes.get(word) ?? word),
     );
+  measures.slugs = measures.slugs.map(encode);
   measures.titles = measures.titles.map(encode);
   measures.summaries = measures.summaries.map(encode);
   return {
@@ -161,7 +158,8 @@ export function packSearchCatalogue(rows) {
  * @returns {SearchEntry[]}
  */
 export function unpackSearchCatalogue(catalogue) {
-  const columnar = catalogue.version === catalogueVersion;
+  const shared = catalogue.version === catalogueVersion;
+  const columnar = shared || catalogue.version === 4;
   const indexed = columnar || catalogue.version === 3;
   if (
     (!indexed && catalogue.version !== 2) ||
@@ -177,17 +175,21 @@ export function unpackSearchCatalogue(catalogue) {
       !Array.isArray(columns.titles) ||
       !Array.isArray(columns.summaries) ||
       !Array.isArray(columns.words) ||
-      columns.words.length > maxWords ||
+      columns.words.length > (shared ? maxWords : 4096) ||
       columns.titles.length !== columns.slugs.length ||
       columns.summaries.length !== columns.slugs.length)
   )
     throw Error('Colonnes d’index incohérentes');
+  const codes = shared
+    ? /\u0200[\u0200-\u1fff]|[\u0200-\u1fff]/g
+    : /\uf000[\ue000-\uf000]|[\ue000-\uefff]/g;
+  const base = shared ? firstWordCode : 0xe000;
   /** @param {string} value */
   const decode = (value) => {
     if (typeof value !== 'string') throw Error('Texte d’index inconnu');
-    return value.replace(/\uf000[\ue000-\uf000]|[\ue000-\uefff]/gu, (code) => {
+    return value.replace(codes, (code) => {
       if (code.length === 2) return code[1];
-      const word = columns?.words[code.charCodeAt(0) - firstWordCode];
+      const word = columns?.words[code.charCodeAt(0) - base];
       if (typeof word !== 'string') throw Error('Mot d’index inconnu');
       return word;
     });
@@ -207,7 +209,9 @@ export function unpackSearchCatalogue(catalogue) {
     const [slug, title, summary, ...fields] =
       columns && columnar
         ? [
-            columns.slugs[measureIndex],
+            shared
+              ? decode(columns.slugs[measureIndex])
+              : columns.slugs[measureIndex],
             decode(columns.titles[measureIndex]),
             decode(columns.summaries[measureIndex++]),
             .../** @type {ColumnMeasure} */ (row),
@@ -246,10 +250,13 @@ export function unpackSearchCatalogue(catalogue) {
 
 /** @param {SearchEntry[]} rows */
 export function buildCompactSearch(rows) {
+  /** @type {string[]} */
+  const headings = [];
   const terms = new Map();
   rows.forEach((row, id) => {
     // The postings supersede per-row word sets, so the Worker can release them.
-    const { title, words } = indexedSearchEntry(row, false);
+    const { title, words, heading } = indexedSearchEntry(row, false);
+    headings.push(heading);
     for (const word of words) {
       let term = terms.get(word);
       if (!term) {
@@ -266,12 +273,19 @@ export function buildCompactSearch(rows) {
     version,
     rows,
     words,
+    headings,
     deltas: words.map((word) => terms.get(word).deltas),
   };
 }
 
 /** @param {ReturnType<typeof buildCompactSearch>} index */
-export function readCompactSearch({ version: format, rows, words, deltas }) {
+export function readCompactSearch({
+  version: format,
+  rows,
+  words,
+  deltas,
+  headings: prepared,
+}) {
   if (
     format !== version ||
     !Array.isArray(rows) ||
@@ -282,7 +296,8 @@ export function readCompactSearch({ version: format, rows, words, deltas }) {
     throw Error('Format d’index inconnu');
   }
   const cohorts = rows.filter((entry) => entry.birthFrom);
-  const headings = rows.map((row) => normalize(row.title));
+  // Version 1 archives do not include the worker’s precomputed headings.
+  const headings = prepared ?? rows.map((row) => normalize(row.title));
   const exact = new Map(words.map((word, i) => [word, i]));
   const typoWords = words
     .map((word, index) => ({ word, index }))
