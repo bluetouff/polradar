@@ -93,4 +93,58 @@ test('la date, les dernières vagues et le déclenchement ont leurs propres preu
       await page.evaluate(() => document.documentElement.scrollWidth),
     ).toBe(320);
   }
+  await page.goto(
+    url +
+      '#vue=alertes&regle=lead&a=a&b=b&minimum=2&jours=30&depuis=2026-12-03',
+  );
+  await expect(page.locator('.ra-lead')).toHaveAttribute(
+    'data-lead',
+    'contraire',
+  );
+  await expect(page.locator('#ra-body')).toContainText(
+    'Historique des déclenchements · 0',
+  );
+  const pending = page.waitForEvent('download');
+  await page
+    .getByRole('button', { name: 'Exporter la lecture en JSON' })
+    .click();
+  const filtered = JSON.parse(
+    await readFile(await (await pending).path(), 'utf8'),
+  );
+  expect(filtered.depuis).toBe('2026-12-03');
+  expect(filtered.historique).toEqual([]);
+  expect(filtered.actuel.groupes[0].contraires).toBe(2);
+  await page.getByRole('link', { name: 'Voir tout l’historique' }).click();
+  await expect(page.locator('#ra-body')).toContainText(
+    'Historique des déclenchements · 1',
+  );
+  await expect(page).not.toHaveURL(/depuis=/);
+});
+
+test('la date du lien MCP borne seulement les déclenchements pour chaque règle', async ({
+  page,
+  request,
+}) => {
+  const data = await (await request.get('/api/radar/explorer.json')).json();
+  const url =
+    '/radar/analyses/#vue=alertes&jours=30&a=melenchon&b=lisnard&regle=';
+  for (const kind of ['gap', 'duel', 'claim', 'lead']) {
+    await page.goto(url + kind + '&depuis=' + data.asOf);
+    await expect(
+      page.getByRole('link', { name: 'Voir tout l’historique' }),
+    ).toBeVisible();
+    await expect(page.locator('#ra-error')).toBeHidden();
+    await page
+      .locator('#ra-regle')
+      .selectOption(kind === 'gap' ? 'claim' : 'gap');
+    await expect(page).toHaveURL(new RegExp('depuis=' + data.asOf));
+  }
+  for (const params of [
+    'gap&depuis=2026-02-31',
+    'lead&depuis=2026-12-03&date=2026-12-02',
+  ]) {
+    await page.goto(url + params);
+    await expect(page.locator('#ra-error')).toBeVisible();
+    await expect(page.locator('#ra-body')).toBeEmpty();
+  }
 });

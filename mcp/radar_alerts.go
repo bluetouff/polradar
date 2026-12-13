@@ -12,6 +12,9 @@ import (
 // an earlier day. An expiring list alone cannot trigger a new event.
 func (c *snapshot) analysisAlerts(d *explorerData, a radarArgs, summary explorerFields, params url.Values) ([]explorerFields, error) {
 	params.Set("regle", a.Regle)
+	if a.Depuis != "" {
+		params.Set("depuis", a.Depuis)
+	}
 	summary["regle"] = a.Regle
 	summary["depuis"] = a.Depuis
 	gaps := map[string]*float64{}

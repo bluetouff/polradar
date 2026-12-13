@@ -1,5 +1,138 @@
 import { test, expect } from '@playwright/test';
 
+const analyses = '/radar/analyses/#vue=';
+
+test('Un changement de liste, de vague ou de période conserve une comparaison partageable', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto(analyses + 'instituts&jours=0');
+  const left = page.locator('#ra-gauche'),
+    right = page.locator('#ra-droite');
+  const check = async () => {
+    await expect(page.locator('#ra-error')).toBeHidden();
+    await expect(page.locator('#ra-body table')).toContainText('B − A');
+    const filters = new URLSearchParams(new URL(page.url()).hash.slice(1));
+    for (const id of ['liste', 'gauche', 'droite']) {
+      expect(filters.get(id)).toBe(
+        await page.locator('#ra-' + id).inputValue(),
+      );
+    }
+    expect(await left.inputValue()).not.toBe(await right.inputValue());
+  };
+  await left.selectOption(await right.inputValue());
+  await check();
+  await page.locator('#ra-liste').selectOption({ index: 1 });
+  await check();
+  await page.locator('#ra-liste').selectOption({
+    index: (await page.locator('#ra-liste option').count()) - 1,
+  });
+  await page.locator('#ra-jours').selectOption('7');
+  await check();
+  await page.reload();
+  await check();
+  await page.goto(analyses + 'instituts&jours=0&gauche=inconnue');
+  await expect(page.locator('#ra-error')).toContainText(
+    'Sélection introuvable',
+  );
+  await expect(page.locator('#ra-body')).toBeEmpty();
+});
+
+test('Changer de duo ne conserve que les filtres encore possibles et les alertes ont une fenêtre valide', async ({
+  page,
+  request,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto(analyses + 'robustesse&jours=0');
+  const only = page.locator('#ra-only');
+  const [id] = await only.selectOption({ index: 2 });
+  const { rows } = await (await request.get('/api/radar/explorer.json')).json();
+  const tested = rows
+    .find((r: { id: string }) => r.id === id)
+    .results.map((s: { id: string }) => s.id);
+  const a = page.locator('#ra-a');
+  const absent = await a
+    .locator('option')
+    .evaluateAll(
+      (opts, ids) =>
+        opts
+          .map((o) => (o as HTMLOptionElement).value)
+          .find((value) => !ids.includes(value)),
+      tested,
+    );
+  expect(absent).toBeTruthy();
+  await a.selectOption(absent!);
+  await expect(only).toHaveValue('');
+  await expect(page.locator('#ra-error')).toBeHidden();
+  await page.reload();
+  await expect(a).toHaveValue(absent!);
+  await expect(page.locator('#ra-error')).toBeHidden();
+  await only.selectOption('repeated');
+  await a.selectOption('melenchon');
+  await expect(only).toHaveValue('repeated');
+  await page.goto(analyses + 'face&jours=0');
+  const link = page.locator('[data-ra=alertes]');
+  await expect(link).toHaveAttribute('href', /jours=30/);
+  await expect(
+    page.locator('#ra-body a[href*="vue=alertes"]').first(),
+  ).toHaveAttribute('href', /jours=30/);
+  await link.press('Enter');
+  await expect(page.locator('#ra-jours')).toHaveValue('30');
+  await expect(page.locator('.ra-lead')).toBeVisible();
+  await expect(page.locator('#ra-error')).toBeHidden();
+});
+
+test('Un filtre connu hors sélection conserve son sens et un identifiant inconnu bloque la lecture', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  const base = analyses + 'robustesse&jours=7&a=melenchon&b=lisnard';
+  const id = 'odoxa-2026-12-02-philippe-lisnard';
+  const filters = '&institut=Odoxa&enquete=odoxa-2026-12-02';
+  await page.goto(base + filters);
+  const before = page
+    .locator('.ra-halves table')
+    .first()
+    .locator('tr')
+    .last()
+    .locator('td')
+    .first();
+  const after = page
+    .locator('.ra-halves table')
+    .last()
+    .locator('tr')
+    .last()
+    .locator('td')
+    .first();
+  await expect(page.locator('#ra-institut')).toHaveValue('Odoxa');
+  await expect(page.locator('#ra-enquete')).toHaveValue('odoxa-2026-12-02');
+  await expect(page.locator('#ra-error')).toBeHidden();
+  await expect(page.locator('#ra-institut option:checked')).toContainText(
+    'hors sélection',
+  );
+  await expect(page.locator('#ra-enquete option:checked')).toContainText(
+    'hors sélection',
+  );
+  await expect(after).toHaveText(await before.innerText());
+  await page.goto(base + filters + '&only=' + id);
+  await expect(page.locator('#ra-only')).toHaveValue(id);
+  await expect(page.locator('#ra-error')).toBeHidden();
+  await expect(page.locator('#ra-only option:checked')).toContainText(
+    'hors sélection',
+  );
+  await expect(after).toHaveText('0');
+  await page.reload();
+  await expect(page.locator('#ra-only')).toHaveValue(id);
+  await expect(after).toHaveText('0');
+  for (const field of ['institut', 'enquete', 'only']) {
+    await page.goto(base + '&' + field + '=identifiant-inconnu');
+    await expect(page.locator('#ra-error')).toContainText(
+      'Sélection introuvable',
+    );
+    await expect(page.locator('#ra-body')).toBeEmpty();
+  }
+});
+
 test('Radar mobile, ouvrir une analyse et corriger ses paramètres au clavier', async ({
   page,
 }) => {

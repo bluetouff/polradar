@@ -245,7 +245,7 @@ async function start() {
       );
     return JSON.stringify(stamp);
   }
-  function showLead(current, events) {
+  function showLead(current, events, depuis) {
     const { a, b, arret, debut, minimum, groupes } = current;
     const convergent = groupes.filter((g) => g.etat === 'convergence');
     const enough = groupes.filter((g) => g.total >= minimum);
@@ -395,6 +395,7 @@ async function start() {
             JSON.stringify({
               sourceCommit: doc.sourceCommit,
               actuel: current,
+              ...(depuis ? { depuis } : {}),
               historique: events.map((e) => ({
                 date: e.date,
                 preuves: e.rows.map((id) => rows.get(id)),
@@ -471,7 +472,7 @@ async function start() {
   const notify = (message) => {
     $('status').textContent = message;
   };
-  function render(focus) {
+  function render(focus, edited = false) {
     const q = new URLSearchParams(location.hash.slice(1, 2048));
     const view =
       nav.find((a) => a.dataset.ra === q.get('vue'))?.dataset.ra ?? 'face';
@@ -480,7 +481,7 @@ async function start() {
     const go = (params, id) => {
       const hash = '#' + new URLSearchParams({ ...state, ...params });
       history.replaceState(null, '', hash);
-      render(id);
+      render(id, true);
     };
     controls.replaceChildren();
     body.replaceChildren();
@@ -502,13 +503,24 @@ async function start() {
       for (const [k, text] of choices)
         node.add(new Option(text, k, false, k === value));
       state[id] = String(value);
-      if (q.has(id) && q.get(id) && q.get(id) !== state[id]) invalid = true;
+      // Only a local change can invalidate a previously valid dependent
+      // choice. A stale incoming link must never display a substitute.
+      if (q.get(id) && q.get(id) !== state[id]) {
+        const dependent =
+          (view === 'instituts' &&
+            ['liste', 'gauche', 'droite'].includes(id)) ||
+          (view === 'robustesse' &&
+            ['institut', 'enquete', 'only'].includes(id));
+        if (!edited || !dependent) invalid = true;
+      }
       node.addEventListener('change', () =>
         go(
           {
             [id]: node.value,
             ...(id === 'a' && node.value === state.b ? { b: state.a } : {}),
-            ...(id === 'jours' ? { only: '', enquete: '', institut: '' } : {}),
+            ...(en && id === 'jours'
+              ? { only: '', enquete: '', institut: '' }
+              : {}),
           },
           id,
         ),
@@ -557,15 +569,20 @@ async function start() {
         )
       : null;
     const pairParams = pair ? { a, b, jours: days } : {};
+    const pairLink = (id) =>
+      link(
+        id,
+        !en && id === 'alertes' && pair && !days
+          ? { ...pairParams, jours: 30 }
+          : pairParams,
+      );
     for (const item of nav) {
       if (item.dataset.ra === view) item.setAttribute('aria-current', 'page');
       else item.removeAttribute('aria-current');
-      item.href = link(
-        item.dataset.ra,
+      item.href =
         works.includes(item.dataset.ra) || item.dataset.ra === 'alertes'
-          ? pairParams
-          : {},
-      );
+          ? pairLink(item.dataset.ra)
+          : link(item.dataset.ra);
     }
     function list(items, make, count = 8, target = body) {
       if (!items.length) {
@@ -665,48 +682,68 @@ async function start() {
         );
       };
       if (view === 'robustesse') {
-        const all = [['', t('Aucun', 'None')]];
-        const institute = select(
+        // The MCP can link to a known poll outside the current window.
+        // Keep its identity without adding its observations to the sample.
+        const filter = (id, label, choices, known) => {
+          const value = q.get(id);
+          if (!en && value && !choices.some(([key]) => key === value)) {
+            const name = known(value);
+            if (name) choices.push([value, name + ' · hors sélection']);
+          }
+          return select(id, label, choices);
+        };
+        const institute = filter(
           'institut',
           t('Écarter un institut', 'Exclude a pollster'),
           [
-            ...all,
+            ['', t('Aucun', 'None')],
             ...unique(initial.items.map((x) => x.row.institute))
               .sort()
               .map((v) => [v, v]),
           ],
+          (value) => data.rows.find((r) => r.institute === value)?.institute,
         );
-        const survey = select(
+        const survey = filter(
           'enquete',
           t('Écarter une enquête', 'Exclude a poll'),
           [
             ['', t('Aucune', 'None')],
             ...initial.surveys.map((s) => [s.id, poll(s.tests[0].row)]),
           ],
+          (value) => (byStudy.has(value) ? poll(byStudy.get(value)[0]) : null),
         );
         const requested = rows.get(q.get('only'));
-        if (requested) {
-          const ref = initial.items.find(
-            (x) => roster(x.row) === roster(requested),
-          );
-          if (ref) q.set('only', ref.row.id);
-        }
-        const only = select('only', t('Listes conservées', 'Lists kept'), [
-          ['', t('Toutes', 'All')],
+        const ref =
+          requested &&
+          initial.items.find((x) => roster(x.row) === roster(requested));
+        if (ref && (en || initial.items.some((x) => x.row === requested)))
+          q.set('only', ref.row.id);
+        const only = filter(
+          'only',
+          t('Listes conservées', 'Lists kept'),
           [
-            'repeated',
-            t('Répétées dans plusieurs enquêtes', 'Repeated across polls'),
+            ['', t('Toutes', 'All')],
+            [
+              'repeated',
+              t('Répétées dans plusieurs enquêtes', 'Repeated across polls'),
+            ],
+            ...[...groups(initial.items, (x) => roster(x.row)).values()].map(
+              ([{ row }]) => [row.id, title(row)],
+            ),
           ],
-          ...[...groups(initial.items, (x) => roster(x.row)).values()].map(
-            ([{ row }]) => [row.id, title(row)],
-          ),
-        ]);
+          () =>
+            requested?.round === 'premier' &&
+            scoreOf(requested, a) &&
+            scoreOf(requested, b)
+              ? title(requested)
+              : null,
+        );
         stats = pairStats(
           restricted(first, {
             institute,
             survey,
             repeated: only === 'repeated',
-            only: only === 'repeated' ? '' : only,
+            only: only === 'repeated' ? '' : (ref?.row.id ?? only),
           }),
           a,
           b,
@@ -754,7 +791,7 @@ async function start() {
             .map((id) =>
               anchor(
                 nav.find((x) => x.dataset.ra === id).textContent,
-                link(id, pairParams),
+                pairLink(id),
               ),
             ),
         ),
@@ -913,6 +950,12 @@ async function start() {
     }
     if (view === 'instituts') {
       const sets = instituteGroups(first);
+      if (
+        !sets.length &&
+        !edited &&
+        ['liste', 'gauche', 'droite'].some((id) => q.get(id))
+      )
+        invalid = true;
       body.append(
         p(
           sets.length +
@@ -1744,9 +1787,10 @@ async function start() {
         const wrap = el('label', 'Publications au', 'rs-pick');
         wrap.append(dateField);
         controls.append(wrap);
-        dateField.addEventListener('change', () =>
-          go({ date: dateField.value }, 'date'),
-        );
+        dateField.addEventListener('change', () => {
+          if (state.depuis > dateField.value) delete state.depuis;
+          go({ date: dateField.value }, 'date');
+        });
         if (!dateField.value || !dateField.validity.valid) {
           body.append(
             p(
@@ -1767,11 +1811,22 @@ async function start() {
         lead ? methods : undefined,
       );
       const { status, actuel } = history;
-      const events = lead
-        ? leadTimeline(history.events, rows).filter(
-            (e) => e.date >= (q.get('depuis') || ''),
-          )
-        : history.events;
+      const depuis = en ? '' : q.get('depuis') || '';
+      if (depuis) {
+        const day = new Date(depuis + 'T00:00:00Z');
+        if (
+          !/^\d{4}-\d{2}-\d{2}$/.test(depuis) ||
+          !Number.isFinite(day.getTime()) ||
+          day.toISOString().slice(0, 10) !== depuis ||
+          depuis > arret
+        )
+          invalid = true;
+        else state.depuis = depuis;
+      }
+      // La borne du lien MCP filtre les événements, jamais les vagues du calcul.
+      const events = (
+        en ? history.events : leadTimeline(history.events, rows)
+      ).filter((e) => e.date >= depuis);
       const replay = arret !== doc.asOf;
       const selected = saved.find((r) => ruleURL(r.rule) === ruleURL(rule));
       const message = el('p');
@@ -1799,7 +1854,7 @@ async function start() {
         render('regle');
       }
       const stamp = alertStamp(history);
-      if (actuel) showLead(actuel, events);
+      if (actuel) showLead(actuel, events, depuis);
       const without = saved.filter((r) => r !== selected);
       body.append(
         ...(lead
@@ -1881,6 +1936,16 @@ async function start() {
                 ),
         ),
       );
+      if (state.depuis) {
+        const full = { ...state };
+        delete full.depuis;
+        body.append(
+          links(
+            el('span', 'Depuis le ' + date(state.depuis) + ' inclus'),
+            anchor('Voir tout l’historique', link('alertes', full)),
+          ),
+        );
+      }
       list(
         events,
         (e) => box('ra-item', el('strong', date(e.date)), proof(e.rows)),
@@ -1888,6 +1953,11 @@ async function start() {
       );
     }
     if (!en) {
+      if (edited && !invalid && ['instituts', 'robustesse'].includes(view)) {
+        const resolved = '#' + new URLSearchParams(state);
+        if (resolved !== location.hash)
+          history.replaceState(null, '', resolved);
+      }
       $('error').hidden = !invalid;
       if (invalid) {
         $('error').textContent =

@@ -3,6 +3,7 @@ package main
 import (
 	"encoding/json"
 	"net/url"
+	"reflect"
 	"testing"
 	"time"
 )
@@ -15,6 +16,8 @@ func TestAnalysisBounds(t *testing.T) {
 		{Vue: "lecture", Enquete: "missing"}, {Vue: "instituts", Institut: "X"}, {Vue: "origine", Scores: []string{"a=12", "a=12"}},
 		{Vue: "origine", Scores: []string{"a=102"}}, {Vue: "origine", Scores: []string{"<2"}}, {Vue: "origine", Scores: []string{"unknown=1"}},
 		{Vue: "questions", Jours: new(int)}, {Vue: "alertes", Regle: "gap", Seuil: -1}, {Vue: "alertes", Regle: "gap", Depuis: "2026-12-12"}, {Vue: "alertes", Regle: "claim", Candidat: "b", Minimum: 2},
+		{Vue: "alertes", Regle: "lead", Candidat: "a", Adversaire: "b", Date: "2026-12-10", Depuis: "2026-12-11"},
+		{Vue: "alertes", Regle: "lead", Candidat: "a", Adversaire: "b", Depuis: "2026-11-31"},
 		{Vue: "alertes", Regle: "lead", Candidat: "a", Adversaire: "b", Minimum: 1}, {Vue: "solidite", Mesure: "bad"}, {Vue: "non"},
 	} {
 		a.Mode = "analyses"
@@ -57,6 +60,8 @@ func TestAnalysisReplay(t *testing.T) {
 	d.AsOf = "2026-12-02"
 	check("active", 1)
 	d.AsOf = "2026-12-10"
+	check("waiting", 1)
+	args.Depuis = "2026-12-02"
 	check("waiting", 1)
 	args.Depuis = "2026-12-03"
 	check("waiting", 0)
@@ -142,6 +147,42 @@ func TestPublishedRadarAnalyses(t *testing.T) {
 		r := run("alertes", args)
 		if r["resume"].(map[string]any)["etat"] == nil {
 			t.Fatal("état absent")
+		}
+		if args["depuis"] == nil {
+			link, err := url.Parse(r["url"].(string))
+			if err != nil {
+				t.Fatal(err)
+			}
+			params, err := url.ParseQuery(link.Fragment)
+			if err != nil || params.Has("depuis") {
+				t.Fatal("filtre implicite")
+			}
+		}
+
+		// The link must reproduce the history, including when every event
+		// predates the filter. The current assessment stays unfiltered.
+		const since = "2026-12-01"
+		args["depuis"] = since
+		if args["regle"] == "lead" {
+			args["date"] = r["arret"]
+		}
+		filtered := run("alertes", args)
+		link, err := url.Parse(filtered["url"].(string))
+		if err != nil || link.RawQuery != "" {
+			t.Fatal("les filtres appartiennent au fragment")
+		}
+		params, err := url.ParseQuery(link.Fragment)
+		summary := filtered["resume"].(map[string]any)
+		if err != nil || params.Get("regle") != args["regle"] || params.Get("depuis") != since || summary["depuis"] != since {
+			t.Errorf("borne absente du lien pour %v", args["regle"])
+		}
+		for _, event := range filtered["resultats"].([]any) {
+			if event.(map[string]any)["date"].(string) < since {
+				t.Fatal("déclenchement antérieur à la borne")
+			}
+		}
+		if args["regle"] == "lead" && (params.Get("date") != args["date"] || !reflect.DeepEqual(summary["actuel"], r["resume"].(map[string]any)["actuel"])) {
+			t.Fatal("le filtre historique a modifié la convergence ou la date d’arrêt")
 		}
 	}
 }
