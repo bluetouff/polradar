@@ -699,23 +699,39 @@ async function download(format: string) {
     save(new Blob([html], { type: 'text/html;charset=utf-8' }), 'html', slug);
   }
   if (format === 'png') {
+    feedback('Préparation du PNG…');
     const bitmap = new Image();
     bitmap.src = image;
     await bitmap.decode();
+    if (current !== rendered) return;
     const canvas = document.createElement('canvas');
     canvas.width = bitmap.naturalWidth;
     canvas.height = bitmap.naturalHeight;
     const ctx = canvas.getContext('2d');
     if (!ctx) throw Error('Conversion PNG indisponible');
     ctx.drawImage(bitmap, 0, 0);
-    const png = await new Promise<Blob>((resolve, reject) =>
-      canvas.toBlob(
-        (blob) => (blob ? resolve(blob) : reject(Error('PNG vide'))),
-        'image/png',
-      ),
-    );
+    // Deux exports rapides peuvent laisser l’encodage asynchrone en attente.
+    // Une seule promesse arbitre entre le rappel et le secours sur le même rendu.
+    const png = await new Promise<Blob | null>((resolve) => {
+      const timer = window.setTimeout(() => resolve(null), 750);
+      canvas.toBlob((blob) => {
+        window.clearTimeout(timer);
+        resolve(blob);
+      }, 'image/png');
+    });
     if (current !== rendered) return;
-    save(png, 'png', slug);
+    if (png?.size) {
+      save(png, 'png', slug);
+    } else {
+      const url = canvas.toDataURL('image/png');
+      const prefix = 'data:image/png;base64,';
+      if (!url.startsWith(prefix) || url.length === prefix.length)
+        throw Error('PNG vide');
+      const bytes = Uint8Array.from(atob(url.slice(prefix.length)), (c) =>
+        c.charCodeAt(0),
+      );
+      save(new Blob([bytes], { type: 'image/png' }), 'png', slug);
+    }
   }
   feedback('Fichier ' + format.toUpperCase() + ' prêt.');
 }

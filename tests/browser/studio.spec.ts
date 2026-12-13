@@ -235,6 +235,59 @@ test('le Studio distingue le code autonome, la série dynamique et l’archive c
   await expect(page.locator('#conservation')).toContainText('128 SVG');
 });
 
+test('un export PNG reste disponible après le SVG si la conversion tarde', async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    const encode = HTMLCanvasElement.prototype.toBlob;
+    HTMLCanvasElement.prototype.toBlob = function (callback, ...args) {
+      document.addEventListener(
+        'reprendre-conversion',
+        () => encode.call(this, callback, ...args),
+        { once: true },
+      );
+    };
+  });
+  const files: string[] = [];
+  page.on('download', (file) => files.push(file.suggestedFilename()));
+  await page.goto('/studio/#scrutins-an16-1240');
+  await ready(page);
+  const take = async (format: string) => {
+    const pending = page.waitForEvent('download', { timeout: 5000 });
+    await page
+      .getByRole('button', { name: format, exact: true })
+      .press('Enter');
+    return pending;
+  };
+  const svg = await take('SVG');
+  const png = await take('PNG');
+  expect(png.suggestedFilename()).toBe(
+    svg.suggestedFilename().replace(/\.svg$/, '.png'),
+  );
+  const dimensions = await page
+    .locator('#studio-img')
+    .evaluate((node: HTMLImageElement) => [
+      node.naturalWidth,
+      node.naturalHeight,
+    ]);
+  const bytes = await readFile(await png.path());
+  const meta = await sharp(bytes).metadata();
+  expect([meta.format, meta.width, meta.height]).toEqual([
+    'png',
+    ...dimensions,
+  ]);
+  await page.evaluate(() =>
+    document.dispatchEvent(new Event('reprendre-conversion')),
+  );
+  await take('CSV');
+  await expect(page.locator('#studio-status')).toHaveText('Fichier CSV prêt.');
+  expect(files.map((file) => file.split('.').at(-1))).toEqual([
+    'svg',
+    'png',
+    'csv',
+  ]);
+});
+
 test('les éditions du Studio gardent leurs chiffres, leurs sources et leurs dimensions', async ({
   page,
   context,

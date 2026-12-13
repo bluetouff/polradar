@@ -593,10 +593,8 @@ export function documentaryAnswer() {
         'Lire les repères et les conditions',
         indicator.url,
       );
-      for (const value of [indicator.vigilance, indicator.revueAFaire]) {
-        if (text(value))
-          column.append(el('p', text(value), 'documentary-note'));
-      }
+      const limits = text(indicator.limites);
+      if (limits) column.append(el('p', limits, 'documentary-note'));
       if (details) column.append(details);
       conditions.append(column);
     }
