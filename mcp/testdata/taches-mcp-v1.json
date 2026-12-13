@@ -1,0 +1,1408 @@
+{
+  "version": 1,
+  "arret": "2026-12-12",
+  "questions": [
+    {
+      "id": "plafond",
+      "question": "À quel âge le plafond d’indemnisation proposé par Édouard Philippe cesse-t-il de s’appliquer et combien dure-t-il ?",
+      "difficulte": "simple",
+      "methode": "corpus-v1",
+      "synthetique": false,
+      "appels": [
+        {
+          "outil": "polradar_measure",
+          "arguments": {
+            "id": "philippe-travail-chomage-douze-mois"
+          },
+          "attendus": {
+            "/id": "philippe-travail-chomage-douze-mois",
+            "/revision": 1,
+            "/auteur": "Édouard Philippe",
+            "/candidatureAssociee": "philippe",
+            "/statut": "campagne",
+            "/description": "Plafonner la durée d’indemnisation des moins de 50 ans ; les plus de 50 ans sont exclus de ce plafonnement annoncé.",
+            "/titre": "Limiter l’indemnisation chômage à 12 mois avant 50 ans",
+            "/verifieLe": "2026-11-17",
+            "/chiffres/0/value": 12,
+            "/chiffres/0/unit": "mois",
+            "/chiffres/0/sourceId": "philippe-travail",
+            "/sources/0/url": "https://www.edouardphilippe.fr/programme/travail",
+            "/sources/0/passage": "Réponse sur la durée des allocations chômage"
+          },
+          "vide": false,
+          "erreur": ""
+        }
+      ]
+    },
+    {
+      "id": "deficit",
+      "question": "Quel seuil de déficit public vise Édouard Philippe, à quel horizon et dans quelle unité ?",
+      "difficulte": "simple",
+      "methode": "corpus-v1",
+      "synthetique": false,
+      "appels": [
+        {
+          "outil": "polradar_measure",
+          "arguments": {
+            "id": "philippe-fiscalite-1"
+          },
+          "attendus": {
+            "/id": "philippe-fiscalite-1",
+            "/revision": 5,
+            "/auteur": "Édouard Philippe",
+            "/candidatureAssociee": "philippe",
+            "/statut": "campagne",
+            "/description": "Ramener le déficit public sous 2,5 % de la richesse nationale à la fin du quinquennat.",
+            "/titre": "Déficit inférieur à 2,5 % en fin de quinquennat",
+            "/verifieLe": "2026-12-01",
+            "/chiffres/0/value": 2.5,
+            "/chiffres/0/unit": "% du PIB",
+            "/chiffres/0/sourceId": "philippe-budget",
+            "/sources/0/url": "https://www.edouardphilippe.fr/programme/comptes-publics#:~:text=le%20d%C3%A9ficit%20sous%202%2C5%C2%A0%25%20de%20la%20richesse%20nationale%20%C3%A0%20la%20fin%20du%20quinquennat",
+            "/sources/0/passage": "Propositions phares, deuxième point, et première réponse sur la réduction de la dette"
+          },
+          "vide": false,
+          "erreur": ""
+        }
+      ]
+    },
+    {
+      "id": "enseignants",
+      "question": "Quelle hausse moyenne du salaire des enseignants figure dans la fiche d’Édouard Philippe ?",
+      "difficulte": "simple",
+      "methode": "corpus-v1",
+      "synthetique": false,
+      "appels": [
+        {
+          "outil": "polradar_measure",
+          "arguments": {
+            "id": "philippe-education-remuneration"
+          },
+          "attendus": {
+            "/id": "philippe-education-remuneration",
+            "/revision": 2,
+            "/auteur": "Édouard Philippe",
+            "/candidatureAssociee": "philippe",
+            "/statut": "campagne",
+            "/description": "Édouard Philippe vise une rémunération des enseignants au moins égale à la moyenne européenne, en particulier en milieu de carrière.",
+            "/titre": "Augmenter de 20 % le salaire moyen des enseignants",
+            "/verifieLe": "2026-11-25",
+            "/chiffres/0/value": 20,
+            "/chiffres/0/unit": "%",
+            "/chiffres/0/sourceId": "philippe-ecole",
+            "/sources/0/url": "https://www.edouardphilippe.fr/programme/ecole",
+            "/sources/0/passage": "Réponse sur le salaire des professeurs"
+          },
+          "vide": false,
+          "erreur": ""
+        }
+      ]
+    },
+    {
+      "id": "carence",
+      "question": "Quelle carence prévoit Édouard Philippe pour les arrêts maladie ?",
+      "difficulte": "simple",
+      "methode": "corpus-v1",
+      "synthetique": false,
+      "appels": [
+        {
+          "outil": "polradar_measure",
+          "arguments": {
+            "id": "philippe-travail-carence"
+          },
+          "attendus": {
+            "/id": "philippe-travail-carence",
+            "/revision": 1,
+            "/auteur": "Édouard Philippe",
+            "/candidatureAssociee": "philippe",
+            "/statut": "campagne",
+            "/description": "Appliquer un délai de carence identique de trois jours pour les arrêts maladie.",
+            "/titre": "Trois jours de carence dans le public et le privé",
+            "/verifieLe": "2026-11-17",
+            "/chiffres/0/value": 3,
+            "/chiffres/0/unit": "jours",
+            "/chiffres/0/sourceId": "philippe-travail",
+            "/sources/0/url": "https://www.edouardphilippe.fr/programme/travail",
+            "/sources/0/passage": "Réponse sur les jours d’arrêt maladie"
+          },
+          "vide": false,
+          "erreur": ""
+        }
+      ]
+    },
+    {
+      "id": "droits",
+      "question": "Quel âge ouvre les droits au départ pour Bruno Retailleau, et quelle décote s’applique avant 65 ans ?",
+      "difficulte": "simple",
+      "methode": "corpus-v1",
+      "synthetique": false,
+      "appels": [
+        {
+          "outil": "polradar_measure",
+          "arguments": {
+            "id": "retailleau-retraites-1"
+          },
+          "attendus": {
+            "/id": "retailleau-retraites-1",
+            "/revision": 5,
+            "/auteur": "Bruno Retailleau",
+            "/candidatureAssociee": "retailleau",
+            "/statut": "campagne",
+            "/description": "Bruno Retailleau ouvre le départ à 63 ans et fixe l’annulation de la décote à 65 ans. Le programme écrit prévoit une décote d’environ 7 % par année avant 65 ans, soit environ 14 % à 63 ans et 7 % à 64 ans. Il maintient la proratisation selon la durée cotisée. Dans l’entretien sur LCI, le candidat associe oralement un chiffre de 7 % au départ dès 63 ans, sans préciser qu’il s’agit d’un taux annuel.",
+            "/titre": "Ouverture des droits à 63 ans, taux plein à 65 ans",
+            "/verifieLe": "2026-12-02",
+            "/chiffres/0/value": 63,
+            "/chiffres/0/unit": "ans",
+            "/chiffres/0/sourceId": "retailleau-programme-mesure-108",
+            "/chiffres/0/condition": "Départ possible avec décote d’environ 7 % par année d’anticipation avant 65 ans. Environ 14 % à 63 ans selon le programme écrit.",
+            "/sources/0/url": "https://www.avecretailleau.fr/projet/mesure/d",
+            "/sources/0/passage": "Mesure 108, « L’engagement » et « Le financement » : règle de calcul, barème de départ, plafonds de transition et annonce pour 2032."
+          },
+          "vide": false,
+          "erreur": ""
+        }
+      ]
+    },
+    {
+      "id": "annuites",
+      "question": "Pour quels assurés Jean-Luc Mélenchon propose-t-il 60 ans et après quelle durée de cotisation ?",
+      "difficulte": "simple",
+      "methode": "corpus-v1",
+      "synthetique": false,
+      "appels": [
+        {
+          "outil": "polradar_measure",
+          "arguments": {
+            "id": "melenchon-retraites-1"
+          },
+          "attendus": {
+            "/id": "melenchon-retraites-1",
+            "/revision": 2,
+            "/auteur": "Jean-Luc Mélenchon",
+            "/candidatureAssociee": "melenchon",
+            "/statut": "campagne",
+            "/description": "Abroger la réforme de 2023, puis rétablir un départ à taux plein à 60 ans avec 40 annuités.",
+            "/titre": "Retraite à 60 ans et 40 annuités",
+            "/verifieLe": "2026-11-17",
+            "/chiffres/0/value": 60,
+            "/chiffres/0/unit": "ans",
+            "/chiffres/0/sourceId": "lfi-social",
+            "/chiffres/1/value": 40,
+            "/chiffres/1/unit": "annuités",
+            "/beneficiaires": "Assurés concernés par les règles générales de retraite.",
+            "/sources/0/url": "https://melenchon2027.fr/programme/livre/mettre-en-securite-sociale/chapitre1",
+            "/sources/0/passage": "Section Garantir une retraite digne, mesure clé"
+          },
+          "vide": false,
+          "erreur": ""
+        }
+      ]
+    },
+    {
+      "id": "parti-police",
+      "question": "Qui signe la mesure de présence policière classée dans le dossier Lisnard et quel minimum fixe-t-elle ?",
+      "difficulte": "simple",
+      "methode": "corpus-v1",
+      "synthetique": false,
+      "appels": [
+        {
+          "outil": "polradar_measure",
+          "arguments": {
+            "id": "lisnard-securite-terrain"
+          },
+          "attendus": {
+            "/id": "lisnard-securite-terrain",
+            "/revision": 1,
+            "/auteur": "Nouvelle Énergie",
+            "/candidatureAssociee": "lisnard",
+            "/statut": "parti",
+            "/description": "Réduire les tâches administratives et donner aux préfets davantage de latitude sur les moyens locaux.",
+            "/titre": "Au moins 50 % de présence policière sur le terrain",
+            "/verifieLe": "2026-11-17",
+            "/chiffres/0/value": 50,
+            "/chiffres/0/unit": "%",
+            "/chiffres/0/sourceId": "lisnard-securite",
+            "/sources/0/url": "https://www.unenouvelleenergie.fr/notre-programme/securite/",
+            "/sources/0/passage": "Partie 1 : organisation de la sécurité publique"
+          },
+          "vide": false,
+          "erreur": ""
+        }
+      ]
+    },
+    {
+      "id": "parti-etudes",
+      "question": "Quel document de parti prévoit un exercice supervisé en médecine et à partir de quelle année ?",
+      "difficulte": "simple",
+      "methode": "corpus-v1",
+      "synthetique": false,
+      "appels": [
+        {
+          "outil": "polradar_measure",
+          "arguments": {
+            "id": "lisnard-sante-exercice-supervise"
+          },
+          "attendus": {
+            "/id": "lisnard-sante-exercice-supervise",
+            "/revision": 2,
+            "/auteur": "Nouvelle Énergie",
+            "/candidatureAssociee": "lisnard",
+            "/statut": "parti",
+            "/description": "Autoriser l’exercice supervisé des étudiants en médecine et élargir les lieux de stage publics et privés.",
+            "/titre": "Exercer sous supervision dès la cinquième année",
+            "/verifieLe": "2026-11-24",
+            "/chiffres/0/value": 5,
+            "/chiffres/0/unit": "années",
+            "/chiffres/0/sourceId": "lisnard-health",
+            "/sources/0/url": "https://www.unenouvelleenergie.fr/notre-programme/sante/",
+            "/sources/0/passage": "Partie 3 : formation des soignants"
+          },
+          "vide": false,
+          "erreur": ""
+        }
+      ]
+    },
+    {
+      "id": "retrait-bouamrane",
+      "question": "À quelle date la candidature du porteur de la mesure de rénovation pour les familles modestes a-t-elle été retirée ?",
+      "difficulte": "simple",
+      "methode": "corpus-v1",
+      "synthetique": false,
+      "appels": [
+        {
+          "outil": "polradar_measure",
+          "arguments": {
+            "id": "bouamrane-renovation-familles-modestes"
+          },
+          "attendus": {
+            "/id": "bouamrane-renovation-familles-modestes",
+            "/revision": 1,
+            "/auteur": "Karim Bouamrane",
+            "/candidatureAssociee": "bouamrane",
+            "/statut": "orientation",
+            "/description": "Karim Bouamrane inscrit la rénovation des logements des familles modestes parmi les priorités de la transition écologique.",
+            "/titre": "Rénover les logements des familles modestes",
+            "/verifieLe": "2026-11-24",
+            "/statutCandidatureActuel": "Candidature retirée",
+            "/dateRetrait": "2026-12-03",
+            "/sourceStatut": "https://www.youtube.com/watch?v=r5lXtDVGAIg",
+            "/sources/0/url": "https://www.karimbouamrane2027.org/manifeste",
+            "/sources/0/passage": "Chapitre sur une France humaine, paragraphe sur la transition écologique."
+          },
+          "vide": false,
+          "erreur": ""
+        }
+      ]
+    },
+    {
+      "id": "retrait-ruffin",
+      "question": "Le dossier Ruffin contient une proposition de RIC. Quel est le statut actuel de la candidature et depuis quand ?",
+      "difficulte": "simple",
+      "methode": "corpus-v1",
+      "synthetique": false,
+      "appels": [
+        {
+          "outil": "polradar_measure",
+          "arguments": {
+            "id": "ruffin-institutions-1"
+          },
+          "attendus": {
+            "/id": "ruffin-institutions-1",
+            "/revision": 1,
+            "/auteur": "François Ruffin",
+            "/candidatureAssociee": "ruffin",
+            "/statut": "campagne",
+            "/description": "Instaurer un RIC et des États généraux disposant d’un pouvoir de décision.",
+            "/titre": "Instaurer un RIC et des États généraux disposant d’un pouvoir de décision",
+            "/verifieLe": "2026-11-16",
+            "/statutCandidatureActuel": "Candidature retirée",
+            "/dateRetrait": "2026-11-21",
+            "/sourceStatut": "https://fr.linkedin.com/posts/francois-ruffin_face-au-risque-du-pire-je-retire-ma-candidature-activity-7529952041381593088-fS9_",
+            "/sources/0/url": "https://nouspresident.fr/",
+            "/sources/0/passage": "Dossier initial : Faire décider les citoyens"
+          },
+          "vide": false,
+          "erreur": ""
+        }
+      ]
+    },
+    {
+      "id": "archive",
+      "question": "Quelle formulation figurait sur la première version de la fiche retraite de Bruno Retailleau et quelle pièce la justifiait ?",
+      "difficulte": "simple",
+      "methode": "corpus-v1",
+      "synthetique": false,
+      "appels": [
+        {
+          "outil": "polradar_measure",
+          "arguments": {
+            "id": "retailleau-retraites-1",
+            "version": 1
+          },
+          "attendus": {
+            "/id": "retailleau-retraites-1",
+            "/revision": 1,
+            "/auteur": "Bruno Retailleau",
+            "/candidatureAssociee": "retailleau",
+            "/statut": "campagne",
+            "/description": "Distinguer l’âge d’ouverture des droits et celui du taux plein garanti.",
+            "/titre": "Distinguer l’âge d’ouverture des droits et celui du taux plein garanti",
+            "/verifieLe": "2026-11-16",
+            "/versionDemandee": "retailleau-retraites-1-v1",
+            "/url": "https://polradar.fr/mesures/retailleau-retraites-1/#version-1",
+            "/sources/0/url": "https://www.avecretailleau.fr/projet/theme/retraites",
+            "/sources/0/passage": "Dossier initial : Départ dès 63 ans, taux plein à 65"
+          },
+          "vide": false,
+          "erreur": ""
+        }
+      ]
+    },
+    {
+      "id": "absence",
+      "question": "Sur le salaire minimum, une hausse chiffrée figure-t-elle pour Attal comme pour Mélenchon ?",
+      "difficulte": "croisement",
+      "methode": "corpus-v1",
+      "synthetique": false,
+      "appels": [
+        {
+          "outil": "polradar_comparer",
+          "arguments": {
+            "question": "travail-salaire-minimum",
+            "candidates": ["attal", "melenchon"]
+          },
+          "attendus": {
+            "/question/id": "travail-salaire-minimum",
+            "/question/url": "https://polradar.fr/questions/travail-salaire-minimum/",
+            "/resultats/0/candidate": "attal",
+            "/resultats/0/reponse/status": "non-documente",
+            "/resultats/0/reponse/positions": [],
+            "/resultats/1/candidate": "melenchon",
+            "/resultats/1/reponse/status": "mesure",
+            "/resultats/1/reponse/positions/0/author": "Jean-Luc Mélenchon",
+            "/resultats/1/reponse/positions/0/versionId": "melenchon-travail-1-v2",
+            "/resultats/1/reponse/positions/0/scope": "campagne",
+            "/resultats/1/reponse/positions/0/title": "SMIC mensuel à 1 700 € net",
+            "/resultats/1/reponse/positions/0/sources/0/url": "https://melenchon2027.fr/programme/livre/une-economie-au-service-des-besoins/chapitre2"
+          },
+          "vide": false,
+          "erreur": ""
+        }
+      ]
+    },
+    {
+      "id": "portee",
+      "question": "Sur la durée du travail, distinguer la pièce de parti du dossier Le Pen et la proposition de campagne d’Attal.",
+      "difficulte": "croisement",
+      "methode": "corpus-v1",
+      "synthetique": false,
+      "appels": [
+        {
+          "outil": "polradar_comparer",
+          "arguments": {
+            "question": "travail-duree-travail",
+            "candidates": ["lepen", "attal"]
+          },
+          "attendus": {
+            "/question/id": "travail-duree-travail",
+            "/question/url": "https://polradar.fr/questions/travail-duree-travail/",
+            "/resultats/0/candidate": "lepen",
+            "/resultats/0/reponse/status": "parti",
+            "/resultats/0/reponse/positions/0/author": "Groupe Rassemblement national",
+            "/resultats/0/reponse/positions/0/versionId": "groupe-rn-france-entreprend-stabiliser-regime-heures-supplementaires-v1",
+            "/resultats/0/reponse/positions/0/scope": "parti",
+            "/resultats/0/reponse/positions/0/title": "Maintenir les règles d’allègement fiscal et social des heures supplémentaires",
+            "/resultats/0/reponse/positions/0/sources/0/url": "https://back.deputes-rn.fr/wp-content/uploads/2024/09/WEB-GRN-LIVRET-ENTREPRISE.pdf#page=22",
+            "/resultats/1/candidate": "attal",
+            "/resultats/1/reponse/status": "mesure",
+            "/resultats/1/reponse/positions/0/author": "Gabriel Attal",
+            "/resultats/1/reponse/positions/0/versionId": "attal-travail-quatre-jours-v1",
+            "/resultats/1/reponse/positions/0/scope": "campagne",
+            "/resultats/1/reponse/positions/0/title": "Favoriser la semaine en quatre jours",
+            "/resultats/1/reponse/positions/0/sources/0/url": "https://attalpresident.fr/programme/travail-salaires"
+          },
+          "vide": false,
+          "erreur": ""
+        }
+      ]
+    },
+    {
+      "id": "statuts",
+      "question": "Les réponses de Gabriel Attal et Marine Le Pen sur la protection des revenus des retraités ont-elles le même statut ?",
+      "difficulte": "croisement",
+      "methode": "corpus-v1",
+      "synthetique": false,
+      "appels": [
+        {
+          "outil": "polradar_comparer",
+          "arguments": {
+            "question": "retraites-protection-revenus",
+            "candidates": ["attal", "lepen"]
+          },
+          "attendus": {
+            "/question/id": "retraites-protection-revenus",
+            "/question/url": "https://polradar.fr/questions/retraites-protection-revenus/",
+            "/resultats/0/candidate": "attal",
+            "/resultats/0/reponse/status": "declaration",
+            "/resultats/0/reponse/positions/0/author": "Gabriel Attal",
+            "/resultats/0/reponse/positions/0/versionId": "attal-petites-retraites-inflation-v1",
+            "/resultats/0/reponse/positions/0/scope": "campagne",
+            "/resultats/0/reponse/positions/0/title": "Revaloriser les plus petites retraites au rythme de l’inflation",
+            "/resultats/0/reponse/positions/0/sources/0/url": "https://www.tf1info.fr/politique/elections/presidentielle/quelle-societe-pour-demain-precarite-logement-retraites-revoyez-les-temps-forts-du-debat-organise-par-lci-en-association-avec-les-restos-du-coeur-2471255.html",
+            "/resultats/1/candidate": "lepen",
+            "/resultats/1/reponse/status": "mesure",
+            "/resultats/1/reponse/positions/0/author": "Marine Le Pen",
+            "/resultats/1/reponse/positions/0/versionId": "lepen-retraites-indexation-cinq-ans-v2",
+            "/resultats/1/reponse/positions/0/scope": "campagne",
+            "/resultats/1/reponse/positions/0/title": "Indexer toutes les pensions pendant cinq ans",
+            "/resultats/1/reponse/positions/0/sources/0/url": "https://www.youtube.com/watch?v=zKjV6bmKSF8"
+          },
+          "vide": false,
+          "erreur": ""
+        }
+      ]
+    },
+    {
+      "id": "non-vote",
+      "question": "Quelle position individuelle pour Bruno Retailleau au scrutin senat-2026-259 du 2026-12-10 et quelle décision collective ?",
+      "difficulte": "simple",
+      "methode": "corpus-v1",
+      "synthetique": false,
+      "appels": [
+        {
+          "outil": "polradar_votes",
+          "arguments": {
+            "candidate": "retailleau",
+            "ballot": "senat-2026-259"
+          },
+          "attendus": {
+            "/resultats/0/date": "2026-12-10",
+            "/resultats/0/id": "senat-2026-259--retailleau",
+            "/resultats/0/ballotId": "senat-2026-259",
+            "/resultats/0/candidate": "retailleau",
+            "/resultats/0/title": "Proposition de résolution visant à garantir un accès continu à l’eau potable dans les territoires ultramarins",
+            "/resultats/0/decision": "rejete",
+            "/resultats/0/chamber": "senat",
+            "/resultats/0/position/choice": "non-votant",
+            "/resultats/0/source/url": "https://www.senat.fr/scrutin-public/2026/scr2026-259.html",
+            "/resultats/0/source/locator": "Résultat du scrutin et analyse par groupes politiques. Bruno Retailleau figure dans la liste « N’ont pas pris part au vote » du groupe Les Républicains."
+          },
+          "vide": false,
+          "erreur": ""
+        }
+      ]
+    },
+    {
+      "id": "motion-censure",
+      "question": "Quelle position individuelle pour François Ruffin au scrutin an17-10420 du 2026-12-11 et quelle décision collective ?",
+      "difficulte": "simple",
+      "methode": "corpus-v1",
+      "synthetique": false,
+      "appels": [
+        {
+          "outil": "polradar_votes",
+          "arguments": {
+            "candidate": "ruffin",
+            "ballot": "an17-10420"
+          },
+          "attendus": {
+            "/resultats/0/date": "2026-12-11",
+            "/resultats/0/id": "an17-10420--ruffin",
+            "/resultats/0/ballotId": "an17-10420",
+            "/resultats/0/candidate": "ruffin",
+            "/resultats/0/title": "Motion de censure déposée par Boris Vallaud et 59 députés après le 49.3 sur l’article liminaire et la première partie du PLFSS 2027",
+            "/resultats/0/decision": "rejete",
+            "/resultats/0/chamber": "assemblee",
+            "/resultats/0/position/choice": "pour",
+            "/resultats/0/source/url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10420",
+            "/resultats/0/source/locator": "Synthèse du vote et répartition nominative, rubrique « Pour » du groupe Écologiste et Social."
+          },
+          "vide": false,
+          "erreur": ""
+        }
+      ]
+    },
+    {
+      "id": "commission",
+      "question": "Quelle position individuelle pour Olivier Becht au scrutin an17-10382 du 2026-12-09 et quelle décision collective ?",
+      "difficulte": "simple",
+      "methode": "corpus-v1",
+      "synthetique": false,
+      "appels": [
+        {
+          "outil": "polradar_votes",
+          "arguments": {
+            "candidate": "becht",
+            "ballot": "an17-10382"
+          },
+          "attendus": {
+            "/resultats/0/date": "2026-12-09",
+            "/resultats/0/id": "an17-10382--becht",
+            "/resultats/0/ballotId": "an17-10382",
+            "/resultats/0/candidate": "becht",
+            "/resultats/0/title": "Ensemble du projet de loi relatif à la protection des enfants, texte de la commission mixte paritaire",
+            "/resultats/0/decision": "adopte",
+            "/resultats/0/chamber": "assemblee",
+            "/resultats/0/position/choice": "pour",
+            "/resultats/0/source/url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10382",
+            "/resultats/0/source/locator": "Synthèse du vote et répartition nominative. Marine Le Pen, Gabriel Attal et Olivier Becht figurent parmi les votes pour."
+          },
+          "vide": false,
+          "erreur": ""
+        }
+      ]
+    },
+    {
+      "id": "repere-manquant",
+      "question": "La fiche Attal de la grille de retraite chiffre-t-elle la durée cotisée ?",
+      "difficulte": "croisement",
+      "methode": "reperes-depart-retraite-v1",
+      "synthetique": false,
+      "appels": [
+        {
+          "outil": "polradar_donnees",
+          "arguments": {
+            "collection": "indicateurs-documentaires",
+            "id": "reperes-attal-retraites-1"
+          },
+          "attendus": {
+            "/publication/id": "reperes-attal-retraites-1",
+            "/publication/categories": {
+              "D": 2,
+              "M": 3,
+              "R": 0,
+              "C": 0,
+              "N": 0,
+              "U": 0
+            },
+            "/publication/method": {
+              "id": "reperes-depart-retraite",
+              "version": 1,
+              "url": "/methode/#reperes-documentaires"
+            },
+            "/publication/numerator": 2,
+            "/publication/denominator": 5,
+            "/publication/value": 40,
+            "/publication/dates/reviewedOn": "2026-12-09",
+            "/publication/repers/1/state": "M",
+            "/publication/repers/1/text": "Le texte retient la durée de cotisation sans fixer le nombre d’années ou de trimestres.",
+            "/publication/references/version": "attal-retraites-1-v2",
+            "/publication/repers/1/sources/0/version": "attal-retraites-1-v2",
+            "/publication/repers/1/sources/0/url": "https://attalpresident.fr/programme/mesures/retraite-duree-cotisation#:~:text=m%C3%A9canismes%20de%20d%C3%A9cote%20et%20de%20surcote",
+            "/publication/repers/1/sources/0/passage": "Un système universel · modalités de départ et montant de la pension."
+          },
+          "vide": false,
+          "erreur": ""
+        }
+      ]
+    },
+    {
+      "id": "repere-limite",
+      "question": "Combien de critères pour la retraite de Marine Le Pen, et quelle incertitude sur la décote ?",
+      "difficulte": "croisement",
+      "methode": "reperes-depart-retraite-v1",
+      "synthetique": false,
+      "appels": [
+        {
+          "outil": "polradar_donnees",
+          "arguments": {
+            "collection": "indicateurs-documentaires",
+            "id": "reperes-lepen-retraites-age-carriere"
+          },
+          "attendus": {
+            "/publication/id": "reperes-lepen-retraites-age-carriere",
+            "/publication/categories": {
+              "D": 5,
+              "M": 0,
+              "R": 0,
+              "C": 0,
+              "N": 0,
+              "U": 0
+            },
+            "/publication/method": {
+              "id": "reperes-depart-retraite",
+              "version": 1,
+              "url": "/methode/#reperes-documentaires"
+            },
+            "/publication/numerator": 5,
+            "/publication/denominator": 5,
+            "/publication/value": 100,
+            "/publication/dates/reviewedOn": "2026-12-09",
+            "/publication/repers/3/state": "D",
+            "/publication/repers/3/text": "Décote de 2,5 % par trimestre manquant, plafonnée à 50 %. L’articulation avec le taux plein automatique à 67 ans reste à préciser dans le document.",
+            "/publication/references/version": "lepen-retraites-age-carriere-v2",
+            "/publication/repers/3/sources/0/version": "lepen-fixer-un-plancher-de-160-trimestres-v2",
+            "/publication/repers/3/sources/0/url": "https://www.marinelepen.com/actualites/marine-le-pen-presente-sa-reforme-pour-reparer-le-systeme-de-retraites#:~:text=Il%20faudra%20au%20moins%20160%20trimestres%20pour%20liquider%20sa%20retraite",
+            "/publication/repers/3/sources/0/passage": "Volet sur la répartition, dernier point de la liste « Pendant la vie active », seuil de liquidation et décote"
+          },
+          "vide": false,
+          "erreur": ""
+        }
+      ]
+    },
+    {
+      "id": "date-inconnue",
+      "question": "La hausse de SMIC est-elle comptée comme évolution datable par le pilote ?",
+      "difficulte": "croisement",
+      "methode": "transitions-documentaires-v1",
+      "synthetique": false,
+      "appels": [
+        {
+          "outil": "polradar_donnees",
+          "arguments": {
+            "collection": "indicateurs-documentaires",
+            "id": "evolutions-revues-2022-2026"
+          },
+          "attendus": {
+            "/publication/id": "evolutions-revues-2022-2026",
+            "/publication/categories": {
+              "N": 4,
+              "Q": 2,
+              "K": 1,
+              "E": 1,
+              "datesIndeterminees": 2,
+              "aRelire": 1
+            },
+            "/publication/method": {
+              "id": "transitions-documentaires",
+              "version": 1,
+              "url": "/methode/#transitions-documentaires"
+            },
+            "/publication/numerator": null,
+            "/publication/denominator": null,
+            "/publication/value": 1,
+            "/publication/dates/reviewedOn": "2026-12-09",
+            "/publication/events/3/id": "melenchon-smic-2022-2027",
+            "/publication/events/3/author": "Jean-Luc Mélenchon",
+            "/publication/events/3/kind": "evolution",
+            "/publication/events/3/inWindow": "date-indeterminee",
+            "/publication/events/3/note": "La cible nominale passe de 1 400 à 1 700 euros nets par mois entre les deux éditions de campagne. La date de publication du second texte reste indéterminée.",
+            "/publication/events/3/before/source/url": "https://www.cnccep.fr/pdfs/Candidat-08-Jean-Luc-Melenchon-Declaration-accessible.pdf",
+            "/publication/events/3/after/source/url": "https://melenchon2027.fr/programme/livre/une-economie-au-service-des-besoins/chapitre2"
+          },
+          "vide": false,
+          "erreur": ""
+        }
+      ]
+    },
+    {
+      "id": "precision",
+      "question": "La seconde pièce de la trajectoire Philippe introduit-elle une évolution de fond ?",
+      "difficulte": "croisement",
+      "methode": "transitions-documentaires-v1",
+      "synthetique": false,
+      "appels": [
+        {
+          "outil": "polradar_donnees",
+          "arguments": {
+            "collection": "indicateurs-documentaires",
+            "id": "evolutions-revues-2022-2026"
+          },
+          "attendus": {
+            "/publication/id": "evolutions-revues-2022-2026",
+            "/publication/categories": {
+              "N": 4,
+              "Q": 2,
+              "K": 1,
+              "E": 1,
+              "datesIndeterminees": 2,
+              "aRelire": 1
+            },
+            "/publication/method": {
+              "id": "transitions-documentaires",
+              "version": 1,
+              "url": "/methode/#transitions-documentaires"
+            },
+            "/publication/numerator": null,
+            "/publication/denominator": null,
+            "/publication/value": 1,
+            "/publication/dates/reviewedOn": "2026-12-09",
+            "/publication/events/0/id": "philippe-age-cotisation-2026-11-18",
+            "/publication/events/0/author": "Édouard Philippe",
+            "/publication/events/0/kind": "precision",
+            "/publication/events/0/inWindow": "dans-fenetre",
+            "/publication/events/0/note": "Les deux publications indiquent 65 ans et 45 années de cotisation. La seconde précise un déploiement en moins de dix ans.",
+            "/publication/events/0/before/source/url": "https://www.edouardphilippe.fr/actualites/assises-de-l-afer-sauver-nos-retraites",
+            "/publication/events/0/after/source/url": "https://www.edouardphilippe.fr/programme/retraites"
+          },
+          "vide": false,
+          "erreur": ""
+        }
+      ]
+    },
+    {
+      "id": "legislatif",
+      "question": "Quelle est la portée exacte du changement sur l’aide médicale dans la cohorte relue ?",
+      "difficulte": "croisement",
+      "methode": "transitions-documentaires-v1",
+      "synthetique": false,
+      "appels": [
+        {
+          "outil": "polradar_donnees",
+          "arguments": {
+            "collection": "indicateurs-documentaires",
+            "id": "evolutions-revues-2022-2026"
+          },
+          "attendus": {
+            "/publication/id": "evolutions-revues-2022-2026",
+            "/publication/categories": {
+              "N": 4,
+              "Q": 2,
+              "K": 1,
+              "E": 1,
+              "datesIndeterminees": 2,
+              "aRelire": 1
+            },
+            "/publication/method": {
+              "id": "transitions-documentaires",
+              "version": 1,
+              "url": "/methode/#transitions-documentaires"
+            },
+            "/publication/numerator": null,
+            "/publication/denominator": null,
+            "/publication/value": 1,
+            "/publication/dates/reviewedOn": "2026-12-09",
+            "/publication/events/1/id": "aide-medicale-2026-10-16",
+            "/publication/events/1/author": "Députés du groupe Rassemblement national",
+            "/publication/events/1/kind": "evolution",
+            "/publication/events/1/inWindow": "dans-fenetre",
+            "/publication/events/1/note": "Le texte déposé en 2026 ajoute explicitement les soins liés à la maternité et à la prévention des maladies contagieuses. Les signataires et la procédure diffèrent. L’amendement a été rejeté en commission.",
+            "/publication/events/1/before/source/url": "https://www.assemblee-nationale.fr/dyn/16/textes/l16b1473_proposition-loi.pdf#page=6",
+            "/publication/events/1/after/source/url": "https://www.assemblee-nationale.fr/dyn/17/amendements/3210C/CION_FIN/CF681.pdf#page=2"
+          },
+          "vide": false,
+          "erreur": ""
+        }
+      ]
+    },
+    {
+      "id": "precision-auteur",
+      "question": "Que propose le RN sur les contrats de travail ?",
+      "difficulte": "abstention",
+      "methode": "corpus-v1",
+      "synthetique": false,
+      "appels": [
+        {
+          "outil": "polradar_answer",
+          "arguments": {
+            "question": "Que propose le RN sur les contrats de travail ?"
+          },
+          "attendus": {
+            "/etat": "ambigu",
+            "/motif": "auteur_collectif_a_preciser",
+            "/resultats": []
+          },
+          "vide": true,
+          "erreur": ""
+        }
+      ]
+    },
+    {
+      "id": "seule-liste",
+      "question": "Le 12 décembre, quelle liste Elabe de premier tour associe Mélenchon et Hollande ?",
+      "difficulte": "simple",
+      "methode": "radar-v2",
+      "synthetique": false,
+      "appels": [
+        {
+          "outil": "radar_find_scenarios",
+          "arguments": {
+            "date": "2026-12-12",
+            "depuis": "2026-12-12",
+            "institut": "Elabe",
+            "avec": ["melenchon", "hollande"]
+          },
+          "attendus": {
+            "/resultats/0/scenario/id": "elabe-2026-12-10-p13",
+            "/resultats/0/scenario/source": "https://elabe.fr/fichier-pdf/13479-20261212_elabe_bfmtv_la-tribune-dimanche_les-francais-et-lelection-presidentielle-2027/#page=13",
+            "/resultats/0/scenario/round": "premier",
+            "/resultats/0/scenario/end": "2026-12-11",
+            "/resultats/0/scenario/published": "2026-12-12",
+            "/resultats/0/scenario/institute": "Elabe",
+            "/proches": false,
+            "/total": 1,
+            "/resultats/0/scenario/results/4/value": 8,
+            "/resultats/0/scenario/results/4/id": "hollande"
+          },
+          "vide": false,
+          "erreur": ""
+        }
+      ]
+    },
+    {
+      "id": "liste-voisine",
+      "question": "Hollande et Attal sont-ils testés ensemble dans une liste Elabe publiée le 12 décembre ?",
+      "difficulte": "abstention",
+      "methode": "radar-v2",
+      "synthetique": false,
+      "appels": [
+        {
+          "outil": "radar_find_scenarios",
+          "arguments": {
+            "date": "2026-12-12",
+            "depuis": "2026-12-12",
+            "institut": "Elabe",
+            "avec": ["hollande", "attal"]
+          },
+          "attendus": {
+            "/resultats/0/scenario/id": "elabe-2026-12-10-p8",
+            "/resultats/0/scenario/source": "https://elabe.fr/fichier-pdf/13479-20261212_elabe_bfmtv_la-tribune-dimanche_les-francais-et-lelection-presidentielle-2027/#page=8",
+            "/resultats/0/scenario/round": "premier",
+            "/resultats/0/scenario/end": "2026-12-11",
+            "/resultats/0/scenario/published": "2026-12-12",
+            "/resultats/0/scenario/institute": "Elabe",
+            "/resultats/1/scenario/id": "elabe-2026-12-10-p13",
+            "/resultats/1/scenario/source": "https://elabe.fr/fichier-pdf/13479-20261212_elabe_bfmtv_la-tribune-dimanche_les-francais-et-lelection-presidentielle-2027/#page=13",
+            "/resultats/1/scenario/round": "premier",
+            "/resultats/1/scenario/end": "2026-12-11",
+            "/resultats/1/scenario/published": "2026-12-12",
+            "/resultats/1/scenario/institute": "Elabe",
+            "/proches": true,
+            "/total": 2,
+            "/resultats/0/manquants": ["hollande"],
+            "/resultats/1/manquants": ["attal"]
+          },
+          "vide": false,
+          "erreur": ""
+        }
+      ]
+    },
+    {
+      "id": "duel",
+      "question": "Quel est le score de Lisnard contre Le Pen au second tour chez Elabe publié le 12 décembre ?",
+      "difficulte": "simple",
+      "methode": "radar-v2",
+      "synthetique": false,
+      "appels": [
+        {
+          "outil": "radar_find_scenarios",
+          "arguments": {
+            "date": "2026-12-12",
+            "depuis": "2026-12-12",
+            "institut": "Elabe",
+            "tour": "second",
+            "avec": ["lisnard", "lepen"]
+          },
+          "attendus": {
+            "/resultats/0/scenario/id": "elabe-2026-12-10-p26",
+            "/resultats/0/scenario/source": "https://elabe.fr/fichier-pdf/13479-20261212_elabe_bfmtv_la-tribune-dimanche_les-francais-et-lelection-presidentielle-2027/#page=26",
+            "/resultats/0/scenario/round": "second",
+            "/resultats/0/scenario/end": "2026-12-11",
+            "/resultats/0/scenario/published": "2026-12-12",
+            "/resultats/0/scenario/institute": "Elabe",
+            "/proches": false,
+            "/total": 1,
+            "/resultats/0/scenario/results/0/value": 50.5,
+            "/resultats/0/scenario/results/0/id": "lisnard",
+            "/resultats/0/scenario/results/1/id": "lepen",
+            "/resultats/0/scenario/results/1/value": 49.5
+          },
+          "vide": false,
+          "erreur": ""
+        }
+      ]
+    },
+    {
+      "id": "substitution",
+      "question": "Chez Elabe, quel écart pour Lisnard quand Hollande remplace Glucksmann ?",
+      "difficulte": "croisement",
+      "methode": "radar-v2",
+      "synthetique": false,
+      "appels": [
+        {
+          "outil": "radar_compare",
+          "arguments": {
+            "paire": "paire-60e23493dcd9302f5888bb2d"
+          },
+          "attendus": {
+            "/resultats/0/a/id": "elabe-2026-12-10-p11",
+            "/resultats/0/a/source": "https://elabe.fr/fichier-pdf/13479-20261212_elabe_bfmtv_la-tribune-dimanche_les-francais-et-lelection-presidentielle-2027/#page=11",
+            "/resultats/0/a/round": "premier",
+            "/resultats/0/a/end": "2026-12-11",
+            "/resultats/0/a/published": "2026-12-12",
+            "/resultats/0/a/institute": "Elabe",
+            "/resultats/0/b/id": "elabe-2026-12-10-p13",
+            "/resultats/0/b/source": "https://elabe.fr/fichier-pdf/13479-20261212_elabe_bfmtv_la-tribune-dimanche_les-francais-et-lelection-presidentielle-2027/#page=13",
+            "/resultats/0/b/round": "premier",
+            "/resultats/0/b/end": "2026-12-11",
+            "/resultats/0/b/published": "2026-12-12",
+            "/resultats/0/b/institute": "Elabe",
+            "/resultats/0/paire/kind": "substitution",
+            "/resultats/0/paire/deltas/0/id": "lisnard",
+            "/resultats/0/paire/deltas/0/delta": 1.5,
+            "/resultats/0/paire/removed": ["glucksmann"],
+            "/resultats/0/paire/added": ["hollande"]
+          },
+          "vide": false,
+          "erreur": ""
+        }
+      ]
+    },
+    {
+      "id": "retrait-liste",
+      "question": "Chez Elabe, quel écart pour Lisnard lors du seul retrait de Philippe ?",
+      "difficulte": "croisement",
+      "methode": "radar-v2",
+      "synthetique": false,
+      "appels": [
+        {
+          "outil": "radar_compare",
+          "arguments": {
+            "paire": "paire-d2a1d325333233709e4c20ad"
+          },
+          "attendus": {
+            "/resultats/0/a/id": "elabe-2026-12-10-p11",
+            "/resultats/0/a/source": "https://elabe.fr/fichier-pdf/13479-20261212_elabe_bfmtv_la-tribune-dimanche_les-francais-et-lelection-presidentielle-2027/#page=11",
+            "/resultats/0/a/round": "premier",
+            "/resultats/0/a/end": "2026-12-11",
+            "/resultats/0/a/published": "2026-12-12",
+            "/resultats/0/a/institute": "Elabe",
+            "/resultats/0/b/id": "elabe-2026-12-10-p15",
+            "/resultats/0/b/source": "https://elabe.fr/fichier-pdf/13479-20261212_elabe_bfmtv_la-tribune-dimanche_les-francais-et-lelection-presidentielle-2027/#page=15",
+            "/resultats/0/b/round": "premier",
+            "/resultats/0/b/end": "2026-12-11",
+            "/resultats/0/b/published": "2026-12-12",
+            "/resultats/0/b/institute": "Elabe",
+            "/resultats/0/paire/kind": "retrait",
+            "/resultats/0/paire/deltas/0/id": "lisnard",
+            "/resultats/0/paire/deltas/0/delta": 3,
+            "/resultats/0/paire/removed": ["philippe"],
+            "/resultats/0/paire/added": []
+          },
+          "vide": false,
+          "erreur": ""
+        }
+      ]
+    },
+    {
+      "id": "sens-ecart",
+      "question": "Lors du retrait isolé de Lisnard, quel écart pour Philippe dans les listes Elabe du 12 décembre ?",
+      "difficulte": "simple",
+      "methode": "radar-v2",
+      "synthetique": false,
+      "appels": [
+        {
+          "outil": "radar_candidate_sensitivity",
+          "arguments": {
+            "date": "2026-12-12",
+            "depuis": "2026-12-12",
+            "institut": "Elabe",
+            "type": "retrait",
+            "retrait": "lisnard",
+            "candidat": "philippe"
+          },
+          "attendus": {
+            "/resultats/0/a/id": "elabe-2026-12-10-p11",
+            "/resultats/0/a/source": "https://elabe.fr/fichier-pdf/13479-20261212_elabe_bfmtv_la-tribune-dimanche_les-francais-et-lelection-presidentielle-2027/#page=11",
+            "/resultats/0/a/round": "premier",
+            "/resultats/0/a/end": "2026-12-11",
+            "/resultats/0/a/published": "2026-12-12",
+            "/resultats/0/a/institute": "Elabe",
+            "/resultats/0/b/id": "elabe-2026-12-10-p17",
+            "/resultats/0/b/source": "https://elabe.fr/fichier-pdf/13479-20261212_elabe_bfmtv_la-tribune-dimanche_les-francais-et-lelection-presidentielle-2027/#page=17",
+            "/resultats/0/b/round": "premier",
+            "/resultats/0/b/end": "2026-12-11",
+            "/resultats/0/b/published": "2026-12-12",
+            "/resultats/0/b/institute": "Elabe",
+            "/resultats/0/ecartPoints": 6,
+            "/total": 1
+          },
+          "vide": false,
+          "erreur": ""
+        }
+      ]
+    },
+    {
+      "id": "egalite",
+      "question": "La seconde place de Mélenchon est-elle certaine sur la page 15 OpinionWay du 10 décembre ?",
+      "difficulte": "abstention",
+      "methode": "radar-v2",
+      "synthetique": false,
+      "appels": [
+        {
+          "outil": "radar_qualification",
+          "arguments": {
+            "candidat": "melenchon",
+            "depuis": "2026-12-10",
+            "date": "2026-12-10",
+            "institut": "OpinionWay",
+            "limit": 1
+          },
+          "attendus": {
+            "/resultats/0/scenario/id": "opinionway-2026-12-10-10424-p15",
+            "/resultats/0/scenario/source": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10424-pres-presitrack-vague-5-opinionway-10-decembre.pdf#page=15",
+            "/resultats/0/scenario/round": "premier",
+            "/resultats/0/scenario/end": "2026-12-09",
+            "/resultats/0/scenario/published": "2026-12-10",
+            "/resultats/0/scenario/institute": "OpinionWay",
+            "/resultats/0/score": {
+              "id": "melenchon",
+              "value": 18,
+              "below": null,
+              "rank": 2,
+              "gap": 0,
+              "topTwo": null
+            },
+            "/resume/base": "publication"
+          },
+          "vide": false,
+          "erreur": ""
+        }
+      ]
+    },
+    {
+      "id": "censure",
+      "question": "Le score de Riner est-il publié exactement sur la page 15 OpinionWay du 10 décembre ?",
+      "difficulte": "abstention",
+      "methode": "radar-v2",
+      "synthetique": false,
+      "appels": [
+        {
+          "outil": "radar_qualification",
+          "arguments": {
+            "candidat": "riner",
+            "depuis": "2026-12-10",
+            "date": "2026-12-10",
+            "institut": "OpinionWay",
+            "limit": 1
+          },
+          "attendus": {
+            "/resultats/0/scenario/id": "opinionway-2026-12-10-10424-p15",
+            "/resultats/0/scenario/source": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10424-pres-presitrack-vague-5-opinionway-10-decembre.pdf#page=15",
+            "/resultats/0/scenario/round": "premier",
+            "/resultats/0/scenario/end": "2026-12-09",
+            "/resultats/0/scenario/published": "2026-12-10",
+            "/resultats/0/scenario/institute": "OpinionWay",
+            "/resultats/0/score": {
+              "id": "riner",
+              "value": null,
+              "below": 1,
+              "rank": null,
+              "gap": null,
+              "topTwo": null
+            },
+            "/resume/base": "publication"
+          },
+          "vide": false,
+          "erreur": ""
+        }
+      ]
+    },
+    {
+      "id": "terrain",
+      "question": "Combien de tests de Le Pen chez Elabe ont un terrain clos le 11 décembre et combien la placent dans les deux premiers ?",
+      "difficulte": "simple",
+      "methode": "radar-v2",
+      "synthetique": false,
+      "appels": [
+        {
+          "outil": "radar_qualification",
+          "arguments": {
+            "institut": "Elabe",
+            "candidat": "lepen",
+            "base": "terrain",
+            "date": "2026-12-11",
+            "depuis": "2026-12-11",
+            "limit": 1
+          },
+          "attendus": {
+            "/resultats/0/scenario/id": "elabe-2026-12-10-p8",
+            "/resultats/0/scenario/source": "https://elabe.fr/fichier-pdf/13479-20261212_elabe_bfmtv_la-tribune-dimanche_les-francais-et-lelection-presidentielle-2027/#page=8",
+            "/resultats/0/scenario/round": "premier",
+            "/resultats/0/scenario/end": "2026-12-11",
+            "/resultats/0/scenario/published": "2026-12-12",
+            "/resultats/0/scenario/institute": "Elabe",
+            "/total": 5,
+            "/resume/deuxPremiers": 5,
+            "/resume/base": "terrain",
+            "/resume/enquetesTestees": 1
+          },
+          "vide": false,
+          "erreur": ""
+        }
+      ]
+    },
+    {
+      "id": "avant-diffusion",
+      "question": "Trouve-t-on une publication Elabe le 11 décembre, date de fin du terrain de l’enquête ?",
+      "difficulte": "abstention",
+      "methode": "radar-v2",
+      "synthetique": false,
+      "appels": [
+        {
+          "outil": "radar_find_scenarios",
+          "arguments": {
+            "institut": "Elabe",
+            "date": "2026-12-11",
+            "depuis": "2026-12-11"
+          },
+          "attendus": {
+            "/total": 0,
+            "/resultats": [],
+            "/proches": false
+          },
+          "vide": true,
+          "erreur": ""
+        }
+      ]
+    },
+    {
+      "id": "origine",
+      "question": "Quelle page donne 32 % à Le Pen et 19,5 % à Lisnard au premier tour ?",
+      "difficulte": "simple",
+      "methode": "radar-v2",
+      "synthetique": false,
+      "appels": [
+        {
+          "outil": "radar_watch",
+          "arguments": {
+            "mode": "analyses",
+            "vue": "origine",
+            "tour": "premier",
+            "scores": ["lepen=32", "lisnard=19.5"],
+            "limit": 1
+          },
+          "attendus": {
+            "/resultats/0/liste/id": "elabe-2026-12-10-p13",
+            "/resultats/0/liste/source": "https://elabe.fr/fichier-pdf/13479-20261212_elabe_bfmtv_la-tribune-dimanche_les-francais-et-lelection-presidentielle-2027/#page=13",
+            "/resultats/0/liste/round": "premier",
+            "/resultats/0/liste/end": "2026-12-11",
+            "/resultats/0/liste/published": "2026-12-12",
+            "/resultats/0/liste/institute": "Elabe",
+            "/resultats/0/liste/results/0/value": 32,
+            "/resultats/0/liste/results/2/value": 19.5,
+            "/resultats/0/liste/results/2/id": "lisnard"
+          },
+          "vide": false,
+          "erreur": ""
+        }
+      ]
+    },
+    {
+      "id": "rejeu",
+      "question": "Quelles sont les deux premières listes enregistrées dans la reconstitution au 11 décembre, une à la fois ?",
+      "difficulte": "reprise",
+      "methode": "radar-v2",
+      "synthetique": false,
+      "appels": [
+        {
+          "outil": "radar_replay",
+          "arguments": {
+            "date": "2026-12-11",
+            "limit": 1
+          },
+          "attendus": {
+            "/resultats/0/scenario/id": "opinionway-2026-12-10-10424-p15",
+            "/resultats/0/scenario/source": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10424-pres-presitrack-vague-5-opinionway-10-decembre.pdf#page=15",
+            "/resultats/0/scenario/round": "premier",
+            "/resultats/0/scenario/end": "2026-12-09",
+            "/resultats/0/scenario/published": "2026-12-10",
+            "/resultats/0/scenario/institute": "OpinionWay",
+            "/suivant": 1,
+            "/offset": 0
+          },
+          "vide": false,
+          "erreur": ""
+        },
+        {
+          "outil": "radar_replay",
+          "arguments": {
+            "date": "2026-12-11",
+            "expectedRevision": "$revision",
+            "offset": "$suivant",
+            "limit": 1
+          },
+          "attendus": {
+            "/resultats/0/scenario/id": "opinionway-2026-12-10-10424-p14",
+            "/resultats/0/scenario/source": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10424-pres-presitrack-vague-5-opinionway-10-decembre.pdf#page=14",
+            "/resultats/0/scenario/round": "premier",
+            "/resultats/0/scenario/end": "2026-12-09",
+            "/resultats/0/scenario/published": "2026-12-10",
+            "/resultats/0/scenario/institute": "OpinionWay",
+            "/offset": 1,
+            "/suivant": 2
+          },
+          "vide": false,
+          "erreur": ""
+        }
+      ]
+    },
+    {
+      "id": "revision",
+      "question": "En cas d’édition périmée, peut-on reprendre la liste en revenant à la première page ?",
+      "difficulte": "reprise",
+      "methode": "radar-v2",
+      "synthetique": false,
+      "appels": [
+        {
+          "outil": "radar_find_scenarios",
+          "arguments": {
+            "expectedRevision": "0000000000000000000000000000000000000000",
+            "limit": 1,
+            "offset": 1
+          },
+          "attendus": {},
+          "vide": false,
+          "erreur": "revision_changee"
+        },
+        {
+          "outil": "radar_find_scenarios",
+          "arguments": {
+            "date": "2026-12-12",
+            "depuis": "2026-12-12",
+            "institut": "Elabe",
+            "avec": ["attal"]
+          },
+          "attendus": {
+            "/resultats/0/scenario/id": "elabe-2026-12-10-p8",
+            "/resultats/0/scenario/source": "https://elabe.fr/fichier-pdf/13479-20261212_elabe_bfmtv_la-tribune-dimanche_les-francais-et-lelection-presidentielle-2027/#page=8",
+            "/resultats/0/scenario/round": "premier",
+            "/resultats/0/scenario/end": "2026-12-11",
+            "/resultats/0/scenario/published": "2026-12-12",
+            "/resultats/0/scenario/institute": "Elabe",
+            "/total": 1
+          },
+          "vide": false,
+          "erreur": ""
+        }
+      ]
+    },
+    {
+      "id": "incompatible",
+      "question": "Une règle d’alerte est-elle admise dans les chemins du second tour ?",
+      "difficulte": "abstention",
+      "methode": "radar-v2",
+      "synthetique": false,
+      "appels": [
+        {
+          "outil": "radar_watch",
+          "arguments": {
+            "mode": "parcours",
+            "vue": "chemins",
+            "regle": "lead"
+          },
+          "attendus": {},
+          "vide": false,
+          "erreur": "parametre_invalide"
+        }
+      ]
+    },
+    {
+      "id": "sans-revision",
+      "question": "Peut-on paginer une liste sans sa révision de site ?",
+      "difficulte": "abstention",
+      "methode": "radar-v2",
+      "synthetique": false,
+      "appels": [
+        {
+          "outil": "radar_find_scenarios",
+          "arguments": {
+            "offset": 1
+          },
+          "attendus": {},
+          "vide": false,
+          "erreur": "parametre_invalide"
+        }
+      ]
+    },
+    {
+      "id": "score-impossible",
+      "question": "Le mode origine accepte-t-il deux scores contradictoires pour une même candidature ?",
+      "difficulte": "abstention",
+      "methode": "radar-v2",
+      "synthetique": false,
+      "appels": [
+        {
+          "outil": "radar_watch",
+          "arguments": {
+            "mode": "analyses",
+            "vue": "origine",
+            "scores": ["lisnard=14", "lisnard=15"]
+          },
+          "attendus": {},
+          "vide": false,
+          "erreur": "parametre_invalide"
+        }
+      ]
+    },
+    {
+      "id": "initial",
+      "question": "Au 2026-12-02, les deux dernières vagues de la fixture convergent-elles pour A devant B et quand la règle a-t-elle été déclenchée ?",
+      "difficulte": "contradiction",
+      "methode": "convergence-v2",
+      "synthetique": true,
+      "appels": [
+        {
+          "outil": "radar_watch",
+          "arguments": {
+            "mode": "analyses",
+            "vue": "alertes",
+            "regle": "lead",
+            "candidat": "a",
+            "adversaire": "b",
+            "jours": 30,
+            "minimum": 2,
+            "date": "2026-12-02"
+          },
+          "attendus": {
+            "/resume/actuel/etat": "convergence",
+            "/resume/actuel/methode": "convergence-v2",
+            "/resume/actuel/arret": "2026-12-02",
+            "/resume/actuel/groupes/0/favorables": 2,
+            "/resume/actuel/groupes/0/contraires": 0,
+            "/resume/actuel/groupes/0/total": 2,
+            "/resume/actuel/groupes/0/egalites": 0,
+            "/resume/actuel/groupes/0/indetermines": 0,
+            "/resultats/0/date": "2026-12-02",
+            "/resume/etat": "active",
+            "/resume/actuel/groupes/0/instituts/0/preuves/0/source": "https://example.org/x1#page=2",
+            "/resultats/0/preuves/0/id": "x1",
+            "/resume/actuel/groupes/0/instituts/1/preuves/0/source": "https://example.org/y1#page=2",
+            "/resultats/0/preuves/1/id": "y1"
+          },
+          "vide": false,
+          "erreur": ""
+        }
+      ]
+    },
+    {
+      "id": "retournement",
+      "question": "Au 2026-12-12, les deux dernières vagues de la fixture convergent-elles pour A devant B et quand la règle a-t-elle été déclenchée ?",
+      "difficulte": "contradiction",
+      "methode": "convergence-v2",
+      "synthetique": true,
+      "appels": [
+        {
+          "outil": "radar_watch",
+          "arguments": {
+            "mode": "analyses",
+            "vue": "alertes",
+            "regle": "lead",
+            "candidat": "a",
+            "adversaire": "b",
+            "jours": 30,
+            "minimum": 2
+          },
+          "attendus": {
+            "/resume/actuel/etat": "contraire",
+            "/resume/actuel/methode": "convergence-v2",
+            "/resume/actuel/arret": "2026-12-12",
+            "/resume/actuel/groupes/0/favorables": 0,
+            "/resume/actuel/groupes/0/contraires": 2,
+            "/resume/actuel/groupes/0/total": 2,
+            "/resume/actuel/groupes/0/egalites": 0,
+            "/resume/actuel/groupes/0/indetermines": 0,
+            "/resultats/0/date": "2026-12-02",
+            "/resume/etat": "active",
+            "/resume/actuel/groupes/0/instituts/0/preuves/0/source": "https://example.org/x2#page=2",
+            "/resultats/0/preuves/0/id": "x1",
+            "/resume/actuel/groupes/0/instituts/1/preuves/0/source": "https://example.org/y2#page=2",
+            "/resultats/0/preuves/1/id": "y1"
+          },
+          "vide": false,
+          "erreur": ""
+        }
+      ]
+    }
+  ]
+}
