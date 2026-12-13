@@ -403,6 +403,8 @@ function close() {
 }
 const initialLabel = 'Suivre mes candidats';
 export async function visit(open) {
+  // A delayed resume must not invalidate an explicit visit still loading.
+  if (!open && !panel.hidden) return;
   if (open && !panel.hidden) {
     close();
     return;

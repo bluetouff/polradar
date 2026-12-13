@@ -189,6 +189,51 @@ test('Radar, une lecture impossible ne détruit pas le dernier repère', async (
   );
   await expect(page.locator('.rb-table')).toBeVisible();
 });
+
+test('La reprise en arrière-plan ne peut pas interrompre un bilan ouvert', async ({
+  page,
+}) => {
+  const previous = JSON.stringify({
+    version: 1,
+    at: 1,
+    day: '2026-01-01',
+    rows: [],
+    alerts: [],
+    signals: [],
+    selection: [],
+  });
+  let release!: () => void;
+  const pending = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  await page.route('**/api/radar/signaux.json', async (route) => {
+    await pending;
+    await route.fulfill({ json: { version: 1, signals: [] } });
+  });
+  await page.goto('/radar/');
+  await page.evaluate(
+    ({ key, previous }) => {
+      localStorage.setItem(key, previous);
+    },
+    { key, previous },
+  );
+  const loading = page.waitForRequest('**/api/radar/signaux.json');
+  await page.locator('#ouvrir-bilan').press('Enter');
+  await loading;
+  await page.evaluate(() => {
+    window.dispatchEvent(
+      new PageTransitionEvent('pageshow', { persisted: true }),
+    );
+  });
+  release();
+  await expect(page.locator('#bilan-radar')).toContainText(
+    'Bilan indisponible',
+  );
+  expect(await page.evaluate((k) => localStorage.getItem(k), key)).toBe(
+    previous,
+  );
+});
+
 test('Radar, stockage refusé et question traitée en local', async ({
   page,
 }) => {
