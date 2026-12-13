@@ -138,8 +138,37 @@ class PublicEditionTests(unittest.TestCase):
         self.assertNotIn('polradar_answer', legacy)
         self.assertEqual(set(current) - set(legacy), {'polradar_answer'})
         self.assertIn('CSG', current['polradar_answer']['question'])
+        self.assertEqual(probes('1.12.0')['radar_watch']['mode'], 'analyses')
+        self.assertEqual(probes('1.13.0')['radar_watch'], {
+            'mode': 'comprendre', 'vue': 'comparaisons', 'format': 'dossier', 'limit': 1})
         with self.assertRaises(ValueError):
             probes('version inconnue')
+
+    def test_radar_probe_checks_pieces_and_the_complete_denominator(self):
+        probe = public['extended_probe']
+        expected = {'radar_watch': public['service_probes']('1.13.0')['radar_watch']}
+        corpus = {'donnees': {'contratsCollections': {}}, 'revisionDuSite': REVISION}
+        proof = {'methode': 'lecture-premier-tour-v1', 'resultats': [{}], 'resume': {'preuves': {'a': {}}}}
+        claim = {'methode': 'affirmation-v1', 'total': 4,
+                 'resume': {'oui': 2, 'non': 1, 'indetermines': 1, 'ecarts': {'connus': 3}}}
+        def verify(name, args, edition):
+            if args['mode'] == 'comprendre':
+                return proof
+            self.assertEqual(args['mode'], 'affirmation')
+            self.assertEqual(args['expectedRevision'], REVISION)
+            return claim
+        with patch.dict(probe.__globals__, {'verify_call': verify, 'COLLECTIONS': ()}):
+            def state():
+                return probe(corpus, expected)['outils']['radar_watch']['etat']
+            self.assertEqual(state(), 'ok')
+            claim['total'] = 3
+            self.assertEqual(state(), 'erreur')
+            claim['total'] = 4
+            claim['resume']['ecarts']['connus'] = 4
+            self.assertEqual(state(), 'erreur')
+            claim['resume']['ecarts']['connus'] = 3
+            proof['resume']['preuves'] = {}
+            self.assertEqual(state(), 'erreur')
 
     def test_documentary_answer_parity_checks_the_two_revisions(self):
         endpoint = public['verify_answer_parity']

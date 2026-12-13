@@ -245,6 +245,8 @@ def service_probes(version):
         tools["radar_watch"] = {"mode": "parcours", "vue": "reports", "limit": 1}
     if revision >= (1, 12, 0):
         tools["radar_watch"] = {"mode": "analyses", "vue": "lecture", "limit": 1}
+    if revision >= (1, 13, 0):
+        tools["radar_watch"] = {"mode": "comprendre", "vue": "comparaisons", "format": "dossier", "limit": 1}
     return tools
 
 
@@ -281,7 +283,20 @@ def extended_probe(corpus, expected):
     results = {}
     for name, args in expected.items():
         try:
-            verify_call(name, args, corpus)
+            data = verify_call(name, args, corpus)
+            if name == "radar_watch" and args.get("mode") == "comprendre":
+                if (data["methode"] != "lecture-premier-tour-v1" or not data["resultats"]
+                        or not data["resume"]["preuves"]):
+                    raise ValueError("Comparaison sans pièces")
+                check = verify_call(name, {"mode": "affirmation", "candidat": "lepen",
+                                          "adversaire": "melenchon", "frequence": "constat",
+                                          "jours": 90, "format": "court", "limit": 1,
+                                          "expectedRevision": corpus["revisionDuSite"]}, corpus)
+                summary = check["resume"]
+                if (check["methode"] != "affirmation-v1"
+                        or summary["oui"] + summary["non"] + summary["indetermines"] != check["total"]
+                        or summary["ecarts"]["connus"] != summary["oui"] + summary["non"]):
+                    raise ValueError("Décompte d’affirmation incohérent")
             results[name] = {"etat": "ok"}
         except (ValueError, KeyError, TypeError) as exc:
             results[name] = {"etat": "erreur", "detail": str(exc)}
