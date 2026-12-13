@@ -395,7 +395,7 @@ async function start() {
               actuel: current,
               historique: events.map((e) => ({
                 date: e.date,
-                preuves: e.rows.toSorted().map((id) => rows.get(id)),
+                preuves: e.rows.map((id) => rows.get(id)),
               })),
               methodes: groupes.flatMap((g) =>
                 g.instituts.flatMap((i) =>
@@ -1754,7 +1754,7 @@ async function start() {
           return;
         }
         arret = dateField.value;
-        state.date = arret;
+        if (q.has('date')) state.date = arret;
       }
       const history = evaluateRule(
         { ...data, asOf: arret },
@@ -1763,9 +1763,17 @@ async function start() {
         lead ? methods : undefined,
       );
       const { status, actuel } = history;
-      const events = history.events.filter(
-        (e) => !lead || e.date >= (q.get('depuis') || ''),
-      );
+      const events = history.events
+        .map((e) => (lead ? { ...e } : e))
+        .filter((e) => !lead || e.date >= (q.get('depuis') || ''));
+      // Même ordre de lecture que le MCP, sans modifier la signature v1 stockée.
+      if (lead)
+        for (const event of events) {
+          const key = (id) => rows.get(id).published + '/' + id;
+          event.rows = event.rows.toSorted((a, b) =>
+            key(a) < key(b) ? -1 : key(a) > key(b) ? 1 : 0,
+          );
+        }
       const replay = arret !== doc.asOf;
       const selected = saved.find((r) => ruleURL(r.rule) === ruleURL(rule));
       const message = el('p');

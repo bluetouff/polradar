@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
-import fixture from '../fixtures/radar-lead.json';
+import fixture from '../fixtures/radar-lead.json' with { type: 'json' };
 
 test('la date, les dernières vagues et le déclenchement ont leurs propres preuves', async ({
   page,
