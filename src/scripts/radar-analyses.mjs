@@ -195,7 +195,7 @@ async function start() {
     body = $('body'),
     controls = $('controls');
   const terms = {
-    lead: t('Avance confirmée à liste identique', 'Lead on identical lists'),
+    lead: t('Avance dans les sondages', 'Lead on identical lists'),
     gap: t('Écart entre les 2ᵉ et 3ᵉ', 'Gap between 2nd and 3rd'),
     duel: t('Premier duel publié', 'First published run-off'),
     claim: t('Affirmation contredite', 'Claim refuted'),
@@ -213,6 +213,204 @@ async function start() {
     waiting: t('En attente', 'Waiting'),
     recorded: t('Duel déjà publié', 'Already published'),
   };
+  const leadLabels = {
+    convergence: 'Convergence en faveur de A',
+    contraire: 'Tous les instituts placent B devant A',
+    egalite: 'Égalité dans chaque institut',
+    indetermine: 'Écarts indéterminés',
+    mixte: 'Résultats partagés',
+    insuffisant: 'Trop peu d’instituts',
+    separes: 'Périmètres distincts',
+  };
+  function alertStamp(history) {
+    const stamp = [
+      history.status,
+      ...history.events.map((e) => [
+        e.date,
+        e.rows.map((id) => rows.get(id).stamp),
+      ]),
+    ];
+    // Do not change a saved rule. A change to its reading is acknowledged only on request.
+    if (history.actuel)
+      stamp.push(
+        history.actuel.methode,
+        history.actuel.groupes.map((g) => [
+          g.perimetre,
+          g.etat,
+          ...g.instituts.flatMap((i) =>
+            i.preuves.map((r) => rows.get(r.id).stamp),
+          ),
+        ]),
+      );
+    return JSON.stringify(stamp);
+  }
+  function showLead(current, events) {
+    const { a, b, arret, debut, minimum, groupes } = current;
+    const convergent = groupes.filter((g) => g.etat === 'convergence');
+    const enough = groupes.filter((g) => g.total >= minimum);
+    const label = convergent.length
+      ? person(a) +
+        ' devant ' +
+        person(b) +
+        ' dans ' +
+        convergent.length +
+        ' périmètre' +
+        (convergent.length > 1 ? 's' : '') +
+        ' sur ' +
+        groupes.length
+      : enough.length
+        ? 'Pas de convergence pour ' + person(a) + ' devant ' + person(b)
+        : groupes.length
+          ? 'Aucun périmètre ne réunit ' + minimum + ' instituts'
+          : 'Aucune liste comparable sur cette période';
+    const panel = box(
+      'ra-lead',
+      el('h3', label),
+      p(
+        'Dernières vagues publiées au ' +
+          date(arret) +
+          ' · terrains terminés du ' +
+          date(debut) +
+          ' au ' +
+          date(arret) +
+          '.',
+      ),
+    );
+    panel.dataset.lead = current.etat;
+    const reading = (g) => {
+      const ids = g.instituts.flatMap((i) => i.preuves.map((r) => r.id));
+      const first = rows.get(ids[0]);
+      const text =
+        g.favorables +
+        ' sur ' +
+        g.total +
+        ' pour A · ' +
+        g.contraires +
+        ' pour B · ' +
+        g.egalites +
+        ' à égalité · ' +
+        g.indetermines +
+        ' indéterminé' +
+        (g.indetermines > 1 ? 's' : '');
+      const details = more(
+        leadLabels[g.etat] +
+          ' · ' +
+          first.title +
+          ' · ' +
+          g.total +
+          ' institut' +
+          (g.total > 1 ? 's' : ''),
+        p(text),
+        p(
+          'A · ' +
+            person(a) +
+            ' / B · ' +
+            person(b) +
+            ' · écart A moins B en points.',
+        ),
+        p(duo(g.liste)),
+        ...g.instituts.flatMap((i) => [
+          ...(i.conflit
+            ? [
+                el(
+                  'strong',
+                  i.institut + ' · résultats incompatibles le même jour',
+                ),
+              ]
+            : []),
+          ...i.preuves.map((e) =>
+            box(
+              'ra-item',
+              el('strong', i.institut + ' · ' + labelGap(e.ecart)),
+              p(
+                'Fin du terrain le ' +
+                  date(e.fin) +
+                  ' · publication le ' +
+                  date(e.publication),
+              ),
+              links(
+                page(rows.get(e.id)),
+                anchor('Voir la liste', rows.get(e.id).url),
+              ),
+            ),
+          ),
+        ]),
+        more(
+          'Question et base',
+          ...ids.map((id) => {
+            const m = methods.get(id);
+            return p(
+              rows.get(id).institute +
+                ' · ' +
+                m.wording +
+                ' · ' +
+                m.base +
+                ' · ' +
+                m.method +
+                ' · ' +
+                m.population,
+            );
+          }),
+        ),
+      );
+      return details;
+    };
+    const labelGap = (n) =>
+      n === null ? 'Écart indéterminé' : n === 0 ? 'Égalité · 0 pt' : signed(n);
+    const ranked = groupes.toSorted((x, y) => y.total - x.total);
+    if (ranked.length) {
+      const first = reading(ranked[0]);
+      first.open = true;
+      panel.append(first);
+      if (ranked.length > 1)
+        panel.append(
+          more(
+            'Autres périmètres (' + (ranked.length - 1) + ')',
+            ...ranked.slice(1).map(reading),
+          ),
+        );
+    }
+    if (current.horsPerimetre.length)
+      panel.append(
+        p('Équivalence non documentée. Ces listes sont exclues du calcul.'),
+        proof(current.horsPerimetre),
+      );
+    panel.append(
+      more(
+        'Comment lire le résultat ?',
+        p(
+          'Une voix par institut et par périmètre. Il faut au moins ' +
+            minimum +
+            ' instituts, tous dans le même sens. Une égalité, un score indisponible ou des résultats incompatibles interrompent la convergence.',
+        ),
+        p(
+          'On sépare les listes, populations, questions, bases et modes de recueil sans équivalence vérifiée. Plusieurs listes peuvent interroger les mêmes personnes. Ce décompte ne mesure ni la significativité ni les chances de gagner.',
+        ),
+      ),
+      links(
+        button('Exporter la lecture en JSON', () =>
+          download(
+            JSON.stringify({
+              sourceCommit: doc.sourceCommit,
+              actuel: current,
+              historique: events.map((e) => ({
+                date: e.date,
+                preuves: e.rows.toSorted().map((id) => rows.get(id)),
+              })),
+              methodes: groupes.flatMap((g) =>
+                g.instituts.flatMap((i) =>
+                  i.preuves.map((r) => methods.get(r.id)),
+                ),
+              ),
+            }),
+            'application/json',
+            'polradar-convergence-' + arret + '.json',
+          ),
+        ),
+      ),
+    );
+    body.append(panel);
+  }
   const key = 'polradar.radar.alertes.v1';
   function read() {
     try {
@@ -220,15 +418,21 @@ async function start() {
       return saved.slice(0, 16).flatMap((item) => {
         const rule = alertRule(item.rule, idSet);
         if (!rule || typeof item.seen !== 'string') return [];
-        const history = evaluateRule(data, rule, path);
-        const stamp = JSON.stringify([
-          history.status,
-          ...history.events.map((e) => [
-            e.date,
-            e.rows.map((id) => rows.get(id).stamp),
-          ]),
-        ]);
-        return [{ rule, seen: item.seen, stamp, status: history.status }];
+        const history = evaluateRule(
+          data,
+          rule,
+          path,
+          en ? undefined : methods,
+        );
+        return [
+          {
+            rule,
+            seen: item.seen,
+            stamp: alertStamp(history),
+            status: history.status,
+            actuel: history.actuel?.etat,
+          },
+        ];
       });
     } catch {
       return [];
@@ -1525,7 +1729,44 @@ async function start() {
           Object.entries(frequencies),
         );
       const rule = alertRule(raw, idSet);
-      const { status, events } = evaluateRule(data, rule, path);
+      const lead = !en && ruleKind === 'lead';
+      let arret = doc.asOf;
+      if (lead) {
+        const dateField = el('input');
+        dateField.type = 'date';
+        dateField.id = 'ra-date';
+        dateField.max = arret;
+        dateField.value = q.get('date') || arret;
+        const wrap = el('label', 'Publications au', 'rs-pick');
+        wrap.append(dateField);
+        controls.append(wrap);
+        dateField.addEventListener('change', () =>
+          go({ date: dateField.value }, 'date'),
+        );
+        if (!dateField.value || !dateField.validity.valid) {
+          body.append(
+            p(
+              'Date de rejeu indisponible. Choisissez une date au plus tard le ' +
+                date(arret) +
+                '.',
+            ),
+          );
+          return;
+        }
+        arret = dateField.value;
+        state.date = arret;
+      }
+      const history = evaluateRule(
+        { ...data, asOf: arret },
+        rule,
+        path,
+        lead ? methods : undefined,
+      );
+      const { status, actuel } = history;
+      const events = history.events.filter(
+        (e) => !lead || e.date >= (q.get('depuis') || ''),
+      );
+      const replay = arret !== doc.asOf;
       const selected = saved.find((r) => ruleURL(r.rule) === ruleURL(rule));
       const message = el('p');
       message.setAttribute('role', 'status');
@@ -1551,19 +1792,21 @@ async function start() {
         }
         render('regle');
       }
-      const stamp = JSON.stringify([
-        status,
-        ...events.map((e) => [e.date, e.rows.map((id) => rows.get(id).stamp)]),
-      ]);
+      const stamp = alertStamp(history);
+      if (actuel) showLead(actuel, events);
       const without = saved.filter((r) => r !== selected);
       body.append(
-        el('h3', description(rule)),
-        p(
-          statuses[status] +
-            ' · ' +
-            t('Vérification au ', 'Checked as of ') +
-            date(doc.asOf),
-        ),
+        ...(lead
+          ? []
+          : [
+              el('h3', description(rule)),
+              p(
+                statuses[status] +
+                  ' · ' +
+                  t('Vérification au ', 'Checked as of ') +
+                  date(doc.asOf),
+              ),
+            ]),
         p(
           t(
             'Contrôle à l’ouverture des analyses, dans ce navigateur uniquement. Aucun envoi en arrière-plan. Les agents peuvent interroger la même règle par MCP.',
@@ -1571,17 +1814,19 @@ async function start() {
           ),
         ),
         links(
-          ...(!selected || selected.seen !== stamp
-            ? [
-                button(
-                  selected
-                    ? t('Marquer comme lu', 'Mark as read')
-                    : t('Suivre cette règle', 'Save this rule'),
-                  () => persist([...without, { rule, seen: stamp }]),
-                ),
-              ]
-            : []),
-          ...(selected
+          ...(replay
+            ? [anchor('Revenir à la dernière édition', ruleURL(rule))]
+            : !selected || selected.seen !== stamp
+              ? [
+                  button(
+                    selected
+                      ? t('Marquer comme lu', 'Mark as read')
+                      : t('Suivre cette règle', 'Save this rule'),
+                    () => persist([...without, { rule, seen: stamp }]),
+                  ),
+                ]
+              : []),
+          ...(selected && !replay
             ? [
                 button(t('Supprimer l’alerte', 'Remove alert'), () =>
                   persist(without),
@@ -1602,7 +1847,10 @@ async function start() {
                   : t('Modifiée · ', 'Updated · ')) + description(item.rule),
                 ruleURL(item.rule),
               ),
-              el('strong', statuses[item.status]),
+              el(
+                'strong',
+                item.actuel ? leadLabels[item.actuel] : statuses[item.status],
+              ),
             ),
           ),
         );
@@ -1614,15 +1862,17 @@ async function start() {
             events.length,
         ),
         p(
-          rule.kind === 'duel'
-            ? t(
-                'Première publication dans tout le corpus, quelle que soit la période.',
-                'First publication in the entire dataset, regardless of window.',
-              )
-            : t(
-                'Rejeu à chaque publication, sur les terrains de la période glissante connue ce jour-là.',
-                'Replayed on publication days using fieldwork in the rolling window known that day.',
-              ),
+          lead
+            ? 'Chaque date signale que le seuil a été atteint sur une même liste. Les questions et les bases peuvent différer, et les vagues suivantes inverser l’ordre.'
+            : rule.kind === 'duel'
+              ? t(
+                  'Première publication dans tout le corpus, quelle que soit la période.',
+                  'First publication in the entire dataset, regardless of window.',
+                )
+              : t(
+                  'Rejeu à chaque publication, sur les terrains de la période glissante connue ce jour-là.',
+                  'Replayed on publication days using fieldwork in the rolling window known that day.',
+                ),
         ),
       );
       list(

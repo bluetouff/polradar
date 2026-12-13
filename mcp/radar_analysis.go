@@ -40,7 +40,10 @@ type analysisDocument struct {
 }
 
 func (d *explorerData) analysisFilters(a *radarArgs) bool {
-	if a.Date != "" || a.Base != "" || a.Empreinte != "" || len(a.Avec)+len(a.Sans) > 0 || a.Candidat == collective || a.Type != "" || a.Paire != "" || a.Retrait != "" {
+	if a.Date != "" && (a.Vue != "alertes" || a.Regle != "lead" || !validExplorerDay(a.Date) || a.Date > d.AsOf || a.Depuis > a.Date) {
+		return false
+	}
+	if a.Base != "" || a.Empreinte != "" || len(a.Avec)+len(a.Sans) > 0 || a.Candidat == collective || a.Type != "" || a.Paire != "" || a.Retrait != "" {
 		return false
 	}
 	if a.Vue != "robustesse" && (a.Institut != "" || a.Repetee || a.Ref != "" || a.Vue != "lecture" && a.Enquete != "") {
@@ -310,6 +313,12 @@ func (c *snapshot) exploreAnalysis(d *explorerData, a radarArgs) (any, bool, err
 	}
 	summary := explorerFields{"vue": a.Vue, "donnees": site + "/api/radar/analyses.json", "listes": site + "/api/radar/explorer.json"}
 	params := url.Values{"vue": {a.Vue}}
+	if a.Date != "" {
+		replay := *d
+		replay.AsOf = a.Date
+		d = &replay
+		params.Set("date", a.Date)
+	}
 	items := []explorerFields{}
 	limit := "Résultats publiés. Plusieurs listes peuvent interroger les mêmes personnes. Aucune probabilité ni significativité déduite."
 	from := ""
@@ -535,6 +544,10 @@ func (c *snapshot) exploreAnalysis(d *explorerData, a radarArgs) (any, bool, err
 		if err != nil {
 			return nil, false, err
 		}
+		if a.Regle == "lead" {
+			summary["actuel"] = currentLead(d, a, methods)
+			limit += " etat et resultats décrivent le déclenchement historique v1. Pour la situation à la date d’arrêt, lire actuel (convergence-v2). Chaque périmètre exige des dernières vagues toutes favorables, au minimum indiqué. Écart A moins B en points. Ne jamais agréger les périmètres."
+		}
 		limit += " Rejeu aux dates de publication dans la fenêtre glissante de terrain, sauf duel (première apparition dans le corpus). Depuis filtre les déclenchements. Aucun abonnement serveur."
 	}
 	start := min(a.Offset, len(items))
@@ -560,5 +573,5 @@ func (c *snapshot) exploreAnalysis(d *explorerData, a radarArgs) (any, bool, err
 		}
 		end--
 	}
-	return result, start == end, nil
+	return result, start == end && !(a.Regle == "lead" && a.Offset == 0 && summary["actuel"] != nil), nil
 }

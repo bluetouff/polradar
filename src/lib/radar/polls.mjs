@@ -1,6 +1,9 @@
 import { createHash } from 'node:crypto';
 import { comparePollWaves } from '../features.mjs';
 import { shiftDay } from './time.mjs';
+import { personId } from './exploration.mjs';
+export { canonicalInstitute } from './institute.mjs';
+import { canonicalInstitute } from './institute.mjs';
 import reviews from '../../data/radar-poll-equivalences.json' with { type: 'json' };
 
 /** @typedef {import('../data').Poll} Poll */
@@ -38,17 +41,12 @@ const lineup = (poll) => poll.results.map(({ id }) => id).sort();
 /** @param {Poll} poll */
 export const radarPollTitle = (poll) => poll.radarTitle ?? poll.scenario;
 /** @param {ReviewedPoll} poll */
-const documentedScope = (poll) => [
+const documentedScope = (poll, ids = lineup(poll)) => [
   ...questionScope(poll),
-  lineup(poll),
+  ids,
   // An alliance or option can be part of the documented scenario label.
   typography(poll.scenario),
 ];
-
-export function canonicalInstitute(name) {
-  if (name === 'Ifop-Fiducial') return 'Ifop';
-  return name === 'Élabe' ? 'Elabe' : name;
-}
 
 export function scopeFingerprint(poll) {
   return digest([
@@ -95,7 +93,7 @@ function reviewedScope(poll, reviewedThrough) {
     : null;
 }
 
-function seriesScope(poll, reviewedThrough) {
+function seriesScope(poll, reviewedThrough, ids = lineup(poll)) {
   const review = reviewedScope(poll, reviewedThrough);
   return review
     ? [
@@ -106,9 +104,25 @@ function seriesScope(poll, reviewedThrough) {
         poll.round,
         poll.questionKey,
         review.configuration,
-        lineup(poll),
+        ids,
       ]
-    : documentedScope(poll);
+    : documentedScope(poll, ids);
+}
+
+// Reuse the reviewed series contract. Canonicalise aliases only for this
+// additional grouping, never the existing fingerprints or historical IDs.
+export function leadScope(poll, reviewedThrough) {
+  const ids = poll.results.map(({ id }) => personId(id)).sort();
+  const keys = seriesScope(poll, reviewedThrough, ids);
+  const reviewed = keys[0] === 'atteste';
+  return {
+    leadScope: digest(keys),
+    leadBasis: reviewed
+      ? 'attestation'
+      : poll.question.equivalence
+        ? 'equivalence'
+        : 'exact',
+  };
 }
 
 /** @param {Poll} poll */

@@ -50,7 +50,7 @@ type radarArgs struct {
 	Scores           []string `json:"scores,omitempty" jsonschema:"Origine. 1 à 8 scores exacts sans unité, par exemple lisnard=23 ou 18.5."`
 	Enquete          string   `json:"enquete,omitempty" jsonschema:"Identifiant d’enquête à lire, ou à écarter en robustesse."`
 	Repetee          bool     `json:"repetee,omitempty" jsonschema:"Robustesse. Ne garder que les listes répétées dans des enquêtes distinctes après exclusions. Sinon ref restreint à sa liste exacte."`
-	Regle            string   `json:"regle,omitempty" jsonschema:"Alertes. lead (avance confirmée), gap (2e moins 3e), duel (première apparition), claim (affirmation contredite)."`
+	Regle            string   `json:"regle,omitempty" jsonschema:"Alertes. lead (historique dans etat, dernières vagues dans actuel), gap (2e moins 3e), duel (première apparition), claim (affirmation contredite)."`
 	Seuil            float64  `json:"seuil,omitempty" jsonschema:"Pour gap, écart strictement inférieur en points, 1 par défaut."`
 	Minimum          int      `json:"minimum,omitempty" jsonschema:"Pour lead, nombre minimal d’instituts distincts à liste identique, 2 par défaut."`
 	Mesure           string   `json:"mesure,omitempty" jsonschema:"Solidite. firm (choix), turnout (participation), abstention (dont blanc ou nul), none (sans choix), loyalty (vote 2022), preference (hors intention)."`

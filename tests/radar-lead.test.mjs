@@ -1,0 +1,87 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import oracle from './fixtures/radar-lead.json' with { type: 'json' };
+import { evaluateRule } from '../src/lib/radar/analysis.mjs';
+import { leadScope } from '../src/lib/radar/polls.mjs';
+
+for (const c of oracle.cases)
+  test('convergence-v2 · ' + c.id, () => {
+    const rows = c.rows.map((id) => oracle.rows[id]);
+    const rule = {
+      kind: 'lead',
+      minimum: 2,
+      days: c.days,
+      a: c.reverse ? 'b' : 'a',
+      b: c.reverse ? 'a' : 'b',
+    };
+    const methods = new Map(rows.map((r) => [r.id, r]));
+    const run = (rows) =>
+      evaluateRule({ rows, asOf: c.asOf }, rule, new Map(), methods);
+    const result = run(rows),
+      { actuel: s } = result;
+    assert.deepEqual(run([...rows].reverse()).actuel, s);
+    assert.equal(s.etat, c.state);
+    assert.equal(s.arret, c.asOf);
+    assert.equal(s.methode, 'convergence-v2');
+    assert.deepEqual(s.horsPerimetre, c.id === 'non-comparable' ? ['non'] : []);
+    assert.deepEqual(
+      s.groupes.map((g) => {
+        const counts = [g.favorables, g.contraires, g.egalites, g.indetermines];
+        assert.equal(
+          g.total,
+          counts.reduce((a, b) => a + b),
+        );
+        assert.equal(g.total, g.instituts.length);
+        return counts;
+      }),
+      c.counts,
+    );
+    assert.equal(
+      s.groupes
+        .flatMap((g) =>
+          g.instituts.flatMap((i) =>
+            i.preuves.map((r) => {
+              assert.equal(r.source, oracle.rows[r.id].source);
+              return r.id + ':' + (r.ecart ?? '?');
+            }),
+          ),
+        )
+        .join(' '),
+      c.refs,
+    );
+    if (['initial', 'retournement'].includes(c.id)) {
+      assert.equal(result.status, 'active');
+      assert.deepEqual(
+        result.events.map((e) => [e.date, e.rows.toSorted()]),
+        [['2026-12-02', ['x1', 'y1']]],
+      );
+    }
+  });
+test('les clés de convergence conservent les conditions exactes et les équivalences revues', () => {
+  const poll = {
+    id: 'fixture',
+    round: 'premier',
+    questionKey: 'vote',
+    question: { base: 'inscrits', wording: 'vote ?' },
+    method: 'internet',
+    population: 'adultes',
+    scenario: 'A et B',
+    results: [{ id: 'a' }, { id: 'b' }],
+  };
+  const key = (p) => leadScope(p, '2026-12-12').leadScope;
+  for (const other of [
+    { method: 'téléphone' },
+    { population: 'mineurs' },
+    { round: 'second' },
+    { question: { ...poll.question, base: 'exprimés' } },
+    { question: { ...poll.question, wording: 'souhait ?' } },
+  ])
+    assert.notEqual(key(poll), key({ ...poll, ...other }));
+  const reviewed = (wording) =>
+    key({
+      ...poll,
+      question: { ...poll.question, wording, equivalence: { key: 'commun' } },
+    });
+  assert.equal(reviewed('a'), reviewed('b'));
+  assert.equal(key(poll), key({ ...poll, results: poll.results.toReversed() }));
+});

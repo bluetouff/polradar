@@ -1,3 +1,4 @@
+import { currentLead } from './lead.mjs';
 import { combined, points, scoreOf } from './exploration.mjs';
 import { periodStart, byDate } from './signal-model.mjs';
 
@@ -267,7 +268,7 @@ export function claimStatus(rows, rule) {
 }
 // A rule runs on publication days. At each step only records already
 // published are eligible, and the window is defined by fieldwork end.
-export function evaluateRule(data, rule, paths) {
+export function evaluateRule(data, rule, paths, methods) {
   const { kind, a, b, days } = rule;
   const matches = (r) =>
     kind === 'gap'
@@ -336,5 +337,8 @@ export function evaluateRule(data, rule, paths) {
           : latest.length
             ? 'active'
             : 'waiting';
-  return { status, events: events.reverse() };
+  // status and events are the original publication trigger, not a current lead.
+  const history = { status, events: events.reverse() };
+  if (kind !== 'lead' || !methods) return history;
+  return { ...history, actuel: currentLead(data, rule, methods) };
 }

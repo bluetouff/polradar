@@ -1,0 +1,679 @@
+{
+  "synthetic": true,
+  "rows": {
+    "x1": {
+      "id": "x1",
+      "institute": "X",
+      "round": "premier",
+      "survey": "x1",
+      "title": "Test x1",
+      "start": "2026-12-01",
+      "end": "2026-12-01",
+      "published": "2026-12-01",
+      "source": "https://example.org/x1#page=2",
+      "notice": "https://example.org/notice",
+      "url": "/sondages/#enquete=x1",
+      "stamp": "x1",
+      "results": [
+        {
+          "id": "a",
+          "value": 25,
+          "below": null
+        },
+        {
+          "id": "b",
+          "value": 20
+        },
+        {
+          "id": "c",
+          "value": 55
+        }
+      ],
+      "leadScope": "q",
+      "leadBasis": "exact"
+    },
+    "y1": {
+      "id": "y1",
+      "institute": "Y",
+      "round": "premier",
+      "survey": "y1",
+      "title": "Test y1",
+      "start": "2026-12-02",
+      "end": "2026-12-02",
+      "published": "2026-12-02",
+      "source": "https://example.org/y1#page=2",
+      "notice": "https://example.org/notice",
+      "url": "/sondages/#enquete=y1",
+      "stamp": "y1",
+      "results": [
+        {
+          "id": "a",
+          "value": 24,
+          "below": null
+        },
+        {
+          "id": "b",
+          "value": 21
+        },
+        {
+          "id": "c",
+          "value": 55
+        }
+      ],
+      "leadScope": "q",
+      "leadBasis": "exact"
+    },
+    "x2": {
+      "id": "x2",
+      "institute": "X",
+      "round": "premier",
+      "survey": "x2",
+      "title": "Test x2",
+      "start": "2026-12-09",
+      "end": "2026-12-09",
+      "published": "2026-12-09",
+      "source": "https://example.org/x2#page=2",
+      "notice": "https://example.org/notice",
+      "url": "/sondages/#enquete=x2",
+      "stamp": "x2",
+      "results": [
+        {
+          "id": "a",
+          "value": 19,
+          "below": null
+        },
+        {
+          "id": "b",
+          "value": 25
+        },
+        {
+          "id": "c",
+          "value": 56
+        }
+      ],
+      "leadScope": "q",
+      "leadBasis": "exact"
+    },
+    "y2": {
+      "id": "y2",
+      "institute": "Y",
+      "round": "premier",
+      "survey": "y2",
+      "title": "Test y2",
+      "start": "2026-12-10",
+      "end": "2026-12-10",
+      "published": "2026-12-10",
+      "source": "https://example.org/y2#page=2",
+      "notice": "https://example.org/notice",
+      "url": "/sondages/#enquete=y2",
+      "stamp": "y2",
+      "results": [
+        {
+          "id": "a",
+          "value": 18,
+          "below": null
+        },
+        {
+          "id": "b",
+          "value": 26
+        },
+        {
+          "id": "c",
+          "value": 56
+        }
+      ],
+      "leadScope": "q",
+      "leadBasis": "exact"
+    },
+    "z": {
+      "id": "z",
+      "institute": "Z",
+      "round": "premier",
+      "survey": "z",
+      "title": "Test z",
+      "start": "2026-12-04",
+      "end": "2026-12-04",
+      "published": "2026-12-04",
+      "source": "https://example.org/z#page=2",
+      "notice": "https://example.org/notice",
+      "url": "/sondages/#enquete=z",
+      "stamp": "z",
+      "results": [
+        {
+          "id": "a",
+          "value": 19,
+          "below": null
+        },
+        {
+          "id": "b",
+          "value": 24
+        },
+        {
+          "id": "c",
+          "value": 57
+        }
+      ],
+      "leadScope": "q",
+      "leadBasis": "exact"
+    },
+    "eq": {
+      "id": "eq",
+      "institute": "X",
+      "round": "premier",
+      "survey": "eq",
+      "title": "Test eq",
+      "start": "2026-12-05",
+      "end": "2026-12-05",
+      "published": "2026-12-05",
+      "source": "https://example.org/eq#page=2",
+      "notice": "https://example.org/notice",
+      "url": "/sondages/#enquete=eq",
+      "stamp": "eq",
+      "results": [
+        {
+          "id": "a",
+          "value": 21,
+          "below": null
+        },
+        {
+          "id": "b",
+          "value": 21
+        },
+        {
+          "id": "c",
+          "value": 58
+        }
+      ],
+      "leadScope": "q",
+      "leadBasis": "exact"
+    },
+    "nil": {
+      "id": "nil",
+      "institute": "X",
+      "round": "premier",
+      "survey": "nil",
+      "title": "Test nil",
+      "start": "2026-12-04",
+      "end": "2026-12-04",
+      "published": "2026-12-04",
+      "source": "https://example.org/nil#page=2",
+      "notice": "https://example.org/notice",
+      "url": "/sondages/#enquete=nil",
+      "stamp": "nil",
+      "results": [
+        {
+          "id": "a",
+          "value": null,
+          "below": null
+        },
+        {
+          "id": "b",
+          "value": 24
+        },
+        {
+          "id": "c",
+          "value": null
+        }
+      ],
+      "leadScope": "q",
+      "leadBasis": "exact"
+    },
+    "low": {
+      "id": "low",
+      "institute": "X",
+      "round": "premier",
+      "survey": "low",
+      "title": "Test low",
+      "start": "2026-12-04",
+      "end": "2026-12-04",
+      "published": "2026-12-04",
+      "source": "https://example.org/low#page=2",
+      "notice": "https://example.org/notice",
+      "url": "/sondages/#enquete=low",
+      "stamp": "low",
+      "results": [
+        {
+          "id": "a",
+          "value": null,
+          "below": 2
+        },
+        {
+          "id": "b",
+          "value": 24
+        },
+        {
+          "id": "c",
+          "value": null
+        }
+      ],
+      "leadScope": "q",
+      "leadBasis": "exact"
+    },
+    "conflit": {
+      "id": "conflit",
+      "institute": "X",
+      "round": "premier",
+      "survey": "conflit",
+      "title": "Test conflit",
+      "start": "2026-12-01",
+      "end": "2026-12-01",
+      "published": "2026-12-01",
+      "source": "https://example.org/conflit#page=2",
+      "notice": "https://example.org/notice",
+      "url": "/sondages/#enquete=conflit",
+      "stamp": "conflit",
+      "results": [
+        {
+          "id": "a",
+          "value": 21,
+          "below": null
+        },
+        {
+          "id": "b",
+          "value": 25
+        },
+        {
+          "id": "c",
+          "value": 54
+        }
+      ],
+      "leadScope": "q",
+      "leadBasis": "exact"
+    },
+    "copie": {
+      "id": "copie",
+      "institute": "X",
+      "round": "premier",
+      "survey": "copie",
+      "title": "Test copie",
+      "start": "2026-12-01",
+      "end": "2026-12-01",
+      "published": "2026-12-01",
+      "source": "https://example.org/copie#page=2",
+      "notice": "https://example.org/notice",
+      "url": "/sondages/#enquete=copie",
+      "stamp": "copie",
+      "results": [
+        {
+          "id": "a",
+          "value": 25,
+          "below": null
+        },
+        {
+          "id": "b",
+          "value": 20
+        },
+        {
+          "id": "c",
+          "value": 55
+        }
+      ],
+      "leadScope": "q",
+      "leadBasis": "exact"
+    },
+    "x3": {
+      "id": "x3",
+      "institute": "X",
+      "round": "premier",
+      "survey": "x3",
+      "title": "Test x3",
+      "start": "2026-12-07",
+      "end": "2026-12-07",
+      "published": "2026-12-10",
+      "source": "https://example.org/x3#page=2",
+      "notice": "https://example.org/notice",
+      "url": "/sondages/#enquete=x3",
+      "stamp": "x3",
+      "results": [
+        {
+          "id": "a",
+          "value": 26,
+          "below": null
+        },
+        {
+          "id": "b",
+          "value": 22
+        },
+        {
+          "id": "c",
+          "value": 52
+        }
+      ],
+      "leadScope": "q",
+      "leadBasis": "exact"
+    },
+    "f": {
+      "id": "f",
+      "institute": "Ifop",
+      "round": "premier",
+      "survey": "f",
+      "title": "Test f",
+      "start": "2026-12-01",
+      "end": "2026-12-01",
+      "published": "2026-12-01",
+      "source": "https://example.org/f#page=2",
+      "notice": "https://example.org/notice",
+      "url": "/sondages/#enquete=f",
+      "stamp": "f",
+      "results": [
+        {
+          "id": "a",
+          "value": 25,
+          "below": null
+        },
+        {
+          "id": "b",
+          "value": 20
+        },
+        {
+          "id": "c",
+          "value": 55
+        }
+      ],
+      "leadScope": "q",
+      "leadBasis": "exact"
+    },
+    "fd": {
+      "id": "fd",
+      "institute": "Ifop-Fiducial",
+      "round": "premier",
+      "survey": "fd",
+      "title": "Test fd",
+      "start": "2026-12-08",
+      "end": "2026-12-08",
+      "published": "2026-12-08",
+      "source": "https://example.org/fd#page=2",
+      "notice": "https://example.org/notice",
+      "url": "/sondages/#enquete=fd",
+      "stamp": "fd",
+      "results": [
+        {
+          "id": "a",
+          "value": 20,
+          "below": null
+        },
+        {
+          "id": "b",
+          "value": 25
+        },
+        {
+          "id": "c",
+          "value": 55
+        }
+      ],
+      "leadScope": "q",
+      "leadBasis": "exact"
+    },
+    "t": {
+      "id": "t",
+      "institute": "Y",
+      "round": "premier",
+      "survey": "t",
+      "title": "Test t",
+      "start": "2026-12-04",
+      "end": "2026-12-04",
+      "published": "2026-12-04",
+      "source": "https://example.org/t#page=2",
+      "notice": "https://example.org/notice",
+      "url": "/sondages/#enquete=t",
+      "stamp": "t",
+      "results": [
+        {
+          "id": "a",
+          "value": 24,
+          "below": null
+        },
+        {
+          "id": "b",
+          "value": 21
+        },
+        {
+          "id": "c",
+          "value": 55
+        }
+      ],
+      "leadScope": "r",
+      "leadBasis": "exact"
+    },
+    "candidats": {
+      "id": "candidats",
+      "institute": "Y",
+      "round": "premier",
+      "survey": "candidats",
+      "title": "Test candidats",
+      "start": "2026-12-03",
+      "end": "2026-12-03",
+      "published": "2026-12-03",
+      "source": "https://example.org/candidats#page=2",
+      "notice": "https://example.org/notice",
+      "url": "/sondages/#enquete=candidats",
+      "stamp": "candidats",
+      "results": [
+        {
+          "id": "a",
+          "value": 24,
+          "below": null
+        },
+        {
+          "id": "b",
+          "value": 21
+        },
+        {
+          "id": "d",
+          "value": 55
+        }
+      ],
+      "leadScope": "q",
+      "leadBasis": "exact"
+    },
+    "non": {
+      "id": "non",
+      "institute": "Z",
+      "round": "premier",
+      "survey": "non",
+      "title": "Test non",
+      "start": "2026-12-03",
+      "end": "2026-12-03",
+      "published": "2026-12-03",
+      "source": "https://example.org/non#page=2",
+      "notice": "https://example.org/notice",
+      "url": "/sondages/#enquete=non",
+      "stamp": "non",
+      "results": [
+        {
+          "id": "a",
+          "value": 26,
+          "below": null
+        },
+        {
+          "id": "b",
+          "value": 20
+        },
+        {
+          "id": "c",
+          "value": 54
+        }
+      ],
+      "leadScope": "",
+      "leadBasis": "exact"
+    }
+  },
+  "cases": [
+    {
+      "id": "initial",
+      "rows": ["x1", "y1", "x2", "y2"],
+      "asOf": "2026-12-02",
+      "reverse": false,
+      "days": 30,
+      "state": "convergence",
+      "counts": [[2, 0, 0, 0]],
+      "refs": "x1:5 y1:3"
+    },
+    {
+      "id": "retournement",
+      "rows": ["x1", "y1", "x2", "y2"],
+      "asOf": "2026-12-12",
+      "reverse": false,
+      "days": 30,
+      "state": "contraire",
+      "counts": [[0, 2, 0, 0]],
+      "refs": "x2:-6 y2:-8"
+    },
+    {
+      "id": "inverse",
+      "rows": ["x1", "y1", "x2", "y2"],
+      "asOf": "2026-12-12",
+      "reverse": true,
+      "days": 30,
+      "state": "convergence",
+      "counts": [[2, 0, 0, 0]],
+      "refs": "x2:6 y2:8"
+    },
+    {
+      "id": "mixte",
+      "rows": ["x1", "y1", "z"],
+      "asOf": "2026-12-12",
+      "reverse": false,
+      "days": 30,
+      "state": "mixte",
+      "counts": [[2, 1, 0, 0]],
+      "refs": "x1:5 y1:3 z:-5"
+    },
+    {
+      "id": "egalite",
+      "rows": ["x1", "y1", "eq"],
+      "asOf": "2026-12-12",
+      "reverse": false,
+      "days": 30,
+      "state": "mixte",
+      "counts": [[1, 0, 1, 0]],
+      "refs": "eq:0 y1:3"
+    },
+    {
+      "id": "nil",
+      "rows": ["x1", "y1", "nil"],
+      "asOf": "2026-12-12",
+      "reverse": false,
+      "days": 30,
+      "state": "mixte",
+      "counts": [[1, 0, 0, 1]],
+      "refs": "nil:? y1:3"
+    },
+    {
+      "id": "low",
+      "rows": ["x1", "y1", "low"],
+      "asOf": "2026-12-12",
+      "reverse": false,
+      "days": 30,
+      "state": "mixte",
+      "counts": [[1, 0, 0, 1]],
+      "refs": "low:? y1:3"
+    },
+    {
+      "id": "doublon",
+      "rows": ["x1", "y1", "copie"],
+      "asOf": "2026-12-12",
+      "reverse": false,
+      "days": 30,
+      "state": "convergence",
+      "counts": [[2, 0, 0, 0]],
+      "refs": "copie:5 x1:5 y1:3"
+    },
+    {
+      "id": "conflit",
+      "rows": ["x1", "y1", "conflit"],
+      "asOf": "2026-12-12",
+      "reverse": false,
+      "days": 30,
+      "state": "mixte",
+      "counts": [[1, 0, 0, 1]],
+      "refs": "conflit:-4 x1:5 y1:3"
+    },
+    {
+      "id": "alias",
+      "rows": ["f", "fd", "y1"],
+      "asOf": "2026-12-12",
+      "reverse": false,
+      "days": 30,
+      "state": "mixte",
+      "counts": [[1, 1, 0, 0]],
+      "refs": "fd:-5 y1:3"
+    },
+    {
+      "id": "publication-tardive",
+      "rows": ["x1", "x3", "y1"],
+      "asOf": "2026-12-09",
+      "reverse": false,
+      "days": 30,
+      "state": "convergence",
+      "counts": [[2, 0, 0, 0]],
+      "refs": "x1:5 y1:3"
+    },
+    {
+      "id": "terrain-recent",
+      "rows": ["x1", "x3", "x2", "y1"],
+      "asOf": "2026-12-12",
+      "reverse": false,
+      "days": 30,
+      "state": "mixte",
+      "counts": [[1, 1, 0, 0]],
+      "refs": "x2:-6 y1:3"
+    },
+    {
+      "id": "expiration",
+      "rows": ["x1", "y1"],
+      "asOf": "2026-12-12",
+      "reverse": false,
+      "days": 7,
+      "state": "insuffisant",
+      "counts": [],
+      "refs": ""
+    },
+    {
+      "id": "unique",
+      "rows": ["x1", "x2"],
+      "asOf": "2026-12-12",
+      "reverse": false,
+      "days": 30,
+      "state": "insuffisant",
+      "counts": [[0, 1, 0, 0]],
+      "refs": "x2:-6"
+    },
+    {
+      "id": "base",
+      "rows": ["x1", "t"],
+      "asOf": "2026-12-12",
+      "reverse": false,
+      "days": 30,
+      "state": "separes",
+      "counts": [
+        [1, 0, 0, 0],
+        [1, 0, 0, 0]
+      ],
+      "refs": "x1:5 t:3"
+    },
+    {
+      "id": "liste",
+      "rows": ["x1", "candidats"],
+      "asOf": "2026-12-12",
+      "reverse": false,
+      "days": 30,
+      "state": "separes",
+      "counts": [
+        [1, 0, 0, 0],
+        [1, 0, 0, 0]
+      ],
+      "refs": "x1:5 candidats:3"
+    },
+    {
+      "id": "non-comparable",
+      "rows": ["x1", "non"],
+      "asOf": "2026-12-12",
+      "reverse": false,
+      "days": 30,
+      "state": "insuffisant",
+      "counts": [[1, 0, 0, 0]],
+      "refs": "x1:5"
+    }
+  ]
+}

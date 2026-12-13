@@ -1,4 +1,5 @@
-import { observations, radarCore } from './data';
+import { observations, radarCore, methodologyReviewedThrough } from './data';
+import { leadScope } from './polls.mjs';
 import { explorer } from './explorer-data';
 import { pathData } from './path-index';
 import { buildAnalysis } from './analysis-index.mjs';
@@ -31,7 +32,13 @@ for (const entry of [...strength.abstention, ...strength.turnout]) {
   if (methods.find((m) => m.id === entry.id)?.registered !== entry.sample)
     throw Error('Base des inscrits incohérente ' + entry.id);
 }
-export const analysisIndex = { ...core, methods };
+export const analysisIndex = {
+  ...core,
+  methods: methods.map((m, i) => ({
+    ...m,
+    ...leadScope(observations[i], methodologyReviewedThrough),
+  })),
+};
 export const englishAnalysisIndex = {
   ...core,
   methods: methods.map((r) => ({
