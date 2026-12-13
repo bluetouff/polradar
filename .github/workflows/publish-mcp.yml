@@ -1,5 +1,11 @@
 name: Référencement MCP
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      service_revision:
+        description: SHA complet du service actif si sa fiche diffère de celle de main
+        type: string
+        required: false
 permissions: {}
 concurrency:
   group: polradar-mcp-registry
@@ -16,15 +22,26 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          fetch-depth: ${{ inputs.service_revision && '0' || '1' }}
           sparse-checkout: server.json
           sparse-checkout-cone-mode: false
       - name: Vérifier le serveur et publier sa fiche publique
         shell: bash
+        env:
+          SERVICE_REVISION: ${{ inputs.service_revision }}
         run: |
           set -euo pipefail
           umask 077
           stage="$(mktemp -d "$RUNNER_TEMP/registre.XXXXXXXX")"
-          cp server.json "$stage/"
+          if [[ -n "$SERVICE_REVISION" ]]; then
+            [[ "$SERVICE_REVISION" =~ ^[0-9a-f]{40}$ ]]
+            git merge-base --is-ancestor "$SERVICE_REVISION" "$GITHUB_SHA"
+            curl -fsS --proto '=https' --max-time 15 -H 'Cache-Control: no-cache' https://polradar.fr/api/v1/corpus \
+              | jq -e --arg sha "$SERVICE_REVISION" '.revisionDuService == $sha' >/dev/null
+            git show "${SERVICE_REVISION}:server.json" > "$stage/server.json"
+          else
+            cp server.json "$stage/"
+          fi
           cd "$stage"
           jq -e '.name == "io.github.bluetouff/polradar" and .remotes == [{"type":"streamable-http","url":"https://polradar.fr/api/mcp"}] and (.version | test("^[0-9]+[.][0-9]+[.][0-9]+$"))' server.json >/dev/null
           version="$(jq -r '.version' server.json)"
