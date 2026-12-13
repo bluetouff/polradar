@@ -3,6 +3,7 @@ import { el } from './ui';
 type Condition = {
   label: string;
   text: string;
+  stateLabel?: string;
   sources: { url: string; passage: string }[];
 };
 
@@ -13,9 +14,20 @@ export function documentaryConditionPanel(
 ) {
   const column = el('article');
   column.append(el('h4', author));
-  for (const { label, text, sources } of conditions) {
+  appendConditions(column, conditions, proofLink);
+  return column;
+}
+
+export function appendConditions(
+  column: HTMLElement,
+  conditions: Condition[],
+  proofLink: (label: string, url: string) => HTMLAnchorElement | null,
+) {
+  for (const { label, text, sources, stateLabel } of conditions) {
     const reading = el('p');
     reading.append(el('strong', label), document.createTextNode(' · ' + text));
+    if (stateLabel)
+      reading.append(el('span', ' · ' + stateLabel, 'documentary-state'));
     column.append(reading);
     const links = el('ul');
     for (const source of sources) {
@@ -31,5 +43,4 @@ export function documentaryConditionPanel(
       column.append(proof);
     }
   }
-  return column;
 }

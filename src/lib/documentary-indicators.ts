@@ -17,6 +17,13 @@ import { proposalTracks } from './proposal-data';
 import { evidenceDate, stateValue, stateUnit } from './proposal-view.mjs';
 import { dateSchema, idSchema } from './schema.mjs';
 
+import {
+  passageKey,
+  qualifiesEvidence,
+  reviewStatus,
+} from './documentary-review.mjs';
+
+const reviewHash = z.string().regex(/^[a-f0-9]{64}$/);
 const short = z.string().trim().min(1).max(400);
 const proofSchema = z.strictObject({
   source: idSchema,
@@ -33,16 +40,29 @@ const facetKeys = ['age', 'duree', 'acces', 'pension', 'calendrier'] as const;
 const data = z
   .strictObject({
     reviewedOn: dateSchema,
+    links: z.array(
+      z.strictObject({
+        kind: z.literal('complement'),
+        from: idSchema,
+        to: idSchema,
+        source: idSchema,
+        passage: short,
+        facets: z.array(z.enum(facetKeys)).min(1),
+      }),
+    ),
     repers: z
       .array(
         z.strictObject({
           version: idSchema,
+          reviewHash,
+          caveatFacet: z.enum(facetKeys).optional(),
           facets: z.record(z.enum(facetKeys), review),
         }),
       )
       .min(1)
       .max(24),
     evolution: z.strictObject({
+      reviewHash,
       start: dateSchema,
       end: dateSchema,
       tracks: z.array(idSchema).min(1).max(24),
@@ -135,7 +155,8 @@ function unique<T>(values: T[], key: (value: T) => string) {
   return [...new Map(values.map((value) => [key(value), value])).values()];
 }
 
-export const documentaryRepers = data.repers.map(({ version: id, facets }) => {
+export const documentaryRepers = data.repers.map((entry) => {
+  const { version: id, facets, reviewHash, caveatFacet } = entry;
   const version = versionIndex.get(id);
   if (!version) throw Error('Version relue inconnue : ' + id);
   const measure = measureById(version.measureId);
@@ -147,13 +168,19 @@ export const documentaryRepers = data.repers.map(({ version: id, facets }) => {
     const { state, text, proofs } = facets[key];
     const sources = unique(
       proofs.map((p) => versionEvidence(p, id)),
-      (s) => s.version + ' ' + s.url,
+      passageKey,
     );
     if (
       (['D', 'M'].includes(state) && !sources.length) ||
       (state === 'C' && sources.length < 2) ||
       sources.some(
-        (s) => s.author !== author || s.scope !== version.snapshot.scope,
+        (s) =>
+          !qualifiesEvidence(
+            { version: id, author, scope: version.snapshot.scope },
+            key,
+            s,
+            data.links,
+          ),
       ) ||
       (['D', 'C'].includes(state) &&
         sources.some((s) => s.qualification === 'secondaire'))
@@ -171,6 +198,25 @@ export const documentaryRepers = data.repers.map(({ version: id, facets }) => {
     };
   });
   const result = countDocumentaryFacets(repers);
+  const sources = unique(
+    repers.flatMap(({ sources }) => sources),
+    passageKey,
+  );
+  const related = [...new Set([id, ...sources.map((s) => s.version)])]
+    .sort()
+    .map((key) => versionIndex.get(key)!);
+  const pieces = [...new Set(sources.map((s) => s.id))]
+    .sort()
+    .map((key) => sourceById(key));
+  const review = reviewStatus(
+    reviewHash,
+    [related, pieces, facets],
+    related.map((v) => ({
+      reviewed: v.id,
+      current: v.measureId + '-v' + measureById(v.measureId).revision,
+    })),
+  );
+  const caveat = caveatFacet ? facets[caveatFacet].text : null;
   return {
     id: 'reperes-' + measure.id,
     family: 'repères' as const,
@@ -203,10 +249,10 @@ export const documentaryRepers = data.repers.map(({ version: id, facets }) => {
       candidacy: candidate.status,
       withdrawnOn: candidate.withdrawnOn ?? null,
     },
-    sources: unique(
-      repers.flatMap(({ sources }) => sources),
-      (s) => s.version + ' ' + s.url,
-    ),
+    sources,
+    review,
+    caveat,
+    links: data.links.filter((l) => l.from === id),
     method: documentaryMethods.repers,
     sourceCommit,
     dates: {
@@ -383,6 +429,13 @@ const summary = !Q
 export const documentaryEvolution = {
   id: 'evolutions-revues-2022-2026',
   family: 'évolutions' as const,
+  review: reviewStatus(
+    data.evolution.reviewHash,
+    data.evolution.tracks.map((id) =>
+      tracks.get(id)!.states.map((s) => [s, sourceById(s.source.id)]),
+    ),
+    [],
+  ),
   title: 'Ce qui a changé',
   definition:
     'Évolutions de fond ou retraits explicites entre deux états documentés de la même position.',

@@ -1,4 +1,5 @@
 ---
+import { formatDate } from '../lib/data';
 import type { DocumentaryRepers } from '../lib/documentary-indicators';
 import '../styles/documentary-indicators.css';
 interface Props {
@@ -19,8 +20,16 @@ const { references, repers } = indicator;
       {indicator.summary}{' '}
       <a href={references.urlVersion}>Voir la version relue</a>.
     </p>
-    {references.currentVersion !== references.version && (
-      <p>Cette relecture porte sur une version antérieure de la fiche.</p>
+    {indicator.caveat && (
+      <p class="documentary-note">
+        <strong>Limite de lecture.</strong> {indicator.caveat}
+      </p>
+    )}
+    <p class="documentary-state">
+      Revue du {formatDate(indicator.dates.reviewedOn)} · {references.version}
+    </p>
+    {indicator.review.message && (
+      <p class="documentary-note">{indicator.review.message}</p>
     )}
   </header>
   <dl class="documentary-rows">
@@ -44,6 +53,9 @@ const { references, repers } = indicator;
                   <li>
                     <a href={source.url}>{source.passage}</a>{' '}
                     <span>· {source.title}</span>
+                    {source.version !== references.version && (
+                      <span> · Pièce complémentaire, {source.version}</span>
+                    )}
                   </li>
                 ))}
               </ul>

@@ -831,9 +831,14 @@ function publishDocumentaryIndicator(
         'Revue du ' +
         formatDate(indicator.dates.reviewedOn) +
         ' · Méthode v' +
-        indicator.method.version,
+        indicator.method.version +
+        (indicator.family === 'repères'
+          ? ' · ' + indicator.references.version
+          : ''),
       lines,
-      note: indicator.summary + ' ' + indicator.limits,
+      note: [indicator.review.message, indicator.summary, indicator.limits]
+        .filter(Boolean)
+        .join(' '),
       sources: [
         ...new Map(
           indicator.sources.map((s) => [s.id, { label: s.title, url: s.url }]),
@@ -841,12 +846,19 @@ function publishDocumentaryIndicator(
       ],
       page: indicator.url,
     }),
-    ['Révision', 'Version de méthode', 'Revue', ...columns],
+    [
+      'Révision',
+      'Version de méthode',
+      'Revue',
+      ...columns,
+      'Contrôle des pièces',
+    ],
     rows.map((row) => [
       indicator.sourceCommit,
       indicator.method.version,
       indicator.dates.reviewedOn,
       ...row,
+      indicator.review.status,
     ]),
     undefined,
     undefined,
@@ -874,6 +886,7 @@ for (const indicator of documentaryRepers) {
       'Texte et conditions',
       'Passages',
       'Sources',
+      'Versions des pièces',
     ],
     indicator.repers.map((facet) => [
       indicator.references.version,
@@ -885,6 +898,7 @@ for (const indicator of documentaryRepers) {
       facet.text,
       facet.sources.map(({ passage }) => passage).join(' | '),
       facet.sources.map(({ url }) => url).join(' | '),
+      facet.sources.map(({ version }) => version).join(' | '),
     ]),
   );
 }

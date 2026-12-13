@@ -1,8 +1,19 @@
 {
   "reviewedOn": "2026-12-09",
+  "links": [
+    {
+      "kind": "complement",
+      "from": "lepen-retraites-age-carriere-v2",
+      "to": "lepen-fixer-un-plancher-de-160-trimestres-v2",
+      "facets": ["duree", "pension"],
+      "source": "lepen-retraites-document-24-novembre",
+      "passage": "Volet sur la répartition, dernier point de la liste « Pendant la vie active », seuil de liquidation et décote"
+    }
+  ],
   "repers": [
     {
       "version": "attal-retraites-1-v2",
+      "reviewHash": "26eadcb5f912c0f435102782b3cc1b14622f7c59686ecb0f96411efe32f2ab95",
       "facets": {
         "age": {
           "state": "D",
@@ -38,6 +49,8 @@
     },
     {
       "version": "lepen-retraites-age-carriere-v2",
+      "reviewHash": "6edd001924310f95fe9286745e2e4bae46e0b779a6cd81738ca8d823e95e8382",
+      "caveatFacet": "pension",
       "facets": {
         "age": {
           "state": "D",
@@ -102,6 +115,7 @@
     }
   ],
   "evolution": {
+    "reviewHash": "35defd85aa31523e9ff233f4514a37982fe5f974461c4d58051368c396233edc",
     "start": "2022-01-01",
     "end": "2026-12-10",
     "tracks": [

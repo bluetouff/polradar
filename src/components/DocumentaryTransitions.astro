@@ -24,8 +24,13 @@ const ordered = [
     </p>
     <p>
       États comparés du {formatDate(indicator.window.start)} jusqu’au{' '}
-      {formatDate(indicator.window.end)} exclu.
+      {formatDate(indicator.window.end)} exclu. Revue du{' '}
+      {formatDate(indicator.dates.reviewedOn)}. Une correction de fiche ou une
+      nouvelle source ne compte pas comme une évolution politique.
     </p>
+    {indicator.review.message && (
+      <p class="documentary-note">{indicator.review.message}</p>
+    )}
   </header>
   <ol class="documentary-timeline">
     {ordered.map((event) => (

@@ -233,3 +233,51 @@ test('un choix de clarification relance la question par POST et garde le context
     'Quelles propositions sur la dissuasion nucléaire ?',
   ]);
 });
+
+test('La limite à 67 ans reste visible avec les cinq repères et leur origine', async ({
+  page,
+}) => {
+  const { items } = await (await page.request.get(dataPath)).json();
+  const row = items.find(
+    (x: { id: string }) => x.id === 'reperes-lepen-retraites-age-carriere',
+  );
+  expect(
+    items.map((x: { review: { status: string } }) => x.review.status),
+  ).toEqual(['conforme', 'conforme', 'conforme']);
+  expect([row.numerator, row.denominator]).toEqual([5, 5]);
+  expect(row.review.versions).toHaveLength(2);
+  expect(row.links[0].to).toEqual(row.repers[3].sources[0].version);
+  await page.setViewportSize({ width: 320, height: 780 });
+  await page.goto(row.url);
+  const detail = page.locator('#ce-que-l-engagement-precise');
+  await expect(detail.locator('header .documentary-note')).toBeInViewport();
+  await expect(detail.locator('header')).toContainText('67 ans');
+  await expect(detail.locator('header')).toContainText(row.references.version);
+  await page.goto(path);
+  const panel = page
+    .locator('#comparison-brief article')
+    .filter({ hasText: 'Marine Le Pen' });
+  await expect(panel.locator('.documentary-note')).toContainText('67 ans');
+  await panel.getByText('Accès, pension et calendrier').press('Enter');
+  await expect(
+    panel.getByText('Ajustement de la pension', { exact: true }),
+  ).toBeVisible();
+  const svg = await (
+    await page.request.get(
+      '/graphiques/studio/retraites-reperes-lepen-retraites-age-carriere.svg',
+    )
+  ).text();
+  const result = await page.evaluate((raw) => {
+    const d = new DOMParser().parseFromString(raw, 'image/svg+xml');
+    return {
+      meta: JSON.parse(d.querySelector('#studio-data')!.textContent!)
+        .documentaryIndicator,
+      visible: [...d.querySelectorAll('text')]
+        .map((e) => e.textContent)
+        .join(' '),
+    };
+  }, svg);
+  expect(result.meta).toEqual(row);
+  expect(result.visible).toContain('67 ans');
+  expect(result.visible).toContain(row.references.version);
+});

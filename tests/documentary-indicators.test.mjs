@@ -1,3 +1,9 @@
+import {
+  passageKey,
+  qualifiesEvidence,
+  reviewDigest,
+  reviewStatus,
+} from '../src/lib/documentary-review.mjs';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {
@@ -166,4 +172,78 @@ test('une sélection trop longue pour Bluesky garde ses autres partages', () => 
     ['x', 'linkedin', 'facebook', 'mail'],
   );
   assert.equal(new URL(links[0].href).searchParams.get('url'), root);
+});
+
+test('Une pièce complémentaire doit viser la bonne version, le bon passage et le bon critère', () => {
+  const primary = { version: 'a-v1', scope: 'campagne', author: 'A' };
+  const ref = {
+    ...primary,
+    version: 'b-v1',
+    id: 's',
+    url: 'https://example.test/doc',
+    passage: 'page 2',
+  };
+  const links = [
+    {
+      kind: 'complement',
+      from: primary.version,
+      to: ref.version,
+      source: ref.id,
+      passage: ref.passage,
+      facets: ['pension'],
+    },
+  ];
+  const autre = { ...ref, passage: 'page 3' };
+  assert.equal(new Set([ref, autre, ref].map(passageKey)).size, 2);
+  assert.equal(qualifiesEvidence(primary, 'pension', ref, links), true);
+  assert.equal(qualifiesEvidence(primary, 'duree', ref, links), false);
+  for (const invalid of [
+    autre,
+    { ...ref, scope: 'parti' },
+    { ...ref, author: 'Parti' },
+    { ...ref, id: 's2' },
+    { ...ref, version: 'autre-proposition' },
+  ]) {
+    assert.equal(qualifiesEvidence(primary, 'pension', invalid, links), false);
+  }
+  assert.equal(
+    qualifiesEvidence({ ...primary, version: 'a-v2' }, 'pension', ref, links),
+    false,
+  );
+  assert.equal(qualifiesEvidence(primary, 'pension', ref, []), false);
+});
+
+test('Changement de pièce ou de version complémentaire, sans requalification de la trajectoire', () => {
+  const a = { url: 'https://example.test/a', checked: '2026-01-02' };
+  const digest = reviewDigest(a);
+  const versions = [
+    { reviewed: 'v1', current: 'v1' },
+    { reviewed: 'b-v1', current: 'b-v1' },
+  ];
+  assert.equal(
+    reviewStatus(digest, { checked: a.checked, url: a.url }, versions).status,
+    'conforme',
+  );
+  assert.equal(
+    reviewStatus(digest, { ...a, checked: '2026-02-02' }, versions).status,
+    'a-relire',
+  );
+  versions[1].current = 'b-v2';
+  const result = reviewStatus(digest, a, versions);
+  assert.equal(result.status, 'a-relire');
+  assert.equal(result.versions[1].reviewed, 'b-v1');
+  assert.equal(
+    countDocumentaryTransitions(
+      ['a'],
+      [
+        {
+          id: '1',
+          track: 'a',
+          kind: 'mise-a-jour-documentaire',
+          inWindow: 'dans-fenetre',
+        },
+      ],
+    ).categories.K,
+    0,
+  );
 });

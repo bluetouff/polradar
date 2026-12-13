@@ -16,7 +16,10 @@ import {
   comparisonPath,
 } from '../lib/selection-links.mjs';
 import type { DocumentaryRepers } from '../lib/documentary-indicators';
-import { documentaryConditionPanel } from './documentary-conditions';
+import {
+  documentaryConditionPanel,
+  appendConditions,
+} from './documentary-conditions';
 import { saveView } from './saved-views';
 import { initializeComparePicker } from './compare-picker';
 import { bindComparisonTabs, revealComparisonTab } from './comparison-tabs';
@@ -725,8 +728,30 @@ function start() {
           indicator.repers.filter(({ id }) => id === 'age' || id === 'duree'),
           anchor,
         );
+        const others = el('details', undefined, 'documentary-proof');
+        others.append(el('summary', 'Accès, pension et calendrier'));
+        appendConditions(
+          others,
+          indicator.repers.filter(({ id }) => id !== 'age' && id !== 'duree'),
+          anchor,
+        );
         column.append(
           el('p', indicator.summary, 'documentary-state'),
+          ...(indicator.caveat
+            ? [el('p', indicator.caveat, 'documentary-note')]
+            : []),
+          el(
+            'p',
+            'Revue du ' +
+              date(indicator.dates.reviewedOn) +
+              ' · ' +
+              indicator.references.version,
+            'documentary-state',
+          ),
+          ...(indicator.review?.message
+            ? [el('p', indicator.review.message, 'documentary-note')]
+            : []),
+          others,
           anchor('Lire les repères et les conditions', indicator.url),
           document.createTextNode(' · '),
           anchor('Studio', indicator.studio),

@@ -5,14 +5,17 @@ import "encoding/json"
 // Keep the full edition in polradar_donnees. The answer surfaces only the
 // two facets that directly answer the question on retirement conditions.
 type answerIndicator struct {
-	ID      string                     `json:"id"`
-	Author  string                     `json:"auteur"`
-	URL     string                     `json:"url"`
-	Summary string                     `json:"resume"`
-	Limits  string                     `json:"limites"`
-	Method  answerIndicatorMethod      `json:"methode"`
-	Version string                     `json:"versionId"`
-	Terms   []answerIndicatorCondition `json:"conditions"`
+	ID       string                     `json:"id"`
+	Author   string                     `json:"auteur"`
+	URL      string                     `json:"url"`
+	Summary  string                     `json:"resume"`
+	Limits   string                     `json:"limites"`
+	Method   answerIndicatorMethod      `json:"methode"`
+	Version  string                     `json:"versionId"`
+	Caveat   string                     `json:"vigilance,omitempty"`
+	Reviewed string                     `json:"dateRevue,omitempty"`
+	Recheck  string                     `json:"revueAFaire,omitempty"`
+	Terms    []answerIndicatorCondition `json:"conditions"`
 }
 
 type answerIndicatorMethod struct {
@@ -59,6 +62,13 @@ func (c *snapshot) attachComparisonIndicators(result *documentaryAnswer) error {
 			if !cited {
 				continue
 			}
+			var dates, review record
+			if raw := indicator["dates"]; raw != nil && json.Unmarshal(raw, &dates) != nil {
+				return invalidCorpus
+			}
+			if raw := indicator["review"]; raw != nil && json.Unmarshal(raw, &review) != nil {
+				return invalidCorpus
+			}
 			var method answerIndicatorMethod
 			var facets []answerIndicatorCondition
 			href := answerPageURL(indicator.str("url"))
@@ -70,6 +80,7 @@ func (c *snapshot) attachComparisonIndicators(result *documentaryAnswer) error {
 				ID: indicator.str("id"), Author: item.Author, URL: href,
 				Summary: indicator.str("summary"), Limits: indicator.str("limits"),
 				Method: method, Version: refs.str("version"),
+				Caveat: indicator.str("caveat"), Reviewed: dates.str("reviewedOn"), Recheck: review.str("message"),
 			}
 			for _, facet := range facets {
 				if facet.ID == "age" || facet.ID == "duree" {

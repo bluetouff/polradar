@@ -54,3 +54,11 @@ Le numéro 1 est l’édition initiale des deux méthodes. Une révision des cri
 ## Retour arrière
 
 Le code et la qualification se livrent ensemble. Pour revenir au comportement précédent, réutiliser une révision complète du site et de son service ou rétablir les changements sur une branche puis reconstruire l’édition. Le nouveau service accepte les éditions antérieures pour leurs collections disponibles. Les lectures qui demandent un SHA différent appliquent la reprise prévue par le contrat. La procédure d’activation et de retour arrière reste celle du dépôt. [Procédure d’exploitation](../deploy/README.md#retour-arrière)
+
+## Contrôle des pièces, version 1
+
+La clé d’un passage comprend la version, l’identifiant du document, l’URL complète et le localisateur. Pour citer une autre fiche, le lien `complement` doit nommer les deux versions, le critère, la source et le passage. Le contrôle conserve l’identité de l’auteur et la portée de l’engagement. Ainsi, le plancher de 160 trimestres éclaire la durée et la décote. Son articulation avec le taux plein automatique à 67 ans reste à préciser, même avec cinq repères documentés.
+
+Le champ `review` complète les méthodes de comptage v1 sans en changer les résultats. Les empreintes de contrôle SHA-256 sont établies sur les pièces disponibles dans l’édition de référence du 13 décembre 2026 pour les annotations du 9 décembre, en JSON avec clés triées et listes ordonnées. Pour les retraites, les entrées sont les versions liées triées par identifiant, les sources triées par identifiant puis les annotations des critères. Pour les évolutions, les entrées sont les états de chaque dossier et leurs sources, dans l’ordre du dossier. Une nouvelle version principale ou complémentaire ou un changement des données relues déclenche `a-relire`. Le résultat historique reste daté. Un changement de fichier ne qualifie jamais à lui seul une évolution politique.
+
+Une empreinte vérifie les pièces enregistrées. Elle ne surveille pas la page distante. Vérifier les passages et leurs liens avant de renouveler une empreinte et la date de revue. Les éditions antérieures sans contrôle gardent leur méthode et leurs dates propres.
