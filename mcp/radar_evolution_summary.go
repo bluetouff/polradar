@@ -9,7 +9,7 @@ import (
 func (f *radarEvolution) matches(a radarArgs) bool {
 	return a.Vue == f.Theme &&
 		(a.Candidat == "" || slices.Contains(f.Candidats, a.Candidat)) &&
-		(a.Famille == "" || a.Famille == f.family) &&
+		(a.Famille == "" || a.Famille == f.family || f.Theme == "questionnaires" && slices.Contains(f.families, a.Famille)) &&
 		(a.Frequence == "" || a.Frequence == f.Frequence) &&
 		a.Depuis <= f.day() && (a.Date == "" || f.day() <= a.Date)
 }
@@ -29,7 +29,10 @@ func (f *radarEvolution) entry(d *explorerData) explorerFields {
 		}
 	case "genealogie":
 		e["famille"] = f.family
+	case "questionnaires":
+		e["preuves"] = f.Preuves
 	case "tendance":
+		e["institut"], e["preuves"] = d.rows[f.Preuves[0]].Institute, f.Preuves
 		for _, v := range d.Changes {
 			if v.ID == f.Candidats[0] && v.A == f.Preuves[0] && v.B == f.Preuves[1] {
 				e["ecartPoints"] = v.Delta
@@ -47,7 +50,7 @@ func evolutionExamples(facts []*radarEvolution, a radarArgs) []*radarEvolution {
 	if len(facts) < 2 {
 		return facts
 	}
-	if a.Famille != "" {
+	if a.Famille != "" || a.Vue == "tendance" && a.Candidat != "" {
 		cost := 0
 		for _, f := range facts {
 			cost += len(f.Preuves)
@@ -90,7 +93,7 @@ func (c *snapshot) evolutionSummary(d *explorerData, a radarArgs) (any, bool, er
 	} else {
 		for i := range doc.Fiches {
 			f := &doc.Fiches[i]
-			if f.matches(a) {
+			if f.matches(a) && (a.Institut == "" || !slices.ContainsFunc(f.Preuves, func(key string) bool { return d.rows[key].Institute != a.Institut })) {
 				facts = append(facts, f)
 			}
 		}
@@ -107,7 +110,7 @@ func (c *snapshot) evolutionSummary(d *explorerData, a radarArgs) (any, bool, er
 		counts[f.Etat]++
 	}
 	summary := explorerFields{"vue": a.Vue, "effectifs": counts, "donnees": site + "/api/radar/evolutions.json", "editionCourante": d.AsOf}
-	for key, value := range map[string]string{"candidat": a.Candidat, "famille": a.Famille, "frequence": a.Frequence, "depuis": a.Depuis, "date": a.Date, "ref": a.Ref} {
+	for key, value := range map[string]string{"candidat": a.Candidat, "institut": a.Institut, "famille": a.Famille, "frequence": a.Frequence, "depuis": a.Depuis, "date": a.Date, "ref": a.Ref} {
 		if value != "" {
 			summary[key] = value
 		}
@@ -116,7 +119,7 @@ func (c *snapshot) evolutionSummary(d *explorerData, a radarArgs) (any, bool, er
 		summary["reconstitution"] = true
 	}
 	examples := evolutionExamples(facts, a)
-	if len(facts) > len(examples) && len(facts) <= 100 && a.Candidat != "" && a.Vue != "questionnaires" {
+	if len(facts) > len(examples) && len(facts) <= 100 && (a.Candidat != "" || a.Famille != "" || a.Institut != "") {
 		timeline := make([]explorerFields, 0, len(facts))
 		for _, f := range slices.Backward(facts) {
 			timeline = append(timeline, f.entry(d))
@@ -156,6 +159,7 @@ func (c *snapshot) evolutionSummary(d *explorerData, a radarArgs) (any, bool, er
 		link = facts[0].link(d)
 	}
 	summary["exemples"] = len(examples)
+	summary["exemplesExhaustifs"] = len(examples) == len(facts)
 	note := "Premier tour. " + notes[a.Vue] + " Le champ date indique la publication la plus récente des pièces de la fiche."
 	if len(examples) < len(facts) {
 		note += " Effectifs complets, exemples sélectionnés. Citez resume.donnees pour les décomptes. Pour le détail, passez un id dans ref."
@@ -198,7 +202,7 @@ func (c *snapshot) evolutionCitations(d *explorerData, analysis *analysisDocumen
 		} else if len(scores[key]) > 0 {
 			p["scores"] = scores[key]
 		}
-		if a.Vue == "genealogie" {
+		if a.Vue == "genealogie" || a.Vue == "tendance" {
 			p["scenario"] = r.Title
 		}
 		if a.Vue == "questionnaires" && a.Ref != "" {

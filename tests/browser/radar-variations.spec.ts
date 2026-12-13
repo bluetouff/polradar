@@ -63,7 +63,9 @@ test('Les deux relevés restent lisibles à 320 pixels et les dates inversées s
 }) => {
   await page.setViewportSize({ width: 320, height: 740 });
   await page.goto(home + comparison);
+  await expect(page.locator('#rv-select summary')).toBeVisible();
   await page.locator('#rv-select summary').press('Enter');
+  await expect(page.locator('#rv-from')).toBeVisible();
   await page.locator('#rv-from').fill('2026-12-05');
   await expect(page.locator('#rv-result')).toBeHidden();
   await expect(page.locator('#rv-notice')).toContainText('deux dates valides');

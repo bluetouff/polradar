@@ -11,11 +11,22 @@ import (
 // A synthesis never truncates the calculation. The examples below are witnesses,
 // not a first page. Reject rather than silently drop filters from another view.
 func (d *explorerData) summaryFilters(a *radarArgs) bool {
-	if a.Offset != 0 || a.Limit != 0 || a.Format != "" || a.Tour != "" || a.Institut != "" ||
+	if a.Offset != 0 || a.Limit != 0 || a.Format != "" || a.Tour != "" ||
 		a.Type != "" || a.Retrait != "" || a.Paire != "" || a.Avec != nil || a.Sans != nil || a.Empreinte != "" ||
 		a.Scores != nil || a.Enquete != "" || a.Repetee || a.Regle != "" || a.Seuil != 0 || a.Mesure != "" ||
 		a.Base != "" || a.Repere != "" || len(a.Ref) > 160 {
 		return false
+	}
+	if a.Institut != "" {
+		if a.Vue != "tendance" && a.Vue != "genealogie" && a.Vue != "questionnaires" {
+			return false
+		}
+		name := normalize(a.Institut)
+		i := slices.IndexFunc(d.Rows, func(r explorerRow) bool { return r.Round == "premier" && normalize(r.Institute) == name })
+		if name == "" || i < 0 {
+			return false
+		}
+		a.Institut = d.Rows[i].Institute
 	}
 	for _, id := range []*string{&a.Candidat, &a.Adversaire, &a.Pivot} {
 		if *id != "" {
@@ -40,7 +51,13 @@ func (d *explorerData) summaryFilters(a *radarArgs) bool {
 		return false
 	}
 	if a.Vue == "variations" || evolutionSection(a.Vue) != "" || strings.HasPrefix(a.Ref, "evo-") {
-		if a.Adversaire != "" || a.Pivot != "" || a.Minimum != 0 || a.Jours != nil || a.Famille != "" && (a.Vue != "genealogie" || !evolutionFamily(a.Famille)) {
+		if a.Adversaire != "" || a.Pivot != "" || a.Minimum != 0 {
+			return false
+		}
+		if a.Jours != nil && (*a.Jours != 30 || a.Vue != "variations" && a.Vue != "historique") {
+			return false
+		}
+		if a.Famille != "" && (a.Vue != "genealogie" && a.Vue != "questionnaires" || !evolutionFamily(a.Famille)) {
 			return false
 		}
 		if a.Ref != "" {
@@ -302,13 +319,13 @@ func (d *explorerData) summaryRoute(text string) explorerFields {
 	}
 	switch {
 	case has("variation", "variations", "entre deux dates", "depuis hier", "calendrier", "sortie de periode", "echeance", "expire", "expiration", "pourquoi le radar", "pourquoi ca change", "pourquoi ca bouge"):
-		add(radarWatch, "synthese", "variations", "candidat, depuis et date facultatifs pour les fenêtres de 30 jours et leurs échéances sans nouvelle publication")
+		add(radarWatch, "synthese", "variations", "candidat requis, depuis et date facultatifs pour les fenêtres de 30 jours et leurs échéances sans nouvelle publication")
 	case has("duree de vie", "duree", "devenir des signaux", "signaux confirmes", "signal confirme", "vague suivante"):
 		add(radarWatch, "synthese", "duree", "candidat facultatif pour le suivi des signaux à la vague comparable suivante")
 	case has("historique des affirmations", "historique d une affirmation", "suivi des affirmations", "changements de verdict", "verdicts"):
 		add(radarWatch, "synthese", "historique", "candidat, frequence, depuis et date facultatifs pour les changements de verdict à la date du constat")
 	case has("questionnaires", "questionnaire", "libelles des questions"):
-		add(radarWatch, "synthese", "questionnaires", "candidat facultatif pour comparer les conditions et libellés")
+		add(radarWatch, "synthese", "questionnaires", "candidat, institut et famille facultatifs pour comparer les conditions et libellés")
 	case has("genealogie", "famille de scenarios", "familles de scenarios", "candidature unique"):
 		add(radarWatch, "synthese", "genealogie", "candidat facultatif pour les familles d’hypothèses, sans inférer de variation")
 	case has("tendance", "tendances", "perimetre constant", "liste constante", "vagues comparables"):

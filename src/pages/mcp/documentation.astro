@@ -253,8 +253,12 @@ const steps = [
           <code>droite-centre</code>, <code>centre</code>,
           <code>gauche-hors-lfi</code> et <code>gauche-hors-npa</code>. La vue{' '}
           <code>questionnaires</code> distingue les variations de liste, de
-          question et de méthode. Les dates filtrent la publication de la
-          dernière pièce de chaque fiche.
+          question et de méthode. Sur ces trois vues, <code>institut</code>{' '}
+          impose le même institut pour toutes les pièces. Pour deux
+          questionnaires,
+          <code>famille</code> exige que les deux tests nomment explicitement la
+          même hypothèse. Les dates filtrent la publication de la dernière pièce
+          de chaque fiche.
         </li>
         <li>
           <a href="/radar/evolutions/#vue=duree">Suivi des signaux</a>. La vue{' '}
@@ -297,8 +301,12 @@ const steps = [
       </p>
       <p>
         Quand <code>resume.complet</code> vaut vrai, les décomptes couvrent
-        toute la sélection. Les exemples éclairent le résultat. Inutile de
-        demander une autre page. Lisez les limites et citez <code>url</code>
+        toute la sélection. Si <code>resume.exemplesExhaustifs</code> vaut faux,
+        les exemples couvrent une partie des fiches. Pour retrouver une
+        comparaison précise, repérez ses preuves dans
+        <code>resume.chronologie</code> si elle est disponible et passez
+        l’identifiant de la fiche dans <code>ref</code>. Inutile de demander une
+        autre page. Lisez les limites et citez <code>url</code>
         avec les pages <code>source</code> et <code>questionnaire</code> de
         chaque pièce de <code>aCiter</code>. Pour une nouvelle question sur la
         même édition, passez <code>revisionDuSite</code> dans{' '}

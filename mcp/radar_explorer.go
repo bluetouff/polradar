@@ -27,20 +27,20 @@ var radarDescriptions = map[string]string{
 	radarFind:          "Quelles listes ou quels duels ont été testés ? Filtrer par avec et sans. Si proches=true, lire manquants et enTrop avant de citer.",
 	radarSensitivity:   "Que change une candidature dans la même enquête ? Choisir type, puis lire les écarts B moins A en points. Aucun transfert déduit.",
 	radarQualification: "Où le candidat figure-t-il parmi les deux premiers ? Rangs observés, duels et écarts. topTwo nul reste indéterminé. Aucune probabilité.",
-	radarWatch:         "Sondages, mode=synthese. Vues par candidat : variations (deux dates et calendrier conditionnel), indicateurs, memoire, affirmation (classement ou avance), convergence (instituts). Registre : vue=registre. Fiches, candidat facultatif : tendance à périmètre constant, genealogie des scénarios, questionnaires, duree des signaux, historique des affirmations. Détail : ref seule. Si resume.complet, citer url, source et questionnaire de chaque pièce de aCiter puis arrêter. Journal : mode=signaux. Scores : mode=analyses, vue=origine. Duels et reports : mode=parcours.",
+	radarWatch:         "Sondages, mode=synthese. Vues par candidat : variations (deux dates et calendrier conditionnel), indicateurs, memoire, affirmation (classement ou avance), convergence (instituts). Registre : vue=registre. Fiches, candidat facultatif : tendance à périmètre constant, genealogie des scénarios, questionnaires, duree des signaux, historique des affirmations. Détail : ref seule. resume.complet porte sur les décomptes. Si exemplesExhaustifs=false, lire la chronologie ou demander une ref pour un cas précis. Citer url, source et questionnaire de aCiter. Journal : mode=signaux. Scores : mode=analyses, vue=origine. Duels et reports : mode=parcours.",
 	radarReplay:        "Qu’avait-on publié à cette date ? Distinguer la reconstitution de l’archive alors disponible (edition). Aucune causalité déduite.",
 	radarCompare:       "Lire les deux listes et leurs pages sources. Passer paire.id de radar_candidate_sensitivity dans paire.",
 }
 
 type radarArgs struct {
 	Question         string   `json:"question,omitempty" jsonschema:"Orientation seule en mode synthese. Indiquer uniquement la question en français pour identifier le calcul approprié. Pour obtenir des chiffres, utiliser directement les paramètres structurés."`
-	Famille          string   `json:"famille,omitempty" jsonschema:"genealogie : droite-centre, centre, gauche-hors-lfi ou gauche-hors-npa. Avec pivot en synthese : avec ou sans. comprendre : comparaisons par instituts, vagues, options, sansSerie. mouvements par evolution, configuration, indetermine. configurations par toutes, repetees, unique."`
+	Famille          string   `json:"famille,omitempty" jsonschema:"genealogie et questionnaires (les deux tests) : droite-centre, centre, gauche-hors-lfi ou gauche-hors-npa. Avec pivot en synthese : avec ou sans. comprendre : comparaisons par instituts, vagues, options, sansSerie. mouvements par evolution, configuration, indetermine. configurations par toutes, repetees, unique."`
 	Pivot            string   `json:"pivot,omitempty" jsonschema:"synthese vue affirmation avec famille=avec ou sans, sans adversaire. Dans comprendre, vue configurations avec candidat, distingue les présences incertaines."`
 	Avec             []string `json:"avec,omitempty" jsonschema:"Identifiants ou noms complets requis dans la liste."`
 	Sans             []string `json:"sans,omitempty" jsonschema:"Identifiants ou noms complets à exclure."`
 	Tour             string   `json:"tour,omitempty" jsonschema:"Tour de scrutin, premier par défaut."`
 	Candidat         string   `json:"candidat,omitempty" jsonschema:"Identifiant ou nom complet, par exemple philippe."`
-	Institut         string   `json:"institut,omitempty" jsonschema:"Nom de l’institut."`
+	Institut         string   `json:"institut,omitempty" jsonschema:"Nom de l’institut. En synthese, pour tendance, genealogie et questionnaires, toutes les pièces doivent provenir de cet institut."`
 	Type             string   `json:"type,omitempty" jsonschema:"Type de changement de liste, retrait par défaut."`
 	Retrait          string   `json:"retrait,omitempty" jsonschema:"Personne retirée pour un retrait isolé."`
 	Paire            string   `json:"paire,omitempty" jsonschema:"Identifiant exact de la paire."`
@@ -49,7 +49,7 @@ type radarArgs struct {
 	Ref              string   `json:"ref,omitempty" jsonschema:"En synthese, envoyer ref seule. Préfixes evo- (fiche), reg-, mvt-, cfg-, mem-, ou progression-<candidat>-<jours> (7, 21, 30, 90), deuxieme-<jours> (7, 30, 90). Sinon identifiant de comprendre, liste, duel ou signal."`
 	Frequence        string   `json:"frequence,omitempty" jsonschema:"toujours, parfois (au moins une fois) ou jamais, notamment en vue historique. Pour affirmation sans quantificateur : constat. Présence parmi les deux premiers ou avance stricte sur adversaire."`
 	Empreinte        string   `json:"empreinte,omitempty" jsonschema:"Vue integrer. Empreinte stamp avec ref pour vérifier la version citée."`
-	Jours            *int     `json:"jours,omitempty" jsonschema:"Fenêtre de terrain. 30 par défaut. affirmation, questions et alertes exigent 7, 30 ou 90."`
+	Jours            *int     `json:"jours,omitempty" jsonschema:"Fenêtre de terrain. 30 par défaut. variations et historique acceptent uniquement 30. affirmation, questions et alertes exigent 7, 30 ou 90."`
 	Adversaire       string   `json:"adversaire,omitempty" jsonschema:"Avec candidat pour affirmation, convergence, face, ecarts en analyses, alertes lead ou duel et robustesse."`
 	Scores           []string `json:"scores,omitempty" jsonschema:"origine uniquement. Scores exacts sans unité, comme lisnard=23 ou 18.5."`
 	Enquete          string   `json:"enquete,omitempty" jsonschema:"Identifiant d’enquête à lire, ou à écarter en robustesse."`
@@ -698,7 +698,7 @@ func radarCorrection(tool string, a radarArgs) string {
 			return "Indiquez candidat et éventuellement depuis et date (AAAA-MM-JJ), dans l’ordre et dans la période publiée. La fenêtre de chaque relevé est fixée à 30 jours. Omettez les autres filtres."
 		}
 		if evolutionSection(a.Vue) != "" || strings.HasPrefix(a.Ref, "evo-") {
-			return "Donnez une vue et éventuellement candidat. historique accepte frequence, genealogie accepte famille. Omettez les dates pour duree. Pour une fiche précise, envoyez uniquement mode=synthese et ref."
+			return "Donnez une vue et éventuellement candidat. historique accepte frequence, genealogie et questionnaires acceptent famille. institut filtre tendance, genealogie et questionnaires. Omettez les dates pour duree. Pour une fiche précise, envoyez uniquement mode=synthese et ref."
 		}
 		return "Choisissez registre ou une ref, affirmation avec candidat, convergence avec candidat et adversaire, indicateurs ou memoire avec candidat. Omettez format, limit et offset. Pour une orientation, passez uniquement mode=synthese et question."
 	case "affirmation":

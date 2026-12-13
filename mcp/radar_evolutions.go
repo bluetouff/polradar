@@ -25,6 +25,7 @@ type radarEvolution struct {
 	Titre, Constat, Limite, Etat                 string
 	Candidats, Preuves                           []string
 	cause, family                                string
+	families                                     []string
 	counts                                       variationCount
 	followup                                     radarFollowup
 }
@@ -249,9 +250,36 @@ func (c *snapshot) evolutionData(d *explorerData, analysis *analysisDocument) (*
 		}
 		doc.byID[f.ID] = f
 	}
+	doc.indexQuestionnaireFamilies()
 	if !c.evolutionFollowups(d, durations) {
 		return nil, invalidCorpus
 	}
 	c.evolutions = doc
 	return doc, nil
+}
+
+// Only explicitly named hypotheses shared by both tests qualify.
+// Keep memberships independent of dates, candidate names and institutes.
+func (doc *radarEvolutions) indexQuestionnaireFamilies() {
+	byTest := map[string][]string{}
+	for i := range doc.Fiches {
+		f := &doc.Fiches[i]
+		if f.Theme != "genealogie" {
+			continue
+		}
+		for _, id := range f.Preuves {
+			byTest[id] = append(byTest[id], f.family)
+		}
+	}
+	for i := range doc.Fiches {
+		f := &doc.Fiches[i]
+		if f.Theme != "questionnaires" {
+			continue
+		}
+		for _, family := range byTest[f.Preuves[0]] {
+			if slices.Contains(byTest[f.Preuves[1]], family) {
+				f.families = append(f.families, family)
+			}
+		}
+	}
 }

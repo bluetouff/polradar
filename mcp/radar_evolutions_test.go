@@ -240,3 +240,54 @@ func TestPublishedRadarEvolutions(t *testing.T) {
 	}
 	t.Logf("%d références, maximum %d octets", len(doc.Fiches), largest)
 }
+
+func TestRadarEvolutionSelection(t *testing.T) {
+	_, d := variationFixture()
+	d.Rows[0].Institute = "Ifop"
+	thirty, seven := 30, 7
+	for _, a := range []radarArgs{
+		{Vue: "variations", Candidat: "a", Jours: &thirty},
+		{Vue: "historique", Jours: &thirty},
+		{Vue: "tendance", Candidat: "a", Institut: "ifop"},
+		{Vue: "genealogie", Famille: "centre", Institut: "IFOP"},
+		{Vue: "questionnaires", Famille: "centre", Institut: "ifop"},
+	} {
+		a.Mode = "synthese"
+		if !d.filters(radarWatch, &a) || a.Institut != "" && a.Institut != "Ifop" {
+			t.Fatalf("Filtres valides refusés %+v", a)
+		}
+	}
+	for _, a := range []radarArgs{
+		{Vue: "variations", Candidat: "a", Jours: &seven},
+		{Vue: "variations", Candidat: "a", Institut: "Ifop"},
+		{Vue: "tendance", Jours: &thirty},
+		{Vue: "tendance", Candidat: "a", Institut: "inconnu"},
+		{Vue: "tendance", Candidat: "a", Famille: "centre"},
+		{Vue: "questionnaires", Famille: "inconnue"},
+		{Ref: "evo-inconnue", Institut: "Ifop"},
+	} {
+		a.Mode = "synthese"
+		if d.filters(radarWatch, &a) {
+			t.Fatalf("Filtre ignoré %+v", a)
+		}
+	}
+	doc := radarEvolutions{Fiches: []radarEvolution{
+		{Theme: "questionnaires", Preuves: []string{"a", "b"}},
+		{Theme: "questionnaires", Preuves: []string{"a", "c"}},
+		{Theme: "genealogie", family: "centre", Preuves: []string{"a"}},
+		{Theme: "genealogie", family: "centre", Preuves: []string{"b"}},
+		{Theme: "genealogie", family: "droite-centre", Preuves: []string{"a", "c"}},
+	}}
+	doc.indexQuestionnaireFamilies()
+	arg := radarArgs{Vue: "questionnaires", Famille: "centre"}
+	if !doc.Fiches[0].matches(arg) || doc.Fiches[1].matches(arg) {
+		t.Fatal("Les deux hypothèses doivent être explicitement rattachées à la même famille")
+	}
+	var series []*radarEvolution
+	for i := 0; i < 4; i++ {
+		series = append(series, &radarEvolution{Theme: "tendance", Etat: "comparable", Preuves: []string{"a", "b"}})
+	}
+	if len(evolutionExamples(series, radarArgs{Vue: "tendance", Candidat: "a"})) != 4 {
+		t.Fatal("Une liste comparable de la même vague est absente")
+	}
+}
