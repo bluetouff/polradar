@@ -277,8 +277,14 @@ const status = {
               {events.map((event) => (
                 <li data-radar-panels>
                   <a href={'#evenement-' + event.id}>
-                    {formatDate(event.date)} ·{' '}
-                    {chronologyDateLabel(event.dateKind, language)} ·{' '}
+                    {english ? (
+                      formatDate(event.date)
+                    ) : (
+                      <time datetime={event.date}>
+                        {formatDate(event.date)}
+                      </time>
+                    )}{' '}
+                    · {chronologyDateLabel(event.dateKind, language)} ·{' '}
                     <span lang={eventLabels.get(event.id)?.language}>
                       {eventLabels.get(event.id)?.text}
                     </span>
@@ -286,27 +292,33 @@ const status = {
                   <article
                     id={'evenement-' + event.id}
                     class="radar-panel radar-chron-row"
-                    data-date={event.date}
+                    data-date={english ? event.date : undefined}
                     data-date-kind={event.dateKind}
                   >
-                    <span class="radar-chron-kind radar-event-kind">
-                      <Icon name="clock" />{' '}
-                      {chronologyDateLabel(event.dateKind, language)}
-                    </span>
-                    <h3 lang={eventLabels.get(event.id)?.language}>
-                      {eventLabels.get(event.id)?.text}
-                    </h3>
+                    {english && (
+                      <>
+                        <span class="radar-chron-kind radar-event-kind">
+                          <Icon name="clock" />{' '}
+                          {chronologyDateLabel(event.dateKind, language)}
+                        </span>
+                        <h3 lang={eventLabels.get(event.id)?.language}>
+                          {eventLabels.get(event.id)?.text}
+                        </h3>
+                      </>
+                    )}
                     <p>
-                      <time datetime={event.date}>
-                        {formatDate(event.date)}
-                      </time>
+                      {english && (
+                        <time datetime={event.date}>
+                          {formatDate(event.date)}
+                        </time>
+                      )}
                       {event.time &&
-                        t(' à ', ' at ') +
+                        (english ? ' at ' : '') +
                           event.time +
                           ' (' +
                           event.timezone +
                           ')'}
-                      {' · '}
+                      {(english || event.time) && ' · '}
                       {status[event.status as keyof typeof status] ??
                         event.status}
                     </p>
@@ -341,6 +353,14 @@ const status = {
           </div>
         </div>
       </details>
+      {!english && (
+        <template id="chron-entete">
+          <span class="radar-chron-kind radar-event-kind">
+            <Icon name="clock" />{' '}
+          </span>
+          <h3></h3>
+        </template>
+      )}
     </div>
   )}
 </section>
@@ -406,9 +426,31 @@ const status = {
     const scale = chronology.querySelector<HTMLElement>('[data-chron-scale]')!;
     // Without JS each source opens under its catalogue link via :target.
     // Reuse the same articles for the interactive timeline.
-    panels[1]?.append(
-      ...chronology.querySelectorAll('#chronologie-catalogue .radar-chron-row'),
+    const articles = chronology.querySelectorAll<HTMLElement>(
+      '#chronologie-catalogue .radar-chron-row',
     );
+    // The title, kind and date are already visible in each catalogue link.
+    // Restore that context before the article moves away from its link.
+    const header =
+      chronology.querySelector<HTMLTemplateElement>('#chron-entete');
+    if (header) {
+      for (const article of articles) {
+        const link = article.previousElementSibling!;
+        const label = link.querySelector('span')!;
+        const fragment = header.content.cloneNode(true) as DocumentFragment;
+        const heading = fragment.querySelector('h3')!;
+        heading.textContent = label.textContent;
+        heading.lang = label.lang || 'fr';
+        fragment
+          .querySelector('span')!
+          .append(chronologyDateLabel(article.dataset.dateKind, language));
+        const time = link.querySelector('time')!;
+        article.dataset.date = time.dateTime;
+        article.querySelector('p')!.prepend(time.cloneNode(true), ' · ');
+        article.prepend(fragment);
+      }
+    }
+    panels[1]?.append(...articles);
     const eventRows = Array.from(
       panels[1]?.querySelectorAll<HTMLElement>('.radar-chron-row') ?? [],
       (row) => ({

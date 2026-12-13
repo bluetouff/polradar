@@ -32,6 +32,17 @@ test('Premier tour, accès direct aux preuves et distinction des éditions', asy
     await expect(lines.locator('.rp-dossier textarea')).toHaveValue(
       new RegExp(item.id),
     );
+    await lines.getByRole('button', { name: 'Copier la requête MCP' }).click();
+    const request = JSON.parse(
+      await lines.locator('.rp-dossier textarea').inputValue(),
+    );
+    expect(request.arguments).toMatchObject({
+      mode: 'comprendre',
+      format: 'dossier',
+      vue,
+      ref: item.id,
+      expectedRevision: doc.sourceCommit,
+    });
     expect(
       await page.evaluate(
         () => document.documentElement.scrollWidth - window.innerWidth,

@@ -759,6 +759,9 @@
   border-radius: 0.55rem;
   padding: 0.7rem 0.85rem;
 }
+#chronologie-catalogue:lang(fr) .radar-chron-row:target {
+  scroll-margin-top: 12rem;
+}
 .radar-chron-row p {
   margin: 0.16rem 0;
 }

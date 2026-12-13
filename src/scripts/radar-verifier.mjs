@@ -11,6 +11,7 @@ import {
   verifierAffirmation,
 } from '../lib/radar/affirmations.mjs';
 import { dossier } from '../lib/radar/dossier.mjs';
+import { adresse } from '../lib/radar/dossier-data.mjs';
 
 const $ = (id) => document.getElementById('rv-' + id);
 const root = document.getElementById('rv');
@@ -267,7 +268,9 @@ function start(data, doc) {
         const label =
           p.points.toLocaleString('fr-FR', { signDisplay: 'exceptZero' }) +
           (Math.abs(p.points) >= 2 ? ' points' : ' point');
-        const link = anchor(label, p.url);
+        const href = adresse(p.url);
+        if (!href) return el('span', label);
+        const link = anchor(label, href);
         link.setAttribute(
           'aria-label',
           label + ' · ' + p.institut + ' · ' + date(p.fin),

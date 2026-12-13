@@ -416,6 +416,7 @@ function load(doc) {
           analyse: r,
           outil: {
             mode: 'comprendre',
+            format: 'dossier',
             vue,
             ref: r.id,
             expectedRevision: doc.sourceCommit,
