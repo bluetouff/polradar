@@ -105,7 +105,10 @@ const steps = [
         première page avec les mêmes filtres. Reprenez le{' '}
         <code>revisionDuSite</code> indiqué dans l’erreur, ou lisez-le avec{' '}
         <code>polradar_corpus</code>. Pour rouvrir une pagination par curseur,
-        envoyez <code>cursor: "debut"</code>.
+        envoyez <code>cursor: "debut"</code>. Si <code>revisionDuService</code>{' '}
+        change, relisez <code>tools/list</code> avant de réutiliser les
+        arguments enregistrés. Pour la pagination, seule la révision du site va
+        dans <code>expectedRevision</code>.
       </p>
       <p>
         Si le schéma annonce <code>language</code>, utilisez <code>en</code>{' '}
@@ -167,7 +170,10 @@ const steps = [
         Avec <code>format: "court"</code>, la réponse privilégie le passage
         principal et les citations des faits. Les liens de version ouvrent les
         fiches avec toutes leurs sources. <code>format: "dossier"</code>
-        conserve les détails de la réponse documentaire.
+        conserve les détails de la réponse documentaire. Pour éviter les
+        doublons, lisez <code>structuredContent</code> quand il est disponible.
+        La représentation textuelle du même résultat sert aux clients qui lisent
+        uniquement le texte.
       </p>
       <p>
         Pour retrouver une pièce, appelez <code>polradar_answer</code> avec
@@ -225,7 +231,11 @@ const steps = [
           <code>radar_find_scenarios</code> accepte <code>avec: ["attal"]</code>
           , <code>sans: ["philippe"]</code> et <code>tour: "premier"</code> ou{' '}
           <code>"second"</code>. En l’absence de liste exacte,{' '}
-          <code>proches</code> distingue les critères manquants ou en trop.
+          <code>proches</code> vaut vrai si des listes voisines sont proposées.
+          Vérifiez <code>manquants</code> et <code>enTrop</code>. Pour lire une
+          enquête, passez <code>scenario.survey</code> dans <code>enquete</code>{' '}
+          de <code>radar_watch</code> en mode <code>analyses</code>, vue{' '}
+          <code>lecture</code>.
         </li>
         <li>
           <code>radar_candidate_sensitivity</code> avec{' '}
@@ -265,22 +275,57 @@ const steps = [
           écartez un <code>institut</code> ou une <code>enquete</code>, limitez
           à la liste de <code>ref</code> ou activez <code>repetee</code>. La vue{' '}
           <code>instituts</code> regroupe les listes identiques. Utilisez{' '}
-          <code>lecture</code> avec l’identifiant d’enquête,{' '}
           <code>solidite</code> pour les tableaux documentés et{' '}
           <code>questions</code> pour les tests manquants.
         </li>
         <li>
-          Avec <code>vue: "origine"</code>, envoyez uniquement des{' '}
-          <code>scores</code> exacts, par exemple{' '}
-          <code>["lisnard=23", "melenchon=21"]</code>. Pour <code>alertes</code>
-          , donnez une <code>regle</code> et éventuellement une date de
-          publication inclusive dans <code>depuis</code>. Les règles{' '}
-          <code>lead</code> (au moins deux instituts, paramètre{' '}
-          <code>minimum</code>) et <code>duel</code> demandent deux noms.
-          Utilisez <code>gap</code> avec un <code>seuil</code> strict en points
-          ou <code>claim</code> avec <code>candidat</code> et{' '}
-          <code>frequence</code>. L’agent conserve l’historique localement. Le
-          serveur ne crée aucun abonnement.
+          Pour retrouver un chiffre, essayez <code>radar_watch</code> avec{' '}
+          <code>
+            {JSON.stringify({
+              mode: 'analyses',
+              vue: 'origine',
+              scores: ['lisnard=23', 'melenchon=21'],
+              limit: 1,
+            })}
+          </code>
+          . Utilisez des scores exacts. Vérifiez la liste et la page source
+          avant d’attribuer la citation.
+        </li>
+        <li>
+          Pour vérifier une avance à une date donnée, envoyez à{' '}
+          <code>radar_watch</code> les arguments{' '}
+          <code>
+            {JSON.stringify({
+              mode: 'analyses',
+              vue: 'alertes',
+              regle: 'lead',
+              candidat: 'melenchon',
+              adversaire: 'lisnard',
+              date: '2026-12-12',
+              jours: 30,
+            })}
+          </code>
+          . Lisez <code>donnees.resume.actuel</code> pour les dernières vagues
+          dans chaque périmètre comparable. La convergence exige au moins deux
+          instituts et l’unanimité. Une égalité, une valeur indéterminée ou une
+          observation contraire l’empêche. Conservez les périmètres séparés.
+        </li>
+        <li>
+          Avec <code>lead</code>, <code>resume.etat</code> et{' '}
+          <code>resultats</code> conservent la lecture historique. Un ancien
+          déclenchement peut subsister après un retournement. Si{' '}
+          <code>actuel</code> manque, la situation courante reste indéterminée.{' '}
+          <code>depuis</code> filtre les déclenchements. <code>date</code>{' '}
+          arrête les publications et <code>jours</code> délimite les fins de
+          terrain.
+        </li>
+        <li>
+          Les autres règles d’alerte surveillent le premier <code>duel</code>{' '}
+          publié entre deux personnes, un écart entre les deuxième et troisième
+          scores strictement inférieur au <code>seuil</code> en points (
+          <code>gap</code>) ou une affirmation contredite (<code>claim</code>{' '}
+          avec <code>candidat</code> et <code>frequence</code>). L’agent
+          conserve l’historique localement. Le serveur ne crée aucun abonnement.
         </li>
         <li>
           Pour les <a href="/radar/parcours/">parcours du second tour</a> (MCP
@@ -323,7 +368,8 @@ const steps = [
         </li>
       </ul>
       <p>
-        Les dates de publication sont inclusives. Pour poursuivre, reprenez{' '}
+        Les dates de publication sont inclusives. <code>limit</code> règle le
+        nombre de résultats par page. Pour poursuivre, reprenez{' '}
         <code>suivant</code> dans <code>offset</code> avec{' '}
         <code>revisionDuSite</code> dans <code>expectedRevision</code>.
       </p>

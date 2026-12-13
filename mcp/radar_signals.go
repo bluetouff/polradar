@@ -4,6 +4,7 @@ import (
 	"crypto/sha256"
 	"encoding/base64"
 	"encoding/hex"
+	"fmt"
 	"path/filepath"
 	"slices"
 	"strings"
@@ -138,7 +139,7 @@ func previousSignals(a radarArgs, asOf string) (string, map[string]bool, error) 
 func (c *snapshot) exploreSignals(d *explorerData, a radarArgs) (any, bool, error) {
 	since, prior, err := previousSignals(a, d.AsOf)
 	if err != nil {
-		return nil, false, err
+		return nil, false, fmt.Errorf("%w Renvoyez le repere intact de la dernière page avec le même candidat ou recommencez avec depuis, sans repere.", err)
 	}
 	var doc signalDocument
 	if readData(filepath.Join(c.root, "api", "radar", "signaux.json"), 4<<20, &doc) != nil || !d.validSignals(&doc) {

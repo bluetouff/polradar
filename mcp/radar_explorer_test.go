@@ -43,6 +43,93 @@ func TestRadarExplorerTransport(t *testing.T) {
 	}
 	save(doc)
 	h := protocol(data, openUsage(t.TempDir(), time.Now()))
+	t.Run("redécouverte", func(t *testing.T) {
+		for range 2 {
+			res := rpc(h, "tools/list", map[string]any{})
+			var catalog struct {
+				Result struct {
+					Tools []struct {
+						Name        string
+						Description string
+						InputSchema struct {
+							Properties map[string]struct{ Description string }
+						}
+					}
+				}
+			}
+			if res.Code != 200 || json.Unmarshal(res.Body.Bytes(), &catalog) != nil {
+				t.Fatal("catalogue absent")
+			}
+			found := false
+			for _, tool := range catalog.Result.Tools {
+				if tool.Name != radarWatch {
+					continue
+				}
+				rule := tool.InputSchema.Properties["regle"].Description
+				found = strings.Contains(rule, "resume.actuel") && strings.Contains(rule, "resume.etat") && strings.Contains(tool.Description, "vue=origine")
+			}
+			if !found {
+				t.Fatal("lecture des alertes ou recherche de score absente du catalogue")
+			}
+		}
+	})
+	t.Run("corrections", func(t *testing.T) {
+		for _, tc := range []struct {
+			args map[string]any
+			hint string
+		}{
+			{map[string]any{"mode": "analyses", "vue": "origine", "scores": []string{"prive-test=9"}}, "scores="},
+			{map[string]any{"mode": "analyses", "vue": "alertes", "regle": "lead", "candidat": "a"}, "adversaire"},
+			{map[string]any{"mode": "analyses", "vue": "alertes", "regle": "gap", "date": "2026-01-03"}, "radar_replay"},
+			{map[string]any{"mode": "parcours", "vue": "ecarts", "adversaire": "a"}, "mode=analyses"},
+			{map[string]any{"mode": "signaux", "repere": "prive-test"}, "sans repere"},
+			{map[string]any{"mode": "candidat", "candidat": "a", "depuis": "2026-01-02", "offset": 1}, "expectedRevision"},
+		} {
+			res := runTool(h, radarWatch, tc.args)
+			var msg struct {
+				Result struct {
+					IsError bool
+					Content []struct{ Text string }
+					Meta    map[string]toolFailureMetadata `json:"_meta"`
+				}
+			}
+			if res.Code != 200 || json.Unmarshal(res.Body.Bytes(), &msg) != nil || !msg.Result.IsError || len(msg.Result.Content) != 1 || !strings.Contains(msg.Result.Content[0].Text, tc.hint) || strings.Contains(res.Body.String(), "prive-test") {
+				t.Errorf("correction attendue %q, réponse %.240s", tc.hint, res.Body.String())
+			}
+			meta := msg.Result.Meta["polradar.fr/erreur"]
+			if meta.Code != "parametre_invalide" || meta.Action != "corriger_arguments" || meta.Temporary {
+				t.Errorf("catégorie %v", meta)
+			}
+		}
+	})
+	t.Run("reprise", func(t *testing.T) {
+		req := map[string]any{"mode": "candidat", "candidat": "a", "depuis": "2026-01-02", "expectedRevision": strings.Repeat("b", 40)}
+		var msg struct {
+			Result struct {
+				IsError bool
+				Meta    map[string]toolFailureMetadata `json:"_meta"`
+			}
+		}
+		res := runTool(h, radarWatch, req)
+		if json.Unmarshal(res.Body.Bytes(), &msg) != nil || !msg.Result.IsError || !strings.Contains(res.Body.String(), "expectedRevision") {
+			t.Fatal("consigne de reprise absente")
+		}
+		meta := msg.Result.Meta["polradar.fr/erreur"]
+		if meta.Code != "revision_changee" || meta.Revision != c.commit {
+			t.Fatal("révision absente")
+		}
+		req["expectedRevision"] = meta.Revision
+		var next struct {
+			Result struct {
+				IsError           bool
+				StructuredContent output
+			}
+		}
+		res = runTool(h, radarWatch, req)
+		if json.Unmarshal(res.Body.Bytes(), &next) != nil || next.Result.IsError || next.Result.StructuredContent.Commit != c.commit {
+			t.Fatal("première page indisponible après reprise")
+		}
+	})
 	for _, tc := range []struct {
 		name string
 		args map[string]any

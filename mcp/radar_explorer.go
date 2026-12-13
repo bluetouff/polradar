@@ -1,6 +1,7 @@
 package main
 
 import (
+	"fmt"
 	"math"
 	"net/url"
 	"path/filepath"
@@ -23,12 +24,12 @@ const (
 
 var radarNames = []string{radarFind, radarSensitivity, radarQualification, radarWatch, radarReplay, radarCompare}
 var radarDescriptions = map[string]string{
-	radarFind:          "Trouver les listes et les duels testés, avec ou sans certaines personnes. Distinguer les résultats exacts des configurations proches. Les identifiants sont dans personnes.",
-	radarSensitivity:   "Mesurer les écarts entre deux listes publiées dans une même enquête, séparément par type de modification. Un écart ne démontre aucun transfert de voix.",
-	radarQualification: "Lire les rangs observés au premier tour, les écarts au deuxième score, les franchissements et les duels testés. Ne pas en déduire une probabilité.",
-	radarWatch:         "Relever les publications, les changements de liste ou les variations absolues de plus de deux points à périmètre comparable. Pour le journal, mode signaux avec depuis, puis repere pour les ajouts et retraits. Mode parcours pour les duels, les écarts, les vérifications, la suite des signaux, les reports, les retraits et les graphiques. Mode analyses pour comparer deux candidatures, tester la robustesse, retrouver un chiffre, lire une enquête, examiner la solidité et rejouer des alertes.",
-	radarReplay:        "Reconstituer les publications à une date et retrouver la dernière édition vérifiée alors disponible. Les événements voisins ne prouvent aucun lien causal.",
-	radarCompare:       "Lire deux listes d’une même enquête avec leurs effectifs, écarts et pages sources. Fournir l’identifiant paire renvoyé par radar_candidate_sensitivity.",
+	radarFind:          "Quelles listes ou quels duels ont été testés ? Filtrer par avec et sans. Si proches=true, lire manquants et enTrop avant de citer.",
+	radarSensitivity:   "Que change une candidature dans la même enquête ? Choisir type, puis lire les écarts B moins A en points. Aucun transfert déduit.",
+	radarQualification: "Où le candidat figure-t-il parmi les deux premiers ? Rangs observés, duels et écarts. topTwo nul reste indéterminé. Aucune probabilité.",
+	radarWatch:         "Suivre les publications ou vérifier un chiffre. Journal avec mode=signaux. Pour un score, mode=analyses, vue=origine, scores=[\"lisnard=23\"]. Pour une avance, vue=alertes, regle=lead. Pour les duels et reports, mode=parcours. limit=1 pour commencer.",
+	radarReplay:        "Qu’avait-on publié à cette date ? Distinguer la reconstitution de l’archive alors disponible (edition). Aucune causalité déduite.",
+	radarCompare:       "Lire les deux listes et leurs pages sources. Passer paire.id de radar_candidate_sensitivity dans paire.",
 }
 
 type radarArgs struct {
@@ -40,27 +41,27 @@ type radarArgs struct {
 	Type             string   `json:"type,omitempty" jsonschema:"Type de changement de liste, retrait par défaut."`
 	Retrait          string   `json:"retrait,omitempty" jsonschema:"Personne retirée pour un retrait isolé."`
 	Paire            string   `json:"paire,omitempty" jsonschema:"Identifiant exact de la paire."`
-	Mode             string   `json:"mode,omitempty" jsonschema:"Depuis est requis sauf pour parcours, analyses et en reprise. candidat, liste et variation exigent candidat. scenarios accepte avec, sans, institut et tour. signaux accepte candidat et repere."`
-	Vue              string   `json:"vue,omitempty" jsonschema:"Parcours : chemins, ecarts, verifier, suivi, reports, retrait, integrer. Analyses : face, ecarts, robustesse, origine, instituts, lecture, solidite, questions, alertes."`
+	Mode             string   `json:"mode,omitempty" jsonschema:"analyses ou parcours exigent vue. Sinon fournir depuis ou repere (signaux). candidat, liste et variation exigent candidat. scenarios accepte avec, sans, institut, tour."`
+	Vue              string   `json:"vue,omitempty" jsonschema:"parcours pour chemins, ecarts (2e et 3e), verifier, suivi, reports, retrait, integrer. analyses pour face, ecarts (A et B), robustesse, origine, instituts, lecture, solidite, questions, alertes."`
 	Ref              string   `json:"ref,omitempty" jsonschema:"Identifiant de liste ou de duel, ou du signal pour la vue suivi."`
-	Frequence        string   `json:"frequence,omitempty" jsonschema:"Vue verifier. Dans les deux premiers toujours, jamais ou parfois (au moins une fois). Fournir candidat."`
+	Frequence        string   `json:"frequence,omitempty" jsonschema:"verifier ou claim avec candidat. Dans les deux premiers, parfois signifie au moins une fois."`
 	Empreinte        string   `json:"empreinte,omitempty" jsonschema:"Vue integrer. Empreinte stamp avec ref pour vérifier la version citée."`
-	Jours            *int     `json:"jours,omitempty" jsonschema:"7, 30 (défaut), 90 ou 0 pour tout sauf questions et alertes. Base terrain par défaut."`
-	Adversaire       string   `json:"adversaire,omitempty" jsonschema:"Analyses. Deuxième candidature pour face, ecarts, robustesse et alertes lead ou duel."`
-	Scores           []string `json:"scores,omitempty" jsonschema:"Origine. 1 à 8 scores exacts sans unité, par exemple lisnard=23 ou 18.5."`
+	Jours            *int     `json:"jours,omitempty" jsonschema:"Fenêtre de terrain. 30 par défaut, 0 pour tout sauf questions et alertes."`
+	Adversaire       string   `json:"adversaire,omitempty" jsonschema:"Avec candidat pour face, ecarts en analyses, alertes lead ou duel et robustesse."`
+	Scores           []string `json:"scores,omitempty" jsonschema:"origine uniquement. Scores exacts sans unité, comme lisnard=23 ou 18.5."`
 	Enquete          string   `json:"enquete,omitempty" jsonschema:"Identifiant d’enquête à lire, ou à écarter en robustesse."`
 	Repetee          bool     `json:"repetee,omitempty" jsonschema:"Robustesse. Ne garder que les listes répétées dans des enquêtes distinctes après exclusions. Sinon ref restreint à sa liste exacte."`
-	Regle            string   `json:"regle,omitempty" jsonschema:"Alertes. lead (historique dans etat, dernières vagues dans actuel), gap (2e moins 3e), duel (première apparition), claim (affirmation contredite)."`
+	Regle            string   `json:"regle,omitempty" jsonschema:"alertes. lead avec date facultative, lire resume.actuel pour les dernières vagues et resume.etat pour l’historique. gap (2e moins 3e), duel (première apparition), claim (affirmation contredite)."`
 	Seuil            float64  `json:"seuil,omitempty" jsonschema:"Pour gap, écart strictement inférieur en points, 1 par défaut."`
-	Minimum          int      `json:"minimum,omitempty" jsonschema:"Pour lead, nombre minimal d’instituts distincts à liste identique, 2 par défaut."`
+	Minimum          int      `json:"minimum,omitempty" jsonschema:"lead. Minimum d’instituts par périmètre comparable, 2 par défaut."`
 	Mesure           string   `json:"mesure,omitempty" jsonschema:"Solidite. firm (choix), turnout (participation), abstention (dont blanc ou nul), none (sans choix), loyalty (vote 2022), preference (hors intention)."`
-	Base             string   `json:"base,omitempty" jsonschema:"Qualification par publication (défaut) ou fin de terrain (terrain)."`
+	Base             string   `json:"base,omitempty" jsonschema:"Horloge. Publication par défaut pour le classement, terrain pour les parcours."`
 	Date             string   `json:"date,omitempty" jsonschema:"Dernière date de publication incluse, AAAA-MM-JJ."`
 	Depuis           string   `json:"depuis,omitempty" jsonschema:"Première date de publication incluse, AAAA-MM-JJ."`
 	Repere           string   `json:"repere,omitempty" jsonschema:"Mode signaux uniquement. Renvoyer resume.repere de la dernière page au relevé suivant avec le même candidat, sans expectedRevision."`
 	Offset           int      `json:"offset,omitempty" jsonschema:"Valeur de suivant avec expectedRevision."`
-	Limit            int      `json:"limit,omitempty" jsonschema:"Taille de page de 1 à 12, 6 par défaut."`
-	ExpectedRevision string   `json:"expectedRevision,omitempty" jsonschema:"Révision complète renvoyée par la première requête."`
+	Limit            int      `json:"limit,omitempty" jsonschema:"Lignes par page, 6 par défaut."`
+	ExpectedRevision string   `json:"expectedRevision,omitempty" jsonschema:"revisionDuSite complet de la première page."`
 }
 
 func radarSchema(name string, s *jsonschema.Schema) {
@@ -637,6 +638,76 @@ func (d *explorerData) watch(a radarArgs, summary explorerFields) []explorerFiel
 	}
 }
 
+// These hints are only used after the authoritative filters reject a call.
+// Never interpolate user input or a private tracking marker in the reply.
+func radarCorrection(tool string, a radarArgs) string {
+	switch {
+	case a.Offset > 0 && a.ExpectedRevision == "":
+		return "À la suite de la première page, passez suivant dans offset et revisionDuSite dans expectedRevision. Sinon, omettez offset."
+	case tool == radarCompare:
+		return "Récupérez paire.id dans radar_candidate_sensitivity et renvoyez-le dans paire avec la même révision."
+	case tool == radarFind:
+		return "Vérifiez les dates de publication et les identifiants dans personnes. Chaque nom ne peut apparaître qu’une fois entre avec et sans."
+	case tool == radarSensitivity:
+		return "Choisissez un type de changement. Seul type=retrait accepte retrait. candidat désigne la personne présente dans les deux listes."
+	case tool == radarQualification:
+		return "Donnez un candidat de personnes et une période couverte, par publication ou fin de terrain."
+	case tool == radarReplay:
+		return "Choisissez une date de publication comprise entre le début du corpus et la date d’arrêt, au format AAAA-MM-JJ."
+	}
+	switch a.Mode {
+	case "signaux":
+		return "Pour le journal, donnez depuis et éventuellement candidat. À la reprise, renvoyez repere avec le même candidat, sans date de fin."
+	case "scenarios":
+		return "Indiquez depuis. Pour les noms, utilisez avec et sans. Pour toutes les dates, utilisez radar_find_scenarios."
+	case "candidat", "liste", "variation":
+		return "Indiquez depuis et candidat. Seule la borne date peut compléter ces filtres dans ce mode."
+	case "parcours":
+		switch a.Vue {
+		case "ecarts":
+			return "Pour les 2e et 3e scores, utilisez jours, base ou institut. Pour deux noms, passez en mode=analyses avec candidat et adversaire."
+		case "verifier":
+			return "Indiquez candidat et frequence (toujours, parfois ou jamais). La fenêtre se règle avec jours et base."
+		case "integrer":
+			return "Renvoyez ensemble ref et empreinte du graphique ou omettez les deux pour découvrir les références."
+		case "reports":
+			return "Donnez dans ref l’identifiant d’un duel de second tour ou omettez ref pour découvrir les duels."
+		case "retrait":
+			return "Pour retirer des noms avec sans, indiquez dans ref une liste de premier tour qui les contient."
+		}
+		return "Choisissez une vue de parcours. Omettez les dates, les scores et les arguments d’analyse."
+	case "analyses":
+		if a.Date != "" && (a.Vue != "alertes" || a.Regle != "lead") {
+			return "Seule la règle lead accepte date dans les analyses. Pour reconstituer les publications à une date, utilisez radar_replay."
+		}
+		switch a.Vue {
+		case "origine":
+			return "Donnez seulement scores et, si nécessaire, tour. Exemple sans unité avec scores=[\"lisnard=23\",\"18.5\"]."
+		case "face", "robustesse", "ecarts":
+			return "Fournissez candidat et adversaire distincts, avec jours. Pour les 2e et 3e scores, utilisez mode=parcours et vue=ecarts."
+		case "lecture":
+			return "Reprenez scenario.survey de radar_find_scenarios dans enquete ou omettez enquete pour lire les dernières publications."
+		case "alertes":
+			switch a.Regle {
+			case "gap":
+				return "Pour gap, indiquez un seuil strict en points et omettez les candidats. Réglez la fenêtre avec jours (7, 30 ou 90)."
+			case "lead":
+				return "Donnez candidat et adversaire distincts, minimum de 2 à 4 et jours parmi 7, 30 ou 90. depuis filtre l’historique jusqu’à date, au plus tard à l’arrêt du Radar."
+			case "claim":
+				return "Pour claim, donnez candidat et frequence (toujours, parfois ou jamais), sans adversaire."
+			case "duel":
+				return "Pour le premier duel publié, indiquez candidat et adversaire distincts et omettez les seuils."
+			}
+			return "Précisez regle parmi lead, gap, duel ou claim."
+		case "solidite":
+			return "Indiquez mesure pour choisir le tableau, sans candidat ni fenêtre temporelle."
+		case "questions", "instituts":
+			return "Choisissez seulement la fenêtre jours (7, 30 ou 90)."
+		}
+	}
+	return "Vérifiez les couples mode et vue dans tools/list pour radar_watch."
+}
+
 func (c *snapshot) explore(tool string, a radarArgs) (any, bool, error) {
 	if err := c.checkRevision(a.ExpectedRevision); err != nil {
 		return nil, false, err
@@ -646,7 +717,7 @@ func (c *snapshot) explore(tool string, a radarArgs) (any, bool, error) {
 		return nil, false, err
 	}
 	if !d.filters(tool, &a) {
-		return nil, false, errFilter
+		return nil, false, fmt.Errorf("%w %s", errFilter, radarCorrection(tool, a))
 	}
 	if tool == radarWatch && a.Mode == "analyses" {
 		return c.exploreAnalysis(d, a)
