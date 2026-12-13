@@ -14,11 +14,18 @@ test.describe('English documentary publications', () => {
     await expect(
       page.getByRole('heading', { name: 'Campaign briefs', level: 1 }),
     ).toBeVisible();
-    await page
-      .getByRole('link', {
-        name: /Roussel and Philippe outline their housing plans at the FNAIM congress/,
-      })
-      .click();
+    const report = page.getByRole('link', {
+      name: /Roussel and Philippe outline their housing plans at the FNAIM congress/,
+    });
+    const visited = new Set<string>();
+    while (!(await report.count())) {
+      expect(visited.has(page.url())).toBe(false);
+      visited.add(page.url());
+      const next = page.getByRole('link', { name: 'Next page', exact: true });
+      await expect(next).toBeVisible();
+      await next.click();
+    }
+    await report.click();
     await expect(
       page.getByText('400,000 homes a year', { exact: true }),
     ).toBeVisible();

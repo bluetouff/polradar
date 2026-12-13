@@ -256,9 +256,10 @@ test('la recherche communale actualise le chiffre et son palier sans débordemen
   await find('97611');
   await expect(lookup.locator('[data-apl-unavailable]')).toBeVisible();
   await expect(result).toBeHidden();
-  await expect(page.locator('.q-answers')).toContainText(
-    'agence régionale de santé',
+  await expect(page.locator('#candidat-mikolajczak')).toContainText(
+    'Habitants, professionnels et élus seraient consultés pour définir les besoins prioritaires.',
   );
+  await expect(page.locator('#candidat-tondelier')).toHaveCount(0);
   expect(
     await page.evaluate(() => document.documentElement.scrollWidth),
   ).toBeLessThanOrEqual(320);
