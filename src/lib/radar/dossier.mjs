@@ -112,11 +112,13 @@ function planche({ donnees: d, empreinte }) {
   );
   for (const p of items) {
     y += 41;
-    txt(p.institut + ' · ' + jour(p.fin), 40, 0, 22, ink, 700);
-    const detail = lignes(p.valeur || p.etat || p.id, 32);
-    for (const [i, line] of detail.entries()) {
+    const institut = lignes(p.institut, 24);
+    const detail = lignes(p.valeur || p.etat || p.id, 30);
+    for (let i = 0; i < Math.max(institut.length + 1, detail.length); i++) {
       if (i) y += 26;
-      txt(line, 460, 0, 20, ink);
+      if (i < institut.length) txt(institut[i], 40, 0, 21, ink, 700);
+      if (i === institut.length) txt(jour(p.fin), 40, 0, 19, muted);
+      if (detail[i]) txt(detail[i], 460, 0, 20, ink);
     }
   }
   y += 28;
@@ -148,7 +150,15 @@ function planche({ donnees: d, empreinte }) {
   return new XMLSerializer().serializeToString(root);
 }
 
-function pageAutonome({ donnees: d, empreinte }) {
+const feuille = `
+body{margin:2rem auto;padding:0 1rem;max-width:48rem;color:#173746;background:white;font:1rem/1.5 system-ui,sans-serif;overflow-wrap:anywhere}
+h1,h2,h3{line-height:1.25}h1{font-size:1.6rem}h2{font-size:1.35rem;margin-top:2rem}h3{font-size:1.1rem}
+strong{display:block;color:#155f57;font-size:1.15rem}a{color:#155f57;text-underline-offset:.2em}
+section{padding:1rem 0;border-top:1px solid #b2c7ca;break-inside:avoid}
+section p,h3{margin:.4rem 0}section a{display:inline-block;margin:.35rem 1rem .35rem 0}
+@media print{body{font-size:10pt;padding:0;margin:0}section a{display:block}section a::after{content:" · " attr(href)}}
+`;
+function pageAutonome({ donnees: d, empreinte }, hash) {
   const doc = document.implementation.createHTMLDocument(d.titre);
   doc.documentElement.lang = 'fr';
   const meta = (attrs) => {
@@ -159,7 +169,10 @@ function pageAutonome({ donnees: d, empreinte }) {
   meta({ name: 'viewport', content: 'width=device-width, initial-scale=1' });
   meta({
     'http-equiv': 'Content-Security-Policy',
-    content: "default-src 'none'; base-uri 'none'; form-action 'none'",
+    content:
+      "default-src 'none'; style-src 'sha256-" +
+      hash +
+      "'; base-uri 'none'; form-action 'none'",
   });
   meta({ charset: 'utf-8' });
   const add = (parent, tag, text) => {
@@ -176,6 +189,7 @@ function pageAutonome({ donnees: d, empreinte }) {
     parent.append(' ');
   };
   const b = doc.body;
+  add(doc.head, 'style', feuille);
   add(b, 'p', 'Polradar · Radar · ' + plage(d));
   add(b, 'h1', d.titre);
   add(b, 'strong', d.conclusion);
@@ -227,6 +241,11 @@ export function dossier(options) {
     box.append(status);
     try {
       const doc = await scellerDossier(constituerDossier(options));
+      const digest = await crypto.subtle.digest(
+        'SHA-256',
+        new TextEncoder().encode(feuille),
+      );
+      const hash = btoa(String.fromCharCode(...new Uint8Array(digest)));
       const d = doc.donnees;
       const controls = el('div', undefined, 'rp-actions');
       const button = (label, action) => {
@@ -260,7 +279,7 @@ export function dossier(options) {
       );
       const files = el('div', undefined, 'rp-actions');
       for (const [label, ext, mime, create] of [
-        ['Page hors ligne', 'html', 'text/html', pageAutonome],
+        ['Page hors ligne', 'html', 'text/html', (x) => pageAutonome(x, hash)],
         ['Graphique SVG', 'svg', 'image/svg+xml', planche],
         ['Tableau CSV', 'csv', 'text/csv', tableauDossier],
         [
@@ -281,6 +300,26 @@ export function dossier(options) {
         );
         files.append(b);
       }
+      const aide = anchor(
+        'Voir la méthode et les formats',
+        '/radar/verifier/#methode',
+      );
+      if (location.pathname === aide.pathname)
+        aide.addEventListener('click', (event) => {
+          const cible = document.getElementById('methode');
+          if (
+            !cible ||
+            event.ctrlKey ||
+            event.metaKey ||
+            event.shiftKey ||
+            event.altKey
+          )
+            return;
+          event.preventDefault();
+          cible.open = true;
+          cible.querySelector('summary')?.focus();
+          cible.scrollIntoView({ block: 'start' });
+        });
       box.append(
         field,
         controls,
@@ -293,7 +332,7 @@ export function dossier(options) {
           'small',
           'Méthode ' + d.methode + ' · SHA-256 du dossier ' + doc.empreinte,
         ),
-        anchor('Voir la méthode et les formats', '/radar/verifier/#methode'),
+        aide,
       );
       status.textContent =
         'Dossier du ' +

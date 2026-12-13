@@ -56,6 +56,26 @@ function read(rows, selection = claim) {
     selection,
   );
 }
+test('Les écarts extrêmes citent la liste exacte, même en cas d’égalité ou de score inconnu', () => {
+  const { ecarts } = read([
+    positive,
+    negative,
+    tie,
+    unknown,
+    row('d', [18, 16, 8]),
+  ]).resume;
+  assert.equal(ecarts.connus, 4);
+  assert.equal(ecarts.egalites, 1);
+  assert.deepEqual([ecarts.minimum.id, ecarts.minimum.points], ['a', -6]);
+  assert.deepEqual([ecarts.maximum.id, ecarts.maximum.points], ['b', 2]);
+  assert.deepEqual(read([unknown]).resume.ecarts, {
+    connus: 0,
+    egalites: 0,
+    minimum: null,
+    maximum: null,
+  });
+  assert.equal(read([positive], rank).resume.ecarts, undefined);
+});
 test('Une question complète produit uniquement des critères canoniques', () => {
   for (const phrase of [
     'Est-ce que Dupont est systématiquement devant Le Petit ?',

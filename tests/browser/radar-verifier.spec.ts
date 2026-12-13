@@ -61,6 +61,47 @@ test('Vérifier sur mobile, consulter une pièce et reproduire le dossier sans t
   const image = await exportFile(page, 'Graphique SVG');
   expect(image).toContain('viewBox="0 0 960 ');
   expect(image).not.toContain('foreignObject');
+  const offline = await page.context().newPage();
+  try {
+    await offline.setViewportSize({ width: 320, height: 800 });
+    await offline.goto(
+      'data:text/html;charset=utf-8,' + encodeURIComponent(html),
+    );
+    await expect(offline.locator('body')).toHaveCSS('color', 'rgb(23, 55, 70)');
+    expect(
+      await offline.evaluate(() => document.documentElement.scrollWidth),
+    ).toBe(320);
+    await offline.goto(
+      'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(image),
+    );
+    expect(
+      await offline.evaluate(() => {
+        const bounds = document.querySelector('svg')!.viewBox.baseVal;
+        const boxes = Array.from(document.querySelectorAll('text'), (t) =>
+          t.getBBox(),
+        );
+        return boxes.filter(
+          (b, i) =>
+            b.x < 0 ||
+            b.y < 0 ||
+            b.x + b.width > bounds.width ||
+            b.y + b.height > bounds.height ||
+            boxes.some(
+              (o, j) =>
+                i !== j && b.y === o.y && b.x < o.x && b.x + b.width >= o.x,
+            ),
+        );
+      }),
+    ).toEqual([]);
+  } finally {
+    await offline.close();
+  }
+  await page
+    .getByRole('link', { name: 'Voir la méthode et les formats' })
+    .click();
+  await expect(page.locator('#methode summary')).toBeFocused();
+  await expect(page.locator('#rv-resultat h2')).toHaveText(d.titre);
+  expect(new URL(page.url()).hash).toContain('frequence=toujours');
   expect(
     await page.evaluate(
       () => document.documentElement.scrollWidth - window.innerWidth,

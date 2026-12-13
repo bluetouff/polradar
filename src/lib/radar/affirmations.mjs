@@ -172,6 +172,22 @@ const ordre = (a, b) =>
   b.end.localeCompare(a.end) ||
   b.published.localeCompare(a.published) ||
   (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
+// À écart identique, conserver la première observation dans l'ordre de lecture.
+function bornes(resultats) {
+  const ecarts = { connus: 0, egalites: 0, minimum: null, maximum: null };
+  for (const { id, ecart, institut, fin, source, url } of resultats) {
+    if (ecart == null) continue;
+    ecarts.connus++;
+    if (ecart === 0) ecarts.egalites++;
+    const piece = { id, points: ecart, institut, fin, source, url };
+    if (!ecarts.minimum || ecart < ecarts.minimum.points)
+      ecarts.minimum = piece;
+    if (!ecarts.maximum || ecart > ecarts.maximum.points)
+      ecarts.maximum = piece;
+  }
+  return ecarts;
+}
+
 export function verifierAffirmation(data, selection) {
   const s = lireSelection(
     lienAffirmation(selection).split('#')[1],
@@ -274,6 +290,7 @@ export function verifierAffirmation(data, selection) {
       non,
       indetermines,
       enquetes,
+      ...(adversaire ? { ecarts: bornes(resultats) } : {}),
       ...(motif ? { motif } : {}),
     },
     resultats,

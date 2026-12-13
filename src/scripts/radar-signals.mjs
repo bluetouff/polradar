@@ -123,7 +123,8 @@ function mount(data, feed) {
   const perPage = 7;
   let state;
   function parse() {
-    const params = new URLSearchParams(location.hash.slice(1, 1500));
+    if (location.hash.length > 1500) return null;
+    const params = new URLSearchParams(location.hash.slice(1));
     const field = (k, fallback = '') => params.get(k) || fallback;
     const vue = field('vue', 'carte'),
       jours = Number(field('jours', vue === 'journal' ? '7' : '30'));
@@ -132,6 +133,47 @@ function mount(data, feed) {
       enquete = field('enquete');
     const base = field('base', vue === 'carte' ? 'end' : 'published');
     const type = field('type');
+    const depuis = field('depuis'),
+      edition = field('edition');
+    if (params.has('depuis') || params.has('edition')) {
+      if (en || vue !== 'journal') return null;
+      const allowed = [
+        'vue',
+        'depuis',
+        'edition',
+        'candidat',
+        'type',
+        'signal',
+        'base',
+      ];
+      for (const [k, v] of params)
+        if (!v || params.getAll(k).length !== 1 || !allowed.includes(k))
+          return null;
+      if (base !== 'published' || (edition && !/^[a-f0-9]{40}$/.test(edition)))
+        return null;
+      if (edition && edition !== data.sourceCommit) return { obsolete: true };
+      if (depuis) {
+        const date = new Date(depuis + 'T00:00:00Z');
+        if (
+          !/^\d{4}-\d{2}-\d{2}$/.test(depuis) ||
+          Number.isNaN(date.getTime()) ||
+          date.toISOString().slice(0, 10) !== depuis ||
+          depuis > asOf ||
+          depuis < data.rows.at(-1)?.published
+        )
+          return null;
+      }
+      if (signal) {
+        const event = entries.get(signal);
+        if (
+          !event ||
+          event.date < depuis ||
+          (candidat && !event.people.includes(candidat)) ||
+          (type && type !== event.kind)
+        )
+          return null;
+      }
+    }
     if (
       !tabs.some((t) => t.dataset.rsTab === vue) ||
       !windows.includes(jours) ||
@@ -147,7 +189,9 @@ function mount(data, feed) {
       return null;
     return {
       vue,
-      jours,
+      jours: depuis ? 0 : jours,
+      depuis,
+      edition: depuis ? edition : '',
       candidat,
       signal,
       enquete,
@@ -164,7 +208,13 @@ function mount(data, feed) {
       history.pushState(
         null,
         '',
-        url({ ...state, [key]: node.value, enquete: '', signal: '' }),
+        url({
+          ...state,
+          [key]: node.value,
+          enquete: '',
+          signal: '',
+          ...(key === 'jours' ? { depuis: '', edition: '' } : {}),
+        }),
       );
       render(node.id);
     };
@@ -177,8 +227,17 @@ function mount(data, feed) {
       all ? [['', t('Toutes', 'All candidates')], ...options] : options,
       state.candidat,
     );
+  const periodFor = (vue) =>
+    vue === 'journal' && state.depuis
+      ? {
+          depuis: state.depuis,
+          edition: state.edition,
+          candidat: state.candidat,
+          type: state.type,
+        }
+      : { jours: state.jours || 30 };
   const view = (label, vue, opts = {}) =>
-    anchor(label, url({ vue, jours: state.jours, ...opts }));
+    anchor(label, url({ vue, ...periodFor(vue), ...opts }));
   function header(title, desc) {
     output.append(el('h2', title), text(desc));
     get('status').textContent = title + ' · ' + desc;
@@ -456,7 +515,7 @@ function mount(data, feed) {
       [['', t('Tous', 'All signals')], ...relevant.map((k) => [k, types[k]])],
       state.type,
     );
-    const dayStart = periodStart(asOf, state.jours);
+    const dayStart = state.depuis || periodStart(asOf, state.jours);
     const events = feed.signals.filter(
       (e) =>
         relevant.includes(e.kind) &&
@@ -556,11 +615,11 @@ function mount(data, feed) {
           ),
         ),
       );
-      if (state.jours < 90)
+      if (dayStart > periodStart(asOf, 90))
         output.append(
           anchor(
             t('Étendre à 90 jours', 'Show the past 90 days'),
-            url({ ...state, jours: 90 }),
+            url({ ...state, jours: 90, depuis: '', edition: '' }),
           ),
         );
     }
@@ -925,19 +984,23 @@ function mount(data, feed) {
   }
   function render(focus) {
     state = parse();
+    const obsolete = state?.obsolete;
+    if (obsolete) state = null;
     alert(
-      state
-        ? ''
-        : t(
-            'Lien incomplet ou signal retiré. La carte sur 30 jours est affichée.',
-            'The link is incomplete or the signal has been withdrawn. Showing the 30-day table.',
-          ),
+      obsolete
+        ? 'Ce lien cite une autre édition. La carte actuelle sur 30 jours est affichée.'
+        : state
+          ? ''
+          : t(
+              'Lien incomplet ou signal retiré. La carte sur 30 jours est affichée.',
+              'The link is incomplete or the signal has been withdrawn. Showing the 30-day table.',
+            ),
     );
     state ||= { vue: 'carte', jours: 30, candidat: '', base: 'end' };
     for (const tab of tabs) {
       tab.href = url({
         vue: tab.dataset.rsTab,
-        jours: state.jours,
+        ...periodFor(tab.dataset.rsTab),
         candidat: state.candidat,
       });
       if (tab.dataset.rsTab === state.vue)
@@ -945,19 +1008,27 @@ function mount(data, feed) {
       else tab.removeAttribute('aria-current');
     }
     filters.replaceChildren();
+    filters.classList.toggle('rs-journal', !en && state.vue === 'journal');
     output.replaceChildren();
     pick(
       'jours',
       t('Période', 'Period'),
-      windows.map((n) => [
-        n,
-        n === 1
-          ? t('24 h · jour clos', 'Last full day')
-          : n + t(' jours', ' days'),
-      ]),
-      state.jours,
+      [
+        ...(state.depuis
+          ? [[state.depuis, 'Depuis le ' + day(state.depuis)]]
+          : []),
+        ...windows.map((n) => [
+          n,
+          n === 1
+            ? t('24 h · jour clos', 'Last full day')
+            : n + t(' jours', ' days'),
+        ]),
+      ],
+      state.depuis || state.jours,
     );
-    const selected = selectRows(data, state.jours, state.base);
+    const selected = state.depuis
+      ? []
+      : selectRows(data, state.jours, state.base);
     switch (state.vue) {
       case 'carte':
         displayMap(selected);

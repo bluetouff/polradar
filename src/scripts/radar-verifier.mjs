@@ -261,6 +261,33 @@ function start(data, doc) {
     state.dataset.verdict = r.verdict;
     head.append(block('div', 'rv-outcome', state, el('span', explanation)));
     if (total) head.append(proportion(r, total));
+    if (r.ecarts?.connus) {
+      const { minimum, maximum, egalites } = r.ecarts;
+      const gap = (p) => {
+        const label =
+          p.points.toLocaleString('fr-FR', { signDisplay: 'exceptZero' }) +
+          (Math.abs(p.points) >= 2 ? ' points' : ' point');
+        const link = anchor(label, p.url);
+        link.setAttribute(
+          'aria-label',
+          label + ' · ' + p.institut + ' · ' + date(p.fin),
+        );
+        return link;
+      };
+      const bounds = el(
+        'p',
+        'Écart de ' +
+          name(q.candidat) +
+          ' par rapport à ' +
+          name(q.adversaire) +
+          ' · ',
+        'rv-period',
+      );
+      bounds.append(gap(minimum));
+      if (minimum.points !== maximum.points) bounds.append(' à ', gap(maximum));
+      if (egalites) bounds.append(' · ' + count(egalites, 'égalité'));
+      head.append(bounds);
+    }
     const limits = [
       'Une enquête peut tester plusieurs listes auprès des mêmes personnes. La fréquence observée ne mesure pas une probabilité de qualification.',
       q.adversaire
