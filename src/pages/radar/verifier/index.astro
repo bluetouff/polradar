@@ -1,0 +1,180 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { explorer } from '../../../lib/radar/explorer-data';
+import { analysisIndex } from '../../../lib/radar/analyses';
+import { digest } from '../../../lib/radar/polls.mjs';
+import { formatDate } from '../../../lib/data';
+import {
+  verifierAffirmation,
+  verdicts,
+} from '../../../lib/radar/affirmations.mjs';
+import '../../../styles/radar-verifier.css';
+
+const exemple = {
+  candidat: 'melenchon',
+  adversaire: 'lisnard',
+  frequence: 'toujours',
+  jours: 30,
+};
+const apercu = verifierAffirmation(explorer, exemple);
+const { oui, non, indetermines, enquetes, verdict } = apercu.resume;
+const exceptions = apercu.resultats.filter(
+  (row: { etat: string }) => row.etat === 'non',
+);
+---
+
+<Base
+  title="Vérifier une affirmation dans les sondages"
+  section="/radar/"
+  description="Retrouvez les enquêtes qui confirment ou contredisent une affirmation de premier tour. Consultez chaque liste, la question et la source."
+>
+  <article
+    class="rv"
+    id="rv"
+    data-explorer={digest(explorer)}
+    data-methodes={digest(analysisIndex)}
+    data-edition={explorer.sourceCommit}
+  >
+    <header>
+      <div class="rv-line">
+        <a href="/radar/">← Le Radar</a>
+        <span>
+          Premier tour · Au{' '}
+          <time datetime={explorer.asOf}>{formatDate(explorer.asOf)}</time>
+        </span>
+      </div>
+      <h1>Vérifier une affirmation</h1>
+    </header>
+    <div id="rv-form" hidden>
+      <search>
+        <form
+          id="rv-texte"
+          aria-label="Vérifier une phrase"
+          action="/radar/verifier/"
+        >
+          <label for="rv-saisie">Votre question sur le premier tour</label>
+          <div class="rv-entry">
+            <input
+              id="rv-saisie"
+              type="search"
+              maxlength="220"
+              required
+              autocomplete="off"
+              placeholder="Attal est-il devant Philippe ?"
+            />
+            <button type="submit">Vérifier</button>
+          </div>
+          <div class="rv-examples" id="rv-exemples" aria-label="Exemples"></div>
+        </form>
+      </search>
+      <details id="rv-aide">
+        <summary>Construire ma question</summary>
+        <form
+          id="rv-guide"
+          aria-label="Choisir les conditions"
+          action="/radar/verifier/"
+        >
+          <label>
+            Candidature<select id="rv-a" required></select>
+          </label>
+          <label>
+            Critère
+            <select id="rv-type">
+              <option value="rang">Dans les deux premiers</option>
+              <option value="duo">Devant une autre candidature</option>
+            </select>
+          </label>
+          <label id="rv-duo">
+            Devant qui ?<select id="rv-b"></select>
+          </label>
+          <label>
+            Fréquence<select id="rv-freq"></select>
+          </label>
+          <label>
+            Période<select id="rv-jours"></select>
+          </label>
+          <button type="submit">Vérifier ces listes</button>
+        </form>
+      </details>
+      <p class="rv-hint">
+        Lecture locale · 30 jours par défaut. Vous pouvez préciser 7 ou 90
+        jours.
+      </p>
+    </div>
+    <div id="rv-error" role="alert" hidden></div>
+    <div id="rv-resultat" tabindex="-1" aria-live="polite"></div>
+    <div id="rv-apercu">
+      <p>
+        Exemple de l’édition. La sélection du lien n’est pas encore affichée.
+        Activez JavaScript pour vérifier une phrase ou retrouver une sélection.
+      </p>
+      <h2>Jean-Luc Mélenchon est-il toujours devant David Lisnard ?</h2>
+      <p>
+        <strong>{verdicts[verdict as keyof typeof verdicts]}</strong> ·{' '}
+        {apercu.total} listes où les deux candidatures sont testées dans{' '}
+        {enquetes} enquêtes sur 30 jours. Oui ({oui}), non ({non}), indéterminé
+        ({indetermines}).
+      </p>
+      {exceptions.length > 0 && <p>Exceptions documentées</p>}
+      <ul>
+        {exceptions.map(
+          (r: {
+            id: string;
+            source: string;
+            institut: string;
+            fin: string;
+          }) => (
+            <li>
+              <a href={r.source} rel="noreferrer">
+                {r.institut} · {formatDate(r.fin)} · {r.id}
+              </a>
+            </li>
+          ),
+        )}
+      </ul>
+    </div>
+    <details id="methode">
+      <summary>Méthode, sources et réutilisation</summary>
+      <p>
+        Les listes de premier tour sont retenues selon la date de fin du
+        terrain, sur 7, 30 ou 90 jours inclus. La publication doit être connue à
+        la date d’arrêt. Une liste sans la candidature recherchée est exclue.
+        Les deux candidatures doivent figurer sur la même liste pour comparer
+        leurs scores.
+      </p>
+      <p>
+        « Devant » exige un score strictement supérieur. Une égalité ne suffit
+        pas. Pour les deux premières places, une égalité qui empêche de
+        départager les candidats rend le cas indéterminé. Un score manquant ou
+        publié sous un seuil ne vaut jamais zéro.
+      </p>
+      <p>
+        Une exception contredit « toujours » ou « jamais ». Une occurrence
+        suffit pour « au moins une fois ». Sans fréquence, des listes dans les
+        deux sens donnent « Partiellement vérifié ». Si les listes ne suffisent
+        pas à trancher, le verdict reste indéterminé.
+      </p>
+      <p>
+        Une enquête peut tester plusieurs listes auprès des mêmes personnes. La
+        fréquence observée dépend des listes testées. Elle ne mesure aucune
+        probabilité de qualification et ne permet pas de déduire une évolution
+        de l’opinion.
+      </p>
+      <p>
+        Le JSON du dossier comprend les données, les identifiants, les liens
+        sources et l’appel MCP. L’empreinte est le SHA-256 du champ{' '}
+        <code>donnees</code> sérialisé avec <code>JSON.stringify</code> en
+        UTF-8. Le CSV reprend les observations. La page autonome conserve la
+        lecture hors ligne.
+      </p>
+      <nav class="rv-links" aria-label="Approfondir la méthode">
+        <a href="/radar/comprendre/">Comparer les méthodes</a>
+        <a href="/api/radar/explorer.json">Listes en JSON</a>
+        <a href="/mcp/documentation/">Interroger le Radar par MCP</a>
+      </nav>
+    </details>
+  </article>
+</Base>
+<script>
+  import '../../../scripts/radar-verifier.mjs';
+</script>

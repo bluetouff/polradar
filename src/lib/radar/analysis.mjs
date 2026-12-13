@@ -358,3 +358,26 @@ export function leadTimeline(events, rows) {
         compare(b.date, a.date) || compare(key(b.rows[0]), key(a.rows[0])),
     );
 }
+
+export function alertStamp(history, rows) {
+  const stamp = [
+    history.status,
+    ...history.events.map((e) => [
+      e.date,
+      e.rows.map((id) => rows.get(id).stamp),
+    ]),
+  ];
+  // Do not change a saved rule. A change to its reading is acknowledged only on request.
+  if (history.actuel)
+    stamp.push(
+      history.actuel.methode,
+      history.actuel.groupes.map((g) => [
+        g.perimetre,
+        g.etat,
+        ...g.instituts.flatMap((i) =>
+          i.preuves.map((r) => rows.get(r.id).stamp),
+        ),
+      ]),
+    );
+  return JSON.stringify(stamp);
+}

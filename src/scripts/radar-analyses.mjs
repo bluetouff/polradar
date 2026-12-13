@@ -1,4 +1,6 @@
 import { el, anchor, svg, publicData, download } from './ui';
+import { dossier } from '../lib/radar/dossier.mjs';
+import { periodStart } from '../lib/radar/signal-model.mjs';
 import { combined, scoreOf, points } from '../lib/radar/exploration.mjs';
 import {
   scope,
@@ -12,6 +14,7 @@ import {
   parseScores,
   matchesScores,
   alertRule,
+  alertStamp,
   evaluateRule,
   leadTimeline,
 } from '../lib/radar/analysis.mjs';
@@ -223,28 +226,6 @@ async function start() {
     insuffisant: 'Trop peu d’instituts',
     separes: 'Périmètres distincts',
   };
-  function alertStamp(history) {
-    const stamp = [
-      history.status,
-      ...history.events.map((e) => [
-        e.date,
-        e.rows.map((id) => rows.get(id).stamp),
-      ]),
-    ];
-    // Do not change a saved rule. A change to its reading is acknowledged only on request.
-    if (history.actuel)
-      stamp.push(
-        history.actuel.methode,
-        history.actuel.groupes.map((g) => [
-          g.perimetre,
-          g.etat,
-          ...g.instituts.flatMap((i) =>
-            i.preuves.map((r) => rows.get(r.id).stamp),
-          ),
-        ]),
-      );
-    return JSON.stringify(stamp);
-  }
   function showLead(current, events, depuis) {
     const { a, b, arret, debut, minimum, groupes } = current;
     const convergent = groupes.filter((g) => g.etat === 'convergence');
@@ -431,7 +412,7 @@ async function start() {
           {
             rule,
             seen: item.seen,
-            stamp: alertStamp(history),
+            stamp: alertStamp(history, rows),
             status: history.status,
             actuel: history.actuel?.etat,
           },
@@ -485,6 +466,19 @@ async function start() {
     };
     controls.replaceChildren();
     body.replaceChildren();
+    if (
+      !en &&
+      q.has('edition') &&
+      (q.getAll('edition').length !== 1 ||
+        q.get('edition') !== data.sourceCommit)
+    ) {
+      q.delete('edition');
+      $('error').hidden = false;
+      $('error').textContent =
+        'Cette référence appartient à une autre édition. Aucun résultat actuel ne lui est attribué.';
+      body.append(anchor('Relancer dans la dernière édition', '#' + q));
+      return;
+    }
     const heading = el(
       'h2',
       nav.find((a) => a.dataset.ra === view).textContent,
@@ -569,6 +563,62 @@ async function start() {
         )
       : null;
     const pairParams = pair ? { a, b, jours: days } : {};
+    function joindre(
+      titre,
+      conclusion,
+      argumentsMcp,
+      references,
+      analyse,
+      limites,
+      arret = data.asOf,
+    ) {
+      if (en || invalid) return;
+      const signed = [...new Set(references)];
+      const observations = signed.map((id) => {
+        const row = rows.get(id);
+        const m = methods.get(id);
+        return {
+          id,
+          institut: row.institute,
+          enquete: row.survey,
+          debut: row.start,
+          fin: row.end,
+          publication: row.published,
+          source: row.source,
+          notice: row.notice,
+          url: row.url,
+          liste: row.results.map((r) => r.id),
+          scores: row.results,
+          valeur: pair
+            ? row.results
+                .filter((r) => r.id === a || r.id === b)
+                .map((r) => person(r.id) + ' · ' + score(r))
+                .join(' / ')
+            : row.title,
+          question: m?.wording,
+          base: m?.base,
+          recueil: m?.method,
+          population: m?.population,
+        };
+      });
+      body.append(
+        dossier({
+          titre,
+          conclusion,
+          edition: data.sourceCommit,
+          date: arret,
+          debut: days
+            ? periodStart(arret, days)
+            : (observations.map((r) => r.fin).sort()[0] ?? arret),
+          methode: analyse.actuel?.methode ?? doc.methodVersion,
+          url: '/radar/analyses/#' + new URLSearchParams(state),
+          observations,
+          analyse,
+          limites,
+          outil: { mode: 'analyses', vue: view, ...argumentsMcp },
+        }),
+      );
+    }
     const pairLink = (id) =>
       link(
         id,
@@ -872,6 +922,45 @@ async function start() {
         },
         16,
       );
+      if (!en) {
+        const { only, institut, enquete } = state;
+        const filters = {
+          ...(institut ? { institut } : {}),
+          ...(enquete ? { enquete } : {}),
+          ...(only === 'repeated'
+            ? { repetee: true }
+            : only
+              ? { ref: only }
+              : {}),
+        };
+        joindre(
+          (view === 'face' ? 'Face-à-face' : 'Robustesse') +
+            ' · ' +
+            person(a) +
+            ' et ' +
+            person(b),
+          count(stats.items.length, 'liste', 'list') +
+            ' dans ' +
+            count(stats.surveys.length, 'enquête', 'poll') +
+            '.',
+          { candidat: a, adversaire: b, jours: days, ...filters },
+          stats.items.map((x) => x.row.id),
+          {
+            listes: stats.lists,
+            enquetes: stats.studies,
+            filtres: filters,
+            ...(view === 'robustesse'
+              ? {
+                  avant: initial.studies,
+                  initial: initial.items.map((x) => x.row.id),
+                }
+              : {}),
+          },
+          [
+            'Chaque enquête compte une fois dans le bilan par enquête. Le classement peut varier entre ses listes.',
+          ],
+        );
+      }
     }
     if (view === 'ecarts') {
       const waves = seriesFor(
@@ -947,6 +1036,30 @@ async function start() {
           ),
         ),
       );
+      if (!en)
+        joindre(
+          'Évolution des écarts · ' + person(a) + ' et ' + person(b),
+          count(
+            waves.length,
+            'comparaison documentée',
+            'comparison',
+            'comparaisons documentées',
+          ) + '.',
+          { candidat: a, adversaire: b, jours: days },
+          waves.flatMap((w) => [w.after.id, w.before.id]),
+          {
+            comparaisons: waves.map((w) => ({
+              avant: w.before.id,
+              apres: w.after.id,
+              de: w.from,
+              a: w.to,
+              etat: w.status,
+            })),
+          },
+          [
+            'Un écart est calculé dans une même liste. Seules les séries documentées sont rapprochées.',
+          ],
+        );
     }
     if (view === 'instituts') {
       const sets = instituteGroups(first);
@@ -1536,6 +1649,22 @@ async function start() {
           ),
         ),
       );
+      if (!en)
+        joindre(
+          'Lecture de l’enquête · ' + poll(firstRow),
+          count(
+            s.lists,
+            'liste de premier tour',
+            'list',
+            'listes de premier tour',
+          ) + '.',
+          { enquete: id },
+          evidence.map((r) => r.id),
+          s,
+          [
+            'Les références de comparaison peuvent être antérieures à cette enquête.',
+          ],
+        );
     }
     if (view === 'solidite') {
       const kinds = {
@@ -1853,7 +1982,7 @@ async function start() {
         }
         render('regle');
       }
-      const stamp = alertStamp(history);
+      const stamp = alertStamp(history, rows);
       if (actuel) showLead(actuel, events, depuis);
       const without = saved.filter((r) => r !== selected);
       body.append(
@@ -1951,6 +2080,57 @@ async function start() {
         (e) => box('ra-item', el('strong', date(e.date)), proof(e.rows)),
         5,
       );
+      if (!en) {
+        const args = {
+          regle: rule.kind,
+          jours: rule.days,
+          ...(rule.a ? { candidat: rule.a } : {}),
+          ...(rule.b ? { adversaire: rule.b } : {}),
+          ...(depuis ? { depuis } : {}),
+          ...(lead ? { date: arret, minimum: rule.minimum } : {}),
+          ...(rule.frequency ? { frequence: rule.frequency } : {}),
+          ...(rule.threshold ? { seuil: rule.threshold } : {}),
+        };
+        const latest =
+          actuel?.groupes.flatMap((g) =>
+            g.instituts.flatMap((i) => i.preuves.map((r) => r.id)),
+          ) ?? [];
+        const currentRows =
+          ruleKind === 'claim'
+            ? first.filter((r) => scoreOf(r, a)).map((r) => r.id)
+            : [];
+        joindre(
+          description(rule),
+          count(events.length, 'déclenchement', 'event') +
+            (actuel
+              ? ' dans le journal. Situation au ' +
+                date(arret) +
+                ' · ' +
+                leadLabels[actuel.etat] +
+                '.'
+              : '.'),
+          args,
+          [...latest, ...currentRows, ...events.flatMap((e) => e.rows)],
+          {
+            regle: rule,
+            historique: events,
+            actuel,
+            etatHistorique: status,
+            depuis,
+          },
+          [
+            'Les déclenchements sont datés de leur publication. Ils peuvent précéder la fenêtre des dernières vagues.',
+            ...(depuis
+              ? [
+                  'Journal limité aux publications depuis le ' +
+                    date(depuis) +
+                    ' inclus.',
+                ]
+              : []),
+          ],
+          arret,
+        );
+      }
     }
     if (!en) {
       if (edited && !invalid && ['instituts', 'robustesse'].includes(view)) {
