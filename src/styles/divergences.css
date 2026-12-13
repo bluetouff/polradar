@@ -76,7 +76,7 @@
   gap: 10px;
   padding: 12px 14px;
   text-decoration: none;
-  border: 1px solid #b8c6bd;
+  border: 1px solid var(--carbon-rule, #b8c6bd);
   font-size: 12px;
 }
 .divergence-tabs .icon {
@@ -85,13 +85,13 @@
 }
 .divergence-tabs small {
   font: 10px var(--mono);
-  background: #e3e8df;
+  background: var(--carbon-raised, #e3e8df);
   padding: 2px 6px;
 }
 .divergence-panel {
   padding: 28px;
-  background: #fffdf7;
-  border: 1px solid #c6d0c6;
+  background: var(--carbon-surface, #fffdf7);
+  border: 1px solid var(--carbon-rule, #c6d0c6);
   margin-bottom: 25px;
   scroll-margin-top: 25px;
 }
@@ -131,9 +131,9 @@
 .divergence-position {
   display: grid;
   grid-template-columns: minmax(142px, 0.22fr) minmax(0, 1fr);
-  border: 1px solid #d6ddd3;
-  border-left: 3px solid #587868;
-  background: #f5f6ee;
+  border: 1px solid var(--carbon-rule, #d6ddd3);
+  border-left: 3px solid var(--carbon-edge, #587868);
+  background: var(--carbon-raised, #f5f6ee);
 }
 .divergence-position > header {
   align-content: start;
@@ -141,7 +141,7 @@
   display: grid;
   gap: 10px;
   padding: 16px;
-  border-right: 1px solid #d6ddd3;
+  border-right: 1px solid var(--carbon-rule, #d6ddd3);
 }
 .divergence-position h3 {
   font-size: 14px;
@@ -149,7 +149,7 @@
 }
 .divergence-position > header > span {
   padding: 3px 7px;
-  background: #e3e9df;
+  background: var(--carbon-raised, #e3e9df);
   color: var(--ink);
   font: 11px/1.4 var(--mono);
 }
@@ -157,7 +157,7 @@
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 188px), 1fr));
   gap: 1px;
-  background: #d6ddd3;
+  background: var(--carbon-selected, #d6ddd3);
 }
 .divergence-position-record {
   display: flex;
@@ -165,7 +165,7 @@
   gap: 8px;
   min-width: 0;
   padding: 15px;
-  background: #fffdf7;
+  background: var(--carbon-surface, #fffdf7);
   overflow-wrap: anywhere;
 }
 .position-byline {
@@ -192,7 +192,7 @@
   display: grid;
   place-items: center;
   height: 100%;
-  background: #e3e9df;
+  background: var(--carbon-raised, #e3e9df);
   font: 11px var(--mono);
 }
 .divergence-position-record h4 {
@@ -237,9 +237,9 @@
 .divergence-figure {
   margin: 20px 0 30px;
   padding: 14px 0 0;
-  background: #eff2e9;
-  border-top: 1px solid #dbe1d4;
-  border-bottom: 1px solid #dbe1d4;
+  background: var(--carbon-raised, #eff2e9);
+  border-top: 1px solid var(--carbon-rule, #dbe1d4);
+  border-bottom: 1px solid var(--carbon-rule, #dbe1d4);
 }
 .divergence-svg {
   width: 100%;
@@ -248,7 +248,7 @@
   overflow: visible;
 }
 .divergence-svg line {
-  stroke: #8a9d92;
+  stroke: var(--carbon-edge, #8a9d92);
   stroke-width: 1;
 }
 .divergence-svg text {
@@ -259,12 +259,12 @@
   font: 650 15px var(--sans);
 }
 .divergence-svg [data-leader] {
-  stroke: #94aa9b;
+  stroke: var(--carbon-edge, #94aa9b);
   stroke-dasharray: 3 3;
 }
 .divergence-svg .divergence-halo {
-  fill: #e0e8dc;
-  stroke: #fffdf7;
+  fill: var(--carbon-raised, #e0e8dc);
+  stroke: var(--carbon-surface, #fffdf7);
   stroke-width: 3;
 }
 .divergence-svg .is-focused .divergence-halo,
@@ -277,7 +277,7 @@
   padding: 13px 18px;
   font-size: 11px;
   color: var(--muted);
-  border-top: 1px solid #dbe1d4;
+  border-top: 1px solid var(--carbon-rule, #dbe1d4);
 }
 .divergence-records {
   display: grid;
@@ -367,7 +367,7 @@
     align-items: center;
     padding: 10px 12px;
     border-right: 0;
-    border-bottom: 1px solid #d6ddd3;
+    border-bottom: 1px solid var(--carbon-rule, #d6ddd3);
   }
 }
 @media (max-width: 650px) {

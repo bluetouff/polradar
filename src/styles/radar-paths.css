@@ -1,10 +1,10 @@
 .rp {
-  --warm: #924420;
-  --fresh: #196d63;
+  --warm: var(--carbon-signal, #924420);
+  --fresh: var(--carbon-silver, #196d63);
   overflow-wrap: anywhere;
 }
 .rp :is(input, textarea, select, button, summary, [tabindex]):focus-visible {
-  outline: 2px solid #91411e;
+  outline: 2px solid var(--carbon-signal, #91411e);
   outline-offset: 3px;
 }
 .rp .rs-tabs {
@@ -41,8 +41,8 @@
 .rp .rp-callout,
 .rp #rp-alert {
   border-left: 3px solid var(--warm);
-  background: #faf4ea;
-  color: #734121;
+  background: var(--carbon-raised, #faf4ea);
+  color: var(--carbon-signal, #734121);
   padding: 0.8rem 1rem;
   margin: 1rem 0;
 }
@@ -82,7 +82,12 @@
   border-block: 1px solid var(--rb-edge);
   margin: 0.85rem 0;
   padding: 0.9rem 0 0.25rem;
-  background: linear-gradient(to right, #f3f8f6, transparent 50%, #f3f8f6);
+  background: linear-gradient(
+    to right,
+    var(--carbon-surface, #f3f8f6),
+    transparent 50%,
+    var(--carbon-surface, #f3f8f6)
+  );
 }
 .rp-columns,
 .rp-counts,
@@ -147,7 +152,7 @@
   display: block;
   width: 100%;
   height: 0.5rem;
-  background: #dfe9e6;
+  background: var(--carbon-raised, #dfe9e6);
   border-radius: 2px;
 }
 .rp-fill-0 {
@@ -158,7 +163,7 @@
   fill: var(--warm);
 }
 .rp-fill-2 {
-  fill: #738794;
+  fill: var(--carbon-muted, #738794);
 }
 .rp-warm .rp-track-row,
 .rp-inverse {
@@ -220,7 +225,7 @@
 .rp-counts a {
   display: grid;
   padding: 0.65rem 0.85rem;
-  background: #f0f5f3;
+  background: var(--carbon-raised, #f0f5f3);
   text-decoration: none;
   font-size: 0.88rem;
   color: var(--rb-ink);
@@ -228,7 +233,7 @@
 }
 .rp-counts a:is(:hover, [aria-current]) {
   border-color: var(--rb-green);
-  background: #e2f0eb;
+  background: var(--carbon-raised, #e2f0eb);
 }
 .rp-counts strong {
   font: 580 1.5rem var(--serif);
@@ -265,11 +270,11 @@
   font: inherit;
   font-size: 1rem;
   padding: 0.58rem;
-  border: 1px solid #88999b;
+  border: 1px solid var(--carbon-edge, #88999b);
   border-radius: 0.2rem;
   min-width: 0;
   width: 100%;
-  background: #fff;
+  background: var(--carbon-surface, #fff);
   color: var(--rb-ink);
 }
 .rp textarea {
@@ -280,7 +285,7 @@
 }
 .rp .rp-claim button {
   background: var(--rb-green);
-  color: white;
+  color: var(--carbon-inverse, white);
 }
 .rp-status {
   font-weight: 550;
@@ -337,7 +342,7 @@
   border-top: 2px solid var(--warm);
 }
 .rp .rp-values .rp-key-2 {
-  border-top: 2px solid #738794;
+  border-top: 2px solid var(--carbon-edge, #738794);
 }
 .rp .rp-values > div {
   padding-top: 0.3rem;
@@ -346,7 +351,7 @@
   background: var(--warm);
 }
 .rp .rp-key-2::before {
-  background: #738794;
+  background: var(--carbon-muted, #738794);
 }
 .rp-remove {
   margin: 1rem 0;

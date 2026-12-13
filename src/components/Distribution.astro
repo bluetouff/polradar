@@ -40,13 +40,17 @@ let x = 0;
 </figure>
 <style>
   .distribution {
-    --one: #80c8cd;
-    --two: #e9ab82;
-    --three: #9bb6dc;
-    --four: #e1d49a;
-    color: #f4f8f9;
-    background: linear-gradient(116deg, #112a37 8%, #1a404f 88%);
-    border: 1px solid #375c69;
+    --one: var(--carbon-bright, #80c8cd);
+    --two: var(--carbon-signal, #e9ab82);
+    --three: var(--carbon-gray, #9bb6dc);
+    --four: var(--carbon-rose, #e1d49a);
+    color: var(--carbon-bright, #f4f8f9);
+    background: linear-gradient(
+      116deg,
+      var(--carbon-raised, #112a37) 8%,
+      var(--carbon-raised, #1a404f) 88%
+    );
+    border: 1px solid var(--carbon-edge, #375c69);
     border-radius: 0.75rem;
     margin: 0 0 1rem;
     padding: clamp(0.9rem, 1.8vw, 1.4rem) clamp(1rem, 2.3vw, 1.8rem);
@@ -61,10 +65,10 @@ let x = 0;
   }
   .distribution figcaption strong {
     font-size: 1.08rem;
-    color: #f4f8f9;
+    color: var(--carbon-bright, #f4f8f9);
   }
   .distribution figcaption span {
-    color: #c3d8df;
+    color: var(--carbon-silver, #c3d8df);
     font-size: 0.84rem;
   }
   .distribution svg {
@@ -89,7 +93,7 @@ let x = 0;
   }
   .distribution rect {
     fill: var(--tone);
-    stroke: #193846;
+    stroke: var(--carbon-surface, #193846);
     stroke-width: 2;
     vector-effect: non-scaling-stroke;
   }
@@ -107,7 +111,7 @@ let x = 0;
     gap: 0.45rem;
     line-height: 1.24;
     font-size: 0.85rem;
-    color: #ebf3f5;
+    color: var(--carbon-bright, #ebf3f5);
   }
   .distribution li b {
     color: var(--tone);

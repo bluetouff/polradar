@@ -101,13 +101,13 @@ function axis(gaps, scale, join = false) {
         r: 4.3,
         fill:
           join && !i
-            ? '#fff'
+            ? 'var(--carbon-surface, #fff)'
             : n > 0
-              ? '#165f57'
+              ? 'var(--carbon-bright, #165f57)'
               : n < 0
-                ? '#994720'
-                : '#193843',
-        stroke: '#193843',
+                ? 'var(--carbon-signal, #994720)'
+                : 'var(--carbon-gray, #193843)',
+        stroke: 'var(--carbon-gray, #193843)',
       });
     });
   const h = Math.max(21, levels.length * 11 + 10);
@@ -116,12 +116,17 @@ function axis(gaps, scale, join = false) {
     'aria-hidden': 'true',
     class: 'ra-axis',
   });
-  chart.append(svg('path', { d: 'M5 10H315M160 0V' + h, stroke: '#879b9c' }));
+  chart.append(
+    svg('path', {
+      d: 'M5 10H315M160 0V' + h,
+      stroke: 'var(--carbon-edge, #879b9c)',
+    }),
+  );
   if (join)
     chart.append(
       svg('path', {
         d: 'M' + x(gaps[0]) + ' 10H' + x(gaps[1]),
-        stroke: '#193843',
+        stroke: 'var(--carbon-gray, #193843)',
         'stroke-width': 2,
       }),
     );

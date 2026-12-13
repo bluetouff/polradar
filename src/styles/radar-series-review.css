@@ -1,9 +1,9 @@
 .rsr {
   container-type: inline-size;
-  --rsr-sea: #096456;
-  --rsr-rust: #99401f;
-  --rsr-soft: #e6f3ef;
-  --rsr-faint: #47616c;
+  --rsr-sea: var(--carbon-silver, #096456);
+  --rsr-rust: var(--carbon-signal, #99401f);
+  --rsr-soft: var(--carbon-raised, #e6f3ef);
+  --rsr-faint: var(--carbon-muted, #47616c);
   color: var(--ink);
   overflow-wrap: anywhere;
   font-variant-numeric: tabular-nums;
@@ -110,7 +110,7 @@
   min-width: 0;
   display: block;
   min-height: 2.75rem;
-  border: 1px solid #87999f;
+  border: 1px solid var(--carbon-edge, #87999f);
   border-radius: 0.25rem;
   background-color: var(--white);
   color: var(--ink);
@@ -162,7 +162,7 @@
 }
 .rsr-labels {
   background: var(--ink);
-  color: var(--white);
+  color: var(--carbon-inverse, var(--white));
   font-size: 0.81rem;
 }
 .rsr-chart a {
@@ -211,7 +211,7 @@
   fill: var(--rsr-sea);
 }
 .rsr-chart line {
-  stroke: #70878b;
+  stroke: var(--carbon-silver, #70878b);
   vector-effect: non-scaling-stroke;
   stroke-width: 1;
 }
@@ -271,7 +271,7 @@
 }
 .rsr-lane .rsr-second {
   background: var(--rsr-sea);
-  color: var(--white);
+  color: var(--carbon-inverse, var(--white));
   border-radius: 1rem;
 }
 .rsr-example {

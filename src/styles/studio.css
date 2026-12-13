@@ -1,8 +1,13 @@
 .studio-title {
   border-radius: 1rem;
-  background: linear-gradient(110deg, #112a3a, #174851 76%, #21616b);
+  background: linear-gradient(
+    110deg,
+    var(--carbon-raised, #112a3a),
+    var(--carbon-raised, #174851) 76%,
+    var(--carbon-selected, #21616b)
+  );
   padding: clamp(0.75rem, 1.6vw, 1.1rem);
-  color: #f2fbfc;
+  color: var(--carbon-bright, #f2fbfc);
   display: flex;
   gap: 1.15rem;
   align-items: center;
@@ -10,7 +15,7 @@
 }
 .studio-title h1,
 .studio-title h2 {
-  color: #fff;
+  color: var(--carbon-bright, #fff);
   margin: 0;
 }
 .studio-title h1 {
@@ -20,7 +25,7 @@
 }
 .studio-title > a {
   margin-left: auto;
-  color: #d2edf0;
+  color: var(--carbon-silver, #d2edf0);
   white-space: nowrap;
 }
 .studio-title a,
@@ -43,7 +48,7 @@
   width: 2.25rem;
   height: 2.25rem;
   flex: none;
-  border: 1px solid #49818a;
+  border: 1px solid var(--carbon-edge, #49818a);
   display: grid;
   place-items: center;
   border-radius: 0.65rem;
@@ -51,7 +56,7 @@
 .studio-mark .icon {
   width: 1.3rem;
   height: 1.3rem;
-  color: #9ed8da;
+  color: var(--carbon-muted, #9ed8da);
 }
 .studio-desk {
   display: grid;
@@ -62,8 +67,8 @@
 .studio-controls,
 .studio-proof,
 .studio-noscript {
-  background: #f9fcfc;
-  border: 1px solid #aac1c7;
+  background: var(--carbon-surface, #f9fcfc);
+  border: 1px solid var(--carbon-rule, #aac1c7);
   border-radius: 0.85rem;
   min-width: 0;
 }
@@ -80,7 +85,7 @@
 .studio-save,
 .studio-refs,
 .studio-table > details {
-  border-top: 1px solid #cedde0;
+  border-top: 1px solid var(--carbon-rule, #cedde0);
 }
 .studio-controls h2,
 .studio-options summary,
@@ -103,9 +108,9 @@
   width: 100%;
   min-width: 0;
   margin: 0.25rem 0 0;
-  border: 1px solid #95afb6;
-  background-color: white;
-  color: #173543;
+  border: 1px solid var(--carbon-edge, #95afb6);
+  background-color: var(--carbon-surface, white);
+  color: var(--carbon-bright, #173543);
   border-radius: 0.35rem;
 }
 .studio-controls select {
@@ -134,24 +139,24 @@
 .studio-check input {
   width: 1.2rem;
   height: 1.2rem;
-  accent-color: #155864;
+  accent-color: var(--carbon-signal, #155864);
 }
 .studio-controls button,
 .studio-save button {
   margin-top: 0.65rem;
   padding: 0.5rem 0.76rem;
-  background: #e8f2f3;
-  border: 1px solid #93b2b7;
+  background: var(--carbon-raised, #e8f2f3);
+  border: 1px solid var(--carbon-edge, #93b2b7);
   border-radius: 0.35rem;
   font: inherit;
   font-size: 0.88rem;
-  color: #173e49;
+  color: var(--carbon-bright, #173e49);
   min-height: 44px;
   cursor: pointer;
 }
 .studio-controls button:hover,
 .studio-save button:hover {
-  background: #d6e9ea;
+  background: var(--carbon-raised, #d6e9ea);
 }
 .studio-controls p,
 .studio-refs li,
@@ -160,7 +165,7 @@
 }
 .studio-controls p {
   margin: 0.6rem 0;
-  color: #47626f;
+  color: var(--carbon-muted, #47626f);
 }
 .studio-proof-head {
   display: flex;
@@ -170,7 +175,7 @@
 }
 .studio-proof-head p {
   margin: 0 0 0.3rem;
-  color: #34636d;
+  color: var(--carbon-silver, #34636d);
   font: 0.77rem var(--mono);
 }
 .studio-proof-head h2 {
@@ -178,7 +183,7 @@
   overflow-wrap: anywhere;
 }
 .studio-proof-head > span {
-  color: #405e67;
+  color: var(--carbon-silver, #405e67);
   font: 0.75rem var(--mono);
   text-align: right;
   max-width: 40%;
@@ -186,11 +191,15 @@
 .studio-proof figure {
   padding: clamp(0.65rem, 2vw, 1.55rem);
   margin: 0;
-  background-color: #dce8e9;
-  background-image: linear-gradient(135deg, #e5eeed, #c6dadd);
+  background-color: var(--carbon-raised, #dce8e9);
+  background-image: linear-gradient(
+    135deg,
+    var(--carbon-raised, #e5eeed),
+    var(--carbon-selected, #c6dadd)
+  );
   display: grid;
   place-items: center;
-  border-block: 1px solid #bdd1d4;
+  border-block: 1px solid var(--carbon-rule, #bdd1d4);
 }
 .studio-proof figure img {
   width: auto;
@@ -225,10 +234,10 @@
   min-height: 44px;
   max-width: 100%;
   padding: 0.4rem 0.7rem;
-  border: 1px solid #93b2b7;
+  border: 1px solid var(--carbon-edge, #93b2b7);
   border-radius: 0.35rem;
-  color: #173543;
-  background: #f9fcfc;
+  color: var(--carbon-bright, #173543);
+  background: var(--carbon-surface, #f9fcfc);
   font: inherit;
 }
 .studio-enlarge button,
@@ -237,7 +246,7 @@
 }
 .studio-desk
   :is(button, select, summary, a, textarea, [tabindex]):focus-visible {
-  outline: 2px solid #126376;
+  outline: 2px solid var(--carbon-signal, #126376);
   outline-offset: 3px;
 }
 .studio-zoom {
@@ -245,10 +254,10 @@
   max-height: calc(100% - 1rem);
   margin: auto;
   padding: 0.75rem;
-  border: 1px solid #93b2b7;
+  border: 1px solid var(--carbon-edge, #93b2b7);
   border-radius: 0.6rem;
-  background: #f9fcfc;
-  color: #173543;
+  background: var(--carbon-surface, #f9fcfc);
+  color: var(--carbon-bright, #173543);
 }
 .studio-zoom::backdrop {
   background: rgb(17 42 58 / 72%);
@@ -320,7 +329,7 @@
 .studio-table td {
   padding: 0.45rem 0.55rem;
   text-align: left;
-  border-bottom: 1px solid #c7d6da;
+  border-bottom: 1px solid var(--carbon-rule, #c7d6da);
 }
 .studio-table td {
   max-width: 26rem;
@@ -332,7 +341,7 @@
 .studio-desk > [role='status'] {
   grid-column: 1/-1;
   margin: 0;
-  color: #1a5965;
+  color: var(--carbon-bright, #1a5965);
   min-height: 1.3rem;
 }
 .studio-desk [hidden] {
@@ -384,16 +393,16 @@
   grid-column: 1/-1;
 }
 .studio-prompt {
-  border: 1px dashed #91aeb4;
+  border: 1px dashed var(--carbon-edge, #91aeb4);
   border-radius: 0.75rem;
-  background: #eef5f5;
+  background: var(--carbon-raised, #eef5f5);
   padding: 2rem;
   margin: 0;
-  color: #31535e;
+  color: var(--carbon-silver, #31535e);
   align-self: start;
 }
 .studio-options summary {
   cursor: pointer;
   font-weight: 650;
-  color: #183746;
+  color: var(--carbon-bright, #183746);
 }

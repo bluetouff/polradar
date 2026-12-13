@@ -277,8 +277,8 @@ const tools = [
     justify-content: space-between;
     flex-wrap: wrap;
     gap: 1.15rem 2rem;
-    background: #192d38;
-    color: #f0f8f8;
+    background: var(--carbon-raised, #192d38);
+    color: var(--carbon-bright, #f0f8f8);
     margin-block: 1rem 1.5rem;
   }
   .connection h2,
@@ -287,15 +287,15 @@ const tools = [
     margin: 0;
   }
   .connection p {
-    color: #d3e2e6;
+    color: var(--carbon-silver, #d3e2e6);
     line-height: 1.5;
     margin: 0.35rem 0 0.65rem;
   }
   .connection code {
     display: inline-block;
-    background: #12313e;
-    border: 1px solid #719593;
-    color: #c7eee2;
+    background: var(--carbon-raised, #12313e);
+    border: 1px solid var(--carbon-edge, #719593);
+    color: var(--carbon-silver, #c7eee2);
     border-radius: 0.4rem;
     padding: 0.55rem 0.7rem;
     font: 0.95rem/1.5 var(--mono);
@@ -309,18 +309,18 @@ const tools = [
   .access {
     display: grid;
     gap: 0.4rem;
-    color: #d3e2e6;
+    color: var(--carbon-silver, #d3e2e6);
     font-size: 0.9rem;
   }
   .access span:first-child {
     display: flex;
     align-items: center;
     gap: 0.35rem;
-    color: #c0eadb;
+    color: var(--carbon-silver, #c0eadb);
     font-weight: 650;
   }
   .access a {
-    color: #eef8f7;
+    color: var(--carbon-bright, #eef8f7);
   }
   .mcp-directory {
     display: grid;
@@ -348,7 +348,7 @@ const tools = [
   }
   .mcp-directory code {
     font: 0.8rem/1.4 var(--mono);
-    color: #315963;
+    color: var(--carbon-silver, #315963);
     overflow-wrap: anywhere;
   }
 </style>

@@ -354,7 +354,7 @@ const history = report.backtest;
   }
   .comparison-key i,
   .comparison-key b {
-    background: #166b78;
+    background: var(--carbon-bright, #166b78);
     border-radius: 1rem;
     width: 0.6rem;
     height: 0.6rem;
@@ -382,8 +382,12 @@ const history = report.backtest;
   }
   .scenario-comparison header {
     padding: 1rem 1.8rem 1rem 1rem;
-    background: linear-gradient(125deg, #192d38, #29494f);
-    color: #f6fbfb;
+    background: linear-gradient(
+      125deg,
+      var(--carbon-raised, #192d38),
+      var(--carbon-raised, #29494f)
+    );
+    color: var(--carbon-bright, #f6fbfb);
   }
   .scenario-comparison h2 {
     margin: 0.25rem 0;
@@ -411,13 +415,13 @@ const history = report.backtest;
   .comparison-scores svg {
     width: 100%;
     height: 1.05rem;
-    fill: #166b78;
-    stroke: #166b78;
+    fill: var(--carbon-bright, #166b78);
+    stroke: var(--carbon-bright, #166b78);
     stroke-width: 3px;
     stroke-linecap: round;
   }
   .comparison-scores .comparison-track {
-    stroke: #cbdcde;
+    stroke: var(--carbon-rule, #cbdcde);
     stroke-width: 1.5px;
   }
   .scenario-comparison details {

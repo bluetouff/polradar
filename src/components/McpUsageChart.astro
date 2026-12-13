@@ -625,9 +625,13 @@ const t = (fr: string, en: string) => (language === 'en' ? en : fr);
     border-radius: var(--card-radius, 0.9rem);
   }
   .mcp-days {
-    color: #f0faf9;
-    background: linear-gradient(120deg, #0f2836, #153e49);
-    border: 1px solid #2b535f;
+    color: var(--carbon-bright, #f0faf9);
+    background: linear-gradient(
+      120deg,
+      var(--carbon-raised, #0f2836),
+      var(--carbon-raised, #153e49)
+    );
+    border: 1px solid var(--carbon-edge, #2b535f);
   }
   .mcp-days h3 {
     color: inherit;
@@ -640,11 +644,11 @@ const t = (fr: string, en: string) => (language === 'en' ? en : fr);
     align-items: baseline;
     gap: 0.4rem;
     flex-wrap: wrap;
-    color: #c5dadd;
+    color: var(--carbon-silver, #c5dadd);
     font-size: 0.8rem;
   }
   .mcp-days-head strong {
-    color: #f2faf9;
+    color: var(--carbon-bright, #f2faf9);
     font-size: clamp(1.5rem, 3vw, 2.1rem);
     line-height: 1;
     font-variant-numeric: tabular-nums;
@@ -657,7 +661,7 @@ const t = (fr: string, en: string) => (language === 'en' ? en : fr);
   }
   .mcp-y,
   .mcp-x {
-    color: #c5dadd;
+    color: var(--carbon-silver, #c5dadd);
     font: 0.72rem/1 var(--mono, monospace);
   }
   .mcp-y {
@@ -678,19 +682,19 @@ const t = (fr: string, en: string) => (language === 'en' ? en : fr);
     overflow: visible;
   }
   .mcp-plot line {
-    stroke: #71919a;
+    stroke: var(--carbon-muted, #71919a);
     stroke-width: 1;
     stroke-opacity: 0.65;
     vector-effect: non-scaling-stroke;
   }
   .mcp-fill-success {
-    fill: #67d1c0;
+    fill: var(--carbon-silver, #67d1c0);
   }
   .mcp-fill-empty {
-    fill: #9dbbdb;
+    fill: var(--carbon-gray, #9dbbdb);
   }
   .mcp-fill-error {
-    fill: #f2a77f;
+    fill: var(--carbon-signal, #f2a77f);
   }
   .mcp-x {
     grid-column: 2;
@@ -710,7 +714,7 @@ const t = (fr: string, en: string) => (language === 'en' ? en : fr);
     justify-content: end;
   }
   .mcp-zero {
-    color: #d4e4e6;
+    color: var(--carbon-silver, #d4e4e6);
     margin: 1.2rem 0;
   }
   .mcp-legend,
@@ -729,7 +733,7 @@ const t = (fr: string, en: string) => (language === 'en' ? en : fr);
     align-items: center;
     gap: 0.3rem;
     font-size: 0.78rem;
-    color: #deedef;
+    color: var(--carbon-silver, #deedef);
   }
   .mcp-legend li::before {
     content: '';
@@ -739,18 +743,18 @@ const t = (fr: string, en: string) => (language === 'en' ? en : fr);
     background: var(--marker);
   }
   .mcp-key-success {
-    --marker: #67d1c0;
+    --marker: var(--carbon-silver, #67d1c0);
   }
   .mcp-key-empty {
-    --marker: #9dbbdb;
+    --marker: var(--carbon-gray, #9dbbdb);
   }
   .mcp-key-error {
-    --marker: #f2a77f;
+    --marker: var(--carbon-signal, #f2a77f);
   }
   .mcp-history {
     margin-top: 1rem;
-    border-top: 1px solid #48666f;
-    color: #e1eff0;
+    border-top: 1px solid var(--carbon-edge, #48666f);
+    color: var(--carbon-bright, #e1eff0);
   }
   .mcp-history summary {
     padding-top: 0.67rem;
@@ -758,7 +762,7 @@ const t = (fr: string, en: string) => (language === 'en' ? en : fr);
     font-size: 0.8rem;
   }
   .mcp-history summary:focus-visible {
-    outline-color: #9be3da;
+    outline-color: var(--carbon-signal, #9be3da);
   }
   .mcp-history table {
     width: 100%;
@@ -773,15 +777,15 @@ const t = (fr: string, en: string) => (language === 'en' ? en : fr);
     color: inherit;
     background: transparent;
     border: 0;
-    border-bottom: 1px solid #49636e;
+    border-bottom: 1px solid var(--carbon-edge, #49636e);
     text-align: right;
   }
   .mcp-history th:first-child {
     text-align: left;
   }
   .mcp-tools {
-    background: var(--panel-gradient, #f3f8f8);
-    border: 1px solid var(--panel-edge, #a9bfc5);
+    background: var(--panel-gradient, var(--carbon-surface, #f3f8f8));
+    border: 1px solid var(--panel-edge, var(--carbon-rule, #a9bfc5));
     color: var(--ink);
   }
   .mcp-tools h3 {
@@ -831,8 +835,8 @@ const t = (fr: string, en: string) => (language === 'en' ? en : fr);
     height: 0.28rem;
     grid-column: 1 / -1;
     border-radius: 0.3rem;
-    background: #d4e1e3;
-    fill: #287580;
+    background: var(--carbon-selected, #d4e1e3);
+    fill: var(--carbon-muted, #287580);
     display: block;
   }
   .mcp-tools dl {

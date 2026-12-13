@@ -17,7 +17,7 @@
 .visual-tabs a[aria-current='page'] {
   border-color: var(--accent);
   color: var(--accent);
-  background: #eee9df;
+  background: var(--carbon-raised, #eee9df);
 }
 .visual-tabs .icon {
   width: 19px;
@@ -35,7 +35,7 @@
   gap: 28px;
   padding: 22px 24px;
   margin-bottom: 24px;
-  background: #e8ede5;
+  background: var(--carbon-raised, #e8ede5);
   border-left: 4px solid var(--blue);
   align-items: center;
 }
@@ -98,7 +98,7 @@
   border: 1px dashed var(--accent);
   padding: 24px;
   margin: 16px 0;
-  background: #f5e8df;
+  background: var(--carbon-raised, #f5e8df);
 }
 .visual-method {
   border-block: 1px solid var(--line);
@@ -132,37 +132,37 @@
   height: 17px;
 }
 .tone-0 {
-  fill: #bf432d;
-  background: #bf432d;
+  fill: var(--carbon-signal, #bf432d);
+  background: var(--carbon-signal, #bf432d);
 }
 .tone-1 {
-  fill: #205d79;
-  background: #205d79;
+  fill: var(--carbon-bright, #205d79);
+  background: var(--carbon-bright, #205d79);
 }
 .tone-2 {
-  fill: #5e7136;
-  background: #5e7136;
+  fill: var(--carbon-silver, #5e7136);
+  background: var(--carbon-silver, #5e7136);
 }
 .tone-3 {
-  fill: #88536f;
-  background: #88536f;
+  fill: var(--carbon-rose, #88536f);
+  background: var(--carbon-rose, #88536f);
 }
 .tone-4 {
-  fill: #aa681f;
-  background: #aa681f;
+  fill: var(--carbon-ember, #aa681f);
+  background: var(--carbon-ember, #aa681f);
 }
 .tone-5 {
-  fill: #447c78;
-  background: #447c78;
+  fill: var(--carbon-gray, #447c78);
+  background: var(--carbon-gray, #447c78);
 }
 .tone-6 {
-  fill: #806f44;
-  background: #806f44;
+  fill: var(--carbon-ash, #806f44);
+  background: var(--carbon-ash, #806f44);
 }
 .budget-range {
-  fill: #bf432d;
+  fill: var(--carbon-signal, #bf432d);
   fill-opacity: 0.32;
-  stroke: #bf432d;
+  stroke: var(--carbon-signal, #bf432d);
   stroke-width: 0.25;
   stroke-dasharray: 1 1;
 }
@@ -238,11 +238,11 @@
   overflow: hidden;
 }
 .airtime-track {
-  fill: #e5e4dc;
+  fill: var(--carbon-raised, #e5e4dc);
 }
 .airtime-other {
-  fill: #aebcbb;
-  background: #aebcbb;
+  fill: var(--carbon-rule, #aebcbb);
+  background: var(--carbon-selected, #aebcbb);
 }
 .airtime-total {
   text-align: right;
@@ -415,7 +415,7 @@
   overflow: hidden;
 }
 .budget-track {
-  fill: #e0e4db;
+  fill: var(--carbon-raised, #e0e4db);
 }
 .budget-axis {
   display: flex;
@@ -428,8 +428,8 @@
   display: flex;
   gap: 12px;
   padding: 14px 16px;
-  background: #e9ece4;
-  border-left: 2px solid #a6b5a7;
+  background: var(--carbon-raised, #e9ece4);
+  border-left: 2px solid var(--carbon-edge, #a6b5a7);
 }
 .budget-funding > .icon {
   flex: none;
@@ -477,8 +477,8 @@
   top: 20px;
 }
 .campaign-map {
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--carbon-surface, var(--ink));
+  color: var(--carbon-bright, var(--paper));
   padding: 22px 20px 18px;
   border-radius: 4px;
 }
@@ -490,7 +490,7 @@
   font-weight: 600;
 }
 .campaign-map figcaption .icon {
-  color: #eeba9a;
+  color: var(--carbon-signal, #eeba9a);
   width: 24px;
   height: 24px;
   flex: none;
@@ -498,7 +498,7 @@
 .campaign-map figcaption small {
   font-size: 10px;
   font-weight: 400;
-  color: #becdcc;
+  color: var(--carbon-muted, #becdcc);
   display: block;
   margin-top: 2px;
 }
@@ -509,11 +509,11 @@
   overflow: visible;
 }
 #map-grid circle {
-  fill: #52717c;
+  fill: var(--carbon-muted, #52717c);
 }
 .map-land {
-  fill: #dde4d6;
-  stroke: #a2b7b0;
+  fill: var(--carbon-raised, #dde4d6);
+  stroke: var(--carbon-edge, #a2b7b0);
   stroke-width: 1;
   stroke-linejoin: round;
 }
@@ -521,24 +521,24 @@
   fill: transparent;
 }
 .map-halo {
-  fill: #e1956f;
+  fill: var(--carbon-edge, #e1956f);
   fill-opacity: 0.28;
 }
 .map-marker {
-  fill: #bf432d;
-  stroke: #f6f3eb;
+  fill: var(--carbon-signal, #bf432d);
+  stroke: var(--carbon-raised, #f6f3eb);
   stroke-width: 1.5;
 }
 .map-count {
-  fill: #fff;
+  fill: var(--carbon-surface, #fff);
   font: 600 11px var(--mono);
   pointer-events: none;
 }
 .map-label {
-  fill: var(--paper);
+  fill: var(--carbon-bright, var(--paper));
   font: 12px var(--sans);
   paint-order: stroke;
-  stroke: var(--ink);
+  stroke: var(--carbon-surface, var(--ink));
   stroke-width: 3.5;
   stroke-linejoin: round;
   pointer-events: none;
@@ -551,14 +551,14 @@
   outline: none;
 }
 .agenda-map a:focus-visible .map-marker {
-  stroke: #fff;
+  stroke: var(--carbon-bright, #fff);
   stroke-width: 4;
 }
 .campaign-map > p {
   font-size: 10px;
   line-height: 1.65;
-  color: #becdcc;
-  border-top: 1px solid #4b666d;
+  color: var(--carbon-muted, #becdcc);
+  border-top: 1px solid var(--carbon-edge, #4b666d);
   padding-top: 14px;
 }
 .map-city-choices {
@@ -568,7 +568,7 @@
   margin-top: 14px;
 }
 .map-city-choices button {
-  background: #f6f3eb;
+  background: var(--carbon-raised, #f6f3eb);
   color: var(--ink);
   border: 0;
   padding: 10px 13px;
@@ -649,7 +649,7 @@
 }
 .agenda-announcement {
   font: 10px/1.5 var(--sans);
-  color: #466555;
+  color: var(--carbon-muted, #466555);
 }
 .agenda-event h3 {
   font-size: 17px;
@@ -727,7 +727,7 @@
   border-right: 0;
 }
 .explorer-index > a:hover {
-  background: #eee9df;
+  background: var(--carbon-raised, #eee9df);
 }
 .explorer-index .icon {
   width: 26px;
@@ -770,7 +770,7 @@
     align-items: center;
     gap: 9px;
     padding: 12px 14px;
-    background: #e8ede5;
+    background: var(--carbon-raised, #e8ede5);
     margin-bottom: 14px;
     list-style: none;
     font-size: 12px;

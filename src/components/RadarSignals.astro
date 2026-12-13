@@ -260,11 +260,11 @@ const menu = [
             >
               <path
                 d={r.change ? 'M1 3C21 3 21 17 41 17' : 'M1 3H41'}
-                stroke="#16675c"
+                stroke="var(--carbon-bright, #16675c)"
               />
               <path
                 d={r.change ? 'M1 17C21 17 21 3 41 3' : 'M1 17H41'}
-                stroke="#a23a17"
+                stroke="var(--carbon-signal, #a23a17)"
               />
             </svg>
             {r.a.institut} · {r.change ? 'Inversion' : 'Même deuxième'}
@@ -398,7 +398,7 @@ const menu = [
   }
   .rb-options summary {
     padding: 0.75rem 0;
-    color: #175c59;
+    color: var(--carbon-bright, #175c59);
     cursor: pointer;
     font-weight: 600;
   }

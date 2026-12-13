@@ -246,14 +246,14 @@ const current = catalogue.rows.filter(
     gap: 0.5rem;
     align-items: center;
     padding: 0.5rem 0.75rem;
-    border: 1px solid var(--panel-edge, #aec4cb);
+    border: 1px solid var(--panel-edge, var(--carbon-rule, #aec4cb));
     border-radius: 0.5rem;
-    background: var(--panel-gradient, #f6fafb);
+    background: var(--panel-gradient, var(--carbon-surface, #f6fafb));
     font-size: 0.87rem;
   }
   .filters a[aria-current] {
-    background: #164857;
-    color: white;
+    background: var(--carbon-raised, #164857);
+    color: var(--carbon-bright, white);
   }
   .notices {
     display: grid;
@@ -264,9 +264,9 @@ const current = catalogue.rows.filter(
   .notices article {
     min-width: 0;
     padding: 1.1rem;
-    border: 1px solid var(--panel-edge, #aec4cb);
+    border: 1px solid var(--panel-edge, var(--carbon-rule, #aec4cb));
     border-inline-start: 2px solid var(--accent);
-    background: var(--panel-gradient, #f6fafb);
+    background: var(--panel-gradient, var(--carbon-surface, #f6fafb));
     border-radius: 0.65rem;
     overflow-wrap: anywhere;
   }
@@ -280,7 +280,7 @@ const current = catalogue.rows.filter(
   }
   .notices small {
     font-weight: 650;
-    color: #205565;
+    color: var(--carbon-bright, #205565);
   }
   .notices details {
     background: var(--paper);

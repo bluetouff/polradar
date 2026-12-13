@@ -375,7 +375,11 @@ const evidenceGroups = Map.groupBy(
   }
   .debate-group header {
     padding: 0.85rem 1rem;
-    background: linear-gradient(130deg, #dfece9, #f4f7f6);
+    background: linear-gradient(
+      130deg,
+      var(--carbon-raised, #dfece9),
+      var(--carbon-surface, #f4f7f6)
+    );
     border-radius: 0.68rem 0.68rem 0 0;
   }
   .debate-group header > * {

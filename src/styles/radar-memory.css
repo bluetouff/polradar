@@ -1,9 +1,9 @@
 #rm {
-  --sea: #0b6257;
-  --rust: #a2421f;
-  --sheet: #fff;
-  --muted: #415d6a;
-  --edge: #c9d7d9;
+  --sea: var(--carbon-silver, #0b6257);
+  --rust: var(--carbon-signal, #a2421f);
+  --sheet: var(--carbon-surface, #fff);
+  --muted: var(--carbon-muted, #415d6a);
+  --edge: var(--carbon-rule, #c9d7d9);
   width: min(100%, 72rem);
   margin-inline: auto;
   color: var(--ink);
@@ -22,7 +22,7 @@
   display: none;
 }
 #rm :is(button, input, select, summary, a):focus-visible {
-  outline: 3px solid #995010;
+  outline: 3px solid var(--carbon-signal, #995010);
   outline-offset: 3px;
   scroll-margin-block: 6rem;
 }
@@ -34,7 +34,7 @@
   accent-color: var(--sea);
 }
 #rm :is(select, button, input[type='date']) {
-  border: 1px solid #799597;
+  border: 1px solid var(--carbon-edge, #799597);
   border-radius: 0.28rem;
   background: var(--sheet);
   min-height: 44px;
@@ -50,7 +50,7 @@
   cursor: pointer;
 }
 #rm button:not(:disabled):hover {
-  background: #e8f4f1;
+  background: var(--carbon-raised, #e8f4f1);
 }
 #rm button:disabled {
   opacity: 0.6;
@@ -169,17 +169,21 @@
   content: '';
   width: 0.75rem;
   height: 0.75rem;
-  background: #0b655b;
+  background: var(--carbon-silver, #0b655b);
   border-radius: 50%;
 }
 .rm-key span:nth-child(2)::before {
-  background: #ad4522;
+  background: var(--carbon-signal, #ad4522);
   border-radius: 0;
 }
 .rm-key span:last-child::before {
   border-radius: 0;
-  border: 1px solid #9e6124;
-  background: repeating-linear-gradient(45deg, #ffdf9a 0 4px, #9e6124 4px 5px);
+  border: 1px solid var(--carbon-signal, #9e6124);
+  background: repeating-linear-gradient(
+    45deg,
+    var(--carbon-raised, #ffdf9a) 0 4px,
+    var(--carbon-signal, #9e6124) 4px 5px
+  );
 }
 .rm-scale {
   margin-top: 0.75rem;
@@ -244,12 +248,12 @@
 }
 #rm #rm-play {
   background: var(--sea);
-  color: white;
+  color: var(--carbon-inverse, white);
   border-color: var(--sea);
   min-width: 6.25rem;
 }
 #rm #rm-play:not(:disabled):hover {
-  background: #094942;
+  background: var(--carbon-raised, #094942);
 }
 #rm-context {
   width: 1.2rem;
@@ -260,7 +264,7 @@
   cursor: pointer;
 }
 #rm-caption span {
-  color: #2c538a;
+  color: var(--carbon-silver, #2c538a);
 }
 .rm-summary {
   border-left: 1px solid var(--edge);
@@ -302,8 +306,8 @@
   font-weight: 650;
 }
 #rm tbody td:last-child {
-  color: #09594e;
-  background: #e8f3ef;
+  color: var(--carbon-bright, #09594e);
+  background: var(--carbon-raised, #e8f3ef);
 }
 #rm-delta,
 #rm-permalink {

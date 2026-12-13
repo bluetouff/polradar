@@ -41,23 +41,23 @@
 }
 .dev-example {
   background: var(--night-gradient);
-  color: #e6f1f3;
-  border-color: #446570;
+  color: var(--carbon-bright, #e6f1f3);
+  border-color: var(--carbon-edge, #446570);
 }
 .dev-example h2,
 .dev-example a {
-  color: #f6fbfb;
+  color: var(--carbon-bright, #f6fbfb);
 }
 .dev-example p {
-  color: #d1e6e8;
+  color: var(--carbon-silver, #d1e6e8);
 }
 .dev-example pre {
   margin: 0.9rem 0;
   padding: 0.85rem 1rem;
-  background: #0e222e;
-  border: 1px solid #43616b;
+  background: var(--carbon-raised, #0e222e);
+  border: 1px solid var(--carbon-edge, #43616b);
   border-radius: 0.45rem;
-  color: #d5f3eb;
+  color: var(--carbon-bright, #d5f3eb);
   white-space: pre-wrap;
   overflow-wrap: anywhere;
   line-height: 1.55;
@@ -75,7 +75,7 @@
   color: var(--accent);
 }
 .dev-example .dev-heading .icon {
-  color: #a8d8d3;
+  color: var(--carbon-muted, #a8d8d3);
 }
 .dev-links {
   display: flex;
@@ -92,7 +92,7 @@
   text-underline-offset: 0.25em;
 }
 .dev-example a:focus-visible {
-  outline-color: #b7eee0;
+  outline-color: var(--carbon-signal, #b7eee0);
 }
 .dev-routes {
   margin: 0.85rem 0 0;

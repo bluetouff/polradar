@@ -510,10 +510,114 @@ test('le logo reste centré entre les commandes quand le texte double', async ({
   }
 });
 
-test('la Une conserve le papier blanc, ses pictogrammes et les liens vers les données', async ({
+test('Carbone suit le système puis conserve le choix au clavier entre les pages', async ({
   page,
 }) => {
   await page.emulateMedia({ colorScheme: 'dark' });
+  await page.goto('/');
+  const toggle = page.getByRole('button', { name: 'Mode sombre Carbone' });
+  const paper = page.locator('.page-column');
+  await expect(toggle).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('.masthead .brand-signature')).toHaveCSS(
+    'content',
+    /polradar-carbone\.svg/,
+  );
+  await expect(paper).toHaveCSS('background-color', 'rgb(0, 0, 0)');
+  await expect(page.locator('.cover-default h1 > span')).toHaveCSS(
+    'color',
+    'rgb(255, 102, 107)',
+  );
+  await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute(
+    'content',
+    '#000000',
+  );
+  await page.emulateMedia({ colorScheme: 'light' });
+  await expect(toggle).toHaveAttribute('aria-pressed', 'false');
+  await toggle.press('Space');
+  await expect(toggle).toBeFocused();
+  await expect(toggle).not.toHaveCSS('outline-style', 'none');
+  await expect(toggle).toHaveAttribute('aria-pressed', 'true');
+  await page.goto('/en/');
+  const english = page.getByRole('button', { name: 'Carbon dark mode' });
+  await expect(english).toHaveAttribute('aria-pressed', 'true');
+  await expect(paper).toHaveCSS('background-color', 'rgb(0, 0, 0)');
+  await english.press('Enter');
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await page.goto('/radar/');
+  await expect(toggle).toHaveAttribute('aria-pressed', 'false');
+  await expect(paper).toHaveCSS('background-color', 'rgb(255, 255, 255)');
+});
+
+test('Carbone reste accessible avec le stockage bloqué et sur petit écran', async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(window, 'localStorage', {
+      get() {
+        throw new DOMException('Stockage bloqué', 'SecurityError');
+      },
+    });
+  });
+  await page.emulateMedia({ colorScheme: 'light' });
+  for (const path of ['/', '/en/', '/sondages/']) {
+    await page.goto(path);
+    const toggle = page.locator('.appearance-toggle');
+    await toggle.click();
+    await expect(toggle).toHaveAttribute('aria-pressed', 'true');
+    for (const width of [320, 390, 768, 1440]) {
+      await page.setViewportSize({ width, height: 844 });
+      await page.evaluate(() => document.fonts.ready);
+      const box = (await toggle.boundingBox())!;
+      expect(box.width).toBeGreaterThanOrEqual(44);
+      expect(box.x).toBeGreaterThanOrEqual(0);
+      expect(box.x + box.width).toBeLessThanOrEqual(width);
+      for (const item of await page
+        .locator('.masthead :is(a,summary):visible')
+        .all()) {
+        const other = (await item.boundingBox())!;
+        expect(
+          other.x + other.width <= box.x + 1 ||
+            other.x >= box.x + box.width - 1 ||
+            other.y + other.height <= box.y ||
+            other.y >= box.y + box.height,
+        ).toBeTruthy();
+      }
+      expect(
+        await page.evaluate(() => document.documentElement.scrollWidth),
+      ).toBeLessThanOrEqual(width);
+    }
+  }
+  await page.emulateMedia({ media: 'print' });
+  await expect(page.locator('.appearance-toggle')).toBeHidden();
+  await expect(page.locator('html')).toHaveCSS(
+    'color-scheme',
+    /^(light only|only light)$/,
+  );
+});
+
+test('sans JavaScript, la Une reste lisible et ne propose pas un bouton inactif', async ({
+  browser,
+}) => {
+  const page = await browser.newPage({
+    javaScriptEnabled: false,
+    colorScheme: 'dark',
+  });
+  try {
+    await page.goto('/');
+    await expect(page.locator('.appearance-toggle')).toBeHidden();
+    await expect(page.locator('.page-column')).toHaveCSS(
+      'background-color',
+      'rgb(255, 255, 255)',
+    );
+  } finally {
+    await page.close();
+  }
+});
+
+test('la Une conserve le papier blanc, ses pictogrammes et les liens vers les données', async ({
+  page,
+}) => {
+  await page.emulateMedia({ colorScheme: 'light' });
   for (const path of ['/', '/en/']) {
     await page.goto(path);
     for (const link of ['.masthead .wordmark', '.footer-brand']) {

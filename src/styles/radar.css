@@ -1,12 +1,12 @@
 .radar {
-  --radar-ink: #19333e;
-  --radar-muted: #405d64;
-  --radar-a: #226e64;
-  --radar-b: #6f4f83;
+  --radar-ink: var(--carbon-bright, #19333e);
+  --radar-muted: var(--carbon-muted, #405d64);
+  --radar-a: var(--carbon-bright, #226e64);
+  --radar-b: var(--carbon-signal, #6f4f83);
   --radar-hairline: var(--line);
   --radar-paper: var(--sheet);
   --radar-tint: var(--light);
-  --radar-event: #9c471d;
+  --radar-event: var(--carbon-signal, #9c471d);
   font-size: 1rem;
   font-variant-numeric: tabular-nums;
 }
@@ -163,7 +163,7 @@
   scroll-margin-top: 1.1rem;
   margin: 0 0 2.25rem;
   padding-top: 1rem;
-  border-top: 1px solid #93b4b1;
+  border-top: 1px solid var(--carbon-edge, #93b4b1);
 }
 .radar-section.radar-primary {
   border: 0;
@@ -276,23 +276,23 @@
   padding: 0.75rem 0.85rem;
   border: 1px solid var(--radar-hairline);
   border-radius: 0.6rem;
-  background: #f1f6f2;
+  background: var(--carbon-raised, #f1f6f2);
 }
 .radar-scopes > :last-child {
-  background: #eef4f7;
-  border-color: #b7cbd4;
+  background: var(--carbon-raised, #eef4f7);
+  border-color: var(--carbon-rule, #b7cbd4);
 }
 .radar-scopes small {
   display: block;
 }
 .radar-absence {
   padding: 0.65rem 0.8rem;
-  border-left: 3px solid #426772;
+  border-left: 3px solid var(--carbon-edge, #426772);
   background: var(--radar-tint);
 }
 .radar-value {
   margin: 0.25rem 0;
-  color: #20515c;
+  color: var(--carbon-bright, #20515c);
   font-size: 1.5rem;
   line-height: 1.15;
   font-weight: 730;
@@ -303,7 +303,7 @@
   font-weight: 500;
 }
 .radar-source-line {
-  color: #294852;
+  color: var(--carbon-bright, #294852);
   padding: 0.65rem 0;
   border-bottom: 1px solid var(--line);
 }
@@ -343,7 +343,7 @@
   margin-bottom: 0.6rem;
 }
 .radar :is(a, input, select, summary, button):focus-visible {
-  outline: 2px solid #245e79;
+  outline: 2px solid var(--carbon-signal, #245e79);
   outline-offset: 3px;
 }
 .radar [data-radar-panels] > .radar-panel {
@@ -417,20 +417,20 @@
 .radar-rail,
 .radar-lanes svg .track,
 .radar-time-axis .track {
-  stroke: #91b0ad;
+  stroke: var(--carbon-edge, #91b0ad);
   stroke-width: 1.4;
   vector-effect: non-scaling-stroke;
 }
 .radar-grid-line {
-  stroke: #a7bfbc;
+  stroke: var(--carbon-rule, #a7bfbc);
   stroke-dasharray: 2 3;
   vector-effect: non-scaling-stroke;
 }
 .radar-time-axis .bar {
-  fill: #2a7b74;
+  fill: var(--carbon-silver, #2a7b74);
 }
 .radar-time-axis circle:not(.radar-mark-b) {
-  fill: #174751;
+  fill: var(--carbon-bright, #174751);
 }
 .radar-note,
 .radar-citation {
@@ -447,7 +447,7 @@
   gap: 0.25rem 1rem;
 }
 .radar-actions a {
-  color: #1d6259;
+  color: var(--carbon-silver, #1d6259);
   font-weight: 650;
 }
 .radar-evidence,
@@ -457,7 +457,7 @@
 .radar-evidence > summary,
 .radar-catalogue > summary {
   padding: 0.5rem 0.7rem;
-  color: #1d524c;
+  color: var(--carbon-bright, #1d524c);
   font-weight: 690;
 }
 .radar-evidence > summary {
@@ -485,7 +485,7 @@
   align-items: center;
   min-block-size: 2.5rem;
   font-weight: 680;
-  color: #1d6259;
+  color: var(--carbon-silver, #1d6259);
 }
 .radar-follow-link {
   margin: 0.65rem 0 0;
@@ -495,7 +495,7 @@
   border-radius: 0;
   border-block-start: 3px solid var(--radar-a);
   color: var(--radar-ink);
-  background: #edf6f3;
+  background: var(--carbon-raised, #edf6f3);
 }
 #series .radar-panel {
   border-radius: 0;
@@ -536,12 +536,12 @@
   align-items: baseline;
   gap: 0.2rem 0.55rem;
   padding: 0.4rem 0.65rem;
-  background: #f1eaf5;
+  background: var(--carbon-raised, #f1eaf5);
   border-inline-start: 3px solid var(--radar-b);
   border-radius: 0.3rem;
 }
 .radar-follow-change strong {
-  color: #55376d;
+  color: var(--carbon-bright, #55376d);
   font-size: 1.06rem;
 }
 .radar-follow-layout {
@@ -557,7 +557,7 @@
   margin: 0;
   border: 1px solid var(--radar-hairline);
   border-radius: 0.65rem;
-  background: #f3f8f6;
+  background: var(--carbon-surface, #f3f8f6);
   color: var(--radar-muted);
   font-size: 0.86rem;
   line-height: 1.3;
@@ -584,33 +584,33 @@
   vector-effect: non-scaling-stroke;
 }
 .radar-follow-gridline {
-  stroke: #bdcfca;
+  stroke: var(--carbon-rule, #bdcfca);
 }
 .radar-follow-guide {
-  stroke: #9db8b1;
+  stroke: var(--carbon-edge, #9db8b1);
   stroke-dasharray: 2 3;
 }
 .radar-follow-connection {
   fill: none;
-  stroke: #226e64;
+  stroke: var(--carbon-silver, #226e64);
   stroke-width: 1.6;
   stroke-dasharray: 5 4;
 }
 .radar-follow-mark {
-  fill: #226e64;
-  stroke: #f3f8f6;
+  fill: var(--carbon-silver, #226e64);
+  stroke: var(--carbon-surface, #f3f8f6);
   stroke-width: 1.6;
 }
 .radar-follow-mark[data-latest] {
-  fill: #174e47;
+  fill: var(--carbon-silver, #174e47);
 }
 .radar-follow-tick,
 .radar-follow-date {
-  fill: #405d64;
+  fill: var(--carbon-silver, #405d64);
   font-size: 12.5px;
 }
 .radar-follow-value {
-  fill: #19333e;
+  fill: var(--carbon-bright, #19333e);
   font-size: 15px;
   font-weight: 730;
 }
@@ -652,7 +652,7 @@
 .radar-follow-readings strong {
   grid-area: score;
   justify-self: end;
-  color: #174e47;
+  color: var(--carbon-bright, #174e47);
   font-size: 1.12rem;
 }
 .radar-follow-readings a {
@@ -661,7 +661,7 @@
   display: inline-flex;
   align-items: center;
   min-block-size: 2.75rem;
-  color: #1d6259;
+  color: var(--carbon-silver, #1d6259);
   font-weight: 650;
 }
 .radar-observed-deltas {
@@ -675,7 +675,7 @@
 }
 .radar-chronology-card {
   padding: clamp(0.65rem, 2vw, 1.2rem);
-  background: #f3f7f5;
+  background: var(--carbon-surface, #f3f7f5);
 }
 .radar-chron-dates {
   display: grid;
@@ -719,7 +719,7 @@
   stroke-width: 4;
 }
 .radar-chron-scale .track {
-  stroke: #9ab0b1;
+  stroke: var(--carbon-edge, #9ab0b1);
   stroke-width: 1.5;
 }
 .radar-chron-scale [data-period] {
@@ -772,20 +772,20 @@
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
-  color: #1b6259;
+  color: var(--carbon-silver, #1b6259);
   font-weight: 690;
   font-size: 0.86rem;
   margin-bottom: 0.22rem;
 }
 .radar-event-kind,
 .radar-chron-code-event {
-  color: #8d401a;
+  color: var(--carbon-signal, #8d401a);
 }
 .radar-chron-code-field {
-  color: #1b6259;
+  color: var(--carbon-silver, #1b6259);
 }
 .radar-chron-code-pub {
-  color: #69477b;
+  color: var(--carbon-silver, #69477b);
 }
 .radar-table-frame {
   overflow-x: auto;

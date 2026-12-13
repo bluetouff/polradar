@@ -303,12 +303,12 @@ const balanceLabel =
   }
   .accounts-heading {
     padding: 0.3rem 0 1rem;
-    border-bottom: 1px solid #9bb0b7;
+    border-bottom: 1px solid var(--carbon-edge, #9bb0b7);
   }
   .accounts-place {
     margin: 0 0 0.15rem;
     font: 0.83rem/1.5 var(--mono);
-    color: #325e6c;
+    color: var(--carbon-silver, #325e6c);
   }
   .accounts-heading h1 {
     font-size: clamp(1.5rem, 2.1vw, 1.75rem);
@@ -317,16 +317,16 @@ const balanceLabel =
   }
   .accounts-source {
     min-height: 2.6rem;
-    border: 1px solid #9ab6bb;
+    border: 1px solid var(--carbon-edge, #9ab6bb);
     border-radius: 0.55rem;
     padding: 0.38rem 0.75rem;
     font-size: 0.85rem;
-    background: #f7faf9;
+    background: var(--carbon-surface, #f7faf9);
     font-weight: 620;
     text-decoration: none;
   }
   .accounts-source:hover {
-    color: #084c56;
+    color: var(--carbon-bright, #084c56);
     text-decoration: underline;
   }
   .accounts {
@@ -342,7 +342,7 @@ const balanceLabel =
   }
   .accounts-sub p,
   .accounts-method {
-    color: #425e6a;
+    color: var(--carbon-silver, #425e6a);
     font-size: 0.84rem;
   }
   .accounts-pair {
@@ -359,29 +359,37 @@ const balanceLabel =
     border-radius: 0.95rem;
   }
   .accounts-flows {
-    --spending: #0a6568;
-    --revenue: #2b527c;
-    --chart-muted: #405d68;
-    --chart-grid: #aabfc2;
-    border: 1px solid #a9bfc5;
-    background: linear-gradient(135deg, #fbfdfb, #eef5f4);
-    color: #183847;
+    --spending: var(--carbon-silver, #0a6568);
+    --revenue: var(--carbon-signal, #2b527c);
+    --chart-muted: var(--carbon-muted, #405d68);
+    --chart-grid: var(--carbon-rule, #aabfc2);
+    border: 1px solid var(--carbon-rule, #a9bfc5);
+    background: linear-gradient(
+      135deg,
+      var(--carbon-surface, #fbfdfb),
+      var(--carbon-raised, #eef5f4)
+    );
+    color: var(--carbon-bright, #183847);
   }
   .accounts-flows .account-icon {
-    color: #105e62;
-    background: #d7ece6;
+    color: var(--carbon-bright, #105e62);
+    background: var(--carbon-raised, #d7ece6);
   }
   .accounts-debt {
-    --debt-line: #8de3d2;
-    --chart-muted: #cbdde0;
-    --chart-grid: #52717f;
-    border: 1px solid #33545d;
-    background: linear-gradient(125deg, #112d3a 12%, #1c4650);
-    color: #f1f8f7;
+    --debt-line: var(--carbon-signal, #8de3d2);
+    --chart-muted: var(--carbon-muted, #cbdde0);
+    --chart-grid: var(--carbon-rule, #52717f);
+    border: 1px solid var(--carbon-edge, #33545d);
+    background: linear-gradient(
+      125deg,
+      var(--carbon-raised, #112d3a) 12%,
+      var(--carbon-raised, #1c4650)
+    );
+    color: var(--carbon-bright, #f1f8f7);
   }
   .accounts-debt .account-icon {
-    color: #ace8dc;
-    background: #285461;
+    color: var(--carbon-silver, #ace8dc);
+    background: var(--carbon-selected, #285461);
   }
   .account-icon {
     padding: 0.42rem;
@@ -461,8 +469,8 @@ const balanceLabel =
   .accounts-values {
     margin-top: 0.65rem;
     padding: 0.35rem 0.85rem;
-    background: #f3f7f6;
-    border: 1px solid #b6c7cb;
+    background: var(--carbon-surface, #f3f7f6);
+    border: 1px solid var(--carbon-rule, #b6c7cb);
     border-radius: 0.55rem;
   }
   .accounts-values summary {
@@ -474,7 +482,7 @@ const balanceLabel =
   .accounts-values p,
   .accounts-values caption {
     font-size: 0.85rem;
-    color: #3b5965;
+    color: var(--carbon-silver, #3b5965);
     text-align: left;
   }
   .accounts-scroll {
@@ -490,7 +498,7 @@ const balanceLabel =
     padding: 0.4rem 0.45rem;
   }
   .accounts-values :is(th, td) {
-    border-bottom: 1px solid #cad6d8;
+    border-bottom: 1px solid var(--carbon-rule, #cad6d8);
     text-align: right;
   }
   .accounts-values :is(th, td):first-child,
@@ -505,8 +513,8 @@ const balanceLabel =
   }
   .accounts-programmes nav a {
     padding: 0.85rem;
-    background: #f7faf9;
-    border: 1px solid #abc0c6;
+    background: var(--carbon-surface, #f7faf9);
+    border: 1px solid var(--carbon-rule, #abc0c6);
     border-radius: 0.65rem;
     text-decoration: none;
   }
@@ -514,12 +522,12 @@ const balanceLabel =
     display: grid;
   }
   .accounts-programmes a small {
-    color: #435d69;
+    color: var(--carbon-silver, #435d69);
     line-height: 1.35;
   }
   .accounts-programmes a .icon {
     flex: none;
-    color: #22616a;
+    color: var(--carbon-silver, #22616a);
   }
   .accounts-programmes a .icon:last-child {
     margin-left: auto;

@@ -131,9 +131,9 @@ const collectionNames = {
 
 <style>
   .daily-run {
-    border: 1px solid #b3c5ca;
+    border: 1px solid var(--carbon-rule, #b3c5ca);
     border-radius: 0.65rem;
-    background: var(--panel-gradient, #f4f8fa);
+    background: var(--panel-gradient, var(--carbon-surface, #f4f8fa));
     padding: clamp(0.9rem, 2vw, 1.3rem);
     margin: 0.65rem 0;
   }
@@ -163,7 +163,7 @@ const collectionNames = {
     gap: 0.8rem;
   }
   .entry-list article {
-    border-top: 1px solid #a7bcc4;
+    border-top: 1px solid var(--carbon-edge, #a7bcc4);
     padding: 0.65rem 0.25rem;
     min-width: 0;
     scroll-margin-top: 1rem;

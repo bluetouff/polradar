@@ -85,22 +85,22 @@ const names = new Intl.ListFormat('fr', { type: 'conjunction' });
     overflow-wrap: anywhere;
   }
   .everyday-question-group {
-    --topic-accent: #286763;
-    --topic-tint: #e4f0eb;
+    --topic-accent: var(--carbon-silver, #286763);
+    --topic-tint: var(--carbon-raised, #e4f0eb);
     min-inline-size: 0;
     border-block-start: 1px solid var(--line);
   }
   .everyday-question-group[data-group='budget'] {
-    --topic-accent: #745634;
-    --topic-tint: #f3eadc;
+    --topic-accent: var(--carbon-signal, #745634);
+    --topic-tint: var(--carbon-raised, #f3eadc);
   }
   .everyday-question-group[data-group='famille'] {
-    --topic-accent: #315a74;
-    --topic-tint: #e3edf3;
+    --topic-accent: var(--carbon-bright, #315a74);
+    --topic-tint: var(--carbon-raised, #e3edf3);
   }
   .everyday-question-group[data-group='retraite'] {
-    --topic-accent: #56527c;
-    --topic-tint: #edeaf4;
+    --topic-accent: var(--carbon-muted, #56527c);
+    --topic-tint: var(--carbon-raised, #edeaf4);
   }
   .everyday-question-group h2 {
     display: flex;
@@ -181,10 +181,10 @@ const names = new Intl.ListFormat('fr', { type: 'conjunction' });
   }
   .everyday-question-compare {
     padding-inline: 0.65rem;
-    border: 1px solid #21444e;
+    border: 1px solid var(--carbon-edge, #21444e);
     border-radius: 0.45rem;
-    background: #21444e;
-    color: #fff;
+    background: var(--carbon-raised, #21444e);
+    color: var(--carbon-bright, #fff);
     text-decoration: none;
   }
   .everyday-question-compare:hover {

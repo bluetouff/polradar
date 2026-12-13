@@ -121,7 +121,7 @@ const icons: Record<string, string> = {
     align-items: center;
     gap: 0.4rem;
     font-weight: 620;
-    color: #235765;
+    color: var(--carbon-silver, #235765);
   }
   .brief-kind :global(.icon) {
     width: 1.05rem;
@@ -214,10 +214,14 @@ const icons: Record<string, string> = {
   .brief-led li:first-child a {
     align-content: center;
     padding: clamp(1rem, 2.55vw, 2.3rem);
-    background: linear-gradient(125deg, #f4faf7, #daebe6);
+    background: linear-gradient(
+      125deg,
+      var(--carbon-surface, #f4faf7),
+      var(--carbon-raised, #daebe6)
+    );
   }
   .brief-led li:first-child .brief-meta {
-    border-block-end: 1px solid #afc6c2;
+    border-block-end: 1px solid var(--carbon-rule, #afc6c2);
     padding-block-end: 0.55rem;
   }
   .brief-led li:first-child strong {

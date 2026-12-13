@@ -307,8 +307,12 @@ const categories = [
     padding: clamp(0.8rem, 2vw, 1.25rem);
     padding-inline-end: 1.9rem;
     border-radius: 0.55rem;
-    color: #f3fafb;
-    background: linear-gradient(130deg, #192d38, #29494f);
+    color: var(--carbon-bright, #f3fafb);
+    background: linear-gradient(
+      130deg,
+      var(--carbon-raised, #192d38),
+      var(--carbon-raised, #29494f)
+    );
   }
   .study header p {
     margin: 0;
@@ -355,10 +359,10 @@ const categories = [
     grid-column: 1 / -1;
     width: 100%;
     height: 0.28rem;
-    fill: #176474;
+    fill: var(--carbon-bright, #176474);
   }
   .study-track {
-    fill: #dbe7e9;
+    fill: var(--carbon-raised, #dbe7e9);
   }
   .study-sources {
     display: flex;

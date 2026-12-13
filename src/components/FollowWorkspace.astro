@@ -400,7 +400,7 @@ const themeLabel = (theme: (typeof themes)[number]) =>
   }
   .follow-workspace-bar nav a:is(:hover, :focus-visible) {
     background: var(--light);
-    color: #173746;
+    color: var(--carbon-bright, #173746);
   }
   .follow-workspace-bar .icon {
     inline-size: 1rem;
@@ -443,7 +443,7 @@ const themeLabel = (theme: (typeof themes)[number]) =>
   .follow-index-heading .icon {
     width: 1.2rem;
     height: 1.2rem;
-    color: #236263;
+    color: var(--carbon-silver, #236263);
   }
   .follow-index-heading h2 {
     margin: 0;
@@ -451,7 +451,7 @@ const themeLabel = (theme: (typeof themes)[number]) =>
   }
   .follow-index-heading span {
     margin-inline-start: auto;
-    color: #24595c;
+    color: var(--carbon-silver, #24595c);
     font: 0.88rem/1 var(--mono);
   }
   .follow-candidate-filter {
@@ -467,7 +467,7 @@ const themeLabel = (theme: (typeof themes)[number]) =>
     padding: 0.55rem 0.7rem;
     min-width: 0;
     min-height: 2.75rem;
-    border: 1px solid #9bb3b0;
+    border: 1px solid var(--carbon-edge, #9bb3b0);
     border-radius: 0.42rem;
     background: var(--light);
     color: var(--ink);
@@ -501,7 +501,7 @@ const themeLabel = (theme: (typeof themes)[number]) =>
     width: 1rem;
     height: 1rem;
     flex: none;
-    color: #267174;
+    color: var(--carbon-muted, #267174);
   }
   .follow-candidate-list a,
   .follow-theme-list li > span {
@@ -540,9 +540,9 @@ const themeLabel = (theme: (typeof themes)[number]) =>
     overflow-wrap: anywhere;
   }
   .follow-index :global(.follow-button[aria-pressed='true']) {
-    color: #194f4c;
-    background: #dceddf;
-    border-color: #9cbead;
+    color: var(--carbon-bright, #194f4c);
+    background: var(--carbon-raised, #dceddf);
+    border-color: var(--carbon-edge, #9cbead);
   }
   @media (max-width: 56rem) {
     .follow-selector {

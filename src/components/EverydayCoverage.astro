@@ -75,10 +75,14 @@ const { documented, total, collectives, calculated } = coverage;
     gap: 0.75rem 1.25rem;
     margin-block: 0 1.25rem;
     padding: 0.8rem clamp(0.75rem, 2.8vw, 1.35rem);
-    border: 1px solid #aebfc0;
+    border: 1px solid var(--carbon-rule, #aebfc0);
     border-radius: var(--surface-radius);
-    background: linear-gradient(115deg, #f8fcfb, #e1efec);
-    color: #172f39;
+    background: linear-gradient(
+      115deg,
+      var(--carbon-surface, #f8fcfb),
+      var(--carbon-raised, #e1efec)
+    );
+    color: var(--carbon-bright, #172f39);
   }
   .everyday-coverage dl,
   .coverage-actions {
@@ -98,18 +102,18 @@ const { documented, total, collectives, calculated } = coverage;
     font-size: 0.88rem;
   }
   .everyday-coverage dd strong {
-    color: #215959;
+    color: var(--carbon-silver, #215959);
     font-size: 1.3rem;
     font-variant-numeric: tabular-nums;
   }
   .coverage-actions .button {
-    background: #193b47;
-    border-color: #193b47;
-    color: #fff;
+    background: var(--carbon-raised, #193b47);
+    border-color: var(--carbon-edge, #193b47);
+    color: var(--carbon-bright, #fff);
     font-size: 0.87rem;
   }
   .coverage-actions .button + .button {
-    background: #f7fcfb;
-    color: #193b47;
+    background: var(--carbon-surface, #f7fcfb);
+    color: var(--carbon-bright, #193b47);
   }
 </style>

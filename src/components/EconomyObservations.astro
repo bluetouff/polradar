@@ -144,7 +144,7 @@ const labels = english
     margin-block: 0.9rem 1.65rem;
     border: 1px solid var(--line);
     border-radius: 0.65rem;
-    background: #fffefa;
+    background: var(--carbon-surface, #fffefa);
   }
   .economy-observations > summary {
     display: flex;
@@ -153,8 +153,8 @@ const labels = english
     min-height: 3.2rem;
     padding: 0.65rem clamp(0.7rem, 2vw, 1.25rem);
     border-radius: 0.6rem;
-    background: #e8f0ea;
-    color: #214f51;
+    background: var(--carbon-raised, #e8f0ea);
+    color: var(--carbon-bright, #214f51);
     font-weight: 650;
     cursor: pointer;
   }
@@ -193,10 +193,10 @@ const labels = english
     min-height: 2.75rem;
     max-width: 100%;
     padding: 0.35rem 0.55rem;
-    border: 1px solid #a2b9b4;
+    border: 1px solid var(--carbon-edge, #a2b9b4);
     border-radius: 0.38rem;
     color: var(--ink);
-    background: #fffefa;
+    background: var(--carbon-surface, #fffefa);
     font: inherit;
   }
   .observation-count {
@@ -222,14 +222,14 @@ const labels = english
     padding: 0.5rem clamp(0.33rem, 1.6vw, 0.9rem);
     text-align: start;
     overflow-wrap: anywhere;
-    border-block-end: 1px solid #dce5df;
+    border-block-end: 1px solid var(--carbon-rule, #dce5df);
     font-size: 0.88rem;
   }
   .economy-observations thead th {
     position: sticky;
     inset-block-start: 0;
-    background: #21494c;
-    color: #fff;
+    background: var(--carbon-raised, #21494c);
+    color: var(--carbon-bright, #fff);
     font-weight: 650;
   }
   .economy-observations thead th:nth-child(2) {
@@ -242,14 +242,14 @@ const labels = english
     font-weight: 570;
   }
   .economy-observations tbody tr:nth-child(even) {
-    background: #f0f5f0;
+    background: var(--carbon-raised, #f0f5f0);
   }
   .observation-flag {
     display: inline-block;
     padding-inline: 0.35rem;
     border-radius: 0.24rem;
-    color: #654812;
-    background: #f7ebd0;
+    color: var(--carbon-signal, #654812);
+    background: var(--carbon-raised, #f7ebd0);
     font-size: 0.77rem;
   }
   @media (max-width: 34rem) {

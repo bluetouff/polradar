@@ -1,10 +1,12 @@
 ---
-import '../styles/global.css';
-import '../styles/features.css';
+import globalStyle from '../styles/global.css?url';
+import featureStyle from '../styles/features.css?url';
 import '../styles/editorial.css';
 import '../styles/edition.css';
 import '../styles/cards.css';
 import '../styles/reading.css';
+import '../styles/carbon.css';
+import appearance from '../scripts/appearance.js?url';
 import { navigationFor } from '../lib/navigation';
 import SiteFooter from '../components/SiteFooter.astro';
 import CompactFooter from '../components/CompactFooter.astro';
@@ -54,6 +56,8 @@ const {
   frenchPath,
   alternatePath,
 } = Astro.props;
+// The Radar overview has its own controls and plots. Keep the shared layer order.
+const radarOverview = ['/radar/', '/en/radar/'].includes(Astro.url.pathname);
 const navigation = navigationFor(Astro.url.pathname, section);
 const Footer =
   Astro.url.pathname.split('/').filter(Boolean).length >
@@ -93,7 +97,7 @@ const socialImageUrl = new URL(social.url, Astro.site);
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="referrer" content="no-referrer" />
-    <meta name="color-scheme" content="light" />
+    <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" content="#ffffff" />
     <link
       rel="preload"
@@ -109,7 +113,10 @@ const socialImageUrl = new URL(social.url, Astro.site);
       type="font/woff2"
       crossorigin="anonymous"
     />
+    <script is:inline src={appearance}></script>
     <link rel="stylesheet" href={menuStyle} />
+    <link rel="stylesheet" href={globalStyle} />
+    {!radarOverview && <link rel="stylesheet" href={featureStyle} />}
     <title
       itemprop={schemaType === 'WebPage' ? 'name' : undefined}
     >{title} · Polradar</title>

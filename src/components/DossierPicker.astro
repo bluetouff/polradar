@@ -96,19 +96,19 @@ const ordered = [...choices].sort(
                       <rect
                         width={choice.ballot.tally.for}
                         height="1"
-                        fill="#23736e"
+                        fill="var(--carbon-silver, #23736e)"
                       />
                       <rect
                         x={choice.ballot.tally.for}
                         width={choice.ballot.tally.against!}
                         height="1"
-                        fill="#a75839"
+                        fill="var(--carbon-signal, #a75839)"
                       />
                       <rect
                         x={choice.ballot.tally.expressed}
                         width={choice.ballot.tally.abstained!}
                         height="1"
-                        fill="#7c8794"
+                        fill="var(--carbon-gray, #7c8794)"
                       />
                     </svg>
                     <strong>
@@ -160,13 +160,13 @@ const ordered = [...choices].sort(
     width: 100%;
     display: grid;
     gap: 0.28rem;
-    border-top: 1px solid #c6d5da;
+    border-top: 1px solid var(--carbon-rule, #c6d5da);
     padding: 0.5rem 0 0.15rem;
   }
   .vote-preview > span,
   .track-preview > span,
   .amount-preview > span {
-    color: #495f69;
+    color: var(--carbon-silver, #495f69);
     font-size: 0.77rem;
   }
   .vote-preview svg {
@@ -176,7 +176,7 @@ const ordered = [...choices].sort(
   }
   .subject-card .vote-preview strong,
   .subject-card .track-preview strong {
-    color: #183a46;
+    color: var(--carbon-bright, #183a46);
     font-size: 0.84rem;
     line-height: 1.4;
     font-variant-numeric: tabular-nums;
@@ -189,15 +189,15 @@ const ordered = [...choices].sort(
     grid-column: 1/-1;
   }
   .track-preview strong {
-    border-inline-start: 3px solid #548192;
+    border-inline-start: 3px solid var(--carbon-edge, #548192);
     padding-inline-start: 0.45rem;
   }
   .track-preview strong:last-child {
-    border-color: #ae7053;
+    border-color: var(--carbon-signal, #ae7053);
   }
   .amount-preview b {
     font-size: 1.3rem;
-    color: #1a535f;
+    color: var(--carbon-bright, #1a535f);
     font-variant-numeric: tabular-nums;
   }
 
@@ -214,8 +214,12 @@ const ordered = [...choices].sort(
     gap: 0.35rem;
     padding: 0.9rem 1rem;
     text-decoration: none;
-    color: #18323f;
-    background: linear-gradient(135deg, #fff 0%, #eef4f5 100%);
+    color: var(--carbon-bright, #18323f);
+    background: linear-gradient(
+      135deg,
+      var(--carbon-surface, #fff) 0%,
+      var(--carbon-raised, #eef4f5) 100%
+    );
   }
   .subject-card[hidden] {
     display: none;
@@ -231,7 +235,7 @@ const ordered = [...choices].sort(
     font-size: 0.76rem;
   }
   .subject-topic {
-    color: #305b6b;
+    color: var(--carbon-silver, #305b6b);
     margin-bottom: 0.2rem;
   }
   .subject-topic :global(.icon) {
@@ -244,14 +248,14 @@ const ordered = [...choices].sort(
   }
   .subject-card small {
     font-size: 0.76rem;
-    color: #465f6d;
+    color: var(--carbon-silver, #465f6d);
   }
   .subject-person {
     width: 100%;
-    border-top: 1px solid #b9cdd3;
+    border-top: 1px solid var(--carbon-rule, #b9cdd3);
     padding-top: 0.5rem;
     margin-top: auto;
-    color: #3d5661;
+    color: var(--carbon-silver, #3d5661);
   }
   .subject-person :global(.icon) {
     width: 0.9rem;
@@ -260,12 +264,12 @@ const ordered = [...choices].sort(
   }
   .dossier-directory .subject-card:hover,
   .dossier-directory .subject-card:focus-visible {
-    border-color: #367086;
-    background: #e8f3f6;
+    border-color: var(--carbon-edge, #367086);
+    background: var(--carbon-raised, #e8f3f6);
   }
   .dossier-directory .subject-card[aria-current] {
-    border-color: #347183;
-    color: #18323f;
-    background: #e1eff1;
+    border-color: var(--carbon-edge, #347183);
+    color: var(--carbon-bright, #18323f);
+    background: var(--carbon-raised, #e1eff1);
   }
 </style>

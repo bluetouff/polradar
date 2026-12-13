@@ -422,7 +422,7 @@ const maxGain = Math.max(
 
   .inputs :is(select, input[type='text']) {
     width: 100%;
-    border: 1px solid #718b86;
+    border: 1px solid var(--carbon-edge, #718b86);
     border-radius: 0.45rem;
     background: var(--scenario-paper);
     color: inherit;
@@ -483,7 +483,7 @@ const maxGain = Math.max(
     font: inherit;
     color: var(--scenario-ink);
     background: var(--scenario-paper);
-    border: 1px solid #718b86;
+    border: 1px solid var(--carbon-edge, #718b86);
     border-radius: 0.4rem;
   }
 
@@ -584,7 +584,7 @@ const maxGain = Math.max(
 
   #energy-error {
     margin: 0;
-    color: #8a3226;
+    color: var(--carbon-signal, #8a3226);
   }
 
   @media (max-width: 28rem) {

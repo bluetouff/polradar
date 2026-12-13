@@ -70,7 +70,7 @@ body {
   font: 11px/1.35 var(--sans);
   padding-left: 20px;
   margin: 0;
-  border-left: 1px solid #bfcfc9;
+  border-left: 1px solid var(--carbon-rule, #bfcfc9);
 }
 .publication-header .rail-brand .election-year {
   display: block;
@@ -135,7 +135,7 @@ body {
   font-weight: 750;
 }
 .publication-nav .main-nav > a:hover {
-  background: #edf1ea;
+  background: var(--carbon-raised, #edf1ea);
   color: var(--accent);
 }
 .publication-nav .main-nav .icon {
@@ -170,10 +170,10 @@ body {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   padding: 16px;
   gap: 4px;
-  background: #fffdf8;
+  background: var(--carbon-surface, #fffdf8);
   border: 1px solid var(--line);
   border-radius: 0 0 12px 12px;
-  box-shadow: 0 16px 35px #17374620;
+  box-shadow: 0 16px 35px var(--carbon-shadow, #17374620);
 }
 .publication-nav-more nav a {
   display: flex;
@@ -184,13 +184,13 @@ body {
   text-decoration: none;
 }
 .publication-nav-more nav a:hover {
-  background: #edf1ea;
+  background: var(--carbon-raised, #edf1ea);
 }
 .publication-header .mobile-navigation {
   display: none;
 }
 .page-title {
-  border-bottom-color: #ccd7d0;
+  border-bottom-color: var(--carbon-rule, #ccd7d0);
 }
 .home-title {
   padding-bottom: 20px;
@@ -207,7 +207,7 @@ body {
 }
 input[type='search'],
 select {
-  border-color: #a3b4b5;
+  border-color: var(--carbon-edge, #a3b4b5);
   border-radius: 6px;
 }
 .feature-emblem {
@@ -224,25 +224,25 @@ select {
   border-radius: 16px;
   padding: 24px 28px;
   text-decoration: none;
-  border: 1px solid #d4ddd3;
-  box-shadow: 0 9px 24px #183c3106;
+  border: 1px solid var(--carbon-rule, #d4ddd3);
+  box-shadow: 0 9px 24px var(--carbon-shadow, #183c3106);
 }
 .home-evolution-preview {
-  background: #eaf1e5;
+  background: var(--carbon-raised, #eaf1e5);
   color: var(--ink);
 }
 .home-finance-preview {
   background: var(--ink);
-  color: #fffdf8;
+  color: var(--carbon-inverse, #fffdf8);
   border-color: var(--ink) !important;
 }
 .home-evidence > a:hover {
   transform: translateY(-2px);
-  box-shadow: 0 12px 28px #17374618;
+  box-shadow: 0 12px 28px var(--carbon-shadow, #17374618);
   color: inherit;
 }
 .home-finance-preview:hover {
-  color: #fffdf8 !important;
+  color: var(--carbon-bright, #fffdf8) !important;
 }
 .evidence-preview-heading {
   display: flex;
@@ -289,7 +289,7 @@ select {
   display: block;
   width: 100%;
   height: 2px;
-  background: #b5cbb3;
+  background: var(--carbon-rule, #b5cbb3);
   margin: 8px 0;
 }
 .home-evolution-preview li::after {
@@ -299,8 +299,8 @@ select {
   left: 0;
   width: 10px;
   height: 10px;
-  border: 2px solid #fff;
-  background: #3e7761;
+  border: 2px solid var(--carbon-rule, #fff);
+  background: var(--carbon-silver, #3e7761);
   border-radius: 50%;
 }
 .home-evolution-preview li strong {
@@ -314,7 +314,7 @@ select {
 }
 .home-evolution-preview li span {
   font-size: 10px;
-  color: #516b60;
+  color: var(--carbon-muted, #516b60);
 }
 .preview-finance {
   display: grid;
@@ -332,7 +332,7 @@ select {
   display: block;
   font: 11px var(--sans);
   margin-top: 6px;
-  color: #c4d8d5;
+  color: var(--carbon-silver, #c4d8d5);
 }
 .preview-finance svg {
   width: 100%;
@@ -356,19 +356,19 @@ select {
 }
 .preview-finance li > span:last-child {
   font-size: 10px;
-  color: #d1e0dc;
+  color: var(--carbon-silver, #d1e0dc);
 }
 .preview-dot {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #75b5a0;
+  background: var(--carbon-edge, #75b5a0);
 }
 .preview-dot-1 {
-  background: #f3b295;
+  background: var(--carbon-rule, #f3b295);
 }
 .preview-dot-2 {
-  background: #99aad2;
+  background: var(--carbon-edge, #99aad2);
 }
 .home-explorers .explorer-index {
   gap: 14px;
@@ -376,16 +376,16 @@ select {
 .home-explorers .explorer-index > a {
   border: 1px solid var(--line);
   border-radius: 10px;
-  background: #fffdf8;
+  background: var(--carbon-surface, #fffdf8);
   padding: 18px;
 }
 .home-explorers .explorer-index > a .icon {
   border-radius: 9px;
 }
 .publication-footer {
-  background: #172f38;
-  color: #e4ede7;
-  border-top: 3px solid #cb6349;
+  background: var(--carbon-raised, #172f38);
+  color: var(--carbon-bright, #e4ede7);
+  border-top: 3px solid var(--carbon-signal, #cb6349);
   padding: 44px 44px 22px;
   position: relative;
 }
@@ -398,7 +398,7 @@ select {
   align-items: center;
   justify-content: space-between;
   gap: 32px;
-  border-bottom: 1px solid #ffffff26;
+  border-bottom: 1px solid var(--carbon-wash, #ffffff26);
   padding-bottom: 30px;
 }
 .footer-brand {
@@ -406,11 +406,11 @@ select {
   font: 800 38px/1 var(--sans);
   letter-spacing: -0.07em;
   text-decoration: none;
-  color: #fff;
+  color: var(--carbon-bright, #fff);
 }
 .footer-intro p {
   font-size: 12px;
-  color: #a8c1c2;
+  color: var(--carbon-muted, #a8c1c2);
   margin-top: 12px;
 }
 .footer-follow {
@@ -418,10 +418,10 @@ select {
   align-items: center;
   gap: 18px;
   padding: 18px 20px;
-  border: 1px solid #526b6c;
+  border: 1px solid var(--carbon-edge, #526b6c);
   border-radius: 10px;
   text-decoration: none;
-  background: #ffffff06;
+  background: var(--carbon-wash, #ffffff06);
 }
 .footer-follow > span {
   font-size: 16px;
@@ -431,12 +431,12 @@ select {
   display: block;
   font-size: 11px;
   font-weight: 400;
-  color: #b8cdcc;
+  color: var(--carbon-muted, #b8cdcc);
   margin-top: 4px;
 }
 .footer-follow::before,
 .footer-follow::after {
-  color: #efb09a;
+  color: var(--carbon-signal, #efb09a);
 }
 .footer-columns {
   display: grid;
@@ -450,13 +450,13 @@ select {
   gap: 10px;
   font-size: 14px;
   font-weight: 650;
-  color: #fff;
+  color: var(--carbon-bright, #fff);
   margin-bottom: 16px;
 }
 .footer-columns h2::before {
   width: 19px;
   height: 19px;
-  color: #8cbaa9;
+  color: var(--carbon-muted, #8cbaa9);
 }
 .footer-links {
   display: grid;
@@ -468,13 +468,13 @@ select {
   min-height: 32px;
   font-size: 12px;
   text-decoration: none;
-  color: #c1d3cd;
+  color: var(--carbon-silver, #c1d3cd);
 }
 .publication-footer a:hover {
-  color: #f2b39d;
+  color: var(--carbon-signal, #f2b39d);
 }
 .publication-footer :focus-visible {
-  outline-color: #f2b39d;
+  outline-color: var(--carbon-signal, #f2b39d);
 }
 .footer-meta {
   display: flex;
@@ -482,10 +482,10 @@ select {
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 12px 32px;
-  color: #9cb7b7;
+  color: var(--carbon-muted, #9cb7b7);
   font-size: 11px;
   padding: 20px 0;
-  border-top: 1px solid #ffffff26;
+  border-top: 1px solid var(--carbon-wash, #ffffff26);
 }
 .footer-meta a,
 .footer-bottom > a {
@@ -505,7 +505,7 @@ select {
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 16px;
-  border-top: 1px solid #ffffff26;
+  border-top: 1px solid var(--carbon-wash, #ffffff26);
   padding-top: 20px;
   font-size: 11px;
 }
@@ -514,7 +514,7 @@ select {
   align-items: center;
   flex-wrap: wrap;
   gap: 6px;
-  color: #c6d7d2;
+  color: var(--carbon-silver, #c6d7d2);
 }
 .footer-credit .log-wordmark {
   display: inline-flex;
@@ -523,14 +523,14 @@ select {
   font: 750 20px/1 var(--mono);
   letter-spacing: -0.11em;
   padding: 3px 7px 3px 3px;
-  color: #fff;
+  color: var(--carbon-bright, #fff);
   text-decoration: none;
 }
 .footer-credit .log-wordmark-zero {
-  color: #9dd0b8;
+  color: var(--carbon-muted, #9dd0b8);
 }
 .footer-credit .log-wordmark-cursor {
-  color: #efb09a;
+  color: var(--carbon-signal, #efb09a);
 }
 @media (min-width: 1600px) {
   .masthead,
@@ -612,7 +612,7 @@ select {
     color: var(--ink);
   }
   .publication-header .mobile-navigation nav {
-    background: #fffdf8;
+    background: var(--carbon-surface, #fffdf8);
     color: var(--ink);
     border-color: var(--line);
     padding: 12px;
@@ -626,7 +626,7 @@ select {
   }
   .publication-header .mobile-navigation nav a:hover,
   .publication-header .mobile-navigation nav a[aria-current] {
-    background: #e8eee5;
+    background: var(--carbon-raised, #e8eee5);
     color: var(--accent);
   }
   .publication-nav {
@@ -857,7 +857,7 @@ select {
   align-items: center;
   gap: 0.3rem 1.5rem;
   padding-block: 0.9rem;
-  border-block-start: 1px solid #ffffff28;
+  border-block-start: 1px solid var(--carbon-wash, #ffffff28);
   font-size: 0.83rem;
 }
 .footer-mini > a,
@@ -868,5 +868,5 @@ select {
   color: inherit;
 }
 .footer-mini small {
-  color: #bfd1d8;
+  color: var(--carbon-muted, #bfd1d8);
 }

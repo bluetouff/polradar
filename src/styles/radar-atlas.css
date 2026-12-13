@@ -1,9 +1,9 @@
 .ba {
-  --green: #0c6158;
-  --rust: #a23a17;
-  --faint: #eaf4ef;
-  --edge: #cfdbd9;
-  --quiet: #45616d;
+  --green: var(--carbon-silver, #0c6158);
+  --rust: var(--carbon-signal, #a23a17);
+  --faint: var(--carbon-raised, #eaf4ef);
+  --edge: var(--carbon-rule, #cfdbd9);
+  --quiet: var(--carbon-muted, #45616d);
   width: min(100%, 70rem);
   margin-inline: auto;
   color: var(--ink);
@@ -120,7 +120,7 @@
   height: 2.55rem;
   flex: none;
   border-radius: 50%;
-  border: 2px solid white;
+  border: 2px solid var(--carbon-rule, white);
   box-shadow: 0 0 0 1px var(--edge);
   overflow: hidden;
 }
@@ -134,11 +134,11 @@
 }
 .ba-pivots a[aria-current] {
   background: var(--ink);
-  color: white;
+  color: var(--carbon-inverse, white);
   border-color: var(--ink);
 }
 .ba-pivots a[aria-current] small {
-  color: #d2e8ec;
+  color: var(--carbon-inverse, #d2e8ec);
 }
 .ba-pivots a:hover {
   border-color: var(--green);
@@ -315,7 +315,7 @@
   stroke: var(--rust);
 }
 .ba-track .ba-bridge {
-  stroke: white;
+  stroke: var(--carbon-surface, white);
   stroke-width: 10;
 }
 .ba-gaps {
@@ -419,8 +419,8 @@
   font-weight: 600;
 }
 .ba-select select {
-  background: white;
-  border: 1px solid #718787;
+  background: var(--carbon-surface, white);
+  border: 1px solid var(--carbon-edge, #718787);
   border-radius: 0.32rem;
   color: var(--ink);
   padding: 0.6rem;
@@ -445,34 +445,34 @@
   gap: 1.1rem;
   grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
   align-items: center;
-  background: var(--ink);
-  color: white;
+  background: var(--carbon-surface, var(--ink));
+  color: var(--carbon-bright, white);
   padding: clamp(1rem, 2.25vw, 1.65rem);
   margin-bottom: 0.65rem;
 }
 .ba-stability h3 {
   font-size: 1rem;
   margin: 0;
-  color: white;
+  color: var(--carbon-bright, white);
 }
 .ba-stability strong {
   display: block;
   font: 600 2.5rem/1.3 var(--serif);
-  color: #abf0d7;
+  color: var(--carbon-silver, #abf0d7);
 }
 .ba-stability small {
   font-size: 1.5rem;
-  color: white;
+  color: var(--carbon-bright, white);
 }
 .ba-stability a,
 .ba-stability a:hover {
-  color: white;
+  color: var(--carbon-bright, white);
   display: inline-block;
   margin-top: 0.65rem;
   font-size: 0.915rem;
 }
 .ba .ba-stability a:focus-visible {
-  outline-color: white;
+  outline-color: var(--carbon-signal, white);
 }
 .ba-strips {
   display: flex;
@@ -484,16 +484,24 @@
   flex: 1;
 }
 .ba-yes {
-  background: #87e5c4;
+  background: var(--carbon-bright, #87e5c4);
 }
 .ba-no {
-  background: #ffa27c;
+  background: var(--carbon-signal, #ffa27c);
 }
 .ba-both {
-  background: linear-gradient(180deg, #87e5c4 50%, #ffa27c 50%);
+  background: linear-gradient(
+    180deg,
+    var(--carbon-bright, #87e5c4) 50%,
+    var(--carbon-signal, #ffa27c) 50%
+  );
 }
 .ba-unknown {
-  background: repeating-linear-gradient(130deg, #d9e3ea 0 2px, #48616a 2px 5px);
+  background: repeating-linear-gradient(
+    130deg,
+    var(--carbon-raised, #d9e3ea) 0 2px,
+    var(--carbon-edge, #48616a) 2px 5px
+  );
 }
 .ba .ba-legend {
   gap: 0.42rem 0.8rem;

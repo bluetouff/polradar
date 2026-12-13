@@ -286,8 +286,8 @@ const workflow = meta.repository + '/actions/workflows/watch.yml';
     justify-content: space-between;
     align-items: center;
     padding: clamp(1rem, 2vw, 1.5rem);
-    background: #183644;
-    color: #edf5f6;
+    background: var(--carbon-raised, #183644);
+    color: var(--carbon-bright, #edf5f6);
     border-radius: 0.7rem;
   }
   .run-summary > div,
@@ -303,11 +303,11 @@ const workflow = meta.repository + '/actions/workflows/watch.yml';
     font-size: 1rem;
   }
   .run-summary p {
-    color: #d4e9ec;
+    color: var(--carbon-silver, #d4e9ec);
     font-size: 0.88rem;
   }
   .run-summary a {
-    color: white;
+    color: var(--carbon-bright, white);
   }
   .run-summary time {
     font-size: 1.04rem;
@@ -321,10 +321,10 @@ const workflow = meta.repository + '/actions/workflows/watch.yml';
     display: block;
   }
   .fresh-alert {
-    color: #703c1e;
-    background: #faedcf;
+    color: var(--carbon-signal, #703c1e);
+    background: var(--carbon-raised, #faedcf);
     padding: 0.45rem 0.65rem;
-    border-inline-start: 3px solid #9a641b;
+    border-inline-start: 3px solid var(--carbon-signal, #9a641b);
     margin: 0 0 0.35rem;
     font-size: 0.84rem;
   }
@@ -335,9 +335,9 @@ const workflow = meta.repository + '/actions/workflows/watch.yml';
     margin: 1rem 0 2rem;
   }
   .fresh-card {
-    border: 1px solid #b3c5ca;
+    border: 1px solid var(--carbon-rule, #b3c5ca);
     border-radius: 0.65rem;
-    background: var(--panel-gradient, #f4f8fa);
+    background: var(--panel-gradient, var(--carbon-surface, #f4f8fa));
     padding: clamp(0.9rem, 2vw, 1.3rem);
   }
   .fresh-family :global(.icon),
@@ -352,14 +352,14 @@ const workflow = meta.repository + '/actions/workflows/watch.yml';
   .fresh-state {
     display: inline-block;
     margin: 0.55rem 0 0.25rem;
-    border-left: 3px solid #347183;
+    border-left: 3px solid var(--carbon-edge, #347183);
     padding-left: 0.5rem;
     font-size: 0.83rem;
   }
   .fresh-state[data-status='partial'],
   .fresh-state[data-status='unavailable'] {
-    border-color: #a45b32;
-    color: #703c1e;
+    border-color: var(--carbon-signal, #a45b32);
+    color: var(--carbon-signal, #703c1e);
   }
   .fresh-card dl {
     margin: 0 0 0.65rem;
@@ -368,12 +368,12 @@ const workflow = meta.repository + '/actions/workflows/watch.yml';
     display: grid;
     grid-template-columns: 1fr minmax(0, 1.05fr);
     gap: 0.6rem;
-    border-bottom: 1px solid #d2dfe2;
+    border-bottom: 1px solid var(--carbon-rule, #d2dfe2);
     padding: 0.42rem 0;
     font-size: 0.82rem;
   }
   .fresh-card dt {
-    color: #435e69;
+    color: var(--carbon-silver, #435e69);
   }
   .fresh-card dd {
     margin: 0;

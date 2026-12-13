@@ -145,10 +145,14 @@ const fmt = (n: number) => n.toLocaleString('fr-FR');
     display: grid;
     gap: 0.7rem;
     padding: clamp(1.1rem, 2.4vw, 1.8rem);
-    border: 1px solid #486877;
+    border: 1px solid var(--carbon-edge, #486877);
     border-radius: 0.7rem;
-    background: linear-gradient(115deg, #142d3b, #204654);
-    color: #f5fbfe;
+    background: linear-gradient(
+      115deg,
+      var(--carbon-raised, #142d3b),
+      var(--carbon-raised, #204654)
+    );
+    color: var(--carbon-bright, #f5fbfe);
   }
   .repository-note h2 {
     display: flex;
@@ -159,7 +163,7 @@ const fmt = (n: number) => n.toLocaleString('fr-FR');
     content: '';
     width: 1.55rem;
     height: 1.55rem;
-    background: #a5e1e8;
+    background: var(--carbon-rule, #a5e1e8);
     mask: url('/pictos-polradar/depot-git.svg') center / contain no-repeat;
     flex: none;
   }
@@ -169,7 +173,7 @@ const fmt = (n: number) => n.toLocaleString('fr-FR');
     color: inherit;
   }
   .repository-note p {
-    color: #d9e9ef;
+    color: var(--carbon-silver, #d9e9ef);
     line-height: 1.55;
     max-width: 60ch;
   }
@@ -178,17 +182,17 @@ const fmt = (n: number) => n.toLocaleString('fr-FR');
     display: inline-flex;
     align-items: center;
     min-height: 44px;
-    color: #fff;
+    color: var(--carbon-bright, #fff);
     font-weight: 600;
     text-decoration: underline;
     text-underline-offset: 0.23em;
   }
   .repository-link:focus-visible {
-    outline: 2px solid #fff;
+    outline: 2px solid var(--carbon-signal, #fff);
     outline-offset: 3px;
   }
   .repository-note ::selection {
-    color: #112c39;
-    background: #d0edf3;
+    color: var(--carbon-bright, #112c39);
+    background: var(--carbon-raised, #d0edf3);
   }
 </style>

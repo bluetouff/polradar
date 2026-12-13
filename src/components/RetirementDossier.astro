@@ -438,7 +438,7 @@ const percent = new Intl.NumberFormat('fr-FR', { minimumFractionDigits: 1 });
   .rules > div {
     border-block-start: 2px solid var(--accent);
     padding: 0.55rem 0.75rem;
-    background: #e6ede8;
+    background: var(--carbon-raised, #e6ede8);
   }
   .rules dt {
     font-size: 0.87rem;
@@ -457,7 +457,11 @@ const percent = new Intl.NumberFormat('fr-FR', { minimumFractionDigits: 1 });
   .cor-figure {
     margin: 1rem 0;
     padding: clamp(0.8rem, 2.5vw, 1.45rem);
-    background: linear-gradient(120deg, #e8eee9, #f1ede3);
+    background: linear-gradient(
+      120deg,
+      var(--carbon-raised, #e8eee9),
+      var(--carbon-raised, #f1ede3)
+    );
     border-block-start: 2px solid var(--accent);
   }
   .cor-figure figcaption,
@@ -481,15 +485,15 @@ const percent = new Intl.NumberFormat('fr-FR', { minimumFractionDigits: 1 });
     appearance: none;
   }
   .cor-panels meter::-webkit-meter-bar {
-    background: #d3dfd8;
+    background: var(--carbon-rule, #d3dfd8);
     border: 0;
     border-radius: 0;
   }
   .cor-panels meter::-webkit-meter-optimum-value {
-    background: #246364;
+    background: var(--carbon-silver, #246364);
   }
   .cor-panels meter.expenses::-webkit-meter-optimum-value {
-    background: #8a4d35;
+    background: var(--carbon-signal, #8a4d35);
   }
   .retirement-questions li {
     padding-block: 0.55rem;

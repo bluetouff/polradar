@@ -46,22 +46,22 @@
 
 @layer components {
   .event-candidature {
-    --event: #b5472e;
+    --event: var(--carbon-signal, #b5472e);
   }
   .event-programme {
-    --event: #27706c;
+    --event: var(--carbon-signal, #27706c);
   }
   .event-sondage {
-    --event: #28658c;
+    --event: var(--carbon-signal, #28658c);
   }
   .event-meeting {
-    --event: #86672e;
+    --event: var(--carbon-signal, #86672e);
   }
   .event-justice {
-    --event: #465b73;
+    --event: var(--carbon-signal, #465b73);
   }
   .event-calendrier {
-    --event: #536d35;
+    --event: var(--carbon-signal, #536d35);
   }
   .campaign-overview {
     display: grid;
@@ -71,15 +71,15 @@
   }
   .campaign-activity {
     padding: 24px;
-    background: var(--ink);
-    color: var(--paper);
+    background: var(--carbon-surface, var(--ink));
+    color: var(--carbon-bright, var(--paper));
   }
   .campaign-activity-heading {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 16px;
-    color: #c6d5d6;
+    color: var(--carbon-silver, #c6d5d6);
   }
   .campaign-overline {
     font: 11px/1.5 var(--mono);
@@ -102,7 +102,7 @@
   }
   .campaign-activity > p {
     margin-top: 14px;
-    color: #c6d5d6;
+    color: var(--carbon-silver, #c6d5d6);
     font-size: 12px;
   }
   .campaign-distribution {
@@ -114,22 +114,22 @@
     fill: var(--event);
   }
   .campaign-activity .event-candidature {
-    --event: #f09b80;
+    --event: var(--carbon-signal, #f09b80);
   }
   .campaign-activity .event-programme {
-    --event: #91c6c3;
+    --event: var(--carbon-signal, #91c6c3);
   }
   .campaign-activity .event-sondage {
-    --event: #aac7f1;
+    --event: var(--carbon-signal, #aac7f1);
   }
   .campaign-activity .event-meeting {
-    --event: #ddbc85;
+    --event: var(--carbon-signal, #ddbc85);
   }
   .campaign-activity .event-justice {
-    --event: #b7c9df;
+    --event: var(--carbon-signal, #b7c9df);
   }
   .campaign-activity .event-calendrier {
-    --event: #b6ca99;
+    --event: var(--carbon-signal, #b6ca99);
   }
   .campaign-category-key {
     display: grid;
@@ -160,7 +160,7 @@
     display: flex;
     flex-direction: column;
     padding: 24px;
-    background: #fffdf7;
+    background: var(--carbon-surface, #fffdf7);
     border: 1px solid var(--line);
   }
   .campaign-agenda > h2 {
@@ -184,7 +184,7 @@
     min-width: 0;
     padding: 14px;
     border-top: 2px solid var(--accent);
-    background: #efeee4;
+    background: var(--carbon-raised, #efeee4);
   }
   .campaign-election > span {
     font: 10px var(--mono);
@@ -312,7 +312,7 @@
     padding: 18px;
     border: 1px solid var(--line);
     border-top: 3px solid var(--event);
-    background: #fffdf7;
+    background: var(--carbon-surface, #fffdf7);
     scroll-margin-top: 20px;
   }
   .campaign-card-heading {

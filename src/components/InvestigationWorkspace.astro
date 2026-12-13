@@ -203,7 +203,7 @@ const t = (fr: string, en: string) => (language === 'en' ? en : fr);
     padding: clamp(0.8rem, 2.2vw, 1.35rem);
     border: 1px solid var(--line);
     border-radius: 0.65rem;
-    background: #fffefa;
+    background: var(--carbon-surface, #fffefa);
   }
   .investigation-actions > * + * {
     margin-block-start: 0.8rem;
@@ -215,7 +215,7 @@ const t = (fr: string, en: string) => (language === 'en' ? en : fr);
     display: list-item;
     min-height: 2.75rem;
     align-content: center;
-    color: #245c5d;
+    color: var(--carbon-silver, #245c5d);
     font-weight: 580;
     cursor: pointer;
   }
@@ -227,9 +227,9 @@ const t = (fr: string, en: string) => (language === 'en' ? en : fr);
   .investigation-status {
     padding: 0.65rem 0.85rem;
     margin: 0 0 0.7rem;
-    border-inline-start: 3px solid #337474;
+    border-inline-start: 3px solid var(--carbon-edge, #337474);
     border-radius: 0.3rem;
-    background: #eaf2eb;
+    background: var(--carbon-raised, #eaf2eb);
   }
   .investigation-status:empty {
     display: none;
@@ -248,9 +248,9 @@ const t = (fr: string, en: string) => (language === 'en' ? en : fr);
     min-width: 0;
     min-height: 2.75rem;
     padding: 0.45rem 0.62rem;
-    border: 1px solid #a3b6b0;
+    border: 1px solid var(--carbon-edge, #a3b6b0);
     border-radius: 0.4rem;
-    background: #f9fbf8;
+    background: var(--carbon-surface, #f9fbf8);
     color: var(--ink);
     font: inherit;
   }
@@ -260,9 +260,9 @@ const t = (fr: string, en: string) => (language === 'en' ? en : fr);
   #investigation-file::file-selector-button {
     padding: 0.33rem 0.55rem;
     margin-inline-end: 0.5rem;
-    border: 1px solid #a3b6b0;
+    border: 1px solid var(--carbon-edge, #a3b6b0);
     border-radius: 0.35rem;
-    background: #e9f1eb;
+    background: var(--carbon-raised, #e9f1eb);
     color: var(--ink);
     font: inherit;
     cursor: pointer;
@@ -274,8 +274,8 @@ const t = (fr: string, en: string) => (language === 'en' ? en : fr);
   #investigation-empty {
     padding: clamp(1rem, 3.5vw, 2.5rem);
     min-width: 0;
-    color: #eaf3ef;
-    background: var(--night-gradient, #173746);
+    color: var(--carbon-bright, #eaf3ef);
+    background: var(--night-gradient, var(--carbon-raised, #173746));
     border-radius: 0.65rem;
   }
   .investigation-empty-icon {
@@ -283,9 +283,9 @@ const t = (fr: string, en: string) => (language === 'en' ? en : fr);
     place-items: center;
     width: 2.5rem;
     height: 2.5rem;
-    border: 1px solid #87a7a4;
+    border: 1px solid var(--carbon-edge, #87a7a4);
     border-radius: 0.45rem;
-    color: #bee4d7;
+    color: var(--carbon-silver, #bee4d7);
   }
   .investigation-empty-icon .icon {
     width: 1.25rem;
@@ -299,7 +299,7 @@ const t = (fr: string, en: string) => (language === 'en' ? en : fr);
   #investigation-empty p {
     max-width: 50ch;
     margin: 0;
-    color: #d3e3de;
+    color: var(--carbon-silver, #d3e3de);
   }
   .investigation-folder-heading {
     display: flex;
@@ -317,7 +317,7 @@ const t = (fr: string, en: string) => (language === 'en' ? en : fr);
   .investigation-folder-heading .icon {
     width: 1.25rem;
     height: 1.25rem;
-    color: #237475;
+    color: var(--carbon-muted, #237475);
   }
   #investigation-reference-count {
     color: var(--muted);

@@ -57,9 +57,9 @@ const Heading = pageTitle ? 'h1' : 'h2';
     align-items: center;
     gap: 0.7rem 1.6rem;
     padding: clamp(0.9rem, 1.75vw, 1.45rem);
-    color: #f1f7f8;
-    background: var(--night-gradient, #183947);
-    border: 1px solid #456471;
+    color: var(--carbon-bright, #f1f7f8);
+    background: var(--night-gradient, var(--carbon-raised, #183947));
+    border: 1px solid var(--carbon-edge, #456471);
     border-radius: var(--card-radius, 0.7rem);
   }
   .record-subject p {
@@ -67,7 +67,7 @@ const Heading = pageTitle ? 'h1' : 'h2';
     align-items: center;
     gap: 0.45rem;
     font: 530 0.8rem/1.4 var(--sans);
-    color: #c5dce2;
+    color: var(--carbon-silver, #c5dce2);
   }
   .record-subject p :global(.icon) {
     width: 1.05rem;
@@ -81,9 +81,9 @@ const Heading = pageTitle ? 'h1' : 'h2';
   .record-subject :global(.evolution-badge) {
     margin-top: 0.56rem;
     padding: 0.17rem 0.5rem;
-    background: #ffffff0a;
-    border: 1px solid #7896a1;
-    color: #e3eef1;
+    background: var(--carbon-wash, #ffffff0a);
+    border: 1px solid var(--carbon-edge, #7896a1);
+    color: var(--carbon-bright, #e3eef1);
     font-size: 0.73rem;
   }
   .record-author {
@@ -93,15 +93,15 @@ const Heading = pageTitle ? 'h1' : 'h2';
     gap: 0.65rem;
     max-width: 20rem;
     padding: 0.4rem 0.65rem 0.4rem 0.4rem;
-    border: 1px solid #688390;
+    border: 1px solid var(--carbon-edge, #688390);
     border-radius: 0.48rem;
-    background: #e5f7ff0a;
+    background: var(--carbon-wash, #e5f7ff0a);
     text-decoration: none;
     color: inherit;
   }
   .record-author:is(:hover, :focus-visible) {
-    color: white;
-    border-color: #b2d2da;
+    color: var(--carbon-bright, white);
+    border-color: var(--carbon-rule, #b2d2da);
   }
   .record-author:focus-visible {
     outline-color: var(--ice);
@@ -121,13 +121,13 @@ const Heading = pageTitle ? 'h1' : 'h2';
   }
   .record-author small {
     margin-top: 0.15rem;
-    color: #cadae1;
+    color: var(--carbon-silver, #cadae1);
     font: 0.76rem/1.35 var(--sans);
   }
   .record-author > :global(.icon) {
     width: 0.85rem;
     height: 0.85rem;
-    color: #b9d9df;
+    color: var(--carbon-silver, #b9d9df);
   }
   @media (max-width: 650px) {
     .record-heading {

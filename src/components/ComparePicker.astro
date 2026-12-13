@@ -71,7 +71,7 @@ const en = language === 'en';
     color: var(--ink);
   }
   #compare-picker::backdrop {
-    background: #1425309c;
+    background: var(--carbon-raised, #1425309c);
   }
   .compare-picker-header h2 {
     margin: 0;
@@ -115,6 +115,6 @@ const en = language === 'en';
   }
   :global(.compare-picker-trigger):hover,
   #compare-picker-results :global(button:hover) {
-    background: #dcecea;
+    background: var(--carbon-raised, #dcecea);
   }
 </style>

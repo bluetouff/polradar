@@ -208,11 +208,15 @@ const reviewed = cards.filter((c) => c.sources.length > 0).length;
   .review-card {
     align-self: start;
     padding: 1.1rem 1.25rem;
-    border: 1px solid #afc4ca;
-    border-top: 3px solid #367384;
+    border: 1px solid var(--carbon-rule, #afc4ca);
+    border-top: 3px solid var(--carbon-edge, #367384);
     border-radius: 0.65rem;
-    background: linear-gradient(135deg, #fff, #e9f1f3);
-    color: #163440;
+    background: linear-gradient(
+      135deg,
+      var(--carbon-surface, #fff),
+      var(--carbon-raised, #e9f1f3)
+    );
+    color: var(--carbon-bright, #163440);
     overflow-wrap: anywhere;
   }
   .review-card h2 {
@@ -234,11 +238,11 @@ const reviewed = cards.filter((c) => c.sources.length > 0).length;
   .review-card summary {
     padding: 0.5rem 0;
     cursor: pointer;
-    color: #14566a;
+    color: var(--carbon-bright, #14566a);
     font-weight: 640;
   }
   .review-card details + details {
-    border-top: 1px solid #ccd9dc;
+    border-top: 1px solid var(--carbon-rule, #ccd9dc);
   }
   .review-card ul {
     margin: 0 0 0.5rem;
@@ -249,6 +253,6 @@ const reviewed = cards.filter((c) => c.sources.length > 0).length;
   }
   .review-card small {
     display: block;
-    color: #46616d;
+    color: var(--carbon-muted, #46616d);
   }
 </style>

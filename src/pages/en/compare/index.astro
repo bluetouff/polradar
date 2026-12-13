@@ -388,10 +388,10 @@ const slots = Array.from(
     width: 2.3rem;
     height: 2.3rem;
     flex: none;
-    border: 1px solid #a3c5c0;
+    border: 1px solid var(--carbon-rule, #a3c5c0);
     border-radius: 0.45rem 0.18rem 0.45rem 0.45rem;
-    background: #dbefea;
-    color: #205457;
+    background: var(--carbon-raised, #dbefea);
+    color: var(--carbon-bright, #205457);
   }
   .compare-panel-icon :global(.icon) {
     width: 1.16rem;
@@ -407,13 +407,13 @@ const slots = Array.from(
     gap: 0.4rem;
     min-width: 0;
     padding: 0.75rem;
-    border: 1px solid #b6cac9;
+    border: 1px solid var(--carbon-rule, #b6cac9);
     border-radius: var(--surface-radius);
-    background: #edf6f3;
+    background: var(--carbon-raised, #edf6f3);
   }
   .compare-person:focus-within {
-    border-color: #397a7c;
-    box-shadow: inset 0.16rem 0 #397a7c;
+    border-color: var(--carbon-edge, #397a7c);
+    box-shadow: inset 0.16rem 0 var(--carbon-shadow, #397a7c);
   }
   .compare-picker-label,
   .compare-order:not([hidden]) {
@@ -443,7 +443,7 @@ const slots = Array.from(
   }
   [data-compare-panel] :global(.en-policy) {
     padding: 0.7rem 0.75rem;
-    background: #e6eff07a;
+    background: var(--carbon-raised, #e6eff07a);
     border-radius: 0.54rem;
   }
   @media (max-width: 420px) {

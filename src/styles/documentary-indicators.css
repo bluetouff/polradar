@@ -24,9 +24,9 @@
 }
 .documentary-readout .documentary-note {
   padding: 0.5rem 0.75rem;
-  border-inline-start: 0.2rem solid #905126;
-  background: #fff5e8;
-  color: #472e20;
+  border-inline-start: 0.2rem solid var(--carbon-signal, #905126);
+  background: var(--carbon-surface, #fff5e8);
+  color: var(--carbon-bright, #472e20);
   line-height: 1.45;
 }
 .documentary-rows {

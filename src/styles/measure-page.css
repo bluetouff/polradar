@@ -7,11 +7,16 @@
     gap: clamp(0.65rem, 2vw, 1.25rem);
     padding: clamp(0.95rem, 2.8vw, 1.8rem);
     padding-inline-end: max(2.1rem, 2.8vw);
-    border: 1px solid #426467;
+    border: 1px solid var(--carbon-edge, #426467);
     border-radius: var(--surface-radius);
-    color: #edf4f2;
+    color: var(--carbon-bright, #edf4f2);
     background:
-      radial-gradient(ellipse at 100% 90%, #2f5658, transparent 62%), #192d38;
+      radial-gradient(
+        ellipse at 100% 90%,
+        var(--carbon-selected, #2f5658),
+        transparent 62%
+      ),
+      var(--carbon-raised, #192d38);
     overflow-wrap: anywhere;
   }
   .measure-emblem {
@@ -19,10 +24,10 @@
     place-items: center;
     inline-size: clamp(2.05rem, 4.5vw, 3.15rem);
     block-size: clamp(2.05rem, 4.5vw, 3.15rem);
-    border: 1px solid #658c8e;
+    border: 1px solid var(--carbon-edge, #658c8e);
     border-radius: 0.6rem 0.22rem 0.6rem 0.6rem;
-    color: #bbe3dd;
-    background: #c4eddf12;
+    color: var(--carbon-silver, #bbe3dd);
+    background: var(--carbon-wash, #c4eddf12);
   }
   .measure-emblem .icon {
     inline-size: clamp(1.05rem, 2.3vw, 1.5rem);
@@ -37,32 +42,32 @@
   }
   main > .measure-hero p {
     margin: 0.35rem 0 0;
-    color: #cee0e0;
+    color: var(--carbon-silver, #cee0e0);
     font-size: 0.9rem;
   }
   main > .measure-hero .measure-meta {
     margin: 0 0 0.2rem;
     gap: 0.35rem 0.7rem;
-    color: #edf4f2;
+    color: var(--carbon-bright, #edf4f2);
     font-weight: 620;
   }
   .measure-hero .measure-meta .tag {
     padding: 0.2rem 0.45rem;
-    border: 1px solid #76979d;
+    border: 1px solid var(--carbon-edge, #76979d);
     border-radius: 0.28rem;
-    color: #e4f3f3;
-    background: #2a474c;
+    color: var(--carbon-bright, #e4f3f3);
+    background: var(--carbon-raised, #2a474c);
     white-space: normal;
   }
   .measure-hero .measure-meta .tag.archive {
-    color: #192d38;
-    background: #d4e5e4;
+    color: var(--carbon-bright, #192d38);
+    background: var(--carbon-raised, #d4e5e4);
   }
   .measure-hero a:hover {
-    color: #b9e1dd;
+    color: var(--carbon-silver, #b9e1dd);
   }
   .measure-hero a:focus-visible {
-    outline-color: #b9e1dd;
+    outline-color: var(--carbon-signal, #b9e1dd);
   }
   .measure-detail-layout {
     grid-template-columns: minmax(0, 1fr) minmax(14.75rem, 21rem);
@@ -229,7 +234,7 @@
     color: var(--accent);
   }
   .measure-tools .button[aria-pressed='true'] {
-    background: #dceae7;
+    background: var(--carbon-raised, #dceae7);
   }
   .measure-offline {
     margin-block-start: 0.3rem;

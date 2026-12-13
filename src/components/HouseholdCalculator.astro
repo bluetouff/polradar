@@ -311,7 +311,11 @@ const maximum = Math.max(
     background: var(--sheet);
   }
   .calculator-results {
-    background: linear-gradient(140deg, #eff6f4, var(--sheet) 65%);
+    background: linear-gradient(
+      140deg,
+      var(--carbon-raised, #eff6f4),
+      var(--sheet) 65%
+    );
   }
   .calculator-inputs h2,
   .calculator-result-heading h2 {
@@ -364,9 +368,13 @@ const maximum = Math.max(
   .calculator-reference {
     margin-block-end: 0.65rem;
     padding: 0.85rem clamp(0.65rem, 2vw, 1rem);
-    border: 1px solid #aebfc0;
+    border: 1px solid var(--carbon-rule, #aebfc0);
     border-radius: 0.65rem;
-    background: linear-gradient(120deg, #dcece9, #f8fcfb);
+    background: linear-gradient(
+      120deg,
+      var(--carbon-raised, #dcece9),
+      var(--carbon-surface, #f8fcfb)
+    );
   }
   .calculator-row-heading {
     display: flex;
@@ -419,13 +427,13 @@ const maximum = Math.max(
     width: 100%;
     height: 0.48rem;
     margin-top: 0.5rem;
-    fill: #d9e7e8;
+    fill: var(--carbon-raised, #d9e7e8);
   }
   .calculator-track [data-simulator-bar] {
-    fill: #367a79;
+    fill: var(--carbon-silver, #367a79);
   }
   .calculator-reference .calculator-track [data-simulator-bar] {
-    fill: #224b5c;
+    fill: var(--carbon-bright, #224b5c);
   }
   .visually-hidden {
     position: absolute;
@@ -436,7 +444,7 @@ const maximum = Math.max(
     white-space: nowrap;
   }
   [data-calculation-error] {
-    color: #8b2e24;
+    color: var(--carbon-signal, #8b2e24);
   }
   @media (max-width: 720px) {
     .calculator-grid {

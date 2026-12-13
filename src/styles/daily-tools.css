@@ -5,13 +5,21 @@
   gap: clamp(0.75rem, 3vw, 2.25rem);
   padding: clamp(1rem, 2.5vw, 1.65rem);
   margin-block-end: 1.4rem;
-  border: 1px solid #315b66;
+  border: 1px solid var(--carbon-edge, #315b66);
   border-radius: var(--surface-radius) var(--surface-radius)
     var(--surface-radius) 0.2rem;
   background:
-    radial-gradient(ellipse at 100% 110%, #3975759e, transparent 65%),
-    linear-gradient(112deg, #122936, #16434b);
-  color: #f0fafb;
+    radial-gradient(
+      ellipse at 100% 110%,
+      var(--carbon-selected, #3975759e),
+      transparent 65%
+    ),
+    linear-gradient(
+      112deg,
+      var(--carbon-raised, #122936),
+      var(--carbon-raised, #16434b)
+    );
+  color: var(--carbon-bright, #f0fafb);
 }
 .daily-hero-title {
   display: flex;
@@ -29,14 +37,14 @@
 .daily-hero p {
   max-inline-size: 58ch;
   margin: 0.58rem 0 0;
-  color: #d7eaee;
+  color: var(--carbon-silver, #d7eaee);
   line-height: 1.52;
 }
 .daily-hero nav {
   display: grid;
   min-inline-size: 0;
   padding-inline-start: 0.78rem;
-  border-inline-start: 1px solid #839fa7;
+  border-inline-start: 1px solid var(--carbon-edge, #839fa7);
 }
 .daily-hero nav a {
   display: flex;
@@ -46,7 +54,7 @@
   min-block-size: var(--target-size, 2.75rem);
   padding: 0.38rem 0.5rem;
   border-radius: 0.28rem;
-  color: #f3fbfc;
+  color: var(--carbon-bright, #f3fbfc);
   font-size: 0.86rem;
   font-weight: 620;
   line-height: 1.35;
@@ -57,16 +65,16 @@
   flex: none;
   inline-size: 0.9rem;
   block-size: 0.9rem;
-  color: #c4f1e9;
+  color: var(--carbon-silver, #c4f1e9);
   rotate: 90deg;
 }
 .daily-hero nav a:hover {
-  background: #cce7e43b;
+  background: var(--carbon-wash, #cce7e43b);
   text-decoration: underline;
   text-underline-offset: 0.19em;
 }
 .daily-hero nav a:focus-visible {
-  outline-color: #f0fafb;
+  outline-color: var(--carbon-signal, #f0fafb);
 }
 .daily-hero-icon {
   display: grid;
@@ -74,10 +82,10 @@
   flex: none;
   block-size: 1.85rem;
   inline-size: 1.85rem;
-  border: 1px solid #83a9af;
+  border: 1px solid var(--carbon-edge, #83a9af);
   border-radius: 0.44rem 0.44rem 0.44rem 0.16rem;
-  background: #cce7e419;
-  color: #c4f1e9;
+  background: var(--carbon-wash, #cce7e419);
+  color: var(--carbon-silver, #c4f1e9);
 }
 .daily-hero-icon .icon {
   inline-size: 1rem;
@@ -108,22 +116,22 @@
   gap: 1.6rem;
 }
 .daily-group {
-  --daily-tint: #dceee9;
-  --daily-accent: #245f61;
+  --daily-tint: var(--carbon-raised, #dceee9);
+  --daily-accent: var(--carbon-silver, #245f61);
   min-width: 0;
   border-top: 1px solid var(--line);
 }
 .daily-group[data-group='depenses'] {
-  --daily-tint: #f1e9da;
-  --daily-accent: #72502d;
+  --daily-tint: var(--carbon-raised, #f1e9da);
+  --daily-accent: var(--carbon-signal, #72502d);
 }
 .daily-group[data-group='famille'] {
-  --daily-tint: #e1ecf2;
-  --daily-accent: #284e68;
+  --daily-tint: var(--carbon-raised, #e1ecf2);
+  --daily-accent: var(--carbon-bright, #284e68);
 }
 .daily-group[data-group='avenir'] {
-  --daily-tint: #e9e9f1;
-  --daily-accent: #4a4968;
+  --daily-tint: var(--carbon-raised, #e9e9f1);
+  --daily-accent: var(--carbon-bright, #4a4968);
 }
 .daily-group h3,
 .daily-retirement h3 {
@@ -149,14 +157,14 @@
   border: 1px solid var(--line);
   border-radius: 0.85rem;
   background: linear-gradient(135deg, var(--sheet) 45%, var(--daily-tint));
-  box-shadow: 0 2px 6px #142e3610;
+  box-shadow: 0 2px 6px var(--carbon-shadow, #142e3610);
   color: var(--ink);
   text-decoration: none;
 }
 .daily-tool:hover,
 .daily-tool:focus-visible {
   border-color: var(--daily-accent);
-  box-shadow: 0 3px 8px #142e361b;
+  box-shadow: 0 3px 8px var(--carbon-shadow, #142e361b);
 }
 .daily-tool:hover strong,
 .daily-tool:focus-visible strong {
@@ -241,9 +249,9 @@
 }
 .cohort-options a {
   padding: 0.65rem 0.8rem;
-  border: 1px solid #91aab3;
+  border: 1px solid var(--carbon-edge, #91aab3);
   border-radius: 0.35rem;
-  background: #f4f8f8;
+  background: var(--carbon-surface, #f4f8f8);
 }
 @media (min-width: 68rem) {
   .daily-hero {
@@ -272,7 +280,7 @@
   .daily-hero nav {
     padding: 0.25rem 0 0;
     border-inline-start: 0;
-    border-block-start: 1px solid #839fa7;
+    border-block-start: 1px solid var(--carbon-edge, #839fa7);
   }
 }
 @media (max-width: 570px) {

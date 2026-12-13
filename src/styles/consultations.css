@@ -1,7 +1,7 @@
 .consultations {
-  --teal: #086365;
-  --fog: #eff6f6;
-  --rule: #c9d6d9;
+  --teal: var(--carbon-silver, #086365);
+  --fog: var(--carbon-raised, #eff6f6);
+  --rule: var(--carbon-rule, #c9d6d9);
   container-type: inline-size;
   overflow-wrap: anywhere;
 }
@@ -74,21 +74,21 @@
 .cq-form button {
   min-height: 2.75rem;
   padding: 0.38rem 0.55rem;
-  border: 1px solid #849ca4;
+  border: 1px solid var(--carbon-edge, #849ca4);
   border-radius: 0.26rem;
   font-family: inherit;
   font-weight: 450;
   font-size: 1rem;
   min-width: 0;
   width: 100%;
-  background: #fff;
+  background: var(--carbon-surface, #fff);
   color: var(--ink);
   text-overflow: ellipsis;
   cursor: pointer;
 }
 .cq-form button {
   background: var(--ink);
-  color: #fff;
+  color: var(--carbon-inverse, #fff);
   border-color: var(--ink);
   font-size: 0.9rem;
   padding-inline: 0.9rem;
@@ -265,7 +265,7 @@
   border-radius: 50%;
 }
 [data-change='indetermine'] .cq-effect {
-  color: #855121;
+  color: var(--carbon-signal, #855121);
 }
 [data-change='indetermine'] .cq-effect::before {
   background: transparent;
@@ -276,7 +276,7 @@
   color: var(--muted);
 }
 [data-change='suppression'] .cq-effect {
-  color: #973f40;
+  color: var(--carbon-signal, #973f40);
 }
 .cq-statement {
   font-size: 1.03rem;
@@ -330,7 +330,7 @@
   content: '';
   flex: 1;
   min-width: 0.55rem;
-  border-top: 2px solid #59a1a1;
+  border-top: 2px solid var(--carbon-edge, #59a1a1);
 }
 .cq-time figcaption {
   font-size: 0.8rem;

@@ -1,8 +1,8 @@
 .radar .radar-comparison {
-  --bar-a: #14796f;
-  --bar-b: #755694;
-  --paper-a: #edf6f3;
-  --paper-b: #f5f1f8;
+  --bar-a: var(--carbon-bright, #14796f);
+  --bar-b: var(--carbon-signal, #755694);
+  --paper-a: var(--carbon-raised, #edf6f3);
+  --paper-b: var(--carbon-raised, #f5f1f8);
   border: 0;
   border-radius: 0;
   background: transparent;
@@ -37,7 +37,7 @@
 .radar-compare-menu[open] > summary,
 .radar-compare-menu > summary:hover {
   background: var(--radar-ink);
-  color: white;
+  color: var(--carbon-inverse, white);
   border-color: var(--radar-ink);
 }
 .radar-compare-menu .radar-selector {
@@ -112,11 +112,11 @@
 }
 .radar-key-a,
 .radar-hypothesis-table td:nth-child(2)[data-numeric] {
-  color: #11695e;
+  color: var(--carbon-silver, #11695e);
 }
 .radar-key-b,
 .radar-hypothesis-table td:nth-child(3)[data-numeric] {
-  color: #684482;
+  color: var(--carbon-silver, #684482);
 }
 .radar-hypothesis-names dt {
   font-size: 0.85rem;
@@ -180,7 +180,7 @@
   padding-inline: 0.27rem;
 }
 .radar-comparison-summary b {
-  color: #165458;
+  color: var(--carbon-bright, #165458);
   font-size: 1.28rem;
   letter-spacing: -0.035em;
   white-space: nowrap;
@@ -349,7 +349,7 @@
   font-variant-numeric: tabular-nums;
 }
 .radar-hypothesis-table tbody tr:is(:hover, :focus-within) {
-  background: #f3f7f8;
+  background: var(--carbon-surface, #f3f7f8);
 }
 .radar-hypothesis-table td[data-numeric] {
   font-weight: 670;
@@ -357,7 +357,7 @@
   white-space: nowrap;
 }
 .radar-hypothesis-table .radar-delta-mark {
-  color: #154d55;
+  color: var(--carbon-bright, #154d55);
   font-weight: 710;
   font-size: 0.98rem;
   white-space: nowrap;
@@ -481,8 +481,8 @@
   justify-content: space-between;
 }
 .radar-duels {
-  --duel-start: #246775;
-  --duel-end: #c1d5d4;
+  --duel-start: var(--carbon-bright, #246775);
+  --duel-end: var(--carbon-signal, #c1d5d4);
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 28rem), 1fr));
   column-gap: 2rem;

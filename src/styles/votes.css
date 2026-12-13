@@ -10,12 +10,16 @@
     align-items: center;
     gap: 0.85rem;
     padding: 1rem 1.15rem;
-    background: linear-gradient(130deg, #edf6f6, #fff);
-    border: 1px solid #a8bec4;
+    background: linear-gradient(
+      130deg,
+      var(--carbon-raised, #edf6f6),
+      var(--carbon-surface, #fff)
+    );
+    border: 1px solid var(--carbon-rule, #a8bec4);
     border-radius: 0.75rem;
   }
   .vote-archives-links .icon {
-    color: #186773;
+    color: var(--carbon-silver, #186773);
     flex-shrink: 0;
   }
   .vote-archives-links p {
@@ -49,8 +53,8 @@
     gap: 16px 28px;
     padding: 18px 24px;
     margin-bottom: 24px;
-    background: #e7ede7;
-    border: 1px solid #d0dcd2;
+    background: var(--carbon-raised, #e7ede7);
+    border: 1px solid var(--carbon-rule, #d0dcd2);
     border-radius: 14px;
   }
   .votes-summary > span {
@@ -90,7 +94,7 @@
     display: flex;
     align-items: center;
     gap: 12px;
-    background: #fffc;
+    background: var(--carbon-surface, #fffc);
     border: 1px solid var(--line);
     padding: 14px;
     border-radius: 12px;
@@ -100,10 +104,10 @@
     border-color: var(--accent);
   }
   .vote-picker a[aria-current] {
-    color: #fff;
+    color: var(--carbon-inverse, #fff);
     background: var(--ink);
     border-color: var(--ink);
-    box-shadow: 0 8px 24px #17374617;
+    box-shadow: 0 8px 24px var(--carbon-shadow, #17374617);
   }
   .vote-picker-portrait {
     width: 42px;
@@ -140,10 +144,10 @@
   }
   .vote-stage section {
     padding: 24px;
-    background: #fffdfa;
+    background: var(--carbon-surface, #fffdfa);
     border: 1px solid var(--line);
     border-radius: 18px;
-    box-shadow: 0 12px 36px #17374608;
+    box-shadow: 0 12px 36px var(--carbon-shadow, #17374608);
   }
   .vote-stage section + section {
     margin-top: 24px;
@@ -164,8 +168,8 @@
     width: 48px;
     height: 48px;
     flex: 0 0 48px;
-    background: #e7eee7;
-    color: #37624f;
+    background: var(--carbon-raised, #e7eee7);
+    color: var(--carbon-silver, #37624f);
     border-radius: 12px;
   }
   .vote-case-note {
@@ -191,7 +195,7 @@
     left: 15px;
     top: 19px;
     bottom: -10px;
-    background: #ccd9d4;
+    background: var(--carbon-rule, #ccd9d4);
   }
   .vote-timeline-item:last-child {
     padding-bottom: 0;
@@ -215,8 +219,8 @@
     display: grid;
     place-items: center;
     border-radius: 50%;
-    border: 1px solid #b2c4bd;
-    background: #fffdfa;
+    border: 1px solid var(--carbon-rule, #b2c4bd);
+    background: var(--carbon-surface, #fffdfa);
     z-index: 1;
   }
   .vote-timeline-node .icon {
@@ -236,7 +240,7 @@
   .vote-object {
     margin-left: auto;
     padding: 5px 9px;
-    background: #eef1ef;
+    background: var(--carbon-raised, #eef1ef);
     border-radius: 5px;
     font-size: 10px;
     max-width: 50%;
@@ -245,8 +249,8 @@
   .vote-record {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(140px, 220px);
-    background: #f4f6f1;
-    border: 1px solid #d8e0d7;
+    background: var(--carbon-raised, #f4f6f1);
+    border: 1px solid var(--carbon-rule, #d8e0d7);
     border-radius: 12px;
     overflow: hidden;
   }
@@ -280,14 +284,14 @@
     height: 15px;
   }
   .choice-pour {
-    color: #275945;
-    background: #deede3;
-    border-color: #b4cdbd;
+    color: var(--carbon-silver, #275945);
+    background: var(--carbon-raised, #deede3);
+    border-color: var(--carbon-rule, #b4cdbd);
   }
   .choice-contre {
-    color: #904e3a;
-    background: #fae6dc;
-    border-color: #e2b7a6;
+    color: var(--carbon-signal, #904e3a);
+    background: var(--carbon-raised, #fae6dc);
+    border-color: var(--carbon-rule, #e2b7a6);
   }
   .vote-group {
     margin-top: 9px;
@@ -310,13 +314,13 @@
     max-height: 170px;
   }
   .ballot-dot-pour {
-    stroke: #497d65;
+    stroke: var(--carbon-silver, #497d65);
   }
   .ballot-dot-contre {
-    stroke: #c27a60;
+    stroke: var(--carbon-signal, #c27a60);
   }
   .ballot-dot-abstention {
-    stroke: #a1adbb;
+    stroke: var(--carbon-edge, #a1adbb);
   }
   .ballot-tally {
     display: flex;
@@ -335,13 +339,13 @@
     letter-spacing: -0.05em;
   }
   .tally-pour {
-    color: #37694f;
+    color: var(--carbon-silver, #37694f);
   }
   .tally-contre {
-    color: #a15a43;
+    color: var(--carbon-signal, #a15a43);
   }
   .tally-abstention {
-    color: #596a7e;
+    color: var(--carbon-muted, #596a7e);
   }
   .ballot-chart-key {
     font-size: 9px;
@@ -360,7 +364,7 @@
     align-items: baseline;
     gap: 12px;
     padding: 12px 20px;
-    border-top: 1px solid #d8e0d7;
+    border-top: 1px solid var(--carbon-rule, #d8e0d7);
     font-size: 12px;
     line-height: 1.5;
   }
@@ -373,8 +377,8 @@
   }
   .vote-source {
     grid-column: 1/-1;
-    background: #fff9;
-    border-top: 1px solid #d8e0d7;
+    background: var(--carbon-surface, #fff9);
+    border-top: 1px solid var(--carbon-rule, #d8e0d7);
   }
   .vote-source summary {
     display: flex;
@@ -417,20 +421,20 @@
     font-size: 10px;
   }
   .vote-proposal-item .vote-timeline-node {
-    color: #fff;
+    color: var(--carbon-inverse, #fff);
     background: var(--ink);
     border-color: var(--ink);
   }
   .vote-proposal {
-    background: var(--ink);
-    color: #f4f4e9;
+    background: var(--carbon-surface, var(--ink));
+    color: var(--carbon-bright, #f4f4e9);
     padding: 22px;
     border-radius: 12px;
     position: relative;
     overflow: hidden;
   }
   .vote-proposal .eyebrow {
-    color: #b9d3c4;
+    color: var(--carbon-muted, #b9d3c4);
   }
   .vote-proposal h3 {
     font-size: 21px;
@@ -439,7 +443,7 @@
     margin-top: 9px;
   }
   .vote-proposal > p {
-    color: #ccdad8;
+    color: var(--carbon-silver, #ccdad8);
     font-size: 13px;
     margin-top: 10px;
   }
@@ -453,12 +457,12 @@
     display: grid;
     gap: 5px;
     font-size: 10px;
-    color: #c8d9d1;
+    color: var(--carbon-silver, #c8d9d1);
   }
   .vote-proposal-metrics strong {
     font-size: 32px;
     line-height: 1;
-    color: #f5cdb4;
+    color: var(--carbon-silver, #f5cdb4);
     letter-spacing: -0.04em;
   }
   .vote-proposal-metrics small {
@@ -469,14 +473,14 @@
     font-size: 11px;
   }
   .vote-proposal .source-links p {
-    color: #c8d5d1;
+    color: var(--carbon-silver, #c8d5d1);
   }
   .vote-measure-link {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-    border-top: 1px solid #ffffff30;
+    border-top: 1px solid var(--carbon-wash, #ffffff30);
     margin-top: 18px;
     padding-top: 14px;
     font-size: 13px;
@@ -485,7 +489,7 @@
   .vote-version {
     display: block;
     font-size: 9px;
-    color: #bbceca;
+    color: var(--carbon-muted, #bbceca);
     margin-top: 10px;
   }
   .vote-method {
@@ -495,7 +499,7 @@
     margin-top: 24px;
     border: 1px solid var(--line);
     border-radius: 14px;
-    background: #eeeae0;
+    background: var(--carbon-raised, #eeeae0);
   }
   .vote-method > .icon {
     flex-shrink: 0;
@@ -728,7 +732,7 @@
     left: 0.88rem;
     right: calc(-1 * var(--step-gap) - 0.88rem);
     height: 1px;
-    background: #849fac;
+    background: var(--carbon-edge, #849fac);
   }
   .vote-timeline-item:last-child .vote-rail::before {
     content: none;
@@ -740,14 +744,14 @@
     width: 1.75rem;
     height: 1.75rem;
     flex: none;
-    color: #2d5967;
-    background: #e3edf1;
-    border: 1px solid #7799a6;
+    color: var(--carbon-silver, #2d5967);
+    background: var(--carbon-raised, #e3edf1);
+    border: 1px solid var(--carbon-edge, #7799a6);
   }
   .vote-proposal-item .vote-timeline-node {
-    background: #284c5c;
-    color: #edf7f8;
-    border-color: #456c7d;
+    background: var(--carbon-selected, #284c5c);
+    color: var(--carbon-bright, #edf7f8);
+    border-color: var(--carbon-edge, #456c7d);
   }
   .vote-timeline-node .icon {
     width: 0.98rem;
@@ -772,7 +776,7 @@
     font-variant-numeric: tabular-nums;
   }
   .vote-object {
-    color: #45606b;
+    color: var(--carbon-silver, #45606b);
     background: transparent;
     padding: 0;
     text-align: end;
@@ -794,7 +798,7 @@
   }
   .vote-institution {
     font: 550 0.71rem/1.4 var(--sans);
-    color: #43626e;
+    color: var(--carbon-silver, #43626e);
   }
   .vote-record h3 {
     font: 620 1.11rem/1.28 var(--sans);
@@ -812,9 +816,9 @@
   }
   .choice-abstention,
   .choice-non-votant {
-    color: #425869;
-    background: #e4ebf0;
-    border-color: #a6b8c4;
+    color: var(--carbon-silver, #425869);
+    background: var(--carbon-raised, #e4ebf0);
+    border-color: var(--carbon-edge, #a6b8c4);
   }
   .vote-group {
     font-size: 0.78rem;
@@ -838,7 +842,7 @@
     gap: 0.4rem 0.95rem;
     padding: 0.9rem 1rem;
     background: var(--night-gradient);
-    color: #edf5f6;
+    color: var(--carbon-bright, #edf5f6);
   }
   .ballot-chart svg {
     grid-row: 1 / span 3;
@@ -858,26 +862,26 @@
     font-variant-numeric: tabular-nums;
   }
   .tally-pour {
-    color: #a9d6c6;
+    color: var(--carbon-bright, #a9d6c6);
   }
   .tally-contre {
-    color: #edbaaa;
+    color: var(--carbon-signal, #edbaaa);
   }
   .tally-abstention {
-    color: #c4d4df;
+    color: var(--carbon-gray, #c4d4df);
   }
   .ballot-dot-pour {
-    stroke: #a9d6c6;
+    stroke: var(--carbon-bright, #a9d6c6);
   }
   .ballot-dot-contre {
-    stroke: #edbaaa;
+    stroke: var(--carbon-signal, #edbaaa);
   }
   .ballot-dot-abstention {
-    stroke: #c4d4df;
+    stroke: var(--carbon-gray, #c4d4df);
   }
   .ballot-chart-key,
   .ballot-censure-note {
-    color: #c7d9df;
+    color: var(--carbon-silver, #c7d9df);
     font-size: 0.73rem;
     margin: 0;
     line-height: 1.4;
@@ -888,7 +892,7 @@
   }
   .vote-context > span {
     font: 600 0.75rem/1.4 var(--sans);
-    color: #3b5c6b;
+    color: var(--carbon-silver, #3b5c6b);
     text-transform: none;
   }
   .vote-context p {
@@ -896,7 +900,7 @@
     font-size: 0.82rem;
   }
   .vote-source {
-    background: #eaf1f3;
+    background: var(--carbon-raised, #eaf1f3);
     border-color: var(--line);
   }
   .vote-source summary {
@@ -908,29 +912,29 @@
   }
   .vote-proposal {
     padding: clamp(1rem, 1.7vw, 1.45rem);
-    border: 1px solid #426471;
+    border: 1px solid var(--carbon-edge, #426471);
     border-radius: var(--card-radius);
     background: var(--night-gradient);
-    color: #f1f6f7;
+    color: var(--carbon-bright, #f1f6f7);
   }
   .vote-proposal h3 {
     font: 620 1.18rem/1.32 var(--sans);
   }
   .vote-proposal .eyebrow,
   .vote-proposal-metrics strong {
-    color: #b7e0e6;
+    color: var(--carbon-silver, #b7e0e6);
   }
   .vote-proposal > p,
   .vote-proposal .source-links p,
   .vote-version {
-    color: #c6d9df;
+    color: var(--carbon-silver, #c6d9df);
   }
   .vote-proposal-metrics strong {
     font-weight: 540;
     font-variant-numeric: tabular-nums;
   }
   .vote-proposal a:is(:hover, :focus-visible) {
-    color: white;
+    color: var(--carbon-bright, white);
   }
   .vote-proposal :focus-visible {
     outline-color: var(--ice);

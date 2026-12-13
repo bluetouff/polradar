@@ -1,9 +1,9 @@
 .digital-law {
-  --law-ink: #142e3a;
-  --law-paper: #fffdf6;
-  --law-line: #7c9ca4;
-  --law-green: #d5edbe;
-  --law-coral: #fbddad;
+  --law-ink: var(--carbon-bright, #142e3a);
+  --law-paper: var(--carbon-surface, #fffdf6);
+  --law-line: var(--carbon-edge, #7c9ca4);
+  --law-green: var(--carbon-silver, #d5edbe);
+  --law-coral: var(--carbon-signal, #fbddad);
   display: grid;
   gap: 0.8rem;
 }
@@ -20,9 +20,9 @@
   align-items: center;
   gap: 0.6rem;
   padding: 0.68rem 0.85rem;
-  border: 1px solid #b1c5bb;
+  border: 1px solid var(--carbon-rule, #b1c5bb);
   border-radius: 6px;
-  background: #e7ede4;
+  background: var(--carbon-raised, #e7ede4);
   color: var(--law-ink);
   text-decoration: none;
   font-weight: 680;
@@ -30,7 +30,7 @@
 
 .law-sections a[aria-current] {
   border-color: var(--law-ink);
-  box-shadow: inset 0 -3px #6a9066;
+  box-shadow: inset 0 -3px var(--carbon-shadow, #6a9066);
   background: var(--law-ink);
   color: var(--law-paper);
 }
@@ -49,11 +49,16 @@
 .law-board {
   position: relative;
   padding: clamp(0.8rem, 2.5vw, 1.6rem);
-  border: 1px solid #2d4e56;
+  border: 1px solid var(--carbon-edge, #2d4e56);
   border-radius: 10px;
   background:
-    radial-gradient(ellipse at 93% 3%, #324e48, transparent 45%), #142e3a;
-  color: var(--law-paper);
+    radial-gradient(
+      ellipse at 93% 3%,
+      var(--carbon-selected, #324e48),
+      transparent 45%
+    ),
+    var(--carbon-raised, #142e3a);
+  color: var(--carbon-bright, var(--law-paper));
 }
 
 .law-cases {
@@ -68,9 +73,9 @@
   gap: 0.38rem;
   min-height: 2.5rem;
   padding: 0.35rem 0.64rem;
-  border: 1px solid #6e8b90;
+  border: 1px solid var(--carbon-edge, #6e8b90);
   border-radius: 5px;
-  color: #edf4ed;
+  color: var(--carbon-bright, #edf4ed);
   font-size: 0.84rem;
   text-decoration: none;
 }
@@ -78,7 +83,7 @@
 .law-cases a[aria-current] {
   border-color: var(--law-green);
   background: var(--law-green);
-  color: #142e3a;
+  color: var(--carbon-inverse, #142e3a);
   font-weight: 720;
 }
 
@@ -95,19 +100,19 @@
   gap: clamp(0.65rem, 2vw, 1rem);
   margin-block: 1.16rem 0.98rem;
   padding-block: 0.88rem;
-  border-block: 1px solid #6e8b90;
+  border-block: 1px solid var(--carbon-edge, #6e8b90);
 }
 
 .law-question h2 {
   margin: 0 0 0.26rem;
-  color: var(--law-paper);
+  color: var(--carbon-bright, var(--law-paper));
   font-size: clamp(1.16rem, 2.4vw, 1.62rem);
   line-height: 1.2;
 }
 
 .law-question p {
   margin: 0;
-  color: #ceddda;
+  color: var(--carbon-silver, #ceddda);
   font-size: 0.88rem;
 }
 
@@ -117,7 +122,7 @@
   width: clamp(2.1rem, 4vw, 3rem);
   aspect-ratio: 1;
   place-items: center;
-  border: 1px solid #89aa9d;
+  border: 1px solid var(--carbon-edge, #89aa9d);
   border-radius: 50%;
   color: var(--law-green);
 }
@@ -153,7 +158,7 @@
   min-height: 2.35rem;
   padding: 0 0 0.55rem 0.92rem;
   border-block-end: 1px solid var(--law-line);
-  color: #cfdfd9;
+  color: var(--carbon-silver, #cfdfd9);
 }
 
 .law-lane-heading h2 {
@@ -195,14 +200,14 @@
   min-width: 0;
   overflow-wrap: anywhere;
   padding: 0.78rem 0.86rem;
-  border-inline-start: 3px solid #85a378;
+  border-inline-start: 3px solid var(--carbon-edge, #85a378);
   border-radius: 5px;
-  background: #f2f6eb;
+  background: var(--carbon-raised, #f2f6eb);
   color: var(--law-ink);
 }
 
 .law-change {
-  border-inline-start-color: #c8974b;
+  border-inline-start-color: var(--carbon-signal, #c8974b);
   background: var(--law-paper);
 }
 
@@ -236,13 +241,13 @@
   margin-block-end: 0.37rem;
   font-size: 0.75rem;
   font-weight: 700;
-  color: #674a22;
+  color: var(--carbon-signal, #674a22);
 }
 
 .law-byline span + span {
   padding-inline-start: 0.55rem;
-  border-inline-start: 1px solid #ae9b79;
-  color: #4a5556;
+  border-inline-start: 1px solid var(--carbon-edge, #ae9b79);
+  color: var(--carbon-silver, #4a5556);
   font-weight: 550;
 }
 
@@ -261,7 +266,7 @@
   min-width: 0;
   align-items: center;
   gap: 0.28rem;
-  color: #21586e;
+  color: var(--carbon-silver, #21586e);
   font-size: 0.8rem;
   font-weight: 670;
   text-decoration: underline;
@@ -303,12 +308,12 @@
 }
 
 .law-board a:focus-visible {
-  outline: 2px solid #fff7d2;
+  outline: 2px solid var(--carbon-signal, #fff7d2);
   outline-offset: 2px;
 }
 
 .law-card a:focus-visible {
-  outline-color: #21586e;
+  outline-color: var(--carbon-signal, #21586e);
 }
 
 @media (max-width: 760px) {
@@ -375,7 +380,7 @@
     min-height: 2rem;
     align-items: center;
     gap: 0.26rem;
-    color: var(--law-paper);
+    color: var(--carbon-bright, var(--law-paper));
     font-size: 0.79rem;
     text-underline-offset: 0.18em;
   }
@@ -410,13 +415,13 @@
   display: grid;
   gap: 0.2rem;
   padding-block-start: 0.55rem;
-  border-top: 2px solid #c39757;
+  border-top: 2px solid var(--carbon-signal, #c39757);
   font-size: 0.8rem;
 }
 
 .law-stages time {
   font-family: var(--mono);
-  color: #674a22;
+  color: var(--carbon-signal, #674a22);
   font-size: 0.74rem;
 }
 

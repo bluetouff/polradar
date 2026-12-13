@@ -40,32 +40,32 @@ const main = readings[0];
     grid-template-columns: 1fr auto auto;
     gap: 1.55rem;
     align-items: center;
-    color: #fff;
+    color: var(--carbon-bright, #fff);
     text-decoration: none;
-    background: #173746;
+    background: var(--carbon-raised, #173746);
     border-radius: 0.35rem;
     padding: 1.1rem 1.3rem;
   }
   .rv-feature:hover {
-    background: #104b50;
+    background: var(--carbon-raised, #104b50);
   }
   .rv-feature strong,
   .rv-feature b {
     display: block;
-    color: #fff;
+    color: var(--carbon-bright, #fff);
     font: 600 1.24rem/1.26 var(--serif);
   }
   .rv-feature strong {
     margin-bottom: 0.22rem;
   }
   .rv-feature span {
-    color: #e0efed;
+    color: var(--carbon-bright, #e0efed);
     font-size: 0.95rem;
     line-height: 1.4;
   }
   .rv-feature .rv-open {
     font-weight: 650;
-    color: #a6efdb;
+    color: var(--carbon-silver, #a6efdb);
   }
   .rv-sample {
     display: flex;
@@ -76,7 +76,7 @@ const main = readings[0];
   }
   .rv-sample time {
     font-size: 0.85rem;
-    color: #c2d5d9;
+    color: var(--carbon-silver, #c2d5d9);
   }
   .rv-sample span {
     font-size: 1.35rem;
@@ -92,11 +92,11 @@ const main = readings[0];
     align-items: center;
     min-height: 44px;
     font-size: 0.94rem;
-    color: #0b6257;
+    color: var(--carbon-bright, #0b6257);
     font-weight: 600;
   }
   .rv-home a:focus-visible {
-    outline: 3px solid #aa4b15;
+    outline: 3px solid var(--carbon-signal, #aa4b15);
     outline-offset: 3px;
   }
   @container (max-width:50rem) {

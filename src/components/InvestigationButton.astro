@@ -64,7 +64,7 @@ const t = (fr: string, en: string) => (language === 'en' ? en : fr);
     color: var(--ink);
   }
   dialog::backdrop {
-    background: #1425309c;
+    background: var(--carbon-raised, #1425309c);
   }
   dialog :is(label, input, select) {
     display: block;

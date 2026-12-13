@@ -243,12 +243,12 @@ body[data-front] {
 }
 .cover-register a:first-child {
   grid-row: span 2;
-  border-color: #315c64;
+  border-color: var(--carbon-edge, #315c64);
   background: var(--ink);
-  color: #f4fafb;
+  color: var(--carbon-inverse, #f4fafb);
 }
 .cover-register a:is(:hover, :focus-visible) {
-  border-color: #5d8588;
+  border-color: var(--carbon-edge, #5d8588);
   text-decoration: underline;
 }
 .cover-register .icon {
@@ -271,13 +271,13 @@ body[data-front] {
   line-height: 1.35;
 }
 .cover-register a:first-child strong {
-  color: #f5fbfb;
+  color: var(--carbon-inverse, #f5fbfb);
   font-size: clamp(1.9rem, 3.8vw, 3.1rem);
   letter-spacing: -0.038em;
 }
 .cover-register a:first-child span,
 .cover-register a:first-child .icon {
-  color: #d5efed;
+  color: var(--carbon-inverse, #d5efed);
 }
 .cover-register a:first-child .icon {
   width: 1.85rem;
@@ -348,7 +348,7 @@ body[data-front] {
   text-wrap: balance;
 }
 .theme-register .theme-track {
-  fill: #dce4e0;
+  fill: var(--carbon-raised, #dce4e0);
 }
 .theme-register .theme-fill {
   fill: var(--accent);

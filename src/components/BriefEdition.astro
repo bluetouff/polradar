@@ -591,10 +591,14 @@ const contents = [
     gap: 0.65rem 1.5rem;
     margin-block-end: clamp(1.15rem, 2.5vw, 1.9rem);
     padding: clamp(0.95rem, 2.5vw, 1.8rem);
-    border: 1px solid #315c68;
+    border: 1px solid var(--carbon-edge, #315c68);
     border-radius: var(--surface-radius);
-    background: linear-gradient(113deg, #112936, #16444d);
-    color: #f0fafb;
+    background: linear-gradient(
+      113deg,
+      var(--carbon-raised, #112936),
+      var(--carbon-raised, #16444d)
+    );
+    color: var(--carbon-bright, #f0fafb);
     overflow-wrap: anywhere;
   }
   .edition-header h1 {
@@ -607,11 +611,11 @@ const contents = [
     display: block;
     inline-size: 1.6rem;
     margin-block-end: 0.55rem;
-    border-block-start: 2px solid #addfd9;
+    border-block-start: 2px solid var(--carbon-rule, #addfd9);
     content: '';
   }
   .edition-header time {
-    color: #addfd9;
+    color: var(--carbon-silver, #addfd9);
   }
   .edition-actions {
     display: flex;
@@ -624,17 +628,17 @@ const contents = [
     align-items: center;
     gap: 0.42rem;
     min-height: var(--target-size);
-    color: #f0fafb;
+    color: var(--carbon-bright, #f0fafb);
     font-size: 0.86rem;
   }
   .edition-actions a :global(.icon) {
     flex: none;
     width: 1rem;
     height: 1rem;
-    color: #addfd9;
+    color: var(--carbon-silver, #addfd9);
   }
   .edition-actions a:focus-visible {
-    outline-color: #addfd9;
+    outline-color: var(--carbon-signal, #addfd9);
   }
   .edition-sections {
     margin-block-end: clamp(1.1rem, 2.6vw, 1.9rem);

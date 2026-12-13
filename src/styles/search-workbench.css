@@ -5,5 +5,5 @@
   border: 1px solid var(--line);
   border-radius: var(--surface-radius);
   background: var(--panel-gradient);
-  box-shadow: inset 0 1px 0 #ffffffba;
+  box-shadow: inset 0 1px 0 var(--carbon-shadow, #ffffffba);
 }

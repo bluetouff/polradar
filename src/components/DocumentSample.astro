@@ -141,8 +141,8 @@ const statuses: Record<string, string> = {
   .sites article {
     padding: 1.1rem;
     border-radius: 0.65rem;
-    border: 1px solid var(--panel-edge, #abc3cc);
-    background: var(--panel-gradient, #f6fafb);
+    border: 1px solid var(--panel-edge, var(--carbon-rule, #abc3cc));
+    background: var(--panel-gradient, var(--carbon-surface, #f6fafb));
     overflow-wrap: anywhere;
   }
   .questions h2,
@@ -151,14 +151,14 @@ const statuses: Record<string, string> = {
     margin: 0 0 0.5rem;
   }
   .questions article {
-    border-top: 3px solid #307980;
+    border-top: 3px solid var(--carbon-edge, #307980);
   }
   .sites dl {
     margin: 0;
   }
   .sites dl div {
     padding: 0.45rem 0;
-    border-top: 1px solid #cedce0;
+    border-top: 1px solid var(--carbon-rule, #cedce0);
   }
   .sites dt {
     font-weight: 650;
@@ -175,6 +175,6 @@ const statuses: Record<string, string> = {
     line-height: 1.5;
   }
   .sites a[data-status='trouve'] {
-    color: #105849;
+    color: var(--carbon-bright, #105849);
   }
 </style>

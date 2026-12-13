@@ -137,7 +137,7 @@ const Content = entry ? (await render(entry)).Content : null;
     margin-inline: auto;
     padding: clamp(1.1rem, 3.5vw, 3rem);
     border: 1px solid var(--line);
-    border-top: 3px solid #398090;
+    border-top: 3px solid var(--carbon-edge, #398090);
     border-radius: 0.8rem;
     background: var(--panel-gradient);
   }
@@ -180,16 +180,20 @@ const Content = entry ? (await render(entry)).Content : null;
   }
   .brief-dates {
     margin: 1.25rem 0 1.5rem;
-    border: 1px solid #9cbac3;
+    border: 1px solid var(--carbon-edge, #9cbac3);
     border-radius: 0.8rem;
-    background: linear-gradient(120deg, #142d3b, #204e5b);
+    background: linear-gradient(
+      120deg,
+      var(--carbon-raised, #142d3b),
+      var(--carbon-selected, #204e5b)
+    );
     padding: clamp(1rem, 3vw, 1.45rem);
-    color: #f3fafb;
+    color: var(--carbon-bright, #f3fafb);
   }
   .brief-dates h2 {
     margin: 0 0 1rem;
     font-size: 1rem;
-    color: #f3fafb;
+    color: var(--carbon-bright, #f3fafb);
   }
   .brief-dates ol {
     display: grid;
@@ -201,7 +205,7 @@ const Content = entry ? (await render(entry)).Content : null;
   }
   .brief-dates li {
     padding-top: 0.6rem;
-    border-top: 2px solid #72a9b4;
+    border-top: 2px solid var(--carbon-edge, #72a9b4);
     min-width: 0;
   }
   .brief-dates strong,
@@ -210,13 +214,13 @@ const Content = entry ? (await render(entry)).Content : null;
   }
   .brief-dates strong {
     font-size: 0.92rem;
-    color: #b6e4e8;
+    color: var(--carbon-silver, #b6e4e8);
   }
   .brief-dates span {
     margin-top: 0.35rem;
     font-size: 0.88rem;
     line-height: 1.45;
-    color: #e7eff2;
+    color: var(--carbon-bright, #e7eff2);
   }
 
   @media (max-width: 420px) {

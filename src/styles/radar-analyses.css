@@ -67,7 +67,7 @@
   font-weight: 600;
 }
 .ra :is(select, input, summary, [tabindex]):focus-visible {
-  outline: 2px solid #91411e;
+  outline: 2px solid var(--carbon-signal, #91411e);
   outline-offset: 2px;
 }
 .ra :is([tabindex], input, select, summary) {
@@ -91,9 +91,9 @@
   flex: 1 1 18rem;
 }
 .ra input {
-  border: 1px solid #88999b;
+  border: 1px solid var(--carbon-edge, #88999b);
   border-radius: 0.22rem;
-  background: white;
+  background: var(--carbon-surface, white);
   color: var(--rb-ink);
   padding: 0.6rem;
   min-width: 0;
@@ -115,7 +115,7 @@
 .ra form button,
 .ra button:hover {
   background: var(--rb-green);
-  color: #fff;
+  color: var(--carbon-inverse, #fff);
 }
 #ra-body {
   max-width: 65rem;
@@ -184,7 +184,7 @@
   font-weight: 450;
 }
 .ra tbody tr:nth-child(odd) {
-  background: #f1f6f4;
+  background: var(--carbon-raised, #f1f6f4);
 }
 .ra .ra-scale,
 .ra .ra-axis {
@@ -198,7 +198,7 @@
   grid-template-columns: 1fr auto 1fr;
   gap: 0.5rem;
   font-size: 0.87rem;
-  color: #90431d;
+  color: var(--carbon-signal, #90431d);
 }
 .ra .ra-scale span:last-child {
   text-align: right;
@@ -210,7 +210,7 @@
 #ra-update a {
   display: block;
   padding: 0.55rem 0.5rem;
-  background: #edf5f2;
+  background: var(--carbon-raised, #edf5f2);
 }
 @media (max-width: 46rem) {
   .ra-settings {
@@ -221,7 +221,7 @@
   }
   .ra-settings summary {
     color: var(--rb-green);
-    background: #edf5f2;
+    background: var(--carbon-raised, #edf5f2);
     padding: 0.65rem 0.7rem;
     font-size: 0.94rem;
     line-height: 1.45;

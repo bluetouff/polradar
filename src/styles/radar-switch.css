@@ -1,6 +1,6 @@
 .rsw {
-  --sea: #126459;
-  --rust: #a04418;
+  --sea: var(--carbon-silver, #126459);
+  --rust: var(--carbon-signal, #a04418);
   --row: 4.25rem;
   container-type: inline-size;
   color: var(--ink);
@@ -73,7 +73,7 @@
   background: linear-gradient(
     to bottom,
     transparent 33.333%,
-    #e9f4f0 33.333% 66.667%,
+    var(--carbon-raised, #e9f4f0) 33.333% 66.667%,
     transparent 66.667%
   );
 }
@@ -93,7 +93,7 @@
   vector-effect: non-scaling-stroke;
 }
 .rsw-track path:first-child {
-  stroke: #657b84;
+  stroke: var(--carbon-muted, #657b84);
   stroke-width: 2;
 }
 .rsw-track path:nth-child(2) {
@@ -162,7 +162,7 @@
 }
 .rsw-track li > span {
   font-size: 0.82rem;
-  color: #476570;
+  color: var(--carbon-muted, #476570);
   padding-inline: 0.18rem;
 }
 .rsw-track li:nth-child(2),
@@ -220,13 +220,13 @@
 .rsw-tabs a {
   flex: 1 1 5rem;
   padding: 0.4rem;
-  border: 1px solid #8aaba8;
+  border: 1px solid var(--carbon-edge, #8aaba8);
   border-radius: 0.28rem;
   text-decoration: none;
 }
 .rsw-tabs a[aria-current] {
   background: var(--sea);
-  color: white;
+  color: var(--carbon-inverse, white);
   border-color: var(--sea);
 }
 .rsw-tabs a:hover {

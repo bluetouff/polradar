@@ -1,10 +1,10 @@
 .rv {
   max-width: 62rem;
   margin: 1.2rem auto 2.4rem;
-  --green: #145b55;
-  --rust: #994121;
-  --sub: #435d66;
-  --edge: #c9d8d6;
+  --green: var(--carbon-silver, #145b55);
+  --rust: var(--carbon-signal, #994121);
+  --sub: var(--carbon-muted, #435d66);
+  --edge: var(--carbon-rule, #c9d8d6);
   overflow-wrap: anywhere;
   font-variant-numeric: tabular-nums;
   line-height: 1.48;
@@ -16,7 +16,7 @@
 .rv h1,
 .rv h2 {
   font-family: Georgia, serif;
-  color: #173746;
+  color: var(--carbon-bright, #173746);
   letter-spacing: -0.02em;
 }
 .rv h1 {
@@ -49,9 +49,9 @@
 .rv button {
   font-size: 1rem;
   min-height: 44px;
-  background: white;
+  background: var(--carbon-surface, white);
   color: var(--ink);
-  border: 1px solid #769392;
+  border: 1px solid var(--carbon-edge, #769392);
   border-radius: 0.28rem;
   font-weight: 400;
   padding: 0.5rem 0.7rem;
@@ -73,18 +73,18 @@
 .rv button[type='submit'],
 .rv-observations > button {
   background: var(--green);
-  color: white;
+  color: var(--carbon-inverse, white);
   border-color: var(--green);
   font-weight: 600;
 }
 .rv button:enabled:hover,
 .rv a:hover,
 .rv summary:hover {
-  color: #8e391f;
-  background: #fff3e6;
+  color: var(--carbon-signal, #8e391f);
+  background: var(--carbon-surface, #fff3e6);
 }
 .rv :is(input, select, button, a, summary):focus-visible {
-  outline: 3px solid #a34a15;
+  outline: 3px solid var(--carbon-signal, #a34a15);
   outline-offset: 3px;
 }
 .rv-examples {
@@ -123,8 +123,8 @@
 #rv-error {
   margin: 1rem 0;
   border-left: 3px solid var(--rust);
-  background: #fff5ee;
-  color: #753015;
+  background: var(--carbon-surface, #fff5ee);
+  color: var(--carbon-signal, #753015);
   padding: 0.6rem 1rem;
 }
 #rv-resultat {
@@ -136,7 +136,7 @@
 }
 #rv-resultat:focus-visible h2 {
   text-decoration: underline;
-  text-decoration-color: #8fbbad;
+  text-decoration-color: var(--carbon-muted, #8fbbad);
   text-underline-offset: 0.2em;
 }
 .rv-hint,
@@ -162,22 +162,22 @@
 .rv-state {
   padding: 0.22rem 0.62rem;
   border-radius: 0.2rem;
-  background: #efedf5;
-  color: #4f4264;
+  background: var(--carbon-raised, #efedf5);
+  color: var(--carbon-silver, #4f4264);
 }
 .rv-state[data-verdict='verifie'],
 .rv-badge[data-etat='oui'] {
-  background: #e3f2eb;
+  background: var(--carbon-raised, #e3f2eb);
   color: var(--green);
 }
 .rv-state[data-verdict='contredit'],
 .rv-badge[data-etat='non'] {
-  background: #faeade;
+  background: var(--carbon-raised, #faeade);
   color: var(--rust);
 }
 .rv-state[data-verdict='partiel'] {
-  background: #ffefd2;
-  color: #684101;
+  background: var(--carbon-raised, #ffefd2);
+  color: var(--carbon-signal, #684101);
 }
 .rv-compare {
   container-type: inline-size;
@@ -203,8 +203,8 @@
   font-size: 0.94rem;
 }
 .rv-compare .rv-comparison[aria-pressed='true'] {
-  background: #e8f4ef;
-  color: #114f49;
+  background: var(--carbon-raised, #e8f4ef);
+  color: var(--carbon-bright, #114f49);
   border-color: var(--green);
   box-shadow: inset 3px 0 0 var(--green);
 }
@@ -242,7 +242,11 @@
   align-self: center;
 }
 .rv-marks .rv-mark-indetermine {
-  background: repeating-linear-gradient(45deg, #645675 0 2px, #e6deef 2px 4px);
+  background: repeating-linear-gradient(
+    45deg,
+    var(--carbon-selected, #645675) 0 2px,
+    var(--carbon-raised, #e6deef) 2px 4px
+  );
 }
 .rv-compare .rv-hint {
   margin-block: 0.6rem;
@@ -414,15 +418,15 @@
   line-height: 1.32;
 }
 .rv-filters button[aria-pressed='true'] {
-  color: white;
-  background: #193d49;
-  border-color: #193d49;
+  color: var(--carbon-bright, white);
+  background: var(--carbon-raised, #193d49);
+  border-color: var(--carbon-edge, #193d49);
   font-weight: 600;
 }
 .rv-filters button:disabled {
-  background: #f1f3f2;
-  color: #52666b;
-  border-color: #ccd8d6;
+  background: var(--carbon-raised, #f1f3f2);
+  color: var(--carbon-muted, #52666b);
+  border-color: var(--carbon-rule, #ccd8d6);
   cursor: default;
 }
 .rv-observations h3 {
@@ -433,7 +437,7 @@
   border-top: 1px solid var(--edge);
 }
 .rv-item[open] {
-  background: #f6faf8;
+  background: var(--carbon-surface, #f6faf8);
 }
 .rv-item summary {
   display: grid;
@@ -461,8 +465,8 @@
   padding: 0.15rem 0.46rem;
   border-radius: 0.2rem;
   font-size: 0.86rem;
-  background: #efedf5;
-  color: #4f4264;
+  background: var(--carbon-raised, #efedf5);
+  color: var(--carbon-silver, #4f4264);
 }
 .rv-ref small,
 .rv-score {
@@ -549,14 +553,14 @@
   height: 0.6rem;
   margin-right: 0.37rem;
   border-radius: 50%;
-  background: #736784;
-  box-shadow: 0 0 0 1px white;
+  background: var(--carbon-gray, #736784);
+  box-shadow: 0 0 0 1px var(--carbon-shadow, white);
 }
 .rv-filters [data-etat='oui']::before {
-  background: #165f57;
+  background: var(--carbon-silver, #165f57);
 }
 .rv-filters [data-etat='non']::before {
-  background: #af4a27;
+  background: var(--carbon-signal, #af4a27);
 }
 @media (max-width: 680px) {
   .rv-outcome .rv-share {

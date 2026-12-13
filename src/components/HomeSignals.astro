@@ -79,7 +79,7 @@ const flags: Record<string, string> = { p: 'provisoire', e: 'estimation' };
 <style>
   .home-economic-signals .economy-group {
     --economy-board: var(--sheet);
-    --economy-grid: #99aaa7;
+    --economy-grid: var(--carbon-edge, #99aaa7);
     padding: 0;
     border-radius: 0;
     color: var(--ink);
@@ -108,7 +108,7 @@ const flags: Record<string, string> = { p: 'provisoire', e: 'estimation' };
     gap: 0.65rem;
   }
   .home-economic-signals .economy-card {
-    --economy-line: #245f61;
+    --economy-line: var(--carbon-silver, #245f61);
     grid-template-columns: minmax(0, 1fr);
     min-width: 0;
     background: var(--sheet);
@@ -117,13 +117,13 @@ const flags: Record<string, string> = { p: 'provisoire', e: 'estimation' };
     padding: 0.85rem clamp(0.6rem, 1.35vw, 1.15rem) 0.75rem;
   }
   .home-economic-signals .economy-card:nth-child(2) {
-    --economy-line: #355d7e;
+    --economy-line: var(--carbon-muted, #355d7e);
   }
   .home-economic-signals .economy-card:nth-child(3) {
-    --economy-line: #845139;
+    --economy-line: var(--carbon-signal, #845139);
   }
   .home-economic-signals .economy-card:nth-child(4) {
-    --economy-line: #6c5b32;
+    --economy-line: var(--carbon-muted, #6c5b32);
   }
   .home-economic-signals h3 a {
     overflow-wrap: anywhere;

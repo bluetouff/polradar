@@ -1,6 +1,6 @@
 .patrimoine-page {
-  --heritage-accent: #1d645a;
-  --heritage-light: #edf5f0;
+  --heritage-accent: var(--carbon-silver, #1d645a);
+  --heritage-light: var(--carbon-raised, #edf5f0);
   padding-block-end: 2rem;
 }
 
@@ -9,16 +9,21 @@
   grid-template-columns: auto minmax(0, 1fr);
   gap: 1rem;
   padding: clamp(1.05rem, 3vw, 2rem);
-  color: #f7fbfa;
-  background: linear-gradient(125deg, #152934, #1d4b4d 72%, #255659);
-  border: 1px solid #264d4f;
+  color: var(--carbon-bright, #f7fbfa);
+  background: linear-gradient(
+    125deg,
+    var(--carbon-raised, #152934),
+    var(--carbon-raised, #1d4b4d) 72%,
+    var(--carbon-selected, #255659)
+  );
+  border: 1px solid var(--carbon-edge, #264d4f);
   border-radius: 1rem;
 }
 
 .patrimoine-heading > .icon {
   width: 2rem;
   height: 2rem;
-  color: #a9ddd0;
+  color: var(--carbon-muted, #a9ddd0);
 }
 
 .patrimoine-heading h1 {
@@ -31,7 +36,7 @@
 .patrimoine-heading p {
   max-width: 62ch;
   margin: 0.55rem 0 0;
-  color: #d3e8e4;
+  color: var(--carbon-silver, #d3e8e4);
 }
 
 .patrimoine-jumps,
@@ -48,12 +53,12 @@
 }
 
 .patrimoine-jumps a {
-  color: #f3fbf9;
+  color: var(--carbon-bright, #f3fbf9);
   text-underline-offset: 0.16em;
 }
 
 .patrimoine-heading a:focus-visible {
-  outline: 2px solid #d5fff2;
+  outline: 2px solid var(--carbon-signal, #d5fff2);
   outline-offset: 4px;
 }
 
@@ -102,7 +107,7 @@
   min-height: 4.2rem;
   padding: 0.7rem 0.85rem;
   color: var(--ink);
-  background: #fcfdfb;
+  background: var(--carbon-surface, #fcfdfb);
   border: 1px solid var(--line);
   border-radius: 0.6rem;
   text-decoration: none;
@@ -135,7 +140,7 @@
   padding: 1rem;
   color: var(--ink);
   border: 1px solid var(--line);
-  background: #fcfdfb;
+  background: var(--carbon-surface, #fcfdfb);
   border-radius: 0.8rem;
 }
 
@@ -177,7 +182,7 @@
   padding: 0.65rem 0.9rem;
   border-inline-start: 3px solid var(--heritage-accent);
   background: var(--heritage-light);
-  color: #214542;
+  color: var(--carbon-bright, #214542);
 }
 
 .patrimoine-municipal li {
@@ -208,7 +213,7 @@
   width: 100%;
   height: auto;
   margin-block: 0.35rem;
-  color: #395654;
+  color: var(--carbon-silver, #395654);
   font: 10px var(--mono);
 }
 
@@ -217,7 +222,7 @@
 }
 
 .patrimoine-grid-line {
-  stroke: #ccdcd5;
+  stroke: var(--carbon-rule, #ccdcd5);
   vector-effect: non-scaling-stroke;
 }
 
@@ -232,7 +237,7 @@
 
 .patrimoine-dot {
   fill: var(--heritage-accent);
-  stroke: #fcfdfb;
+  stroke: var(--carbon-surface, #fcfdfb);
   stroke-width: 1.5;
 }
 

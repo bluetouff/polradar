@@ -227,22 +227,30 @@ const roundSources = [
     place-items: center;
     width: 2.6rem;
     height: 2.6rem;
-    border: 1px solid #adc4c7;
+    border: 1px solid var(--carbon-rule, #adc4c7);
     border-radius: 0.75rem;
-    background: #d7e8e7;
-    color: #18565b;
+    background: var(--carbon-raised, #d7e8e7);
+    color: var(--carbon-bright, #18565b);
   }
   .ballot-board {
-    --text-light: #f0f8f8;
-    --calendar-accent: #ade2d4;
+    --text-light: var(--carbon-bright, #f0f8f8);
+    --calendar-accent: var(--carbon-signal, #ade2d4);
     padding: clamp(1rem, 2.5vw, 2.15rem);
-    border: 1px solid #2b535a;
+    border: 1px solid var(--carbon-edge, #2b535a);
     border-radius: 1.1rem;
     color: var(--text-light);
     background:
-      radial-gradient(ellipse at 100% 0, #244e57, transparent 62%),
-      linear-gradient(112deg, #112536, #183645 73%);
-    box-shadow: 0 0.55rem 1.5rem #16364619;
+      radial-gradient(
+        ellipse at 100% 0,
+        var(--carbon-selected, #244e57),
+        transparent 62%
+      ),
+      linear-gradient(
+        112deg,
+        var(--carbon-raised, #112536),
+        var(--carbon-raised, #183645) 73%
+      );
+    box-shadow: 0 0.55rem 1.5rem var(--carbon-shadow, #16364619);
   }
   .ballot-board h2,
   .ballot-guides h2 {
@@ -261,14 +269,22 @@ const roundSources = [
     gap: clamp(0.5rem, 2vw, 2rem);
     align-items: center;
     padding: clamp(0.85rem, 2.5vw, 2rem);
-    border: 1px solid #60858a;
+    border: 1px solid var(--carbon-edge, #60858a);
     border-radius: 0.75rem;
-    background: linear-gradient(122deg, #21444b, #142e3e 80%);
+    background: linear-gradient(
+      122deg,
+      var(--carbon-raised, #21444b),
+      var(--carbon-raised, #142e3e) 80%
+    );
   }
   .ballot-month:nth-child(2) {
-    --calendar-accent: #c3ddf4;
-    background: linear-gradient(122deg, #2d495e, #1a3243 80%);
-    border-color: #617f94;
+    --calendar-accent: var(--carbon-silver, #c3ddf4);
+    background: linear-gradient(
+      122deg,
+      var(--carbon-selected, #2d495e),
+      var(--carbon-raised, #1a3243) 80%
+    );
+    border-color: var(--carbon-edge, #617f94);
   }
   .ballot-round {
     min-width: 0;
@@ -315,8 +331,8 @@ const roundSources = [
     min-width: 0;
   }
   .ballot-weekhead {
-    color: #c5d8df;
-    border-bottom: 1px solid #597884;
+    color: var(--carbon-silver, #c5d8df);
+    border-bottom: 1px solid var(--carbon-edge, #597884);
     padding-bottom: 0.3rem;
     margin-bottom: 0.15rem;
     font: 500 0.78rem var(--sans);
@@ -324,11 +340,11 @@ const roundSources = [
   .ballot-cell {
     font-size: clamp(0.75rem, 1.2vw, 0.91rem);
     min-height: 1.48rem;
-    color: #e7f0f2;
+    color: var(--carbon-bright, #e7f0f2);
     line-height: 1;
   }
   .ballot-mark {
-    color: #102e36;
+    color: var(--carbon-inverse, #102e36);
     background: var(--calendar-accent);
     border-radius: 0.3rem;
     font-weight: 700;
@@ -339,7 +355,7 @@ const roundSources = [
     align-items: flex-start;
     gap: 0.5rem;
     margin-top: 1rem;
-    color: #d3e4e7;
+    color: var(--carbon-silver, #d3e4e7);
   }
   .ballot-source .icon {
     width: 1rem;
@@ -355,11 +371,11 @@ const roundSources = [
   .ballot-source :global(a),
   .ballot-overseas a,
   .ballot-overseas summary {
-    color: #d8eef1;
+    color: var(--carbon-silver, #d8eef1);
   }
   .ballot-source :global(a:focus-visible),
   .ballot-overseas summary:focus-visible {
-    outline-color: #b4e9dc;
+    outline-color: var(--carbon-signal, #b4e9dc);
   }
   .ballot-overseas {
     margin-top: 0.45rem;
@@ -374,7 +390,7 @@ const roundSources = [
     text-underline-offset: 0.2em;
   }
   .ballot-overseas p {
-    color: #e5f1f2;
+    color: var(--carbon-bright, #e5f1f2);
     max-width: 82ch;
     margin-top: 0.4rem;
   }
@@ -402,7 +418,7 @@ const roundSources = [
     width: 1.45rem;
     height: 1.45rem;
     margin-bottom: 0.3rem;
-    color: #17616a;
+    color: var(--carbon-silver, #17616a);
   }
   .ballot-actions h3,
   .ballot-definitions dt {

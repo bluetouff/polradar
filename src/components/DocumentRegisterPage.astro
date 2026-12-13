@@ -437,9 +437,9 @@ const names = new Map(
   }
   .document-facets details {
     padding: 0.55rem 0.9rem;
-    border: 1px solid var(--rule, #a4bbc4);
+    border: 1px solid var(--rule, var(--carbon-edge, #a4bbc4));
     border-radius: 0.55rem;
-    background: var(--surface, #fff);
+    background: var(--surface, var(--carbon-surface, #fff));
   }
   .document-facets summary,
   .document-card summary {
@@ -468,17 +468,17 @@ const names = new Map(
   .document-card {
     min-width: 0;
     padding: clamp(1rem, 2.2vw, 1.5rem);
-    background: var(--panel-gradient, #f5fafb);
-    border: 1px solid var(--panel-edge, #a4bbc4);
+    background: var(--panel-gradient, var(--carbon-surface, #f5fafb));
+    border: 1px solid var(--panel-edge, var(--carbon-edge, #a4bbc4));
     border-radius: 0.8rem;
     overflow-wrap: anywhere;
   }
   .document-card .doc-kind {
     font-size: 0.8rem;
-    color: #235565;
+    color: var(--carbon-bright, #235565);
   }
   .document-card .doc-kind span {
-    color: #4a6170;
+    color: var(--carbon-muted, #4a6170);
   }
   .document-card h2 {
     font-size: 1.12rem;
@@ -494,7 +494,7 @@ const names = new Map(
     display: flex;
     gap: 0.5rem;
     justify-content: space-between;
-    border-bottom: 1px solid #cfdee2;
+    border-bottom: 1px solid var(--carbon-rule, #cfdee2);
     padding-bottom: 0.3rem;
   }
   .document-card dd {
@@ -517,11 +517,11 @@ const names = new Map(
   }
   .doc-coverage {
     padding: 0.65rem;
-    background: #dfefed;
+    background: var(--carbon-raised, #dfefed);
     border-radius: 0.4rem;
   }
   .doc-candidates {
-    color: #375664;
+    color: var(--carbon-silver, #375664);
   }
   .document-card [hidden] {
     display: none;

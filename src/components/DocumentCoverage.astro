@@ -427,8 +427,12 @@ const measuresByScope = [
     margin: 1.4rem 0;
     padding: 1.2rem;
     border-radius: 0.7rem;
-    background: linear-gradient(105deg, #102d3b, #23565c);
-    color: #f0fbfc;
+    background: linear-gradient(
+      105deg,
+      var(--carbon-raised, #102d3b),
+      var(--carbon-selected, #23565c)
+    );
+    color: var(--carbon-bright, #f0fbfc);
   }
   .matrix-summary span {
     display: flex;
@@ -451,7 +455,7 @@ const measuresByScope = [
     gap: 0.55rem;
     align-items: center;
     padding: 0.6rem 0.2rem;
-    border-bottom: 1px solid #a9bec4;
+    border-bottom: 1px solid var(--carbon-rule, #a9bec4);
   }
   .matrix-detail {
     grid-column: 1 / -1;
@@ -469,7 +473,7 @@ const measuresByScope = [
   }
   .matrix-bars meter {
     width: 100%;
-    accent-color: #32778b;
+    accent-color: var(--carbon-signal, #32778b);
   }
   .matrix-bars output {
     text-align: right;
@@ -478,8 +482,8 @@ const measuresByScope = [
   .audit-cards article {
     padding: 1rem;
     border-radius: 0.65rem;
-    border: 1px solid var(--panel-edge, #abc3cc);
-    background: var(--panel-gradient, #f6fafb);
+    border: 1px solid var(--panel-edge, var(--carbon-rule, #abc3cc));
+    background: var(--panel-gradient, var(--carbon-surface, #f6fafb));
   }
   .audit-cards h3 {
     margin: 0 0 0.4rem;

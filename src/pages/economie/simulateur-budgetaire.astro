@@ -495,7 +495,11 @@ const measureFormat = new Intl.NumberFormat('fr-FR', {
     justify-self: start;
   }
   .balance-chart {
-    background: linear-gradient(135deg, #e0eeec, var(--sheet));
+    background: linear-gradient(
+      135deg,
+      var(--carbon-raised, #e0eeec),
+      var(--sheet)
+    );
   }
   .balance-flow {
     margin-block: 0.9rem;
@@ -513,19 +517,19 @@ const measureFormat = new Intl.NumberFormat('fr-FR', {
   .balance-flow progress {
     width: 100%;
     height: 0.75rem;
-    accent-color: #305861;
+    accent-color: var(--carbon-signal, #305861);
   }
   .balance-scenario progress {
-    accent-color: #206a55;
+    accent-color: var(--carbon-signal, #206a55);
   }
   .balance-scenario[data-budget-scenario='b'] progress {
-    accent-color: #634c78;
+    accent-color: var(--carbon-signal, #634c78);
   }
   .balance-total {
     padding: 0.65rem;
     border-radius: 0.45rem;
-    background: #173b43;
-    color: #fff;
+    background: var(--carbon-raised, #173b43);
+    color: var(--carbon-bright, #fff);
   }
   #budget-download {
     margin-block-start: 0.6rem;

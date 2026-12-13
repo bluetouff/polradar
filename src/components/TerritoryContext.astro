@@ -138,11 +138,15 @@ const fields = localContext(
     gap: 0.65rem;
   }
   .territory-context dl > div {
-    border: 1px solid #aac1c4;
+    border: 1px solid var(--carbon-rule, #aac1c4);
     border-radius: 0.55rem;
-    background: linear-gradient(145deg, #fafdfd, #e4efef);
+    background: linear-gradient(
+      145deg,
+      var(--carbon-surface, #fafdfd),
+      var(--carbon-raised, #e4efef)
+    );
     padding: 0.85rem;
-    color: #143b46;
+    color: var(--carbon-bright, #143b46);
   }
   .territory-context dt,
   .territory-context small {
@@ -166,7 +170,7 @@ const fields = localContext(
   }
   .territory-context nav a {
     padding: 0.65rem 0.8rem;
-    border: 1px solid #a0b8be;
+    border: 1px solid var(--carbon-edge, #a0b8be);
     border-radius: 0.35rem;
   }
   .territory-context details {

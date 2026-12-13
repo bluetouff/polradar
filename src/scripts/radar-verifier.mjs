@@ -71,9 +71,9 @@ function proportion(resume, total) {
   });
   let x = 0;
   for (const [key, fill] of [
-    ['oui', '#165f57'],
-    ['non', '#af4a27'],
-    ['indetermines', '#736784'],
+    ['oui', 'var(--carbon-silver, #165f57)'],
+    ['non', 'var(--carbon-signal, #af4a27)'],
+    ['indetermines', 'var(--carbon-gray, #736784)'],
   ]) {
     const width = (600 * resume[key]) / total;
     if (width)
@@ -467,14 +467,14 @@ function reading(data, methods, name, q, navigate) {
           y: '0',
           width: '500',
           height: '10',
-          fill: '#d9e3e1',
+          fill: 'var(--carbon-rule, #d9e3e1)',
         }),
         svg('rect', {
           x: '0',
           y: '0',
           width: String((500 * d.paires.length) / max),
           height: '10',
-          fill: '#165f57',
+          fill: 'var(--carbon-silver, #165f57)',
         }),
       );
       item.append(mark, el('strong', count(d.paires.length, 'paire')));

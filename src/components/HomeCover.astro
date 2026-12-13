@@ -115,7 +115,7 @@ const displayDate = new Intl.DateTimeFormat(en ? 'en-GB' : 'fr-FR', {
   .cover-illustration img {
     width: 100%;
     height: auto;
-    filter: saturate(0.42) contrast(1.14);
+    filter: var(--cover-ink, saturate(0.42) contrast(1.14));
     mask-image: linear-gradient(
       90deg,
       transparent 1%,
@@ -133,16 +133,19 @@ const displayDate = new Intl.DateTimeFormat(en ? 'en-GB' : 'fr-FR', {
     left: 50.5%;
     width: 4.7%;
     height: 11.08%;
-    background: linear-gradient(
-      95deg,
-      #153248,
-      #2d536d 33%,
-      #f0f3f6 34%,
-      #ffffff 47%,
-      #ebedef 65%,
-      #a0373a 66%,
-      #c14c4c 88%,
-      #913132
+    background: var(
+      --cover-flag,
+      linear-gradient(
+        95deg,
+        #153248,
+        #2d536d 33%,
+        #f0f3f6 34%,
+        #ffffff 47%,
+        #ebedef 65%,
+        #a0373a 66%,
+        #c14c4c 88%,
+        #913132
+      )
     );
     clip-path: polygon(
       0 0,
@@ -172,7 +175,7 @@ const displayDate = new Intl.DateTimeFormat(en ? 'en-GB' : 'fr-FR', {
     height: 100%;
     width: 100%;
     object-fit: contain;
-    background: var(--paper, white);
+    background: var(--cover-backdrop, var(--paper, white));
     z-index: 3;
   }
   .election-cover [hidden] {
@@ -186,7 +189,7 @@ const displayDate = new Intl.DateTimeFormat(en ? 'en-GB' : 'fr-FR', {
     font: 680 0.73rem/1.35 var(--sans);
     letter-spacing: 0.11em;
     text-transform: uppercase;
-    color: #983d36;
+    color: var(--carbon-signal, #983d36);
     margin: 0 0 0.6rem;
   }
   .cover-copy h1,
@@ -226,7 +229,7 @@ const displayDate = new Intl.DateTimeFormat(en ? 'en-GB' : 'fr-FR', {
   }
   .cover-read {
     background: var(--ink);
-    color: white;
+    color: var(--carbon-inverse, white);
     padding: 0.65rem 1rem;
     border-radius: 0.23rem;
   }
@@ -247,8 +250,8 @@ const displayDate = new Intl.DateTimeFormat(en ? 'en-GB' : 'fr-FR', {
     height: 1.13em;
   }
   .cover-read:is(:hover, :focus-visible) {
-    background: var(--blue);
-    color: white;
+    background: var(--carbon-signal, var(--blue));
+    color: var(--carbon-inverse, white);
   }
   .cover-save:is(:hover, :focus-visible) {
     text-decoration: underline;
@@ -289,7 +292,7 @@ const displayDate = new Intl.DateTimeFormat(en ? 'en-GB' : 'fr-FR', {
   }
   .cover-status.error {
     margin: 0.5rem 0;
-    color: #933530;
+    color: var(--carbon-signal, #933530);
   }
   @media (max-width: 760px) {
     .cover-copy {

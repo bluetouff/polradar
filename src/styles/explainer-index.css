@@ -3,11 +3,19 @@
   align-items: center;
   gap: clamp(0.75rem, 2vw, 1.35rem);
   padding: clamp(1rem, 3vw, 2.2rem);
-  border: 1px solid #b0c8c7;
+  border: 1px solid var(--carbon-rule, #b0c8c7);
   border-radius: 1rem;
   background:
-    radial-gradient(ellipse at top right, #c5dcd9, transparent 68%),
-    linear-gradient(126deg, #f7fbf9, #e0ece9);
+    radial-gradient(
+      ellipse at top right,
+      var(--carbon-selected, #c5dcd9),
+      transparent 68%
+    ),
+    linear-gradient(
+      126deg,
+      var(--carbon-surface, #f7fbf9),
+      var(--carbon-raised, #e0ece9)
+    );
 }
 .digest-heading h1 {
   margin: 0 0 0.42rem;
@@ -27,10 +35,14 @@
   place-items: center;
   width: clamp(2.6rem, 6vw, 4rem);
   aspect-ratio: 1;
-  border: 1px solid #52767b;
+  border: 1px solid var(--carbon-edge, #52767b);
   border-radius: 0.8rem;
-  background: linear-gradient(140deg, #34636a, #183747);
-  color: #e3f6f4;
+  background: linear-gradient(
+    140deg,
+    var(--carbon-selected, #34636a),
+    var(--carbon-raised, #183747)
+  );
+  color: var(--carbon-bright, #e3f6f4);
 }
 .digest-icon .icon {
   width: 54%;
@@ -46,17 +58,29 @@
   grid-template-columns: minmax(0, 1fr) auto;
   gap: 0.65rem;
   padding: clamp(0.9rem, 2vw, 1.45rem);
-  border-color: #bed0cc;
+  border-color: var(--carbon-rule, #bed0cc);
   border-radius: 0.85rem;
-  background: linear-gradient(145deg, #fffefa, #f0f3ef);
+  background: linear-gradient(
+    145deg,
+    var(--carbon-surface, #fffefa),
+    var(--carbon-raised, #f0f3ef)
+  );
 }
 .digest-grid > .article-card:nth-child(-n + 3) {
   background:
-    radial-gradient(ellipse at top right, #e5eee5, transparent 68%),
-    linear-gradient(145deg, #fdfefa, #e8f2ef);
+    radial-gradient(
+      ellipse at top right,
+      var(--carbon-raised, #e5eee5),
+      transparent 68%
+    ),
+    linear-gradient(
+      145deg,
+      var(--carbon-surface, #fdfefa),
+      var(--carbon-raised, #e8f2ef)
+    );
 }
 .digest-grid .article-card:hover {
-  border-color: #739794;
+  border-color: var(--carbon-edge, #739794);
 }
 .digest-grid .article-card-text {
   grid-column: 1 / -1;

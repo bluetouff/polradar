@@ -29,8 +29,8 @@
   align-items: center;
   min-height: 44px;
   padding: 0.45rem 0.62rem;
-  border: 1px solid #b4c2be;
-  background: #fffdf8;
+  border: 1px solid var(--carbon-rule, #b4c2be);
+  background: var(--carbon-surface, #fffdf8);
   border-radius: 4px;
   font-size: 0.84rem;
   font-weight: 650;
@@ -38,12 +38,12 @@
 }
 .retirement-cohorts a[aria-current] {
   background: var(--ink);
-  color: #fffdf8;
+  color: var(--carbon-inverse, #fffdf8);
   border-color: var(--ink);
 }
 .retirement-board {
-  background: #1a3a45;
-  color: #fffdf8;
+  background: var(--carbon-raised, #1a3a45);
+  color: var(--carbon-bright, #fffdf8);
   border-radius: 10px;
   padding: clamp(0.75rem, 2vw, 1.35rem);
 }
@@ -60,10 +60,10 @@
   letter-spacing: 0.015em;
 }
 .retirement-board figcaption span:last-of-type {
-  color: #d5e2df;
+  color: var(--carbon-silver, #d5e2df);
 }
 .retirement-integrer {
-  color: #d7f4f2;
+  color: var(--carbon-bright, #d7f4f2);
   text-underline-offset: 0.2em;
 }
 .retirement-panels {
@@ -72,7 +72,7 @@
   gap: 0.7rem;
 }
 .retirement-panel {
-  background: #fffdf8;
+  background: var(--carbon-surface, #fffdf8);
   border-radius: 6px;
   color: var(--ink);
   min-width: 0;
@@ -113,21 +113,21 @@
   justify-content: space-between;
   gap: 0 0.4rem;
   font-size: 0.84rem;
-  --mark: #173746;
+  --mark: var(--carbon-bright, #173746);
 }
 .retirement-row-0 {
-  background: #e7eeea;
+  background: var(--carbon-raised, #e7eeea);
   border-radius: 3px;
   font-weight: 750;
 }
 .retirement-row-1 {
-  --mark: #9f4936;
+  --mark: var(--carbon-signal, #9f4936);
 }
 .retirement-row-2 {
-  --mark: #205d79;
+  --mark: var(--carbon-bright, #205d79);
 }
 .retirement-row-3 {
-  --mark: #5e6642;
+  --mark: var(--carbon-muted, #5e6642);
 }
 .retirement-row .retirement-track {
   flex-basis: 100%;
@@ -151,11 +151,11 @@
   display: grid;
   gap: 0.6rem;
   margin: 0.85rem 0.25rem 0;
-  color: #e5eeeb;
+  color: var(--carbon-bright, #e5eeeb);
   font-size: 0.85rem;
 }
 .retirement-calendars a {
-  color: #fffdf8;
+  color: var(--carbon-bright, #fffdf8);
   font-weight: 650;
 }
 .retirement-calendars dd {
@@ -168,7 +168,7 @@
   overflow: visible;
 }
 .retirement-row svg path {
-  stroke: #9fb0ae;
+  stroke: var(--carbon-edge, #9fb0ae);
   vector-effect: non-scaling-stroke;
 }
 .retirement-row svg .retirement-point {
@@ -185,7 +185,7 @@
 }
 .retirement-key {
   font-size: 0.82rem;
-  color: #e5eeeb;
+  color: var(--carbon-bright, #e5eeeb);
   margin: 0.85rem 0.25rem 0;
 }
 .retirement-reference-grid {
@@ -256,13 +256,13 @@
 }
 .retirement-pension-bars meter::-webkit-meter-bar {
   border: 0;
-  background: #d3e6df;
+  background: var(--carbon-raised, #d3e6df);
 }
 .retirement-pension-bars meter::-webkit-meter-optimum-value {
-  background: #21695f;
+  background: var(--carbon-silver, #21695f);
 }
 .retirement-pension-bars meter::-moz-meter-bar {
-  background: #21695f;
+  background: var(--carbon-silver, #21695f);
 }
 @media (max-width: 1000px) {
   .retirement-panels {

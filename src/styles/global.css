@@ -58,7 +58,7 @@
     scroll-padding-top: 1rem;
   }
   body {
-    background: #e7e8e0;
+    background: var(--carbon-raised, #e7e8e0);
     color: var(--ink);
     font: 15px/1.6 var(--sans);
     -webkit-font-smoothing: antialiased;
@@ -124,7 +124,7 @@
   select,
   input[type='search'] {
     padding: 0.65rem 0.7rem;
-    border: 1px solid #8e9aa3;
+    border: 1px solid var(--carbon-edge, #8e9aa3);
     border-radius: 0;
     background: var(--white);
     color: var(--ink);
@@ -191,7 +191,7 @@
   }
   .button.primary {
     background: var(--ink);
-    color: white;
+    color: var(--carbon-inverse, white);
   }
   .button.primary:hover {
     background: var(--accent);
@@ -203,18 +203,18 @@
     min-height: 36px;
   }
   .button.light {
-    background: white;
+    background: var(--carbon-surface, white);
   }
   .tag {
     display: inline-block;
-    border-left: 2px solid #929fa9;
+    border-left: 2px solid var(--carbon-edge, #929fa9);
     padding: 0.1rem 0.5rem;
     font: 11px/1.5 var(--mono);
-    color: #425260;
+    color: var(--carbon-silver, #425260);
   }
   .tag.archive {
-    color: #76501c;
-    border-color: #a37637;
+    color: var(--carbon-signal, #76501c);
+    border-color: var(--carbon-signal, #a37637);
   }
   .skip-link {
     position: fixed;
@@ -222,7 +222,7 @@
     top: 0.5rem;
     z-index: 100;
     padding: 0.75rem 1rem;
-    background: white;
+    background: var(--carbon-surface, white);
     color: var(--ink);
     transform: translateY(-200%);
   }
@@ -249,15 +249,15 @@
     padding: 30px 18px 24px;
     max-height: 100svh;
     overflow-y: auto;
-    background: #173746;
-    color: #f6f3eb;
+    background: var(--carbon-raised, #173746);
+    color: var(--carbon-bright, #f6f3eb);
   }
   .site-rail :focus-visible {
-    outline-color: #efb09a;
+    outline-color: var(--carbon-signal, #efb09a);
   }
   .rail-brand {
     padding: 0 8px 24px;
-    border-bottom: 1px solid #59717a;
+    border-bottom: 1px solid var(--carbon-edge, #59717a);
   }
   .wordmark {
     display: inline-flex;
@@ -275,18 +275,18 @@
     flex-shrink: 0;
   }
   .wordmark:hover {
-    color: #fff;
+    color: var(--carbon-bright, #fff);
   }
   .rail-brand > p {
     font: 10px/1.5 var(--mono);
     margin-top: 14px;
-    color: #bacbd0;
+    color: var(--carbon-muted, #bacbd0);
   }
   .rail-brand > p > .election-year {
     display: block;
     margin-top: 2px;
     font-size: 21px;
-    color: #f2b39d;
+    color: var(--carbon-signal, #f2b39d);
     letter-spacing: -0.05em;
   }
   .main-nav {
@@ -304,7 +304,7 @@
     border-left: 2px solid transparent;
   }
   .nav-index {
-    color: #78818a;
+    color: var(--carbon-muted, #78818a);
     font: 10px var(--mono);
   }
   .nav-marker {
@@ -313,9 +313,9 @@
   }
   .main-nav a[aria-current] {
     border-color: var(--accent);
-    background: #2b4b58;
-    border-color: #f2b39d;
-    color: #fff;
+    background: var(--carbon-selected, #2b4b58);
+    border-color: var(--carbon-rule, #f2b39d);
+    color: var(--carbon-bright, #fff);
     font-weight: 700;
   }
   .main-nav a[aria-current] .nav-index {
@@ -329,7 +329,7 @@
     display: grid;
     gap: 9px;
     padding: 18px 8px;
-    border-top: 1px solid #59717a;
+    border-top: 1px solid var(--carbon-edge, #59717a);
   }
   .rail-utility a {
     font-size: 11px;
@@ -337,7 +337,7 @@
   }
   .rail-utility a:hover,
   .main-nav a:hover {
-    color: #f2b39d;
+    color: var(--carbon-signal, #f2b39d);
   }
   .rail-utility a:hover {
     text-decoration: underline;
@@ -347,7 +347,7 @@
     align-items: center;
     gap: 12px;
     padding: 26px 8px 0;
-    color: #bacbd0;
+    color: var(--carbon-muted, #bacbd0);
     font: 9px/1.6 var(--mono);
   }
   .registration-mark {
@@ -470,11 +470,11 @@
     white-space: nowrap;
   }
   .log-wordmark-zero {
-    color: #0b5f58;
+    color: var(--carbon-bright, #0b5f58);
   }
   .log-wordmark-cursor {
     margin-left: 0.12em;
-    color: #a50f4d;
+    color: var(--carbon-signal, #a50f4d);
   }
   .site-footer > p {
     margin-top: 12px;
@@ -516,6 +516,29 @@
 }
 
 @layer components {
+  .icon {
+    width: 20px;
+    height: 20px;
+    flex: 0 0 auto;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.65;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .main-nav .icon {
+    width: 19px;
+    height: 19px;
+    color: var(--muted);
+  }
+  .main-nav a[aria-current] .icon {
+    color: var(--accent);
+  }
+  .button .icon {
+    width: 17px;
+    height: 17px;
+  }
+
   .home-title {
     display: flex;
     flex-wrap: wrap;
@@ -699,7 +722,7 @@
   }
   .article-meta > span {
     margin-inline: 7px;
-    color: #9ba5ac;
+    color: var(--carbon-muted, #9ba5ac);
   }
   .article-card h3 {
     font-size: 17px;
@@ -862,7 +885,7 @@
     display: grid;
     place-items: center;
     background: var(--ink);
-    color: white;
+    color: var(--carbon-inverse, white);
     font: 16px var(--mono);
   }
   .candidate-profile h1 {
@@ -1133,10 +1156,14 @@
     max-width: 36rem;
     margin-block: 1.25rem 1.5rem;
     padding: clamp(1rem, 3vw, 1.65rem);
-    background: linear-gradient(125deg, #112634, #1c4350);
-    border: 1px solid #315764;
+    background: linear-gradient(
+      125deg,
+      var(--carbon-raised, #112634),
+      var(--carbon-raised, #1c4350)
+    );
+    border: 1px solid var(--carbon-edge, #315764);
     border-radius: 0.85rem;
-    color: #f4fafb;
+    color: var(--carbon-bright, #f4fafb);
     break-inside: avoid;
   }
   .dossier-chart figcaption {
@@ -1149,7 +1176,7 @@
     font-size: 1.12rem;
   }
   .dossier-chart figcaption span {
-    color: #c4dce1;
+    color: var(--carbon-gray, #c4dce1);
     font-size: 0.85rem;
   }
   .dossier-chart svg {
@@ -1160,19 +1187,19 @@
     fill: currentColor;
   }
   .dossier-chart .chart-track {
-    fill: #355260;
+    fill: var(--carbon-rule, #355260);
   }
   .dossier-chart .chart-first {
-    fill: #80d1cc;
+    fill: var(--carbon-bright, #80d1cc);
   }
   .dossier-chart .chart-second {
-    fill: #efba85;
+    fill: var(--carbon-signal, #efba85);
   }
   .dossier-chart .chart-value {
     font-weight: 700;
   }
   .dossier-chart .chart-axis {
-    fill: #c4dce1;
+    fill: var(--carbon-gray, #c4dce1);
     font-size: 11px;
   }
   @container dossier-figure (max-width: 20rem) {
@@ -1244,7 +1271,7 @@
   }
   .archive-warning {
     padding-left: 14px;
-    border-left: 2px solid #a37637;
+    border-left: 2px solid var(--carbon-signal, #a37637);
     font-size: 13px;
     margin-block: 20px;
   }
@@ -1655,7 +1682,7 @@
       font-size: 19px;
     }
     .site-rail .main-nav a[aria-current] {
-      border-bottom-color: #f2b39d;
+      border-bottom-color: var(--carbon-rule, #f2b39d);
     }
     .main-nav {
       display: grid;

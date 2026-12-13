@@ -1,7 +1,7 @@
 .echiquier-content {
-  --atlas-deep: #102b39;
-  --atlas-ink: #193a48;
-  --atlas-muted: #456471;
+  --atlas-deep: var(--carbon-bright, #102b39);
+  --atlas-ink: var(--carbon-bright, #193a48);
+  --atlas-muted: var(--carbon-muted, #456471);
   color: var(--atlas-ink);
 }
 .atlas-title,
@@ -34,14 +34,22 @@
   text-underline-offset: 0.2em;
 }
 .party-atlas {
-  border: 1px solid #355e70;
+  border: 1px solid var(--carbon-edge, #355e70);
   background:
-    radial-gradient(ellipse at 16% 12%, #204c59 0%, transparent 53%),
-    linear-gradient(125deg, #122f40, #111f2e 78%);
-  color: #e8f7fa;
+    radial-gradient(
+      ellipse at 16% 12%,
+      var(--carbon-raised, #204c59) 0%,
+      transparent 53%
+    ),
+    linear-gradient(
+      125deg,
+      var(--carbon-raised, #122f40),
+      var(--carbon-raised, #111f2e) 78%
+    );
+  color: var(--carbon-bright, #e8f7fa);
   border-radius: 1rem;
   padding: clamp(0.85rem, 2.3vw, 2rem);
-  box-shadow: 0 7px 20px #16384714;
+  box-shadow: 0 7px 20px var(--carbon-shadow, #16384714);
 }
 .atlas-kicker {
   font-size: 0.72rem;
@@ -52,7 +60,7 @@
   margin: 0 0 0.25rem;
 }
 .party-atlas .atlas-kicker {
-  color: #a4d7d6;
+  color: var(--carbon-muted, #a4d7d6);
 }
 .party-atlas h2,
 .issue-atlas h2,
@@ -66,7 +74,7 @@
 .issue-head > span {
   font-size: 0.82rem;
   font-variant-numeric: tabular-nums;
-  border: 1px solid #668594;
+  border: 1px solid var(--carbon-edge, #668594);
   border-radius: 2rem;
   padding: 0.3rem 0.7rem;
   white-space: nowrap;
@@ -74,7 +82,7 @@
 .atlas-intro {
   max-width: 78ch;
   margin: 0.6rem 0 1.1rem;
-  color: #d0e4e9;
+  color: var(--carbon-silver, #d0e4e9);
   line-height: 1.5;
 }
 .axis-switch {
@@ -91,7 +99,7 @@
   float: left;
   padding: 0 0.5rem 0 0;
   font-size: 0.82rem;
-  color: #c4dce1;
+  color: var(--carbon-silver, #c4dce1);
 }
 .axis-switch label {
   cursor: pointer;
@@ -99,24 +107,24 @@
   align-items: center;
   gap: 0.4rem;
   padding: 0.35rem 0.65rem;
-  border: 1px solid #6b8594;
+  border: 1px solid var(--carbon-edge, #6b8594);
   border-radius: 0.4rem;
   font-size: 0.84rem;
-  color: #d9e9ec;
+  color: var(--carbon-silver, #d9e9ec);
 }
 .axis-switch label:has(:checked) {
-  color: #102b39;
-  background: #c8e8e3;
-  border-color: #c8e8e3;
+  color: var(--carbon-bright, #102b39);
+  background: var(--carbon-selected, #c8e8e3);
+  border-color: var(--carbon-rule, #c8e8e3);
 }
 .axis-switch input {
   width: 0.9rem;
   height: 0.9rem;
   margin: 0;
-  accent-color: #165e6b;
+  accent-color: var(--carbon-signal, #165e6b);
 }
 .axis-switch label:focus-within {
-  outline: 2px solid #e2ad72;
+  outline: 2px solid var(--carbon-signal, #e2ad72);
   outline-offset: 2px;
 }
 .atlas-body {
@@ -129,8 +137,12 @@
   align-self: stretch;
   display: grid;
   align-content: center;
-  background: linear-gradient(150deg, #163644a6, #0a1b2ab5);
-  border: 1px solid #456674;
+  background: linear-gradient(
+    150deg,
+    var(--carbon-raised, #163644a6),
+    var(--carbon-raised, #0a1b2ab5)
+  );
+  border: 1px solid var(--carbon-edge, #456674);
   border-radius: 0.65rem;
   min-width: 0;
   padding: 0.6rem clamp(0.25rem, 1vw, 1rem);
@@ -141,10 +153,10 @@
 .party-plot figcaption {
   padding: 0.18rem 0.45rem 0.4rem;
   font-size: 0.92rem;
-  color: #e3eff2;
+  color: var(--carbon-bright, #e3eff2);
 }
 .party-plot figcaption span {
-  color: #b8ced5;
+  color: var(--carbon-muted, #b8ced5);
   font-size: 0.78rem;
 }
 .party-plane {
@@ -155,11 +167,11 @@
 }
 .gridline,
 .midline {
-  stroke: #496670;
+  stroke: var(--carbon-rule, #496670);
   stroke-width: 0.65;
 }
 .midline {
-  stroke: #95b7c2;
+  stroke: var(--carbon-edge, #95b7c2);
   stroke-dasharray: 3 3;
 }
 .tick,
@@ -169,60 +181,60 @@
 }
 .tick {
   font-size: 8px;
-  fill: #c5d6dc;
+  fill: var(--carbon-muted, #c5d6dc);
 }
 .end-label {
   font-size: 9.3px;
-  fill: #cadfe3;
+  fill: var(--carbon-silver, #cadfe3);
 }
 .point-name {
   font-size: 9.3px;
   font-weight: 650;
-  fill: #fff;
+  fill: var(--carbon-bright, #fff);
   paint-order: stroke;
-  stroke: #162e3c;
+  stroke: var(--carbon-surface, #162e3c);
   stroke-width: 2.8px;
   stroke-linejoin: round;
 }
 [data-family='1'] {
-  --point: #f4a875;
+  --point: var(--carbon-signal, #f4a875);
 }
 [data-family='2'] {
-  --point: #94b3ff;
+  --point: var(--carbon-gray, #94b3ff);
 }
 [data-family='3'] {
-  --point: #e3c687;
+  --point: var(--carbon-rose, #e3c687);
 }
 [data-family='5'] {
-  --point: #f2a7ba;
+  --point: var(--carbon-edge, #f2a7ba);
 }
 [data-family='6'] {
-  --point: #e6898c;
+  --point: var(--carbon-ember, #e6898c);
 }
 [data-family='7'] {
-  --point: #7bd7b6;
+  --point: var(--carbon-bright, #7bd7b6);
 }
 .map-point .hit {
   fill: transparent;
 }
 .map-point .ring {
   fill: var(--point);
-  stroke: #102835;
+  stroke: var(--carbon-surface, #102835);
   stroke-width: 1.6;
 }
 .map-point:is(:hover, :focus-visible, .selected) .ring {
-  stroke: #fff;
+  stroke: var(--carbon-bright, #fff);
   stroke-width: 2.5;
 }
 .map-point:is(:hover, :focus-visible, .selected) .hit {
-  fill: #c1e6e630;
+  fill: var(--carbon-wash, #c1e6e630);
 }
 .economic-axis {
   margin-top: 0.2rem;
-  color: #d7e7e9;
+  color: var(--carbon-silver, #d7e7e9);
   font-size: 0.79rem;
   padding: 0.45rem 0.3rem 0;
-  border-top: 1px solid #496672;
+  border-top: 1px solid var(--carbon-edge, #496672);
 }
 .plot-europe,
 .party-atlas:has(#axe-europe:checked) .plot-societe {
@@ -240,7 +252,7 @@
 }
 .atlas-table caption {
   text-align: left;
-  color: #b6d2d9;
+  color: var(--carbon-muted, #b6d2d9);
   font-size: 0.78rem;
   padding: 0 0 0.4rem;
 }
@@ -252,15 +264,15 @@
   padding: 0.22rem 0.28rem;
 }
 .atlas-table thead th {
-  color: #bdd6de;
+  color: var(--carbon-silver, #bdd6de);
   font-size: 0.73rem;
-  border-bottom: 1px solid #536f7a;
+  border-bottom: 1px solid var(--carbon-edge, #536f7a);
 }
 .atlas-table th:first-child {
   text-align: left;
 }
 .atlas-table tbody tr + tr {
-  border-top: 1px solid #34505d;
+  border-top: 1px solid var(--carbon-edge, #34505d);
 }
 .atlas-table td {
   font-variant-numeric: tabular-nums;
@@ -287,19 +299,19 @@
 .atlas-table small {
   display: block;
   font-size: 0.68rem;
-  color: #bdd2d9;
+  color: var(--carbon-muted, #bdd2d9);
   font-weight: 400;
   padding-top: 0.14rem;
 }
 .atlas-table tr:is(.selected, :target) {
-  background: #335564;
+  background: var(--carbon-selected, #335564);
 }
 .atlas-table abbr {
   text-decoration: none;
 }
 .atlas-method {
   margin: 0.9rem 0 0;
-  border-top: 1px solid #496470;
+  border-top: 1px solid var(--carbon-edge, #496470);
   padding: 0.6rem 0 0;
 }
 .atlas-method summary,
@@ -310,22 +322,26 @@
 }
 .atlas-method summary {
   font-size: 0.83rem;
-  color: #d2e5e9;
+  color: var(--carbon-silver, #d2e5e9);
 }
 .atlas-method p {
   font-size: 0.86rem;
   max-width: 100ch;
 }
 .atlas-method a {
-  color: #c4f0ec;
+  color: var(--carbon-silver, #c4f0ec);
 }
 .issue-atlas,
 .sheet-atlas {
   margin-top: clamp(1rem, 3vw, 2.2rem);
   padding: clamp(0.9rem, 2vw, 1.65rem);
-  border: 1px solid #9eb3bb;
+  border: 1px solid var(--carbon-edge, #9eb3bb);
   border-radius: 0.85rem;
-  background: linear-gradient(115deg, #ecf3f4, #f7f7f2 86%);
+  background: linear-gradient(
+    115deg,
+    var(--carbon-raised, #ecf3f4),
+    var(--carbon-surface, #f7f7f2) 86%
+  );
 }
 .issue-atlas > p,
 .sheet-atlas > p {
@@ -335,7 +351,7 @@
 }
 .issue-atlas .atlas-kicker,
 .sheet-atlas .atlas-kicker {
-  color: #326775;
+  color: var(--carbon-silver, #326775);
 }
 .issue-selectors {
   display: grid;
@@ -358,15 +374,15 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0.2rem 1rem;
-  color: #335b6b;
+  color: var(--carbon-silver, #335b6b);
   font-size: 0.8rem;
   margin: 0.75rem 0;
 }
 .issue-key b {
-  color: #166968;
+  color: var(--carbon-silver, #166968);
 }
 .issue-panel {
-  border-top: 1px solid #a8bdc4;
+  border-top: 1px solid var(--carbon-rule, #a8bdc4);
   padding: 0.6rem 0;
 }
 .issue-panel summary {
@@ -384,14 +400,14 @@
 .issue-lane {
   padding: 0.68rem 0.68rem 0.55rem;
   border-radius: 0.45rem;
-  background: #f9fcfc;
-  border: 1px solid #b3c6ca;
-  border-top: 3px solid #367782;
+  background: var(--carbon-surface, #f9fcfc);
+  border: 1px solid var(--carbon-rule, #b3c6ca);
+  border-top: 3px solid var(--carbon-edge, #367782);
 }
 .issue-lane h3 {
   margin: 0 0 0.55rem;
   font-size: 0.92rem;
-  color: #173a46;
+  color: var(--carbon-bright, #173a46);
   line-height: 1.25;
 }
 .issue-lane a {
@@ -399,7 +415,7 @@
   gap: 0.35rem;
   align-items: baseline;
   padding: 0.27rem 0;
-  color: #204c5b;
+  color: var(--carbon-bright, #204c5b);
   font-size: 0.85rem;
   line-height: 1.2;
   text-decoration: none;
@@ -409,7 +425,7 @@
 }
 .issue-lane a > span:first-child {
   font-size: 0.7rem;
-  color: #0e655e;
+  color: var(--carbon-silver, #0e655e);
 }
 .issue-lane a[data-author='parti'] > span:first-child {
   font-size: 0.9rem;
@@ -417,13 +433,13 @@
 .issue-lane small {
   display: block;
   font-size: 0.67rem;
-  color: #52707a;
+  color: var(--carbon-muted, #52707a);
 }
 .issue-detail {
-  color: #18485a;
+  color: var(--carbon-bright, #18485a);
 }
 .issue-remaining {
-  background: #e4edef;
+  background: var(--carbon-raised, #e4edef);
   padding: 0.6rem 0.7rem;
 }
 .echiquier-content [hidden] {
@@ -437,8 +453,8 @@
 }
 .sheet-grid article {
   padding: 0.8rem;
-  background: #fafdfd;
-  border: 1px solid #b3c7cb;
+  background: var(--carbon-surface, #fafdfd);
+  border: 1px solid var(--carbon-rule, #b3c7cb);
   border-radius: 0.5rem;
 }
 .sheet-grid h3 {
@@ -456,7 +472,7 @@
 .theme-meter meter {
   min-width: 0;
   width: 40%;
-  accent-color: #367a80;
+  accent-color: var(--carbon-signal, #367a80);
 }
 .sheet-grid dl {
   margin: 0.45rem 0 0;
@@ -466,7 +482,7 @@
   display: flex;
   justify-content: space-between;
   gap: 0.4rem;
-  border-top: 1px solid #d4dfe0;
+  border-top: 1px solid var(--carbon-rule, #d4dfe0);
   padding: 0.16rem 0;
 }
 .sheet-grid dd {
@@ -477,15 +493,15 @@
 .sheet-sample {
   margin: 0.5rem 0 0;
   padding: 0.4rem 0.55rem;
-  border-inline-start: 2px solid #67939a;
-  background: #eef4f5;
+  border-inline-start: 2px solid var(--carbon-edge, #67939a);
+  background: var(--carbon-raised, #eef4f5);
   display: grid;
   gap: 0.18rem;
   font-size: 0.8rem;
   line-height: 1.4;
 }
 .sheet-sample small {
-  color: #456171;
+  color: var(--carbon-muted, #456171);
 }
 @media (max-width: 780px) {
   .atlas-body {
@@ -539,16 +555,16 @@
   margin: 0.55rem 0;
 }
 .issue-shortcuts a {
-  color: #244955;
-  background: #e2eeef;
-  border: 1px solid #abc2c6;
+  color: var(--carbon-bright, #244955);
+  background: var(--carbon-raised, #e2eeef);
+  border: 1px solid var(--carbon-rule, #abc2c6);
   border-radius: 0.35rem;
   padding: 0.3rem 0.55rem;
   font-size: 0.78rem;
   line-height: 1.4;
 }
 .sheet-grid article:target {
-  outline: 2px solid var(--atlas-accent, #346a74);
+  outline: 2px solid var(--atlas-accent, var(--carbon-signal, #346a74));
   outline-offset: 2px;
 }
 
@@ -557,9 +573,9 @@
   line-height: 1.4;
   margin: 0.6rem 0.3rem 0;
   padding: 0.45rem 0.6rem;
-  border-left: 2px solid #82c4c1;
-  background: #294958;
-  color: #f0f8f9;
+  border-left: 2px solid var(--carbon-edge, #82c4c1);
+  background: var(--carbon-raised, #294958);
+  color: var(--carbon-bright, #f0f8f9);
 }
 .issue-balance {
   margin: 0.55rem 0 0.85rem;
@@ -577,37 +593,37 @@
   overflow: hidden;
 }
 .issue-balance rect {
-  fill: var(--lane, #337079);
-  stroke: #eff5f4;
+  fill: var(--lane, var(--carbon-muted, #337079));
+  stroke: var(--carbon-raised, #eff5f4);
   stroke-width: 2;
   vector-effect: non-scaling-stroke;
 }
 .issue-lane {
-  border-top-color: var(--lane, #337079);
+  border-top-color: var(--lane, var(--carbon-edge, #337079));
 }
 .issue-balance rect:nth-child(2),
 .issue-lane:nth-child(2) {
-  --lane: #617eb0;
+  --lane: var(--carbon-muted, #617eb0);
 }
 .issue-balance rect:nth-child(3),
 .issue-lane:nth-child(3) {
-  --lane: #9c6f48;
+  --lane: var(--carbon-signal, #9c6f48);
 }
 .issue-balance rect:nth-child(4),
 .issue-lane:nth-child(4) {
-  --lane: #647660;
+  --lane: var(--carbon-muted, #647660);
 }
 .issue-balance rect:nth-child(5),
 .issue-lane:nth-child(5) {
-  --lane: #94627b;
+  --lane: var(--carbon-signal, #94627b);
 }
 .issue-balance rect:nth-child(6),
 .issue-lane:nth-child(6) {
-  --lane: #536477;
+  --lane: var(--carbon-muted, #536477);
 }
 .issue-balance rect:nth-child(7),
 .issue-lane:nth-child(7) {
-  --lane: #766644;
+  --lane: var(--carbon-muted, #766644);
 }
 .issue-lane h3 {
   display: flex;
@@ -616,7 +632,7 @@
   gap: 0.4rem;
 }
 .issue-lane h3 span {
-  border: 1px solid #b2c2c7;
+  border: 1px solid var(--carbon-rule, #b2c2c7);
   min-width: 1.45em;
   text-align: center;
   border-radius: 0.25rem;

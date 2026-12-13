@@ -6,13 +6,21 @@
     --chart-name: minmax(10rem, 0.25fr);
     margin: 0 0 clamp(1.75rem, 4vw, 3rem);
     padding: clamp(1rem, 3.2vw, 2.1rem);
-    border: 1px solid #365462;
+    border: 1px solid var(--carbon-edge, #365462);
     border-radius: var(--card-radius);
-    color: #f7fcfd;
+    color: var(--carbon-bright, #f7fcfd);
     background:
-      radial-gradient(ellipse at 92% -15%, #315d65 0%, transparent 63%),
-      linear-gradient(135deg, #182934, #1c3844);
-    box-shadow: 0 12px 30px #102b381d;
+      radial-gradient(
+        ellipse at 92% -15%,
+        var(--carbon-selected, #315d65) 0%,
+        transparent 63%
+      ),
+      linear-gradient(
+        135deg,
+        var(--carbon-raised, #182934),
+        var(--carbon-raised, #1c3844)
+      );
+    box-shadow: 0 12px 30px var(--carbon-shadow, #102b381d);
     overflow-wrap: anywhere;
   }
   .market-overview-heading,
@@ -29,24 +37,24 @@
   }
   .market-overview-heading p {
     margin: 0.35rem 0 0;
-    color: #d4e4e7;
+    color: var(--carbon-silver, #d4e4e7);
     font-size: 0.94rem;
   }
   .market-overview-heading a {
     align-self: start;
     min-block-size: 24px;
-    color: #e4f3f4;
+    color: var(--carbon-bright, #e4f3f4);
     font-size: 0.88rem;
     text-underline-offset: 0.2em;
   }
   .market-overview-heading a:focus-visible {
-    outline-color: #e4f3f4;
+    outline-color: var(--carbon-signal, #e4f3f4);
   }
   .market-series-polymarket {
-    --series-fill: #9cbcff;
+    --series-fill: var(--carbon-bright, #9cbcff);
   }
   .market-series-kalshi {
-    --series-fill: #91dfc4;
+    --series-fill: var(--carbon-signal, #91dfc4);
   }
   .market-overview-legend {
     display: flex;
@@ -61,11 +69,11 @@
     align-items: center;
     flex-wrap: wrap;
     gap: 0.25rem 0.55rem;
-    color: #dbe9ed;
+    color: var(--carbon-silver, #dbe9ed);
     font-size: 0.82rem;
   }
   .market-series strong {
-    color: #f7fcfd;
+    color: var(--carbon-bright, #f7fcfd);
   }
   .market-series-code {
     display: inline-grid;
@@ -93,7 +101,7 @@
     gap: 0.25rem;
     margin-inline: calc(var(--chart-rail) + var(--chart-gap))
       calc(var(--chart-value) + var(--chart-gap));
-    color: #cfdee3;
+    color: var(--carbon-silver, #cfdee3);
     font-size: 0.77rem;
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
@@ -105,7 +113,7 @@
   }
   .market-overview-row {
     padding: 0.66rem 0;
-    border-top: 1px solid #afc7d041;
+    border-top: 1px solid var(--carbon-wash, #afc7d041);
   }
   .market-overview-row:last-child {
     padding-bottom: 0;
@@ -132,10 +140,10 @@
     border-radius: 3px;
   }
   .market-overview-track {
-    fill: #f1f9fb1c;
+    fill: var(--carbon-wash, #f1f9fb1c);
   }
   .market-overview-tick {
-    stroke: #b0ced373;
+    stroke: var(--carbon-wash, #b0ced373);
   }
   .market-overview-fill {
     fill: var(--series-fill);
@@ -148,7 +156,7 @@
   }
   .market-overview-unavailable {
     grid-column: 2/-1;
-    color: #dbe9ed;
+    color: var(--carbon-silver, #dbe9ed);
     font-size: 0.82rem;
   }
 
@@ -172,12 +180,12 @@
     align-items: start;
   }
   .venue-polymarket {
-    --venue: #244a9f;
-    --venue-pale: #ebf0ff;
+    --venue: var(--carbon-bright, #244a9f);
+    --venue-pale: var(--carbon-raised, #ebf0ff);
   }
   .venue-kalshi {
-    --venue: #116344;
-    --venue-pale: #e5f3eb;
+    --venue: var(--carbon-signal, #116344);
+    --venue-pale: var(--carbon-raised, #e5f3eb);
   }
   .market-board {
     min-inline-size: 0;
@@ -203,7 +211,7 @@
     block-size: 2.7rem;
     flex-shrink: 0;
     border-radius: 0.62rem;
-    color: white;
+    color: var(--carbon-inverse, white);
     background: var(--venue);
   }
   .market-board-header h2 {
@@ -218,8 +226,8 @@
   .market-freshness {
     margin: 0.65rem 0 0;
     padding-inline-start: 0.55rem;
-    border-inline-start: 3px solid #98703a;
-    color: #634120;
+    border-inline-start: 3px solid var(--carbon-signal, #98703a);
+    color: var(--carbon-signal, #634120);
   }
   .market-stats {
     display: grid;
@@ -309,7 +317,7 @@
   }
   .market-track,
   .market-tick {
-    stroke: #b6c3cc;
+    stroke: var(--carbon-rule, #b6c3cc);
     stroke-width: 1;
   }
   .market-range-fill,

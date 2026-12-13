@@ -80,7 +80,7 @@ const widths = [
     width: 100%;
     height: 100%;
     overflow: hidden;
-    background: #dae5e9;
+    background: var(--carbon-raised, #dae5e9);
   }
   .portrait :global(img) {
     width: 100%;
@@ -93,8 +93,12 @@ const widths = [
     flex-direction: column;
     justify-content: space-between;
     padding: 18px;
-    background: linear-gradient(148deg, #d6e4e9, #adcad2);
-    color: #2e5262;
+    background: linear-gradient(
+      148deg,
+      var(--carbon-raised, #d6e4e9),
+      var(--carbon-selected, #adcad2)
+    );
+    color: var(--carbon-silver, #2e5262);
   }
   .portrait-initials {
     font: 450 clamp(32px, 6vw, 70px)/1 var(--sans);

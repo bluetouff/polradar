@@ -125,26 +125,30 @@ const title = 'Mémoire du premier tour';
                   height="10"
                   patternUnits="userSpaceOnUse"
                 >
-                  <rect width="10" height="10" fill="#ffdf9a" />
+                  <rect
+                    width="10"
+                    height="10"
+                    fill="var(--carbon-tint, #ffdf9a)"
+                  />
                   <path
                     d="M-1 1L1 -1M0 10L10 0M9 11L11 9"
                     fill="none"
-                    stroke="#9e6124"
+                    stroke="var(--carbon-rose, #9e6124)"
                     stroke-width="2"
                   />
                 </pattern>
               </defs>
               <path
                 d="M0 15H900M0 95H900M0 175H900"
-                stroke="#c1cccc"
+                stroke="var(--carbon-edge, #c1cccc)"
                 fill="none"
               />
               <g id="rm-areas">
                 <path fill="url(#rm-hatch)" />
-                <path fill="#ad4522" />
-                <path fill="#0b655b" />
+                <path fill="var(--carbon-signal, #ad4522)" />
+                <path fill="var(--carbon-silver, #0b655b)" />
               </g>
-              <path id="rm-future" fill="#fff" />
+              <path id="rm-future" fill="var(--carbon-surface, #fff)" />
               <use href="#rm-reference" color="#fff" stroke-dashoffset="4" />
               <path
                 id="rm-reference"
@@ -152,17 +156,26 @@ const title = 'Mémoire du premier tour';
                 stroke-width="2"
                 stroke-dasharray="4 4"
               />
-              <path id="rm-polls" stroke="#173746" />
-              <path id="rm-events" stroke="#3163a2" />
+              <path id="rm-polls" stroke="var(--carbon-bright, #173746)" />
+              <path id="rm-events" stroke="var(--carbon-signal, #3163a2)" />
               <g id="rm-cursor">
                 <line y1="8" y2="212" stroke="white" stroke-width="5" />
-                <line y1="5" y2="212" stroke="#142f3e" stroke-width="2" />
                 <line
-                  stroke="#162e39"
+                  y1="5"
+                  y2="212"
+                  stroke="var(--carbon-gray, #142f3e)"
+                  stroke-width="2"
+                />
+                <line
+                  stroke="var(--carbon-bright, #162e39)"
                   stroke-linecap="round"
                   stroke-width="11"
                 />
-                <line stroke="#fff" stroke-linecap="round" stroke-width="6" />
+                <line
+                  stroke="var(--carbon-surface, #fff)"
+                  stroke-linecap="round"
+                  stroke-width="6"
+                />
               </g>
             </svg>
             <input

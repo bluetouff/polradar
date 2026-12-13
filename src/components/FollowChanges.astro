@@ -156,15 +156,15 @@ const { days, complete } = followJournal(dataset);
     cursor: pointer;
   }
   .since-header label:has(:checked) {
-    border-color: #196371;
-    background: #e6f1f2;
-    color: #124657;
+    border-color: var(--carbon-edge, #196371);
+    background: var(--carbon-raised, #e6f1f2);
+    color: var(--carbon-bright, #124657);
   }
   .since-header input {
     width: 1rem;
     height: 1rem;
     flex: none;
-    accent-color: #196371;
+    accent-color: var(--carbon-signal, #196371);
   }
   #since-actions {
     display: flex;
@@ -194,7 +194,11 @@ const { days, complete } = followJournal(dataset);
   .change-card {
     border: 1px solid var(--line);
     border-radius: 0.65rem;
-    background: linear-gradient(135deg, #fff, #f2f7f8);
+    background: linear-gradient(
+      135deg,
+      var(--carbon-surface, #fff),
+      var(--carbon-surface, #f2f7f8)
+    );
     padding: clamp(0.8rem, 2vw, 1.2rem);
     overflow-wrap: anywhere;
     min-width: 0;
@@ -208,7 +212,7 @@ const { days, complete } = followJournal(dataset);
     flex-wrap: wrap;
   }
   .since-kind {
-    color: #185f6e;
+    color: var(--carbon-silver, #185f6e);
     font-weight: 600;
   }
   .change-author {
@@ -234,21 +238,21 @@ const { days, complete } = followJournal(dataset);
   }
   .change-side {
     padding: 0.6rem 0.7rem;
-    border-inline-start: 3px solid #97a9b1;
-    background: #ecf1f3;
+    border-inline-start: 3px solid var(--carbon-edge, #97a9b1);
+    background: var(--carbon-raised, #ecf1f3);
     min-width: 0;
   }
   .change-after {
-    background: #e5f2f2;
-    border-color: #247581;
+    background: var(--carbon-raised, #e5f2f2);
+    border-color: var(--carbon-edge, #247581);
   }
   .change-side h4 {
     margin: 0 0 0.45rem;
     font-weight: 650;
-    color: #3f5965;
+    color: var(--carbon-silver, #3f5965);
   }
   .change-after h4 {
-    color: #125963;
+    color: var(--carbon-bright, #125963);
   }
   .change-side dl {
     margin: 0;

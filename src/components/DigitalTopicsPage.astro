@@ -620,7 +620,11 @@ const expressionCandidates = isExpression
     padding: 0.8rem 0.95rem;
     border: 1px solid var(--line);
     border-radius: var(--surface-radius);
-    background: linear-gradient(135deg, var(--sheet), #e4efed);
+    background: linear-gradient(
+      135deg,
+      var(--sheet),
+      var(--carbon-raised, #e4efed)
+    );
     color: var(--ink);
     text-decoration: none;
     font-weight: 650;

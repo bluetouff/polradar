@@ -84,7 +84,13 @@ function plot(value, max = 100, signed = false) {
     (Math.abs(value ?? 0) / max) * (100 - origin),
   );
   chart.append(
-    svg('rect', { x: '0', y: '3', width: '100', height: '6', fill: '#e5eded' }),
+    svg('rect', {
+      x: '0',
+      y: '3',
+      width: '100',
+      height: '6',
+      fill: 'var(--carbon-rule, #e5eded)',
+    }),
   );
   if (value != null)
     chart.append(
@@ -93,12 +99,19 @@ function plot(value, max = 100, signed = false) {
         y: '2',
         width: String(width),
         height: '8',
-        fill: value < 0 ? '#784d82' : '#20756c',
+        fill:
+          value < 0
+            ? 'var(--carbon-signal, #784d82)'
+            : 'var(--carbon-silver, #20756c)',
       }),
     );
   if (signed)
     chart.append(
-      svg('path', { d: 'M50 0V12', stroke: '#324d56', 'stroke-width': '1' }),
+      svg('path', {
+        d: 'M50 0V12',
+        stroke: 'var(--carbon-edge, #324d56)',
+        'stroke-width': '1',
+      }),
     );
   return chart;
 }

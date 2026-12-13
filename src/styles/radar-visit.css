@@ -45,7 +45,7 @@
 }
 #bilan-radar button[type='submit'] {
   background: var(--radar-a);
-  color: white;
+  color: var(--carbon-inverse, white);
   padding-inline: 1rem;
   border-radius: 0.3rem;
   text-decoration: none;
@@ -91,7 +91,7 @@
   font-weight: 600;
 }
 #bilan-radar :is(a, button, summary, input):focus-visible {
-  outline: 2px solid #91411e;
+  outline: 2px solid var(--carbon-signal, #91411e);
   outline-offset: 2px;
 }
 #bilan-radar details {
@@ -164,7 +164,7 @@
 }
 #bilan-radar #rv-search {
   box-sizing: border-box;
-  border: 1px solid #728e91;
+  border: 1px solid var(--carbon-edge, #728e91);
   border-radius: 0.3rem;
   padding: 0.55rem 0.65rem;
   width: 100%;

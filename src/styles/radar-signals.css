@@ -35,7 +35,7 @@
 .rs-replay {
   border-left: 3px solid var(--rb-green);
   padding: 0.6rem 1rem;
-  background: #f1f7f5;
+  background: var(--carbon-raised, #f1f7f5);
 }
 .rs-replay h3 {
   margin: 0;
@@ -81,9 +81,9 @@
   padding: 0.52rem 0.7rem;
   max-width: 100%;
   min-width: 0;
-  border: 1px solid #88999b;
+  border: 1px solid var(--carbon-edge, #88999b);
   border-radius: 0.22rem;
-  background: #fff;
+  background: var(--carbon-surface, #fff);
   cursor: pointer;
   min-height: 2.55rem;
 }
@@ -105,7 +105,7 @@
 }
 .rs-map :is(th, td) {
   border: 0;
-  background: #fff;
+  background: var(--carbon-surface, #fff);
   line-height: 1.26;
   text-align: center;
   padding: 0;
@@ -134,7 +134,7 @@
   min-width: 8.6rem;
   z-index: 1;
   text-align: left;
-  background: #fff;
+  background: var(--carbon-surface, #fff);
 }
 .rs-map thead th:first-child {
   z-index: 3;
@@ -155,7 +155,7 @@
   padding: 0.2rem;
 }
 .rs-map button[aria-pressed='true'] {
-  box-shadow: inset 0 0 0 3px #953c15;
+  box-shadow: inset 0 0 0 3px var(--carbon-shadow, #953c15);
 }
 .rs-map button:focus-visible {
   outline-offset: -3px;
@@ -225,8 +225,8 @@
   max-width: 51rem;
 }
 #rs-alert {
-  background: #fff1df;
-  color: #7b401b;
+  background: var(--carbon-raised, #fff1df);
+  color: var(--carbon-signal, #7b401b);
   padding: 0.75rem;
 }
 @media (max-width: 38rem) {

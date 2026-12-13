@@ -164,14 +164,18 @@ const sample = payrolls[0];
 <style>
   .pay-calc {
     padding: clamp(1rem, 3vw, 2rem);
-    background: linear-gradient(120deg, #eff6f6, #dcecee);
-    border: 1px solid #91aeb5;
+    background: linear-gradient(
+      120deg,
+      var(--carbon-raised, #eff6f6),
+      var(--carbon-raised, #dcecee)
+    );
+    border: 1px solid var(--carbon-edge, #91aeb5);
     border-radius: 0.9rem;
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: clamp(1rem, 2.8vw, 2rem);
     margin-block: 1.1rem;
-    color: #193847;
+    color: var(--carbon-bright, #193847);
   }
   .pay-calc :is(h2, h3) {
     margin: 0 0 0.5rem;
@@ -191,7 +195,7 @@ const sample = payrolls[0];
     margin-top: 0.35rem;
   }
   .pay-calc input {
-    border: 1px solid #71959d;
+    border: 1px solid var(--carbon-edge, #71959d);
     border-radius: 0.35rem;
     padding: 0.6rem;
     max-width: 100%;
@@ -200,7 +204,7 @@ const sample = payrolls[0];
   }
   .pay-calc details {
     grid-column: 1/-1;
-    border-block-start: 1px solid #a7bfc2;
+    border-block-start: 1px solid var(--carbon-rule, #a7bfc2);
     padding-top: 0.8rem;
   }
   .pay-calc summary {
@@ -213,13 +217,13 @@ const sample = payrolls[0];
     gap: 0.5rem;
   }
   .pay-values > div {
-    border-block-start: 1px solid #a7bfc2;
+    border-block-start: 1px solid var(--carbon-rule, #a7bfc2);
     padding: 0.6rem 0;
     min-width: 0;
   }
   .pay-values > div:first-child {
-    background: #153f4b;
-    color: #fff;
+    background: var(--carbon-raised, #153f4b);
+    color: var(--carbon-bright, #fff);
     padding: 0.85rem;
     border-radius: 0.45rem;
     grid-column: 1/-1;

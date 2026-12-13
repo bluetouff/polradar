@@ -59,7 +59,7 @@
     position: relative;
     gap: 12px;
     align-items: center;
-    background: #fff9;
+    background: var(--carbon-surface, #fff9);
     border: 1px solid var(--line);
     padding: 14px;
     border-radius: 12px;
@@ -70,9 +70,9 @@
   }
   .evidence-picker a[aria-current] {
     background: var(--ink);
-    color: #fff;
+    color: var(--carbon-inverse, #fff);
     border-color: var(--ink);
-    box-shadow: 0 6px 16px #17374615;
+    box-shadow: 0 6px 16px var(--carbon-shadow, #17374615);
   }
   .picker-portrait {
     width: 44px;
@@ -98,13 +98,13 @@
     color: var(--muted);
   }
   .evidence-picker a[aria-current] em {
-    color: #c9d9de;
+    color: var(--carbon-silver, #c9d9de);
   }
   .picker-number {
     align-self: start;
     margin-left: auto;
     font: 11px var(--mono);
-    color: #c88d78;
+    color: var(--carbon-signal, #c88d78);
   }
   .evidence-stage {
     min-width: 0;
@@ -112,7 +112,7 @@
     border: 1px solid var(--line);
     border-radius: 18px;
     overflow: hidden;
-    box-shadow: 0 12px 38px #17374607;
+    box-shadow: 0 12px 38px var(--carbon-shadow, #17374607);
   }
   .evolution-dossier,
   .financing-dossier {
@@ -139,9 +139,9 @@
     place-items: center;
     width: 48px;
     height: 48px;
-    border: 1px solid #cee0dc;
-    background: #e8f2ed;
-    color: #246557;
+    border: 1px solid var(--carbon-rule, #cee0dc);
+    background: var(--carbon-raised, #e8f2ed);
+    color: var(--carbon-silver, #246557);
     border-radius: 12px;
     flex-shrink: 0;
   }
@@ -151,9 +151,9 @@
   }
   .evolution-badge {
     display: inline-block;
-    background: #eef3ed;
-    border: 1px solid #d4e2d2;
-    color: #345c4e;
+    background: var(--carbon-raised, #eef3ed);
+    border: 1px solid var(--carbon-rule, #d4e2d2);
+    color: var(--carbon-silver, #345c4e);
     border-radius: 5px;
     padding: 5px 9px;
     font-size: 11px;
@@ -161,9 +161,9 @@
   }
   .badge-perimetre,
   .badge-conditions {
-    background: #faf0de;
-    border-color: #ead8b7;
-    color: #7a5527;
+    background: var(--carbon-raised, #faf0de);
+    border-color: var(--carbon-rule, #ead8b7);
+    color: var(--carbon-signal, #7a5527);
   }
   .proposal-timeline {
     list-style: none;
@@ -193,9 +193,9 @@
     place-items: center;
     width: 30px;
     height: 30px;
-    background: #fff;
+    background: var(--carbon-surface, #fff);
     color: var(--muted);
-    border: 1px solid #b5c2c4;
+    border: 1px solid var(--carbon-rule, #b5c2c4);
     border-radius: 50%;
     font: 11px var(--mono);
   }
@@ -206,14 +206,14 @@
     left: 0;
     right: 0;
     height: 2px;
-    background: #d9e3e1;
+    background: var(--carbon-raised, #d9e3e1);
   }
   .proposal-timeline li:last-child a::before {
     display: none;
   }
   .is-compared .timeline-point {
     background: var(--ink);
-    color: white;
+    color: var(--carbon-inverse, white);
     border-color: var(--ink);
   }
   .proposal-timeline strong {
@@ -269,8 +269,8 @@
   }
   .proposal-state {
     min-width: 0;
-    background: #f6f8f4;
-    border: 1px solid #dce3d9;
+    background: var(--carbon-surface, #f6f8f4);
+    border: 1px solid var(--carbon-rule, #dce3d9);
     border-radius: 12px;
     padding: 20px;
   }
@@ -320,7 +320,7 @@
     gap: 8px;
     padding: 12px 0;
     font-size: 12px;
-    color: #77552f;
+    color: var(--carbon-signal, #77552f);
   }
   .reported-note .icon {
     flex-shrink: 0;
@@ -328,7 +328,7 @@
     height: 16px;
   }
   .proposal-source {
-    border-top: 1px solid #cbd8cf;
+    border-top: 1px solid var(--carbon-rule, #cbd8cf);
     font-size: 12px;
   }
   .proposal-source > summary {
@@ -428,37 +428,37 @@
     overflow: visible;
   }
   .flow-root {
-    fill: #173746;
+    fill: var(--carbon-bright, #173746);
   }
   .flow-root-kicker {
-    fill: #c3d9d7;
+    fill: var(--carbon-rule, #c3d9d7);
     font: 11px var(--mono);
     letter-spacing: 0.04em;
   }
   .flow-total {
-    fill: #fff;
+    fill: var(--carbon-surface, #fff);
     font: 750 36px var(--sans);
     letter-spacing: -0.04em;
   }
   .flow-root-label {
-    fill: #f6f3eb;
+    fill: var(--carbon-raised, #f6f3eb);
     font: 14px var(--sans);
   }
   .flow-color-0 {
-    --flow-color: #397d76;
-    --flow-light: #edf5f1;
+    --flow-color: var(--carbon-silver, #397d76);
+    --flow-light: var(--carbon-raised, #edf5f1);
   }
   .flow-color-1 {
-    --flow-color: #b95a3f;
-    --flow-light: #fcf2eb;
+    --flow-color: var(--carbon-signal, #b95a3f);
+    --flow-light: var(--carbon-raised, #fcf2eb);
   }
   .flow-color-2 {
-    --flow-color: #6473a0;
-    --flow-light: #f0f2fa;
+    --flow-color: var(--carbon-muted, #6473a0);
+    --flow-light: var(--carbon-raised, #f0f2fa);
   }
   .flow-color-3 {
-    --flow-color: #a17b3b;
-    --flow-light: #fbf6e9;
+    --flow-color: var(--carbon-signal, #a17b3b);
+    --flow-light: var(--carbon-surface, #fbf6e9);
   }
   .flow-band {
     fill: var(--flow-color);
@@ -471,7 +471,7 @@
   }
   .flow-unquantified {
     fill: none;
-    stroke: #aa7a3a;
+    stroke: var(--carbon-signal, #aa7a3a);
     stroke-width: 3;
     stroke-dasharray: 7 7;
   }
@@ -511,7 +511,7 @@
     gap: 10px;
     align-items: start;
     padding: 16px;
-    background: #f5f6ef;
+    background: var(--carbon-raised, #f5f6ef);
     border-radius: 8px;
     font-size: 13px;
     margin-top: 12px;
@@ -542,11 +542,11 @@
   .flow-legend i {
     width: 22px;
     height: 5px;
-    background: #4c8d80;
+    background: var(--carbon-silver, #4c8d80);
   }
   .flow-legend .dashed {
     background: none;
-    border-top: 2px dashed #a17b3b;
+    border-top: 2px dashed var(--carbon-signal, #a17b3b);
     height: 0;
   }
   .flow-mobile {
@@ -555,8 +555,8 @@
   .flow-mobile-total {
     display: grid;
     gap: 8px;
-    background: var(--ink);
-    color: white;
+    background: var(--carbon-surface, var(--ink));
+    color: var(--carbon-bright, white);
     padding: 20px;
     border-radius: 12px;
   }
@@ -569,7 +569,7 @@
   }
   .flow-mobile-total small {
     font-size: 11px;
-    color: #ccdbdb;
+    color: var(--carbon-silver, #ccdbdb);
   }
   .flow-mobile-direction {
     display: flex;
@@ -583,13 +583,13 @@
     padding: 0 0 0 14px;
     margin-left: 8px;
     list-style: none;
-    border-left: 2px solid #b6ccc6;
+    border-left: 2px solid var(--carbon-rule, #b6ccc6);
   }
   .flow-mobile li {
     position: relative;
     margin-bottom: 10px;
     background: var(--flow-light);
-    border: 1px solid #d7dfd9;
+    border: 1px solid var(--carbon-rule, #d7dfd9);
     border-radius: 8px;
   }
   .flow-mobile li::before {
@@ -599,7 +599,7 @@
     top: 22px;
     width: 16px;
     height: 2px;
-    background: #b6ccc6;
+    background: var(--carbon-rule, #b6ccc6);
   }
   .flow-mobile a {
     display: grid;
@@ -620,7 +620,7 @@
     fill: var(--flow-color);
   }
   .flow-track {
-    fill: #dfe7e2;
+    fill: var(--carbon-raised, #dfe7e2);
   }
   .flow-mobile-unknown {
     border-style: dashed !important;
@@ -823,15 +823,15 @@
     padding: clamp(0.85rem, 2.2vw, 1.8rem);
   }
   .evolution-dossier .proposal-timeline {
-    --rail: #8caab6;
+    --rail: var(--carbon-edge, #8caab6);
     display: grid;
     grid-auto-flow: column;
     grid-auto-columns: minmax(0, 1fr);
     padding: clamp(0.95rem, 2vw, 1.6rem);
     margin: 1rem 0 0;
-    border: 1px solid #436273;
+    border: 1px solid var(--carbon-edge, #436273);
     border-radius: var(--card-radius);
-    color: #f0f6f8;
+    color: var(--carbon-bright, #f0f6f8);
     background: var(--night-gradient);
   }
   .proposal-timeline a {
@@ -882,16 +882,16 @@
     width: 0.88rem;
     height: 0.88rem;
     margin-left: 0.16rem;
-    background: #274350;
-    border: 2px solid #abc1ca;
+    background: var(--carbon-bright, #274350);
+    border: 2px solid var(--carbon-rule, #abc1ca);
     border-radius: 50%;
   }
   .proposal-timeline .is-compared .timeline-point {
-    background: #c4e6ec;
-    border-color: #c4e6ec;
+    background: var(--carbon-rule, #c4e6ec);
+    border-color: var(--carbon-rule, #c4e6ec);
     box-shadow:
-      0 0 0 3px #27434f,
-      0 0 0 4px #88aab6;
+      0 0 0 3px var(--carbon-shadow, #27434f),
+      0 0 0 4px var(--carbon-shadow, #88aab6);
   }
   .timeline-meta {
     display: flex;
@@ -901,7 +901,7 @@
   }
   .proposal-timeline .timeline-date {
     font: 520 0.82rem/1.4 var(--sans);
-    color: #d6e8ee;
+    color: var(--carbon-silver, #d6e8ee);
     font-variant-numeric: tabular-nums;
   }
   .selection-role {
@@ -914,9 +914,9 @@
     font: 550 0.71rem/1.35 var(--sans);
   }
   .timeline-meta .selection-role {
-    background: #294957;
-    color: #e3f1f3;
-    border: 1px solid #648493;
+    background: var(--carbon-raised, #294957);
+    color: var(--carbon-bright, #e3f1f3);
+    border: 1px solid var(--carbon-edge, #648493);
   }
   .proposal-timeline strong {
     font: 570 clamp(1.08rem, 1.7vw, 1.5rem)/1.18 var(--sans);
@@ -925,12 +925,12 @@
   }
   .proposal-timeline small {
     font-size: 0.8rem;
-    color: #c3d5dd;
+    color: var(--carbon-silver, #c3d5dd);
     line-height: 1.4;
   }
   .evolution-compare-controls select {
-    background-color: #f7fafb;
-    border-color: #9db4bf;
+    background-color: var(--carbon-surface, #f7fafb);
+    border-color: var(--carbon-edge, #9db4bf);
     border-radius: 0.4rem;
     min-height: 2.75rem;
     padding-inline-end: 2.7rem;
@@ -938,13 +938,17 @@
   .comparison-reading {
     margin: 1rem 0;
     padding: 0.85rem 1rem;
-    border: 1px solid #a8bfc6;
-    border-inline-start: 3px solid #517f8d;
+    border: 1px solid var(--carbon-rule, #a8bfc6);
+    border-inline-start: 3px solid var(--carbon-edge, #517f8d);
     border-radius: 0.4rem;
-    background: linear-gradient(105deg, #ddebed, #eef4f5);
+    background: linear-gradient(
+      105deg,
+      var(--carbon-raised, #ddebed),
+      var(--carbon-raised, #eef4f5)
+    );
   }
   .comparison-reading > span {
-    color: #235366;
+    color: var(--carbon-bright, #235366);
     font-size: 1.08rem;
   }
   .comparison-reading p {
@@ -969,8 +973,8 @@
   .proposal-state header > .selection-role {
     order: 1;
     grid-area: 1 / 2 / span 2;
-    background: #dbe8ed;
-    color: #285464;
+    background: var(--carbon-raised, #dbe8ed);
+    color: var(--carbon-silver, #285464);
   }
   .proposal-state header time {
     grid-column: 1;

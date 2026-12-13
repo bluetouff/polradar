@@ -46,10 +46,14 @@ const source =
 <style>
   .pay {
     padding: clamp(1rem, 2.5vw, 2rem);
-    border: 1px solid #8ca8b3;
+    border: 1px solid var(--carbon-edge, #8ca8b3);
     border-radius: 1rem;
-    background: linear-gradient(118deg, #f7fcfc, #e2eff2);
-    color: #193644;
+    background: linear-gradient(
+      118deg,
+      var(--carbon-surface, #f7fcfc),
+      var(--carbon-raised, #e2eff2)
+    );
+    color: var(--carbon-bright, #193644);
     margin-block: 1.25rem;
   }
   .pay header p,
@@ -66,7 +70,7 @@ const source =
     margin: 1.3rem 0;
   }
   .pay li {
-    border-inline-start: 3px solid #217382;
+    border-inline-start: 3px solid var(--carbon-edge, #217382);
     padding: 0.4rem 1rem;
   }
   .pay li b,
@@ -75,7 +79,7 @@ const source =
   }
   .pay b {
     font-size: clamp(1.6rem, 3vw, 2.2rem);
-    color: #15586b;
+    color: var(--carbon-bright, #15586b);
   }
   .pay li p {
     margin-block: 0.3rem;

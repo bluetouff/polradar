@@ -305,7 +305,7 @@ const categories: Record<CampaignBrief['event']['category'], string> = en
     position: absolute;
     inset: 0 auto 0 0;
     width: 3px;
-    background: #10b6df;
+    background: var(--carbon-signal, #10b6df);
     content: '';
     transform: scaleY(0);
   }
@@ -324,7 +324,7 @@ const categories: Record<CampaignBrief['event']['category'], string> = en
     letter-spacing: 0.105em;
   }
   .is-current .home-brief-meta {
-    color: #983d36;
+    color: var(--carbon-signal, #983d36);
   }
   .home-brief h3 {
     margin: 0;
@@ -357,7 +357,7 @@ const categories: Record<CampaignBrief['event']['category'], string> = en
   }
   @media (hover: hover) {
     .home-brief:has(h3 :is(a, button):hover) {
-      background: #f3f9fa;
+      background: var(--carbon-surface, #f3f9fa);
     }
   }
   @media (prefers-reduced-motion: no-preference) {

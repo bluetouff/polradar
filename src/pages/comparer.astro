@@ -429,10 +429,10 @@ const readingsByTheme = new Map(
     width: 2.3rem;
     height: 2.3rem;
     flex: none;
-    border: 1px solid #a3c5c0;
+    border: 1px solid var(--carbon-rule, #a3c5c0);
     border-radius: 0.45rem 0.18rem 0.45rem 0.45rem;
     background: var(--sheet);
-    color: #205457;
+    color: var(--carbon-bright, #205457);
   }
   .compare-panel-icon :global(.icon) {
     width: 1.16rem;
@@ -490,13 +490,13 @@ const readingsByTheme = new Map(
     gap: 0.4rem;
     min-width: 0;
     padding: 0.75rem;
-    border: 1px solid #b6cac9;
+    border: 1px solid var(--carbon-rule, #b6cac9);
     border-radius: var(--surface-radius);
     background: var(--light);
   }
   .compare-person:focus-within {
-    border-color: #397a7c;
-    box-shadow: inset 0.16rem 0 #397a7c;
+    border-color: var(--carbon-edge, #397a7c);
+    box-shadow: inset 0.16rem 0 var(--carbon-shadow, #397a7c);
   }
   .compare-person-label {
     display: flex;
@@ -574,7 +574,7 @@ const readingsByTheme = new Map(
   .compare-controls input {
     inline-size: 1rem;
     block-size: 1rem;
-    accent-color: #276569;
+    accent-color: var(--carbon-signal, #276569);
   }
   .compare-controls .primary {
     display: inline-flex;
@@ -583,11 +583,11 @@ const readingsByTheme = new Map(
     min-height: var(--target-size);
     margin-inline-start: auto;
     background: var(--ink);
-    color: #fff;
+    color: var(--carbon-inverse, #fff);
     border-color: var(--ink);
   }
   .compare-controls .primary:hover {
-    background: #16333e;
+    background: var(--carbon-raised, #16333e);
   }
   #comparison-feedback {
     margin: 0.65rem 0 1.15rem;
@@ -600,8 +600,8 @@ const readingsByTheme = new Map(
     align-items: center;
     margin: 1.1rem 0;
     padding: clamp(0.95rem, 2.2vw, 1.55rem);
-    border: 1px solid #b1c7ca;
-    border-inline-start: 3px solid #427c80;
+    border: 1px solid var(--carbon-rule, #b1c7ca);
+    border-inline-start: 3px solid var(--carbon-edge, #427c80);
     border-radius: 0.3rem 0.7rem 0.7rem 0.3rem;
     background: var(--light);
   }
@@ -638,7 +638,7 @@ const readingsByTheme = new Map(
     list-style: none;
   }
   #comparison-positions :global(li) {
-    border-inline-start: 3px solid #487b7d;
+    border-inline-start: 3px solid var(--carbon-edge, #487b7d);
     padding: 0.45rem 0.7rem;
     border-radius: 0.38rem;
     background: var(--sheet);
@@ -662,7 +662,7 @@ const readingsByTheme = new Map(
     border: 1px solid var(--line);
     border-radius: 0.9rem;
     background: var(--sheet);
-    box-shadow: 0 2px 8px #16343d0e;
+    box-shadow: 0 2px 8px var(--carbon-shadow, #16343d0e);
     overflow-wrap: anywhere;
     scroll-margin-top: 1rem;
   }
@@ -678,7 +678,7 @@ const readingsByTheme = new Map(
     padding: 0.95rem 1rem;
     min-height: auto;
     border-radius: 0.86rem 0.86rem 0 0;
-    border-top: 1px solid #427c80;
+    border-top: 1px solid var(--carbon-edge, #427c80);
     border-bottom: 1px solid var(--line);
     background: var(--light);
   }
@@ -732,7 +732,7 @@ const readingsByTheme = new Map(
     align-items: center;
     min-height: var(--target-size);
     padding: 0.35rem 0.65rem;
-    border: 1px solid #adc5c7;
+    border: 1px solid var(--carbon-rule, #adc5c7);
     border-radius: 0.5rem;
     background: var(--light);
     text-underline-offset: 0.17em;
@@ -763,7 +763,7 @@ const readingsByTheme = new Map(
   }
   .retirement-entry:hover,
   .retirement-entry:focus-visible {
-    border-color: #50878a;
+    border-color: var(--carbon-edge, #50878a);
   }
   .retirement-entry:hover strong,
   .retirement-entry:focus-visible strong {

@@ -1,9 +1,9 @@
 .digital-compare-entry {
   margin: 1rem 0;
   padding: 0.8rem 0.9rem;
-  background: #e5ede8;
-  border: 1px solid #b9c8c0;
-  border-inline-start: 4px solid #28677b;
+  background: var(--carbon-raised, #e5ede8);
+  border: 1px solid var(--carbon-rule, #b9c8c0);
+  border-inline-start: 4px solid var(--carbon-edge, #28677b);
   border-radius: 5px;
 }
 .digital-compare-entry h2 {
@@ -23,8 +23,8 @@
   align-items: center;
   gap: 0.38rem;
   padding: 0.36rem 0.57rem;
-  background: #fffdf8;
-  border: 1px solid #b9c8c0;
+  background: var(--carbon-surface, #fffdf8);
+  border: 1px solid var(--carbon-rule, #b9c8c0);
   border-radius: 4px;
   text-decoration: none;
   font-weight: 650;
@@ -39,7 +39,7 @@
 }
 .digital-axis-tabs a[aria-current] {
   background: var(--ink);
-  color: #fffdf8;
+  color: var(--carbon-inverse, #fffdf8);
   border-color: var(--ink);
 }
 .digital-compare-entry a .icon,
@@ -93,30 +93,30 @@
   display: none;
 }
 .digital-decision-board {
-  --decision: #205d79;
-  --decision-tint: #e4ede9;
+  --decision: var(--carbon-bright, #205d79);
+  --decision-tint: var(--carbon-raised, #e4ede9);
   display: grid;
   gap: 0.75rem;
-  background: #1a3944;
+  background: var(--carbon-raised, #1a3944);
   padding: clamp(0.65rem, 2vw, 1.1rem);
   border-radius: 9px;
 }
 .digital-decision-board[data-axis='chiffrement'] {
-  --decision: #674c73;
-  --decision-tint: #eae5ee;
+  --decision: var(--carbon-rose, #674c73);
+  --decision-tint: var(--carbon-raised, #eae5ee);
 }
 .digital-decision-board[data-axis='souverainete'] {
-  --decision: #4d6744;
-  --decision-tint: #e6ede1;
+  --decision: var(--carbon-silver, #4d6744);
+  --decision-tint: var(--carbon-raised, #e6ede1);
 }
 .digital-decision-row h2 {
   margin: 0 0 0.45rem 0.12rem;
   font-size: 1rem;
-  color: #f8f6ee;
+  color: var(--carbon-bright, #f8f6ee);
   text-wrap: unset;
 }
 .digital-decision-row + .digital-decision-row {
-  border-top: 1px solid #49656b;
+  border-top: 1px solid var(--carbon-edge, #49656b);
   padding-top: 0.73rem;
 }
 .digital-decision-cells,
@@ -132,8 +132,8 @@
   padding: 0.8rem;
   min-width: 0;
   overflow-wrap: anywhere;
-  background: #fffdf8;
-  border-top: 3px solid #a9c2be;
+  background: var(--carbon-surface, #fffdf8);
+  border-top: 3px solid var(--carbon-rule, #a9c2be);
   border-radius: 5px;
 }
 .digital-decision-byline {
@@ -188,8 +188,8 @@
   flex-basis: 100%;
 }
 .digital-undocumented {
-  background: #edf0e9;
-  border-color: #8aa3a6;
+  background: var(--carbon-raised, #edf0e9);
+  border-color: var(--carbon-edge, #8aa3a6);
 }
 .digital-undocumented p {
   color: var(--muted);
@@ -197,8 +197,8 @@
 .encryption-parliament {
   margin-block: 1.3rem;
   padding: clamp(0.68rem, 2vw, 1.15rem);
-  border: 1px solid #bac7bd;
-  background: #e9eeea;
+  border: 1px solid var(--carbon-rule, #bac7bd);
+  background: var(--carbon-raised, #e9eeea);
   border-radius: 8px;
 }
 .encryption-parliament header time {
@@ -214,7 +214,7 @@
 }
 .encryption-ballot {
   padding: 0.7rem 0.74rem;
-  background: #fffdf8;
+  background: var(--carbon-surface, #fffdf8);
   border-radius: 5px;
   margin-block: 0.78rem;
 }
@@ -229,15 +229,15 @@
   border-radius: 3px;
 }
 .encryption-vote-for {
-  --vote-fill: #276679;
+  --vote-fill: var(--carbon-muted, #276679);
   fill: var(--vote-fill);
 }
 .encryption-vote-against {
-  --vote-fill: #744d75;
+  --vote-fill: var(--carbon-rose, #744d75);
   fill: var(--vote-fill);
 }
 .encryption-vote-abstained {
-  --vote-fill: #b58d4e;
+  --vote-fill: var(--carbon-edge, #b58d4e);
   fill: var(--vote-fill);
 }
 .encryption-ballot ul {
@@ -269,7 +269,7 @@
 }
 .encryption-statements article {
   min-width: 0;
-  background: #fffdf8;
+  background: var(--carbon-surface, #fffdf8);
   border-radius: 4px;
   padding: 0.7rem;
 }

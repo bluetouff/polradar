@@ -185,19 +185,27 @@ const labels: Record<string, string> = {
     position: relative;
     isolation: isolate;
     overflow: hidden;
-    background: linear-gradient(120deg, #142c3a, #1f4854);
-    color: #f3fbfc;
+    background: linear-gradient(
+      120deg,
+      var(--carbon-raised, #142c3a),
+      var(--carbon-raised, #1f4854)
+    );
+    color: var(--carbon-bright, #f3fbfc);
     padding: clamp(1.15rem, 2.3vw, 2rem);
     border-radius: 0.85rem;
-    border: 1px solid #3f6770;
+    border: 1px solid var(--carbon-edge, #3f6770);
     display: grid;
     align-content: start;
   }
   .uses section:nth-child(2) {
-    background: linear-gradient(120deg, #182f41, #304d61);
+    background: linear-gradient(
+      120deg,
+      var(--carbon-raised, #182f41),
+      var(--carbon-selected, #304d61)
+    );
   }
   .uses section > ::global(.icon) {
-    color: #acdce0;
+    color: var(--carbon-silver, #acdce0);
     width: 2rem;
     height: 2rem;
   }
@@ -209,7 +217,7 @@ const labels: Record<string, string> = {
     pointer-events: none;
     background: radial-gradient(
       ellipse at 105% 1%,
-      #a5e1dc28 0,
+      var(--carbon-wash, #a5e1dc28) 0,
       transparent 55%
     );
   }
@@ -221,7 +229,7 @@ const labels: Record<string, string> = {
   }
   .uses h2 {
     margin: 0.8rem 0 0.4rem;
-    color: #fff;
+    color: var(--carbon-bright, #fff);
   }
   .uses p,
   .sources p {
@@ -231,13 +239,13 @@ const labels: Record<string, string> = {
   }
   .uses .credit {
     padding-left: 0.8rem;
-    border-left: 2px solid #8abdc2;
+    border-left: 2px solid var(--carbon-edge, #8abdc2);
     margin: 0.8rem 0;
-    color: #c5dfe2;
+    color: var(--carbon-silver, #c5dfe2);
     font-size: 0.91rem;
   }
   .uses a {
-    color: #dcf9fd;
+    color: var(--carbon-bright, #dcf9fd);
     font-weight: 640;
     display: inline-flex;
     align-items: center;

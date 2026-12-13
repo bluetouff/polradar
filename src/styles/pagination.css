@@ -50,11 +50,11 @@
 }
 .pager-links a:is(:hover, :focus-visible) {
   background: var(--light);
-  color: #163d50;
+  color: var(--carbon-bright, #163d50);
 }
 .pager-links .pager-current {
   background: var(--ink);
-  color: #fff;
+  color: var(--carbon-inverse, #fff);
 }
 .pager-links :is(.pager-next, .pager-prev) {
   font-size: 1.44rem;
@@ -141,11 +141,11 @@
   gap: 0.32rem;
   padding-inline: 0.58rem;
   border: 1px solid var(--line);
-  background: #f0f5f2;
+  background: var(--carbon-raised, #f0f5f2);
 }
 .editorial-results .pager-links > span:is(.pager-prev, .pager-next) {
   background: transparent;
-  color: #536873;
+  color: var(--carbon-muted, #536873);
 }
 .editorial-results .pager-links > .pager-prev {
   justify-self: start;
@@ -157,12 +157,12 @@
   min-width: 0.77rem;
 }
 .editorial-results .pager-links :is(a, button):is(:hover, :focus-visible) {
-  background: #e2eeea;
-  color: #174e51;
+  background: var(--carbon-raised, #e2eeea);
+  color: var(--carbon-bright, #174e51);
 }
 .editorial-results .pager-numbers > .pager-current {
-  background: #21585b;
-  color: #fff;
+  background: var(--carbon-selected, #21585b);
+  color: var(--carbon-bright, #fff);
   font-weight: 650;
 }
 

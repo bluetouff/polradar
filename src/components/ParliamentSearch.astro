@@ -311,9 +311,13 @@ const total = number.format(searchIndex.actes.length);
   [data-act-form] {
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
     padding: clamp(1rem, 2.5vw, 1.6rem);
-    border: 1px solid #9db6bd;
+    border: 1px solid var(--carbon-edge, #9db6bd);
     border-radius: 0.8rem;
-    background: linear-gradient(115deg, #e0edee, #f7faf9);
+    background: linear-gradient(
+      115deg,
+      var(--carbon-raised, #e0edee),
+      var(--carbon-surface, #f7faf9)
+    );
   }
   .act-actions {
     display: flex;

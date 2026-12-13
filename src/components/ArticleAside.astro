@@ -70,7 +70,7 @@ const {
     border: 1px solid var(--line);
     border-radius: var(--surface-radius);
     background: var(--sheet, var(--white));
-    box-shadow: 0 0.45rem 1.1rem -0.85rem #192d3852;
+    box-shadow: 0 0.45rem 1.1rem -0.85rem var(--carbon-shadow, #192d3852);
   }
   .article-aside h2 {
     --corner-inset: 0.65rem;
@@ -78,14 +78,18 @@ const {
     padding: 0.85rem 2.5rem 0.85rem 1rem;
     border-start-start-radius: calc(var(--surface-radius) - 1px);
     border-start-end-radius: calc(var(--surface-radius) - 1px);
-    color: #edf4f2;
+    color: var(--carbon-bright, #edf4f2);
     background:
       repeating-radial-gradient(
         circle at 100% 0,
-        #addfd915 0 1px,
+        var(--carbon-wash, #addfd915) 0 1px,
         transparent 1px 0.7rem
       ),
-      linear-gradient(110deg, #192d38 45%, #29494f);
+      linear-gradient(
+        110deg,
+        var(--carbon-raised, #192d38) 45%,
+        var(--carbon-raised, #29494f)
+      );
     font: 400 1.25rem/1.25 var(--serif);
     text-wrap: wrap;
   }

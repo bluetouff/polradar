@@ -64,7 +64,11 @@ function drawSignal(signal, byId) {
         width: '52',
         height: String(height),
         rx: '2',
-        fill: ['#91b6bd', '#83e1c4', '#f2ca8b'][i],
+        fill: [
+          'var(--carbon-gray, #91b6bd)',
+          'var(--carbon-bright, #83e1c4)',
+          'var(--carbon-signal, #f2ca8b)',
+        ][i],
       }),
     );
     head.append(el('strong', score(wave.score)));
@@ -83,7 +87,7 @@ function drawSignal(signal, byId) {
       x2: '300',
       y1: '83',
       y2: '83',
-      stroke: '#c3ddd9',
+      stroke: 'var(--carbon-edge, #c3ddd9)',
       'vector-effect': 'non-scaling-stroke',
     }),
   );
