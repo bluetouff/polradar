@@ -1,0 +1,176 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { understanding as doc } from '../../../lib/radar/understanding';
+import { digest } from '../../../lib/radar/polls.mjs';
+import { formatDate } from '../../../lib/data';
+import { namesOf, deltaText } from '../../../lib/radar/reading.mjs';
+import '../../../styles/radar-reading.css';
+type Comparison = { mode: string; etat: string; preuves: string[] };
+type Movement = {
+  candidat: string;
+  etat: string;
+  preuves: string[];
+  ecart: number;
+};
+const pairs = doc.comparaisons.filter(
+  (c: Comparison) => c.mode === 'instituts',
+);
+const movements = doc.mouvements.filter(
+  (m: Movement) => m.etat === 'evolution',
+);
+const sample = movements.find((m: Movement) => m.ecart !== 0) ?? movements[0];
+const sources = new Map(
+  doc.preuves.map(
+    (p: { id: string; source: string; fin: string; institut: string }) =>
+      [p.id, p] as const,
+  ),
+);
+const names = namesOf(doc);
+const json = '/api/radar/comprendre.json';
+const title = 'Les écarts du premier tour';
+---
+
+<Base
+  title={title}
+  section="/radar/"
+  description="Distinguez une évolution dans le temps d’un changement de liste. Comparez les questionnaires et retrouvez les configurations réellement testées au premier tour."
+>
+  <div class="rd" id="rd" data-empreinte={digest(doc)}>
+    <header>
+      <div class="rd-top">
+        <a href="/radar/">← Le Radar</a>
+        <span>Au {formatDate(doc.asOf)}</span>
+      </div>
+      <h1>{title}</h1>
+      <p class="rd-period">
+        Terrains terminés du {formatDate(doc.debut)} au {formatDate(doc.asOf)} ·{' '}
+        <b>{doc.couverture.enquetes} enquêtes</b>
+      </p>
+    </header>
+    <nav aria-label="Lectures du premier tour" id="rd-nav">
+      <a href="#mouvements" data-vue="mouvements">
+        <span class="rd-wide">Mouvements</span>
+        <span class="rd-small">Écarts</span>
+      </a>
+      <a href="#comparaisons" data-vue="comparaisons">
+        Méthodes
+      </a>
+      <a href="#configurations" data-vue="configurations">
+        <span class="rd-wide">Configurations</span>
+        <span class="rd-small">Listes</span>
+      </a>
+    </nav>
+    <section id="rd-fallback">
+      <p class="rd-note">
+        Aperçu de l’édition. Le choix du lien n’est pas encore affiché.
+        <noscript>
+          {' '}
+          Activez JavaScript pour explorer les autres listes.
+        </noscript>
+      </p>
+      <h2 id="mouvements">Mouvements</h2>
+      <p>
+        {movements.length} variations chiffrées sur des séries comparables, y
+        compris les scores inchangés. La première mesure peut être antérieure à
+        la période.
+      </p>
+      {sample && (
+        <p>
+          <strong>
+            {names.get(sample.candidat)} · {deltaText(sample.ecart)}
+          </strong>{' '}
+          entre deux vagues du même institut.{' '}
+          {sample.preuves.map((id: string) => {
+            const s = sources.get(id)!;
+            return (
+              <a href={s.source}>
+                {s.institut} du {formatDate(s.fin)}{' '}
+              </a>
+            );
+          })}
+        </p>
+      )}
+      <h2 id="comparaisons">Méthodes de sondage</h2>
+      <p>
+        Rapprochements entre instituts à liste identique · {pairs.length}.
+        Comparaisons établies ·{' '}
+        {pairs.filter((c: Comparison) => c.etat === 'etablie').length}.
+      </p>
+      <h2 id="configurations">Configurations</h2>
+      <p>
+        {doc.couverture.observations} tests de premier tour pour{' '}
+        {doc.couverture.listes} listes distinctes.{' '}
+        <a href="/radar/enquetes/">Consulter les enquêtes</a>
+      </p>
+    </section>
+    <div id="rd-message" role="alert" hidden></div>
+    <section id="rd-live" hidden>
+      <div class="rd-controls">
+        <label>
+          Candidature<select id="rd-person"></select>
+        </label>
+        <label id="rd-family-label">
+          <span>Comparaison</span>
+          <select id="rd-family"></select>
+        </label>
+        <label hidden id="rd-pivot-label">
+          Avec ou sans<select id="rd-pivot"></select>
+        </label>
+      </div>
+      <h2
+        id="rd-status"
+        tabindex="-1"
+        aria-live="polite"
+        aria-atomic="true"
+      ></h2>
+      <div id="rd-context"></div>
+      <div id="rd-results"></div>
+      <button type="button" class="rd-more" id="rd-next" hidden>
+        Voir la suite
+      </button>
+    </section>
+    <footer>
+      <details>
+        <summary>Méthode et limites</summary>
+        <p>
+          Les listes de premier tour sont retenues selon leur fin de terrain et
+          leur date de publication. Les deux doivent être connues au{' '}
+          {formatDate(doc.asOf)}. La période couvre {doc.jours} jours de fins de
+          terrain.
+        </p>
+        <p>
+          Une évolution exige deux vagues successives documentées, du même
+          institut, à liste et périmètre comparables, sans chevauchement de
+          terrain. Seule la seconde vague doit se terminer dans la période. Un
+          changement de liste au sein d’une enquête décrit deux hypothèses
+          distinctes.
+        </p>
+        <p>
+          Entre instituts, le registre rapproche les listes identiques. Une
+          comparaison établie repose sur le périmètre exact ou sur une
+          équivalence relue. À défaut, la comparaison reste partielle ou
+          impossible à établir. Les scores ne sont jamais moyennés.
+        </p>
+        <p>
+          Une candidature absente n’est pas testée. Une égalité pour la dernière
+          place qualificative peut laisser l’issue indéterminée. Plusieurs
+          listes d’une même enquête peuvent concerner les mêmes répondants. Les
+          écarts ne prouvent ni causalité ni différence statistiquement
+          significative.
+        </p>
+        <p>
+          Registre · {doc.methodVersion} ·{' '}
+          <a href={json}>Données et sources en JSON</a>
+        </p>
+      </details>
+      <p>
+        <a href="/radar/signaux/">Journal des signaux</a> ·{' '}
+        <a href="/radar/analyses/#vue=alertes">Suivre un signal</a> ·{' '}
+        <a href="/radar/#methode">Méthode du Radar</a>
+      </p>
+    </footer>
+  </div>
+</Base>
+<script>
+  import '../../../scripts/radar-reading.mjs';
+</script>
