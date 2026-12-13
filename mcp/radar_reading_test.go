@@ -3,9 +3,12 @@ package main
 import (
 	"encoding/json"
 	"errors"
+	"os"
+	"path/filepath"
 	"slices"
 	"strings"
 	"testing"
+	"time"
 )
 
 func TestRadarAssertion(t *testing.T) {
@@ -109,9 +112,43 @@ func TestRadarReadingBoundaries(t *testing.T) {
 }
 
 func TestPublishedRadarReadings(t *testing.T) {
-	c, e := publishedStore(t).load()
+	data := publishedStore(t)
+	c, e := data.load()
 	if e != nil {
 		t.Fatal(e)
+	}
+	// The pinned pre-Radar edition is also exercised during rollback.
+	// Neither mode may answer from a different edition, even in short form.
+	if c.commit == answerLegacyCommit {
+		for _, file := range []string{"explorer.json", "comprendre.json"} {
+			if _, err := os.Lstat(filepath.Join(c.root, "api", "radar", file)); !errors.Is(err, os.ErrNotExist) {
+				t.Fatalf("contenu inattendu de l’archive historique : %s", file)
+			}
+		}
+		h := protocol(data, openUsage(t.TempDir(), time.Now()))
+		for _, args := range []map[string]any{
+			{"mode": "comprendre", "vue": "mouvements"},
+			{"mode": "comprendre", "vue": "comparaisons", "format": "dossier"},
+			{"mode": "affirmation", "candidat": "lepen", "frequence": "constat", "format": "court"},
+		} {
+			args["expectedRevision"] = c.commit
+			res := runTool(h, radarWatch, args)
+			var msg struct {
+				Result struct {
+					IsError           bool
+					StructuredContent json.RawMessage
+					Meta              map[string]toolFailureMetadata `json:"_meta"`
+				}
+			}
+			if res.Code != 200 || json.Unmarshal(res.Body.Bytes(), &msg) != nil || !msg.Result.IsError || len(msg.Result.StructuredContent) > 0 {
+				t.Fatalf("%s : une réponse sans données est requise", args["mode"])
+			}
+			meta := msg.Result.Meta["polradar.fr/erreur"]
+			if meta.Code != "service_indisponible" || meta.Action != "reessayer" || !meta.Temporary {
+				t.Fatalf("%s : erreur insuffisamment qualifiée %+v", args["mode"], meta)
+			}
+		}
+		return
 	}
 	d, e := c.radarExplorer()
 	if e != nil {
