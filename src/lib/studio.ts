@@ -846,19 +846,12 @@ function publishDocumentaryIndicator(
       ],
       page: indicator.url,
     }),
-    [
-      'Révision',
-      'Version de méthode',
-      'Revue',
-      ...columns,
-      'Contrôle des pièces',
-    ],
+    ['Révision', 'Version de méthode', 'Revue', ...columns],
     rows.map((row) => [
       indicator.sourceCommit,
       indicator.method.version,
       indicator.dates.reviewedOn,
       ...row,
-      indicator.review.status,
     ]),
     undefined,
     undefined,
@@ -886,7 +879,6 @@ for (const indicator of documentaryRepers) {
       'Texte et conditions',
       'Passages',
       'Sources',
-      'Versions des pièces',
     ],
     indicator.repers.map((facet) => [
       indicator.references.version,
@@ -898,7 +890,6 @@ for (const indicator of documentaryRepers) {
       facet.text,
       facet.sources.map(({ passage }) => passage).join(' | '),
       facet.sources.map(({ url }) => url).join(' | '),
-      facet.sources.map(({ version }) => version).join(' | '),
     ]),
   );
 }

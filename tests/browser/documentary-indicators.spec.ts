@@ -281,3 +281,34 @@ test('La limite à 67 ans reste visible avec les cinq repères et leur origine',
   expect(result.visible).toContain('67 ans');
   expect(result.visible).toContain(row.references.version);
 });
+
+test('Le Studio conserve les colonnes publiées et distingue les versions dans les pièces', async ({
+  request,
+  page,
+}) => {
+  const data = await (await request.get(dataPath)).json();
+  await page.goto('/studio/');
+  for (const entry of data.items) {
+    const key = entry.studio.split('#')[1].split('?')[0];
+    const xml = await (
+      await request.get('/graphiques/studio/' + key + '.svg')
+    ).text();
+    const meta = await page.evaluate(
+      (raw) =>
+        JSON.parse(
+          new DOMParser()
+            .parseFromString(raw, 'image/svg+xml')
+            .querySelector('#studio-data')!.textContent!,
+        ),
+      xml,
+    );
+    expect(meta.documentaryIndicator).toEqual(entry);
+    expect(meta.columns).toHaveLength(entry.family === 'repères' ? 12 : 18);
+    expect(meta.rows.length).toBeGreaterThan(0);
+    for (const row of meta.rows) {
+      expect(row).toHaveLength(meta.columns.length);
+      expect(row[0]).toBe(data.sourceCommit);
+      expect(row[2]).toBe(entry.dates.reviewedOn);
+    }
+  }
+});
