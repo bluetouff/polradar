@@ -3,6 +3,46 @@ import { atlas } from '../../src/lib/radar/atlas.mjs';
 import { buildIndicators } from '../../src/lib/radar/indicators.mjs';
 
 const path = '/radar/bascules/';
+test('Le raccourci de la carte ouvre la paire d’enquêtes annoncée', async ({
+  page,
+  request,
+}) => {
+  const doc = await (await request.get('/api/radar/comprendre.json')).json();
+  const { pivots } = atlas(doc);
+  const eligible = pivots.filter(
+    (p) =>
+      p.total === 2 &&
+      p.rows.length === 2 &&
+      p.rows.every((row: { graph: unknown }) => row.graph),
+  );
+  await page.goto('/radar/');
+  const link = page.locator('.rb-map a[href^="/radar/bascules/#pivot="]');
+  await expect(link).toHaveCount(eligible.length ? 1 : 0);
+  if (!eligible.length) return;
+  const href = await link.getAttribute('href');
+  const pivot = eligible.find((p) => path + '#pivot=' + p.id === href);
+  expect(pivot).toBeDefined();
+  await expect(link).toContainText(pivot!.name);
+  await expect(link.locator('span')).toHaveText(
+    pivot!.rows.map(
+      (r: { a: { institut: string }; change: boolean | null }) =>
+        r.a.institut + ' · ' + (r.change ? 'Inversion' : 'Même deuxième'),
+    ),
+  );
+  await link.press('Enter');
+  await expect(page).toHaveURL((url) => url.pathname + url.hash === href);
+  await expect(page.locator('[data-choice][aria-current]')).toHaveAttribute(
+    'data-choice',
+    pivot!.id,
+  );
+  await expect(page.locator('[data-pivot]:visible')).toHaveCount(1);
+  await expect(page.locator('[data-pivot]:visible')).toHaveAttribute(
+    'data-pivot',
+    pivot!.id,
+  );
+  await expect(page.locator('.ba-track:visible')).toHaveCount(2);
+});
+
 test('Bascules, chaque courbe aboutit au même nom sans traverser les scores', async ({
   page,
   request,
@@ -95,7 +135,11 @@ test('Les cinq indicateurs correspondent à l’export, le lien daté refuse une
   }
   await page.setViewportSize({ width: 320, height: 900 });
   await page.goto('/radar/');
-  await page.locator('.rb-map a[href^="/radar/bascules/"]').press('Enter');
+  const indicators = page.locator(
+    '.rb-map a[href^="/radar/bascules/#candidat="]',
+  );
+  await expect(indicators).toHaveAccessibleName(/Indicateurs/);
+  await indicators.press('Enter');
   const select = page.locator('#ba-person');
   await expect(select).toBeVisible();
   for (const c of model.candidats) {
