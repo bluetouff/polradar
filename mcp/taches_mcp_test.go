@@ -88,6 +88,14 @@ func taskFixture(t *testing.T) *store {
 }
 
 func TestAgentTaskEngine(t *testing.T) {
+	runAgentTaskEngine(t, "testdata/taches-mcp-v1.json")
+}
+
+func TestAgentTaskEngineV2(t *testing.T) {
+	runAgentTaskEngine(t, "testdata/taches-mcp-v1.json", "testdata/taches-radar-v2.json")
+}
+
+func runAgentTaskEngine(t *testing.T, paths ...string) {
 	data := publishedStore(t)
 	c, err := data.load()
 	if err != nil {
@@ -102,11 +110,7 @@ func TestAgentTaskEngine(t *testing.T) {
 		t.Fatal(err)
 	}
 	h := protocol(synthetic, openUsage(t.TempDir(), time.Now()))
-	raw, err := os.ReadFile("testdata/taches-mcp-v1.json")
-	if err != nil {
-		t.Fatal(err)
-	}
-	var spec struct {
+	type taskSpec struct {
 		Questions []struct {
 			ID          string
 			Synthetique bool
@@ -116,8 +120,17 @@ func TestAgentTaskEngine(t *testing.T) {
 			}
 		}
 	}
-	if err = json.Unmarshal(raw, &spec); err != nil {
-		t.Fatal(err)
+	var spec taskSpec
+	for _, path := range paths {
+		raw, err := os.ReadFile(path)
+		if err != nil {
+			t.Fatal(err)
+		}
+		var extension taskSpec
+		if err = json.Unmarshal(raw, &extension); err != nil {
+			t.Fatal(err)
+		}
+		spec.Questions = append(spec.Questions, extension.Questions...)
 	}
 	for _, q := range spec.Questions {
 		source := c
@@ -128,6 +141,13 @@ func TestAgentTaskEngine(t *testing.T) {
 		for i, op := range q.Appels {
 			if op.Arguments["expectedRevision"] == "$revision" {
 				op.Arguments["expectedRevision"] = source.commit
+			}
+			if op.Arguments["repere"] == "$repere" {
+				summary, ok := previous["resume"].(explorerFields)
+				if !ok || summary["repere"] == nil {
+					t.Fatalf("%s : repère absent", q.ID)
+				}
+				op.Arguments["repere"] = summary["repere"]
 			}
 			if op.Arguments["offset"] == "$suivant" {
 				next, found := previous["suivant"]

@@ -328,6 +328,70 @@ const steps = [
           conserve l’historique localement. Le serveur ne crée aucun abonnement.
         </li>
         <li>
+          Pour <a href="/radar/verifier/">vérifier une affirmation</a> au
+          premier tour (MCP 1.13), envoyez par exemple à{' '}
+          <code>radar_watch</code>{' '}
+          <code>
+            {JSON.stringify({
+              mode: 'affirmation',
+              candidat: 'melenchon',
+              adversaire: 'lisnard',
+              frequence: 'toujours',
+              jours: 30,
+              limit: 1,
+            })}
+          </code>
+          . Chaque liste où les deux personnes figurent compte une fois. Une
+          égalité suffit à contredire une avance stricte. Sans{' '}
+          <code>adversaire</code>, le test porte sur les deux premières places.
+          Choisissez <code>constat</code>
+          si la question ne précise ni toujours, ni parfois (au moins une fois),
+          ni jamais.
+        </li>
+        <li>
+          Lisez <code>resume.verdict</code> sur l’ensemble de la période (7, 30
+          ou 90 jours par fin de terrain), avec les nombres de listes et
+          d’enquêtes distinctes. Un constat peut être partiel. Si le verdict est
+          indéterminé, rapportez le motif. Pour citer une liste, reprenez sa
+          date de terrain et son lien <code>source</code>. Le lien{' '}
+          <code>url</code> du bilan permet de retrouver la vérification. Avec un
+          adversaire, <code>resume.ecarts</code> donne les écarts exacts minimum
+          et maximum en points et cite les deux listes. Ces bornes excluent les
+          valeurs manquantes ou sous un seuil. On les retrouve aussi en vues{' '}
+          <code>face</code> et <code>robustesse</code> avec un
+          <code>format</code> explicite.
+        </li>
+        <li>
+          Pour <a href="/radar/comprendre/">comparer les enquêtes</a> sur 30
+          jours, appelez <code>radar_watch</code> avec{' '}
+          <code>
+            {JSON.stringify({
+              mode: 'comprendre',
+              vue: 'mouvements',
+              famille: 'evolution',
+              candidat: 'melenchon',
+            })}
+          </code>
+          . Les autres familles distinguent les changements de liste (
+          <code>configuration</code>) et les écarts impossibles à interpréter (
+          <code>indetermine</code>). Lisez <code>vue: "comparaisons"</code> pour
+          les raisons. Dans <code>vue: "configurations"</code>, ajoutez un{' '}
+          <code>pivot</code> au <code>candidat</code> pour répartir les
+          observations selon la présence d’une autre personne. Cette répartition
+          ne mesure aucun effet causal.
+        </li>
+        <li>
+          Les deux modes proposent d’abord un format court. Pour chaque
+          comparaison, reliez <code>preuves</code> à <code>resume.preuves</code>{' '}
+          et reprenez son <code>id</code> dans <code>ref</code> avec{' '}
+          <code>format: "dossier"</code> pour retrouver la question, la
+          population et les résultats. Pour <code>affirmation</code>, reprenez
+          les mêmes arguments et ajoutez <code>format: "dossier"</code>. Pour
+          l’alerte <code>lead</code>, <code>format: "court"</code> résume les
+          périmètres et donne un exemple par état. Omettez ce paramètre pour les
+          lire tous.
+        </li>
+        <li>
           Pour les <a href="/radar/parcours/">parcours du second tour</a> (MCP
           1.11), appelez <code>radar_watch</code> avec{' '}
           <code>mode: "parcours"</code> et <code>vue</code>. Choisissez{' '}
@@ -361,7 +425,10 @@ const steps = [
           <code>repere</code> avec le même mode et la même candidature, sans
           fixer la révision précédente. Vous recevez les nouveaux signaux et les
           identifiants retirés. Une correction retire l’ancienne version et
-          ajoute la nouvelle. Le{' '}
+          ajoute la nouvelle. Avec <code>format: "court"</code> ou{' '}
+          <code>format: "dossier"</code>, gardez chaque <code>id</code> et sa{' '}
+          <code>cleSuivi</code>. Rapprochez le retrait de l’ajout seulement si
+          la clé est identique. Le{' '}
           <a href="/api/radar/signaux.json">journal JSON</a> donne les
           identifiants des <a href="/api/radar/explorer.json">listes sources</a>
           .

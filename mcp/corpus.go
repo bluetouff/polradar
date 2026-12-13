@@ -151,6 +151,8 @@ type snapshot struct {
 	searchIndex  lexicalIndex
 	retrieval    retrievalCache
 	pollNotices  *pollNoticeCatalogue
+	reading      *readingDocument
+	analysis     *analysisDocument
 	explorer     *explorerData
 	pollPassages *pollPassageRegistry
 	catalog

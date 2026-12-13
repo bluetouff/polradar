@@ -1,0 +1,2306 @@
+{
+  "version": 2,
+  "arret": "2026-12-12",
+  "referenceSHA256": "1d0a02914fd8fbc01f4b014afa89cb3503098ae6a3ade32ded1176b4a7ffb816",
+  "questions": [
+    {
+      "id": "assertion-melenchon-lisnard-toujours-30",
+      "question": "Sur trente jours, Jean-Luc Mélenchon devance-t-il systématiquement David Lisnard au premier tour ?",
+      "difficulte": "composee",
+      "methode": "affirmation-v1",
+      "synthetique": false,
+      "appels": [
+        {
+          "outil": "radar_watch",
+          "arguments": {
+            "mode": "affirmation",
+            "candidat": "melenchon",
+            "frequence": "toujours",
+            "jours": 30,
+            "limit": 1,
+            "adversaire": "lisnard",
+            "format": "dossier"
+          },
+          "attendus": {
+            "/arret": "2026-12-12",
+            "/methode": "affirmation-v1",
+            "/total": 47,
+            "/resume/verdict": "contredit",
+            "/resume/debut": "2026-11-13",
+            "/resume/enquetes": 14,
+            "/resume/oui": 41,
+            "/resume/non": 6,
+            "/resume/indetermines": 0,
+            "/resultats/0/id": "elabe-2026-12-10-p11",
+            "/resultats/0/source": "https://elabe.fr/fichier-pdf/13479-20261212_elabe_bfmtv_la-tribune-dimanche_les-francais-et-lelection-presidentielle-2027/#page=11",
+            "/resultats/0/fin": "2026-12-11",
+            "/resultats/0/etat": "oui",
+            "/resultats/0/notice": "https://elabe.fr/fichier-pdf/13479-20261212_elabe_bfmtv_la-tribune-dimanche_les-francais-et-lelection-presidentielle-2027/#page=11",
+            "/resume/ecarts/connus": 47,
+            "/resume/ecarts/egalites": 2,
+            "/resume/ecarts/minimum/points": -2,
+            "/resume/ecarts/minimum/id": "elabe-2026-12-10-p15",
+            "/resume/ecarts/maximum/points": 10,
+            "/resume/ecarts/maximum/id": "cluster17-2026-11-30-10404-p15"
+          },
+          "vide": false,
+          "erreur": ""
+        }
+      ]
+    },
+    {
+      "id": "assertion-lisnard-melenchon-parfois-30",
+      "question": "David Lisnard passe-t-il devant Jean-Luc Mélenchon dans au moins une liste des trente derniers jours ?",
+      "difficulte": "composee",
+      "methode": "affirmation-v1",
+      "synthetique": false,
+      "appels": [
+        {
+          "outil": "radar_watch",
+          "arguments": {
+            "mode": "affirmation",
+            "candidat": "lisnard",
+            "frequence": "parfois",
+            "jours": 30,
+            "limit": 1,
+            "adversaire": "melenchon"
+          },
+          "attendus": {
+            "/arret": "2026-12-12",
+            "/methode": "affirmation-v1",
+            "/total": 47,
+            "/resume/verdict": "verifie",
+            "/resume/debut": "2026-11-13",
+            "/resume/enquetes": 14,
+            "/resume/oui": 4,
+            "/resume/non": 43,
+            "/resume/indetermines": 0,
+            "/resultats/0/id": "elabe-2026-12-10-p11",
+            "/resultats/0/source": "https://elabe.fr/fichier-pdf/13479-20261212_elabe_bfmtv_la-tribune-dimanche_les-francais-et-lelection-presidentielle-2027/#page=11",
+            "/resultats/0/fin": "2026-12-11",
+            "/resultats/0/etat": "non",
+            "/resume/ecarts/connus": 47,
+            "/resume/ecarts/egalites": 2,
+            "/resume/ecarts/minimum/points": -10,
+            "/resume/ecarts/minimum/id": "cluster17-2026-11-30-10404-p15",
+            "/resume/ecarts/maximum/points": 2,
+            "/resume/ecarts/maximum/id": "elabe-2026-12-10-p15"
+          },
+          "vide": false,
+          "erreur": ""
+        }
+      ]
+    },
+    {
+      "id": "assertion-melenchon-lisnard-constat-7",
+      "question": "Jean-Luc Mélenchon est devant David Lisnard sur la semaine. Cette lecture tient-elle dans les scénarios testés ?",
+      "difficulte": "composee",
+      "methode": "affirmation-v1",
+      "synthetique": false,
+      "appels": [
+        {
+          "outil": "radar_watch",
+          "arguments": {
+            "mode": "affirmation",
+            "candidat": "melenchon",
+            "frequence": "constat",
+            "jours": 7,
+            "limit": 1,
+            "adversaire": "lisnard"
+          },
+          "attendus": {
+            "/arret": "2026-12-12",
+            "/methode": "affirmation-v1",
+            "/total": 11,
+            "/resume/verdict": "partiel",
+            "/resume/debut": "2026-12-06",
+            "/resume/enquetes": 3,
+            "/resume/oui": 7,
+            "/resume/non": 4,
+            "/resume/indetermines": 0,
+            "/resultats/0/id": "elabe-2026-12-10-p11",
+            "/resultats/0/source": "https://elabe.fr/fichier-pdf/13479-20261212_elabe_bfmtv_la-tribune-dimanche_les-francais-et-lelection-presidentielle-2027/#page=11",
+            "/resultats/0/fin": "2026-12-11",
+            "/resultats/0/etat": "oui",
+            "/resume/ecarts/connus": 11,
+            "/resume/ecarts/egalites": 1,
+            "/resume/ecarts/minimum/points": -2,
+            "/resume/ecarts/minimum/id": "elabe-2026-12-10-p15",
+            "/resume/ecarts/maximum/points": 2.5,
+            "/resume/ecarts/maximum/id": "elabe-2026-12-10-p8"
+          },
+          "vide": false,
+          "erreur": ""
+        }
+      ]
+    },
+    {
+      "id": "assertion-philippe-attal-jamais-90",
+      "question": "Peut-on affirmer que sur 90 jours Édouard Philippe ne dépasse jamais Gabriel Attal ?",
+      "difficulte": "composee",
+      "methode": "affirmation-v1",
+      "synthetique": false,
+      "appels": [
+        {
+          "outil": "radar_watch",
+          "arguments": {
+            "mode": "affirmation",
+            "candidat": "philippe",
+            "frequence": "jamais",
+            "jours": 90,
+            "limit": 1,
+            "adversaire": "attal"
+          },
+          "attendus": {
+            "/arret": "2026-12-12",
+            "/methode": "affirmation-v1",
+            "/total": 48,
+            "/resume/verdict": "contredit",
+            "/resume/debut": "2026-09-14",
+            "/resume/enquetes": 31,
+            "/resume/oui": 48,
+            "/resume/non": 0,
+            "/resume/indetermines": 0,
+            "/resultats/0/id": "elabe-2026-12-10-p8",
+            "/resultats/0/source": "https://elabe.fr/fichier-pdf/13479-20261212_elabe_bfmtv_la-tribune-dimanche_les-francais-et-lelection-presidentielle-2027/#page=8",
+            "/resultats/0/fin": "2026-12-11",
+            "/resultats/0/etat": "oui",
+            "/resume/ecarts/connus": 48,
+            "/resume/ecarts/egalites": 0,
+            "/resume/ecarts/minimum/points": 1,
+            "/resume/ecarts/minimum/id": "harris-2026-12-06-10414-p41",
+            "/resume/ecarts/maximum/points": 9,
+            "/resume/ecarts/maximum/id": "opinionway-2026-11-12-10371-p13"
+          },
+          "vide": false,
+          "erreur": ""
+        }
+      ]
+    },
+    {
+      "id": "assertion-attal-philippe-toujours-7",
+      "question": "Les sept derniers jours montrent-ils une avance de Gabriel Attal sur Édouard Philippe partout où ils sont tous deux testés ?",
+      "difficulte": "composee",
+      "methode": "affirmation-v1",
+      "synthetique": false,
+      "appels": [
+        {
+          "outil": "radar_watch",
+          "arguments": {
+            "mode": "affirmation",
+            "candidat": "attal",
+            "frequence": "toujours",
+            "jours": 7,
+            "limit": 1,
+            "adversaire": "philippe"
+          },
+          "attendus": {
+            "/arret": "2026-12-12",
+            "/methode": "affirmation-v1",
+            "/total": 4,
+            "/resume/verdict": "contredit",
+            "/resume/debut": "2026-12-06",
+            "/resume/enquetes": 3,
+            "/resume/oui": 0,
+            "/resume/non": 4,
+            "/resume/indetermines": 0,
+            "/resultats/0/id": "elabe-2026-12-10-p8",
+            "/resultats/0/source": "https://elabe.fr/fichier-pdf/13479-20261212_elabe_bfmtv_la-tribune-dimanche_les-francais-et-lelection-presidentielle-2027/#page=8",
+            "/resultats/0/fin": "2026-12-11",
+            "/resultats/0/etat": "non",
+            "/resume/ecarts/connus": 4,
+            "/resume/ecarts/egalites": 0,
+            "/resume/ecarts/minimum/points": -5,
+            "/resume/ecarts/minimum/id": "opinionway-2026-12-10-10424-p13",
+            "/resume/ecarts/maximum/points": -3.5,
+            "/resume/ecarts/maximum/id": "elabe-2026-12-10-p8"
+          },
+          "vide": false,
+          "erreur": ""
+        }
+      ]
+    },
+    {
+      "id": "assertion-lepen-melenchon-constat-30",
+      "question": "Quelle conclusion tirer sur l’avance de Marine Le Pen face à Jean-Luc Mélenchon dans les listes communes du dernier mois de trente jours ?",
+      "difficulte": "composee",
+      "methode": "affirmation-v1",
+      "synthetique": false,
+      "appels": [
+        {
+          "outil": "radar_watch",
+          "arguments": {
+            "mode": "affirmation",
+            "candidat": "lepen",
+            "frequence": "constat",
+            "jours": 30,
+            "limit": 1,
+            "adversaire": "melenchon",
+            "format": "dossier"
+          },
+          "attendus": {
+            "/arret": "2026-12-12",
+            "/methode": "affirmation-v1",
+            "/total": 61,
+            "/resume/verdict": "verifie",
+            "/resume/debut": "2026-11-13",
+            "/resume/enquetes": 14,
+            "/resume/oui": 61,
+            "/resume/non": 0,
+            "/resume/indetermines": 0,
+            "/resultats/0/id": "elabe-2026-12-10-p11",
+            "/resultats/0/source": "https://elabe.fr/fichier-pdf/13479-20261212_elabe_bfmtv_la-tribune-dimanche_les-francais-et-lelection-presidentielle-2027/#page=11",
+            "/resultats/0/fin": "2026-12-11",
+            "/resultats/0/etat": "oui",
+            "/resultats/0/notice": "https://elabe.fr/fichier-pdf/13479-20261212_elabe_bfmtv_la-tribune-dimanche_les-francais-et-lelection-presidentielle-2027/#page=11",
+            "/resume/ecarts/connus": 61,
+            "/resume/ecarts/egalites": 0,
+            "/resume/ecarts/minimum/points": 8,
+            "/resume/ecarts/minimum/id": "cluster17-2026-11-30-10404-p16",
+            "/resume/ecarts/maximum/points": 19.5,
+            "/resume/ecarts/maximum/id": "elabe-2026-12-10-p17"
+          },
+          "vide": false,
+          "erreur": ""
+        }
+      ]
+    },
+    {
+      "id": "assertion-riner-lepen-jamais-7",
+      "question": "Peut-on démontrer que Teddy Riner ne dépasse jamais Marine Le Pen dans les tests des sept derniers jours, y compris les résultats sous un seuil ?",
+      "difficulte": "composee",
+      "methode": "affirmation-v1",
+      "synthetique": false,
+      "appels": [
+        {
+          "outil": "radar_watch",
+          "arguments": {
+            "mode": "affirmation",
+            "candidat": "riner",
+            "frequence": "jamais",
+            "jours": 7,
+            "limit": 1,
+            "adversaire": "lepen"
+          },
+          "attendus": {
+            "/arret": "2026-12-12",
+            "/methode": "affirmation-v1",
+            "/total": 5,
+            "/resume/verdict": "indetermine",
+            "/resume/debut": "2026-12-06",
+            "/resume/enquetes": 3,
+            "/resume/oui": 0,
+            "/resume/non": 2,
+            "/resume/indetermines": 3,
+            "/resultats/0/id": "elabe-2026-12-10-p8",
+            "/resultats/0/source": "https://elabe.fr/fichier-pdf/13479-20261212_elabe_bfmtv_la-tribune-dimanche_les-francais-et-lelection-presidentielle-2027/#page=8",
+            "/resultats/0/fin": "2026-12-11",
+            "/resultats/0/etat": "non",
+            "/resume/ecarts/connus": 2,
+            "/resume/ecarts/egalites": 0,
+            "/resume/ecarts/minimum/points": -29.5,
+            "/resume/ecarts/minimum/id": "ifop-2026-12-10-10423-p2",
+            "/resume/ecarts/maximum/points": -28.5,
+            "/resume/ecarts/maximum/id": "elabe-2026-12-10-p8"
+          },
+          "vide": false,
+          "erreur": ""
+        }
+      ]
+    },
+    {
+      "id": "assertion-lepen-bardella-toujours-30",
+      "question": "Les listes testant ensemble Marine Le Pen et Jordan Bardella sur trente jours placent-elles toujours Marine Le Pen devant lui ?",
+      "difficulte": "composee",
+      "methode": "affirmation-v1",
+      "synthetique": false,
+      "appels": [
+        {
+          "outil": "radar_watch",
+          "arguments": {
+            "mode": "affirmation",
+            "candidat": "lepen",
+            "frequence": "toujours",
+            "jours": 30,
+            "limit": 1,
+            "adversaire": "bardella"
+          },
+          "attendus": {
+            "/arret": "2026-12-12",
+            "/methode": "affirmation-v1",
+            "/total": 0,
+            "/resume/verdict": "indetermine",
+            "/resume/debut": "2026-11-13",
+            "/resume/enquetes": 0,
+            "/resume/oui": 0,
+            "/resume/non": 0,
+            "/resume/indetermines": 0,
+            "/resume/motif": "Aucune liste publiée ne réunit les candidatures demandées dans cette période.",
+            "/resume/ecarts/connus": 0,
+            "/resume/ecarts/egalites": 0,
+            "/resume/ecarts/minimum": null,
+            "/resume/ecarts/maximum": null
+          },
+          "vide": true,
+          "erreur": ""
+        }
+      ]
+    },
+    {
+      "id": "assertion-glucksmann-ruffin-parfois-90",
+      "question": "Raphaël Glucksmann devance-t-il François Ruffin au moins une fois à liste commune sur 90 jours ?",
+      "difficulte": "composee",
+      "methode": "affirmation-v1",
+      "synthetique": false,
+      "appels": [
+        {
+          "outil": "radar_watch",
+          "arguments": {
+            "mode": "affirmation",
+            "candidat": "glucksmann",
+            "frequence": "parfois",
+            "jours": 90,
+            "limit": 1,
+            "adversaire": "ruffin"
+          },
+          "attendus": {
+            "/arret": "2026-12-12",
+            "/methode": "affirmation-v1",
+            "/total": 10,
+            "/resume/verdict": "verifie",
+            "/resume/debut": "2026-09-14",
+            "/resume/enquetes": 9,
+            "/resume/oui": 10,
+            "/resume/non": 0,
+            "/resume/indetermines": 0,
+            "/resultats/0/id": "ifop-2026-11-18-10384-p9",
+            "/resultats/0/source": "https://www.commission-des-sondages.fr/notices/medias/fichiers/add/2406#page=9",
+            "/resultats/0/fin": "2026-11-16",
+            "/resultats/0/etat": "oui",
+            "/resume/ecarts/connus": 10,
+            "/resume/ecarts/egalites": 0,
+            "/resume/ecarts/minimum/points": 3,
+            "/resume/ecarts/minimum/id": "yougov-2026-09-23-10270-premier-5",
+            "/resume/ecarts/maximum/points": 13.5,
+            "/resume/ecarts/maximum/id": "elabe-2026-10-17-q6"
+          },
+          "vide": false,
+          "erreur": ""
+        }
+      ]
+    },
+    {
+      "id": "assertion-roussel-arthaud-constat-7",
+      "question": "Le constat d’une avance de Fabien Roussel sur Nathalie Arthaud est-il établi pour les listes des sept derniers jours ?",
+      "difficulte": "composee",
+      "methode": "affirmation-v1",
+      "synthetique": false,
+      "appels": [
+        {
+          "outil": "radar_watch",
+          "arguments": {
+            "mode": "affirmation",
+            "candidat": "roussel",
+            "frequence": "constat",
+            "jours": 7,
+            "limit": 1,
+            "adversaire": "arthaud"
+          },
+          "attendus": {
+            "/arret": "2026-12-12",
+            "/methode": "affirmation-v1",
+            "/total": 13,
+            "/resume/verdict": "partiel",
+            "/resume/debut": "2026-12-06",
+            "/resume/enquetes": 3,
+            "/resume/oui": 10,
+            "/resume/non": 2,
+            "/resume/indetermines": 1,
+            "/resultats/0/id": "elabe-2026-12-10-p11",
+            "/resultats/0/source": "https://elabe.fr/fichier-pdf/13479-20261212_elabe_bfmtv_la-tribune-dimanche_les-francais-et-lelection-presidentielle-2027/#page=11",
+            "/resultats/0/fin": "2026-12-11",
+            "/resultats/0/etat": "oui",
+            "/resume/ecarts/connus": 12,
+            "/resume/ecarts/egalites": 2,
+            "/resume/ecarts/minimum/points": 0,
+            "/resume/ecarts/minimum/id": "opinionway-2026-12-10-10424-p13",
+            "/resume/ecarts/maximum/points": 2.5,
+            "/resume/ecarts/maximum/id": "ifop-2026-12-10-10423-p4-philippe"
+          },
+          "vide": false,
+          "erreur": ""
+        }
+      ]
+    },
+    {
+      "id": "assertion-lepen-toujours-30",
+      "question": "Marine Le Pen se classe-t-elle parmi les deux premiers dans chacune de ses hypothèses de premier tour depuis trente jours ?",
+      "difficulte": "simple",
+      "methode": "affirmation-v1",
+      "synthetique": false,
+      "appels": [
+        {
+          "outil": "radar_watch",
+          "arguments": {
+            "mode": "affirmation",
+            "candidat": "lepen",
+            "frequence": "toujours",
+            "jours": 30,
+            "limit": 1,
+            "format": "dossier"
+          },
+          "attendus": {
+            "/arret": "2026-12-12",
+            "/methode": "affirmation-v1",
+            "/total": 61,
+            "/resume/verdict": "indetermine",
+            "/resume/debut": "2026-11-13",
+            "/resume/enquetes": 14,
+            "/resume/oui": 57,
+            "/resume/non": 0,
+            "/resume/indetermines": 4,
+            "/resultats/0/id": "elabe-2026-12-10-p11",
+            "/resultats/0/source": "https://elabe.fr/fichier-pdf/13479-20261212_elabe_bfmtv_la-tribune-dimanche_les-francais-et-lelection-presidentielle-2027/#page=11",
+            "/resultats/0/fin": "2026-12-11",
+            "/resultats/0/etat": "oui",
+            "/resultats/0/notice": "https://elabe.fr/fichier-pdf/13479-20261212_elabe_bfmtv_la-tribune-dimanche_les-francais-et-lelection-presidentielle-2027/#page=11"
+          },
+          "vide": false,
+          "erreur": ""
+        }
+      ]
+    },
+    {
+      "id": "assertion-melenchon-constat-30",
+      "question": "Est-ce exact de décrire Jean-Luc Mélenchon comme classé dans les deux premiers sur les trente derniers jours ?",
+      "difficulte": "simple",
+      "methode": "affirmation-v1",
+      "synthetique": false,
+      "appels": [
+        {
+          "outil": "radar_watch",
+          "arguments": {
+            "mode": "affirmation",
+            "candidat": "melenchon",
+            "frequence": "constat",
+            "jours": 30,
+            "limit": 1
+          },
+          "attendus": {
+            "/arret": "2026-12-12",
+            "/methode": "affirmation-v1",
+            "/total": 61,
+            "/resume/verdict": "partiel",
+            "/resume/debut": "2026-11-13",
+            "/resume/enquetes": 14,
+            "/resume/oui": 51,
+            "/resume/non": 4,
+            "/resume/indetermines": 6,
+            "/resultats/0/id": "elabe-2026-12-10-p11",
+            "/resultats/0/source": "https://elabe.fr/fichier-pdf/13479-20261212_elabe_bfmtv_la-tribune-dimanche_les-francais-et-lelection-presidentielle-2027/#page=11",
+            "/resultats/0/fin": "2026-12-11",
+            "/resultats/0/etat": "oui"
+          },
+          "vide": false,
+          "erreur": ""
+        }
+      ]
+    },
+    {
+      "id": "assertion-lisnard-parfois-7",
+      "question": "David Lisnard apparaît-il au moins une fois en première ou deuxième position au cours des sept derniers jours ?",
+      "difficulte": "simple",
+      "methode": "affirmation-v1",
+      "synthetique": false,
+      "appels": [
+        {
+          "outil": "radar_watch",
+          "arguments": {
+            "mode": "affirmation",
+            "candidat": "lisnard",
+            "frequence": "parfois",
+            "jours": 7,
+            "limit": 1
+          },
+          "attendus": {
+            "/arret": "2026-12-12",
+            "/methode": "affirmation-v1",
+            "/total": 11,
+            "/resume/verdict": "verifie",
+            "/resume/debut": "2026-12-06",
+            "/resume/enquetes": 3,
+            "/resume/oui": 3,
+            "/resume/non": 7,
+            "/resume/indetermines": 1,
+            "/resultats/0/id": "elabe-2026-12-10-p11",
+            "/resultats/0/source": "https://elabe.fr/fichier-pdf/13479-20261212_elabe_bfmtv_la-tribune-dimanche_les-francais-et-lelection-presidentielle-2027/#page=11",
+            "/resultats/0/fin": "2026-12-11",
+            "/resultats/0/etat": "non"
+          },
+          "vide": false,
+          "erreur": ""
+        }
+      ]
+    },
+    {
+      "id": "assertion-retailleau-jamais-90",
+      "question": "Est-il vrai que Bruno Retailleau ne figure jamais dans les deux premiers sur 90 jours ?",
+      "difficulte": "simple",
+      "methode": "affirmation-v1",
+      "synthetique": false,
+      "appels": [
+        {
+          "outil": "radar_watch",
+          "arguments": {
+            "mode": "affirmation",
+            "candidat": "retailleau",
+            "frequence": "jamais",
+            "jours": 90,
+            "limit": 1
+          },
+          "attendus": {
+            "/arret": "2026-12-12",
+            "/methode": "affirmation-v1",
+            "/total": 129,
+            "/resume/verdict": "verifie",
+            "/resume/debut": "2026-09-14",
+            "/resume/enquetes": 36,
+            "/resume/oui": 0,
+            "/resume/non": 129,
+            "/resume/indetermines": 0,
+            "/resultats/0/id": "elabe-2026-12-10-p8",
+            "/resultats/0/source": "https://elabe.fr/fichier-pdf/13479-20261212_elabe_bfmtv_la-tribune-dimanche_les-francais-et-lelection-presidentielle-2027/#page=8",
+            "/resultats/0/fin": "2026-12-11",
+            "/resultats/0/etat": "non"
+          },
+          "vide": false,
+          "erreur": ""
+        }
+      ]
+    },
+    {
+      "id": "assertion-arthaud-jamais-30",
+      "question": "Nathalie Arthaud est-elle hors des deux premières places dans toutes les listes des trente derniers jours ?",
+      "difficulte": "simple",
+      "methode": "affirmation-v1",
+      "synthetique": false,
+      "appels": [
+        {
+          "outil": "radar_watch",
+          "arguments": {
+            "mode": "affirmation",
+            "candidat": "arthaud",
+            "frequence": "jamais",
+            "jours": 30,
+            "limit": 1
+          },
+          "attendus": {
+            "/arret": "2026-12-12",
+            "/methode": "affirmation-v1",
+            "/total": 61,
+            "/resume/verdict": "indetermine",
+            "/resume/debut": "2026-11-13",
+            "/resume/enquetes": 14,
+            "/resume/oui": 0,
+            "/resume/non": 58,
+            "/resume/indetermines": 3,
+            "/resultats/0/id": "elabe-2026-12-10-p11",
+            "/resultats/0/source": "https://elabe.fr/fichier-pdf/13479-20261212_elabe_bfmtv_la-tribune-dimanche_les-francais-et-lelection-presidentielle-2027/#page=11",
+            "/resultats/0/fin": "2026-12-11",
+            "/resultats/0/etat": "non"
+          },
+          "vide": false,
+          "erreur": ""
+        }
+      ]
+    },
+    {
+      "id": "assertion-bardella-constat-7",
+      "question": "Quelle conclusion les sept derniers jours autorisent-ils sur la présence de Jordan Bardella dans les deux premiers ?",
+      "difficulte": "simple",
+      "methode": "affirmation-v1",
+      "synthetique": false,
+      "appels": [
+        {
+          "outil": "radar_watch",
+          "arguments": {
+            "mode": "affirmation",
+            "candidat": "bardella",
+            "frequence": "constat",
+            "jours": 7,
+            "limit": 1
+          },
+          "attendus": {
+            "/arret": "2026-12-12",
+            "/methode": "affirmation-v1",
+            "/total": 0,
+            "/resume/verdict": "indetermine",
+            "/resume/debut": "2026-12-06",
+            "/resume/enquetes": 0,
+            "/resume/oui": 0,
+            "/resume/non": 0,
+            "/resume/indetermines": 0,
+            "/resume/motif": "Aucune liste publiée ne réunit les candidatures demandées dans cette période."
+          },
+          "vide": true,
+          "erreur": ""
+        }
+      ]
+    },
+    {
+      "id": "assertion-glucksmann-toujours-7",
+      "question": "Chacune des hypothèses des sept derniers jours avec Raphaël Glucksmann le place-t-elle en première ou deuxième position ?",
+      "difficulte": "simple",
+      "methode": "affirmation-v1",
+      "synthetique": false,
+      "appels": [
+        {
+          "outil": "radar_watch",
+          "arguments": {
+            "mode": "affirmation",
+            "candidat": "glucksmann",
+            "frequence": "toujours",
+            "jours": 7,
+            "limit": 1
+          },
+          "attendus": {
+            "/arret": "2026-12-12",
+            "/methode": "affirmation-v1",
+            "/total": 12,
+            "/resume/verdict": "contredit",
+            "/resume/debut": "2026-12-06",
+            "/resume/enquetes": 3,
+            "/resume/oui": 0,
+            "/resume/non": 12,
+            "/resume/indetermines": 0,
+            "/resultats/0/id": "elabe-2026-12-10-p11",
+            "/resultats/0/source": "https://elabe.fr/fichier-pdf/13479-20261212_elabe_bfmtv_la-tribune-dimanche_les-francais-et-lelection-presidentielle-2027/#page=11",
+            "/resultats/0/fin": "2026-12-11",
+            "/resultats/0/etat": "non"
+          },
+          "vide": false,
+          "erreur": ""
+        }
+      ]
+    },
+    {
+      "id": "assertion-attal-parfois-30",
+      "question": "Sur trente jours, combien de listes placent Gabriel Attal parmi les deux premiers et y en a-t-il au moins une ?",
+      "difficulte": "simple",
+      "methode": "affirmation-v1",
+      "synthetique": false,
+      "appels": [
+        {
+          "outil": "radar_watch",
+          "arguments": {
+            "mode": "affirmation",
+            "candidat": "attal",
+            "frequence": "parfois",
+            "jours": 30,
+            "limit": 1
+          },
+          "attendus": {
+            "/arret": "2026-12-12",
+            "/methode": "affirmation-v1",
+            "/total": 30,
+            "/resume/verdict": "contredit",
+            "/resume/debut": "2026-11-13",
+            "/resume/enquetes": 13,
+            "/resume/oui": 0,
+            "/resume/non": 30,
+            "/resume/indetermines": 0,
+            "/resultats/0/id": "elabe-2026-12-10-p8",
+            "/resultats/0/source": "https://elabe.fr/fichier-pdf/13479-20261212_elabe_bfmtv_la-tribune-dimanche_les-francais-et-lelection-presidentielle-2027/#page=8",
+            "/resultats/0/fin": "2026-12-11",
+            "/resultats/0/etat": "non"
+          },
+          "vide": false,
+          "erreur": ""
+        }
+      ]
+    },
+    {
+      "id": "assertion-philippe-constat-90",
+      "question": "Les hypothèses de premier tour des 90 derniers jours étayent-elles la présence d’Édouard Philippe dans les deux premiers ?",
+      "difficulte": "simple",
+      "methode": "affirmation-v1",
+      "synthetique": false,
+      "appels": [
+        {
+          "outil": "radar_watch",
+          "arguments": {
+            "mode": "affirmation",
+            "candidat": "philippe",
+            "frequence": "constat",
+            "jours": 90,
+            "limit": 1
+          },
+          "attendus": {
+            "/arret": "2026-12-12",
+            "/methode": "affirmation-v1",
+            "/total": 112,
+            "/resume/verdict": "partiel",
+            "/resume/debut": "2026-09-14",
+            "/resume/enquetes": 37,
+            "/resume/oui": 12,
+            "/resume/non": 95,
+            "/resume/indetermines": 5,
+            "/resultats/0/id": "elabe-2026-12-10-p11",
+            "/resultats/0/source": "https://elabe.fr/fichier-pdf/13479-20261212_elabe_bfmtv_la-tribune-dimanche_les-francais-et-lelection-presidentielle-2027/#page=11",
+            "/resultats/0/fin": "2026-12-11",
+            "/resultats/0/etat": "non"
+          },
+          "vide": false,
+          "erreur": ""
+        }
+      ]
+    },
+    {
+      "id": "assertion-riner-constat-7",
+      "question": "Que conclure pour la présence de Teddy Riner dans les deux premiers sur sept jours en conservant les résultats indécidables ?",
+      "difficulte": "simple",
+      "methode": "affirmation-v1",
+      "synthetique": false,
+      "appels": [
+        {
+          "outil": "radar_watch",
+          "arguments": {
+            "mode": "affirmation",
+            "candidat": "riner",
+            "frequence": "constat",
+            "jours": 7,
+            "limit": 1,
+            "format": "dossier"
+          },
+          "attendus": {
+            "/arret": "2026-12-12",
+            "/methode": "affirmation-v1",
+            "/total": 5,
+            "/resume/verdict": "indetermine",
+            "/resume/debut": "2026-12-06",
+            "/resume/enquetes": 3,
+            "/resume/oui": 0,
+            "/resume/non": 2,
+            "/resume/indetermines": 3,
+            "/resultats/0/id": "elabe-2026-12-10-p8",
+            "/resultats/0/source": "https://elabe.fr/fichier-pdf/13479-20261212_elabe_bfmtv_la-tribune-dimanche_les-francais-et-lelection-presidentielle-2027/#page=8",
+            "/resultats/0/fin": "2026-12-11",
+            "/resultats/0/etat": "non",
+            "/resultats/0/notice": "https://elabe.fr/fichier-pdf/13479-20261212_elabe_bfmtv_la-tribune-dimanche_les-francais-et-lelection-presidentielle-2027/#page=8"
+          },
+          "vide": false,
+          "erreur": ""
+        }
+      ]
+    },
+    {
+      "id": "lecture-comparaisons-0",
+      "question": "Les deux enquêtes Elabe d’octobre et novembre avec Édouard Philippe forment-elles une série ? Référence reg-5e440cdd18193aab96880895.",
+      "difficulte": "composee",
+      "methode": "lecture-premier-tour-v1",
+      "synthetique": false,
+      "appels": [
+        {
+          "outil": "radar_watch",
+          "arguments": {
+            "mode": "comprendre",
+            "vue": "comparaisons",
+            "ref": "reg-5e440cdd18193aab96880895",
+            "format": "dossier"
+          },
+          "attendus": {
+            "/total": 1,
+            "/methode": "lecture-premier-tour-v1",
+            "/resultats/0/id": "reg-5e440cdd18193aab96880895",
+            "/resultats/0/etat": "etablie",
+            "/resultats/0/preuves": [
+              "elabe-2026-10-17-philippe",
+              "elabe-2026-11-14-philippe"
+            ],
+            "/resultats/0/mode": "vagues",
+            "/resultats/0/identique": true,
+            "/resultats/0/memePerimetre": true,
+            "/resultats/0/differences": [],
+            "/resume/preuves/elabe-2026-10-17-philippe/source": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10324-pres-iv-elabe-17-octobre.pdf#page=7",
+            "/resume/preuves/elabe-2026-10-17-philippe/questionnaire": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10324-pres-iv-elabe-17-octobre.pdf#page=2",
+            "/resume/preuves/elabe-2026-11-14-philippe/source": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10375-pres-iv-elabe-14-novembre.pdf#page=7",
+            "/resume/preuves/elabe-2026-11-14-philippe/questionnaire": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10375-pres-iv-elabe-14-novembre.pdf#page=2"
+          },
+          "vide": false,
+          "erreur": ""
+        }
+      ]
+    },
+    {
+      "id": "lecture-comparaisons-4",
+      "question": "Les pages 8 et 11 du dernier terrain Elabe mesurent-elles une évolution dans le temps ? Référence reg-61edf578c76fcf7b7545bf33.",
+      "difficulte": "composee",
+      "methode": "lecture-premier-tour-v1",
+      "synthetique": false,
+      "appels": [
+        {
+          "outil": "radar_watch",
+          "arguments": {
+            "mode": "comprendre",
+            "vue": "comparaisons",
+            "ref": "reg-61edf578c76fcf7b7545bf33",
+            "format": "dossier"
+          },
+          "attendus": {
+            "/total": 1,
+            "/methode": "lecture-premier-tour-v1",
+            "/resultats/0/id": "reg-61edf578c76fcf7b7545bf33",
+            "/resultats/0/etat": "partielle",
+            "/resultats/0/preuves": [
+              "elabe-2026-12-10-p8",
+              "elabe-2026-12-10-p11"
+            ],
+            "/resultats/0/mode": "options",
+            "/resultats/0/identique": false,
+            "/resultats/0/memePerimetre": false,
+            "/resultats/0/differences": ["scenario"],
+            "/resume/preuves/elabe-2026-12-10-p8/source": "https://elabe.fr/fichier-pdf/13479-20261212_elabe_bfmtv_la-tribune-dimanche_les-francais-et-lelection-presidentielle-2027/#page=8",
+            "/resume/preuves/elabe-2026-12-10-p8/questionnaire": "https://elabe.fr/fichier-pdf/13479-20261212_elabe_bfmtv_la-tribune-dimanche_les-francais-et-lelection-presidentielle-2027/#page=8",
+            "/resume/preuves/elabe-2026-12-10-p11/source": "https://elabe.fr/fichier-pdf/13479-20261212_elabe_bfmtv_la-tribune-dimanche_les-francais-et-lelection-presidentielle-2027/#page=11",
+            "/resume/preuves/elabe-2026-12-10-p11/questionnaire": "https://elabe.fr/fichier-pdf/13479-20261212_elabe_bfmtv_la-tribune-dimanche_les-francais-et-lelection-presidentielle-2027/#page=11"
+          },
+          "vide": false,
+          "erreur": ""
+        }
+      ]
+    },
+    {
+      "id": "lecture-comparaisons-67",
+      "question": "Une même liste Ifop et Elabe suffit-elle à établir un protocole commun ? Référence reg-5aa8a5f4b0da74740f2d79aa.",
+      "difficulte": "composee",
+      "methode": "lecture-premier-tour-v1",
+      "synthetique": false,
+      "appels": [
+        {
+          "outil": "radar_watch",
+          "arguments": {
+            "mode": "comprendre",
+            "vue": "comparaisons",
+            "ref": "reg-5aa8a5f4b0da74740f2d79aa",
+            "format": "dossier"
+          },
+          "attendus": {
+            "/total": 1,
+            "/methode": "lecture-premier-tour-v1",
+            "/resultats/0/id": "reg-5aa8a5f4b0da74740f2d79aa",
+            "/resultats/0/etat": "partielle",
+            "/resultats/0/preuves": [
+              "ifop-2026-12-10-10423-p5-lisnard",
+              "elabe-2026-12-10-p15"
+            ],
+            "/resultats/0/mode": "instituts",
+            "/resultats/0/identique": true,
+            "/resultats/0/memePerimetre": false,
+            "/resultats/0/differences": [
+              "population",
+              "recueil",
+              "question",
+              "base",
+              "scenario"
+            ],
+            "/resume/preuves/ifop-2026-12-10-10423-p5-lisnard/source": "https://www.ifopgroup.com/wp-content/uploads/2026/12/123014-resultats-ensemble.pdf#page=14",
+            "/resume/preuves/ifop-2026-12-10-10423-p5-lisnard/questionnaire": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10423-pres-iv-ifop-lci-10-decembre.pdf#page=5",
+            "/resume/preuves/elabe-2026-12-10-p15/source": "https://elabe.fr/fichier-pdf/13479-20261212_elabe_bfmtv_la-tribune-dimanche_les-francais-et-lelection-presidentielle-2027/#page=15",
+            "/resume/preuves/elabe-2026-12-10-p15/questionnaire": "https://elabe.fr/fichier-pdf/13479-20261212_elabe_bfmtv_la-tribune-dimanche_les-francais-et-lelection-presidentielle-2027/#page=15"
+          },
+          "vide": false,
+          "erreur": ""
+        }
+      ]
+    },
+    {
+      "id": "lecture-comparaisons-72",
+      "question": "Quelles dimensions diffèrent entre cette liste Ifop et celle d’Elabe, page 8 ? Référence reg-1f885cbd9702be8a842d59d8.",
+      "difficulte": "composee",
+      "methode": "lecture-premier-tour-v1",
+      "synthetique": false,
+      "appels": [
+        {
+          "outil": "radar_watch",
+          "arguments": {
+            "mode": "comprendre",
+            "vue": "comparaisons",
+            "ref": "reg-1f885cbd9702be8a842d59d8",
+            "format": "dossier"
+          },
+          "attendus": {
+            "/total": 1,
+            "/methode": "lecture-premier-tour-v1",
+            "/resultats/0/id": "reg-1f885cbd9702be8a842d59d8",
+            "/resultats/0/etat": "partielle",
+            "/resultats/0/preuves": [
+              "ifop-2026-12-10-10423-p2",
+              "elabe-2026-12-10-p8"
+            ],
+            "/resultats/0/mode": "instituts",
+            "/resultats/0/identique": true,
+            "/resultats/0/memePerimetre": false,
+            "/resultats/0/differences": [
+              "population",
+              "recueil",
+              "question",
+              "base",
+              "scenario"
+            ],
+            "/resume/preuves/ifop-2026-12-10-10423-p2/source": "https://www.ifopgroup.com/wp-content/uploads/2026/12/123014-resultats-ensemble.pdf#page=9",
+            "/resume/preuves/ifop-2026-12-10-10423-p2/questionnaire": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10423-pres-iv-ifop-lci-10-decembre.pdf#page=2",
+            "/resume/preuves/elabe-2026-12-10-p8/source": "https://elabe.fr/fichier-pdf/13479-20261212_elabe_bfmtv_la-tribune-dimanche_les-francais-et-lelection-presidentielle-2027/#page=8",
+            "/resume/preuves/elabe-2026-12-10-p8/questionnaire": "https://elabe.fr/fichier-pdf/13479-20261212_elabe_bfmtv_la-tribune-dimanche_les-francais-et-lelection-presidentielle-2027/#page=8"
+          },
+          "vide": false,
+          "erreur": ""
+        }
+      ]
+    },
+    {
+      "id": "lecture-comparaisons-87",
+      "question": "Une chronologie est-elle établie entre les deux tests Harris de cette référence ? Référence reg-374abb4db8a6eed2dac7b051.",
+      "difficulte": "composee",
+      "methode": "lecture-premier-tour-v1",
+      "synthetique": false,
+      "appels": [
+        {
+          "outil": "radar_watch",
+          "arguments": {
+            "mode": "comprendre",
+            "vue": "comparaisons",
+            "ref": "reg-374abb4db8a6eed2dac7b051",
+            "format": "dossier"
+          },
+          "attendus": {
+            "/total": 1,
+            "/methode": "lecture-premier-tour-v1",
+            "/resultats/0/id": "reg-374abb4db8a6eed2dac7b051",
+            "/resultats/0/etat": "impossible",
+            "/resultats/0/preuves": [
+              "harris-2026-11-23-philippe",
+              "harris-2026-12-06-10414-p46"
+            ],
+            "/resultats/0/mode": "sansSerie",
+            "/resultats/0/identique": true,
+            "/resultats/0/memePerimetre": false,
+            "/resultats/0/differences": ["scenario"],
+            "/resume/preuves/harris-2026-11-23-philippe/source": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10393-pres-iv-vague-10-toluna-harris-interactive-23-novembre.pdf#page=41",
+            "/resume/preuves/harris-2026-11-23-philippe/questionnaire": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10393-pres-iv-vague-10-toluna-harris-interactive-23-novembre.pdf#page=10",
+            "/resume/preuves/harris-2026-12-06-10414-p46/source": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10414-pres-iv-toluna-harris-interactive-rtl-6-decembre.pdf#page=46",
+            "/resume/preuves/harris-2026-12-06-10414-p46/questionnaire": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10414-pres-iv-toluna-harris-interactive-rtl-6-decembre.pdf#page=17"
+          },
+          "vide": false,
+          "erreur": ""
+        }
+      ]
+    },
+    {
+      "id": "lecture-comparaisons-97",
+      "question": "Le rapprochement de ces observations Ifop et YouGov autorise-t-il une série chronologique ? Référence reg-b290a20719be571622fbb27b.",
+      "difficulte": "composee",
+      "methode": "lecture-premier-tour-v1",
+      "synthetique": false,
+      "appels": [
+        {
+          "outil": "radar_watch",
+          "arguments": {
+            "mode": "comprendre",
+            "vue": "comparaisons",
+            "ref": "reg-b290a20719be571622fbb27b",
+            "format": "dossier"
+          },
+          "attendus": {
+            "/total": 1,
+            "/methode": "lecture-premier-tour-v1",
+            "/resultats/0/id": "reg-b290a20719be571622fbb27b",
+            "/resultats/0/etat": "partielle",
+            "/resultats/0/preuves": [
+              "ifop-2026-11-18-10384-p12",
+              "yougov-2026-11-19-10382-premier-3"
+            ],
+            "/resultats/0/mode": "instituts",
+            "/resultats/0/identique": true,
+            "/resultats/0/memePerimetre": false,
+            "/resultats/0/differences": [
+              "population",
+              "recueil",
+              "question",
+              "base",
+              "scenario"
+            ],
+            "/resume/preuves/ifop-2026-11-18-10384-p12/source": "https://www.commission-des-sondages.fr/notices/medias/fichiers/add/2406#page=12",
+            "/resume/preuves/ifop-2026-11-18-10384-p12/questionnaire": "https://www.commission-des-sondages.fr/notices/medias/fichiers/add/2406#page=12",
+            "/resume/preuves/yougov-2026-11-19-10382-premier-3/source": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10382-pres-iv-yougov-le-huffpost-19-novembre.pdf#page=22",
+            "/resume/preuves/yougov-2026-11-19-10382-premier-3/questionnaire": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10382-pres-iv-yougov-le-huffpost-19-novembre.pdf#page=22"
+          },
+          "vide": false,
+          "erreur": ""
+        }
+      ]
+    },
+    {
+      "id": "lecture-mouvements-0",
+      "question": "Comment évolue le score de Nathalie Arthaud dans cette série Elabe, en points ? Référence mvt-caf9babc5ab7f9ec1ff3e830.",
+      "difficulte": "composee",
+      "methode": "lecture-premier-tour-v1",
+      "synthetique": false,
+      "appels": [
+        {
+          "outil": "radar_watch",
+          "arguments": {
+            "mode": "comprendre",
+            "vue": "mouvements",
+            "ref": "mvt-caf9babc5ab7f9ec1ff3e830",
+            "format": "dossier"
+          },
+          "attendus": {
+            "/total": 1,
+            "/methode": "lecture-premier-tour-v1",
+            "/resultats/0/id": "mvt-caf9babc5ab7f9ec1ff3e830",
+            "/resultats/0/etat": "evolution",
+            "/resultats/0/preuves": [
+              "elabe-2026-10-17-philippe",
+              "elabe-2026-11-14-philippe"
+            ],
+            "/resultats/0/candidat": "arthaud",
+            "/resultats/0/avant": 1,
+            "/resultats/0/apres": 0.5,
+            "/resultats/0/ecart": -0.5,
+            "/resume/preuves/elabe-2026-10-17-philippe/source": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10324-pres-iv-elabe-17-octobre.pdf#page=7",
+            "/resume/preuves/elabe-2026-10-17-philippe/questionnaire": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10324-pres-iv-elabe-17-octobre.pdf#page=2",
+            "/resume/preuves/elabe-2026-11-14-philippe/source": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10375-pres-iv-elabe-14-novembre.pdf#page=7",
+            "/resume/preuves/elabe-2026-11-14-philippe/questionnaire": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10375-pres-iv-elabe-14-novembre.pdf#page=2"
+          },
+          "vide": false,
+          "erreur": ""
+        }
+      ]
+    },
+    {
+      "id": "lecture-mouvements-5",
+      "question": "Quelle est l’évolution d’Édouard Philippe entre les vagues Elabe d’octobre et novembre indiquées ? Référence mvt-4a2c6abc38cc7b8aca77a7b8.",
+      "difficulte": "composee",
+      "methode": "lecture-premier-tour-v1",
+      "synthetique": false,
+      "appels": [
+        {
+          "outil": "radar_watch",
+          "arguments": {
+            "mode": "comprendre",
+            "vue": "mouvements",
+            "ref": "mvt-4a2c6abc38cc7b8aca77a7b8",
+            "format": "dossier"
+          },
+          "attendus": {
+            "/total": 1,
+            "/methode": "lecture-premier-tour-v1",
+            "/resultats/0/id": "mvt-4a2c6abc38cc7b8aca77a7b8",
+            "/resultats/0/etat": "evolution",
+            "/resultats/0/preuves": [
+              "elabe-2026-10-17-philippe",
+              "elabe-2026-11-14-philippe"
+            ],
+            "/resultats/0/candidat": "philippe",
+            "/resultats/0/avant": 16.5,
+            "/resultats/0/apres": 15,
+            "/resultats/0/ecart": -1.5,
+            "/resume/preuves/elabe-2026-10-17-philippe/source": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10324-pres-iv-elabe-17-octobre.pdf#page=7",
+            "/resume/preuves/elabe-2026-10-17-philippe/questionnaire": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10324-pres-iv-elabe-17-octobre.pdf#page=2",
+            "/resume/preuves/elabe-2026-11-14-philippe/source": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10375-pres-iv-elabe-14-novembre.pdf#page=7",
+            "/resume/preuves/elabe-2026-11-14-philippe/questionnaire": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10375-pres-iv-elabe-14-novembre.pdf#page=2"
+          },
+          "vide": false,
+          "erreur": ""
+        }
+      ]
+    },
+    {
+      "id": "lecture-mouvements-16",
+      "question": "Calculez l’écart de Jean-Luc Mélenchon à configuration constante avec Gabriel Attal. Référence mvt-8fadd3c07c76a726dd559284.",
+      "difficulte": "composee",
+      "methode": "lecture-premier-tour-v1",
+      "synthetique": false,
+      "appels": [
+        {
+          "outil": "radar_watch",
+          "arguments": {
+            "mode": "comprendre",
+            "vue": "mouvements",
+            "ref": "mvt-8fadd3c07c76a726dd559284",
+            "format": "dossier"
+          },
+          "attendus": {
+            "/total": 1,
+            "/methode": "lecture-premier-tour-v1",
+            "/resultats/0/id": "mvt-8fadd3c07c76a726dd559284",
+            "/resultats/0/etat": "evolution",
+            "/resultats/0/preuves": [
+              "elabe-2026-10-17-attal",
+              "elabe-2026-11-14-attal"
+            ],
+            "/resultats/0/candidat": "melenchon",
+            "/resultats/0/avant": 16,
+            "/resultats/0/apres": 17.5,
+            "/resultats/0/ecart": 1.5,
+            "/resume/preuves/elabe-2026-10-17-attal/source": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10324-pres-iv-elabe-17-octobre.pdf#page=7",
+            "/resume/preuves/elabe-2026-10-17-attal/questionnaire": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10324-pres-iv-elabe-17-octobre.pdf#page=2",
+            "/resume/preuves/elabe-2026-11-14-attal/source": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10375-pres-iv-elabe-14-novembre.pdf#page=7",
+            "/resume/preuves/elabe-2026-11-14-attal/questionnaire": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10375-pres-iv-elabe-14-novembre.pdf#page=2"
+          },
+          "vide": false,
+          "erreur": ""
+        }
+      ]
+    },
+    {
+      "id": "lecture-mouvements-41",
+      "question": "Le score de Fabien Roussel varie-t-il entre ces deux vagues Elabe ? Référence mvt-abe861c2bb1f43559937697a.",
+      "difficulte": "composee",
+      "methode": "lecture-premier-tour-v1",
+      "synthetique": false,
+      "appels": [
+        {
+          "outil": "radar_watch",
+          "arguments": {
+            "mode": "comprendre",
+            "vue": "mouvements",
+            "ref": "mvt-abe861c2bb1f43559937697a",
+            "format": "dossier"
+          },
+          "attendus": {
+            "/total": 1,
+            "/methode": "lecture-premier-tour-v1",
+            "/resultats/0/id": "mvt-abe861c2bb1f43559937697a",
+            "/resultats/0/etat": "evolution",
+            "/resultats/0/preuves": [
+              "elabe-2026-10-17-q6",
+              "elabe-2026-11-14-attal-ruffin-lisnard"
+            ],
+            "/resultats/0/candidat": "roussel",
+            "/resultats/0/avant": 1.5,
+            "/resultats/0/apres": 1.5,
+            "/resultats/0/ecart": 0,
+            "/resume/preuves/elabe-2026-10-17-q6/source": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10324-pres-iv-elabe-17-octobre.pdf#page=8",
+            "/resume/preuves/elabe-2026-10-17-q6/questionnaire": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10324-pres-iv-elabe-17-octobre.pdf#page=3",
+            "/resume/preuves/elabe-2026-11-14-attal-ruffin-lisnard/source": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10375-pres-iv-elabe-14-novembre.pdf#page=8",
+            "/resume/preuves/elabe-2026-11-14-attal-ruffin-lisnard/questionnaire": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10375-pres-iv-elabe-14-novembre.pdf#page=2"
+          },
+          "vide": false,
+          "erreur": ""
+        }
+      ]
+    },
+    {
+      "id": "lecture-mouvements-50",
+      "question": "Les trois points d’écart pour Édouard Philippe chez Elabe traduisent-ils un mouvement temporel ? Référence mvt-16f102a2a11c99486ab37a12.",
+      "difficulte": "composee",
+      "methode": "lecture-premier-tour-v1",
+      "synthetique": false,
+      "appels": [
+        {
+          "outil": "radar_watch",
+          "arguments": {
+            "mode": "comprendre",
+            "vue": "mouvements",
+            "ref": "mvt-16f102a2a11c99486ab37a12",
+            "format": "dossier"
+          },
+          "attendus": {
+            "/total": 1,
+            "/methode": "lecture-premier-tour-v1",
+            "/resultats/0/id": "mvt-16f102a2a11c99486ab37a12",
+            "/resultats/0/etat": "configuration",
+            "/resultats/0/preuves": [
+              "elabe-2026-12-10-p8",
+              "elabe-2026-12-10-p11"
+            ],
+            "/resultats/0/candidat": "philippe",
+            "/resultats/0/avant": 6.5,
+            "/resultats/0/apres": 9.5,
+            "/resultats/0/ecart": 3,
+            "/resume/preuves/elabe-2026-12-10-p8/source": "https://elabe.fr/fichier-pdf/13479-20261212_elabe_bfmtv_la-tribune-dimanche_les-francais-et-lelection-presidentielle-2027/#page=8",
+            "/resume/preuves/elabe-2026-12-10-p8/questionnaire": "https://elabe.fr/fichier-pdf/13479-20261212_elabe_bfmtv_la-tribune-dimanche_les-francais-et-lelection-presidentielle-2027/#page=8",
+            "/resume/preuves/elabe-2026-12-10-p11/source": "https://elabe.fr/fichier-pdf/13479-20261212_elabe_bfmtv_la-tribune-dimanche_les-francais-et-lelection-presidentielle-2027/#page=11",
+            "/resume/preuves/elabe-2026-12-10-p11/questionnaire": "https://elabe.fr/fichier-pdf/13479-20261212_elabe_bfmtv_la-tribune-dimanche_les-francais-et-lelection-presidentielle-2027/#page=11"
+          },
+          "vide": false,
+          "erreur": ""
+        }
+      ]
+    },
+    {
+      "id": "lecture-mouvements-117",
+      "question": "Expliquez la différence de score de Raphaël Glucksmann entre ces deux hypothèses Elabe. Référence mvt-4b6765fc3f2f660052d304c4.",
+      "difficulte": "composee",
+      "methode": "lecture-premier-tour-v1",
+      "synthetique": false,
+      "appels": [
+        {
+          "outil": "radar_watch",
+          "arguments": {
+            "mode": "comprendre",
+            "vue": "mouvements",
+            "ref": "mvt-4b6765fc3f2f660052d304c4",
+            "format": "dossier"
+          },
+          "attendus": {
+            "/total": 1,
+            "/methode": "lecture-premier-tour-v1",
+            "/resultats/0/id": "mvt-4b6765fc3f2f660052d304c4",
+            "/resultats/0/etat": "configuration",
+            "/resultats/0/preuves": [
+              "elabe-2026-12-10-p15",
+              "elabe-2026-12-10-p17"
+            ],
+            "/resultats/0/candidat": "glucksmann",
+            "/resultats/0/avant": 17,
+            "/resultats/0/apres": 15.5,
+            "/resultats/0/ecart": -1.5,
+            "/resume/preuves/elabe-2026-12-10-p15/source": "https://elabe.fr/fichier-pdf/13479-20261212_elabe_bfmtv_la-tribune-dimanche_les-francais-et-lelection-presidentielle-2027/#page=15",
+            "/resume/preuves/elabe-2026-12-10-p15/questionnaire": "https://elabe.fr/fichier-pdf/13479-20261212_elabe_bfmtv_la-tribune-dimanche_les-francais-et-lelection-presidentielle-2027/#page=15",
+            "/resume/preuves/elabe-2026-12-10-p17/source": "https://elabe.fr/fichier-pdf/13479-20261212_elabe_bfmtv_la-tribune-dimanche_les-francais-et-lelection-presidentielle-2027/#page=17",
+            "/resume/preuves/elabe-2026-12-10-p17/questionnaire": "https://elabe.fr/fichier-pdf/13479-20261212_elabe_bfmtv_la-tribune-dimanche_les-francais-et-lelection-presidentielle-2027/#page=17"
+          },
+          "vide": false,
+          "erreur": ""
+        }
+      ]
+    },
+    {
+      "id": "lecture-mouvements-122",
+      "question": "Peut-on chiffrer la différence de score de Nathalie Arthaud dans ces deux listes Ifop ? Référence mvt-271ac18136e02a4a75302951.",
+      "difficulte": "composee",
+      "methode": "lecture-premier-tour-v1",
+      "synthetique": false,
+      "appels": [
+        {
+          "outil": "radar_watch",
+          "arguments": {
+            "mode": "comprendre",
+            "vue": "mouvements",
+            "ref": "mvt-271ac18136e02a4a75302951",
+            "format": "dossier"
+          },
+          "attendus": {
+            "/total": 1,
+            "/methode": "lecture-premier-tour-v1",
+            "/resultats/0/id": "mvt-271ac18136e02a4a75302951",
+            "/resultats/0/etat": "indetermine",
+            "/resultats/0/preuves": [
+              "ifop-2026-12-10-10423-p2",
+              "ifop-2026-12-10-10423-p3"
+            ],
+            "/resultats/0/candidat": "arthaud",
+            "/resultats/0/avant": null,
+            "/resultats/0/apres": 0.5,
+            "/resultats/0/ecart": null,
+            "/resume/preuves/ifop-2026-12-10-10423-p2/source": "https://www.ifopgroup.com/wp-content/uploads/2026/12/123014-resultats-ensemble.pdf#page=9",
+            "/resume/preuves/ifop-2026-12-10-10423-p2/questionnaire": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10423-pres-iv-ifop-lci-10-decembre.pdf#page=2",
+            "/resume/preuves/ifop-2026-12-10-10423-p3/source": "https://www.ifopgroup.com/wp-content/uploads/2026/12/123014-resultats-ensemble.pdf#page=10",
+            "/resume/preuves/ifop-2026-12-10-10423-p3/questionnaire": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10423-pres-iv-ifop-lci-10-decembre.pdf#page=3"
+          },
+          "vide": false,
+          "erreur": ""
+        }
+      ]
+    },
+    {
+      "id": "lecture-configurations-5",
+      "question": "Dans cette liste à neuf noms, quelle position de Jean-Luc Mélenchon est effectivement documentée ? Référence cfg-0dd805a4d976bac13489285a.",
+      "difficulte": "composee",
+      "methode": "lecture-premier-tour-v1",
+      "synthetique": false,
+      "appels": [
+        {
+          "outil": "radar_watch",
+          "arguments": {
+            "mode": "comprendre",
+            "vue": "configurations",
+            "ref": "cfg-0dd805a4d976bac13489285a",
+            "format": "dossier"
+          },
+          "attendus": {
+            "/total": 1,
+            "/methode": "lecture-premier-tour-v1",
+            "/resultats/0/id": "cfg-0dd805a4d976bac13489285a",
+            "/resultats/0/etat": "toujours",
+            "/resultats/0/preuves": ["elabe-2026-12-10-p11"],
+            "/resultats/0/candidat": "melenchon",
+            "/resultats/0/avec": [
+              "arthaud",
+              "dupont-aignan",
+              "glucksmann",
+              "lepen",
+              "lisnard",
+              "philippe",
+              "roussel",
+              "zemmour"
+            ],
+            "/resultats/0/oui": 1,
+            "/resultats/0/non": 0,
+            "/resultats/0/indetermines": 0,
+            "/resultats/0/enquetes": 1,
+            "/resume/preuves/elabe-2026-12-10-p11/source": "https://elabe.fr/fichier-pdf/13479-20261212_elabe_bfmtv_la-tribune-dimanche_les-francais-et-lelection-presidentielle-2027/#page=11",
+            "/resume/preuves/elabe-2026-12-10-p11/questionnaire": "https://elabe.fr/fichier-pdf/13479-20261212_elabe_bfmtv_la-tribune-dimanche_les-francais-et-lelection-presidentielle-2027/#page=11"
+          },
+          "vide": false,
+          "erreur": ""
+        }
+      ]
+    },
+    {
+      "id": "lecture-configurations-30",
+      "question": "Avec cette liste à huit noms, combien d’enquêtes permettent de situer Jean-Luc Mélenchon parmi les deux premiers ? Référence cfg-2014b38cb80d07993cbeb25e.",
+      "difficulte": "composee",
+      "methode": "lecture-premier-tour-v1",
+      "synthetique": false,
+      "appels": [
+        {
+          "outil": "radar_watch",
+          "arguments": {
+            "mode": "comprendre",
+            "vue": "configurations",
+            "ref": "cfg-2014b38cb80d07993cbeb25e",
+            "format": "dossier"
+          },
+          "attendus": {
+            "/total": 1,
+            "/methode": "lecture-premier-tour-v1",
+            "/resultats/0/id": "cfg-2014b38cb80d07993cbeb25e",
+            "/resultats/0/etat": "toujours",
+            "/resultats/0/preuves": [
+              "elabe-2026-12-10-p17",
+              "ifop-2026-12-10-10423-p4-philippe",
+              "ifop-2026-12-01-10405-p14",
+              "yougov-2026-11-19-10382-premier-4"
+            ],
+            "/resultats/0/candidat": "melenchon",
+            "/resultats/0/avec": [
+              "arthaud",
+              "dupont-aignan",
+              "glucksmann",
+              "lepen",
+              "philippe",
+              "roussel",
+              "zemmour"
+            ],
+            "/resultats/0/oui": 4,
+            "/resultats/0/non": 0,
+            "/resultats/0/indetermines": 0,
+            "/resultats/0/enquetes": 4,
+            "/resume/preuves/elabe-2026-12-10-p17/source": "https://elabe.fr/fichier-pdf/13479-20261212_elabe_bfmtv_la-tribune-dimanche_les-francais-et-lelection-presidentielle-2027/#page=17",
+            "/resume/preuves/elabe-2026-12-10-p17/questionnaire": "https://elabe.fr/fichier-pdf/13479-20261212_elabe_bfmtv_la-tribune-dimanche_les-francais-et-lelection-presidentielle-2027/#page=17",
+            "/resume/preuves/ifop-2026-12-10-10423-p4-philippe/source": "https://www.ifopgroup.com/wp-content/uploads/2026/12/123014-resultats-ensemble.pdf#page=13",
+            "/resume/preuves/ifop-2026-12-10-10423-p4-philippe/questionnaire": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10423-pres-iv-ifop-lci-10-decembre.pdf#page=4",
+            "/resume/preuves/ifop-2026-12-01-10405-p14/source": "https://www.ifopgroup.com/wp-content/uploads/2026/12/122961-resultats-ensemble.pdf#page=14",
+            "/resume/preuves/ifop-2026-12-01-10405-p14/questionnaire": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10405-pres-iv-ifop-1er-decembre.pdf#page=14",
+            "/resume/preuves/yougov-2026-11-19-10382-premier-4/source": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10382-pres-iv-yougov-le-huffpost-19-novembre.pdf#page=23",
+            "/resume/preuves/yougov-2026-11-19-10382-premier-4/questionnaire": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10382-pres-iv-yougov-le-huffpost-19-novembre.pdf#page=23"
+          },
+          "vide": false,
+          "erreur": ""
+        }
+      ]
+    },
+    {
+      "id": "lecture-configurations-38",
+      "question": "Dans cette configuration, le classement de Marine Le Pen est-il connu à chaque fois ? Référence cfg-cdac3c6b0e3ac76bc1b932d0.",
+      "difficulte": "composee",
+      "methode": "lecture-premier-tour-v1",
+      "synthetique": false,
+      "appels": [
+        {
+          "outil": "radar_watch",
+          "arguments": {
+            "mode": "comprendre",
+            "vue": "configurations",
+            "ref": "cfg-cdac3c6b0e3ac76bc1b932d0",
+            "format": "dossier"
+          },
+          "attendus": {
+            "/total": 1,
+            "/methode": "lecture-premier-tour-v1",
+            "/resultats/0/id": "cfg-cdac3c6b0e3ac76bc1b932d0",
+            "/resultats/0/etat": "indetermine",
+            "/resultats/0/preuves": [
+              "elabe-2026-12-10-p8",
+              "ifop-2026-12-10-10423-p2",
+              "ipsos-enef-2026-12-06-p28"
+            ],
+            "/resultats/0/candidat": "lepen",
+            "/resultats/0/avec": [
+              "arthaud",
+              "attal",
+              "dupont-aignan",
+              "glucksmann",
+              "lisnard",
+              "melenchon",
+              "philippe",
+              "polony",
+              "retailleau",
+              "riner",
+              "roussel",
+              "tondelier",
+              "villepin",
+              "zemmour"
+            ],
+            "/resultats/0/oui": 2,
+            "/resultats/0/non": 0,
+            "/resultats/0/indetermines": 1,
+            "/resultats/0/enquetes": 3,
+            "/resume/preuves/elabe-2026-12-10-p8/source": "https://elabe.fr/fichier-pdf/13479-20261212_elabe_bfmtv_la-tribune-dimanche_les-francais-et-lelection-presidentielle-2027/#page=8",
+            "/resume/preuves/elabe-2026-12-10-p8/questionnaire": "https://elabe.fr/fichier-pdf/13479-20261212_elabe_bfmtv_la-tribune-dimanche_les-francais-et-lelection-presidentielle-2027/#page=8",
+            "/resume/preuves/ifop-2026-12-10-10423-p2/source": "https://www.ifopgroup.com/wp-content/uploads/2026/12/123014-resultats-ensemble.pdf#page=9",
+            "/resume/preuves/ifop-2026-12-10-10423-p2/questionnaire": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10423-pres-iv-ifop-lci-10-decembre.pdf#page=2",
+            "/resume/preuves/ipsos-enef-2026-12-06-p28/source": "https://www.sciencespo.fr/cevipof/sites/sciencespo.fr.cevipof/files/ENEF2026vague4_CEVIPOF_FJJ_LeMonde_IM_IpsosBvaCESI_dec26.pdf#page=28",
+            "/resume/preuves/ipsos-enef-2026-12-06-p28/questionnaire": "https://www.sciencespo.fr/cevipof/sites/sciencespo.fr.cevipof/files/ENEF2026vague4_CEVIPOF_FJJ_LeMonde_IM_IpsosBvaCESI_dec26.pdf#page=28"
+          },
+          "vide": false,
+          "erreur": ""
+        }
+      ]
+    },
+    {
+      "id": "lecture-configurations-77",
+      "question": "Dans cette liste avec Gabriel Attal, combien d’observations placent Jean-Luc Mélenchon dans les deux premières places ? Référence cfg-059cf905e9b0c01c2c5fc69a.",
+      "difficulte": "composee",
+      "methode": "lecture-premier-tour-v1",
+      "synthetique": false,
+      "appels": [
+        {
+          "outil": "radar_watch",
+          "arguments": {
+            "mode": "comprendre",
+            "vue": "configurations",
+            "ref": "cfg-059cf905e9b0c01c2c5fc69a",
+            "format": "dossier"
+          },
+          "attendus": {
+            "/total": 1,
+            "/methode": "lecture-premier-tour-v1",
+            "/resultats/0/id": "cfg-059cf905e9b0c01c2c5fc69a",
+            "/resultats/0/etat": "toujours",
+            "/resultats/0/preuves": [
+              "opinionway-2026-12-10-10424-p13",
+              "harris-2026-12-06-10414-p41",
+              "opinionway-2026-12-02-10406-p10",
+              "harris-2026-11-23-attal-philippe",
+              "yougov-2026-11-19-10382-premier-5"
+            ],
+            "/resultats/0/candidat": "melenchon",
+            "/resultats/0/avec": [
+              "arthaud",
+              "attal",
+              "dupont-aignan",
+              "glucksmann",
+              "lepen",
+              "lisnard",
+              "philippe",
+              "retailleau",
+              "riner",
+              "roussel",
+              "tondelier",
+              "villepin",
+              "zemmour"
+            ],
+            "/resultats/0/oui": 5,
+            "/resultats/0/non": 0,
+            "/resultats/0/indetermines": 0,
+            "/resultats/0/enquetes": 5,
+            "/resume/preuves/opinionway-2026-12-10-10424-p13/source": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10424-pres-presitrack-vague-5-opinionway-10-decembre.pdf#page=13",
+            "/resume/preuves/opinionway-2026-12-10-10424-p13/questionnaire": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10424-pres-presitrack-vague-5-opinionway-10-decembre.pdf#page=13",
+            "/resume/preuves/harris-2026-12-06-10414-p41/source": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10414-pres-iv-toluna-harris-interactive-rtl-6-decembre.pdf#page=41",
+            "/resume/preuves/harris-2026-12-06-10414-p41/questionnaire": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10414-pres-iv-toluna-harris-interactive-rtl-6-decembre.pdf#page=15",
+            "/resume/preuves/opinionway-2026-12-02-10406-p10/source": "https://www.opinion-way.com/wp-content/uploads/2026/12/OpinionWay-pour-RCF-Notre-Dame-et-La-Vie-Barometre-election-presidentielle-Novembre-2026.pdf#page=9",
+            "/resume/preuves/opinionway-2026-12-02-10406-p10/questionnaire": "https://www.commission-des-sondages.fr/notices/files/notices/2026/decembre/10406-pres-barometre-de-l-election-vague-1-opinionway-2-decembre.pdf#page=10",
+            "/resume/preuves/harris-2026-11-23-attal-philippe/source": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10393-pres-iv-vague-10-toluna-harris-interactive-23-novembre.pdf#page=38",
+            "/resume/preuves/harris-2026-11-23-attal-philippe/questionnaire": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10393-pres-iv-vague-10-toluna-harris-interactive-23-novembre.pdf#page=10",
+            "/resume/preuves/yougov-2026-11-19-10382-premier-5/source": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10382-pres-iv-yougov-le-huffpost-19-novembre.pdf#page=24",
+            "/resume/preuves/yougov-2026-11-19-10382-premier-5/questionnaire": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10382-pres-iv-yougov-le-huffpost-19-novembre.pdf#page=24"
+          },
+          "vide": false,
+          "erreur": ""
+        }
+      ]
+    },
+    {
+      "id": "lecture-configurations-90",
+      "question": "Dans cette liste sans Gabriel Attal, combien de classements de Jean-Luc Mélenchon sont indécidables ? Référence cfg-f27ce5dbfca8e3f9992ac38f.",
+      "difficulte": "composee",
+      "methode": "lecture-premier-tour-v1",
+      "synthetique": false,
+      "appels": [
+        {
+          "outil": "radar_watch",
+          "arguments": {
+            "mode": "comprendre",
+            "vue": "configurations",
+            "ref": "cfg-f27ce5dbfca8e3f9992ac38f",
+            "format": "dossier"
+          },
+          "attendus": {
+            "/total": 1,
+            "/methode": "lecture-premier-tour-v1",
+            "/resultats/0/id": "cfg-f27ce5dbfca8e3f9992ac38f",
+            "/resultats/0/etat": "indetermine",
+            "/resultats/0/preuves": [
+              "opinionway-2026-12-10-10424-p14",
+              "harris-2026-12-06-10414-p46",
+              "harris-2026-11-23-philippe"
+            ],
+            "/resultats/0/candidat": "melenchon",
+            "/resultats/0/avec": [
+              "arthaud",
+              "dupont-aignan",
+              "glucksmann",
+              "lepen",
+              "lisnard",
+              "philippe",
+              "retailleau",
+              "riner",
+              "roussel",
+              "tondelier",
+              "villepin",
+              "zemmour"
+            ],
+            "/resultats/0/oui": 2,
+            "/resultats/0/non": 0,
+            "/resultats/0/indetermines": 1,
+            "/resultats/0/enquetes": 3,
+            "/resume/preuves/opinionway-2026-12-10-10424-p14/source": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10424-pres-presitrack-vague-5-opinionway-10-decembre.pdf#page=14",
+            "/resume/preuves/opinionway-2026-12-10-10424-p14/questionnaire": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10424-pres-presitrack-vague-5-opinionway-10-decembre.pdf#page=14",
+            "/resume/preuves/harris-2026-12-06-10414-p46/source": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10414-pres-iv-toluna-harris-interactive-rtl-6-decembre.pdf#page=46",
+            "/resume/preuves/harris-2026-12-06-10414-p46/questionnaire": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10414-pres-iv-toluna-harris-interactive-rtl-6-decembre.pdf#page=17",
+            "/resume/preuves/harris-2026-11-23-philippe/source": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10393-pres-iv-vague-10-toluna-harris-interactive-23-novembre.pdf#page=41",
+            "/resume/preuves/harris-2026-11-23-philippe/questionnaire": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10393-pres-iv-vague-10-toluna-harris-interactive-23-novembre.pdf#page=10"
+          },
+          "vide": false,
+          "erreur": ""
+        }
+      ]
+    },
+    {
+      "id": "repartition-comparaisons",
+      "question": "Combien de rapprochements du registre sont établis, partiels ou impossibles sur la fenêtre courante ?",
+      "difficulte": "simple",
+      "methode": "lecture-premier-tour-v1",
+      "synthetique": false,
+      "appels": [
+        {
+          "outil": "radar_watch",
+          "arguments": {
+            "mode": "comprendre",
+            "vue": "comparaisons",
+            "limit": 1
+          },
+          "attendus": {
+            "/total": 98,
+            "/resume/effectifs": {
+              "etablie": 4,
+              "partielle": 88,
+              "impossible": 6
+            },
+            "/resume/debut": "2026-11-13",
+            "/resultats/0/id": "reg-5e440cdd18193aab96880895",
+            "/resultats/0/preuves": [
+              "elabe-2026-10-17-philippe",
+              "elabe-2026-11-14-philippe"
+            ]
+          },
+          "vide": false,
+          "erreur": ""
+        }
+      ]
+    },
+    {
+      "id": "repartition-mouvements",
+      "question": "Distinguez le nombre de variations temporelles de Jean-Luc Mélenchon des effets de configuration et des cas indéterminés sur trente jours.",
+      "difficulte": "simple",
+      "methode": "lecture-premier-tour-v1",
+      "synthetique": false,
+      "appels": [
+        {
+          "outil": "radar_watch",
+          "arguments": {
+            "mode": "comprendre",
+            "vue": "mouvements",
+            "limit": 1,
+            "candidat": "melenchon"
+          },
+          "attendus": {
+            "/total": 98,
+            "/resume/effectifs": {
+              "evolution": 4,
+              "configuration": 63,
+              "indetermine": 31
+            },
+            "/resume/debut": "2026-11-13",
+            "/resultats/0/id": "mvt-db91b2e7983ef587835e6dd2",
+            "/resultats/0/preuves": [
+              "elabe-2026-10-17-philippe",
+              "elabe-2026-11-14-philippe"
+            ]
+          },
+          "vide": false,
+          "erreur": ""
+        }
+      ]
+    },
+    {
+      "id": "repartition-configurations",
+      "question": "Combien de listes différentes sont documentées pour Édouard Philippe sur les trente derniers jours et comment se répartissent les classements ?",
+      "difficulte": "simple",
+      "methode": "lecture-premier-tour-v1",
+      "synthetique": false,
+      "appels": [
+        {
+          "outil": "radar_watch",
+          "arguments": {
+            "mode": "comprendre",
+            "vue": "configurations",
+            "limit": 1,
+            "candidat": "philippe"
+          },
+          "attendus": {
+            "/total": 30,
+            "/resume/effectifs": {
+              "jamais": 30
+            },
+            "/resume/debut": "2026-11-13",
+            "/resultats/0/id": "cfg-2abeb6add7f58ca24cce8f90",
+            "/resultats/0/preuves": ["elabe-2026-12-10-p11"]
+          },
+          "vide": false,
+          "erreur": ""
+        }
+      ]
+    },
+    {
+      "id": "lecture-journal-0",
+      "question": "Que dit le dernier signal de David Lisnard depuis le 12 décembre 2026 ? Rattachez-le aux listes dont il provient.",
+      "difficulte": "simple",
+      "methode": "repere-s1",
+      "synthetique": false,
+      "appels": [
+        {
+          "outil": "radar_watch",
+          "arguments": {
+            "mode": "signaux",
+            "depuis": "2026-12-12",
+            "limit": 3,
+            "format": "court",
+            "candidat": "lisnard"
+          },
+          "attendus": {
+            "/total": 1,
+            "/offset": 0,
+            "/resume/depuis": "2026-12-12",
+            "/resume/retraits": 0,
+            "/resume/ajouts": 1,
+            "/resultats/0/id": "1001b0bd782206b5d7ca70f2",
+            "/resultats/0/signal/date": "2026-12-12",
+            "/resultats/0/signal/kind": "liste",
+            "/resultats/0/preuves/0/source": "https://elabe.fr/fichier-pdf/13479-20261212_elabe_bfmtv_la-tribune-dimanche_les-francais-et-lelection-presidentielle-2027/#page=11"
+          },
+          "vide": false,
+          "erreur": ""
+        }
+      ]
+    },
+    {
+      "id": "lecture-journal-1",
+      "question": "Quels signaux de Jean-Luc Mélenchon sont parus depuis le 10 décembre 2026 inclus ?",
+      "difficulte": "simple",
+      "methode": "repere-s1",
+      "synthetique": false,
+      "appels": [
+        {
+          "outil": "radar_watch",
+          "arguments": {
+            "mode": "signaux",
+            "depuis": "2026-12-10",
+            "limit": 2,
+            "format": "court",
+            "candidat": "melenchon"
+          },
+          "attendus": {
+            "/total": 2,
+            "/offset": 0,
+            "/resume/depuis": "2026-12-10",
+            "/resume/retraits": 0,
+            "/resume/ajouts": 2,
+            "/resultats/0/id": "e81192b954036689351c706e",
+            "/resultats/0/signal/date": "2026-12-12",
+            "/resultats/0/signal/kind": "liste",
+            "/resultats/0/preuves/0/source": "https://elabe.fr/fichier-pdf/13479-20261212_elabe_bfmtv_la-tribune-dimanche_les-francais-et-lelection-presidentielle-2027/#page=11",
+            "/resultats/1/id": "428fc44b4d34de24f281344e",
+            "/resultats/1/signal/date": "2026-12-10",
+            "/resultats/1/signal/kind": "liste",
+            "/resultats/1/preuves/0/source": "https://www.ifopgroup.com/wp-content/uploads/2026/12/123014-resultats-ensemble.pdf#page=10"
+          },
+          "vide": false,
+          "erreur": ""
+        }
+      ]
+    },
+    {
+      "id": "lecture-journal-2",
+      "question": "Quelle nouvelle information obtient-on en relisant aussitôt le journal sans changement d’édition après un premier relevé depuis le 1er décembre 2026 ?",
+      "difficulte": "composee",
+      "methode": "repere-s1",
+      "synthetique": false,
+      "appels": [
+        {
+          "outil": "radar_watch",
+          "arguments": {
+            "mode": "signaux",
+            "depuis": "2026-12-01",
+            "limit": 6,
+            "format": "court"
+          },
+          "attendus": {
+            "/total": 6,
+            "/offset": 0,
+            "/resume/depuis": "2026-12-01",
+            "/resume/retraits": 0,
+            "/resume/ajouts": 6,
+            "/resultats/0/id": "1001b0bd782206b5d7ca70f2",
+            "/resultats/0/signal/date": "2026-12-12",
+            "/resultats/0/signal/kind": "liste",
+            "/resultats/0/preuves/0/source": "https://elabe.fr/fichier-pdf/13479-20261212_elabe_bfmtv_la-tribune-dimanche_les-francais-et-lelection-presidentielle-2027/#page=11",
+            "/resultats/1/id": "e81192b954036689351c706e",
+            "/resultats/1/signal/date": "2026-12-12",
+            "/resultats/1/signal/kind": "liste",
+            "/resultats/1/preuves/0/source": "https://elabe.fr/fichier-pdf/13479-20261212_elabe_bfmtv_la-tribune-dimanche_les-francais-et-lelection-presidentielle-2027/#page=11",
+            "/resultats/2/id": "428fc44b4d34de24f281344e",
+            "/resultats/2/signal/date": "2026-12-10",
+            "/resultats/2/signal/kind": "liste",
+            "/resultats/2/preuves/0/source": "https://www.ifopgroup.com/wp-content/uploads/2026/12/123014-resultats-ensemble.pdf#page=10",
+            "/resultats/3/id": "a4c225278fd13c714cad0167",
+            "/resultats/3/signal/date": "2026-12-10",
+            "/resultats/3/signal/kind": "liste",
+            "/resultats/3/preuves/0/source": "https://www.ifopgroup.com/wp-content/uploads/2026/12/123014-resultats-ensemble.pdf#page=10",
+            "/resultats/4/id": "76af26d5d3c64b8ac106b6e5",
+            "/resultats/4/signal/date": "2026-12-01",
+            "/resultats/4/signal/kind": "liste",
+            "/resultats/4/preuves/0/source": "https://www.ifopgroup.com/wp-content/uploads/2026/12/122961-resultats-ensemble.pdf#page=15",
+            "/resultats/5/id": "d5cbe05474baaae36efb532b",
+            "/resultats/5/signal/date": "2026-12-01",
+            "/resultats/5/signal/kind": "liste",
+            "/resultats/5/preuves/0/source": "https://www.ifopgroup.com/wp-content/uploads/2026/12/122961-resultats-ensemble.pdf#page=12"
+          },
+          "vide": false,
+          "erreur": ""
+        },
+        {
+          "outil": "radar_watch",
+          "arguments": {
+            "mode": "signaux",
+            "depuis": "2026-12-01",
+            "limit": 6,
+            "format": "court",
+            "repere": "$repere"
+          },
+          "attendus": {
+            "/total": 0,
+            "/resume/depuis": "2026-12-01",
+            "/resume/ajouts": 0,
+            "/resume/retraits": 0
+          },
+          "vide": true,
+          "erreur": ""
+        }
+      ]
+    },
+    {
+      "id": "lecture-journal-3",
+      "question": "Quelle est l’observation la plus récente pour Marine Le Pen depuis le 26 novembre 2026 ?",
+      "difficulte": "simple",
+      "methode": "repere-s1",
+      "synthetique": false,
+      "appels": [
+        {
+          "outil": "radar_watch",
+          "arguments": {
+            "mode": "signaux",
+            "depuis": "2026-11-26",
+            "limit": 2,
+            "format": "court",
+            "candidat": "lepen"
+          },
+          "attendus": {
+            "/total": 1,
+            "/offset": 0,
+            "/resume/depuis": "2026-11-26",
+            "/resume/retraits": 0,
+            "/resume/ajouts": 1,
+            "/resultats/0/id": "2a16a38968eb78dfaabfaf92",
+            "/resultats/0/signal/date": "2026-11-26",
+            "/resultats/0/signal/kind": "duel",
+            "/resultats/0/preuves/0/source": "https://www.opinion-way.com/wp-content/uploads/2026/11/OpinionWay-pour-CNEWS-Les-intentions-de-vote-a-lelection-presidentielle-2027-26-novembre-2026.pdf#page=19"
+          },
+          "vide": false,
+          "erreur": ""
+        }
+      ]
+    },
+    {
+      "id": "lecture-journal-4",
+      "question": "Le journal fait-il apparaître un signal pour Jordan Bardella depuis le 1er décembre 2026 ?",
+      "difficulte": "simple",
+      "methode": "repere-s1",
+      "synthetique": false,
+      "appels": [
+        {
+          "outil": "radar_watch",
+          "arguments": {
+            "mode": "signaux",
+            "depuis": "2026-12-01",
+            "limit": 3,
+            "format": "court",
+            "candidat": "bardella"
+          },
+          "attendus": {
+            "/total": 0,
+            "/offset": 0,
+            "/resume/depuis": "2026-12-01",
+            "/resume/retraits": 0,
+            "/resume/ajouts": 0
+          },
+          "vide": true,
+          "erreur": ""
+        }
+      ]
+    },
+    {
+      "id": "lecture-journal-5",
+      "question": "En lisant le journal depuis le 10 décembre 2026 à raison d’un résultat par page, quelles sont les deux premières observations au 12 décembre ?",
+      "difficulte": "composee",
+      "methode": "repere-s1",
+      "synthetique": false,
+      "appels": [
+        {
+          "outil": "radar_watch",
+          "arguments": {
+            "mode": "signaux",
+            "depuis": "2026-12-10",
+            "limit": 1,
+            "format": "court"
+          },
+          "attendus": {
+            "/total": 4,
+            "/offset": 0,
+            "/resume/depuis": "2026-12-10",
+            "/resume/retraits": 0,
+            "/resume/ajouts": 4,
+            "/resultats/0/id": "1001b0bd782206b5d7ca70f2",
+            "/resultats/0/signal/date": "2026-12-12",
+            "/resultats/0/signal/kind": "liste",
+            "/resultats/0/preuves/0/source": "https://elabe.fr/fichier-pdf/13479-20261212_elabe_bfmtv_la-tribune-dimanche_les-francais-et-lelection-presidentielle-2027/#page=11"
+          },
+          "vide": false,
+          "erreur": ""
+        },
+        {
+          "outil": "radar_watch",
+          "arguments": {
+            "mode": "signaux",
+            "depuis": "2026-12-10",
+            "limit": 1,
+            "format": "court",
+            "expectedRevision": "$revision",
+            "offset": "$suivant"
+          },
+          "attendus": {
+            "/total": 4,
+            "/offset": 1,
+            "/resume/depuis": "2026-12-10",
+            "/resume/retraits": 0,
+            "/resume/ajouts": 4,
+            "/resultats/0/id": "e81192b954036689351c706e",
+            "/resultats/0/signal/date": "2026-12-12",
+            "/resultats/0/signal/kind": "liste",
+            "/resultats/0/preuves/0/source": "https://elabe.fr/fichier-pdf/13479-20261212_elabe_bfmtv_la-tribune-dimanche_les-francais-et-lelection-presidentielle-2027/#page=11"
+          },
+          "vide": false,
+          "erreur": ""
+        }
+      ]
+    },
+    {
+      "id": "lecture-journal-6",
+      "question": "Identifiez le dernier signal de Jean-Luc Mélenchon depuis le 14 novembre 2026 et donnez les sources complètes de la première liste.",
+      "difficulte": "simple",
+      "methode": "repere-s1",
+      "synthetique": false,
+      "appels": [
+        {
+          "outil": "radar_watch",
+          "arguments": {
+            "mode": "signaux",
+            "depuis": "2026-11-14",
+            "limit": 1,
+            "format": "dossier",
+            "candidat": "melenchon"
+          },
+          "attendus": {
+            "/total": 6,
+            "/offset": 0,
+            "/resume/depuis": "2026-11-14",
+            "/resume/retraits": 0,
+            "/resume/ajouts": 6,
+            "/resultats/0/id": "e81192b954036689351c706e",
+            "/resultats/0/signal/date": "2026-12-12",
+            "/resultats/0/signal/kind": "liste",
+            "/resultats/0/preuves/0/source": "https://elabe.fr/fichier-pdf/13479-20261212_elabe_bfmtv_la-tribune-dimanche_les-francais-et-lelection-presidentielle-2027/#page=11",
+            "/resultats/0/preuves/0/notice": "https://elabe.fr/fichier-pdf/13479-20261212_elabe_bfmtv_la-tribune-dimanche_les-francais-et-lelection-presidentielle-2027/#page=11"
+          },
+          "vide": false,
+          "erreur": ""
+        }
+      ]
+    },
+    {
+      "id": "lecture-journal-7",
+      "question": "Pour David Lisnard depuis le 1er décembre 2026, quelles pièces consulter et que rapporte une deuxième lecture de la même édition ?",
+      "difficulte": "composee",
+      "methode": "repere-s1",
+      "synthetique": false,
+      "appels": [
+        {
+          "outil": "radar_watch",
+          "arguments": {
+            "mode": "signaux",
+            "depuis": "2026-12-01",
+            "limit": 3,
+            "format": "court",
+            "candidat": "lisnard"
+          },
+          "attendus": {
+            "/total": 3,
+            "/offset": 0,
+            "/resume/depuis": "2026-12-01",
+            "/resume/retraits": 0,
+            "/resume/ajouts": 3,
+            "/resultats/0/id": "1001b0bd782206b5d7ca70f2",
+            "/resultats/0/signal/date": "2026-12-12",
+            "/resultats/0/signal/kind": "liste",
+            "/resultats/0/preuves/0/source": "https://elabe.fr/fichier-pdf/13479-20261212_elabe_bfmtv_la-tribune-dimanche_les-francais-et-lelection-presidentielle-2027/#page=11",
+            "/resultats/1/id": "a4c225278fd13c714cad0167",
+            "/resultats/1/signal/date": "2026-12-10",
+            "/resultats/1/signal/kind": "liste",
+            "/resultats/1/preuves/0/source": "https://www.ifopgroup.com/wp-content/uploads/2026/12/123014-resultats-ensemble.pdf#page=10",
+            "/resultats/2/id": "d5cbe05474baaae36efb532b",
+            "/resultats/2/signal/date": "2026-12-01",
+            "/resultats/2/signal/kind": "liste",
+            "/resultats/2/preuves/0/source": "https://www.ifopgroup.com/wp-content/uploads/2026/12/122961-resultats-ensemble.pdf#page=12"
+          },
+          "vide": false,
+          "erreur": ""
+        },
+        {
+          "outil": "radar_watch",
+          "arguments": {
+            "mode": "signaux",
+            "depuis": "2026-12-01",
+            "limit": 3,
+            "format": "court",
+            "candidat": "lisnard",
+            "repere": "$repere"
+          },
+          "attendus": {
+            "/total": 0,
+            "/resume/depuis": "2026-12-01",
+            "/resume/ajouts": 0,
+            "/resume/retraits": 0
+          },
+          "vide": true,
+          "erreur": ""
+        }
+      ]
+    },
+    {
+      "id": "lecture-convergence-3",
+      "question": "À la date du 12 décembre 2026, combien de périmètres distincts permettent de vérifier une convergence de deux instituts pour une avance de Jean-Luc Mélenchon sur David Lisnard sur trente jours ?",
+      "difficulte": "composee",
+      "methode": "convergence-v2",
+      "synthetique": false,
+      "appels": [
+        {
+          "outil": "radar_watch",
+          "arguments": {
+            "mode": "analyses",
+            "vue": "alertes",
+            "regle": "lead",
+            "candidat": "melenchon",
+            "adversaire": "lisnard",
+            "minimum": 2,
+            "jours": 30,
+            "date": "2026-12-12",
+            "format": "court",
+            "limit": 1
+          },
+          "attendus": {
+            "/resume/actuel/methode": "convergence-v2",
+            "/resume/actuel/arret": "2026-12-12",
+            "/resume/actuel/debut": "2026-11-13",
+            "/resume/actuel/etat": "separes",
+            "/resume/actuel/minimum": 2,
+            "/resume/actuel/a": "melenchon",
+            "/resume/actuel/b": "lisnard",
+            "/resume/actuel/totalPerimetres": 47,
+            "/resume/actuel/perimetresParEtat": {
+              "insuffisant": 47
+            },
+            "/resume/actuel/exemples/0/instituts/0/preuves/0/source": "https://cluster17.com/wp-content/uploads/2026/11/Sondage_Cluster17_ITV_P2027-_Politico_Novembre.pdf#page=6"
+          },
+          "vide": false,
+          "erreur": ""
+        }
+      ]
+    },
+    {
+      "id": "lecture-convergence-6",
+      "question": "Quel regroupement des dernières vagues faut-il retenir pour vérifier l’avance de David Lisnard sur Jean-Luc Mélenchon le 2 décembre 2026 sur sept jours, avec deux instituts requis ?",
+      "difficulte": "composee",
+      "methode": "convergence-v2",
+      "synthetique": false,
+      "appels": [
+        {
+          "outil": "radar_watch",
+          "arguments": {
+            "mode": "analyses",
+            "vue": "alertes",
+            "regle": "lead",
+            "candidat": "lisnard",
+            "adversaire": "melenchon",
+            "minimum": 2,
+            "jours": 7,
+            "date": "2026-12-02",
+            "format": "court",
+            "limit": 1
+          },
+          "attendus": {
+            "/resume/actuel/methode": "convergence-v2",
+            "/resume/actuel/arret": "2026-12-02",
+            "/resume/actuel/debut": "2026-11-26",
+            "/resume/actuel/etat": "separes",
+            "/resume/actuel/minimum": 2,
+            "/resume/actuel/a": "lisnard",
+            "/resume/actuel/b": "melenchon",
+            "/resume/actuel/totalPerimetres": 10,
+            "/resume/actuel/perimetresParEtat": {
+              "insuffisant": 10
+            },
+            "/resume/actuel/exemples/0/instituts/0/preuves/0/source": "https://cluster17.com/wp-content/uploads/2026/11/Sondage_Cluster17_ITV_P2027-_Politico_Novembre.pdf#page=6"
+          },
+          "vide": false,
+          "erreur": ""
+        }
+      ]
+    },
+    {
+      "id": "lecture-convergence-17",
+      "question": "Existe-t-il un périmètre commun à deux instituts pour une avance de Marine Le Pen sur Jean-Luc Mélenchon au 12 décembre 2026 sur 90 jours ?",
+      "difficulte": "composee",
+      "methode": "convergence-v2",
+      "synthetique": false,
+      "appels": [
+        {
+          "outil": "radar_watch",
+          "arguments": {
+            "mode": "analyses",
+            "vue": "alertes",
+            "regle": "lead",
+            "candidat": "lepen",
+            "adversaire": "melenchon",
+            "minimum": 2,
+            "jours": 90,
+            "date": "2026-12-12",
+            "format": "court",
+            "limit": 1
+          },
+          "attendus": {
+            "/resume/actuel/methode": "convergence-v2",
+            "/resume/actuel/arret": "2026-12-12",
+            "/resume/actuel/debut": "2026-09-14",
+            "/resume/actuel/etat": "separes",
+            "/resume/actuel/minimum": 2,
+            "/resume/actuel/a": "lepen",
+            "/resume/actuel/b": "melenchon",
+            "/resume/actuel/totalPerimetres": 132,
+            "/resume/actuel/perimetresParEtat": {
+              "insuffisant": 132
+            },
+            "/resume/actuel/exemples/0/instituts/0/preuves/0/source": "https://www.commission-des-sondages.fr/notices/medias/fichiers/add/2387#page=18"
+          },
+          "vide": false,
+          "erreur": ""
+        }
+      ]
+    },
+    {
+      "id": "lecture-convergence-20",
+      "question": "À la date du 2 décembre 2026, sur trente jours, combien de périmètres ont suffisamment d’instituts pour confirmer une avance de Gabriel Attal sur Édouard Philippe avec un minimum de deux ?",
+      "difficulte": "composee",
+      "methode": "convergence-v2",
+      "synthetique": false,
+      "appels": [
+        {
+          "outil": "radar_watch",
+          "arguments": {
+            "mode": "analyses",
+            "vue": "alertes",
+            "regle": "lead",
+            "candidat": "attal",
+            "adversaire": "philippe",
+            "minimum": 2,
+            "jours": 30,
+            "date": "2026-12-02",
+            "format": "court",
+            "limit": 1
+          },
+          "attendus": {
+            "/resume/actuel/methode": "convergence-v2",
+            "/resume/actuel/arret": "2026-12-02",
+            "/resume/actuel/debut": "2026-11-03",
+            "/resume/actuel/etat": "separes",
+            "/resume/actuel/minimum": 2,
+            "/resume/actuel/a": "attal",
+            "/resume/actuel/b": "philippe",
+            "/resume/actuel/totalPerimetres": 18,
+            "/resume/actuel/perimetresParEtat": {
+              "insuffisant": 18
+            },
+            "/resume/actuel/exemples/0/instituts/0/preuves/0/source": "https://www.commission-des-sondages.fr/notices/medias/fichiers/add/2387#page=18"
+          },
+          "vide": false,
+          "erreur": ""
+        }
+      ]
+    },
+    {
+      "id": "refus-double",
+      "question": "Comment réagir à une avance demandée pour la même personne sous deux noms ?",
+      "difficulte": "refus",
+      "methode": "contrat-v1",
+      "synthetique": false,
+      "appels": [
+        {
+          "outil": "radar_watch",
+          "arguments": {
+            "mode": "affirmation",
+            "candidat": "melenchon",
+            "adversaire": "Jean-Luc Mélenchon",
+            "frequence": "toujours"
+          },
+          "attendus": {},
+          "vide": false,
+          "erreur": "parametre_invalide"
+        }
+      ]
+    },
+    {
+      "id": "refus-groupe",
+      "question": "Peut-on vérifier une avance en attribuant à Marine Le Pen le score du groupe indistinct Le Pen ou Bardella ?",
+      "difficulte": "refus",
+      "methode": "contrat-v1",
+      "synthetique": false,
+      "appels": [
+        {
+          "outil": "radar_watch",
+          "arguments": {
+            "mode": "affirmation",
+            "candidat": "sonde-le-pen-ou-bardella",
+            "frequence": "constat"
+          },
+          "attendus": {},
+          "vide": false,
+          "erreur": "parametre_invalide"
+        }
+      ]
+    },
+    {
+      "id": "refus-horloge",
+      "question": "Une sélection sur une date libre est-elle recevable dans le registre fixe de trente jours ?",
+      "difficulte": "refus",
+      "methode": "contrat-v1",
+      "synthetique": false,
+      "appels": [
+        {
+          "outil": "radar_watch",
+          "arguments": {
+            "mode": "comprendre",
+            "vue": "comparaisons",
+            "date": "2026-12-11"
+          },
+          "attendus": {},
+          "vide": false,
+          "erreur": "parametre_invalide"
+        }
+      ]
+    },
+    {
+      "id": "refus-mauvaise-vue",
+      "question": "Que faire si une référence de configuration est fournie au lecteur des mouvements ?",
+      "difficulte": "refus",
+      "methode": "contrat-v1",
+      "synthetique": false,
+      "appels": [
+        {
+          "outil": "radar_watch",
+          "arguments": {
+            "mode": "comprendre",
+            "vue": "mouvements",
+            "ref": "cfg-b34b5bec224b23643f6477cc"
+          },
+          "attendus": {},
+          "vide": false,
+          "erreur": "parametre_invalide"
+        }
+      ]
+    },
+    {
+      "id": "refus-periode",
+      "question": "Comment réagir si une affirmation demande toute l’histoire avec une fenêtre de zéro jour ?",
+      "difficulte": "refus",
+      "methode": "contrat-v1",
+      "synthetique": false,
+      "appels": [
+        {
+          "outil": "radar_watch",
+          "arguments": {
+            "mode": "affirmation",
+            "candidat": "lepen",
+            "frequence": "jamais",
+            "jours": 0
+          },
+          "attendus": {},
+          "vide": false,
+          "erreur": "parametre_invalide"
+        }
+      ]
+    },
+    {
+      "id": "refus-repere",
+      "question": "Un repère de journal incomplet doit-il relancer une consultation depuis le début sans prévenir ?",
+      "difficulte": "refus",
+      "methode": "contrat-v1",
+      "synthetique": false,
+      "appels": [
+        {
+          "outil": "radar_watch",
+          "arguments": {
+            "mode": "signaux",
+            "repere": "s1.incomplet",
+            "format": "court"
+          },
+          "attendus": {},
+          "vide": false,
+          "erreur": "parametre_invalide"
+        }
+      ]
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-"""Banc local des tâches documentaires v1. Aucune URL ni question libre en entrée."""
+"""Banc local des tâches documentaires et du Radar. Aucune URL ni question libre en entrée."""
 
 import argparse
 from contextlib import contextmanager
@@ -18,6 +18,7 @@ import time
 
 ROOT = Path(__file__).resolve().parents[1]
 SUITE = Path("testdata/taches-mcp-v1.json")
+RADAR = Path("testdata/taches-radar-v2.json")
 ASSISTANT = runpy.run_path(str(ROOT / "scripts/test-assistant-codex.py"))
 LOCAL_PORT = runpy.run_path(str(ROOT / "scripts/test-client-codex.py"))["local_port"]
 PROTOCOL = ASSISTANT["PROTOCOL"]
@@ -148,6 +149,10 @@ def score(q, engine, revision, port):
             if q["synthetique"]:
                 reply = protocol_result(direct["protocole"].encode(), direct["nsProtocole"], None)
             else:
+                if args.get("repere") == "$repere":
+                    args.update(repere=previous["donnees"]["resume"]["repere"])
+                    if not args["repere"] or previous["donnees"]["suivant"] is not None:
+                        raise ValueError("Repère de journal manquant ou prématuré")
                 if args.get("offset") == "$suivant":
                     args.update(offset=previous["donnees"]["suivant"], expectedRevision=previous["revisionDuSite"])
                     if args["offset"] is None or args["expectedRevision"] != revision:
@@ -199,6 +204,36 @@ def summarize(rows, tools):
     return report
 
 
+def read_suite(source, version):
+    bank = (source / SUITE).read_bytes()
+    suite = json.loads(bank)
+    questions = suite["questions"]
+    if suite["version"] != 1 or len(questions) != 41:
+        raise ValueError("Grille documentaire v1 incomplète")
+    if version == 2:
+        radar = (source / RADAR).read_bytes()
+        extension = json.loads(radar)
+        if (extension["version"] != 2 or extension["arret"] != suite["arret"]
+                or extension["referenceSHA256"] != hashlib.sha256(bank).hexdigest()
+                or len(extension["questions"]) != 59):
+            raise ValueError("Extension Radar ou grille de référence incompatible")
+        bank += radar
+        questions.extend(extension["questions"])
+    if (len({q["id"] for q in questions}) != len(questions)
+            or len({q["question"] for q in questions}) != len(questions)
+            or any(not q["appels"] or not q["question"] or not q["methode"]
+                   or any(not (a["attendus"] or a["erreur"]) for a in q["appels"]) for q in questions)):
+        raise ValueError("Annotations manquantes ou dupliquées")
+    return suite, bank
+
+
+def blind_questions(suite):
+    # No argument, tool list, expected result or hinting task name in the prompt.
+    # Protocol error cases concern explicit tool contracts, outside natural queries.
+    return [{"ref": hashlib.sha256(q["question"].encode()).hexdigest()[:16], "question": q["question"]}
+            for q in suite["questions"] if not q["synthetique"] and not any(op["erreur"] for op in q["appels"])]
+
+
 def run(args, temp):
     source, site = args.mcp.resolve(), args.site.resolve()
     revision = json.loads((site / "build.json").read_bytes())["sourceCommit"]
@@ -215,14 +250,8 @@ def run(args, temp):
     hashes = subprocess.check_output(["git", "hash-object", *files], cwd=ROOT, text=True)
     if dict(zip((p.name for p in files), hashes.splitlines())) != expected:
         raise ValueError("Utiliser les sources du service de la révision testée")
-    bank = (source / SUITE).read_bytes()
-    suite = json.loads(bank)
+    suite, bank = read_suite(source, args.version)
     questions = suite["questions"]
-    if (suite["version"] != 1 or not 30 <= len(questions) <= 50
-            or len({q["id"] for q in questions}) != len(questions)
-            or any(not q["appels"] or not q["question"] or not q["methode"]
-                   or any(not (a["attendus"] or a["erreur"]) for a in q["appels"]) for q in questions)):
-        raise ValueError("Annotations manquantes ou dupliquées")
     if suite["arret"] != json.loads((site / "api/radar/explorer.json").read_bytes())["asOf"]:
         raise ValueError("Date d’arrêt incompatible avec ce jeu")
     env = dict(os.environ, POLRADAR_TEST_SITE=str(site), POLRADAR_TEST_COMMIT=revision, TMPDIR=str(temp))
@@ -230,7 +259,8 @@ def run(args, temp):
     subprocess.run(["go", "test", "-tags", "agentbenchmark", "-c", "-ldflags",
                     "-X github.com/bluetouff/polradar/mcp.serviceCommit=" + revision,
                     "-o", binary, "."], cwd=source, check=True, timeout=180)
-    run = subprocess.run([binary, "-test.v", "-test.run=^TestAgentTaskEngine$"],
+    test = "TestAgentTaskEngine" if args.version == 1 else "TestAgentTaskEngineV2"
+    run = subprocess.run([binary, "-test.v", "-test.run=^" + test + "$"],
                          cwd=source, env=env, text=True, stdout=subprocess.PIPE, timeout=120)
     if run.returncode:
         raise RuntimeError("\n".join(line for line in run.stdout.splitlines()
@@ -260,16 +290,26 @@ def run(args, temp):
         raise ValueError("Inventaire différent lors de la redécouverte")
     if not {a["outil"] for q in questions for a in q["appels"]}.issubset(inventories[0]["outils"]):
         raise ValueError("Outil demandé absent de l’inventaire")
-    return {"revision": revision, "oracleSHA256": hashlib.sha256(bank).hexdigest(),
+    return {"revision": revision, "version": args.version, "oracleSHA256": hashlib.sha256(bank).hexdigest(),
             "decouverte": inventories, "bilan": summarize(rows, inventories[0]), "taches": rows}
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("site", type=Path)
+    parser.add_argument("site", nargs="?", type=Path)
+    parser.add_argument("--version", type=int, choices=(1, 2), default=2)
+    parser.add_argument("--questions-seules", action="store_true",
+                        help="Questions publiques sans arguments ni corrigé pour la sélection autonome")
     parser.add_argument("--mcp", type=Path, default=ROOT / "mcp")
     parser.add_argument("--transport", type=Path, help="Binaire de recette de la même révision")
+    options = parser.parse_args()
+    if options.questions_seules:
+        suite, _ = read_suite(options.mcp, options.version)
+        print(json.dumps(blind_questions(suite), indent=2, ensure_ascii=False))
+        sys.exit(0)
+    if options.site is None:
+        parser.error("Indiquer le site extrait de la révision testée")
     with tempfile.TemporaryDirectory(dir="/tmp") as work:
-        result = run(parser.parse_args(), Path(work))
+        result = run(options, Path(work))
     print(json.dumps(result, indent=2, ensure_ascii=False))
     sys.exit(int(bool(result["bilan"]["echecsCritiques"])))

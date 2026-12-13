@@ -30,6 +30,7 @@ type analysisQuestion struct {
 	Source  string   `json:"source,omitempty"`
 }
 type analysisDocument struct {
+	byID                              map[string]explorerFields
 	Version                           int
 	SourceCommit, AsOf, MethodVersion string
 	Methods                           []explorerFields
@@ -298,19 +299,35 @@ func (d *explorerData) analysisRows(ids []string) ([]*explorerRow, bool) {
 	}
 	return rs, true
 }
-func (c *snapshot) exploreAnalysis(d *explorerData, a radarArgs) (any, bool, error) {
+func (c *snapshot) analysisData(d *explorerData) (*analysisDocument, error) {
+	c.extraMu.Lock()
+	defer c.extraMu.Unlock()
+	if c.analysis != nil {
+		return c.analysis, nil
+	}
 	var doc analysisDocument
 	if readData(filepath.Join(c.root, "api", "radar", "analyses.json"), 4<<20, &doc) != nil || doc.Version != 1 || doc.AsOf != d.AsOf || doc.SourceCommit != d.SourceCommit || doc.MethodVersion != d.MethodVersion || doc.Edges == nil || len(doc.Methods) != len(d.Rows) || len(doc.Readings) == 0 || doc.Strength == nil || doc.Questions == nil {
-		return nil, false, invalidCorpus
+		return nil, invalidCorpus
 	}
 	methods := map[string]explorerFields{}
 	for _, m := range doc.Methods {
 		id, _ := m["id"].(string)
 		if d.rows[id] == nil || methods[id] != nil {
-			return nil, false, invalidCorpus
+			return nil, invalidCorpus
 		}
 		methods[id] = m
 	}
+	doc.byID = methods
+	c.analysis = &doc
+	return c.analysis, nil
+}
+
+func (c *snapshot) exploreAnalysis(d *explorerData, a radarArgs) (any, bool, error) {
+	doc, e := c.analysisData(d)
+	if e != nil {
+		return nil, false, e
+	}
+	methods := doc.byID
 	summary := explorerFields{"vue": a.Vue, "donnees": site + "/api/radar/analyses.json", "listes": site + "/api/radar/explorer.json"}
 	params := url.Values{"vue": {a.Vue}}
 	if a.Date != "" {
@@ -365,7 +382,11 @@ func (c *snapshot) exploreAnalysis(d *explorerData, a radarArgs) (any, bool, err
 				continue
 			}
 			kept = append(kept, r)
-			items = append(items, explorerFields{"liste": r, "ecart": scoreGap(r, a)})
+			var list any = r
+			if a.Format == "court" {
+				list = explorerFields{"id": r.ID, "enquete": r.Survey, "institut": r.Institute, "fin": r.End, "publication": r.Published, "source": r.Source, "url": r.URL, "results": []*explorerScore{r.score(a.Candidat), r.score(a.Adversaire)}}
+			}
+			items = append(items, explorerFields{"liste": list, "ecart": scoreGap(r, a)})
 		}
 		if a.Vue == "robustesse" {
 			summary["avant"] = pairCounts(all, a)
@@ -379,6 +400,12 @@ func (c *snapshot) exploreAnalysis(d *explorerData, a radarArgs) (any, bool, err
 			}
 		}
 		summary["bilan"] = pairCounts(kept, a)
+		if a.Format != "" {
+			summary["ecarts"] = gapBounds(kept, a)
+		}
+		if a.Format == "court" {
+			limit += " Seuls les scores A et B de chaque liste sont repris. Pour voir la liste entière, préciser format=dossier."
+		}
 		limit += " Écart A moins B en points. mixed indique des issues différentes dans une enquête, unknown une valeur manquante."
 	case "ecarts":
 		for _, e := range doc.Edges {
@@ -546,6 +573,9 @@ func (c *snapshot) exploreAnalysis(d *explorerData, a radarArgs) (any, bool, err
 		}
 		if a.Regle == "lead" {
 			summary["actuel"] = currentLead(d, a, methods)
+			if a.Format == "court" {
+				limit += " Un exemple par état de périmètre. Même requête avec format=dossier pour tous les groupes."
+			}
 			limit += " etat et resultats décrivent le déclenchement historique v1. Pour la situation à la date d’arrêt, lire actuel (convergence-v2). Chaque périmètre exige des dernières vagues toutes favorables, au minimum indiqué. Écart A moins B en points. Ne jamais agréger les périmètres."
 		}
 		limit += " Rejeu aux dates de publication dans la fenêtre glissante de terrain, sauf duel (première apparition dans le corpus). Depuis filtre les déclenchements. Aucun abonnement serveur."
@@ -553,6 +583,9 @@ func (c *snapshot) exploreAnalysis(d *explorerData, a radarArgs) (any, bool, err
 	start := min(a.Offset, len(items))
 	end := min(start+a.Limit, len(items))
 	result := explorerFields{"arret": d.AsOf, "methode": d.MethodVersion, "personnes": d.names, "total": len(items), "offset": start, "resume": summary, "proches": false, "limites": limit, "url": site + "/radar/analyses/#vue=" + a.Vue}
+	if a.Format == "court" && (a.Vue == "face" || a.Vue == "robustesse") {
+		result["personnes"] = map[string]string{a.Candidat: d.names[a.Candidat], a.Adversaire: d.names[a.Adversaire]}
+	}
 	params.Del("vue")
 	if len(params) > 0 {
 		result["url"] = result["url"].(string) + "&" + params.Encode()

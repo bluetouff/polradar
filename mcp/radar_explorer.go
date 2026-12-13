@@ -27,12 +27,14 @@ var radarDescriptions = map[string]string{
 	radarFind:          "Quelles listes ou quels duels ont été testés ? Filtrer par avec et sans. Si proches=true, lire manquants et enTrop avant de citer.",
 	radarSensitivity:   "Que change une candidature dans la même enquête ? Choisir type, puis lire les écarts B moins A en points. Aucun transfert déduit.",
 	radarQualification: "Où le candidat figure-t-il parmi les deux premiers ? Rangs observés, duels et écarts. topTwo nul reste indéterminé. Aucune probabilité.",
-	radarWatch:         "Suivre les publications ou vérifier un chiffre. Journal avec mode=signaux. Pour un score, mode=analyses, vue=origine, scores=[\"lisnard=23\"]. Pour une avance, vue=alertes, regle=lead. Pour les duels et reports, mode=parcours. limit=1 pour commencer.",
+	radarWatch:         "Sondages. mode=affirmation vérifie une fréquence, résume toutes les listes et cite les écarts extrêmes dans resume.ecarts. mode=comprendre compare les méthodes, explique les mouvements et décrit les configurations testées. Journal avec mode=signaux. Pour un score, mode=analyses et vue=origine. Pour une convergence, vue=alertes et regle=lead. Duels et reports avec mode=parcours.",
 	radarReplay:        "Qu’avait-on publié à cette date ? Distinguer la reconstitution de l’archive alors disponible (edition). Aucune causalité déduite.",
 	radarCompare:       "Lire les deux listes et leurs pages sources. Passer paire.id de radar_candidate_sensitivity dans paire.",
 }
 
 type radarArgs struct {
+	Famille          string   `json:"famille,omitempty" jsonschema:"comprendre. comparaisons par instituts, vagues, options, sansSerie. mouvements par evolution, configuration, indetermine. configurations par toutes, repetees, unique."`
+	Pivot            string   `json:"pivot,omitempty" jsonschema:"comprendre et configurations avec candidat. Distingue les listes avec et sans cette autre candidature, les présences incertaines restent séparées."`
 	Avec             []string `json:"avec,omitempty" jsonschema:"Identifiants ou noms complets requis dans la liste."`
 	Sans             []string `json:"sans,omitempty" jsonschema:"Identifiants ou noms complets à exclure."`
 	Tour             string   `json:"tour,omitempty" jsonschema:"Tour de scrutin, premier par défaut."`
@@ -41,13 +43,13 @@ type radarArgs struct {
 	Type             string   `json:"type,omitempty" jsonschema:"Type de changement de liste, retrait par défaut."`
 	Retrait          string   `json:"retrait,omitempty" jsonschema:"Personne retirée pour un retrait isolé."`
 	Paire            string   `json:"paire,omitempty" jsonschema:"Identifiant exact de la paire."`
-	Mode             string   `json:"mode,omitempty" jsonschema:"analyses ou parcours exigent vue. Sinon fournir depuis ou repere (signaux). candidat, liste et variation exigent candidat. scenarios accepte avec, sans, institut, tour."`
-	Vue              string   `json:"vue,omitempty" jsonschema:"parcours pour chemins, ecarts (2e et 3e), verifier, suivi, reports, retrait, integrer. analyses pour face, ecarts (A et B), robustesse, origine, instituts, lecture, solidite, questions, alertes."`
-	Ref              string   `json:"ref,omitempty" jsonschema:"Identifiant de liste ou de duel, ou du signal pour la vue suivi."`
-	Frequence        string   `json:"frequence,omitempty" jsonschema:"verifier ou claim avec candidat. Dans les deux premiers, parfois signifie au moins une fois."`
+	Mode             string   `json:"mode,omitempty" jsonschema:"affirmation exige candidat et frequence, adversaire facultatif. comprendre, analyses et parcours exigent vue. signaux attend depuis ou repere. scenarios, candidat, liste, variation exigent depuis."`
+	Vue              string   `json:"vue,omitempty" jsonschema:"comprendre pour comparaisons, mouvements, configurations. parcours pour chemins, ecarts (2e et 3e), verifier, suivi, reports, retrait, integrer. analyses pour face, ecarts (A et B), robustesse, origine, instituts, lecture, solidite, questions, alertes."`
+	Ref              string   `json:"ref,omitempty" jsonschema:"Identifiant d’un résultat de comprendre, d’une liste, d’un duel ou du signal pour suivi."`
+	Frequence        string   `json:"frequence,omitempty" jsonschema:"constat pour une affirmation sans quantificateur. Sinon toujours, parfois ou jamais. Parfois signifie au moins une fois. Vérifie la présence parmi les deux premiers, ou une avance stricte sur adversaire."`
 	Empreinte        string   `json:"empreinte,omitempty" jsonschema:"Vue integrer. Empreinte stamp avec ref pour vérifier la version citée."`
-	Jours            *int     `json:"jours,omitempty" jsonschema:"Fenêtre de terrain. 30 par défaut, 0 pour tout sauf questions et alertes."`
-	Adversaire       string   `json:"adversaire,omitempty" jsonschema:"Avec candidat pour face, ecarts en analyses, alertes lead ou duel et robustesse."`
+	Jours            *int     `json:"jours,omitempty" jsonschema:"Fenêtre de terrain. 30 par défaut. affirmation, questions et alertes exigent 7, 30 ou 90."`
+	Adversaire       string   `json:"adversaire,omitempty" jsonschema:"Avec candidat pour affirmation, face, ecarts en analyses, alertes lead ou duel et robustesse."`
 	Scores           []string `json:"scores,omitempty" jsonschema:"origine uniquement. Scores exacts sans unité, comme lisnard=23 ou 18.5."`
 	Enquete          string   `json:"enquete,omitempty" jsonschema:"Identifiant d’enquête à lire, ou à écarter en robustesse."`
 	Repetee          bool     `json:"repetee,omitempty" jsonschema:"Robustesse. Ne garder que les listes répétées dans des enquêtes distinctes après exclusions. Sinon ref restreint à sa liste exacte."`
@@ -59,6 +61,7 @@ type radarArgs struct {
 	Date             string   `json:"date,omitempty" jsonschema:"Dernière date de publication incluse, AAAA-MM-JJ."`
 	Depuis           string   `json:"depuis,omitempty" jsonschema:"Première date de publication incluse, AAAA-MM-JJ."`
 	Repere           string   `json:"repere,omitempty" jsonschema:"Mode signaux uniquement. Renvoyer resume.repere de la dernière page au relevé suivant avec le même candidat, sans expectedRevision."`
+	Format           string   `json:"format,omitempty" jsonschema:"affirmation et comprendre (court par défaut) ou signaux, face, robustesse et alerte lead (dossier par défaut). court synthétise et cite les pièces. dossier développe les preuves."`
 	Offset           int      `json:"offset,omitempty" jsonschema:"Valeur de suivant avec expectedRevision."`
 	Limit            int      `json:"limit,omitempty" jsonschema:"Lignes par page, 6 par défaut."`
 	ExpectedRevision string   `json:"expectedRevision,omitempty" jsonschema:"revisionDuSite complet de la première page."`
@@ -69,7 +72,7 @@ func radarSchema(name string, s *jsonschema.Schema) {
 		radarFind:          {"avec", "sans", "tour", "institut", "date", "depuis"},
 		radarSensitivity:   {"candidat", "type", "retrait", "institut", "date", "depuis"},
 		radarQualification: {"candidat", "institut", "date", "depuis", "base"},
-		radarWatch:         {"candidat", "mode", "depuis", "date", "avec", "sans", "tour", "institut", "repere", "vue", "ref", "frequence", "empreinte", "jours", "base", "adversaire", "scores", "enquete", "repetee", "regle", "seuil", "minimum", "mesure"},
+		radarWatch:         {"candidat", "mode", "format", "pivot", "famille", "depuis", "date", "avec", "sans", "tour", "institut", "repere", "vue", "ref", "frequence", "empreinte", "jours", "base", "adversaire", "scores", "enquete", "repetee", "regle", "seuil", "minimum", "mesure"},
 		radarReplay:        {"date"},
 		radarCompare:       {"paire"},
 	}[name]
@@ -91,10 +94,16 @@ func radarSchema(name string, s *jsonschema.Schema) {
 			p.Enum = []any{"premier", "second"}
 		case "type":
 			p.Enum = []any{"retrait", "ajout", "substitution", "multiple"}
+		case "famille":
+			p.Enum = []any{"instituts", "vagues", "options", "sansSerie", "evolution", "configuration", "indetermine", "toutes", "repetees", "unique"}
+		case "pivot":
+			p.MaxLength = jsonschema.Ptr(100)
+		case "format":
+			p.Enum = []any{"court", "dossier"}
 		case "mode":
-			p.Enum = []any{"scenarios", "candidat", "liste", "variation", "signaux", "parcours", "analyses"}
+			p.Enum = []any{"scenarios", "candidat", "liste", "variation", "signaux", "parcours", "analyses", "affirmation", "comprendre"}
 		case "vue":
-			p.Enum = []any{"chemins", "ecarts", "verifier", "suivi", "reports", "retrait", "integrer", "face", "robustesse", "origine", "instituts", "lecture", "solidite", "questions", "alertes"}
+			p.Enum = []any{"chemins", "ecarts", "verifier", "suivi", "reports", "retrait", "integrer", "face", "robustesse", "origine", "instituts", "lecture", "solidite", "questions", "alertes", "comparaisons", "mouvements", "configurations"}
 		case "scores":
 			p.Type = "array"
 			p.Types = nil
@@ -110,7 +119,7 @@ func radarSchema(name string, s *jsonschema.Schema) {
 		case "minimum":
 			p.Enum = []any{2, 3, 4}
 		case "frequence":
-			p.Enum = []any{"toujours", "jamais", "parfois"}
+			p.Enum = []any{"toujours", "jamais", "parfois", "constat"}
 		case "ref":
 			p.MaxLength = jsonschema.Ptr(160)
 		case "empreinte":
@@ -317,6 +326,13 @@ func (d *explorerData) person(raw string) string {
 	return ""
 }
 func (d *explorerData) filters(tool string, a *radarArgs) bool {
+	if (a.Pivot != "" || a.Famille != "") && (tool != radarWatch || a.Mode != "comprendre") {
+		return false
+	}
+	analysisFormat := a.Mode == "analyses" && (a.Vue == "face" || a.Vue == "robustesse" || a.Vue == "alertes" && a.Regle == "lead")
+	if a.Format != "" && (tool != radarWatch || !analysisFormat && !slices.Contains([]string{"comprendre", "affirmation", "signaux"}, a.Mode) || a.Format != "court" && a.Format != "dossier") {
+		return false
+	}
 	if a.Repere != "" && (tool != radarWatch || a.Mode != "signaux") {
 		return false
 	}
@@ -344,6 +360,9 @@ func (d *explorerData) filters(tool string, a *radarArgs) bool {
 			seen[id] = true
 			list[i] = id
 		}
+	}
+	if tool == radarWatch && (a.Mode == "affirmation" || a.Mode == "comprendre") {
+		return d.readingFilters(a)
 	}
 	if tool == radarWatch && a.Mode == "analyses" {
 		return d.analysisFilters(a)
@@ -656,6 +675,10 @@ func radarCorrection(tool string, a radarArgs) string {
 		return "Choisissez une date de publication comprise entre le début du corpus et la date d’arrêt, au format AAAA-MM-JJ."
 	}
 	switch a.Mode {
+	case "affirmation":
+		return "Donnez candidat, frequence (constat, toujours, parfois ou jamais) et éventuellement un adversaire distinct pour l’avance stricte. Fenêtre de 7, 30 ou 90 jours, sans vue ni date."
+	case "comprendre":
+		return "Donnez vue (comparaisons, mouvements ou configurations), éventuellement candidat et ref du résultat. La période couvre les 30 derniers jours de terrain."
 	case "signaux":
 		return "Pour le journal, donnez depuis et éventuellement candidat. À la reprise, renvoyez repere avec le même candidat, sans date de fin."
 	case "scenarios":
@@ -667,7 +690,7 @@ func radarCorrection(tool string, a radarArgs) string {
 		case "ecarts":
 			return "Pour les 2e et 3e scores, utilisez jours, base ou institut. Pour deux noms, passez en mode=analyses avec candidat et adversaire."
 		case "verifier":
-			return "Indiquez candidat et frequence (toujours, parfois ou jamais). La fenêtre se règle avec jours et base."
+			return "Indiquez candidat et frequence (constat, toujours, parfois ou jamais). La fenêtre se règle avec jours et base."
 		case "integrer":
 			return "Renvoyez ensemble ref et empreinte du graphique ou omettez les deux pour découvrir les références."
 		case "reports":
@@ -694,7 +717,7 @@ func radarCorrection(tool string, a radarArgs) string {
 			case "lead":
 				return "Donnez candidat et adversaire distincts, minimum de 2 à 4 et jours parmi 7, 30 ou 90. depuis filtre l’historique jusqu’à date, au plus tard à l’arrêt du Radar."
 			case "claim":
-				return "Pour claim, donnez candidat et frequence (toujours, parfois ou jamais), sans adversaire."
+				return "Pour claim, donnez candidat et frequence (constat, toujours, parfois ou jamais), sans adversaire."
 			case "duel":
 				return "Pour le premier duel publié, indiquez candidat et adversaire distincts et omettez les seuils."
 			}
@@ -718,6 +741,20 @@ func (c *snapshot) explore(tool string, a radarArgs) (any, bool, error) {
 	}
 	if !d.filters(tool, &a) {
 		return nil, false, fmt.Errorf("%w %s", errFilter, radarCorrection(tool, a))
+	}
+	if tool == radarWatch && a.Mode == "affirmation" {
+		var methods map[string]explorerFields
+		if a.Format == "dossier" {
+			doc, e := c.analysisData(d)
+			if e != nil {
+				return nil, false, e
+			}
+			methods = doc.byID
+		}
+		return d.affirmation(a, methods)
+	}
+	if tool == radarWatch && a.Mode == "comprendre" {
+		return c.understand(d, a)
 	}
 	if tool == radarWatch && a.Mode == "analyses" {
 		return c.exploreAnalysis(d, a)

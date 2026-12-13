@@ -1,6 +1,8 @@
-# Tâches documentaires françaises du MCP, grille v1
+# Tâches documentaires françaises du MCP, grilles v1 et v2
 
 Le [jeu de référence](../mcp/testdata/taches-mcp-v1.json) porte sur l’arrêt Radar du 12 décembre 2026. Ses 41 questions ont été annotées séparément des jeux de réglage. Les 39 tâches sur données publiques s’appuient sur les fiches et versions, les scrutins, les positions par question, les indicateurs relus et les listes publiées. Deux cas synthétiques utilisent les quatre [vagues fictives](../tests/fixtures/radar-lead.json) X et Y pour vérifier la [convergence courante et le déclenchement antérieur](alertes-radar-v2.md).
+
+La [grille Radar v2](../mcp/testdata/taches-radar-v2.json) ajoute 59 tâches aux 41 précédentes. Elle fixe l’empreinte du jeu d’origine. Les 100 tâches couvrent notamment les quantificateurs, les dénominateurs par liste et par enquête, les limites de terrain, les écarts non interprétables, la distinction entre vagues et changements de configuration, les preuves et la reprise avec un repère. Pour rejouer uniquement les 41 tâches, ajoutez `--version 1`.
 
 ## Grille
 
@@ -21,4 +23,4 @@ Le p95 est la valeur au rang supérieur de 95 % des observations triées. La tai
 
 ## Évaluation par un agent
 
-Le parcours de référence fournit les arguments. Pour tester la sélection autonome, présenter à un client autorisé uniquement la question, dans une conversation neuve avec les outils redécouverts. Garder les références et les réponses attendues hors de son contexte. Évaluer sa réponse et ses citations selon la même grille, en acceptant tout chemin équivalent et en vérifiant les conditions à la lecture des pièces. Relever les appels réellement effectués et les jetons d’entrée indiqués par le client, découverte comprise une seule fois. L’absence de ce test laisse le taux de réussite agentique inconnu.
+La commande `python3 scripts/benchmark-taches-mcp.py --questions-seules` produit 88 questions accompagnées d’un identifiant opaque. Elle écarte les cas synthétiques et les refus techniques. Le parcours de référence fournit les arguments. Pour tester la sélection autonome, présenter à un client autorisé uniquement la question, dans une conversation neuve avec les outils redécouverts. Garder les références et les réponses attendues hors de son contexte. Évaluer sa réponse et ses citations selon la même grille, en acceptant tout chemin équivalent et en vérifiant les conditions à la lecture des pièces. Relever les appels réellement effectués et les jetons d’entrée indiqués par le client, découverte comprise une seule fois. L’absence de ce test laisse le taux de réussite agentique inconnu.

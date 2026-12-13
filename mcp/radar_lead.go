@@ -113,5 +113,23 @@ func currentLead(d *explorerData, a radarArgs, methods map[string]explorerFields
 	} else if len(out) > 1 {
 		state = "separes"
 	}
-	return explorerFields{"methode": "convergence-v2", "arret": d.AsOf, "debut": start, "minimum": a.Minimum, "a": a.Candidat, "b": a.Adversaire, "etat": state, "groupes": out, "horsPerimetre": missing}
+	result := explorerFields{"methode": "convergence-v2", "arret": d.AsOf, "debut": start, "minimum": a.Minimum, "a": a.Candidat, "b": a.Adversaire, "etat": state, "groupes": out, "horsPerimetre": missing}
+	if a.Format == "court" {
+		// Count scopes, never institutes or votes across scopes. Keep one
+		// complete example per state with its own latest waves and sources.
+		counts := map[string]int{}
+		samples := []explorerFields{}
+		for _, group := range out {
+			label := group["etat"].(string)
+			if counts[label] == 0 {
+				samples = append(samples, group)
+			}
+			counts[label]++
+		}
+		delete(result, "groupes")
+		result["perimetresParEtat"] = counts
+		result["exemples"] = samples
+		result["totalPerimetres"] = len(out)
+	}
+	return result
 }

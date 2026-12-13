@@ -5,6 +5,7 @@ import (
 	"encoding/base64"
 	"encoding/hex"
 	"fmt"
+	"net/url"
 	"path/filepath"
 	"slices"
 	"strings"
@@ -169,6 +170,13 @@ func (c *snapshot) exploreSignals(d *explorerData, a radarArgs) (any, bool, erro
 	end := min(total, a.Offset+a.Limit)
 	items := make([]explorerFields, 0, end-a.Offset)
 	link := site + "/radar/signaux/#vue=journal"
+	names := d.names
+	if a.Format == "court" {
+		names = map[string]string{}
+		if a.Candidat != "" {
+			names[a.Candidat] = d.names[a.Candidat]
+		}
+	}
 	for i := a.Offset; i < end; i++ {
 		if i < len(removed) {
 			items = append(items, explorerFields{"action": "retrait", "id": removed[i], "origine": "repere"})
@@ -178,6 +186,10 @@ func (c *snapshot) exploreSignals(d *explorerData, a radarArgs) (any, bool, erro
 		evidence := make([]explorerFields, 0, len(e.Rows))
 		for _, id := range e.Rows {
 			r := d.rows[id]
+			if a.Format == "court" {
+				evidence = append(evidence, explorerFields{"id": id, "publication": r.Published, "fin": r.End, "institut": r.Institute, "source": r.Source})
+				continue
+			}
 			scores := make([]*explorerScore, 0, len(e.People))
 			for _, p := range e.People {
 				scores = append(scores, r.score(p))
@@ -185,9 +197,29 @@ func (c *snapshot) exploreSignals(d *explorerData, a radarArgs) (any, bool, erro
 			evidence = append(evidence, explorerFields{"id": id, "enquete": r.Survey, "institut": r.Institute, "liste": r.Title, "debut": r.Start, "fin": r.End, "publication": r.Published, "baseUtile": r.Sample, "scores": scores, "source": r.Source, "notice": r.Notice, "url": r.URL})
 		}
 		e.Link = site + e.Link
-		items = append(items, explorerFields{"action": "ajout", "id": e.ID, "signal": e, "preuves": evidence, "url": link + "&signal=" + e.ID})
+		item := explorerFields{"action": "ajout", "id": e.ID, "signal": e, "preuves": evidence, "url": link + "&signal=" + e.ID}
+		if a.Format != "" {
+			// The content ID changes with the published evidence. A stable key
+			// only links the very same kind, people and observations.
+			item["cleSuivi"] = markerChecksum(strings.Join([]string{e.Kind, strings.Join(e.People, ","), strings.Join(e.Rows, ",")}, "/"))
+			if a.Format == "court" {
+				for _, person := range e.People {
+					names[person] = d.names[person]
+				}
+				item["signal"] = explorerFields{"kind": e.Kind, "date": e.Date, "people": e.People, "headline": e.Headline, "detail": e.Detail}
+			}
+		}
+		items = append(items, item)
 	}
 	summary := explorerFields{"depuis": since, "candidat": a.Candidat, "ajouts": len(added), "retraits": len(removed)}
+	if a.Format != "" {
+		link += "&depuis=" + since
+		if a.Candidat != "" {
+			link += "&candidat=" + url.QueryEscape(a.Candidat)
+		}
+		link += "&edition=" + d.SourceCommit
+		summary["reprise"] = "Le lien ouvre le journal de la période. Seul le résultat de la reprise indique les changements depuis le repère. Conserver id et cleSuivi avec le dernier repere. Un retrait et un ajout de même cleSuivi signalent une mise à jour des mêmes observations. Sans clé commune, les traiter séparément."
+	}
 	var next *int
 	if end < total {
 		next = &end
@@ -198,5 +230,5 @@ func (c *snapshot) exploreSignals(d *explorerData, a radarArgs) (any, bool, erro
 		}
 		summary["repere"] = marker
 	}
-	return explorerFields{"arret": d.AsOf, "methode": d.MethodVersion, "personnes": d.names, "total": total, "offset": a.Offset, "suivant": next, "resultats": items, "resume": summary, "proches": false, "limites": "Le journal décrit des observations. Un retrait désigne un identifiant du repère transmis absent du journal actuel. Une correction retire l’ancien identifiant et ajoute le nouveau. Conserver le repère de la dernière page.", "url": link}, total == 0, nil
+	return explorerFields{"arret": d.AsOf, "methode": d.MethodVersion, "personnes": names, "total": total, "offset": a.Offset, "suivant": next, "resultats": items, "resume": summary, "proches": false, "limites": "Le journal décrit des observations. Un retrait désigne un identifiant du repère transmis absent du journal actuel. Une correction retire l’ancien identifiant et ajoute le nouveau. Conserver le repère de la dernière page.", "url": link}, total == 0, nil
 }

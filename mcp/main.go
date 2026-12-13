@@ -149,9 +149,9 @@ func registerContext[I any](server *mcp.Server, data *store, name, description s
 
 func protocol(data *store, activity *usage) http.Handler {
 	quiet := slog.New(slog.NewTextHandler(io.Discard, nil))
-	server := mcp.NewServer(&mcp.Implementation{Name: "polradar", Title: "Polradar", Version: "1.12.0", WebsiteURL: site + "/mcp/"}, &mcp.ServerOptions{
+	server := mcp.NewServer(&mcp.Implementation{Name: "polradar", Title: "Polradar", Version: "1.13.0", WebsiteURL: site + "/mcp/"}, &mcp.ServerOptions{
 		Logger: quiet,
-		Instructions: "Les outils consultent le corpus public de la présidentielle française. Pour répondre à une question, commencez par polradar_answer. Citez les faits avec leur document d’origine. Pour renvoyer en plus vers la fiche Polradar, utilisez urlVersion si renseignée, sinon url. " +
+		Instructions: "Les outils consultent le corpus public de la présidentielle française. Pour un programme, commencez par polradar_answer. Pour vérifier une affirmation sur les sondages, utilisez radar_watch en mode affirmation. Pour lire les différences de méthode, les mouvements ou les configurations testées, choisissez son mode comprendre. Citez les faits avec leur document d’origine. Pour renvoyer en plus vers la fiche Polradar, utilisez urlVersion si renseignée, sinon url. " +
 			"Attribuez le texte au champ auteur et précisez son statut. candidatureAssociee désigne le dossier où la fiche est classée. " +
 			"Pour chaque fait demandé, utilisez ensemble valeurCitable et urlSource quand ils sont présents. Dans un champ de valeur courte, copiez valeurCitable telle quelle et citez urlSource. Les conditions, horaires, périodes et exceptions figurent dans les champs associés. Mentionnez-les séparément dans une réponse rédigée. Sans urlSource, reliez le sourceId à l’entrée dans sources. Gardez l’URL complète telle qu’elle est fournie, y compris fragments et numéros de page. " +
 			"La date de publication d’une brève sur Polradar se cite avec la page de la brève. La date d’un événement se cite avec la pièce qui annonce ou rapporte cet événement. " +

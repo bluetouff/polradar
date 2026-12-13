@@ -61,6 +61,23 @@ func TestRadarSignalDiff(t *testing.T) {
 	args.ExpectedRevision = c.commit
 	last, _ := call(args)
 	marker := last["resume"].(explorerFields)["repere"].(string)
+	short, _ := call(radarArgs{Mode: "signaux", Depuis: args.Depuis, Format: "court"})
+	filtered, _ := call(radarArgs{Mode: "signaux", Depuis: args.Depuis, Candidat: "a", Format: "court"})
+	if filtered["url"] != site+"/radar/signaux/#vue=journal&depuis=2026-01-03&candidat=a&edition="+c.commit ||
+		first["url"] != site+"/radar/signaux/#vue=journal" || !strings.Contains(filtered["resultats"].([]explorerFields)[0]["url"].(string), "#vue=journal&signal=") {
+		t.Fatal("journal sans ses filtres ou lien de signal remplacé")
+	}
+	keys := map[string]string{}
+	for _, item := range short["resultats"].([]explorerFields) {
+		keys[item["id"].(string)] = item["cleSuivi"].(string)
+		proof := item["preuves"].([]explorerFields)[0]
+		if proof["source"] == nil || proof["resultats"] != nil {
+			t.Fatal("preuve courte non sourcée ou non synthétisée")
+		}
+	}
+	if short["resume"].(explorerFields)["repere"] != marker || len(keys) != 2 || keys[doc.Signals[0].ID] == keys[doc.Signals[1].ID] {
+		t.Fatal("le format court modifie le repère ou confond deux observations")
+	}
 	next := radarArgs{Mode: "signaux", Repere: marker}
 	v, empty := call(next)
 	if !empty || v["total"] != 0 || v["resume"].(explorerFields)["repere"] != marker {
@@ -77,6 +94,11 @@ func TestRadarSignalDiff(t *testing.T) {
 	items := delta["resultats"].([]explorerFields)
 	if empty || len(items) != 2 || items[0]["action"] != "retrait" || items[0]["id"] != strings.Repeat("b", 24) || items[1]["action"] != "ajout" || items[1]["id"] != doc.Signals[1].ID || items[1]["preuves"] == nil {
 		t.Fatal("correction non restituée")
+	}
+	replayed, _ := call(radarArgs{Mode: "signaux", Format: "dossier", Repere: marker})
+	changes := replayed["resultats"].([]explorerFields)
+	if replayed["url"] != short["url"] || changes[1]["cleSuivi"] != keys[changes[0]["id"].(string)] || changes[1]["id"] == changes[0]["id"] || replayed["resume"].(explorerFields)["repere"] != delta["resume"].(explorerFields)["repere"] {
+		t.Fatal("la correction ne peut être rapprochée du retrait")
 	}
 	again := radarArgs{Mode: "signaux", Repere: delta["resume"].(explorerFields)["repere"].(string)}
 	doc.Signals = doc.Signals[:1]

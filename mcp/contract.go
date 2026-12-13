@@ -249,6 +249,11 @@ func toolOutput(name string) map[string]any {
 		props["resultats"].MaxItems = jsonschema.Ptr(answerBundleItems)
 		props["volets"].MaxItems = jsonschema.Ptr(answerBundleParts)
 		part := props["volets"].Items.Properties
+		// References are local to the complete tool output, not the data object.
+		// Keep constraints shared with the single-question form.
+		for _, name := range []string{"historiqueDate", "historiqueVersions", "presentation", "contraintes", "couverture"} {
+			part[name] = &jsonschema.Schema{Ref: "#/properties/donnees/properties/" + name}
+		}
 		part["id"].Pattern = answerConstraintID.String()
 		part["id"].MaxLength = jsonschema.Ptr(40)
 		for _, intent := range slices.Sorted(maps.Keys(answerRoutes)) {
