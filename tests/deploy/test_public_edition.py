@@ -170,6 +170,30 @@ class PublicEditionTests(unittest.TestCase):
             proof['resume']['preuves'] = {}
             self.assertEqual(state(), 'erreur')
 
+    def test_radar_citations_cover_both_sides_and_the_complete_selection(self):
+        check = public['check_radar_citations']
+        pieces = [{'id': key, 'source': 'https://example.org/a#page=1',
+                   'questionnaire': 'https://example.org/a#page=3'} for key in ('a', 'b')]
+        flip = {'id': 'case', 'permutation': True, 'differences': 1, 'retires': ['z'], 'ajoutes': [],
+                'url': public['SITE'] + '/radar/#bascule=case&edition=' + REVISION,
+                'a': {'id': 'a', 'deuxieme': 'x', 'troisieme': 'y'},
+                'b': {'id': 'b', 'deuxieme': 'y', 'troisieme': 'x'}}
+        data = {'aCiter': pieces, 'resultats': [{'preuves': ['a']}], 'resume': {'basculeMinimale': flip}}
+        group = {'toujours': 0, 'jamais': 0, 'variable': 1, 'indetermine': 0, 'total': 1}
+        claim = {'aCiter': pieces, 'resume': {'oui': 1, 'non': 1, 'indetermines': 0, 'enquetes': 1},
+                 'contradiction': {'oui': 'a', 'non': 'b', 'indetermine': None, 'listesDistinctes': 1,
+                                   'parEnquete': group, 'parListe': group}}
+        check(data, claim, REVISION)
+        with self.assertRaises(ValueError):
+            check(data, claim, 'e' * 40)
+        with self.assertRaises(ValueError):
+            check(dict(data, aCiter=pieces[:1]), claim, REVISION)
+        with self.assertRaises(ValueError):
+            check(data, dict(claim, aCiter=pieces[:1]), REVISION)
+        group['toujours'] = 1
+        with self.assertRaises(ValueError):
+            check(data, claim, REVISION)
+
     def test_documentary_answer_parity_checks_the_two_revisions(self):
         endpoint = public['verify_answer_parity']
         corpus = {'revisionDuSite': REVISION, 'revisionDuService': 'b' * 40,

@@ -279,7 +279,41 @@ def verify_answer_parity(corpus, arguments):
         raise ValueError("La réponse documentaire REST et MCP diffère")
 
 
-def extended_probe(corpus, expected):
+def check_radar_citations(data, claim, edition):
+    def cited(result):
+        pieces = result["aCiter"]
+        if not pieces or any(not p["source"].startswith("https://")
+                             or not re.fullmatch(r"https://[^#]+#page=[1-9]\d*", p["questionnaire"])
+                             for p in pieces):
+            raise ValueError("Page de résultat ou questionnaire absent")
+        ids = {p["id"] for p in pieces}
+        if len(ids) != len(pieces):
+            raise ValueError("Pièce citée plusieurs fois")
+        return ids
+
+    refs = cited(data)
+    if any(not set(item["preuves"]) <= refs for item in data["resultats"]):
+        raise ValueError("Comparaison incomplète")
+    flip = data["resume"]["basculeMinimale"]
+    if flip is not None:
+        if (flip["permutation"] is not True or flip["a"]["deuxieme"] != flip["b"]["troisieme"]
+                or flip["a"]["troisieme"] != flip["b"]["deuxieme"]
+                or flip["differences"] != len(flip["retires"]) + len(flip["ajoutes"])
+                or flip["url"] != SITE + "/radar/#bascule=" + flip["id"] + "&edition=" + edition
+                or not {flip["a"]["id"], flip["b"]["id"]} <= refs):
+            raise ValueError("Bascule non reproductible")
+    witnesses = claim["contradiction"]
+    refs = cited(claim)
+    for key, count in (("oui", "oui"), ("non", "non"), ("indetermine", "indetermines")):
+        if (claim["resume"][count] > 0) != (witnesses[key] in refs):
+            raise ValueError("Témoin absent ou non attribué")
+    for key, total in (("parEnquete", claim["resume"]["enquetes"]), ("parListe", witnesses["listesDistinctes"])):
+        group = witnesses[key]
+        if group["total"] != total or sum(group[k] for k in ("toujours", "jamais", "variable", "indetermine")) != total:
+            raise ValueError("Décompte de stabilité incohérent")
+
+
+def extended_probe(corpus, expected, *, citations=False):
     results = {}
     for name, args in expected.items():
         try:
@@ -297,6 +331,8 @@ def extended_probe(corpus, expected):
                         or summary["oui"] + summary["non"] + summary["indetermines"] != check["total"]
                         or summary["ecarts"]["connus"] != summary["oui"] + summary["non"]):
                     raise ValueError("Décompte d’affirmation incohérent")
+                if citations:
+                    check_radar_citations(data, check, corpus["revisionDuSite"])
             results[name] = {"etat": "ok"}
         except (ValueError, KeyError, TypeError) as exc:
             results[name] = {"etat": "erreur", "detail": str(exc)}
@@ -421,7 +457,8 @@ def main(full=False, revision=None):
             or listing["remotes"] != [{"type": "streamable-http", "url": SITE + "/api/mcp"}]):
         raise ValueError("Fiche du registre différente du service public")
     exports = fetch(SITE + "/api/exports-v1.json")
-    probes = extended_probe(status, expected) if full else None
+    citations = tuple(map(int, server["version"].split("."))) >= (1, 14, 0)
+    probes = extended_probe(status, expected, citations=citations) if full else None
     answer_parity = None
     if full and "polradar_answer" in expected:
         verify_answer_parity(status, expected["polradar_answer"])

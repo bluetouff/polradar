@@ -2,6 +2,13 @@ import { el, anchor, publicData } from './ui';
 import { dossier } from '../lib/radar/dossier.mjs';
 import { combined } from '../lib/radar/exploration.mjs';
 import {
+  coverage,
+  stability,
+  stabilityExample,
+  waveLinks,
+} from '../lib/radar/coverage.mjs';
+import { switchPairs } from '../lib/radar/switch.mjs';
+import {
   families,
   family,
   namesOf,
@@ -103,14 +110,8 @@ function load(doc) {
   const join = (ids) => ids.map(name).join(', ');
   const proofs = new Map(doc.preuves.map((e) => [e.id, e]));
   const comparisons = new Map(doc.comparaisons.map((c) => [c.id, c]));
-  const first = doc.configurations.map((c) => c.candidat);
-  const frequencies = new Map(
-    people.map((p) => [p.id, first.filter((id) => p.id === id).length]),
-  );
-  // Pick the most covered roster, breaking ties in the published name order.
-  const defaultPerson = people
-    .slice()
-    .sort((a, b) => frequencies.get(b.id) - frequencies.get(a.id))[0]?.id;
+  const switches = new Map(switchPairs(doc).map((p) => [p.id, p.url]));
+  const defaultPerson = stabilityExample(doc)?.id;
   const current = new Set(
     doc.preuves.filter((e) => e.dansFenetre).map((e) => e.id),
   );
@@ -270,6 +271,52 @@ function load(doc) {
     );
     return item;
   }
+  function groupedResults(rows, label) {
+    const data = stability(doc, person.value, rows);
+    const units = [
+      ['enquetes', 'enquête'],
+      ['listes', 'liste distincte', 'listes distinctes'],
+    ];
+    const states = [
+      ['toujours', 'À chaque test'],
+      ['variable', 'Selon le test'],
+      ['jamais', 'Jamais'],
+      ['indetermine', 'Indéterminé'],
+    ];
+    const table = el('table', undefined, 'rd-stability');
+    table.setAttribute('aria-label', name(person.value) + ' · ' + label);
+    const header = table.createTHead();
+    const top = header.insertRow();
+    const marks = header.insertRow();
+    marks.setAttribute('aria-hidden', 'true');
+    marks.insertCell();
+    const heading = (label, scope) => {
+      const th = el('th', label);
+      th.scope = scope;
+      return th;
+    };
+    top.append(heading('Dans les deux premiers', 'col'));
+    for (const [k, singular, plural] of units) {
+      const th = heading(count(data[k].total, singular, plural), 'col');
+      const dots = block('rd-dots');
+      for (const [state] of states)
+        for (let i = 0; i < data[k][state]; i++)
+          dots.append(el('span', undefined, 'rd-dot-' + state));
+      marks.insertCell().append(dots);
+      top.append(th);
+    }
+    const body = table.createTBody();
+    for (const [state, label] of states) {
+      const tr = body.insertRow(),
+        th = heading(label, 'row');
+      const mark = el('span', undefined, 'rd-dot-' + state);
+      mark.setAttribute('aria-hidden', 'true');
+      th.prepend(mark);
+      tr.append(th);
+      for (const [k] of units) tr.insertCell().textContent = data[k][state];
+    }
+    return table;
+  }
   function outcome(c, obs) {
     const result = block('rd-evidence');
     for (const e of obs) {
@@ -377,6 +424,10 @@ function load(doc) {
       if (c) {
         content.append(...pairedList(c, a, b));
         if (vue === 'comparaisons') {
+          if (switches.has(c.id))
+            content.append(
+              anchor('Voir les rangs sur le Radar', switches.get(c.id)),
+            );
           content.append(methodTable(c, a, b));
           const m = doc.mouvements.find(
             (m) =>
@@ -448,7 +499,195 @@ function load(doc) {
       candidat: person.value,
       famille: filter.value,
       pivot: pivot.value,
+      edition: doc.sourceCommit,
     });
+  const linkTo = (vue, values) =>
+    hash(vue, {
+      candidat: person.value,
+      ...values,
+      edition: doc.sourceCommit,
+    });
+  function lineage() {
+    const groups = new Map();
+    for (const link of waveLinks(doc, person.value)) {
+      if (view === 'comparaisons' && link.comparison.mode !== filter.value)
+        continue;
+      const { a, b, comparable } = link;
+      const key = JSON.stringify([
+        a.enquete,
+        a.fin,
+        b.enquete,
+        b.fin,
+        comparable,
+      ]);
+      if (!groups.has(key)) groups.set(key, []);
+      groups.get(key).push(link);
+    }
+    if (!groups.size) return;
+    const figure = el('figure', undefined, 'rd-lineage');
+    figure.append(
+      el('figcaption', 'Peut-on suivre les mêmes listes dans le temps ?'),
+      text(
+        'Même institut et mêmes candidatures. Les dates indiquent la fin de chaque terrain.',
+        'rd-note',
+      ),
+    );
+    const columns = block('rd-columns');
+    for (const linked of [true, false]) {
+      const paths = [...groups.values()].filter(
+        ([l]) => l.comparable === linked,
+      );
+      if (!paths.length) continue;
+      const column = block('rd-chain' + (linked ? '' : ' rd-break'));
+      column.append(
+        el(
+          'h3',
+          linked
+            ? person.value
+              ? 'Évolution mesurable'
+              : 'Série comparable'
+            : 'Évolution indéterminée',
+        ),
+      );
+      for (const links of paths) {
+        const { a, b } = links[0];
+        const line = more();
+        const summary = line.querySelector('summary');
+        const route = el('span', undefined, 'rd-route');
+        const thread = el('span', undefined, 'rd-thread');
+        thread.setAttribute('aria-hidden', 'true');
+        route.append(el('span', date(a.fin)), thread, el('span', date(b.fin)));
+        const label = el('span', undefined, 'rd-head');
+        label.append(
+          el('b', b.institut),
+          el('span', count(links.length, 'paire')),
+        );
+        summary.append(label, route);
+        if (!a.dansFenetre)
+          line.append(
+            text('La référence est antérieure aux 30 jours.', 'rd-muted'),
+          );
+        for (const { b, comparison: c, movement } of links) {
+          const reasons =
+            c.etat === 'etablie' && movement ? movement.raisons : c.raisons;
+          const item = block('rd-part', el('b', b.scenario));
+          if (!linked && reasons.length)
+            item.append(text(reasons.join(' '), 'rd-muted'));
+          const hint = methodology
+            .filter(
+              ([k]) => c.manquants.includes(k) || c.differences.includes(k),
+            )
+            .map(([, title]) => title.toLocaleLowerCase('fr-FR'));
+          if (!linked && hint.length)
+            item.append(
+              text('Champs à relire · ' + hint.join(', ') + '.', 'rd-muted'),
+            );
+          const actions = block(
+            'rd-links',
+            anchor(
+              'Comparer les méthodes',
+              linkTo('comparaisons', { ref: c.id }),
+            ),
+          );
+          if (movement)
+            actions.append(
+              anchor(
+                linked ? deltaText(movement.ecart) : 'Lire les scores',
+                linkTo('mouvements', { ref: movement.id }),
+              ),
+            );
+          item.append(actions);
+          line.append(item);
+        }
+        column.append(line);
+      }
+      columns.append(column);
+    }
+    figure.append(columns);
+    return figure;
+  }
+  function gaps() {
+    const stats = coverage(doc, person.value);
+    if (!stats.unInstitut && !stats.sansSerie && !stats.partielles) return;
+    const scope = person.value ? ' avec ' + name(person.value) : '';
+    const group = more(
+      'Les listes et les méthodes à vérifier' + scope,
+      text(
+        'Sur les 30 jours, toutes listes confondues' +
+          scope +
+          '. Une liste peut relever de plusieurs limites.',
+        'rd-note',
+      ),
+    );
+    group.classList.add('rd-gaps');
+    const gap = (n, total, title, action, vue, famille) => {
+      if (!n) return;
+      const row = block(
+        'rd-gap',
+        el('b', n + ' sur ' + total),
+        el('span', title),
+      );
+      if (view === vue && filter.value === famille && !pivot.value)
+        row.append(el('span', 'Sélection actuelle', 'rd-muted'));
+      else row.append(anchor(action, linkTo(vue, { famille })));
+      group.append(row);
+    };
+    if (person.value)
+      gap(
+        stats.uniques,
+        stats.listes,
+        'Listes testées dans une seule enquête',
+        'Voir ces listes',
+        'configurations',
+        'unique',
+      );
+    else if (stats.uniques) {
+      const lists = more(
+        'Listes testées dans une seule enquête · ' +
+          stats.uniques +
+          ' sur ' +
+          stats.listes,
+      );
+      const seen = new Set();
+      for (const r of doc.configurations) {
+        const p = proofs.get(r.preuves[0]);
+        if (r.enquetes !== 1 || seen.has(p.id)) continue;
+        seen.add(p.id);
+        lists.append(
+          block('rd-bucket', el('b', label(p)), anchor(p.scenario, p.url)),
+        );
+      }
+      group.append(lists);
+    }
+    gap(
+      stats.sansSerie,
+      stats.pairesInternes,
+      'Paires de relevés du même institut sans série attestée',
+      'Examiner les terrains',
+      'comparaisons',
+      'sansSerie',
+    );
+    gap(
+      stats.partielles,
+      stats.rapprochements,
+      'Comparaisons entre instituts encore partielles',
+      'Comparer les questionnaires',
+      'comparaisons',
+      'instituts',
+    );
+    if (stats.unInstitut)
+      group.append(
+        text(
+          'Listes testées par un seul institut · ' +
+            stats.unInstitut +
+            ' sur ' +
+            stats.listes +
+            '.',
+          'rd-note',
+        ),
+      );
+    return group;
+  }
   function fill(selection) {
     const { vue, candidat, famille, pivot: other } = selection;
     view = vue;
@@ -477,7 +716,7 @@ function load(doc) {
     pivot.value = map && other !== chosen ? other : '';
     for (const link of nav.querySelectorAll('a')) {
       const target = link.dataset.vue;
-      link.href = hash(target, { candidat: chosen });
+      link.href = hash(target, { candidat: chosen, edition: doc.sourceCommit });
       if (target === vue) link.setAttribute('aria-current', 'page');
       else link.removeAttribute('aria-current');
     }
@@ -504,42 +743,44 @@ function load(doc) {
         : filter.value === 'toutes' || filter.value === family(view, r),
     );
     context.replaceChildren();
+    $('coverage').replaceChildren();
     body.replaceChildren();
     const n = visible.length;
     let heading;
     if (view === 'configurations') {
       heading = person.value
-        ? name(person.value) + ' dans les deux premiers'
+        ? name(person.value) + ' parmi les deux premiers ?'
         : 'Configurations du premier tour';
       const parts = pivot.value ? pivotGroups(visible, pivot.value) : null;
       const summary = block('rd-map');
-      if (parts) {
-        summary.append(
-          testsLine('Avec ' + name(pivot.value), parts.avec),
-          testsLine('Sans ' + name(pivot.value), parts.sans),
-        );
-        if (parts.incertain.length)
-          summary.append(testsLine('Candidature groupée', parts.incertain));
-      } else summary.append(testsLine('Toutes les listes retenues', visible));
+      const groups = parts
+        ? [
+            ['Avec ' + name(pivot.value), parts.avec],
+            ['Sans ' + name(pivot.value), parts.sans],
+            ...(parts.incertain.length
+              ? [['Candidature groupée', parts.incertain]]
+              : []),
+          ]
+        : [['Tous les tests retenus', visible]];
+      for (const [label, rows] of groups) {
+        const group = block('rd-group');
+        if (rows.length) group.append(groupedResults(rows, label));
+        group.prepend(testsLine(label, rows));
+        summary.append(group);
+      }
       context.append(
         summary,
         text(
-          'Chaque trait représente un test de liste. Les décomptes ne mesurent pas une chance de qualification.',
+          'Chaque trait représente un test. Les points regroupent les tests par enquête ou par liste. Ces décomptes ne mesurent pas une chance de qualification.' +
+            (parts ? ' Une enquête peut figurer dans plusieurs groupes.' : ''),
           'rd-note',
         ),
       );
       if (n) {
-        const groups = parts
-          ? [
-              ['Avec ' + name(pivot.value), parts.avec],
-              ['Sans ' + name(pivot.value), parts.sans],
-              ['Candidature groupée', parts.incertain],
-            ]
-          : [['Listes retenues', visible]];
         const breakdown = more(
-          'Détail par institut et par date',
+          'Détail par enquête et sources',
           text(
-            'Présences dans les deux premiers sur les tests de liste du même institut à la même date de fin de terrain.',
+            'Présences dans les deux premiers sur les tests de chaque enquête, par date de fin de terrain.',
             'rd-note',
           ),
         );
@@ -548,24 +789,30 @@ function load(doc) {
           const buckets = new Map();
           for (const line of rows)
             for (const id of line.preuves) {
-              const e = proofs.get(id),
-                key = label(e);
-              if (!buckets.has(key))
-                buckets.set(key, { date: e.fin, oui: 0, total: 0, ind: 0 });
-              const bucket = buckets.get(key),
+              const e = proofs.get(id);
+              if (!buckets.has(e.enquete))
+                buckets.set(e.enquete, {
+                  e,
+                  oui: 0,
+                  total: 0,
+                  ind: 0,
+                  sources: [],
+                });
+              const bucket = buckets.get(e.enquete),
                 q = score(e, line.candidat).qualifie;
               bucket.total++;
+              bucket.sources.push(e);
               if (q === true) bucket.oui++;
               if (q == null) bucket.ind++;
             }
           breakdown.append(el('h3', caption));
-          for (const [key, bucket] of [...buckets].sort((a, b) =>
-            b[1].date.localeCompare(a[1].date),
+          for (const bucket of [...buckets.values()].sort((a, b) =>
+            b.e.fin.localeCompare(a.e.fin),
           )) {
             breakdown.append(
               block(
                 'rd-bucket',
-                el('span', key),
+                el('span', label(bucket.e)),
                 el(
                   'b',
                   bucket.oui +
@@ -574,6 +821,17 @@ function load(doc) {
                     (bucket.ind
                       ? ' · ' + count(bucket.ind, 'indéterminé')
                       : ''),
+                ),
+                block(
+                  'rd-survey-links',
+                  ...bucket.sources.map((e, i) => {
+                    const link = anchor('Test ' + (i + 1), e.source);
+                    link.setAttribute(
+                      'aria-label',
+                      'Test ' + (i + 1) + ' · ' + label(e) + ' · ' + e.scenario,
+                    );
+                    return link;
+                  }),
                 ),
               ),
             );
@@ -671,6 +929,18 @@ function load(doc) {
             'rd-note',
           ),
         );
+    }
+    if (!ref) {
+      if (
+        (view === 'mouvements' && filter.value !== 'configuration') ||
+        (view === 'comparaisons' &&
+          ['vagues', 'sansSerie'].includes(filter.value))
+      ) {
+        const figure = lineage();
+        if (figure) context.append(figure);
+      }
+      const limits = gaps();
+      if (limits) $('coverage').append(limits);
     }
     $('status').textContent = heading;
     if (ref)

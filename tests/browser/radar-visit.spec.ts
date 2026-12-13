@@ -89,6 +89,77 @@ test('Radar à 320 px, bilan local au clavier, bilan périmé, retour et effacem
   expect(await page.evaluate((k) => localStorage.getItem(k), key)).toBeNull();
 });
 
+test('Le bilan relie une conclusion révisée au classement daté sans transmettre la sélection', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 780 });
+  const requests: string[] = [];
+  page.on('request', (r) => requests.push(r.url()));
+  await page.goto('/radar/');
+  const shortcut = page.locator('#ouvrir-bilan');
+  const panel = page.locator('#bilan-radar');
+  await shortcut.press('Enter');
+  await panel.getByLabel('Gabriel Attal', { exact: true }).press('Space');
+  await panel.getByRole('button', { name: 'Activer le suivi' }).press('Enter');
+  await expect(panel).toContainText('Repère enregistré');
+  // Simulate a single list in the previous edition with the opposite
+  // conclusion. Use a known observation also if the current period is empty.
+  await page.evaluate((k) => {
+    const ref = JSON.parse(localStorage.getItem(k)!);
+    const example = ref.positions[0];
+    const previous = ref.rows.find((r: string[]) =>
+      example
+        ? r[0] === example[0]
+        : r[3].startsWith('premier/') && r[3].split('/').includes('attal'),
+    );
+    const qualified = example?.[1].includes('1');
+    const people = previous[3].split('/').slice(1);
+    previous[2] = 'prior';
+    ref.positions = [
+      [
+        previous[0],
+        people
+          .map((id: string) => (id === 'attal' ? (qualified ? '0' : '1') : '.'))
+          .join(''),
+      ],
+    ];
+    localStorage.setItem(k, JSON.stringify(ref));
+  }, key);
+  await page.reload();
+  await expect(shortcut).toHaveText('Voir les changements');
+  await shortcut.press('Enter');
+  const detail = panel.locator('.rv-conclusions');
+  await expect(detail).toContainText('1 conclusion modifiée');
+  await expect(detail.getByRole('heading')).toHaveText('Gabriel Attal');
+  await expect(detail.locator('dd').first().locator('small')).toHaveText([
+    /^[01] sur 1 liste$/,
+    '1 enquête',
+  ]);
+  await expect(detail).toContainText('Données révisées');
+  await expect(detail.locator('.rv-why a').first()).toHaveAttribute(
+    'href',
+    /^\/sondages\/#enquete=/,
+  );
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(
+    320,
+  );
+  await detail.locator('summary').press('Enter');
+  await expect(detail.locator('dl')).toBeHidden();
+  await detail.locator('summary').press('Enter');
+  const link = detail.getByRole('link', {
+    name: 'Vérifier le classement de Gabriel Attal',
+  });
+  await expect(link).toHaveAttribute(
+    'href',
+    /^\/radar\/verifier\/#candidat=attal&frequence=constat&jours=30&edition=[a-f0-9]{40}$/,
+  );
+  expect(requests.some((url) => url.toLowerCase().includes('attal'))).toBe(
+    false,
+  );
+  await link.press('Enter');
+  await expect(page.locator('#rv-resultat')).toContainText('Gabriel Attal');
+});
+
 test('Radar, une lecture impossible ne détruit pas le dernier repère', async ({
   page,
 }) => {

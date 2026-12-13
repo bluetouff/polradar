@@ -4,6 +4,7 @@ import { understanding as doc } from '../../../lib/radar/understanding';
 import { digest } from '../../../lib/radar/polls.mjs';
 import { formatDate } from '../../../lib/data';
 import { namesOf, deltaText } from '../../../lib/radar/reading.mjs';
+import { coverage, stabilityExample } from '../../../lib/radar/coverage.mjs';
 import '../../../styles/radar-reading.css';
 type Comparison = { mode: string; etat: string; preuves: string[] };
 type Movement = {
@@ -26,6 +27,8 @@ const sources = new Map(
   ),
 );
 const names = namesOf(doc);
+const scope = coverage(doc);
+const example = stabilityExample(doc);
 const json = '/api/radar/comprendre.json';
 const title = 'Les écarts du premier tour';
 ---
@@ -102,6 +105,34 @@ const title = 'Les écarts du premier tour';
         {doc.couverture.listes} listes distinctes.{' '}
         <a href="/radar/enquetes/">Consulter les enquêtes</a>
       </p>
+      {example && (
+        <>
+          <h3>{example.nom} parmi les deux premiers ?</h3>
+          <p>Enquêtes où cette candidature figure · {example.enquetes.total}</p>
+          <ul>
+            <li>À chaque test · {example.enquetes.toujours}</li>
+            <li>Selon le test · {example.enquetes.variable}</li>
+            <li>Jamais · {example.enquetes.jamais}</li>
+            <li>Indéterminé · {example.enquetes.indetermine}</li>
+          </ul>
+        </>
+      )}
+      <h2>Limites de la couverture</h2>
+      {scope.listes ? (
+        <p>
+          Listes testées dans une seule enquête · {scope.uniques} sur{' '}
+          {scope.listes}. Listes testées par un seul institut ·{' '}
+          {scope.unInstitut} sur {scope.listes}.
+        </p>
+      ) : (
+        <p>Aucune liste à examiner dans cette période.</p>
+      )}
+      {scope.rapprochements > 0 && (
+        <p>
+          Rapprochements entre instituts qui restent partiels ·{' '}
+          {scope.partielles} sur {scope.rapprochements}.
+        </p>
+      )}
     </section>
     <div id="rd-message" role="alert" hidden></div>
     <section id="rd-live" hidden>
@@ -124,6 +155,7 @@ const title = 'Les écarts du premier tour';
         aria-atomic="true"
       ></h2>
       <div id="rd-context"></div>
+      <div id="rd-coverage"></div>
       <div id="rd-results"></div>
       <button type="button" class="rd-more" id="rd-next" hidden>
         Voir la suite
@@ -150,6 +182,20 @@ const title = 'Les écarts du premier tour';
           comparaison établie repose sur le périmètre exact ou sur une
           équivalence relue. À défaut, la comparaison reste partielle ou
           impossible à établir. Les scores ne sont jamais moyennés.
+        </p>
+        <p>
+          Pour une enquête, le Radar regroupe ses tests de liste. Pour une
+          liste, il regroupe les tests réunissant exactement les mêmes
+          candidatures. Chaque groupe compte une fois. Le rang est variable dès
+          qu’un test place la candidature dans les deux premiers et un autre en
+          dehors. À défaut, un seul cas incertain rend le bilan du groupe
+          indéterminé.
+        </p>
+        <p>
+          L’exemple initial retient la candidature présente dans le plus de
+          listes distinctes. En cas d’égalité, la priorité va à celle dont la
+          place parmi les deux premiers varie au sein du plus grand nombre
+          d’enquêtes.
         </p>
         <p>
           Une candidature absente n’est pas testée. Une égalité pour la dernière

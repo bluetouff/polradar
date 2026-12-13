@@ -31,6 +31,7 @@ type analysisQuestion struct {
 }
 type analysisDocument struct {
 	byID                              map[string]explorerFields
+	questionnaires                    map[string]string
 	Version                           int
 	SourceCommit, AsOf, MethodVersion string
 	Methods                           []explorerFields
@@ -318,6 +319,7 @@ func (c *snapshot) analysisData(d *explorerData) (*analysisDocument, error) {
 		methods[id] = m
 	}
 	doc.byID = methods
+	doc.questionnaires = c.questionnairePages(d, methods)
 	c.analysis = &doc
 	return c.analysis, nil
 }

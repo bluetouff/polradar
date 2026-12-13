@@ -35,13 +35,7 @@ func currentLead(d *explorerData, a radarArgs, methods map[string]explorerFields
 			groups[key] = &stratum{roster, scope, basis, map[string][]*explorerRow{}}
 		}
 		waves := groups[key].waves
-		id := r.Institute
-		switch id {
-		case "Ifop-Fiducial":
-			id = "Ifop"
-		case "Élabe":
-			id = "Elabe"
-		}
+		id := canonicalRadarInstitute(r.Institute)
 		prev := waves[id]
 		if len(prev) == 0 || r.End > prev[0].End {
 			waves[id] = []*explorerRow{r}

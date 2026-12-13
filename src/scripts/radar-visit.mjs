@@ -2,13 +2,6 @@ import { el, anchor, publicData } from './ui';
 import { combined } from '../lib/radar/exploration.mjs';
 import { parseQuestion } from '../lib/radar/query.mjs';
 import { analyserPhrase, lienAffirmation } from '../lib/radar/affirmations.mjs';
-import {
-  alertReadings,
-  readReference,
-  readRules,
-  visitChanges,
-  visitSnapshot,
-} from '../lib/radar/visit.mjs';
 import { visitKey, watchKey } from '../lib/radar/watch-key.mjs';
 import '../styles/radar-visit.css';
 
@@ -116,7 +109,130 @@ function priorChoices(people) {
   return [...result];
 }
 
-function changesView(changes, names) {
+const count = (n, singular) => n + ' ' + singular + (n === 1 ? '' : 's');
+const basis = ({ total, surveys }) =>
+  count(total, 'liste') + ' · ' + count(surveys, 'enquête');
+const reasons = {
+  added: 'Enquête ajoutée',
+  addedList: 'Liste ajoutée',
+  revised: 'Données révisées',
+  expired: 'Terrain hors période',
+  missing: 'Liste absente de cette édition',
+  other: 'Changement de périmètre',
+};
+function evidence(items) {
+  const box = el('div', undefined, 'rv-why');
+  if (!items.length)
+    return el('small', 'Le repère ne permet pas d’isoler la cause.');
+  const groups = new Map();
+  for (const { reason, row } of items) {
+    if (!groups.has(reason)) groups.set(reason, []);
+    groups.get(reason).push(row);
+  }
+  for (const [reason, rows] of groups) {
+    const line = el('div');
+    const row = rows[0];
+    line.append(el('strong', reasons[reason]));
+    if (!row) line.append(' · Cause non documentée');
+    else {
+      const link = anchor(
+        row.institute + ' · ' + day(row.end),
+        '/sondages/#' + new URLSearchParams({ enquete: row.id }),
+      );
+      if (rows.length > 1) line.append(' · ' + count(rows.length, 'liste'));
+      line.append(link);
+    }
+    box.append(line);
+  }
+  return box;
+}
+
+const positions = {
+  all: 'Toujours',
+  mixed: 'Selon les listes',
+  none: 'Jamais',
+  unknown: 'Indéterminé',
+  absent: 'Non testé',
+};
+function ranking(title, cell) {
+  const result = compose('dd', el('strong', positions[cell.status]));
+  if (cell.total) {
+    result.append(
+      el('small', cell.yes + ' sur ' + count(cell.total, 'liste')),
+      el('small', count(cell.surveys, 'enquête')),
+    );
+    if (cell.unresolved)
+      result.append(
+        el(
+          'small',
+          count(cell.unresolved, 'rang') +
+            (cell.unresolved === 1 ? ' indéterminé' : ' indéterminés'),
+        ),
+      );
+  }
+  return compose('div', el('dt', title), result);
+}
+function conclusions(items, names, prior, data) {
+  const view = el('details', undefined, 'rv-conclusions');
+  view.open = items.length <= 3;
+  view.append(
+    el(
+      'summary',
+      count(items.length, 'conclusion') +
+        (items.length === 1 ? ' modifiée' : ' modifiées'),
+    ),
+    el('p', 'Premier tour · Parmi les deux premiers sur les 30 derniers jours'),
+  );
+  for (const { id, before, now, reasons } of items) {
+    const link = lienAffirmation({
+      candidat: id,
+      frequence: 'constat',
+      jours: 30,
+      edition: data.sourceCommit,
+    });
+    const comparison = compose(
+      'dl',
+      ranking(prior === data.asOf ? 'Avant' : day(prior), before),
+      ranking(prior === data.asOf ? 'Maintenant' : day(data.asOf), now),
+    );
+    view.append(
+      compose(
+        'section',
+        el('h3', names.get(id)),
+        comparison,
+        evidence(reasons),
+        anchor('Vérifier le classement de ' + names.get(id), link),
+      ),
+    );
+  }
+  view.append(
+    el(
+      'small',
+      'Chaque relevé compte les listes qui testent cette candidature, selon la date de fin du terrain. Ces fréquences ne mesurent pas une probabilité de qualification.',
+    ),
+  );
+  return view;
+}
+
+function alertDetails({ prior, now, reasons, rule }) {
+  const scope = {
+    claim: 'Listes testées',
+    gap: 'Listes sous le seuil',
+    duel: 'Première publication',
+    lead: 'Dernières vagues par périmètre',
+  };
+  const title =
+    scope[rule.kind] +
+    (rule.kind === 'duel' ? '' : ' · ' + rule.days + ' jours');
+  return compose(
+    'div',
+    el('small', title),
+    ...(prior ? [el('small', 'Avant · ' + basis(prior))] : []),
+    el('small', 'Maintenant · ' + basis(now)),
+    evidence(reasons),
+  );
+}
+function changesView(changes, names, prior, data) {
   const list = el('div', undefined, 'rv-lines');
   const group = (values, one, several, describe) => {
     if (!values.length) return;
@@ -131,8 +247,10 @@ function changesView(changes, names) {
       entries,
     );
     for (const item of values) {
-      const [text, url, note] = describe(item);
-      entries.append(compose('li', anchor(text, url), el('small', note)));
+      const [text, url, note, ...more] = describe(item);
+      entries.append(
+        compose('li', anchor(text, url), el('small', note), ...more),
+      );
     }
     list.append(details);
   };
@@ -142,20 +260,25 @@ function changesView(changes, names) {
       new URLSearchParams({ vue: 'lecture', enquete: r.survey }),
     'Fin du terrain le ' + day(r.end),
   ];
-  group(
-    changes.alerts,
-    'alerte à relire',
-    'alertes à relire',
-    ({ rule, url, before, state }) => [
-      alertLabel(rule, names),
-      url,
-      before !== state
-        ? (states.get(before) ?? 'état précédent inconnu') +
-          ' → ' +
-          states.get(state)
-        : 'Pièces ou historique modifiés · ' + states.get(state),
-    ],
-  );
+  group(changes.alerts, 'alerte à relire', 'alertes à relire', (item) => [
+    alertLabel(item.rule, names),
+    item.url,
+    item.before !== item.state
+      ? (states.get(item.before) ?? 'état précédent inconnu') +
+        ' → ' +
+        states.get(item.state)
+      : 'Pièces ou historique modifiés · ' + states.get(item.state),
+    alertDetails(item),
+  ]);
+  if (changes.qualifications)
+    list.append(conclusions(changes.qualifications, names, prior, data));
+  if (changes.missingPositions)
+    list.append(
+      el(
+        'p',
+        'L’ancien repère ne permet pas de reconstituer le classement précédent.',
+      ),
+    );
   group(changes.signals, 'signal', 'signaux', ({ item, revised }) => [
     (revised ? 'Signal révisé · ' : '') + item.headline,
     '/radar/signaux/#vue=journal&signal=' + item.id,
@@ -318,6 +441,14 @@ export async function visit(open) {
   };
   try {
     raw = saved(visitKey);
+    const {
+      alertReadings,
+      readReference,
+      readRules,
+      visitChanges,
+      visitSnapshot,
+    } = await import('../lib/radar/visit.mjs');
+    if (task !== epoch) return;
     const previous = readReference(raw);
     if (!previous && !open) {
       shortcutLabel.textContent = initialLabel;
@@ -390,7 +521,7 @@ export async function visit(open) {
         header('Depuis votre dernière visite'),
         el(
           'p',
-          'Retrouvez les enquêtes, listes et signaux ajoutés ou révisés entre deux lectures.',
+          'Suivez les changements parmi les deux premiers sur 30 jours et retrouvez les enquêtes, listes et signaux ajoutés ou révisés.',
         ),
         form,
         note,
@@ -399,7 +530,7 @@ export async function visit(open) {
     }
     const changes = visitChanges(previous, data, feed, readings);
     const any = Object.values(changes).some((v) =>
-      typeof v === 'number' ? v : v.length,
+      Array.isArray(v) ? v.length : v,
     );
     shortcutLabel.textContent = any ? 'Voir les changements' : 'Mon bilan';
     if (!open) return;
@@ -431,11 +562,15 @@ export async function visit(open) {
           day(data.asOf) +
           '.',
       ),
-      el(
-        'strong',
-        chosen.length ? chosen.join(' · ') : 'Toutes les candidatures',
-      ),
-      changesView(changes, names),
+      ...(chosen.length === 1 && changes.qualifications
+        ? []
+        : [
+            el(
+              'strong',
+              chosen.length ? chosen.join(' · ') : 'Toutes les candidatures',
+            ),
+          ]),
+      changesView(changes, names, previous.day, data),
       el(
         'p',
         'Une enquête peut contenir plusieurs listes et signaux. Les ajouts incluent les publications anciennes intégrées depuis votre visite.',

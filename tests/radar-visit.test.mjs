@@ -147,6 +147,19 @@ test('Le suivi distingue une affirmation réfutée et une condition sortie de la
       ['active', 'waiting'],
     ],
   );
+  assert.deepEqual(
+    diff.alerts.map((x) => x.reasons.map((p) => p.reason)),
+    [['added'], ['expired']],
+  );
+  assert.deepEqual(diff.alerts[0].prior, { total: 1, surveys: 1 });
+  assert.deepEqual(diff.alerts[0].now, { total: 2, surveys: 2 });
+  assert.deepEqual(diff.alerts[1].now, { total: 0, surveys: 0 });
+  const legacy = { ...snapshot };
+  delete legacy.alertRows;
+  assert.equal(
+    visitChanges(legacy, current, feed, after).alerts[0].prior,
+    null,
+  );
   assert.deepEqual(visitChanges(snapshot, priorData, feed, before).alerts, []);
   assert.deepEqual(visitChanges(start, current, feed, after).alerts, []);
 });
@@ -172,6 +185,10 @@ test('Aucune avance actuelle n’est déduite des déclenchements historiques', 
     { paths: [] },
   );
   assert.equal(reading.state, 'separes');
+  assert.deepEqual(
+    reading.evidence.map((r) => r.id),
+    ['xx', 'yy'],
+  );
   assert.match(reading.url, /regle=lead/);
 });
 test('Un repère local invalide reste intact et ne peut pas fournir de lien à la page', () => {
@@ -184,6 +201,16 @@ test('Un repère local invalide reste intact et ne peut pas fournir de lien à l
     { ...start, day: '2026-02-31' },
     { ...start, at: 'hier' },
     { ...start, alerts: Array(17).fill(['', '', '']) },
+    { ...start, positions: [['first', '<a>']] },
+    {
+      ...start,
+      positions: [
+        ['first', '1.'],
+        ['first', '0.'],
+      ],
+    },
+    { ...start, alertRows: [['first']] },
+    { ...start, alerts: [['a', 'b', 'c']], alertRows: [['first', 'first']] },
   ])
     assert.throws(() => readReference(JSON.stringify(value)));
   assert.throws(() => readReference(' '.repeat(1_000_001)));
@@ -195,4 +222,158 @@ test('Un repère local invalide reste intact et ne peut pas fournir de lien à l
     alerts: [['https://example.invalid', 'active', 'old']],
   };
   assert.deepEqual(visitChanges(previous, data, feed, []).alerts, []);
+});
+
+test('Le bilan distingue listes et enquêtes, isole les égalités, masque les candidatures hors sélection', () => {
+  assert.deepEqual(start.positions, [['first', '1.']]);
+  const uncertain = row('tie', 'three', 'bac');
+  uncertain.results[1].topTwo = null;
+  const prior = readReference(JSON.stringify(start));
+  const now = { ...data, rows: [...data.rows, uncertain] };
+  const tie = visitChanges(prior, now, feed, []).qualifications;
+  assert.equal(tie.length, 1);
+  assert.equal(tie[0].id, 'a');
+  assert.deepEqual(tie[0].now, {
+    status: 'unknown',
+    yes: 1,
+    no: 0,
+    unresolved: 1,
+    total: 2,
+    surveys: 2,
+  });
+  const more = {
+    ...now,
+    rows: [
+      ...now.rows,
+      row('third', 'three', 'bca'),
+      { ...row('extra', 'two', 'ba'), round: 'second' },
+    ],
+  };
+  const [mix] = visitChanges(prior, more, feed, []).qualifications;
+  assert.deepEqual(mix.before, {
+    status: 'all',
+    yes: 1,
+    no: 0,
+    unresolved: 0,
+    total: 1,
+    surveys: 1,
+  });
+  assert.deepEqual(mix.now, {
+    status: 'mixed',
+    yes: 1,
+    no: 1,
+    unresolved: 1,
+    total: 3,
+    surveys: 2,
+  });
+  const ref = visitSnapshot(now, feed, [], ['a'], Date.now());
+  assert.deepEqual(
+    visitChanges(ref, more, feed, []).qualifications[0].reasons.map(
+      (r) => r.reason,
+    ),
+    ['addedList'],
+  );
+});
+
+test('Un terrain reste inclus trente jours et peut changer la conclusion sans nouvelle publication', () => {
+  const end = { ...data, asOf: '2026-12-31' };
+  assert.deepEqual(visitChanges(start, end, feed, []), unchanged);
+  const expired = visitChanges(start, { ...end, asOf: '2027-01-01' }, feed, []);
+  assert.equal(expired.added.length, 0);
+  const [change] = expired.qualifications;
+  assert.equal(change.before.status, 'all');
+  assert.equal(change.now.status, 'absent');
+  assert.deepEqual(change.reasons, [{ reason: 'expired', row: data.rows[0] }]);
+  const legacy = { ...start };
+  delete legacy.positions;
+  assert.deepEqual(
+    visitChanges(legacy, { ...end, asOf: '2027-01-01' }, feed, []),
+    expired,
+  );
+});
+
+test('La pièce proposée d’abord montre le contre-exemple et non la liste qui répète le constat initial', () => {
+  const dataWithCounterexample = {
+    ...data,
+    rows: [...data.rows, row('a1', 'three', 'abc'), row('a2', 'three', 'bca')],
+  };
+  const [mix] = visitChanges(
+    start,
+    dataWithCounterexample,
+    feed,
+    [],
+  ).qualifications;
+  assert.equal(mix.now.status, 'mixed');
+  assert.deepEqual(
+    mix.reasons.map((r) => r.row.id),
+    ['a2', 'a1'],
+  );
+});
+
+test('La migration conserve la même pièce en tête quand plusieurs terrains expirent simultanément', () => {
+  const initial = { ...data, rows: [row('z', 'one'), row('a', 'one')] };
+  const ref = visitSnapshot(initial, feed, [], ['a'], 1);
+  const later = { ...initial, asOf: '2027-01-01' };
+  const next = visitChanges(ref, later, feed, []);
+  assert.equal(next.qualifications[0].reasons[0].row.id, 'a');
+  delete ref.positions;
+  assert.deepEqual(next, visitChanges(ref, later, feed, []));
+});
+
+test('Une révision et un retrait ne deviennent ni une nouvelle enquête ni une sortie de période', () => {
+  const correction = {
+    ...data,
+    rows: [row('first', 'one', 'bca', 'revision'), data.rows[1]],
+  };
+  const [revised] = visitChanges(start, correction, feed, []).qualifications;
+  assert.equal(revised.before.status, 'all');
+  assert.equal(revised.now.status, 'none');
+  assert.deepEqual(revised.reasons, [
+    { reason: 'revised', row: correction.rows[0] },
+  ]);
+  const removed = visitChanges(
+    start,
+    { ...data, rows: [data.rows[1]] },
+    feed,
+    [],
+  );
+  assert.deepEqual(removed.qualifications[0].reasons, [
+    { reason: 'missing', row: undefined },
+  ]);
+  const legacy = { ...start };
+  delete legacy.positions;
+  const unknown = visitChanges(legacy, correction, feed, []);
+  assert.equal(unknown.missingPositions, true);
+  assert.equal(unknown.qualifications, undefined);
+  assert.throws(() =>
+    visitChanges({ ...start, positions: [['first', '1']] }, data, feed, []),
+  );
+});
+
+test('Le bilan ne remplace jamais une première publication de duel par le dernier terrain', async () => {
+  const rules = readRules('[{"rule":{"kind":"duel","a":"a","b":"b"}}]', people);
+  const prior = {
+    ...row('old', 'one'),
+    round: 'second',
+    published: '2026-03-01',
+    end: '2026-02-26',
+  };
+  const current = { ...row('new', 'two'), round: 'second' };
+  const read = (rows) =>
+    alertReadings({ ...data, rows }, rules, { methods: [] }, { paths: [] });
+  const [reading] = await read([current, prior]);
+  assert.equal(reading.state, 'recorded');
+  assert.deepEqual(reading.evidence, [prior]);
+  const ref = visitSnapshot(
+    { ...data, rows: [prior] },
+    feed,
+    await read([prior]),
+    [],
+    Date.now(),
+  );
+  assert.deepEqual(
+    visitChanges(ref, { ...data, rows: [prior, current] }, feed, [reading])
+      .alerts,
+    [],
+  );
 });

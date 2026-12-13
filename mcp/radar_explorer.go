@@ -27,7 +27,7 @@ var radarDescriptions = map[string]string{
 	radarFind:          "Quelles listes ou quels duels ont été testés ? Filtrer par avec et sans. Si proches=true, lire manquants et enTrop avant de citer.",
 	radarSensitivity:   "Que change une candidature dans la même enquête ? Choisir type, puis lire les écarts B moins A en points. Aucun transfert déduit.",
 	radarQualification: "Où le candidat figure-t-il parmi les deux premiers ? Rangs observés, duels et écarts. topTwo nul reste indéterminé. Aucune probabilité.",
-	radarWatch:         "Sondages. mode=affirmation vérifie une fréquence, résume toutes les listes et cite les écarts extrêmes dans resume.ecarts. mode=comprendre compare les méthodes, explique les mouvements et décrit les configurations testées. Journal avec mode=signaux. Pour un score, mode=analyses et vue=origine. Pour une convergence, vue=alertes et regle=lead. Duels et reports avec mode=parcours.",
+	radarWatch:         "Sondages. mode=affirmation vérifie la fréquence, donne les témoins dans contradiction et les bornes dans resume.ecarts. mode=comprendre compare méthodes, mouvements et configurations. Vue comparaisons pour la bascule de la deuxième place. Citez les pages source et questionnaire de chaque pièce de aCiter. Journal avec mode=signaux. Score avec mode=analyses, vue=origine. Convergence avec vue=alertes et regle=lead. Duels et reports avec mode=parcours.",
 	radarReplay:        "Qu’avait-on publié à cette date ? Distinguer la reconstitution de l’archive alors disponible (edition). Aucune causalité déduite.",
 	radarCompare:       "Lire les deux listes et leurs pages sources. Passer paire.id de radar_candidate_sensitivity dans paire.",
 }
@@ -743,15 +743,11 @@ func (c *snapshot) explore(tool string, a radarArgs) (any, bool, error) {
 		return nil, false, fmt.Errorf("%w %s", errFilter, radarCorrection(tool, a))
 	}
 	if tool == radarWatch && a.Mode == "affirmation" {
-		var methods map[string]explorerFields
-		if a.Format == "dossier" {
-			doc, e := c.analysisData(d)
-			if e != nil {
-				return nil, false, e
-			}
-			methods = doc.byID
+		doc, e := c.analysisData(d)
+		if e != nil {
+			return nil, false, e
 		}
-		return d.affirmation(a, methods)
+		return d.affirmation(a, doc)
 	}
 	if tool == radarWatch && a.Mode == "comprendre" {
 		return c.understand(d, a)

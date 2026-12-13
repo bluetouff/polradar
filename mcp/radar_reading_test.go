@@ -158,6 +158,7 @@ func TestPublishedRadarReadings(t *testing.T) {
 	if e != nil {
 		t.Fatal(e)
 	}
+	checkPublishedReadingEvidence(t, data, d, doc)
 	bad := *doc
 	bad.SourceCommit = "incompatible"
 	if bad.valid(d) {
@@ -169,6 +170,12 @@ func TestPublishedRadarReadings(t *testing.T) {
 		bad.Preuves[0].Source = "https://example.org/autre"
 		if bad.valid(d) {
 			t.Fatal("attribution modifiée acceptée")
+		}
+		bad.Preuves[0] = doc.Preuves[0]
+		bad.Preuves[0].Resultats = slices.Clone(bad.Preuves[0].Resultats)
+		bad.Preuves[0].Resultats[0].ID = "autre"
+		if bad.valid(d) {
+			t.Fatal("classement modifié accepté")
 		}
 	}
 	if len(doc.Configurations) > 0 {
@@ -191,12 +198,20 @@ func TestPublishedRadarReadings(t *testing.T) {
 				t.Fatalf("%s, page %d, %d octets", view, a.Offset, len(body))
 			}
 			proofs := page["resume"].(explorerFields)["preuves"].(map[string]explorerFields)
+			cited := map[string]bool{}
+			for _, p := range page["aCiter"].([]explorerFields) {
+				id := p["id"].(string)
+				if cited[id] || p["source"] != doc.sources[id].Source || p["questionnaire"] != doc.sources[id].Questionnaire {
+					t.Fatal("citation non attribuée ou répétée")
+				}
+				cited[id] = true
+			}
 			for i, item := range page["resultats"].([]explorerFields) {
 				if item["id"] != doc.rows(view)[a.Offset+i].ID {
 					t.Fatal("ligne décalée")
 				}
 				for _, id := range item["preuves"].([]string) {
-					if proofs[id]["source"] != d.rows[id].Source || proofs[id]["question"] == nil || proofs[id]["resultats"] == nil {
+					if !cited[id] || proofs[id]["source"] != d.rows[id].Source || proofs[id]["question"] == nil || proofs[id]["resultats"] == nil {
 						t.Fatal("dossier incomplet")
 					}
 				}

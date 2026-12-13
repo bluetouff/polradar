@@ -110,6 +110,52 @@
 #bilan-radar .rv-lines {
   margin-block: 0.7rem;
 }
+#bilan-radar .rv-conclusions section {
+  border-top: 1px solid var(--line);
+  padding-block: 0.8rem;
+}
+#bilan-radar .rv-conclusions h3 {
+  margin: 0;
+  font: 600 1.18rem/1.35 var(--serif);
+}
+#bilan-radar .rv-conclusions dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 7.6rem), 1fr));
+  gap: 0.55rem;
+  margin-block: 0.55rem;
+  max-width: 39rem;
+}
+#bilan-radar .rv-conclusions dl > div {
+  padding-block-start: 0.45rem;
+  border-block-start: 3px solid var(--radar-muted);
+}
+#bilan-radar .rv-conclusions dl > div:last-child {
+  color: var(--radar-a);
+  border-color: currentColor;
+}
+#bilan-radar .rv-conclusions dt {
+  color: var(--radar-muted);
+  font-size: 0.88rem;
+}
+#bilan-radar .rv-conclusions dd {
+  margin: 0;
+  line-height: 1.55;
+}
+#bilan-radar .rv-why {
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+#bilan-radar .rv-why > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 0.55rem;
+}
+#bilan-radar :is(.rv-conclusions, .rv-why) a {
+  display: inline-block;
+  padding-block: 0.5rem;
+  text-underline-offset: 0.2em;
+}
 #bilan-radar footer a {
   padding-block: 0.55rem;
 }

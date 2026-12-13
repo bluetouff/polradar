@@ -149,7 +149,7 @@ func registerContext[I any](server *mcp.Server, data *store, name, description s
 
 func protocol(data *store, activity *usage) http.Handler {
 	quiet := slog.New(slog.NewTextHandler(io.Discard, nil))
-	server := mcp.NewServer(&mcp.Implementation{Name: "polradar", Title: "Polradar", Version: "1.13.0", WebsiteURL: site + "/mcp/"}, &mcp.ServerOptions{
+	server := mcp.NewServer(&mcp.Implementation{Name: "polradar", Title: "Polradar", Version: "1.14.0", WebsiteURL: site + "/mcp/"}, &mcp.ServerOptions{
 		Logger: quiet,
 		Instructions: "Les outils consultent le corpus public de la présidentielle française. Pour un programme, commencez par polradar_answer. Pour vérifier une affirmation sur les sondages, utilisez radar_watch en mode affirmation. Pour lire les différences de méthode, les mouvements ou les configurations testées, choisissez son mode comprendre. Citez les faits avec leur document d’origine. Pour renvoyer en plus vers la fiche Polradar, utilisez urlVersion si renseignée, sinon url. " +
 			"Attribuez le texte au champ auteur et précisez son statut. candidatureAssociee désigne le dossier où la fiche est classée. " +

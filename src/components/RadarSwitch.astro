@@ -1,0 +1,244 @@
+---
+import { understanding as doc } from '../lib/radar/understanding';
+import { digest } from '../lib/radar/polls.mjs';
+import CandidatePortrait from './CandidatePortrait.astro';
+import { candidates } from '../lib/data';
+import { switchPairs, switchView } from '../lib/radar/switch.mjs';
+import '../styles/radar-switch.css';
+const pairs = switchPairs(doc);
+const selected = pairs[0];
+const view = selected && switchView(doc, pairs, selected);
+const flips = pairs.filter((row) => row.flip);
+const surveys = new Set(flips.map((row) => row.a.proof.enquete)).size;
+const people = new Map(candidates.map((p) => [p.id, p]));
+const faces = new Set<string>(
+  pairs.flatMap((r) => r.a.top.map((p: { id: string }) => p.id)),
+);
+---
+
+<section
+  class="rsw"
+  id="deuxieme"
+  aria-labelledby="rsw-title"
+  data-empreinte={digest(doc)}
+  tabindex="-1"
+>
+  <header>
+    <h2 id="rsw-title">Qui arrive deuxième ?</h2>
+    <span data-field>{view?.terrain}</span>
+  </header>
+  <div role="status" class="rsw-status"></div>
+  {view ? (
+    <div class="rsw-body">
+      <div class="rsw-chart">
+        <div class="rsw-head">
+          {[view.a, view.b].map((s, i) => (
+            <a href={s.proof.source} rel="noreferrer">
+              <strong>
+                Liste {i ? 'B' : 'A'} · <span>{s.proof.liste.length} noms</span>
+              </strong>
+              <span>{s.page ? 'Résultats p. ' + s.page : 'Résultats'} ↗</span>
+            </a>
+          ))}
+        </div>
+        <div class="rsw-track" data-flip={String(view.flip)}>
+          {[view.a, view.b].map((s, i) => (
+            <ol aria-label={'Liste ' + (i ? 'B' : 'A')} role="list">
+              {s.scores.map(
+                (
+                  entry: {
+                    id: string;
+                    name: string;
+                    short: string;
+                    value: string;
+                  },
+                  rank: number,
+                ) => (
+                  <li>
+                    <span>{rank + 1}</span>
+                    <div>
+                      <b title={entry.name}>{entry.short}</b>
+                      <strong>{entry.value}</strong>
+                    </div>
+                    <div class="rsw-face" aria-hidden="true">
+                      {people.has(entry.id) && (
+                        <CandidatePortrait
+                          candidate={people.get(entry.id)!}
+                          compact
+                        />
+                      )}
+                    </div>
+                  </li>
+                ),
+              )}
+            </ol>
+          ))}
+          <svg
+            viewBox="0 0 200 300"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            <path d="M5 50H195" />
+            <path
+              d={
+                view.flip
+                  ? 'M5 150C100 150 100 250 195 250'
+                  : 'M5 150C100 150 100 150 195 150'
+              }
+            />
+            {[0, 1].map(() => (
+              <path
+                d={
+                  view.flip
+                    ? 'M5 250C100 250 100 150 195 150'
+                    : 'M5 250C100 250 100 250 195 250'
+                }
+              />
+            ))}
+          </svg>
+        </div>
+        <div class="rsw-margins">
+          <span>{view.a.margin}</span>
+          <span>
+            Avance du 2ᵉ
+            <br />
+            sur le 3ᵉ
+          </span>
+          <span>{view.b.margin}</span>
+        </div>
+      </div>
+      <div class="rsw-controls">
+        <h3>Dans la liste B</h3>
+        <div
+          class="rsw-tabs"
+          role="group"
+          aria-label="Comparer avec la liste A"
+        >
+          {view.alternatives.map(
+            (opt: {
+              id: string;
+              label: string;
+              title: string;
+              url: string;
+            }) => (
+              <a
+                href={opt.url}
+                title={opt.title}
+                aria-current={opt.id === selected.id ? 'true' : undefined}
+              >
+                {opt.label}
+              </a>
+            ),
+          )}
+        </div>
+        <p class="rsw-delta">{view.delta}</p>
+        <p class="rsw-comment" aria-live="polite" aria-atomic="true">
+          {view.conclusion}
+        </p>
+        <p class="rsw-scope">
+          {flips.length ? (
+            <>
+              Sur 30 jours,{' '}
+              <b>
+                {flips.length} {flips.length > 1 ? 'inversions' : 'inversion'}{' '}
+                dans {surveys} {surveys > 1 ? 'enquêtes' : 'enquête'}.
+              </b>{' '}
+              <span data-detail>{view.detail}</span>{' '}
+              <a href={selected.url} hidden>
+                Voir le plus petit changement
+              </a>
+            </>
+          ) : (
+            'Aucune inversion documentée dans ces comparaisons.'
+          )}
+        </p>
+        <div class="rsw-tools">
+          <a href={view.ref} data-proof>
+            Les listes
+          </a>
+          <button type="button" data-more aria-expanded="false" hidden>
+            Autres cas
+          </button>
+          <button type="button" data-share aria-expanded="false" hidden>
+            Partager
+          </button>
+        </div>
+        <div class="rsw-extra"></div>
+      </div>
+      <p class="rsw-caption">
+        {view.limit} Même trio de tête, même premier et aucun ex æquo aux trois
+        premières places.
+      </p>
+    </div>
+  ) : (
+    <p>
+      Aucun trio de tête comparable sur les 30 derniers jours.{' '}
+      <a href="/radar/comprendre/#vue=comparaisons">Examiner les listes</a>
+    </p>
+  )}
+  <template>
+    {Array.from(
+      faces,
+      (id) =>
+        people.has(id) && (
+          <div data-face={id}>
+            <CandidatePortrait candidate={people.get(id)!} compact />
+          </div>
+        ),
+    )}
+  </template>
+  <noscript>
+    Exemple de l’édition courante. Activez JavaScript pour changer de liste ou
+    ouvrir une sélection partagée.
+  </noscript>
+</section>
+<script>
+  const root = document.getElementById('deuxieme');
+  if (root) {
+    const status = root.querySelector<HTMLElement>('.rsw-status')!;
+    const body = root.querySelector<HTMLElement>('.rsw-body');
+    let serial = 0;
+    const run = async (action: string) => {
+      const n = ++serial;
+      const hash = location.hash;
+      if (action === 'link' && body) body.hidden = true;
+      status.textContent = 'Vérification des listes…';
+      try {
+        const { openSwitch } = await import('../scripts/radar-switch.mjs');
+        const show = await openSwitch(root, hash, action);
+        if (n === serial) {
+          status.replaceChildren();
+          show();
+        }
+      } catch {
+        if (n === serial) {
+          if (body && hash.startsWith('#bascule=')) body.hidden = true;
+          status.textContent =
+            'Comparaison indisponible. Rechargez le Radar pour vérifier l’édition.';
+          root.focus();
+        }
+      }
+    };
+    for (const button of root.querySelectorAll<HTMLButtonElement>(
+      'button[hidden]',
+    )) {
+      button.hidden = false;
+      button.onclick = () =>
+        run(button.hasAttribute('data-share') ? 'share' : 'more');
+    }
+    const restore = () => {
+      if (location.hash.startsWith('#bascule=')) void run('link');
+      else if (serial) void run('reset');
+    };
+    root.querySelector('.rsw-tabs')?.addEventListener('click', (event) => {
+      const e = event as MouseEvent;
+      const a = e.target instanceof Element && e.target.closest('a');
+      if (!a || e.metaKey || e.altKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault();
+      if (location.hash !== a.hash) history.pushState(null, '', a.hash);
+      void run('pick');
+    });
+    window.addEventListener('hashchange', restore);
+    restore();
+  }
+</script>

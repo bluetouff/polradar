@@ -362,6 +362,35 @@ const steps = [
           <code>format</code> explicite.
         </li>
         <li>
+          À partir du MCP 1.14, <code>contradiction</code> donne les témoins du
+          fait testé, avant application de la fréquence. Un « oui » à « figure
+          dans les deux premiers » contredit donc « jamais ». Séparez les
+          décomptes par enquête et par liste. Même sur une page limitée à un
+          résultat, citez chaque pièce de <code>aCiter</code>, avec sa page de
+          résultats et celle du questionnaire si elle diffère.
+        </li>
+        <li>
+          Pour <a href="/radar/#deuxieme">la deuxième place</a>, utilisez
+          <code>radar_watch</code> avec{' '}
+          <code>
+            {JSON.stringify({
+              mode: 'comprendre',
+              vue: 'comparaisons',
+              famille: 'options',
+              limit: 1,
+            })}
+          </code>
+          . Dans le MCP 1.14, <code>resume.basculeMinimale</code> recherche
+          l’inversion avec le moins d’ajouts et de retraits parmi les
+          comparaisons retenues, avant pagination. Les deux listes doivent
+          conserver le même premier et le même trio de tête sans égalité. Une
+          valeur nulle indique qu’aucune inversion de ce type n’a été observée.
+          Le lien <code>url</code> de la bascule rouvre le graphique de
+          l’édition. Pour la reproduire, reprenez son identifiant dans
+          <code>ref</code> et la révision du site dans{' '}
+          <code>expectedRevision</code>.
+        </li>
+        <li>
           Pour <a href="/radar/comprendre/">comparer les enquêtes</a> sur 30
           jours, appelez <code>radar_watch</code> avec{' '}
           <code>

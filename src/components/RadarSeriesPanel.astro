@@ -1,0 +1,34 @@
+---
+interface Props {
+  id: string;
+  legacyIds: string[];
+  initial: boolean;
+  shared: boolean;
+  last: boolean;
+}
+const { id, legacyIds, initial, shared, last } = Astro.props;
+---
+
+<article
+  class="radar-panel radar-observations"
+  id={id}
+  data-default={initial || undefined}
+  data-shared={shared || undefined}
+>
+  {legacyIds.map((anchor) => (
+    <span class="radar-anchor" id={anchor}></span>
+  ))}
+  <slot name="heading" />
+  <div class="radar-panel-body">
+    <slot />
+    {shared ? (
+      <p class="radar-citation">
+        <a href={'#' + id}>Lien direct vers cette série</a>
+      </p>
+    ) : (
+      <slot name="proof" />
+    )}
+    <slot name="history" />
+  </div>
+</article>
+{shared && last && <slot name="proof" />}

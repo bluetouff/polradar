@@ -28,7 +28,32 @@ type readingSource struct {
 	ID, Institut, Enquete, Debut, Fin, Publication, Source, Notice, URL, Empreinte          string
 	Perimetre, Critere, Population, Recueil, Scenario, Question, Base, Revue, Questionnaire string
 	DansFenetre                                                                             bool
+	Liste                                                                                   []string
+	Resultats                                                                               []struct {
+		ID          string
+		Score, Sous *float64
+		Rang        *int
+		Qualifie    *bool
+	}
 }
+
+func sameReadingValue[T comparable](a, b *T) bool {
+	return a == b || a != nil && b != nil && *a == *b
+}
+
+func (p *readingSource) matchesScores(r *explorerRow) bool {
+	if len(p.Resultats) != len(r.Results) || !slices.Equal(p.Liste, strings.Split(rosterID(r), "/")) {
+		return false
+	}
+	for i, score := range p.Resultats {
+		s := r.Results[i]
+		if s.ID != score.ID || !sameReadingValue(s.Value, score.Score) || !sameReadingValue(s.Below, score.Sous) || !sameReadingValue(s.Rank, score.Rang) || !sameReadingValue(s.TopTwo, score.Qualifie) {
+			return false
+		}
+	}
+	return true
+}
+
 type readingRow struct {
 	ID, URL, Candidat, A, B, Etat, Mode, Comparaison                            string
 	Preuves, Candidats, Raisons, Avec, Differences, Manquants, Retires, Ajoutes []string
@@ -37,7 +62,7 @@ type readingRow struct {
 	Enquetes, Oui, Non, Indetermines                                            int
 }
 type readingDocument struct {
-	Version, Jours                                         int
+	Version, Jours, BasculeVersion                         int
 	SourceCommit, AsOf, MethodVersion, RadarVersion, Debut string
 	Comparaisons, Mouvements, Configurations               []readingRow
 	Preuves                                                []readingSource
@@ -76,6 +101,9 @@ func (doc *readingDocument) valid(d *explorerData) bool {
 	for _, p := range doc.Preuves {
 		r := d.rows[p.ID]
 		if r == nil || doc.sources[p.ID].ID != "" || r.Round != "premier" || p.Enquete != r.Survey || p.Institut != r.Institute || p.Debut != r.Start || p.Fin != r.End || p.Publication != r.Published || p.DansFenetre != (r.End >= doc.Debut) || p.Empreinte != r.Stamp || p.Source != r.Source || p.Notice != r.Notice || site+p.URL != r.URL || !explorerSource(p.Questionnaire) || !validExplorerDay(p.Revue) {
+			return false
+		}
+		if !p.matchesScores(r) {
 			return false
 		}
 		doc.sources[p.ID] = p
@@ -247,6 +275,9 @@ func (c *snapshot) readings(d *explorerData) (*readingDocument, error) {
 	// analysis tool, including missing values. A mismatch fails closed.
 	for _, p := range doc.Preuves {
 		m := methods.byID[p.ID]
+		if p.Questionnaire != methods.questionnaires[p.ID] {
+			return nil, invalidCorpus
+		}
 		for field, want := range map[string]string{"leadScope": p.Perimetre, "leadBasis": p.Critere, "population": p.Population, "method": p.Recueil, "wording": p.Question, "base": p.Base} {
 			if m[field] != want && !(want == "" && m[field] == nil) {
 				return nil, invalidCorpus
@@ -307,11 +338,53 @@ func (c *snapshot) understand(d *explorerData, a radarArgs) (any, bool, error) {
 	}
 	items := []explorerFields{}
 	sources := map[string]explorerFields{}
+	citations := []explorerFields{}
+	include := func(ids []string) {
+		for _, id := range ids {
+			if sources[id] != nil {
+				continue
+			}
+			r, p := d.rows[id], doc.sources[id]
+			citations = append(citations, readingCitation(r, p.Questionnaire))
+			proof := explorerFields{"id": id, "institut": r.Institute, "enquete": r.Survey, "fin": r.End, "publication": r.Published, "source": r.Source, "questionnaire": p.Questionnaire, "url": r.URL, "dansFenetre": p.DansFenetre}
+			if a.Format == "dossier" || a.Vue == "comparaisons" {
+				for _, s := range r.Results {
+					names[s.ID] = d.names[s.ID]
+				}
+			}
+			if a.Format == "dossier" {
+				proof["debut"], proof["notice"], proof["empreinte"], proof["resultats"] = r.Start, r.Notice, r.Stamp, r.Results
+				proof["population"], proof["recueil"], proof["scenario"] = p.Population, p.Recueil, p.Scenario
+				proof["question"], proof["base"] = p.Question, p.Base
+				proof["revue"], proof["critere"], proof["perimetre"] = p.Revue, p.Critere, p.Perimetre
+			}
+			sources[id] = proof
+		}
+	}
+	var minimal *readingSwitch
+	var minimalProofs []string
+	surveys, lists, tests := readingGroups{}, readingGroups{}, readingGroups{}
 	for _, v := range doc.rows(a.Vue) {
 		if a.Ref != "" && v.ID != a.Ref || a.Candidat != "" && !slices.Contains(v.Candidats, a.Candidat) || a.Famille != "" && a.Famille != "toutes" && a.Famille != v.family(a.Vue) {
 			continue
 		}
 		counts[v.Etat]++
+		var ranks *readingSwitch
+		if a.Vue == "comparaisons" && doc.BasculeVersion == 1 {
+			ranks = doc.rankSwitch(d, v)
+			if ranks.precedes(minimal) {
+				minimal, minimalProofs = ranks, v.Preuves
+			}
+		}
+		if a.Vue == "configurations" && a.Candidat != "" {
+			for _, id := range v.Preuves {
+				r := d.rows[id]
+				state := assertionState(r, a)
+				surveys.add(r.Survey, state)
+				lists.add(rosterID(r), state)
+				tests.add(r.ID, state)
+			}
+		}
 		if a.Pivot != "" {
 			g := groups[v.pivot(a.Pivot)]
 			g.Yes += v.Oui
@@ -329,8 +402,14 @@ func (c *snapshot) understand(d *explorerData, a radarArgs) (any, bool, error) {
 		case "comparaisons":
 			item["mode"], item["identique"], item["memePerimetre"] = v.Mode, v.Identique, v.MemePerimetre
 			item["differences"], item["manquants"], item["retires"], item["ajoutes"] = v.Differences, v.Manquants, v.Retires, v.Ajoutes
+			if ranks != nil {
+				item["bascule"] = ranks
+			}
 		case "mouvements":
 			item["comparaison"], item["candidat"], item["avant"], item["apres"], item["ecart"] = v.Comparaison, v.Candidat, v.Avant, v.Apres, v.Ecart
+			if v.Avant == nil || v.Apres == nil {
+				item["sousAvant"], item["sousApres"] = d.rows[v.A].score(v.Candidat).Below, d.rows[v.B].score(v.Candidat).Below
+			}
 		case "configurations":
 			item["candidat"], item["avec"], item["enquetes"] = v.Candidat, v.Avec, v.Enquetes
 			item["oui"], item["non"], item["indetermines"] = v.Oui, v.Non, v.Indetermines
@@ -341,23 +420,7 @@ func (c *snapshot) understand(d *explorerData, a radarArgs) (any, bool, error) {
 		for _, id := range v.Candidats {
 			names[id] = d.names[id]
 		}
-		for _, id := range v.Preuves {
-			if sources[id] != nil {
-				continue
-			}
-			r, p := d.rows[id], doc.sources[id]
-			proof := explorerFields{"id": id, "institut": r.Institute, "enquete": r.Survey, "fin": r.End, "publication": r.Published, "source": r.Source, "url": r.URL, "dansFenetre": p.DansFenetre}
-			if a.Format == "dossier" {
-				proof["debut"], proof["notice"], proof["empreinte"], proof["resultats"] = r.Start, r.Notice, r.Stamp, r.Results
-				proof["population"], proof["recueil"], proof["scenario"] = p.Population, p.Recueil, p.Scenario
-				proof["question"], proof["base"], proof["questionnaire"] = p.Question, p.Base, p.Questionnaire
-				proof["revue"], proof["critere"], proof["perimetre"] = p.Revue, p.Critere, p.Perimetre
-				for _, s := range r.Results {
-					names[s.ID] = d.names[s.ID]
-				}
-			}
-			sources[id] = proof
-		}
+		include(v.Preuves)
 		items[index] = item
 	}
 	if a.Ref != "" && len(items) == 0 {
@@ -367,7 +430,17 @@ func (c *snapshot) understand(d *explorerData, a radarArgs) (any, bool, error) {
 	if len(items) == 0 {
 		summary["motif"] = "Aucune observation pour cette sélection. Une configuration absente ne vaut pas échec."
 	}
-	limit := "Premier tour. Fenêtre de 30 jours par fin de terrain. Une vague antérieure peut servir de référence. Aucun transfert, effet causal ni probabilité déduits. Relier les identifiants à resume.preuves. Les liens par ligne ouvrent le cas exact, le lien général ouvre une sélection."
+	limit := "Premier tour. Fenêtre de 30 jours par fin de terrain. Une vague antérieure peut servir de référence. Aucun transfert, effet causal ni probabilité déduits. Citez les résultats et questionnaires de aCiter. Couverture du registre pour la candidature avant les autres filtres. Les liens par ligne ouvrent le cas exact."
+	summary["couverture"] = doc.coverage(d, a.Candidat)
+	if a.Vue == "comparaisons" && doc.BasculeVersion == 1 {
+		summary["basculeMinimale"] = minimal
+		include(minimalProofs)
+		limit += " Bascule minimale parmi les inversions observées de la sélection, à trio et premier identiques. Chaque retrait ou ajout compte une différence. Vérifiez aussi les bases et libellés dans champsDifferents. Écart du deuxième au troisième en points. Une valeur nulle pour la bascule minimale indique qu’aucune telle inversion n’est documentée."
+	}
+	if a.Vue == "configurations" && a.Candidat != "" {
+		summary["stabilite"] = explorerFields{"enquetes": surveys.counts(), "listes": lists.counts(), "tests": tests.counts()}
+		limit += " Stabilité parmi les deux premiers sur la sélection. Une enquête ou une liste est variable dès qu’elle comporte un oui et un non, même si d’autres tests restent indéterminés."
+	}
 	link := site + readingLink(a.Vue, a.Candidat, a.Ref)
 	if a.Famille != "" {
 		summary["famille"] = a.Famille
@@ -382,5 +455,5 @@ func (c *snapshot) understand(d *explorerData, a radarArgs) (any, bool, error) {
 		link = site + "/radar/comprendre/#vue=" + a.Vue
 	}
 	link += "&edition=" + d.SourceCommit
-	return d.readingPage(a, doc.MethodVersion, link, limit, summary, names, items)
+	return d.readingPage(a, doc.MethodVersion, link, limit, summary, names, items, citations, nil)
 }

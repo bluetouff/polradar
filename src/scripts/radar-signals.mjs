@@ -28,6 +28,7 @@ const locale = t('fr-FR', 'en-GB');
 const types = en ? englishTypes : frTypes;
 const symbols = en ? englishSymbols : frSymbols;
 const root = document.querySelector('#radar-signals');
+const switches = JSON.parse(root?.dataset.switches || '[]');
 const get = (id) => document.getElementById('rs-' + id);
 const output = get('content'),
   filters = get('filters'),
@@ -444,6 +445,23 @@ function mount(data, feed) {
           ),
         ),
       );
+      if (!en) {
+        const flip = switches.find(
+          ([survey, a, b]) => survey === s.id && [a, b].includes(l.id),
+        );
+        if (flip && c.status === 'mixed')
+          inspector
+            .querySelector('.rs-links')
+            .prepend(anchor('Voir la bascule de la deuxième place', flip[3]));
+        inspector
+          .querySelector('.rs-links')
+          .append(
+            anchor(
+              'Stabilité sur 30 jours',
+              '/radar/comprendre/#vue=configurations&candidat=' + l.id,
+            ),
+          );
+      }
       inspector.hidden = false;
       if (focus) {
         inspector.focus({ preventScroll: true });

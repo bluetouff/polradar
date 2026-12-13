@@ -278,6 +278,7 @@ export function buildUnderstanding(data, methods) {
     .map((p) => ({ id: p.id, nom: p.name }));
   const doc = {
     version: 1,
+    basculeVersion: 1,
     sourceCommit: data.sourceCommit,
     asOf,
     methodVersion: understandingVersion,
