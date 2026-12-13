@@ -81,6 +81,12 @@ const views = [
     <div class="rb-sr" id="rp-status" role="status"></div>
     <div id="rp-result" hidden></div>
     <section id="rp-coverage">
+      {!en && (
+        <p class="notice">
+          Aperçu de l’édition. La sélection du lien n’est pas encore affichée.{' '}
+          <noscript>JavaScript est nécessaire pour la restaurer.</noscript>
+        </p>
+      )}
       <h2>
         {t('Duels et listes sur 30 jours', 'Matchups and lists over 30 days')}
       </h2>

@@ -85,6 +85,12 @@ const names = new Map(explorer.people.map(({ id, name }) => [id, name]));
       ></section>
     </div>
     <section id="rx-static">
+      {!en && (
+        <p class="notice">
+          Aperçu de l’édition. La sélection du lien n’est pas encore affichée.{' '}
+          <noscript>JavaScript est nécessaire pour la restaurer.</noscript>
+        </p>
+      )}
       <h2>{t('Dernières hypothèses publiées', 'Latest polling scenarios')}</h2>
       <p>
         {t(

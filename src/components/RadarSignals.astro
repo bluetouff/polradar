@@ -46,6 +46,7 @@ const periods = [1, 7, 30].map((days) => ({
 const initial = periods[1].items.length ? 7 : 30;
 const analyse = (view: string) =>
   t('/radar/analyses/#vue=', '/en/radar/analysis/#vue=') + view;
+const Options = en ? 'div' : 'details';
 const menu = [
   [
     t('Observer', 'Explore'),
@@ -301,20 +302,44 @@ const menu = [
     </div>
   </section>
 </div>
-<nav
-  class="rb-paths rb-index"
-  aria-label={t('Analyses du Radar', 'Polling analysis')}
->
-  {menu.map(([title, items]) => (
-    <div>
-      <strong>{title}</strong>
-      {items.map(([label, href]) => (
-        <a href={href}>{label}</a>
-      ))}
-    </div>
-  ))}
-</nav>
+<Options class="rb-options">
+  {!en && <summary>Autres analyses et suivi</summary>}
+  <nav
+    class="rb-paths rb-index"
+    aria-label={t('Analyses du Radar', 'Polling analysis')}
+  >
+    {menu.map(([title, items]) => (
+      <div>
+        <strong>{title}</strong>
+        {items.map(([label, href]) => (
+          <a href={href}>{label}</a>
+        ))}
+      </div>
+    ))}
+    {!en && (
+      <div>
+        <strong>Explorer</strong>
+        <a href="/radar/explorer/">Scénarios testés</a>
+        <a href="/radar/explorer/#vue=sensibilite">Effet de la liste</a>
+        <a href="/radar/explorer/#vue=classement">Classement</a>
+        <a href="/radar/explorer/#vue=date">Rejouer à une date</a>
+        <a href="/radar/explorer/#vue=veille">Ma veille</a>
+      </div>
+    )}
+  </nav>
+</Options>
 <style>
+  .rb-options {
+    border: 0;
+    padding: 0;
+  }
+  .rb-options summary {
+    padding: 0.75rem 0;
+    color: #175c59;
+    cursor: pointer;
+    font-weight: 600;
+  }
+
   .rb-index {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));

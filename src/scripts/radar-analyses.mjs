@@ -297,6 +297,7 @@ async function start() {
           ' · ' +
           first.title +
           ' · ' +
+          (g.total === 1 ? poll(first) + ' · ' : '') +
           g.total +
           ' institut' +
           (g.total > 1 ? 's' : ''),
@@ -308,7 +309,7 @@ async function start() {
             person(b) +
             ' · écart A moins B en points.',
         ),
-        p(duo(g.liste)),
+        more('Candidatures testées', p(duo(g.liste))),
         ...g.instituts.flatMap((i) => [
           ...(i.conflit
             ? [
@@ -357,7 +358,7 @@ async function start() {
     };
     const labelGap = (n) =>
       n === null ? 'Écart indéterminé' : n === 0 ? 'Égalité · 0 pt' : signed(n);
-    const ranked = groupes.toSorted((x, y) => y.total - x.total);
+    const ranked = groupes;
     if (ranked.length) {
       const first = reading(ranked[0]);
       first.open = true;
@@ -474,6 +475,7 @@ async function start() {
     const view =
       nav.find((a) => a.dataset.ra === q.get('vue'))?.dataset.ra ?? 'face';
     const state = { vue: view };
+    let invalid = q.has('vue') && q.get('vue') !== view;
     const go = (params, id) => {
       const hash = '#' + new URLSearchParams({ ...state, ...params });
       history.replaceState(null, '', hash);
@@ -499,6 +501,7 @@ async function start() {
       for (const [k, text] of choices)
         node.add(new Option(text, k, false, k === value));
       state[id] = String(value);
+      if (q.has(id) && q.get(id) && q.get(id) !== state[id]) invalid = true;
       node.addEventListener('change', () =>
         go(
           {
@@ -1889,6 +1892,30 @@ async function start() {
         5,
       );
     }
+    if (!en) {
+      $('error').hidden = !invalid;
+      if (invalid) {
+        $('error').textContent =
+          'Sélection introuvable dans cette édition. Vérifiez les paramètres avant de relancer l’analyse.';
+        body.replaceChildren();
+      }
+      const fields = [...controls.querySelectorAll('select, input[type=date]')];
+      if (!invalid && fields.length >= 3 && small.matches) {
+        const panel = el('details', '', 'ra-settings');
+        const label = fields
+          .map(
+            (node) =>
+              node.selectedOptions?.[0]?.textContent ?? date(node.value),
+          )
+          .join(' · ');
+        const recap = el('summary', 'Modifier · ' + label);
+        const picks = box('ra-fields', ...controls.children);
+        controls.append(heading);
+        panel.append(recap, picks);
+        panel.open = Boolean(focus && focus !== 'heading');
+        controls.append(panel);
+      }
+    }
     const short =
       body.querySelector('h3,strong,p:not(:empty)')?.textContent ?? '';
     notify(heading.textContent + ' · ' + short);
@@ -1917,7 +1944,7 @@ async function start() {
 start().catch(() => {
   $('error').hidden = false;
   $('error').textContent = t(
-    'Analyses interactives indisponibles. Rechargez la page pour retrouver la même édition. Le relevé initial reste accessible.',
+    'Analyses interactives indisponibles. Sélection non restaurée. Rechargez la page pour retrouver la même édition.',
     'Interactive analysis unavailable. Reload to retrieve a matching edition. The initial comparison is still available.',
   );
 });

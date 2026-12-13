@@ -74,6 +74,7 @@
   scroll-margin-top: 6rem;
 }
 #ra-controls:not([hidden]),
+.ra-fields,
 .ra form {
   display: flex;
   flex-wrap: wrap;
@@ -212,6 +213,23 @@
   background: #edf5f2;
 }
 @media (max-width: 46rem) {
+  .ra-settings {
+    flex: 1 1 100%;
+    min-width: 0;
+    border: 0;
+    padding: 0;
+  }
+  .ra-settings summary {
+    color: var(--rb-green);
+    background: #edf5f2;
+    padding: 0.65rem 0.7rem;
+    font-size: 0.94rem;
+    line-height: 1.45;
+    cursor: pointer;
+  }
+  .ra-fields {
+    margin-bottom: 0;
+  }
   #ra-menu > summary {
     display: list-item;
     padding: 0.65rem 0;

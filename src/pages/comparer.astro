@@ -45,6 +45,15 @@ const readingsByTheme = new Map(
       </a>
     </nav>
   </header>
+  <noscript>
+    <p class="notice">
+      Sans JavaScript, la sélection du lien ne peut pas être restaurée. Lisez{' '}
+      <a href="/questions/">les réponses par question</a> ou retrouvez les
+      propositions dans
+      <a href="/themes/">les dossiers thématiques</a> ou
+      <a href="/candidats/">les fiches des candidats</a>.
+    </p>
+  </noscript>
   <aside
     id="comparison-edition-warning"
     class="panel"
@@ -286,6 +295,10 @@ const readingsByTheme = new Map(
       </label>
       <span id="comparison-edition-mode">Sélection sur l’édition courante</span>
     </p>
+    <p class="comparison-scope">
+      Les noms et la question figurent dans le lien. Le destinataire ou le
+      service de partage pourra les lire si vous lui transmettez ce lien.
+    </p>
     <label id="comparison-share-fallback" hidden>
       Lien de comparaison
       <input type="text" readonly />
@@ -313,14 +326,7 @@ const readingsByTheme = new Map(
       <a href="/methode/">Méthode</a>
     </p>
   </section>
-  <noscript>
-    <p class="notice">
-      Lisez <a href="/questions/">les réponses par question</a> ou retrouvez les
-      propositions dans
-      <a href="/themes/">les dossiers thématiques</a> ou
-      <a href="/candidats/">les fiches des candidats</a>.
-    </p>
-  </noscript>
+
   <script src="../scripts/compare.ts"></script>
   <nav class="comparison-related" aria-labelledby="comparison-related-title">
     <h2 id="comparison-related-title">Comparatifs à explorer</h2>

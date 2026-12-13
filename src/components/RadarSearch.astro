@@ -45,12 +45,24 @@ const t = (fr: string, english: string) => (en ? english : fr);
     </button>
   </form>
   {home && (
-    <nav aria-label={t('Explorer les sondages', 'Explore the polls')}>
-      {explorerViews.map(([view, fr, english]) => (
-        <a href={path + (view === 'scenarios' ? '' : '#vue=' + view)}>
-          {t(fr, english)}
-        </a>
-      ))}
+    <nav
+      class:list={{ intentions: !en }}
+      aria-label={t('Explorer les sondages', 'Explore the polls')}
+    >
+      {!en ? (
+        <>
+          <a href="/radar/analyses/#vue=lecture">Lire une enquête</a>
+          <a href="/radar/analyses/#vue=face">Comparer les listes</a>
+          <a href="/radar/analyses/#vue=origine">Vérifier un chiffre</a>
+          <a href="#journal">Suivre un signal</a>
+        </>
+      ) : (
+        explorerViews.map(([view, fr, english]) => (
+          <a href={path + (view === 'scenarios' ? '' : '#vue=' + view)}>
+            {t(fr, english)}
+          </a>
+        ))
+      )}
     </nav>
   )}
 </div>
@@ -161,6 +173,18 @@ const t = (fr: string, english: string) => (en ? english : fr);
     }
     nav a {
       font-size: 0.84rem;
+    }
+  }
+  @media (max-width: 40rem) {
+    .intentions {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+    }
+    nav.intentions a {
+      font-size: clamp(0.85rem, 3.9vw, 0.96rem);
+      line-height: 1.25;
+      padding-block: 0.58rem;
+      font-weight: 550;
     }
   }
   @media (max-width: 26rem) {

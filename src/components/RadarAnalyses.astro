@@ -114,6 +114,12 @@ const initial = pairStats(
     <div id="ra-status" class="rb-sr" role="status"></div>
     <div hidden id="ra-body"></div>
     <section id="ra-static">
+      {!en && (
+        <p class="notice">
+          Aperçu de l’édition. La sélection du lien n’est pas encore affichée.{' '}
+          <noscript>JavaScript est nécessaire pour la restaurer.</noscript>
+        </p>
+      )}
       <h2>
         {t(
           'Face-à-face de premier tour sur 30 jours',

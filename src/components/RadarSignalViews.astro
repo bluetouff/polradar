@@ -96,6 +96,12 @@ const latest = feed.signals.filter((s) => s.date >= periodStart(asOf, 30));
     <div id="rs-status" class="rb-sr" role="status"></div>
     <div id="rs-content" hidden></div>
     <section id="rs-static">
+      {!en && (
+        <p class="notice">
+          Aperçu de l’édition. La sélection du lien n’est pas encore affichée.{' '}
+          <noscript>JavaScript est nécessaire pour la restaurer.</noscript>
+        </p>
+      )}
       <h2>
         {t(
           'Carte des qualifications sur 30 jours',
