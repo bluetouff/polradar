@@ -1619,5 +1619,30 @@
       "philippot-social-agriculture",
       "philippot-privilegier-produits-francais-cantines"
     ]
+  },
+  {
+    "id": "lisnard-frais-gestion-sante-lyon",
+    "title": "Frais de gestion de la Sécurité sociale et des complémentaires",
+    "speaker": "David Lisnard",
+    "candidate": "lisnard",
+    "theme": "sante",
+    "quote": "jusqu’à 17 milliards d’euros par an de frais de gestion",
+    "statement": {
+      "title": "David Lisnard à Eurexpo Lyon, à partir de 1 h 26 min 55 s",
+      "url": "https://www.youtube.com/watch?v=q-xGVHW5mRM&t=5215s",
+      "date": "2026-12-13"
+    },
+    "period": "France · gestion du système de santé en 2025 · discours sans année de référence",
+    "unit": "Md€",
+    "claimed": "17",
+    "observed": "17.6",
+    "reference": {
+      "title": "Drees · Comptes de la santé 2025, fiche 28, tableau 1",
+      "url": "https://www.drees.solidarites-sante.gouv.fr/sites/default/files/2026-09/CNS2026%20-%20Fiche%2028%20-%20Les%20d%C3%A9penses%20de%20gestion%20du%20syst%C3%A8me%20de%20sant%C3%A9.pdf",
+      "date": "2026-10-01"
+    },
+    "assessment": "perimetre",
+    "context": "La Drees compte 7,2 Md€ pour la Sécurité sociale et 9,2 Md€ pour les complémentaires, soit 16,4 Md€ au total. Les 17,6 Md€ incluent aussi le ministère, les agences régionales et les opérateurs publics. Ces comptes ne permettent pas d’isoler les opérations en double ni d’évaluer l’économie réalisable avec un guichet unique.",
+    "relatedMeasures": ["lisnard-guichet-unique-assurance-maladie"]
   }
 ]

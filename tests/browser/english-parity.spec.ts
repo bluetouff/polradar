@@ -454,7 +454,10 @@ test('six English comparison slots and a saved search reopen with their original
   await expect(tabs.getByRole('tab')).toHaveCount(6);
   await tabs.getByRole('tab').first().press('End');
   await expect(
-    tabs.getByRole('tab', { name: 'Marine Tondelier' }),
+    tabs.getByRole('tab', {
+      name: 'Marine Tondelier · withdrawn',
+      exact: true,
+    }),
   ).toBeFocused();
   expect(new URL(page.url()).search).toBe('');
   await expect(page).toHaveURL(

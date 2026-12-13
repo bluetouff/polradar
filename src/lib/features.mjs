@@ -650,7 +650,8 @@ export function metricGroups(measures, candidates) {
           (r) => r.candidate === row.candidate && r.name === row.name,
         ) === index,
     );
-    return group.values.length >= 2;
+    // A party document and the candidate's speech can describe the same target.
+    return new Set(group.values.map((row) => row.candidate)).size >= 2;
   });
 }
 export const pollIdentities = [

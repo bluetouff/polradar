@@ -6570,5 +6570,164 @@
     "locators": [
       "5:50 to 6:48 · Moving to the countryside, the role of mayors and the example of a maternity unit"
     ]
+  },
+  "lisnard-guichet-unique-assurance-maladie": {
+    "from": "73c4628783e3c263b4ea26ca4ecbf42eca3e40e4860eecefae0a9e8f42432bcb",
+    "edition": "David Lisnard · Eurexpo Lyon rally, 13 December 2026",
+    "locators": [
+      "1:26:55 to 1:27:36 · Single point of contact and coverage guarantees"
+    ]
+  },
+  "lisnard-acces-direct-specialiste": {
+    "from": "16a9f84d3d52fa69f60b2777d81d4d848d746a38a3596bbf593507f9e95b6b1c",
+    "edition": "David Lisnard · Eurexpo Lyon rally, 13 December 2026",
+    "locators": [
+      "1:26:10 to 1:26:35 · Specialist consultations and choice of doctor"
+    ]
+  },
+  "lisnard-pilotage-local-hopitaux-proximite": {
+    "from": "4ba630eaa5f462a1cd0fa4adad64773241f4a513b5ca0b0d709f7ae7fa63551b",
+    "edition": "David Lisnard · Eurexpo Lyon rally, 13 December 2026",
+    "locators": [
+      "1:26:30 to 1:26:55 · Roles of local elected officials and health professionals"
+    ]
+  },
+  "lisnard-reserves-zones-defense": {
+    "from": "d70ea0de6a53e3345f755f1e91d7b4ac1c78c19437e8f6f8ed5b71384aed2cdf",
+    "edition": "David Lisnard · Eurexpo Lyon rally, 13 December 2026",
+    "locators": [
+      "1:42:59 to 1:43:20 · Reserve units for simultaneous emergencies"
+    ]
+  },
+  "lisnard-analyse-video-ia-maintien-ordre": {
+    "from": "a05e02327c6bcb7e6a3951b34371ef0627381c7a0e91bbd8acb6ad6e4424da5b",
+    "edition": "David Lisnard · Eurexpo Lyon rally, 13 December 2026",
+    "locators": ["1:43:17 to 1:43:32 · AI video analysis and drones"]
+  },
+  "lisnard-lyon-effectifs-juridictions-correctionnelles": {
+    "from": "c735a394d9d458d0cf7669f58d1101ab0e1d06afa8f042463e37640e329d4adb",
+    "edition": "David Lisnard · Eurexpo Lyon rally, 13 December 2026",
+    "locators": ["1:44:25 to 1:44:38 · Staffing in criminal courts"],
+    "metrics": {
+      "effectifs-correctionnels": {
+        "label": "Target relative to initial staffing",
+        "unit": "times"
+      }
+    }
+  },
+  "lisnard-lyon-peines-planchers-agressions": {
+    "from": "b08d9a0a0318408733a0f16ce1151a1cd65be2293ae90ea2e4ea7f06d03f803a",
+    "edition": "David Lisnard · Eurexpo Lyon rally, 13 December 2026",
+    "locators": [
+      "1:44:30 to 1:44:43 · Groups covered by mandatory minimum sentences"
+    ]
+  },
+  "lisnard-exoneration-jeunes-entrepreneurs": {
+    "from": "b59c274e4b5753237b75bfe586443301b0c13880dd86656c68362c5b98872237",
+    "edition": "David Lisnard · Eurexpo Lyon rally, 13 December 2026",
+    "locators": ["1:17:50 to 1:18:06 · Length of contribution relief"],
+    "timing": "For twelve months",
+    "beneficiaries": "Young entrepreneurs",
+    "metrics": {
+      "duree-exoneration": {
+        "label": "Proposed duration",
+        "unit": "months"
+      }
+    }
+  },
+  "lisnard-outre-mer-normes-materiaux-voisins": {
+    "from": "156b89a76fe97ffac972b1bbb4ae492e4ad236ff3d9efdec0f720e4daadd1d95",
+    "edition": "David Lisnard · Eurexpo Lyon rally, 13 December 2026",
+    "locators": [
+      "1:56:54 to 1:57:10 · Regional trade and neighbouring countries’ standards"
+    ]
+  },
+  "lepen-mayotte-dotation-eau": {
+    "from": "326b456639b2f228f1bbca83b6015a795b3dac424caf0db767c63e5c3fd7948e",
+    "edition": "Marine Le Pen · Bouéni speech published on 13 December 2026",
+    "locators": ["10:18 to 10:58 · Water grant and target date in Mayotte"],
+    "timing": "Grant in the first supplementary budget after the government takes office. Eighteen months to restore drinking water.",
+    "metrics": {
+      "delai-eau": {
+        "label": "Target time to restore drinking water",
+        "unit": "months"
+      }
+    }
+  },
+  "lepen-mayotte-normes-exportation-dechets": {
+    "from": "13dd584bc6cc2fac986ded7f618345f75d17081f760a1fef9f4752afeb735894",
+    "edition": "Marine Le Pen · Bouéni speech published on 13 December 2026",
+    "locators": ["10:58 to 11:25 · Technical standards and waste exports"]
+  },
+  "lepen-mayotte-second-pole-hospitalier": {
+    "from": "55039fa4be80f76c88f797ae2f78cdadbf2b14741657851611d4ba5cc6f4a962",
+    "edition": "Marine Le Pen · Bouéni speech published on 13 December 2026",
+    "locators": ["11:43 to 12:12 · Second hospital hub and CHM upgrades"]
+  },
+  "lepen-mayotte-fideliser-soignants": {
+    "from": "c2a3cfecaaf4c4fef99fec99fcbaea72e9511e5fab1affb5ad44e1baee587fb6",
+    "edition": "Marine Le Pen · Bouéni speech published on 13 December 2026",
+    "locators": ["12:10 to 12:28 · Recruiting and retaining health workers"],
+    "beneficiaries": "Health workers in or moving to Mayotte"
+  },
+  "lepen-mayotte-commission-ocean-indien": {
+    "from": "789ab7f76fc902bcf38030c1456f7839127a9053361e2c1a2bf17de7c3482bbd",
+    "edition": "Marine Le Pen · Bouéni speech published on 13 December 2026",
+    "locators": ["9:02 to 9:23 · Mayotte’s representation in the Indian Ocean"]
+  },
+  "melenchon-martinique-controle-prix-habitants": {
+    "from": "2ee225cb67e4d625b14b075d22289b7ec12a81497b01e67cb55f652e7553ba9f",
+    "edition": "Jean-Luc Mélenchon · Martinique La 1ère newscast, 12 December 2026",
+    "locators": ["1:23 to 2:09 · Products covered and role of associations"]
+  },
+  "melenchon-epargne-investissements-publics": {
+    "from": "b6b90e1ce14ad2a73c842f39c78acb13fde36aad707a73147c94071e8619623d",
+    "edition": "Jean-Luc Mélenchon · Martinique La 1ère newscast, 12 December 2026",
+    "locators": [
+      "8:16 to 9:01 · Savings in France and annual flows into public investment"
+    ],
+    "metrics": {
+      "epargne-orientee": {
+        "label": "Minimum annual savings the candidate expects to channel in France",
+        "unit": "billion euros a year"
+      }
+    }
+  },
+  "melenchon-martinique-debouches-commande-publique": {
+    "from": "6a1e4ff40b6403ba5cdabdb66d5eaea2c95dd9ca826c8da949a6c4965f8cd68f",
+    "edition": "Jean-Luc Mélenchon · Martinique La 1ère newscast, 12 December 2026",
+    "locators": [
+      "2:47 to 4:01 · Reserved demand and the soap purchasing example"
+    ]
+  },
+  "melenchon-martinique-geothermie-energies-marines": {
+    "from": "f125667ebd144079c96794783c2f3e65ef5a0dee110971546ec19a463cab004a",
+    "edition": "Jean-Luc Mélenchon · Martinique La 1ère newscast, 12 December 2026",
+    "locators": ["9:02 to 9:59 · Geothermal and offshore renewable energy"]
+  },
+  "lisnard-lyon-suppression-ars": {
+    "from": "4d0260964bc0a3322d50dd3780bc8aa6b374d80da8b55e0072ec9f7fa5d1ea9e",
+    "edition": "David Lisnard · Eurexpo Lyon rally, 13 December 2026",
+    "locators": ["1:26:09 to 1:26:20 · Abolition of regional health agencies"]
+  },
+  "lisnard-installation-medecins-incitations": {
+    "from": "e9b827838ffe5ab3be20c6cba722028303022510362c34be62f53b70f6c804e8",
+    "edition": "David Lisnard · Eurexpo Lyon rally, 13 December 2026",
+    "locators": [
+      "1:26:19 to 1:26:39 · Choice of practice location and incentives for underserved areas"
+    ]
+  },
+  "lisnard-lyon-majorite-penale-seize-ans": {
+    "from": "055dcba7669d6ba1a6becc97c2dea75c3151b178bb7e799654b859918ba5e5b0",
+    "edition": "David Lisnard · Eurexpo Lyon rally, 13 December 2026",
+    "locators": [
+      "1:44:38 to 1:44:55 · Age of criminal majority and reduced penalties for minors"
+    ],
+    "metrics": {
+      "majorite-penale": {
+        "label": "Proposed age of criminal majority",
+        "unit": "years"
+      }
+    }
   }
 }

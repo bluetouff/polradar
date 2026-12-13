@@ -228,7 +228,10 @@ test('la carte distingue les conditions et conserve les chiffres lors des change
   await page.goto('/divergences/#inconnu');
   const conditions = page.locator('#retraites-conditions-depart');
   await expect(conditions).toBeVisible();
-  await expect(conditions.locator('[data-position-profile]')).toHaveCount(18);
+  await expect(conditions.locator('[data-position-profile]')).toHaveCount(17);
+  await expect(
+    conditions.locator('[data-position-profile="tondelier"]'),
+  ).toHaveCount(0);
   await expect(
     conditions.locator('[data-position-profile="mikolajczak"]'),
   ).toContainText('la réduire selon la pénibilité');

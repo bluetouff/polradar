@@ -231,7 +231,12 @@ test('le retrait quitte les candidatures en cours et conserve le dossier et la b
     ).toHaveCount(0);
     await expect(
       page.locator('#candidate-list a[href="/candidats/tondelier/"]'),
-    ).toHaveCount(1);
+    ).toHaveCount(0);
+    await expect(
+      page
+        .locator('.withdrawn-registry')
+        .getByRole('link', { name: 'Marine Tondelier' }),
+    ).toHaveAttribute('href', '/candidats/tondelier/');
     await expect(
       page.locator('#candidate-list a[href="/candidats/villepin/"]'),
     ).toHaveCount(1);

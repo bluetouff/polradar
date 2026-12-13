@@ -50,12 +50,14 @@ export const digitalLawSections = law.sections.map((section) => ({
       ? { ...item.parliament, ...resolveRule(item.parliament) }
       : undefined,
     changes: item.changes
-      .filter(
-        (c) =>
-          !candidateById(
-            measureById(versionById.get(c.versionId)!.measureId).candidate,
-          ).withdrawnOn,
-      )
+      .filter(({ versionId }) => {
+        const { measureId, snapshot } = versionById.get(versionId)!;
+        // A party's published position survives its candidate's withdrawal.
+        return (
+          snapshot.scope === 'parti' ||
+          !candidateById(measureById(measureId).candidate).withdrawnOn
+        );
+      })
       .map((change) => {
         const version = versionById.get(change.versionId)!;
         const candidate = candidateById(

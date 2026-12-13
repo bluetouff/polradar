@@ -9,4 +9,6 @@ La France insoumise et Les Écologistes ont présenté lundi 30 novembre un proj
 
 Pour les législatives, le texte prévoit des candidatures communes et réserve 95 circonscriptions aux Écologistes. Il propose aussi de poursuivre l’aide financière à l’Ukraine tant que durera la guerre d’agression russe et de lui fournir des armes et du matériel civil sans réduire la capacité d’action des armées françaises. [Projet de protocole publié par Les Écologistes](https://lesecologistes.fr/document/5aaH2VyUySaU3GsMOg2Yvl/accord-coalition-v2.pdf)
 
+Le 13 décembre, [Marine Tondelier a annoncé son retrait après le vote des adhérents](/breves/tondelier-retrait-coalition/).
+
 Marine Tondelier avait [annoncé l’ouverture des discussions en novembre](/breves/marine-tondelier-coalition/).

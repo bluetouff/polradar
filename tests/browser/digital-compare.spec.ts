@@ -58,8 +58,11 @@ test('le chiffrement attribue le vote au retrait de l’article et les intervent
   await expect(page.locator('.digital-axis-tabs [aria-current]')).toHaveText(
     'Chiffrement',
   );
+  await expect(page.locator('[data-digital-profile="tondelier"]')).toHaveCount(
+    0,
+  );
   await expect(
-    page.locator('[data-digital-profile="tondelier"]'),
+    page.locator('[data-digital-profile="dupont-aignan"]'),
   ).toContainText('Projet de parti');
   await expect(page.locator('.encryption-ballot figcaption')).toHaveText(
     'Scrutin n° 9794 · 107 votants',
@@ -129,8 +132,11 @@ test('les trois axes restent lisibles sans JavaScript à 320 pixels', async ({
   }
   await expect(
     page.getByRole('heading', {
-      name: 'Écarter les technologies exposées aux lois extraterritoriales',
+      name: 'Maîtrise de l’hébergement de l’État',
     }),
   ).toBeVisible();
+  await expect(page.locator('[data-digital-profile="tondelier"]')).toHaveCount(
+    0,
+  );
   await context.close();
 });

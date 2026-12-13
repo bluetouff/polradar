@@ -9,4 +9,6 @@ Mercredi 18 novembre, au journal de 20 heures de France 2, Marine Tondelier s’
 
 Le vote des adhérents écologistes est prévu du 10 au 13 décembre. Ils doivent choisir entre une candidature de leur parti et le soutien à une autre candidature de gauche.
 
+Le 13 décembre, [Marine Tondelier a annoncé son retrait après le vote des adhérents](/breves/tondelier-retrait-coalition/).
+
 [Lire le projet d’accord présenté le 30 novembre](/breves/projet-accord-lfi-ecologistes/).

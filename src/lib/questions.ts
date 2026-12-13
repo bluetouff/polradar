@@ -5214,6 +5214,9 @@ const additionalAnswers: Record<string, string[]> = {
     'groupe-rn-creer-une-taxe-a-lembauche-dun-salarie-extra-europeen-v2',
   ],
   'soins-de-proximite': [
+    'lisnard-acces-direct-specialiste-v1',
+    'lepen-mayotte-fideliser-soignants-v1',
+    'lisnard-installation-medecins-incitations-v1',
     'legendre-reouverture-maternites-rurales-v1',
     'attal-elargir-contribution-professions-soins-proximite-v1',
     'polony-projet-garantir-equipe-traitante-six-mois-v1',
@@ -5264,6 +5267,8 @@ const additionalAnswers: Record<string, string[]> = {
     'dupont-aignan-organiser-des-consultations-itinerantes-vers-les-zones-sous-dotees-v1',
   ],
   'sante-installation-medecins': [
+    'lisnard-installation-medecins-incitations-v1',
+    'lepen-mayotte-fideliser-soignants-v1',
     'polony-places-medecine-v1',
     'polony-service-territorial-medecins-v1',
     'attal-former-medecins-liberte-installation-v1',
@@ -5287,6 +5292,7 @@ const additionalAnswers: Record<string, string[]> = {
     'lisnard-sante-prelevements-cabinets-sous-denses-v1',
   ],
   'sante-remboursement-soins': [
+    'lisnard-guichet-unique-assurance-maladie-v1',
     'villepin-clarifier-partage-assurance-maladie-complementaires-v1',
     'ncho-100-sante-dentaire-lourd-v1',
     'melenchon-plan-100-secu-soins-prescrits-v1',
@@ -6136,6 +6142,7 @@ const additionalAnswers: Record<string, string[]> = {
     'tondelier-education-sobriete-ecrans-v1',
   ],
   'climat-eau-potable': [
+    'lepen-mayotte-dotation-eau-v1',
     'lepen-mayotte-entretien-canalisations-v1',
     'lepen-mayotte-dessalement-usine-supplementaire-v1',
     'lepen-mayotte-distribution-eau-bouteilles-v1',
@@ -6524,6 +6531,8 @@ const additionalAnswers: Record<string, string[]> = {
     'tinland-revenu-universel-v1',
   ],
   'sante-organisation-hospitaliere': [
+    'lisnard-pilotage-local-hopitaux-proximite-v1',
+    'lepen-mayotte-second-pole-hospitalier-v1',
     'legendre-reouverture-maternites-rurales-v1',
     'polony-remuneration-internes-medecine-v1',
     'roussel-programme-creer-cent-mille-emplois-hopital-public-v1',
@@ -6694,6 +6703,7 @@ const additionalAnswers: Record<string, string[]> = {
     'lepen-logement-renovation-ptz-v2',
   ],
   'climat-economie-circulaire': [
+    'lepen-mayotte-normes-exportation-dechets-v1',
     'lepen-mayotte-traitement-dechets-v1',
     'dupont-aignan-renforcer-les-controles-et-les-sanctions-contre-lobsolescence-programmee-v1',
     'philippe-ffb-revoir-responsabilite-producteurs-batiment-v1',
@@ -6909,6 +6919,7 @@ const additionalAnswers: Record<string, string[]> = {
     'lisnard-aligner-zones-non-traitement-et-vente-conseil-v1',
   ],
   'travail-commande-publique': [
+    'melenchon-martinique-debouches-commande-publique-v1',
     'melenchon-programme-reviser-commande-publique-en-faveur-ess-v1',
     'glucksmann-reserver-marches-publics-producteurs-europeens-v2',
     'hatchikian-commander-public-80-pour-cent-entreprises-francaises-francophones-v1',
@@ -7383,6 +7394,7 @@ const additionalAnswers: Record<string, string[]> = {
     'place-publique-encadrer-achats-forets-financiers-v1',
   ],
   'travail-cotisations-salaires': [
+    'lisnard-exoneration-jeunes-entrepreneurs-v1',
     'polony-salaires-250-euros-nets-v1',
     'zemmour-csg-activite-v3',
     'melenchon-budget-2027-achever-exonerations-au-dessus-de-deux-smic-v1',
@@ -7704,6 +7716,7 @@ const additionalAnswers: Record<string, string[]> = {
     'lepen-reduire-changements-enfants-places-v1',
   ],
   'securite-police-et-controle': [
+    'lisnard-reserves-zones-defense-v1',
     'mourguy-udg-proteger-hopitaux-publics-moyens-etat-v1',
     'villepin-backseat-confier-les-inspections-police-au-conseil-etat-v1',
     'roussel-programme-creer-direction-police-proximite-v1',
@@ -7795,6 +7808,7 @@ const additionalAnswers: Record<string, string[]> = {
     'tinland-cannabis-therapeutique-v1',
   ],
   'securite-detention-et-peines': [
+    'lisnard-lyon-peines-planchers-agressions-v1',
     'polony-prison-ferme-premiere-condamnation-v1',
     'mourguy-udg-revoir-bareme-prison-ferme-sursis-v1',
     'riner-construire-places-prison-v4',
@@ -7843,6 +7857,15 @@ const additionalAnswers: Record<string, string[]> = {
     'retailleau-supprimer-amenagements-automatiques-prison-v1',
   ],
   'institutions-services-outre-mer': [
+    'lisnard-outre-mer-normes-materiaux-voisins-v1',
+    'lepen-mayotte-dotation-eau-v1',
+    'lepen-mayotte-normes-exportation-dechets-v1',
+    'lepen-mayotte-second-pole-hospitalier-v1',
+    'lepen-mayotte-fideliser-soignants-v1',
+    'lepen-mayotte-commission-ocean-indien-v1',
+    'melenchon-martinique-controle-prix-habitants-v1',
+    'melenchon-martinique-debouches-commande-publique-v1',
+    'melenchon-martinique-geothermie-energies-marines-v1',
     'lepen-mayotte-entretien-canalisations-v1',
     'lepen-mayotte-dessalement-usine-supplementaire-v1',
     'lepen-mayotte-distribution-eau-bouteilles-v1',
@@ -8240,6 +8263,7 @@ const additionalAnswers: Record<string, string[]> = {
     'retailleau-non-remplacement-400000-departs-v1',
   ],
   'securite-organisation-justice': [
+    'lisnard-lyon-effectifs-juridictions-correctionnelles-v1',
     'mourguy-udg-augmenter-budget-fonctionnement-justice-v1',
     'zemmour-ia-traitement-dossiers-justice-v1',
     'retailleau-consacrer-presque-deux-milliards-recrutements-justice-v1',
@@ -8457,6 +8481,7 @@ const additionalAnswers: Record<string, string[]> = {
     'bonnal-priorite-nationale-prestations-logement-social-v1',
   ],
   'securite-surveillance-et-urgence': [
+    'lisnard-analyse-video-ia-maintien-ordre-v1',
     'philippe-le-point-pointage-et-interdictions-administratives-avant-manifestations-v1',
     'melenchon-bourget-urgence-sociale-bilan-assemblee-v1',
     'darboux-surveillance-espaces-publics-modernisation-v1',
@@ -8625,6 +8650,7 @@ const additionalAnswers: Record<string, string[]> = {
     'zemmour-objectif-deux-millions-etrangers-en-moins-v1',
   ],
   'fiscalite-commerce': [
+    'lisnard-outre-mer-normes-materiaux-voisins-v1',
     'glucksmann-taxer-petits-colis-chinois-v1',
     'melenchon-programme-mesures-antidumping-industries-strategiques-v1',
     'glucksmann-imposer-normes-producteurs-europeens-produits-importes-v1',
@@ -9681,6 +9707,7 @@ const additionalAnswers: Record<string, string[]> = {
     'melenchon-livre-cooperation-internationale-trafic-bois-v1',
   ],
   'securite-justice-mineurs': [
+    'lisnard-lyon-majorite-penale-seize-ans-v1',
     'lisnard-nov29-parents-mineurs-paiement-prejudice-v1',
     'ps-securites-abroger-loi-attal-justice-mineurs-2025-v1',
     'equinoxe-campagne-suivi-educatif-mineurs-interpelles-familles-v1',
@@ -9721,6 +9748,7 @@ const additionalAnswers: Record<string, string[]> = {
     'tondelier-livret-strategie-emplois-competences-mer-v1',
   ],
   'climat-energies-marines': [
+    'melenchon-martinique-geothermie-energies-marines-v1',
     'melenchon-livre-planifier-usages-espace-marin-v1',
     'villepin-synthese-industrialiser-eolien-en-mer-v1',
     'retailleau-lr-electricite-raccordement-eolien-mer-charge-producteurs-v1',
@@ -9986,6 +10014,8 @@ const additionalAnswers: Record<string, string[]> = {
     'tondelier-autoriser-aeration-nocturne-creches-ecoles-v1',
   ],
   'sante-conditions-des-soignants': [
+    'lepen-mayotte-fideliser-soignants-v1',
+    'lisnard-installation-medecins-incitations-v1',
     'retailleau-alleger-taches-administratives-generalistes-ia-v1',
     'retailleau-reduire-postes-administratifs-augmenter-postes-soins-v1',
     'hatchikian-reintegrer-soignants-suspendus-v1',
@@ -10230,6 +10260,7 @@ const additionalAnswers: Record<string, string[]> = {
     'hatchikian-autorite-nationale-protection-numerique-v1',
   ],
   'numerique-videosurveillance': [
+    'lisnard-analyse-video-ia-maintien-ordre-v1',
     'hatchikian-encadrer-cameras-intelligentes-reconnaissance-faciale-v1',
     'hatchikian-retirer-cameras-publiques-hors-aeroports-sites-militaires-v1',
   ],
@@ -10436,6 +10467,8 @@ const additionalAnswers: Record<string, string[]> = {
     'dupont-aignan-refuser-taxe-assurances-degats-emeutes-v1',
   ],
   'sante-gouvernance-sanitaire': [
+    'lisnard-pilotage-local-hopitaux-proximite-v1',
+    'lisnard-lyon-suppression-ars-v1',
     'philippe-medicaments-production-essais-v1',
     'dupont-aignan-encadrer-conflits-interets-pouvoir-public-industrie-pharmaceutique-v1',
     'zemmour-supprimer-agences-regionales-sante-v1',
@@ -10723,6 +10756,7 @@ const additionalAnswers: Record<string, string[]> = {
     'dupont-aignan-maintenir-les-barrages-hydroelectriques-dans-le-giron-dedf-v1',
   ],
   'fiscalite-pole-public-bancaire': [
+    'melenchon-epargne-investissements-publics-v1',
     'roussel-pole-public-bancaire-prets-bonifies-v1',
   ],
   'climat-responsabilite-pollution': [

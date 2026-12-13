@@ -135,12 +135,15 @@ test('le choix du candidat mène à sa réponse au clavier et sans JavaScript su
         .locator('#reponses > .q-answers > article.q-answer')
         .evaluateAll((answers) => answers.map((answer) => '#' + answer.id)),
     );
-    const candidate = choices.getByRole('link', { name: 'Marine Tondelier' });
+    const candidate = choices.getByRole('link', { name: 'David Lisnard' });
     expect((await candidate.boundingBox())!.height).toBeGreaterThanOrEqual(44);
     await candidate.focus();
     await candidate.press('Enter');
-    await expect(page).toHaveURL(/#candidat-tondelier$/);
-    const answer = page.locator('#candidat-tondelier');
+    await expect(page).toHaveURL(/#candidat-lisnard$/);
+    const answer = page.locator('#candidat-lisnard');
+    await expect(answer).toContainText(
+      'Maintenir la liberté d’installation des médecins',
+    );
     await expect(answer).toBeFocused();
     await expect(answer).toBeInViewport();
     expect(
@@ -218,9 +221,7 @@ test('la recherche CSG, les documents examinés et les absences sont distincts',
   await expect(page.locator('#candidat-retailleau')).toContainText(
     'Maintenir la CSG et la CRDS',
   );
-  await expect(page.locator('#candidat-tondelier')).toContainText(
-    'Rendre la CSG progressive',
-  );
+  await expect(page.locator('#candidat-tondelier')).toHaveCount(0);
   await expect(page.locator('#candidat-bouamrane')).toHaveCount(0);
   await expect(page.locator('#candidat-melenchon')).toContainText(
     'Fusionner les cotisations sociales et la CSG',

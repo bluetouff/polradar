@@ -165,9 +165,10 @@ const slots = Array.from(
               disabled={!entry}
             >
               <option value="">Choose a candidate</option>
-              {englishCandidates.map(({ id, name }) => (
+              {englishCandidates.map(({ id, name, withdrawnOn }) => (
                 <option value={id} selected={id === entry?.candidate.id}>
                   {name}
+                  {withdrawnOn ? ' · withdrawn' : ''}
                 </option>
               ))}
             </select>

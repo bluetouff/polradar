@@ -460,6 +460,21 @@ test('résultats dupliqués, totaux incomplets et dénominateurs impossibles son
     [],
   );
 });
+test('un discours et un programme du même dossier ne créent pas un comparatif à eux seuls', () => {
+  const rows = original.measures.filter(({ id }) =>
+    [
+      'lisnard-securite-majorite-penale',
+      'lisnard-lyon-majorite-penale-seize-ans',
+    ].includes(id),
+  );
+  assert.equal(rows.length, 2);
+  assert.deepEqual(
+    rows.map((row) => row.metrics[0].value),
+    [16, 16],
+  );
+  assert.deepEqual(metricGroups(rows, original.candidates), []);
+});
+
 test('les paramètres comparés partagent une unité et excluent les archives', () => {
   const rows = original.measures.filter((row) => row.theme === 'retraites');
   const groups = metricGroups(rows, original.candidates);

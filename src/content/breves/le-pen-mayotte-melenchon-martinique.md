@@ -16,4 +16,6 @@ Sur [Mayotte la 1ère](https://www.youtube.com/watch?v=novxmhcFFJA&t=733s), Mari
 
 [Les 40 milliards d’euros par an](/mesures/lepen-outremer-budget-annuel-cinq-ans/) qu’elle vise en fin de quinquennat concernent l’ensemble des outre-mer. Elle évalue le budget de départ à [20 milliards devant la presse](https://www.youtube.com/watch?v=Gwr4bKbU0Jg&t=318s) et à [22 milliards au journal de Mayotte la 1ère](https://www.youtube.com/watch?v=novxmhcFFJA&t=823s). Elle n’explique pas cet écart.
 
+[Les annonces de Bouéni et du journal de Martinique La 1ère sur l’eau, les prix et les investissements](/dossiers/mayotte-martinique-eau-prix-investissements/).
+
 [Le fonds proposé pour les victimes du chlordécone](/mesures/melenchon-creer-un-fonds-pour-les-victimes-du-chlordecone/) · [Le plan contre les sargasses](/mesures/melenchon-plan-sargasses-antilles/) · [Le vote de 2022 dans les deux territoires](/dossiers/martinique-mayotte-deux-tours-2022/)

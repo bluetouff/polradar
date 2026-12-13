@@ -20,6 +20,9 @@ test('la recherche signale une candidature retirée et retrouve ses archives', a
   await expect(candidate.locator('option[value="bouamrane"]')).toHaveText(
     'Karim Bouamrane · Candidature retirée',
   );
+  await expect(candidate.locator('option[value="tondelier"]')).toHaveText(
+    'Marine Tondelier · Candidature retirée',
+  );
   await expect(candidate.locator('option[value="attal"]')).toHaveText(
     'Gabriel Attal',
   );

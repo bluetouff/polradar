@@ -40,7 +40,7 @@ test('la question expose le projet et sa source en HTML sans JavaScript', async 
   await page.goto('/questions/aide-ukraine/');
   const section = page.getByRole('region', { name: label });
   await expect(section).toContainText(
-    'soumis au vote des adhérents écologistes du 10 au 13 décembre 2026',
+    'soumis au vote des adhérents écologistes du 10 au 13 décembre 2026 et approuvé par 67 % des suffrages exprimés',
   );
   await expect(section.getByRole('link', { name: aid })).toHaveAttribute(
     'href',
