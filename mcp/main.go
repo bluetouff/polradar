@@ -450,6 +450,24 @@ func serveUntilStopped(ctx context.Context, ln net.Listener, service http.Handle
 	return err
 }
 
+// Start loading before the first reader, then prepare each new edition once.
+// The same cache gate handles a racing search and drains on release changes.
+func servingStore(ctx context.Context, root string, key *cursorSigningKey) *store {
+	data := &store{root: root, answerCursorSecret: key}
+	data.onLoad = func(c *snapshot) {
+		err := c.retrieval.withIndex(ctx, c, func(*retrievalIndex) {})
+		if err != nil && ctx.Err() == nil && !errors.Is(err, errRevision) {
+			log.Print("Préchargement des preuves indisponible.")
+		}
+	}
+	go func() {
+		if _, err := data.loadContext(ctx); err != nil && ctx.Err() == nil {
+			log.Print("Préchargement du corpus indisponible.")
+		}
+	}()
+	return data
+}
+
 func main() {
 	if len(os.Args) == 3 && os.Args[1] == "precompile-index" {
 		if err := precompileRetrieval(os.Args[2]); err != nil {
@@ -473,13 +491,13 @@ func main() {
 	if err != nil {
 		log.Print("Clé des curseurs non persistée.")
 	}
-	data := &store{root: site, answerCursorSecret: cursorKey}
 	activity := openUsage(stateDir, time.Now())
 	if activity.unavailable {
 		log.Print("Compteurs indisponibles.")
 	}
 	ctx, stop := signal.NotifyContext(context.Background(), syscall.SIGTERM, os.Interrupt)
 	defer stop()
+	data := servingStore(ctx, site, cursorKey)
 	if err := serveUntilStopped(ctx, ln, handler(data, activity), activity, 10*time.Second); err != nil && !errors.Is(err, http.ErrServerClosed) {
 		log.Print("Service MCP interrompu.")
 	}

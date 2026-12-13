@@ -4,7 +4,6 @@ import (
 	_ "embed"
 	"encoding/json"
 	"iter"
-	"maps"
 	"regexp"
 	"slices"
 	"sort"
@@ -93,7 +92,15 @@ func lexicalTokens(text string) []string {
 		}
 		return unicode.ToLower(r)
 	}, text)
-	folded = groupedNumber.ReplaceAllStringFunc(accents.Replace(folded), func(number string) string {
+	folded = accents.Replace(folded)
+	// Without decimal digits or standalone symbols, lexicalWord is just
+	// a run of Unicode letters and numbers.
+	if !strings.ContainsAny(folded, "0123456789%€") {
+		return strings.FieldsFunc(folded, func(r rune) bool {
+			return !unicode.IsLetter(r) && !unicode.IsNumber(r)
+		})
+	}
+	folded = groupedNumber.ReplaceAllStringFunc(folded, func(number string) string {
 		return strings.ReplaceAll(number, " ", "")
 	})
 	tokens := lexicalWord.FindAllString(folded, -1)
@@ -135,11 +142,24 @@ func lexicalTerms(text string) []string {
 
 func indexedTerms(text string) map[string]bool {
 	raw := lexicalTokens(text)
+	return indexedTokens(raw)
+}
+
+func indexedTokens(raw []string) map[string]bool {
 	words := tokenSet(raw)
 	for _, word := range canonicalWords(raw) {
 		words[word] = true
 	}
 	return words
+}
+
+func sortedTerms(words map[string]bool) []string {
+	terms := make([]string, 0, len(words))
+	for word := range words {
+		terms = append(terms, word)
+	}
+	slices.Sort(terms)
+	return terms
 }
 
 func measureQuery(query string) string {
@@ -163,7 +183,7 @@ type lexicalRecord struct {
 }
 
 func indexRecord(m measure, candidate, theme string) lexicalRecord {
-	title := strings.Join(lexicalTokens(m.Title), " ")
+	title := lexicalTokens(m.Title)
 	fields := []string{m.Title, m.Description, m.DisplayAuthor, candidate, theme}
 	fields = append(fields, m.DiscoveryTerms...)
 	if m.DigitalTopic != "" {
@@ -192,7 +212,7 @@ func indexRecord(m measure, candidate, theme string) lexicalRecord {
 	if words["ter"] || strings.Contains(normalized, " fret ferroviaire ") || strings.Contains(normalized, " liaison ferroviaire ") {
 		words["transport"], words["ferroviaire"] = true, true
 	}
-	return lexicalRecord{title, slices.Sorted(maps.Keys(indexedTerms(m.Title))), slices.Sorted(maps.Keys(words))}
+	return lexicalRecord{strings.Join(title, " "), sortedTerms(indexedTokens(title)), sortedTerms(words)}
 }
 
 func lexicalPrefix(term string) bool {

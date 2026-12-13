@@ -106,9 +106,15 @@ func passageFile(path, want string, limit int64) ([]byte, error) {
 		return nil, invalidCorpus
 	}
 	defer file.Close()
-	data, err := io.ReadAll(io.LimitReader(file, limit+1))
+	// Read one extra byte to reject a file that grew since Lstat.
+	data := make([]byte, info.Size()+1)
+	n, err := io.ReadFull(file, data)
+	if err != io.ErrUnexpectedEOF || int64(n) != info.Size() {
+		return nil, invalidCorpus
+	}
+	data = data[:n]
 	hash := sha256.Sum256(data)
-	if err != nil || int64(len(data)) != info.Size() || !bytes.Equal(hash[:], raw) {
+	if !bytes.Equal(hash[:], raw) {
 		return nil, invalidCorpus
 	}
 	return data, nil

@@ -156,9 +156,15 @@ func (c *snapshot) readCompiledRetrievalIndex() (retrievalIndex, error) {
 		header.Lexicon != retrievalLexiconDigest() || header.Items <= 0 || header.Items > 100_000 || header.Terms <= 0 || header.Terms > 300_000 {
 		return retrievalIndex{}, invalidCorpus
 	}
-	index := retrievalIndex{postings: map[string][]uint32{}, publicIDs: map[string]int{}}
 	if header.Published < 0 || header.Published > header.Items {
 		return retrievalIndex{}, invalidCorpus
+	}
+	// Reserve the bounded row count once. Growing this slice while loading
+	// passages otherwise copies every ranked document several times.
+	index := retrievalIndex{
+		items:     make([]retrievalItem, 0, header.Items),
+		postings:  make(map[string][]uint32, header.Terms),
+		publicIDs: make(map[string]int, header.Items-header.Published),
 	}
 	for range header.Items - header.Published {
 		var packed compiledRetrievalItem

@@ -9,19 +9,65 @@ import (
 	"reflect"
 	"strings"
 	"testing"
+	"testing/synctest"
 )
 
-func TestCompiledRetrievalRejectsCorruptIndexAndKeepsFallback(t *testing.T) {
+func compiledFixture(t *testing.T, revision string) string {
+	t.Helper()
 	root := fixture(t)
 	body, err := os.ReadFile(filepath.Join(root, corpusExport))
 	if err != nil {
 		t.Fatal(err)
 	}
-	marker := fmt.Sprintf(`{"sourceCommit":"%s","sha256":{"api/corpus.json":"%x"}}`, strings.Repeat("a", 40), sha256.Sum256(body))
+	marker := fmt.Sprintf(`{"sourceCommit":"%s","sha256":{"api/corpus.json":"%x"}}`, revision, sha256.Sum256(body))
 	if err := os.WriteFile(filepath.Join(root, "build.json"), []byte(marker), 0600); err != nil {
 		t.Fatal(err)
 	}
 	if err := precompileRetrieval(root); err != nil {
+		t.Fatal(err)
+	}
+	return root
+}
+
+func TestServingStoreWarmsAndReusesEachEdition(t *testing.T) {
+	first := compiledFixture(t, strings.Repeat("a", 40))
+	second := compiledFixture(t, strings.Repeat("b", 40))
+	link := filepath.Join(t.TempDir(), "site")
+	if err := os.Symlink(first, link); err != nil {
+		t.Fatal(err)
+	}
+	synctest.Test(t, func(t *testing.T) {
+		s := servingStore(t.Context(), link, nil)
+		synctest.Wait()
+		old := s.current
+		if old == nil || old.retrieval.index == nil {
+			t.Fatal("index absent avant la première requête")
+		}
+		index := old.retrieval.index
+		if _, err := old.retrieval.find(old, nil); err != nil || old.retrieval.index != index {
+			t.Fatal("index non réutilisé")
+		}
+		if err := os.Symlink(second, link+".next"); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.Rename(link+".next", link); err != nil {
+			t.Fatal(err)
+		}
+		next, err := s.load()
+		if err != nil {
+			t.Fatal(err)
+		}
+		synctest.Wait()
+		if !old.retrieval.isRetired() || next.commit == old.commit || next.retrieval.index == nil || next.retrieval.index == index {
+			t.Fatal("index non renouvelé après bascule")
+		}
+	})
+}
+
+func TestCompiledRetrievalRejectsCorruptIndexAndKeepsFallback(t *testing.T) {
+	root := compiledFixture(t, strings.Repeat("a", 40))
+	body, err := os.ReadFile(filepath.Join(root, corpusExport))
+	if err != nil {
 		t.Fatal(err)
 	}
 	c, err := (&store{root: root}).load()

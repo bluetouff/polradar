@@ -13,6 +13,24 @@ import (
 	"time"
 )
 
+func TestPassageFileRequiresExactDigestAndBoundedSize(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "part.txt")
+	digest := fmt.Sprintf("%x", sha256.Sum256([]byte("abcd")))
+	for _, content := range []string{"abcd", "abce", "abc", "abcde", ""} {
+		if err := os.WriteFile(path, []byte(content), 0600); err != nil {
+			t.Fatal(err)
+		}
+		got, err := passageFile(path, digest, 4)
+		if content == "abcd" {
+			if err != nil || string(got) != content {
+				t.Fatal("lot valide au plafond refusé")
+			}
+		} else if err == nil || got != nil {
+			t.Fatal("lot invalide accepté")
+		}
+	}
+}
+
 func TestLookupByQuantityPreservesUnitAndSubject(t *testing.T) {
 	var records []record
 	if err := json.Unmarshal([]byte(`[{"id":"ouvrage","title":"Débit de la station","unit":"MWh","claimed":"41.7","observed":"42"},{"id":"autre","title":"Échanges régionaux","unit":"TWh","claimed":"41.7","observed":"41.7"}]`), &records); err != nil {

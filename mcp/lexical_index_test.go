@@ -7,6 +7,18 @@ import (
 	"testing"
 )
 
+func TestLexicalWordsAndNumericBoundaries(t *testing.T) {
+	for _, text := range []string{"hôpital à Mayotte", "guichet-unique d’assurance", "œuvre / école", "Ⅳ, ² et ٣", "sans…ponctuation", "?!", ""} {
+		folded := accents.Replace(strings.ToLower(text))
+		if got, want := lexicalTokens(text), lexicalWord.FindAllString(folded, -1); !slices.Equal(got, want) {
+			t.Errorf("%q : %v au lieu de %v", text, got, want)
+		}
+	}
+	if got := lexicalTokens("2 000,50 € et 5 %"); !slices.Equal(got, []string{"2000.50", "€", "et", "5", "%"}) {
+		t.Fatal(got)
+	}
+}
+
 func TestLexicalIndexKeepsCandidates(t *testing.T) {
 	records := []lexicalRecord{
 		{titleTerms: []string{"hydrogene"}, body: []string{"microreacteur", "microreseau"}},

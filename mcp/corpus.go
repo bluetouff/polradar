@@ -173,6 +173,7 @@ type snapshot struct {
 type store struct {
 	root               string
 	build              bool
+	onLoad             func(*snapshot)
 	answerCursorSecret *cursorSigningKey
 	init               sync.Once
 	loadSlot           chan struct{}
@@ -324,6 +325,9 @@ func (s *store) loadSnapshot(ctx context.Context, borrow bool) (result *snapshot
 		return nil, err
 	}
 	s.release, s.current = root, c
+	if s.onLoad != nil && c.compiledRetrievalDigest != "" {
+		go s.onLoad(c)
+	}
 	return c, nil
 }
 
