@@ -795,6 +795,71 @@ test('la recherche retrouve les formulations ordinaires avec leur source dans le
   }
 });
 
+test('la recherche santé retrouve directement les fiches et conserve les termes précis', () => {
+  const rows = [
+    {
+      type: 'dossier',
+      title: 'Lisnard et l’assurance maladie',
+      text: 'guichet unique',
+    },
+    { type: 'breve', title: 'Marine Le Pen à Mayotte', text: 'hôpital' },
+    {
+      type: 'mesure',
+      title: 'Accélérer le remboursement des prêts',
+      text: 'Assurance automobile et garanties complémentaires',
+    },
+    {
+      type: 'mesure',
+      title: 'Préserver la Sécurité sociale et les retraites complémentaires',
+      text: 'remboursement de la dette',
+    },
+    ...[
+      'lisnard-guichet-unique-assurance-maladie',
+      'lepen-mayotte-second-pole-hospitalier',
+    ].map((id) => {
+      const measure = original.measures.find((m) => m.id === id);
+      const candidate = original.candidates.find(
+        (c) => c.id === measure.candidate,
+      );
+      return {
+        type: 'mesure',
+        title: measure.title,
+        text: measureSearchText(measure, candidate.name, 'Santé'),
+      };
+    }),
+    {
+      type: 'mesure',
+      title: 'Rénover les centres hospitaliers ruraux',
+      text: 'région',
+    },
+    {
+      type: 'mesure',
+      title: 'Simplifier le remboursement des soins',
+      text: 'Sécurité sociale et mutuelles',
+    },
+    {
+      type: 'mesure',
+      title: 'Développer les services de l’hospitalité',
+      text: 'accueil',
+    },
+  ];
+  const [analysis, news, , , insurance, hospital, rural, care] = rows;
+  const compact = readCompactSearch(buildCompactSearch(rows));
+  for (const [q, expected] of [
+    ['Lisnard guichet unique assurance maladie', [insurance, analysis]],
+    ['Le Pen Mayotte hôpital', [hospital, news]],
+    ['Mayotte pôle hospitalier', [hospital]],
+    ['hôpitaux ruraux', [rural]],
+    ['assurance maladie soins', [care]],
+    ['assurance maladie prêts', []],
+    ['assurance maladie retraites', []],
+    ['hôpital accueil', []],
+  ]) {
+    assert.deepEqual(filterEntries(rows, { q }), expected, q);
+    assert.deepEqual(compact({ q }), expected, q);
+  }
+});
+
 test('la recherche rapproche le retour et les formes de revenir sans les confondre avec les revenus', () => {
   const brief = {
     id: 'budget-etat-senat-retour-assemblee',

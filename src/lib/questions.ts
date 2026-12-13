@@ -5292,7 +5292,7 @@ const additionalAnswers: Record<string, string[]> = {
     'lisnard-sante-prelevements-cabinets-sous-denses-v1',
   ],
   'sante-remboursement-soins': [
-    'lisnard-guichet-unique-assurance-maladie-v1',
+    'lisnard-guichet-unique-assurance-maladie-v2',
     'villepin-clarifier-partage-assurance-maladie-complementaires-v1',
     'ncho-100-sante-dentaire-lourd-v1',
     'melenchon-plan-100-secu-soins-prescrits-v1',
@@ -6532,7 +6532,7 @@ const additionalAnswers: Record<string, string[]> = {
   ],
   'sante-organisation-hospitaliere': [
     'lisnard-pilotage-local-hopitaux-proximite-v1',
-    'lepen-mayotte-second-pole-hospitalier-v1',
+    'lepen-mayotte-second-pole-hospitalier-v2',
     'legendre-reouverture-maternites-rurales-v1',
     'polony-remuneration-internes-medecine-v1',
     'roussel-programme-creer-cent-mille-emplois-hopital-public-v1',
@@ -7860,7 +7860,7 @@ const additionalAnswers: Record<string, string[]> = {
     'lisnard-outre-mer-normes-materiaux-voisins-v1',
     'lepen-mayotte-dotation-eau-v1',
     'lepen-mayotte-normes-exportation-dechets-v1',
-    'lepen-mayotte-second-pole-hospitalier-v1',
+    'lepen-mayotte-second-pole-hospitalier-v2',
     'lepen-mayotte-fideliser-soignants-v1',
     'lepen-mayotte-commission-ocean-indien-v1',
     'melenchon-martinique-controle-prix-habitants-v1',

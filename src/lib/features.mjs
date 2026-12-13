@@ -186,6 +186,11 @@ function searchTokens(normalized, index = false) {
     /\bcout de production\b/.test(original)
   )
     searchable += ' prix';
+  if (
+    index &&
+    /\b(?:centres?|poles?|etablissements?) hospitaliers?\b/.test(original)
+  )
+    searchable += ' hopital';
   const words = searchable.match(/[\p{L}\p{N}]+(?:[.,]\d+)?|[%€]/gu) || [];
   const folded = canonicalWords(words, index);
   // The two index callers already insert the tokens into sets. Fold in
@@ -241,9 +246,20 @@ export function indexedSearchEntry(row, retain = true) {
     return cached;
   const heading = normalize(row.title);
   const title = new Set(searchTokens(heading, true));
+  const body = normalize(searchRowText(row));
+  // Disambiguate reimbursement headings using the insurers named in the text.
+  if (
+    /\bremboursements?\b/.test(heading) &&
+    /\bsecurite sociale\b/.test(body) &&
+    /\b(?:mutuelles?|complementaires? sante|securite sociale (?:et|avec) (?:des |les )?complementaires?)\b/.test(
+      body,
+    )
+  ) {
+    title.add('assurance');
+    title.add('maladie');
+  }
   const words = new Set(title);
-  for (const word of searchTokens(normalize(searchRowText(row)), true))
-    words.add(word);
+  for (const word of searchTokens(body, true)) words.add(word);
   const result = {
     originalTitle: row.title,
     originalText: row.text,
@@ -408,7 +424,11 @@ export function scoreSearchRow(
     count >= 2 &&
     ((type === 'question' && title >= Math.min(2, count - 1)) ||
       (type === 'dossier' && title === count));
+  // Prefer a policy on ties for detailed queries, preserving short topic lookups.
+  const policyTieBreak =
+    complete && count >= 3 && type === 'mesure' && title >= 2 ? 0.5 : 0;
   return (
+    policyTieBreak +
     (count === 1 && type === 'theme' ? 2 : 0) +
     title * 3 +
     exact +
