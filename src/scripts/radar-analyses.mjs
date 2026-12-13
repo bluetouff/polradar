@@ -13,6 +13,7 @@ import {
   matchesScores,
   alertRule,
   evaluateRule,
+  leadTimeline,
 } from '../lib/radar/analysis.mjs';
 
 const $ = (id) => document.getElementById('ra-' + id);
@@ -1766,17 +1767,11 @@ async function start() {
         lead ? methods : undefined,
       );
       const { status, actuel } = history;
-      const events = history.events
-        .map((e) => (lead ? { ...e } : e))
-        .filter((e) => !lead || e.date >= (q.get('depuis') || ''));
-      // Même ordre de lecture que le MCP, sans modifier la signature v1 stockée.
-      if (lead)
-        for (const event of events) {
-          const key = (id) => rows.get(id).published + '/' + id;
-          event.rows = event.rows.toSorted((a, b) =>
-            key(a) < key(b) ? -1 : key(a) > key(b) ? 1 : 0,
-          );
-        }
+      const events = lead
+        ? leadTimeline(history.events, rows).filter(
+            (e) => e.date >= (q.get('depuis') || ''),
+          )
+        : history.events;
       const replay = arret !== doc.asOf;
       const selected = saved.find((r) => ruleURL(r.rule) === ruleURL(rule));
       const message = el('p');

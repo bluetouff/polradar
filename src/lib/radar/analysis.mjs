@@ -342,3 +342,19 @@ export function evaluateRule(data, rule, paths, methods) {
   if (kind !== 'lead' || !methods) return history;
   return { ...history, actuel: currentLead(data, rule, methods) };
 }
+
+// Go groups by first publication and reverses the timeline. Preserve the v1
+// objects used for local acknowledgements, including on co-dated rosters.
+export function leadTimeline(events, rows) {
+  const key = (id) => rows.get(id).published + '/' + id;
+  const compare = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
+  return events
+    .map((event) => ({
+      ...event,
+      rows: event.rows.toSorted((a, b) => compare(key(a), key(b))),
+    }))
+    .sort(
+      (a, b) =>
+        compare(b.date, a.date) || compare(key(b.rows[0]), key(a.rows[0])),
+    );
+}

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import oracle from './fixtures/radar-lead.json' with { type: 'json' };
-import { evaluateRule } from '../src/lib/radar/analysis.mjs';
+import { evaluateRule, leadTimeline } from '../src/lib/radar/analysis.mjs';
 import { leadScope } from '../src/lib/radar/polls.mjs';
 
 for (const c of oracle.cases)
@@ -84,4 +84,27 @@ test('les clés de convergence conservent les conditions exactes et les équival
     });
   assert.equal(reviewed('a'), reviewed('b'));
   assert.equal(key(poll), key({ ...poll, results: poll.results.toReversed() }));
+});
+
+test('Deux déclenchements le même jour gardent l’ordre des pièces du MCP sans modifier le suivi', () => {
+  const rows = new Map(
+    ['x', 'z', 'y', 'a'].map((id, i) => [
+      id,
+      {
+        published: ['2026-12-01', '2026-12-02', '2026-12-02', '2026-12-03'][i],
+      },
+    ]),
+  );
+  const events = [
+    { date: '2026-12-03', rows: ['a', 'x'] },
+    { date: '2026-12-03', rows: ['z', 'y'] },
+  ];
+  assert.deepEqual(
+    leadTimeline(events, rows).map((e) => e.rows),
+    [
+      ['y', 'z'],
+      ['x', 'a'],
+    ],
+  );
+  assert.deepEqual(events[0].rows, ['a', 'x']);
 });

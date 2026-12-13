@@ -26,3 +26,5 @@ Exemple de requête de lecture, dont la réponse dépend de la révision.
 Dans la fixture fictive, les pièces x1 et y1 déclenchent l’événement du 2 décembre. Au 12, x2 et y2 donnent respectivement −6 et −8 points. Les deux instituts sont désormais contraires.
 
 Les autres règles gardent leurs horloges. `gap` constate un écart strictement inférieur au seuil dans la fenêtre, `duel` la première publication du corpus, `claim` la contradiction d’une affirmation précédemment vérifiée. Les changements d’écart utilisent les paires documentées, la robustesse montre l’effet des exclusions. La solidité distingue certitude, mobilisation, abstention, absence de choix, vote déclaré et préférence.
+
+Dans la chronologie, les pièces sont ordonnées par publication puis identifiant. Les événements sont affichés du plus récent au plus ancien. À date égale, les groupes suivent l’ordre inverse de leur première pièce, comme dans la pagination du MCP. L’ordre de lecture est calculé sur une copie de l’historique.
