@@ -311,7 +311,7 @@ test('la recherche expose chaque scrutin autonome, dossier de votes, évolution,
         .filter((entry) => entry.type === type)
         .map((entry) => entry.url)
         .sort(),
-    ).toEqual(paths.sort());
+    ).toEqual([...paths].sort());
   }
   expect(entries.filter((e) => e.type === 'breve').map((e) => e.url)).toContain(
     '/breves/francois-ruffin-retrait/',
