@@ -268,3 +268,44 @@ func TestPublishedEditorialVoteLinks(t *testing.T) {
 		}
 	}
 }
+
+func TestPublishedEditorialVoteChambers(t *testing.T) {
+	data := publishedStore(t)
+	c, err := data.load()
+	if err != nil {
+		t.Fatal(err)
+	}
+	index, err := c.actIndex()
+	if err != nil {
+		t.Fatal(err)
+	}
+	var linked bool
+	for _, row := range index.Actes {
+		if row.EditorialID != "" {
+			linked = true
+			break
+		}
+	}
+	if !linked {
+		t.Skip("édition antérieure au rattachement des scrutins")
+	}
+	h := handler(data, openUsage(t.TempDir(), time.Now()))
+	for _, tc := range []struct {
+		institution, id, favorable string
+	}{
+		{"l’Assemblée nationale", "an15-2059", "266"},
+		{"le Parlement européen", "pe8-20170215-ceta", "408"},
+	} {
+		out := answerThroughTransports(t, h, "Quelle décision a prise "+tc.institution+" lors du scrutin sur le CETA ?", c.commit)
+		expectComparisonFields(t, out.Data, map[string]any{
+			"/etat": "documente", "/couverture/total": float64(1), "/resultats/0/id": tc.id,
+			"/resultats/0/chiffres/0/libelle": "Voix pour", "/resultats/0/chiffres/0/valeurCitable": tc.favorable,
+			"/resultats/0/chiffres/0/sourceId": tc.id,
+		})
+	}
+	out := answerThroughTransports(t, h, "Quelle décision a été prise lors du scrutin sur le CETA ?", c.commit)
+	expectComparisonFields(t, out.Data, map[string]any{"/etat": "ambigu"})
+	if _, ok := answerAt(out.Data, "/resultats/0/chiffres/0"); ok {
+		t.Fatal("décompte attribué sans institution")
+	}
+}
