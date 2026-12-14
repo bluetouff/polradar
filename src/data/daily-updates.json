@@ -1,5 +1,24 @@
 [
   {
+    "run": "49231247982",
+    "attempt": 1,
+    "at": "2026-12-14T06:58:22.963Z",
+    "scope": "sondages",
+    "rows": [
+      {
+        "id": "sondages",
+        "checked": "2026-12-14T06:58:21Z",
+        "dataDate": "2026-12-11",
+        "lastChange": null,
+        "lastSuccessAt": "2026-12-14T06:58:21Z",
+        "status": "verified",
+        "changes": [],
+        "review": [],
+        "incidents": []
+      }
+    ]
+  },
+  {
     "run": "49174552748",
     "attempt": 1,
     "at": "2026-12-13T22:56:42.092Z",
@@ -48941,25 +48960,6 @@
           "Augustin Billetdoux · Déclaration de candidature · 6 min 31 s à 6 min 34 s · Seuil de pauvreté et rémunération des agriculteurs · accès bloqué",
           "Parti communiste français · Un communisme de conquêtes · texte d’orientation adopté au 40e congrès de juillet 2026 · accès bloqué"
         ]
-      }
-    ]
-  },
-  {
-    "run": "45919796931",
-    "attempt": 1,
-    "at": "2026-11-27T00:58:18.251Z",
-    "scope": "sondages",
-    "rows": [
-      {
-        "id": "sondages",
-        "checked": "2026-11-27T00:58:15Z",
-        "dataDate": "2026-11-19",
-        "lastChange": null,
-        "lastSuccessAt": "2026-11-27T00:58:15Z",
-        "status": "verified",
-        "changes": [],
-        "review": [],
-        "incidents": []
       }
     ]
   }
