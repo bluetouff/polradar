@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"maps"
+	"net/url"
 	"regexp"
 	"slices"
 	"strconv"
@@ -46,7 +47,7 @@ func asksLegislativeOutcome(text string) bool {
 		return false
 	}
 	return answerHas(text, "adopte", "adoptee", "rejete", "rejetee", "approuve", "approuvee",
-		"vote", "votee", "scrutin", "est il passe", "est elle passee", "quel sort", "ont tranche", "a tranche",
+		"vote", "votee", "scrutin", "est il passe", "est elle passee", "quel sort", "ont tranche", "a tranche", "a t il tranche", "a t elle tranche", "ont ils tranche",
 		"qu ont decide", "qu a decide", "que s est il passe", "ont ils valide", "a t elle valide")
 }
 
@@ -110,17 +111,67 @@ func matchingEditorialBallots(index *actIndex, scope dataArgs, text, dayMonth st
 	return selected
 }
 
+var specifiedArticle = regexp.MustCompile(`\barticle (?:[0-9]+|premier|unique|liminaire)\b`)
+
 func matchesEditorialVoteScope(text, title string) bool {
+	for _, article := range specifiedArticle.FindAllString(text, -1) {
+		if !answerHas(title, article) {
+			return false
+		}
+	}
 	for _, terms := range [][]string{
 		{"premiere lecture"}, {"seconde lecture", "deuxieme lecture"}, {"nouvelle lecture"},
 		{"lecture definitive"}, {"commission mixte paritaire", "cmp"}, {"motion", "motions"},
-		{"amendement", "amendements"}, {"article", "articles"},
+		{"amendement", "amendements"}, {"article", "articles"}, {"ensemble du projet", "ensemble de la proposition", "ensemble du texte"},
+		{"premiere partie"}, {"deuxieme partie", "seconde partie"}, {"troisieme partie"}, {"motion de rejet"}, {"motion de censure"},
 	} {
 		if answerHas(text, terms...) && !answerHas(title, terms...) {
 			return false
 		}
 	}
 	return amendmentSubjectMatches(text, title)
+}
+
+// A roll call can have a different identifier in the nominal register. Read
+// the exact title and primary reference from the same dossiers as the totals.
+// Never mutate the shared row or substitute the register's permalink for a PDF.
+func resolveEditorialBallot(row *actRow, votes []record) (*actRow, answerSource, error) {
+	var source answerSource
+	resolved := *row
+	for _, vote := range votes {
+		if vote.str("ballotId") != row.EditorialID {
+			continue
+		}
+		var ref struct{ Title, URL, Locator string }
+		title := vote.str("title")
+		if vote.str("date") != row.Date || vote.str("chamber") != row.Institution || title == "" || len(title) > 5000 ||
+			json.Unmarshal(vote["source"], &ref) != nil || ref.Title == "" || ref.Locator == "" {
+			return nil, answerSource{}, invalidCorpus
+		}
+		u, err := url.Parse(ref.URL)
+		if err != nil || u.Scheme != "https" || u.User != nil || !slices.Contains(actHosts, u.Host) {
+			return nil, answerSource{}, invalidCorpus
+		}
+		link := rollSourceURL(ref.URL, ref.Locator)
+		if source.ID != "" && (source.URL != link || resolved.Titre != title || resolved.Source != ref.URL) {
+			return nil, answerSource{}, invalidCorpus
+		}
+		resolved.ID, resolved.Titre, resolved.Source = row.EditorialID, title, ref.URL
+		if source.ID == "" || ref.Locator < source.Passage || ref.Locator == source.Passage && ref.Title < source.Document {
+			source = answerSource{ID: resolved.ID, Document: ref.Title, URL: link, Passage: ref.Locator}
+		}
+	}
+	if source.ID == "" {
+		return nil, answerSource{}, invalidCorpus
+	}
+	return &resolved, source, nil
+}
+
+func rollSourceURL(link, locator string) string {
+	if page := rollPage.FindStringSubmatch(locator); page != nil && strings.HasSuffix(strings.ToLower(link), ".pdf") {
+		return link + "#page=" + page[1]
+	}
+	return link
 }
 
 // Editorial and historical roll calls share the parliamentary search index.
@@ -237,10 +288,7 @@ func (c *snapshot) dossierTally(result *documentaryAnswer, a dataArgs, topic, da
 			return false, nil
 		}
 		chosen = &actRow{ID: id, Titre: title, Institution: a.Institution, Date: date, Source: ref.URL}
-		link := ref.URL
-		if page := rollPage.FindStringSubmatch(ref.Locator); page != nil && strings.HasSuffix(strings.ToLower(link), ".pdf") {
-			link += "#page=" + page[1]
-		}
+		link := rollSourceURL(ref.URL, ref.Locator)
 		if source.URL != "" && source.URL != link {
 			return false, nil
 		}

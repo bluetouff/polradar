@@ -137,7 +137,7 @@ for (const b of legislativeVotes.ballots) {
   );
   const linkedID = attached.get(b.id) ?? primarySources.get(source);
   const editorial = linkedID ? undefined : englishBallot(b);
-  const row = linkedID
+  const row: ParliamentaryAct = linkedID
     ? rows.get(linkedID)!
     : {
         id: b.id,
@@ -167,7 +167,10 @@ for (const b of legislativeVotes.ballots) {
     throw new Error('Attribution discordante : ' + b.id);
   row.intitule = b.shortTitle;
   const subjects = answerSubjects[b.id];
-  if (subjects) row.sujetsReponse = subjects;
+  if (!subjects || row.scrutinEditorial)
+    throw new Error('Sujet absent ou scrutin déjà associé : ' + b.id);
+  row.scrutinEditorial = b.id;
+  row.sujetsReponse = subjects;
   const themes = [
     ...new Set([...(references.get(b.id) ?? []), ...ballotThemes(b.id)]),
   ];

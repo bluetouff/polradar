@@ -12,6 +12,8 @@ import (
 
 // Reading the immutable search index once avoids opening hundreds of monthly
 // files for each request. Only the first fifteen matching rows are retained.
+type actDocument struct{ URL string }
+
 type actRow struct {
 	Releve         json.RawMessage `json:"releve,omitempty"`
 	ID             string          `json:"id"`
@@ -26,7 +28,10 @@ type actRow struct {
 	Intitule       string          `json:"intitule,omitempty"`
 	Intervenant    string          `json:"intervenant,omitempty"`
 	Dossier        string          `json:"dossier,omitempty"`
+	EditorialID    string          `json:"scrutinEditorial,omitempty"`
 	AnswerSubjects [][]string      `json:"sujetsReponse,omitempty"`
+	Documents      []actDocument   `json:"documents,omitempty"`
+	sessionURL     string
 	text           string
 }
 type actIndex struct {
@@ -56,6 +61,7 @@ func (c *snapshot) actIndex() (*actIndex, error) {
 		return nil, invalidCorpus
 	}
 	ids := make(map[string]bool, len(raw.Actes))
+	editorialIDs := make(map[string]bool)
 	for i := range raw.Actes {
 		b := &raw.Actes[i]
 		u, e := url.Parse(b.Source)
@@ -72,6 +78,21 @@ func (c *snapshot) actIndex() (*actIndex, error) {
 		if len(b.AnswerSubjects) != 0 && (b.Nature != "vote" || !normalizeRollCallSubjects(b.AnswerSubjects)) {
 			return nil, invalidCorpus
 		}
+		if b.EditorialID != "" {
+			if len(b.EditorialID) > 160 || len(b.AnswerSubjects) == 0 || editorialIDs[b.EditorialID] {
+				return nil, invalidCorpus
+			}
+			editorialIDs[b.EditorialID] = true
+		}
+		if len(b.Documents) > 0 && isCensureMotion(b) {
+			for _, doc := range b.Documents {
+				if strings.HasPrefix(doc.URL, "https://www.assemblee-nationale.fr/dyn/") && strings.Contains(doc.URL, "/comptes-rendus/seance/") && answerDocumentURL(doc.URL) != "" {
+					b.sessionURL = doc.URL
+					break
+				}
+			}
+		}
+		b.Documents = nil
 		ids[b.ID] = true
 		for _, m := range b.Mentions {
 			if raw.Candidats[m[0]] == "" || (m[2] != "vote" && m[2] != "note" && m[2] != "signature") || (m[2] != "signature" && !slices.Contains(actPositions, m[1])) {

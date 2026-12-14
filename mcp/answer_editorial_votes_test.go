@@ -13,6 +13,7 @@ func TestLegislativeOutcomeIntent(t *testing.T) {
 	}{
 		{"La proposition de loi sur l’accès gratuit aux bibliothèques a-t-elle été adoptée ?", true},
 		{"Le texte sur les médiathèques est-il passé ?", true},
+		{"Comment le Sénat a-t-il tranché sur les bibliothèques ?", true},
 		{"Que proposent les députés pour les bibliothèques ?", false},
 		{"Quel programme a été adopté par les députés du parti ?", false},
 		{"Quelles intentions de vote mesure ce sondage pour les députés ?", false},
@@ -185,4 +186,85 @@ func TestDossierTallyRequiresOneScopedBallot(t *testing.T) {
 	other["ballotId"] = json.RawMessage(`"vote-b"`)
 	c.editorial.Votes = append(c.editorial.Votes, other)
 	check(q, false)
+}
+
+func TestEditorialBallotReferences(t *testing.T) {
+	row := &actRow{ID: "archive", EditorialID: "vote-a", Institution: "parlement-europeen", Date: "2025-03-07", Titre: "Libellé court"}
+	var vote record
+	if err := json.Unmarshal([]byte(`{"ballotId":"vote-a","title":"Accord sur les lignes ferroviaires régionales","chamber":"parlement-europeen","date":"2025-03-07","decision":"adopte","source":{"title":"Compte rendu","url":"https://www.europarl.europa.eu/votes.pdf","locator":"Pages 8 et 9"},"tally":{"for":41,"against":12,"abstained":0}}`), &vote); err != nil {
+		t.Fatal(err)
+	}
+	resolved, ref, err := resolveEditorialBallot(row, []record{vote, vote})
+	if err != nil || row.ID != "archive" || row.Titre != "Libellé court" || resolved.ID != "vote-a" || resolved.Titre != vote.str("title") || ref.URL != "https://www.europarl.europa.eu/votes.pdf#page=8" {
+		t.Fatalf("raccordement au dossier : %+v %+v %v", resolved, ref, err)
+	}
+	for _, patch := range []string{
+		`{"date":"2025-04-07"}`, `{"chamber":"assemblee"}`, `{"title":"Autre décision"}`,
+		`{"source":{"title":"Compte rendu","url":"https://www.europarl.europa.eu/votes.pdf","locator":"Page 9"}}`,
+		`{"source":{"title":"Compte rendu","url":"https://example.org/votes.pdf","locator":"Page 8"}}`,
+	} {
+		other := record{}
+		for k, v := range vote {
+			other[k] = v
+		}
+		if err := json.Unmarshal([]byte(patch), &other); err != nil {
+			t.Fatal(err)
+		}
+		for _, records := range [][]record{{vote, other}, {other, vote}} {
+			if _, _, err := resolveEditorialBallot(row, records); err == nil {
+				t.Errorf("référence contradictoire acceptée : %s", patch)
+			}
+		}
+	}
+	for _, scope := range []string{"article 15", "ensemble du texte", "deuxieme partie"} {
+		if matchesEditorialVoteScope(scope, "article 12 de la premiere partie") {
+			t.Errorf("périmètre accepté : %s", scope)
+		}
+	}
+}
+
+func TestPublishedEditorialVoteLinks(t *testing.T) {
+	c, err := publishedStore(t).load()
+	if err != nil {
+		t.Fatal(err)
+	}
+	index, err := c.actIndex()
+	if err != nil {
+		t.Fatal(err)
+	}
+	d, err := c.dossiers()
+	if err != nil {
+		t.Fatal(err)
+	}
+	seen := map[string]bool{}
+	for i := range index.Actes {
+		row := &index.Actes[i]
+		if row.EditorialID == "" {
+			continue
+		}
+		resolved, ref, err := resolveEditorialBallot(row, d.Votes)
+		if err != nil {
+			t.Fatalf("%s : %v", row.ID, err)
+		}
+		summary, err := c.editorialRollSummary(resolved)
+		if err != nil || summary.decision == "" || summary.sourceID != ref.ID || summary.counts["pour"] == nil {
+			t.Errorf("%s : décompte incomplet", row.ID)
+		}
+		if isCensureMotion(resolved) {
+			if summary.counts["majorite"] == nil || resolved.sessionURL == "" {
+				t.Errorf("%s : majorité ou séance absente", row.ID)
+			}
+		} else if summary.counts["contre"] == nil || summary.counts["abstention"] == nil {
+			t.Errorf("%s : décompte ordinaire incomplet", row.ID)
+		}
+		seen[resolved.ID] = true
+	}
+	if len(seen) == 0 {
+		t.Skip("édition antérieure au rattachement des scrutins")
+	}
+	for _, v := range d.Votes {
+		if !seen[v.str("ballotId")] {
+			t.Errorf("scrutin sans sujet : %s", v.str("ballotId"))
+		}
+	}
 }

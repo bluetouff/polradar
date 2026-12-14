@@ -203,7 +203,7 @@ func (c *snapshot) answerScrutinies(result *documentaryAnswer, question, topic s
 	}
 	datedCensure := asksDatedCensureResult(questionText) && (a.Institution == "" || a.Institution == "assemblee")
 	var editorialMatches []*actRow
-	if bySubject && !datedCensure {
+	if bySubject && !(datedCensure && answerHas(questionText, "motions de censure")) {
 		editorialMatches = matchingEditorialBallots(index, a, questionText, dayMonth)
 	}
 	if len(editorialMatches) > 1 {
@@ -343,25 +343,48 @@ func (c *snapshot) answerScrutinies(result *documentaryAnswer, question, topic s
 	delegationMissing := false
 	summaryMissing := false
 	for _, r := range selected {
+		var official answerSource
+		linked := len(editorialMatches) == 1 && r.EditorialID != ""
+		if linked {
+			d, err := c.dossiers()
+			if err != nil {
+				return err
+			}
+			r, official, err = resolveEditorialBallot(r, d.Votes)
+			if err != nil {
+				return err
+			}
+		}
 		item := newAnswerItem(r.ID, r.Titre, result.Coverage.URL)
 		labels := map[string]string{"assemblee": "Assemblée nationale", "senat": "Sénat", "parlement-europeen": "Parlement européen"}
 		item.Author, item.Date, item.Status, item.Kind = labels[r.Institution], r.Date, "scrutin", "scrutin"
-		item.addSource(answerSource{ID: r.ID, Document: item.Author, URL: answerDocumentURL(r.Source), Passage: r.Titre})
+		if official.ID == "" {
+			official = answerSource{ID: r.ID, Document: item.Author, URL: answerDocumentURL(r.Source), Passage: r.Titre}
+		}
+		item.addSource(official)
 		fields, decision := totals, wantsDecision
 		censure := isCensureMotion(r)
-		if len(editorialMatches) == 1 {
+		if len(editorialMatches) == 1 && !censure {
 			fields = appendRequiredVoteFields(totals,
 				voteAnswerField{key: "pour", label: "Voix pour"},
 				voteAnswerField{key: "contre", label: "Voix contre"},
 				voteAnswerField{key: "abstention", label: "Abstentions"})
 			decision = true
 		}
-		if len(people) == 0 && censure && (num != "" || ballot != "" || datedCensure) {
+		if len(people) == 0 && censure && (num != "" || ballot != "" || datedCensure || len(editorialMatches) == 1) {
+			if r.sessionURL != "" {
+				item.addSource(answerSource{ID: r.ID + "-seance", Document: "Assemblée nationale · compte rendu de séance", URL: r.sessionURL, Passage: "Majorité requise pour l’adoption de la motion de censure"})
+			}
 			fields = appendRequiredVoteFields(totals, voteAnswerField{key: "pour", label: "Voix pour"}, voteAnswerField{key: "majorite", label: "Seuil requis"})
 			decision = true
 		}
 		if len(fields) > 0 || decision {
-			summary, err := c.answerRollSummary(r, &item)
+			var summary answerVoteSummary
+			if linked {
+				summary, err = c.editorialRollSummary(r)
+			} else {
+				summary, err = c.answerRollSummary(r, &item)
+			}
 			if err != nil {
 				return err
 			}
@@ -498,7 +521,7 @@ type answerVoteSummary struct {
 func (c *snapshot) answerRollSummary(act *actRow, item *answerItem) (answerVoteSummary, error) {
 	summary := answerVoteSummary{sourceID: act.ID}
 	if act.Institution == "assemblee" && editorialBallotID.MatchString(act.ID) ||
-		act.Institution == "senat" && len(act.AnswerSubjects) > 0 {
+		act.Institution == "senat" && len(act.AnswerSubjects) > 0 && (act.EditorialID == "" || act.EditorialID == act.ID) {
 		return c.editorialRollSummary(act)
 	}
 	if act.Institution != "parlement-europeen" || !euroID.MatchString(act.ID) {
