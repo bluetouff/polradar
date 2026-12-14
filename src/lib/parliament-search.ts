@@ -126,6 +126,20 @@ for (const c of voteCases)
     if (!values.includes(c.measure.theme)) values.push(c.measure.theme);
     references.set(link.ballotId, values);
   }
+// The threshold is stated in the sitting report, separately from the roll call.
+// Attach supplementary references without changing published ballot snapshots.
+const session11 =
+  'https://www.assemblee-nationale.fr/dyn/17/comptes-rendus/seance/session-ordinaire-de-2026-2027/premiere-seance-du-vendredi-11-decembre-2026';
+const session14 =
+  'https://www.assemblee-nationale.fr/dyn/17/comptes-rendus/seance/session-ordinaire-de-2026-2027/premiere-seance-du-lundi-14-decembre-2026';
+const censureSessions = new Map([
+  ['an17-10419', session11],
+  ['an17-10420', session11],
+  ['an17-10421', session14],
+  ['an17-10422', session14],
+  ['an17-10423', session14],
+  ['an17-10424', session14],
+]);
 const speakers: Record<string, [string, string]> = {
   'Loïc Prud’homme': ['PA719578', '1184463'],
   'Rémy Rebeyrotte': ['PA722398', '1184575'],
@@ -175,10 +189,18 @@ for (const b of legislativeVotes.ballots) {
     ...new Set([...(references.get(b.id) ?? []), ...ballotThemes(b.id)]),
   ];
   row.themes = themes.length ? themes.sort() : undefined;
-  if (b.documents?.length) {
+  const session =
+    b.kind === 'motion-censure' ? censureSessions.get(b.id) : undefined;
+  const documents = [...(b.documents ?? [])];
+  if (session)
+    documents.push({
+      title: 'Compte rendu de séance · majorité requise pour la censure',
+      url: officialParliamentURL(session),
+    });
+  if (documents.length) {
     row.documents = [
       ...new Map(
-        [...(row.documents ?? []), ...b.documents].map((doc) => [doc.url, doc]),
+        [...(row.documents ?? []), ...documents].map((doc) => [doc.url, doc]),
       ).values(),
     ];
   }
