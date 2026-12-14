@@ -159,3 +159,44 @@ func TestCandidacyAndArchiveKeepSeparateScopes(t *testing.T) {
 		}
 	}
 }
+
+func TestOmissionRequiresExplicitLanguageInOneDocument(t *testing.T) {
+	ref := reference{SourceID: "reunion", Locator: "Section 4", Fragment: "page=9"}
+	m := passageMeasure("vergers", ref)
+	m.Title = "Aide aux vergers municipaux"
+	m.Description = "Le discours ne précise pas le taux de remboursement."
+	const q = "Quel taux de remboursement annonce le discours pour les vergers municipaux ?"
+	check := func(s string, ms ...measure) bool {
+		a, ok := passageSnapshot(ms...).explicitFieldGap(s, normalize(s), passageCandidate)
+		if ok && (a.Absence == nil || a.Absence.Value != "Taux non précisé" || a.Absence.SourceURL != "https://preuves.example/reunion#page=9" || a.State != "sans-resultat" || len(a.Results) > 0) {
+			t.Fatalf("absence non qualifiée : %+v", a)
+		}
+		return ok
+	}
+	if !check(q, m) {
+		t.Fatal("absence explicite non restituée")
+	}
+	if check(q, m, m) || check(strings.Replace(q, "taux", "taux et plafond", 1), m) || check(strings.Replace(q, "taux", "plafond", 1), m) || check(strings.Replace(q, "vergers", "parcs", 1), m) {
+		t.Fatal("absence indûment étendue")
+	}
+	m.Description = "Le discours traite du remboursement."
+	if check(q, m) {
+		t.Fatal("le silence ne prouve pas une absence")
+	}
+}
+
+func TestSinglePDFLocatorPreservesEvidence(t *testing.T) {
+	const pdf = "https://preuves.example/dossier.pdf"
+	for _, tc := range []struct{ locator, url, want string }{
+		{"Conditions, p. 27", pdf, pdf + "#page=27"}, {"Page 15", pdf, pdf + "#page=15"},
+		{"p. 7, p. 27", pdf, pdf}, {"pp. 7 et 27", pdf, pdf}, {"p. 7-10", pdf, pdf},
+		{"p. 27", pdf + "#section", pdf + "#section"}, {"p. 27", "https://preuves.example/", "https://preuves.example/"},
+	} {
+		item := answerItem{Sources: []answerSource{{ID: "document", URL: tc.url, Passage: tc.locator}}, Facts: []answerFact{{SourceID: "document", URLSource: tc.url}}}
+		saved := item
+		projectMeasurePage(&item)
+		if item.Facts[0].URLSource != tc.want || item.Sources[0].URL != tc.want || saved.Facts[0].URLSource != tc.url || saved.Sources[0].URL != tc.url {
+			t.Errorf("%s : %+v", tc.locator, item)
+		}
+	}
+}

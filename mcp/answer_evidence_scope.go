@@ -5,6 +5,7 @@ import (
 	"net/url"
 	"regexp"
 	"slices"
+	"strconv"
 	"strings"
 )
 
@@ -267,4 +268,91 @@ func (c *snapshot) editionStatus(topic string) string {
 		return status
 	}
 	return topic
+}
+
+// Explicit omissions can belong to a speech even when the question mentions
+// a percentage (often routed to polls) or the financing page of a programme.
+var omittedField = regexp.MustCompile(`\bne (?:precise|indique|donne|mentionne) pas (?:le |de )(taux|seuil|montant|plafond|cout)\b`)
+var gapFraming = wordSet("page mesure mesures exprime chiffre donne annonce indique precise mentionne si oui taux seuil montant plafond cout pourcentage brut net")
+var gapTerms = strings.NewReplacer(" directement ", " direct ", " desindexation ", " desindexer ")
+
+func gapText(text string) string {
+	words := strings.Fields(gapTerms.Replace(" " + text + " "))
+	for i, word := range words {
+		if n := slices.Index(smallCardinals, word); n >= 2 {
+			words[i] = strconv.Itoa(n)
+		}
+	}
+	return strings.Join(words, " ")
+}
+
+func (c *snapshot) explicitFieldGap(question, topic string, person candidate) (documentaryAnswer, bool) {
+	var out documentaryAnswer
+	gross := answerHas(topic, "brut ou net", "brut ou en net", "net ou brut")
+	if person.WithdrawnOn != "" || !validAnswerDates(question) || answerYear.MatchString(question) || len(answerDates(question)) != 0 ||
+		!(gross || answerHas(topic, "seuil", "taux", "montant", "plafond", "cout") && answerHas(topic, "donne", "precise", "chiffre", "mentionne", "indique", "annonce")) ||
+		answerHas(topic, "sondage", "enquete", "opinion", "intentions de vote", "si le", "si la", "en cas de", "sauf", "uniquement", "autre", "parti", "coalition", "archive", "hors", "sans", "pas") {
+		return out, false
+	}
+	fields := 0
+	for _, name := range []string{"taux", "seuil", "montant", "plafond", "cout"} {
+		if answerHas(topic, name) {
+			fields++
+		}
+	}
+	if fields > 1 {
+		return out, false
+	}
+	subject := gapText(topic)
+	terms := slices.DeleteFunc(answerTerms(subject), func(s string) bool { return gapFraming[s] })
+	if len(terms) < 2 {
+		return out, false
+	}
+	var selected measure
+	for _, i := range c.searchIndex.candidates[person.ID] {
+		m := c.Measures[i]
+		if m.Candidate != person.ID || !programmeAuthorMatches(m, person, "personnel") {
+			continue
+		}
+		context := m.Title + " " + m.Description + " " + m.Edition
+		for _, ref := range m.SourceRefs {
+			context += " " + ref.Locator + " " + c.bySource[ref.SourceID].Title
+		}
+		words := indexedTerms(gapText(normalize(context)))
+		if slices.ContainsFunc(terms, func(s string) bool { return !programmePassageTerm(words, s) }) {
+			continue
+		}
+		if selected.ID != "" {
+			return out, false
+		}
+		selected = m
+	}
+	if selected.ID == "" || len(selected.SourceRefs) != 1 || selected.SourceRefs[0].Fact != nil {
+		return out, false
+	}
+	body := normalize(selected.Description)
+	value := ""
+	if gross {
+		if !answerHas(body, "ne precise pas si le montant est brut ou net", "ne precise pas si ce montant est brut ou net") || len(selected.Metrics)+len(selected.Amounts) > 1 {
+			return out, false
+		}
+		value = "Brut ou net non précisé"
+	} else {
+		matches := omittedField.FindAllStringSubmatch(body, 2)
+		if len(matches) != 1 || !answerHas(topic, matches[0][1]) || len(selected.Metrics)+len(selected.Amounts) > 0 {
+			return out, false
+		}
+		value = map[string]string{"taux": "Taux", "seuil": "Seuil", "montant": "Montant", "plafond": "Plafond", "cout": "Coût"}[matches[0][1]] + " non précisé"
+	}
+	source := c.answerCitation(selected.SourceRefs[0])
+	if source.Passage == "" || source.Document == "" || source.URL == "" {
+		return out, false
+	}
+	out = newDocumentaryAnswer("proposition")
+	out.Coverage.URL = measureURL(selected.ID, selected.Revision)
+	out.Coverage.Scope = source.Passage
+	out.Links = []answerLink{{selected.Title, out.Coverage.URL}, {source.Document, source.URL}}
+	out.citeAbsence("document", value, source.URL)
+	out.describe("sans-resultat", "precision_absente_du_document", selected.Description)
+	return out, true
 }

@@ -37,3 +37,36 @@ func TestPublishedDatedVoteSources(t *testing.T) {
 		})
 	}
 }
+
+func TestDatedVoteSeparatesWholeTextFromAmendment(t *testing.T) {
+	terms, whole := datedVoteSubject("sur le texte visant les forets rurales")
+	full := &actRow{text: "l ensemble du texte visant les forets rurales"}
+	part := &actRow{text: "l amendement sur le texte visant les forets rurales"}
+	if !whole || !matchesDatedVote(full, terms, whole) || matchesDatedVote(part, terms, whole) {
+		t.Fatalf("périmètre du scrutin : %v, %v", terms, whole)
+	}
+	if _, whole := datedVoteSubject("sur l amendement au projet de loi visant les forets rurales"); whole {
+		t.Fatal("amendement pris pour un vote sur l’ensemble")
+	}
+}
+
+func TestAmendmentVoteDoesNotIncludeSubamendments(t *testing.T) {
+	const primary = "l amendement n 85 du gouvernement apres l article 3"
+	const sub = "le sous amendement n 67 de mme martin a " + primary
+	for _, tc := range []struct {
+		q, title string
+		want     bool
+	}{
+		{"voix pour l amendement 85", primary, true},
+		{"voix pour l amendement n 85", sub, false},
+		{"voix pour le sous amendement 67", sub, true},
+		{"voix pour le sous amendement 85", sub, false},
+		{"voix contre le sous amendement 67 a l amendement 85", primary, false},
+		{"amendement 3", primary, false},
+		{"vote sur le texte", primary, true},
+	} {
+		if amendmentSubjectMatches(tc.q, tc.title) != tc.want {
+			t.Errorf("%s / %s", tc.q, tc.title)
+		}
+	}
+}

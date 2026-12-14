@@ -12,16 +12,11 @@ import (
 var pollInstituteNames = []string{"bva", "cluster17", "elabe", "harris", "ifop", "ipsos", "odoxa", "opinionway", "verian", "yougov"}
 var pollNoticeNumber = regexp.MustCompile(`\bnotice (?:n |numero )?([1-9][0-9]{3,5}[a-z]?)\b`)
 var pollScenarioNumber = regexp.MustCompile(`\b(?:(?:scenario|hypothese) (?:n |numero )?([0-9]{1,6})|([0-9]{1,6})(?:e|eme|er|re) (?:scenario|hypothese)|(premier|premiere|second|seconde|deuxieme|troisieme|quatrieme|cinquieme|sixieme|septieme|huitieme|neuvieme|dixieme) (?:scenario|hypothese))\b`)
-var pollScenarioOrdinals = map[string]int{
-	"premier": 1, "premiere": 1, "second": 2, "seconde": 2, "deuxieme": 2,
-	"troisieme": 3, "quatrieme": 4, "cinquieme": 5, "sixieme": 6,
-	"septieme": 7, "huitieme": 8, "neuvieme": 9, "dixieme": 10,
-}
 
 func requestedPollScenarioNumber(topic string) (int, bool) {
 	number := 0
 	for _, match := range pollScenarioNumber.FindAllStringSubmatch(topic, -1) {
-		value := pollScenarioOrdinals[match[3]]
+		value := smallOrdinals[match[3]]
 		if match[1] != "" || match[2] != "" {
 			value, _ = strconv.Atoi(match[1] + match[2])
 		}
@@ -362,4 +357,124 @@ func (c *snapshot) addAllRegistered(item *answerItem, row record, period, source
 	}
 	item.Facts = append(item.Facts, fact)
 	return true
+}
+
+// Voting intentions and opinion questions can name the same pollster.
+func asksPollScenario(text string) bool {
+	return (answerHas(text, pollInstituteNames...) || answerHas(text, "presitrack")) && answerHas(text, "duel", "premier tour", "second tour", "deuxieme tour", "face a", "intentions de vote")
+}
+
+var pollNonResponse = strings.NewReplacer("sans intention", "", "sans choix", "")
+
+func jointPollScenario(topic string, people []candidate) bool {
+	topic = pollNonResponse.Replace(topic)
+	return len(people) > 1 && !answerHas(topic, "ou", "ni", "sans", "respectivement selon", "differents scenarios", "chaque scenario") &&
+		answerHas(topic, "duel", "face a", "contre", "opposait", "entre", "avec", "meme temps", "incluant", "tous candidats", "chacun")
+}
+
+// A methodological notice cannot establish scenario results. Use the
+// separately registered results document and page, or leave them uncited.
+func (c *snapshot) pollResultSource(row record, notice answerSource) answerSource {
+	if row.str("noticeRole") != "methodologie" {
+		return notice
+	}
+	return c.pollReportPage(row)
+}
+func (c *snapshot) pollReportPage(row record) answerSource {
+	var page int
+	if json.Unmarshal(row["resultPage"], &page) != nil || page <= 0 {
+		return answerSource{}
+	}
+	return c.answerCitation(reference{SourceID: row.str("resultSource"), Fragment: fmt.Sprintf("page=%d", page), Locator: fmt.Sprintf("Résultats, page %d", page)})
+}
+
+// Names that follow "sans ... ni ..." constrain the tested list. They are
+// not candidates for whom we should report a score.
+type pollLineup struct {
+	excluded        []candidate
+	size            int
+	expanded, track bool
+}
+
+var pollListSize = regexp.MustCompile(`\b(?:liste|scenario|hypothese|offre) (?:a|de|avec|comptant) ([a-z0-9]+) candidats?\b`)
+
+func requestedPollLineup(question string, people []candidate) (pollLineup, []candidate, bool) {
+	text := normalize(question)
+	filter := pollLineup{track: answerHas(text, "presitrack"), expanded: answerHas(text, "offre elargie", "liste elargie", "scenario elargi")}
+	sizes := pollListSize.FindAllStringSubmatch(text, 2)
+	if len(sizes) > 1 {
+		return filter, nil, false
+	}
+	if len(sizes) == 1 {
+		n, err := strconv.Atoi(sizes[0][1])
+		if err != nil {
+			n = slices.Index(smallCardinals, sizes[0][1])
+		}
+		if n < 2 || n > 99 {
+			return filter, nil, false
+		}
+		filter.size = n
+	}
+	text = pollNonResponse.Replace(text)
+	before, rest, ok := strings.Cut(" "+text+" ", " sans ")
+	if !ok {
+		return filter, people, true
+	}
+	if answerHas(text, "avec ou sans", "ou sans") || answerHas(rest, "sans") {
+		return filter, nil, false
+	}
+	keep := slices.Clone(people)
+	for {
+		found, longest := -1, 0
+		for i, p := range keep {
+			for _, name := range append(answerCandidateAliases(p), normalize(p.Name)) {
+				if name == "" || !strings.HasPrefix(rest, name+" ") {
+					continue
+				}
+				if len(name) > longest {
+					found, longest = i, len(name)
+				} else if len(name) == longest && found != i {
+					found = -1
+				}
+			}
+		}
+		if found < 0 {
+			return filter, nil, false
+		}
+		rest = rest[longest+1:]
+		if answerHas(before+" "+rest, append(answerCandidateAliases(keep[found]), normalize(keep[found].Name))...) {
+			return filter, nil, false
+		}
+		filter.excluded = append(filter.excluded, keep[found])
+		keep = slices.Delete(keep, found, found+1)
+		if !strings.HasPrefix(rest, "ni ") {
+			break
+		}
+		rest = strings.TrimPrefix(rest, "ni ")
+	}
+	return filter, keep, len(keep) > 0 && !strings.HasPrefix(rest, "ou ") && !strings.HasPrefix(rest, "et ")
+}
+
+func (filter pollLineup) matches(c *snapshot, row record, people []candidate) bool {
+	if filter.track && !answerHas(normalize(c.bySource[row.str("noticeSource")].Title+" "+c.bySource[row.str("resultSource")].Title), "presitrack") {
+		return false
+	}
+	if filter.expanded && !answerHas(normalize(row.str("scenario")), "offre elargie", "liste elargie", "scenario elargi") {
+		return false
+	}
+	if filter.size == 0 && len(filter.excluded) == 0 {
+		return true
+	}
+	var results []struct{ ID string }
+	if json.Unmarshal(row["results"], &results) != nil || filter.size > 0 && filter.size != len(results) {
+		return false
+	}
+	for _, candidate := range filter.excluded {
+		for _, result := range results {
+			if result.ID == candidate.ID {
+				return false
+			}
+		}
+	}
+	return retrievalPollScenarioIncludes(row, people)
 }

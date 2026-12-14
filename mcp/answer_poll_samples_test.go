@@ -384,3 +384,49 @@ func TestPublishedPollNoticeLabelKeepsFieldworkScope(t *testing.T) {
 		})
 	}
 }
+
+func TestPollLineupFiltersScoreAndExclusions(t *testing.T) {
+	people := []candidate{
+		{ID: "alba", Name: "Alice Alba"}, {ID: "brun", Name: "Benoît Brun"}, {ID: "colin", Name: "Claire Colin"},
+	}
+	filter, keep, ok := requestedPollLineup("Dans la liste élargie à gauche, hypothèse à trois candidats sans Alice Alba ni Brun, quel score pour Claire Colin ?", people)
+	if !ok || !filter.expanded || filter.size != 3 || len(filter.excluded) != 2 || len(keep) != 1 || keep[0].ID != "colin" || people[0].ID != "alba" {
+		t.Fatalf("filtre incohérent : %+v, %+v", filter, keep)
+	}
+	for i, tc := range []struct {
+		ids  string
+		want bool
+	}{
+		{`[{"id":"colin"},{"id":"dupont"},{"id":"roy"}]`, true},
+		{`[{"id":"colin"},{"id":"brun"},{"id":"roy"}]`, false},
+		{`[{"id":"colin"},{"id":"roy"}]`, false},
+		{`[{"id":"petit"},{"id":"dupont"},{"id":"roy"}]`, false},
+		{`[]`, false},
+	} {
+		row := record{"results": json.RawMessage(tc.ids), "scenario": json.RawMessage(`"Offre élargie"`)}
+		if filter.matches(&snapshot{}, row, keep) != tc.want {
+			t.Errorf("liste %d", i)
+		}
+		delete(row, "scenario")
+		if filter.matches(&snapshot{}, row, keep) {
+			t.Errorf("liste non qualifiée %d", i)
+		}
+	}
+	for _, q := range []string{
+		"Sans Alba, quel score pour Alice Alba et Brun ?",
+		"Sans Durand, quel score pour Brun ?",
+		"Avec ou sans Alba, combien pour Brun ?",
+		"Liste de 3 candidats ou liste de 4 candidats ?",
+		"Liste à un candidat",
+	} {
+		if _, _, ok := requestedPollLineup(q, people); ok {
+			t.Errorf("filtre ambigu accepté : %s", q)
+		}
+	}
+	if _, _, ok := requestedPollLineup("Sans Martin, quel score pour Colin ?", []candidate{{ID: "a", Name: "Alice Martin"}, {ID: "b", Name: "Bertrand Martin"}, people[2]}); ok {
+		t.Error("homonyme")
+	}
+	if f, kept, ok := requestedPollLineup("Présitrack, quelle part sans intention exprimée ?", people); !ok || len(kept) != 3 || !f.track || f.matches(&snapshot{}, record{}, kept) {
+		t.Error("la non-réponse ne doit pas exclure un candidat ni élargir le sondage")
+	}
+}

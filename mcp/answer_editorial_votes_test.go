@@ -91,3 +91,38 @@ func TestPublishedEditorialVoteAnswer(t *testing.T) {
 		})
 	}
 }
+
+func TestDossierTallyRequiresOneScopedBallot(t *testing.T) {
+	var vote record
+	if err := json.Unmarshal([]byte(`{"ballotId":"vote-a","title":"Accord sur les lignes ferroviaires régionales","chamber":"parlement-europeen","date":"2025-03-07","decision":"adopte","source":{"title":"Compte rendu","url":"https://example.org/votes.pdf","locator":"Pages 8 et 9"},"tally":{"for":41,"against":12,"abstained":0}}`), &vote); err != nil {
+		t.Fatal(err)
+	}
+	c := &snapshot{editorial: &dossiers{Votes: []record{vote, vote}}}
+	check := func(topic string, want bool) {
+		out := newDocumentaryAnswer("scrutin")
+		found, err := c.dossierTally(&out, dataArgs{Institution: "parlement-europeen"}, normalize(topic), "", []voteAnswerField{{key: "abstention", label: "Abstentions"}})
+		if err != nil || found != want {
+			t.Fatalf("%s : %v %v", topic, found, err)
+		}
+		if found {
+			out.bindFactCitations()
+			fact := out.Results[0].Facts[0]
+			if fact.Value != "0" || fact.URLSource != "https://example.org/votes.pdf#page=8" {
+				t.Fatalf("preuve incorrecte %+v", fact)
+			}
+		}
+	}
+	const q = "Abstentions sur les lignes ferroviaires en mars 2025"
+	check(q, true)
+	check("Abstentions sur les lignes ferroviaires en mai 2025", false)
+	check("Abstentions sur les lignes maritimes en mars 2025", false)
+	check("Abstentions sur les lignes ferroviaires", false)
+	check("Abstentions sur l’amendement aux lignes ferroviaires en mars 2025", false)
+	other := record{}
+	for key, value := range vote {
+		other[key] = value
+	}
+	other["ballotId"] = json.RawMessage(`"vote-b"`)
+	c.editorial.Votes = append(c.editorial.Votes, other)
+	check(q, false)
+}

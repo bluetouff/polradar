@@ -67,6 +67,7 @@ type pollDateConstraint struct {
 	role pollDateRole
 }
 
+var documentaryMonth = regexp.MustCompile(`\b(` + strings.Join(answerMonths, "|") + `) ([12][0-9]{3})\b`)
 var documentaryDayMention = regexp.MustCompile(`\b(?:[0-9]{4} [0-9]{2} [0-9]{2}|[0-9]{1,2}(?:er)? (?:` + strings.Join(answerMonths, "|") + `) [0-9]{4})\b`)
 
 var (

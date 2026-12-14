@@ -60,7 +60,7 @@ func agendaAsksTime(text string) bool {
 func agendaMeetingMatches(query string, person candidate, row record) bool {
 	title := row.str("title")
 	if person.ID == "" || person.ID != row.str("candidate") ||
-		!briefMeeting(normalize(title)) || !(briefMeeting(query) || answerHas(query, "rendez vous")) {
+		!briefMeeting(normalize(title)) || !(briefMeeting(query) || answerHas(query, "rendez vous") || answerHas(query, "reunion") && answerHas(normalize(title), "reunion publique")) {
 		return false
 	}
 	// The canonical city can be absent, for example when the title already
@@ -74,7 +74,15 @@ func agendaMeetingMatches(query string, person candidate, row record) bool {
 	}
 	city = strings.TrimPrefix(city, "le ")
 	city = strings.TrimPrefix(city, "la ")
-	return city != "" && answerHas(query, "a "+city, "au "+city, "aux "+city, "a le "+city, "a la "+city, "en "+city)
+	if city == "" {
+		return false
+	}
+	if answerHas(query, "a "+city, "au "+city, "aux "+city, "a le "+city, "a la "+city, "en "+city) {
+		return true
+	}
+	// A venue can include the town in its name. Match both together.
+	venue, _, found := strings.Cut(normalize(row.str("venue")), " "+city)
+	return found && venue != "" && answerHas(query, venue+" de "+city, venue+" "+city)
 }
 
 func (edition namedAgendaEdition) timeFacts() []answerFact {
@@ -115,7 +123,7 @@ func (c *snapshot) answerNamedAgenda(question, text string) (documentaryAnswer, 
 		answerHas(text, "annonces", "annoncent", "annonce", "confirmation", "confirmees", "confirmes", "attendus", "communique")
 	if !(date || venue || participants || explicitTime) || announcementOnly || c.contract.major("agenda") != dataMajor ||
 		answerHas(text, "avant le", "apres le", "jusqu au", "entre le", "a compter du", "au plus tard le", "ou a", "ou au", "ou aux", "ou en") ||
-		!answerHas(text, "audition", "auditions", "colloque", "conference", "debat", "evenement", "forum", "meeting", "meetings", "oral", "rendez vous", "rencontre", "reunion publique", "salon") ||
+		!answerHas(text, "audition", "auditions", "colloque", "conference", "debat", "evenement", "forum", "meeting", "meetings", "oral", "rendez vous", "rencontre", "reunion", "presentation", "salon") ||
 		answerHas(text, "a eu lieu", "s est tenu", "s est tenue", "se sont tenus", "se sont tenues", "s est deroule", "s est deroulee", "ont participe", "etaient presents") {
 		return result, false, nil
 	}
@@ -142,6 +150,13 @@ func (c *snapshot) answerNamedAgenda(question, text string) (documentaryAnswer, 
 		key := agendaTitleKey(edition.Title)
 		exactTitle := strings.Contains(key, " ") && answerHas(query, key) &&
 			key != "reunion publique" && key != "meeting campagne" && key != "rencontre litteraire"
+		if !exactTitle && person.ID != "" && person.ID == row.str("candidate") && answerHas(text, "presentation") && strings.HasPrefix(key, "presentation ") {
+			city := normalize(row.str("city"))
+			if city != "" && answerHas(text, "a "+city, "au "+city) {
+				title := strings.TrimPrefix(key, "presentation ")
+				exactTitle = len(strings.Fields(title)) >= 3 && answerHas(query, title)
+			}
+		}
 		if (!exactTitle && !agendaMeetingMatches(text, person, row)) || !dayOK(edition.Date) ||
 			row.str("status") != "annonce" && row.str("status") != "tenu" {
 			continue
@@ -223,6 +238,13 @@ func (c *snapshot) answerNamedAgenda(question, text string) (documentaryAnswer, 
 }
 
 func agendaEditionDatesMatch(text, eventDate, publication string, dates []string, announcement [][]string) bool {
+	if len(dates) == 0 && len(announcement) == 0 {
+		for _, match := range documentaryMonth.FindAllStringSubmatch(text, -1) {
+			if !strings.HasPrefix(eventDate, fmt.Sprintf("%s-%02d-", match[2], slices.Index(answerMonths, match[1])+1)) {
+				return false
+			}
+		}
+	}
 	for _, match := range announcement {
 		day, _ := strconv.Atoi(match[1])
 		month := slices.Index(answerMonths, match[2]) + 1

@@ -71,7 +71,7 @@ func (c *snapshot) answerOpinion(question string) (documentaryAnswer, bool) {
 		return documentaryAnswer{}, false
 	}
 	hasOpinionCue := answerHas(text, "etude", "enquete", "sondage", "barometre", "pourcentage", "proportion", "quelle part", "quel part", "combien de personnes")
-	if !explicit && ((!hasOpinionCue && !answerHas(text, "combien")) ||
+	if !explicit && (asksPollScenario(text) || (!hasOpinionCue && !answerHas(text, "combien")) ||
 		answerHas(text, "intentions de vote", "intention de vote", "premier tour", "second tour", "deuxieme tour", "1er tour", "2e tour")) {
 		return documentaryAnswer{}, false
 	}

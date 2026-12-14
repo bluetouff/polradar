@@ -402,26 +402,13 @@ func (c *snapshot) bundleFunding(result *documentaryAnswer, clause bundleClause,
 		}
 		for _, link := range linked {
 			parent, found := targets[link.VersionID]
-			if !found || row.str("currency") != "EUR" || !documentaryNodeID.MatchString(row.str("id")) {
+			if !found {
 				continue
 			}
-			var euros json.Number
-			if json.Unmarshal(row["euros"], &euros) != nil || euros == "" {
+			item, valid := c.budgetEvidence(row, parent.Person, parent.Version)
+			if !valid {
 				continue
 			}
-			href := site + "/budget-programmes/#" + row.str("id")
-			item := newAnswerItem(row.str("id"), row.str("label"), href)
-			item.Author, item.Status, item.Person, item.Version = row.str("estimator"), row.str("origin"), parent.Person, parent.Version
-			item.Summary = answerText(row.str("assumptions"), 720)
-			item.addSource(c.answerCitation(reference{SourceID: row.str("source"), Locator: row.str("locator")}))
-			if len(item.Sources) == 0 {
-				continue
-			}
-			period := row.str("period")
-			if horizon := row.str("horizon"); horizon != "" {
-				period += " · " + horizon
-			}
-			item.Facts = append(item.Facts, answerFact{Label: row.str("kind"), Value: euros.String(), Unit: "€", Period: period, Basis: row.str("grossNet"), Condition: row.str("publicScope"), SourceID: row.str("source")})
 			total++
 			if len(result.Results) < answerLimit {
 				result.Results = append(result.Results, item)

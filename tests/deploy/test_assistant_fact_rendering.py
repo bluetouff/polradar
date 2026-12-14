@@ -110,3 +110,39 @@ class CitableFactRendering(unittest.TestCase):
         self.assertEqual(render_answer(extra_citation, [call(absence())]), extra_citation)
         positive = answer("Plafond non indiqué", [COVERAGE])
         self.assertEqual(render_answer(positive, [call(absence())]), positive)
+
+
+class PreciseAnswers(unittest.TestCase):
+    def test_recovers_a_single_pdf_page_and_never_switches_a_cited_page(self):
+        base = SOURCE.split("#")[0]
+        other = SOURCE.replace("#page=7", "#page=11")
+        self.assertEqual(render_answer(answer("×3", [base]), [facts(factor())]), answer("×3", [SOURCE]))
+        for selected, calls in [
+            (answer("×3", [other]), [facts(factor())]),
+            (answer("×3", [base]), [facts(factor(), factor(other))]),
+            (answer("×3", [base]), [facts(factor(base + "#section"))]),
+        ]:
+            self.assertEqual(render_answer(selected, calls), selected)
+
+    def test_single_duel_score_requires_two_unambiguous_names_and_proofs(self):
+        def row(name, value):
+            return {"libelle": name, "valeurCitable": value, "urlSource": SOURCE, "unite": "%"}
+
+        a = row("Camille Durand", "52 %")
+        b = row("Claude Martin", "48 %")
+        scenario = {"titre": "Second tour · Duel", "chiffres": [b, a]}
+        info = {"etat": "documente", "intention": "sondage", "resultats": [scenario]}
+        report = answer("48 %", [SOURCE])
+        report["faits"] += answer("52 %", [SOURCE])["faits"]
+        single = "Dans cette enquête, à combien est Durand contre Claude Martin ?"
+        self.assertEqual(render_answer(report, [call(info)], question=single), answer("52 %", [SOURCE]))
+        for prompt in [
+            "Quels sont les scores de Durand et Martin ?",
+            "Quel est le score de Durand contre Dupont ?",
+            "Quel est le score de Martin et quel est le score de Durand contre Martin ?",
+        ]:
+            self.assertEqual(render_answer(report, [call(info)], question=prompt), report)
+        self.assertEqual(render_answer(report, [call(info), call(info)], question=single), report)
+        self.assertEqual(render_answer(report, [call(dict(info, etat="partiel"))], question=single), report)
+        scenario["chiffres"] = [a, row("Alex Durand", "48 %")]
+        self.assertEqual(render_answer(report, [call(info)], question=single), report)

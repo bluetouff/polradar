@@ -49,7 +49,7 @@ Dans les citations d’un fait, garde la source qui l’étaye. L’URL de lectu
 
 S’il manque un fait, conserve les termes, entités, identifiants, dates et unités de la question.
 Pour polradar_answer, utilise « question », y compris en mode « recherche ». Évite « query », « q » et « text ».
-Pour polradar_search, utilise « query ». Son mode « preuves » recherche les preuves des propositions.
+Pour polradar_search, utilise « query ». En mode « preuves », demande au maximum 5 résultats par appel.
 Pour polradar_donnees, commence par la collection. Ajoute un « id » après l’avoir vu dans cette collection.
 Pour les définitions nationales APL ou SRU, appelle polradar_territoires avec « code » (par exemple « 75056 »)
 et lis « definitions », indépendamment des chiffres de la commune.
@@ -407,6 +407,74 @@ def score(case, answer, calls, revisions):
         "reussi": bool(evidence and revisions_ok and status_ok and not expected and not extra_facts
                        and not bad_citations and citations_ok == facts_ok),
     }
+
+
+# This is a review queue, never a second scoring rule. Keep signs, limits,
+# denominators, additional numbers and scales distinct, even with a valid URL.
+REVIEW_TOKENS = re.compile(
+    r"[+−<>≤≥-]|\d+(?:[.,]\d+)?|[%€$]|\b(?:euros?|millions?|milliards?|points?|"
+    r"ans?|annees?|mois|jours?|semaines?|heures?|minutes?|brut|net|minimum|maximum|"
+    r"kg|tonnes?|kwh|mwh|gwh|twh|km|km2|m2|litres?|sans|pas|jamais|"
+    r"par|moins|plus|hausse|baisse|avant|apres|contre|pour|abstentions?)\b"
+)
+
+
+def review_signature(text):
+    tokens = REVIEW_TOKENS.findall(normal(text).replace("−", "-"))
+    if not any(re.search(r"\d", token) for token in tokens):
+        return ()
+    return tuple(token.replace(",", ".") for token in tokens)
+
+
+def review_discrepancies(case, answer, result):
+    """Report only bounded categories. A possible wording variant still fails."""
+    if result["reussi"]:
+        return []
+    flags = set()
+    if not result["statut_conforme"]:
+        flags.add("statut")
+    if not result["revisions_conformes"]:
+        flags.add("edition")
+    if not result.get("piece_attendue_observee", result.get("outil_et_parametres")):
+        flags.add("piece_non_retrouvee")
+    expected = [set(map(normal, group)) for group in case["faits"]]
+    groups = case.get("sources_par_fait") or [case["sources"]] * len(expected)
+    targets = [set(map(address, links)) for links in groups]
+    used = set()
+    for fact in answer["faits"]:
+        value = normal(fact["valeur"])
+        links = set(map(address, fact["citations"]))
+        exact = [i for i, group in enumerate(expected) if i not in used and value in group]
+        candidates = exact
+        if not exact and result["statut_conforme"] and (signature := review_signature(value)):
+            candidates = [i for i, group in enumerate(expected) if i not in used
+                          and any(review_signature(v) == signature for v in group)]
+        if not candidates:
+            if not result["statut_conforme"]:
+                continue
+            if (not links or None in links or not links <= cited_by_tool(
+                    set().union(*targets), links, document_scope="appels" not in case)):
+                flags.add("citation")
+            flags.add("valeur_ou_perimetre")
+            continue
+        paired = [i for i in candidates if links and None not in links
+                  and links <= cited_by_tool(targets[i], links, document_scope="appels" not in case)]
+        if len(paired) == 1:
+            used.add(paired[0])
+            if not exact:
+                flags.add("formulation_a_relire")
+        elif len(candidates) == 1:
+            used.add(candidates[0])
+            flags.add("citation")
+            if not exact:
+                flags.add("valeur_ou_perimetre")
+        else:
+            flags.add("attribution_ambigue")
+    if len(answer["faits"]) < len(expected):
+        flags.add("fait_manquant")
+    if result["citations_sans_reference"] and result["faits_conformes"] == result["faits_attendus"]:
+        flags.add("citation")
+    return sorted(flags or {"a_relire"})
 
 
 def visible_proofs(value):
@@ -781,7 +849,7 @@ def turn(question, model, env, endpoint, site_revision, *, base_client=False, tr
             answer = read_answer(output, decision_calls=calls if decision_required else None, citation_urls=citation_urls)
         except (OSError, ValueError):
             raise TurnFailure("reponse_invalide", calls) from None
-        rendered = answer if base_client else render_answer(answer, calls)
+        rendered = answer if base_client else render_answer(answer, calls, question=question)
         if trace is not None:
             trace.update(parcours="modele_seul" if base_client else "modele_avec_preappel" if initial_calls else "modele_guide",
                          brute=json.loads(output.read_bytes()), rendue=rendered)
@@ -799,6 +867,8 @@ def evaluate(case, model, env, endpoint, revisions, *, diagnostics=False, base_c
                for call in calls if (envelope := call["envelope"])):
             raise TurnFailure("edition_changee", calls)
         result = score(case, answer, calls, revisions)
+        if diagnostics:
+            result["ecarts"] = review_discrepancies(case, answer, result)
         result.update(
             appels_mcp=len(calls), outils=sorted({call["tool"] for call in calls}),
             octets_resultats_mcp=sum(call["result_bytes"] for call in calls),
@@ -862,6 +932,7 @@ def summarize(results):
         "tours_exploitables": len(exploitable), "tours_indisponibles": len(results) - len(exploitable),
         "motifs_execution": dict(sorted(Counter(row["motif_execution"] for row in results if "execution" in row).items())),
         "parcours_client": dict(sorted(Counter(row["parcours"] for row in exploitable if "parcours" in row).items())),
+        "ecarts_a_relire": dict(sorted(Counter(flag for row in exploitable for flag in row.get("ecarts", [])).items())),
         "restitutions_modifiees": sum(row.get("restitution_modifiee", False) for row in exploitable),
         **totals,
         "precision_citations": (citations - totals["citations_sans_reference"]) / citations if citations else None,

@@ -17,6 +17,7 @@ const ballotNumberPrefix = `(?:n |n[oºᵒ]s? |numeros? )?`
 var answerBallotNumber = regexp.MustCompile(`\bscrutins? (?:publics? )?` + ballotNumberPrefix + ballotNumber +
 	`(?: (et|ou|puis) (?:(?:au|aux|le|du) )?(?:scrutin (?:public )?)?` + ballotNumberPrefix + ballotNumber + `)?`)
 var editorialBallotID = regexp.MustCompile(`^an(15|16|17)-` + ballotNumber + `$`)
+var senateMention = regexp.MustCompile(`\bsenat(?:eurs)?\b`)
 var answerVoteDayMonth = regexp.MustCompile(`\b(?:du|le) ([0-9]{1,2})(?:er)? (janvier|fevrier|mars|avril|mai|juin|juillet|aout|septembre|octobre|novembre|decembre)\b`)
 var answerVoteLegislature = regexp.MustCompile(`\b([1-9][0-9]?)\s*(?:e|eme)? legislature\b`)
 var answerSenateBudgetArticle = regexp.MustCompile(`\b(?:sur|de) l article ([1-9][0-9]{0,2}(?: bis| ter| quater)?) (?:du|de la) (?:budget rectificatif|(?:projet de )?loi de financement rectificative) de la securite sociale\b`)
@@ -80,9 +81,9 @@ func (c *snapshot) answerScrutinies(result *documentaryAnswer, question, topic s
 	case answerHas(topic, "assemblee nationale", "assemblee"):
 		a.Institution = "assemblee"
 		topic = strings.ReplaceAll(topic, "assemblee nationale", " ")
-	case answerHas(topic, "senat"):
+	case answerHas(topic, "senat", "senateurs"):
 		a.Institution = "senat"
-		topic = strings.ReplaceAll(topic, "senat", " ")
+		topic = senateMention.ReplaceAllString(topic, " ")
 	case euroID.MatchString(ballot):
 		a.Institution = "parlement-europeen"
 	}
@@ -212,6 +213,11 @@ func (c *snapshot) answerScrutinies(result *documentaryAnswer, question, topic s
 		}
 		return nil
 	}
+	if len(editorialMatches) == 0 && editorialTally && !datedCensure && !wantsDecision && amendment == "" && len(dates) <= 1 {
+		if found, err := c.dossierTally(result, a, topic, dayMonth, totals); found || err != nil {
+			return err
+		}
+	}
 	if len(editorialMatches) == 0 && actCoverage(index, a) == "periode-hors-registre" {
 		result.Coverage.URL = parliamentaryArchivePage
 		result.Links = []answerLink{{"Index des périodes couvertes par le registre", parliamentaryArchiveIndex}}
@@ -229,7 +235,15 @@ func (c *snapshot) answerScrutinies(result *documentaryAnswer, question, topic s
 	if articleTitle != "" || ballot != "" && num == "" {
 		terms = nil
 	}
-	datedTotals := num == "" && ballot == "" && (len(dates) == 1 || dayMonth != "") &&
+	// Keep a month as a time constraint rather than requiring its name in the ballot title.
+	voteMonth := ""
+	if editorialTally && len(editorialMatches) == 0 && a.Institution == "assemblee" && len(dates) == 0 && dayMonth == "" && len(totals) > 0 {
+		if months := documentaryMonth.FindAllStringSubmatch(topic, 2); len(months) == 1 {
+			voteMonth = fmt.Sprintf("%s-%02d", months[0][2], slices.Index(answerMonths, months[0][1])+1)
+			topic = strings.Replace(topic, months[0][0], " ", 1)
+		}
+	}
+	datedTotals := num == "" && ballot == "" && (len(dates) == 1 || dayMonth != "" || voteMonth != "") &&
 		(len(totals) > 0 || wantsDecision || datedCensure) && (a.Institution == "" || a.Institution == "assemblee")
 	var subject []string
 	var wholeBill bool
@@ -259,7 +273,7 @@ func (c *snapshot) answerScrutinies(result *documentaryAnswer, question, topic s
 	var firstMatches, secondMatches int
 	for i := range rows {
 		r := &rows[i]
-		if ballot != "" && r.ID != ballot || dayMonth != "" && !strings.HasSuffix(r.Date, dayMonth) {
+		if ballot != "" && r.ID != ballot || dayMonth != "" && !strings.HasSuffix(r.Date, dayMonth) || voteMonth != "" && !strings.HasPrefix(r.Date, voteMonth+"-") {
 			continue
 		}
 		var number string
@@ -280,6 +294,12 @@ func (c *snapshot) answerScrutinies(result *documentaryAnswer, question, topic s
 			continue
 		}
 		if datedCensure && !isCensureMotion(r) {
+			continue
+		}
+		if (datedTotals || datedNominal) && !amendmentSubjectMatches(topic, r.text) {
+			continue
+		}
+		if datedTotals && answerHas(topic, "article unique") && !answerHas(topic, "motion", "amendement") && !strings.HasPrefix(r.text, "l article unique ") {
 			continue
 		}
 		if (datedTotals || datedNominal) && !matchesDatedVote(r, subject, wholeBill) {
@@ -464,8 +484,8 @@ var voteAnswerFields = []voteAnswerField{
 	{"votants", "Nombre de votants", []string{"nombre de votants", "combien de votants", "combien y a t il eu de votants"}},
 	{"exprimes", "Suffrages exprimés", []string{"suffrages exprimes", "suffrages ont ete exprimes"}},
 	{"majorite", "Majorité absolue", []string{"majorite absolue", "seuil requis", "seuil d adoption", "seuil pour adopter", "voix requises"}},
-	{"pour", "Voix pour", []string{"voix pour", "votes pour", "voix favorables", "ont vote pour", "voix se sont portees pour"}},
-	{"contre", "Voix contre", []string{"voix contre", "votes contre", "voix pour et contre", "votes pour et contre", "voix defavorables", "ont vote contre"}},
+	{"pour", "Voix pour", []string{"voix pour", "votes pour", "voix favorables", "suffrages favorables", "etaient favorables", "voix ont approuve", "deputes ont soutenu", "ont vote pour", "voix se sont portees pour"}},
+	{"contre", "Voix contre", []string{"voix contre", "votes contre", "combien d oppositions", "voix pour et contre", "votes pour et contre", "voix defavorables", "suffrages defavorables", "se sont prononces contre", "ont vote contre"}},
 	{"abstention", "Abstentions", []string{"abstentions", "se sont abstenus", "se sont abstenues"}},
 }
 
@@ -699,7 +719,7 @@ func (c *snapshot) answerPollsWhere(result *documentaryAnswer, question, topic s
 	round := ""
 	if answerHas(topic, "premier tour") {
 		round = "premier"
-	} else if answerHas(topic, "second tour", "deuxieme tour") {
+	} else if answerHas(topic, "second tour", "deuxieme tour", "duel") || len(people) == 2 && answerHas(topic, "face a") {
 		round = "second"
 	}
 	scenarioNumber, validScenario := requestedPollScenarioNumber(topic)
@@ -707,6 +727,17 @@ func (c *snapshot) answerPollsWhere(result *documentaryAnswer, question, topic s
 		result.describe("ambigu", "scenario_a_preciser", "Indiquez un seul numéro de scénario.")
 		return nil
 	}
+	lineup := pollLineup{track: answerHas(topic, "presitrack")}
+	if f == nil && exact == "" && !terrainDates && round == "premier" {
+		var valid bool
+		lineup, people, valid = requestedPollLineup(question, people)
+		if !valid {
+			result.describe("ambigu", "scenario_a_preciser", "Précisez la liste des candidatures testées et celles dont vous cherchez le score.")
+			return nil
+		}
+	}
+	joint := f == nil && exact == "" && !terrainDates && jointPollScenario(topic, people)
+	noChoice := answerHas(topic, "sans intention exprimee", "sans intention de vote", "sans choix", "aucun choix", "ne se prononcent pas")
 	selected := []record{}
 	totalSample, registeredSample := pollSampleFields(topic)
 	allRegistered := asksWhetherAllRegistered(topic)
@@ -778,6 +809,9 @@ func (c *snapshot) answerPollsWhere(result *documentaryAnswer, question, topic s
 		if publication != "" && r.str("published") != publication || !fieldwork.matches(r) || period != "" && !pollPeriodMatches(r, period, periodIsFieldwork) ||
 			slices.ContainsFunc(dates, func(date pollDateConstraint) bool { return !date.matches(r) }) {
 			outOfPeriod = true
+			continue
+		}
+		if !lineup.matches(c, r, people) || joint && !retrievalPollScenarioIncludes(r, people) {
 			continue
 		}
 		selected = append(selected, r)
@@ -872,7 +906,15 @@ func (c *snapshot) answerPollsWhere(result *documentaryAnswer, question, topic s
 		} else if json.Unmarshal(r["noticePage"], &n) == nil && n > 0 {
 			fragment, passage = "page="+strconv.Itoa(n), "Page "+strconv.Itoa(n)+" de la notice"
 		}
-		item.addSource(c.pollNoticeCitation(r, reference{SourceID: id, Locator: passage, Fragment: fragment}))
+		notice := c.pollNoticeCitation(r, reference{SourceID: id, Locator: passage, Fragment: fragment})
+		item.addSource(notice)
+		resultSource := c.pollResultSource(r, notice)
+		if !surveyOnly {
+			item.addSource(resultSource)
+			if !slices.Contains(item.Sources, resultSource) {
+				resultSource = answerSource{}
+			}
+		}
 		period := pollPeriod(r)
 		var sample json.Number
 		hasUsefulSample := !surveyOnly && json.Unmarshal(r["usefulSample"], &sample) == nil && sample != ""
@@ -902,8 +944,12 @@ func (c *snapshot) answerPollsWhere(result *documentaryAnswer, question, topic s
 			}
 			sampleMissing = sampleMissing || missing
 		}
+		sampleSource := surveySource
+		if r.str("noticeRole") == "methodologie" {
+			sampleSource = resultSource.ID
+		}
 		if hasUsefulSample {
-			if !c.appendPollFact(&item, r, "usefulSample", surveySource, answerFact{
+			if !c.appendPollFact(&item, r, "usefulSample", sampleSource, answerFact{
 				Label: "Effectif utile de ce scénario", Value: sample.String(), Unit: "personnes", Period: period,
 			}) {
 				sampleMissing = sampleMissing || usefulRequested
@@ -911,7 +957,26 @@ func (c *snapshot) answerPollsWhere(result *documentaryAnswer, question, topic s
 		} else if usefulRequested {
 			sampleMissing = true
 		}
-		if len(item.Sources) > 0 {
+		if noChoice && !surveyOnly {
+			var share *json.Number
+			if json.Unmarshal(r["noIntention"], &share) == nil && share != nil &&
+				resultSource.ID != "" && resultSource.URL != "" && resultSource.Passage != "" && len(item.Facts) < answerFactLimit {
+				item.Facts = append(item.Facts, answerFact{Label: "Sans intention de vote exprimée", Value: share.String(), Unit: "%", Period: period, Basis: r.str("noIntentionNote"), SourceID: resultSource.ID, URLSource: resultSource.URL})
+			} else {
+				surveyMissing = true
+			}
+		}
+		if resultSource.ID != "" && resultSource.URL != "" {
+			id = resultSource.ID
+			// The published scores and the base can be on different pages, even
+			// in different documents. Honour explicit requests for the notice.
+			if len(people) > 0 && answerHas(topic, "score", "scores", "rapport") && !answerHas(topic, "notice", "notices") && page == "" && r.str("resultSource") != "" {
+				if report := c.pollReportPage(r); report.URL != "" && report.Document != "" {
+					if key := item.retainPollCitation(report); key != "" {
+						id = key
+					}
+				}
+			}
 			var shares []struct {
 				ID         string
 				Percentage *json.Number
@@ -944,6 +1009,8 @@ func (c *snapshot) answerPollsWhere(result *documentaryAnswer, question, topic s
 				}
 			}
 			namedResultMissing = namedResultMissing || len(people) > found
+		} else if len(people) > 0 {
+			namedResultMissing = true
 		}
 		missing := c.addPollSurveyFacts(&item, r, survey, surveySource)
 		if survey.firstPublication && !c.addPollFirstPublication(&item, r) {
@@ -1034,6 +1101,17 @@ func (c *snapshot) answerEconomy(result *documentaryAnswer, question, topic stri
 		return err
 	}
 	period, validPeriod := economicObservationPeriod(question)
+	if quarterPair.MatchString(topic) {
+		subject, to, ok := consecutiveQuarterChange(topic)
+		if !ok || !validPeriod || period != to[:4] {
+			result.describe("ambigu", "periode_a_preciser", "Indiquez deux trimestres consécutifs de la même année pour lire la variation publiée.")
+			return nil
+		}
+		period, topic = to, subject
+		rows = slices.DeleteFunc(slices.Clone(rows), func(row record) bool {
+			return row.str("frequency") != "Q" || row.str("unit") != "%" || !seriesMatchesRequestedScope(topic, row)
+		})
+	}
 	if !validPeriod {
 		result.describe("ambigu", "periode_a_preciser", "Indiquez une seule période valide pour l’observation cherchée.")
 		return nil
@@ -1066,6 +1144,11 @@ func (c *snapshot) answerEconomy(result *documentaryAnswer, question, topic stri
 	}
 	if len(selected) != 1 && answerHas(normalize(question), "eurostat") {
 		selected = scopedEconomicSeries(rows, normalize(question))
+	}
+	if len(selected) != 1 && !unitRequested && !frequencyRequested && answerHas(topic, "eurostat", "ipch") {
+		if resolved := definedObservationSeries(rows, topic, period); len(resolved) == 1 {
+			selected = resolved
+		}
 	}
 	if len(selected) != 1 {
 		result.describe("ambigu", "serie_a_preciser", "Précisez la série, l’unité et la période. Les indicateurs distinguent la France, les unités et les fréquences publiées.")

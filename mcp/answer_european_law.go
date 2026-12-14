@@ -189,6 +189,10 @@ func (c *snapshot) answerEuropeanLaw(result *documentaryAnswer, question, topic 
 	if len(item.Sources) != 1 {
 		return invalidCorpus
 	}
+	// One article may cover several paragraphs. Preserve the full locator.
+	if len(item.Facts) == 0 && len(match.sections) > 1 && asksLawReference(topic) && article == "" && paragraph == "" {
+		item.Facts = append(item.Facts, answerFact{Label: "Référence citée", Value: match.ref.Label, SourceID: match.ref.SourceID, URLSource: item.Sources[0].URL})
+	}
 	if len(item.Facts) == 0 && len(match.sections) == 1 {
 		loc := match.sections[0]
 		source := item.Sources[0]

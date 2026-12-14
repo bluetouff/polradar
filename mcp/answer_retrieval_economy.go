@@ -156,3 +156,68 @@ func seriesMatchesRequestedScope(topic string, row record) bool {
 	}
 	return true
 }
+
+// Observation questions often name a population or a component from the
+// definition instead of using the series title. Require the whole subject,
+// the published frequency and a unique series. Never infer a missing period.
+var seriesFraming = wordSet("eurostat serie france francais francaise francaises etait taux proportion indique donne garde signe ils elles apres parmi evolue varie valeur composante confondus")
+var seriesPhrases = strings.NewReplacer(
+	"d apres ", "selon ", "glissement annuel", "sur douze mois", "en un an", "sur douze mois",
+	"aliments ", "produits alimentaires ", "ensemble des actifs", "population active",
+	"par rapport au trimestre precedent", "variation trimestrielle", "a deux decimales", "",
+)
+
+func definedObservationSeries(rows []record, topic, period string) []record {
+	if len(period) != 7 || outsideFrenchScope(topic) || answerHas(topic, "sauf", "hors", "sans", "avant", "apres le", "depuis", "jusqu en") {
+		return nil
+	}
+	frequency := "M"
+	if period[5] == 'Q' {
+		frequency = "Q"
+	}
+	topic = answerNamedQuarter.ReplaceAllString(topic, " ")
+	terms := answerTerms(seriesPhrases.Replace(topic + " "))
+	var matches []record
+	for _, row := range rows {
+		if row.str("frequency") != frequency || !seriesMatchesRequestedScope(topic, row) {
+			continue
+		}
+		title := indexedTerms(row.str("title"))
+		definition := indexedTerms(seriesPhrases.Replace(normalize(row.str("title")+" "+row.str("description")) + " "))
+		anchored := false
+		for _, word := range terms {
+			if seriesFraming[word] {
+				continue
+			}
+			if !programmePassageTerm(definition, word) {
+				anchored = false
+				break
+			}
+			if (title[word] && !answerHas("part ans prix tarif", word)) || (word == "alimentaires" && title["alimentation"]) {
+				anchored = true
+			}
+		}
+		if anchored {
+			matches = append(matches, row)
+		}
+	}
+	return matches
+}
+
+// A change between consecutive quarters is already published by some series.
+// Never derive a rate from levels or substitute an annual growth rate.
+var quarterPair = regexp.MustCompile(`\bentre les (premier|1er|deuxieme|second|2e|2eme|troisieme|3e|3eme) et (deuxieme|second|2e|2eme|troisieme|3e|3eme|quatrieme|4e|4eme) trimestres (?:de )?([12][0-9]{3})\b`)
+
+func consecutiveQuarterChange(text string) (string, string, bool) {
+	m := quarterPair.FindStringSubmatch(text)
+	if m == nil || !answerHas(text, "taux de variation", "evolution", "evolue", "variation", "varie") ||
+		answerHas(text, "sur un an", "annuel", "cumule", "cumul", "en points", "depuis", "moyenne") || len(answerYear.FindAllString(text, 2)) != 1 {
+		return "", "", false
+	}
+	from := economyPeriod(m[1] + " trimestre " + m[3])
+	to := economyPeriod(m[2] + " trimestre " + m[3])
+	if len(from) != 7 || len(to) != 7 || from[6]+1 != to[6] {
+		return "", "", false
+	}
+	return strings.Replace(text, m[0], "en variation trimestrielle", 1), to, true
+}

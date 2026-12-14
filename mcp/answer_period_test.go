@@ -143,3 +143,30 @@ func TestDatedLawDoesNotPresentCurrentRules(t *testing.T) {
 		t.Fatalf("historical legal validity must be explicit, got %+v", answer)
 	}
 }
+
+func TestConsecutiveQuarterChangeUsesPublishedSeries(t *testing.T) {
+	for _, tc := range []struct{ q, period string }{
+		{"Variation entre les premier et deuxième trimestres 2025", "2025-Q2"},
+		{"Comment a évolué la production entre les 3e et 4e trimestres de 2024 ?", "2024-Q4"},
+		{"Variation entre les premier et troisième trimestres 2025", ""},
+		{"Variation entre les deuxième et deuxième trimestres 2025", ""},
+		{"Variation sur un an entre les premier et deuxième trimestres 2025", ""},
+		{"Évolution entre les premier et deuxième trimestres 2025 et 2026", ""},
+		{"Niveaux entre les premier et deuxième trimestres 2025", ""},
+	} {
+		topic, period, ok := consecutiveQuarterChange(normalize(tc.q))
+		if period != tc.period || ok != (period != "") {
+			t.Errorf("%s : %s", tc.q, period)
+		}
+		if ok {
+			row := record{"description": json.RawMessage(`"Variation sur un an"`)}
+			if seriesMatchesRequestedScope(topic, row) {
+				t.Error("glissement annuel retenu")
+			}
+			row["description"] = json.RawMessage(`"Variation par rapport au trimestre précédent"`)
+			if !seriesMatchesRequestedScope(topic, row) {
+				t.Error("variation trimestrielle écartée")
+			}
+		}
+	}
+}

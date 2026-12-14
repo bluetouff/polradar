@@ -118,9 +118,9 @@ func (c *snapshot) addMeasureEvidence(item *answerItem, m measure) {
 				break
 			}
 			var value struct {
-				Label, Unit, Period, Basis, Condition string
-				SourceID                              string `json:"sourceId"`
-				Value                                 json.Number
+				Key, Label, Unit, Period, Basis, Condition string
+				SourceID                                   string `json:"sourceId"`
+				Value                                      json.Number
 			}
 			if json.Unmarshal(raw, &value) != nil || value.Value == "" || value.Label == "" {
 				continue
@@ -138,6 +138,20 @@ func (c *snapshot) addMeasureEvidence(item *answerItem, m measure) {
 			at := slices.IndexFunc(sources, func(s answerSource) bool { return s.ID == value.SourceID })
 			if at < 0 {
 				continue
+			}
+			if binding, ok := metricPages[m.ID]; ok && binding.Source == fact.SourceID {
+				resolved := false
+				for _, src := range sources {
+					if support, found := binding.match(m.Revision, value.Key, src); found {
+						fact.URLSource, fact.SourcePassage = support.URL, support.Passage
+						retain(fact, support)
+						resolved = true
+						break
+					}
+				}
+				if resolved {
+					continue
+				}
 			}
 			fact.URLSource = answerFactURL(fact, sources)
 			if fact.URLSource == "" {

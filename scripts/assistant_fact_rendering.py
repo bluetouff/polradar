@@ -141,7 +141,7 @@ def _render_fact(fact, proofs):
         ):
             continue
         if _fold(value) == _fold(proof_value):
-            if all(original):
+            if all(original) and (source in citations or not re.fullmatch(r"page=[1-9][0-9]{0,3}", urlsplit(source).fragment)):
                 return fact
             candidates.add((proof_value, source))
         elif _value_with_qualifier(value, proof_value, condition):
@@ -165,7 +165,40 @@ def _render_absence(fact, proofs):
     return fact
 
 
-def render_answer(answer, calls):
+def _requested_duel_score(question, answers, facts):
+    """Keep only an explicitly requested score when both sides were returned."""
+    if len(answers) != 1 or len(facts) != 2 or answers[0].get("intention") != "sondage" or answers[0].get("etat") != "documente":
+        return facts
+    rows = answers[0].get("resultats") or []
+    if len(rows) != 1 or not rows[0].get("titre", "").startswith("Second tour"):
+        return facts
+    part = _fold(question).rstrip(" ?.")
+    match = re.search(r"\b(?:à combien est|combien obtient|quel est le score de) ([\w ’'-]+?) (?:contre|face à) ([\w ’'-]+)$", part)
+    if not match or re.search(r"\b(?:les deux|respectivement|scores|écart|duel entre|et (?:à combien|combien|quel|quelle|quels|quelles))\b", part):
+        return facts
+    def names(label):
+        full = _fold(label)
+        return {full, full.partition(" ")[2]} - {""}
+
+    scores = [p for p in rows[0].get("chiffres") or []
+              if p.get("unite") == "%" and not p.get("etatPreuve") and _is_https(p.get("urlSource"))]
+    if len(scores) != 2:
+        return facts
+    selected = [s for s in scores if match[1] in names(s.get("libelle", ""))]
+    opponent = [s for s in scores if match[2] in names(s.get("libelle", ""))]
+    if len(selected) != 1 or len(opponent) != 1 or selected == opponent:
+        return facts
+    # Both submitted values and their sources must be present in the same row.
+    aligned = []
+    for score in (selected[0], opponent[0]):
+        exact = [f for f in facts if f["valeur"] == score.get("valeurCitable") and f["citations"] == [score["urlSource"]]]
+        if len(exact) != 1:
+            return facts
+        aligned.append(exact[0])
+    return aligned[:1] if aligned[0] != aligned[1] else facts
+
+
+def render_answer(answer, calls, *, question=""):
     """Keep the selected facts and render their uniquely attested value or source."""
     answers = list(_answers(calls))
     status = answer["statut"]
@@ -177,4 +210,6 @@ def render_answer(answer, calls):
     for fact in answer["faits"]:
         rendered = render(fact, proofs)
         facts.append({"valeur": rendered["valeur"], "citations": list(rendered["citations"])})
+    if status == "documente" and question:
+        facts = _requested_duel_score(question, answers, facts)
     return {"statut": status, "faits": facts}

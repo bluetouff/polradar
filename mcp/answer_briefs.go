@@ -17,6 +17,7 @@ func briefMeeting(text string) bool {
 
 func asksBrief(text string) bool {
 	return answerHas(text, "breve", "breves") ||
+		answerHas(text, "presentation", "reunion") && (agendaAsksTime(text) || answerHas(text, "quel lieu", "ou aura lieu")) ||
 		(briefMeeting(text) || answerHas(text, "rendez vous")) &&
 			(answerHas(text, "date", "quand", "quel jour") || agendaAsksTime(text))
 }

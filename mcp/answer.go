@@ -214,6 +214,14 @@ func validateAnswerArgs(a answerArgs) error {
 	return a.Constraints.validate()
 }
 
+var smallOrdinals = map[string]int{
+	"premier": 1, "premiere": 1, "second": 2, "seconde": 2, "deuxieme": 2,
+	"troisieme": 3, "quatrieme": 4, "cinquieme": 5, "sixieme": 6,
+	"septieme": 7, "huitieme": 8, "neuvieme": 9, "dixieme": 10,
+}
+
+var smallCardinals = strings.Fields("zero un deux trois quatre cinq six sept huit neuf dix onze douze treize quatorze quinze seize")
+
 func answerHas(text string, phrases ...string) bool {
 	for _, phrase := range phrases {
 		if phrase != "" && strings.Contains(" "+text+" ", " "+phrase+" ") {
@@ -354,7 +362,7 @@ func asksSavingsHorizon(text string) bool {
 }
 
 func answerIntent(text string, people []candidate, ballot string) string {
-	poll := answerHas(text, "sondage", "sondages", "scenarios", "terrain", "opinionway", "ifop", "ipsos") || asksPollMetadata(text) || asksPublishedPresidentialSurveys(text)
+	poll := asksPollScenario(text) || answerHas(text, "sondage", "sondages", "scenarios", "terrain", "opinionway", "ifop", "ipsos") || asksPollMetadata(text) || asksPublishedPresidentialSurveys(text)
 	switch {
 	case answerHas(text, "qui va gagner", "qui gagnera", "qui sera elu", "prevoir le vainqueur", "predire le vainqueur"):
 		return "inconnue"
@@ -406,7 +414,7 @@ func answerIntent(text string, people []candidate, ballot string) string {
 		return "scrutin"
 	case answerHas(text, "commune", "territoire", "code insee", "sru", "mon territoire") || len(people) == 0 && asksAPLUnit(text):
 		return "territoire"
-	case answerHas(text, "indicateur", "indicateurs", "eurostat", "inflation", "taux de chomage", "dette publique", "croissance", "taux d emploi"):
+	case answerHas(text, "indicateur", "indicateurs", "eurostat", "ipch", "inflation", "taux de chomage", "dette publique", "croissance", "taux d emploi"):
 		return "economie"
 	default:
 		return "proposition"
@@ -481,13 +489,18 @@ func (c *snapshot) answerQuestionContext(ctx context.Context, a answerArgs, offs
 		}
 		return c.finalizeScopedAnswer(result, a.Format)
 	}
+	text := normalize(a.Question)
+	people, homonyms, topic := c.answerCandidateMatches(text)
 	if a.Constraints == nil {
+		if len(people) == 1 && len(homonyms) == 0 {
+			if gap, ok := c.explicitFieldGap(a.Question, topic, people[0]); ok {
+				return c.finalizeScopedAnswer(gap, a.Format)
+			}
+		}
 		if result, handled := c.answerOpinion(a.Question); handled {
 			return finalizeAnswer(result, a.Format)
 		}
 	}
-	text := normalize(a.Question)
-	people, homonyms, topic := c.answerCandidateMatches(text)
 	if len(homonyms) > 0 {
 		result := newDocumentaryAnswer("candidature")
 		result.describe("ambigu", "candidature_a_preciser", "Plusieurs candidatures portent ce nom. Précisez le prénom pour consulter le bon dossier.")
@@ -575,6 +588,12 @@ func (c *snapshot) answerQuestionContext(ctx context.Context, a answerArgs, offs
 			}
 			topic = c.editionStatus(topic)
 		} else if len(people) == 0 {
+			if answer, ok, err := c.specificLawRule(a.Question, topic); ok || err != nil {
+				if err != nil {
+					return nil, false, err
+				}
+				return c.finalizeScopedAnswer(answer, a.Format)
+			}
 			if answer, ok, err := c.answerWalletLaw(a.Question, topic); ok || err != nil {
 				if err != nil {
 					return nil, false, err
@@ -734,6 +753,14 @@ func (c *snapshot) answerQuestionContext(ctx context.Context, a answerArgs, offs
 	if err != nil {
 		return nil, false, err
 	}
+	if a.Constraints == nil && len(result.Results) == 0 && result.Absence == nil && !result.specificScope && (result.Reason == "question_comparative_a_preciser" || result.Intent == "proposition" && result.Reason == "aucune_correspondance") {
+		c.recoverMetricComparison(&result, a.Question, topic, people)
+	}
+	if a.Constraints == nil && (result.Intent == "financement" || result.Intent == "proposition") && len(result.Results) == 0 && result.Absence == nil && !result.specificScope {
+		if err := c.recoverBudgetEvidence(&result, a.Question, topic, people); err != nil {
+			return nil, false, err
+		}
+	}
 	c.answerOfficialVerification(&result, a.Question, intentText, people)
 	if result.Intent == "proposition" && result.State == "sans-resultat" {
 		if len(people) == 1 {
@@ -747,6 +774,7 @@ func (c *snapshot) answerQuestionContext(ctx context.Context, a answerArgs, offs
 		return nil, false, err
 	}
 	if result.Intent == "proposition" {
+		c.recoverMetricEvidence(&result, a.Question, topic, people)
 		for i := range result.Results {
 			item := &result.Results[i]
 			if n, ok := c.byID[item.ID]; ok && item.Passage == nil && item.Version != "" {

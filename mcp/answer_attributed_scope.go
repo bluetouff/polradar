@@ -8,6 +8,8 @@ import (
 
 var (
 	attributedIndependence = regexp.MustCompile(`(?i)^(?:renforcer|garantir|assurer|préserver) l[’']indépendance (?:du |de l[’']|de la |des )([\p{L}]+(?: [\p{L}]+){0,5}) (vis-à-vis (?:du |de l[’']|de la |des )[\p{L}]+(?: [\p{L}]+){0,5}?)(?: et .+)?$`)
+	singlePageLocator      = regexp.MustCompile(`(?i)(?:^|, )(?:p\.|page) ([1-9][0-9]{0,3})(?:\.?$|, (?:tableau|rubrique|section|chapitre|partie|ligne|colonne)\b)`)
+	pageMention            = regexp.MustCompile(`(?i)\b(?:pp?\.|pages?) [0-9]`)
 	attributedPage         = regexp.MustCompile(`^page=[1-9][0-9]*$`)
 )
 
@@ -34,6 +36,7 @@ func (c *snapshot) finalizeScopedAnswer(result documentaryAnswer, format string)
 		}
 		m := c.versionMeasure(c.Measures[n], version)
 		c.projectInstitutionalScope(item, m)
+		projectMeasurePage(item)
 	}
 	return finalizeAnswer(result, format)
 }
@@ -168,4 +171,33 @@ var institutionalCounterpart = regexp.MustCompile(`\b(?:vis a vis|a l egard|par 
 func institutionalScopeFits(topic string, fact answerFact) bool {
 	counterpart := institutionalCounterpart.FindStringSubmatch(topic)
 	return len(counterpart) == 0 || answerHas(normalize(fact.Condition), counterpart[1])
+}
+
+// A locator may contain a single PDF page without a URI fragment. Only
+// project it after ranking and disambiguation, never over an existing anchor.
+func projectMeasurePage(item *answerItem) {
+	if len(item.Facts) == 0 {
+		return
+	}
+	for i, s := range item.Sources {
+		if !strings.HasSuffix(strings.ToLower(s.URL), ".pdf") || strings.ContainsAny(s.URL, "?#") {
+			continue
+		}
+		match := singlePageLocator.FindStringSubmatch(s.Passage)
+		if match == nil || len(pageMention.FindAllString(s.Passage, 2)) != 1 {
+			continue
+		}
+		if slices.ContainsFunc(item.Sources, func(other answerSource) bool { return s.ID == other.ID && !sameAnswerSource(s, other) }) {
+			continue
+		}
+		url := s.URL + "#page=" + match[1]
+		item.Sources = slices.Clone(item.Sources)
+		item.Sources[i].URL = url
+		item.Facts = slices.Clone(item.Facts)
+		for j, f := range item.Facts {
+			if matchesFactSource(f, s) {
+				item.Facts[j].URLSource = url
+			}
+		}
+	}
 }

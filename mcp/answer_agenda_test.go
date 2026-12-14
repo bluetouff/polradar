@@ -151,3 +151,21 @@ func TestPublishedCampaignMeetingTime(t *testing.T) {
 		})
 	}
 }
+
+func TestAgendaVenueRequiresTownAndMonth(t *testing.T) {
+	row := record{"title": []byte(`"Meeting à Nantes"`), "venue": []byte(`"Auditorium Nantes Centre"`), "city": []byte(`"nantes"`), "candidate": []byte(`"a"`)}
+	for _, test := range []struct {
+		text string
+		want bool
+	}{
+		{"Quand débute le meeting à l’auditorium de Nantes en mai 2027 ?", true},
+		{"Quand débute le meeting à l’auditorium de Nantes en juin 2027 ?", false},
+		{"Quand débute le meeting à l’auditorium de Bordeaux en mai 2027 ?", false},
+	} {
+		text := normalize(test.text)
+		found := agendaMeetingMatches(text, candidate{ID: "a"}, row) && agendaEditionDatesMatch(text, "2027-05-04", "", nil, nil)
+		if found != test.want {
+			t.Error(test.text)
+		}
+	}
+}

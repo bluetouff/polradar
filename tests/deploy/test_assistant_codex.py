@@ -517,6 +517,37 @@ class AssistantBenchmark(unittest.TestCase):
         self.assertEqual(summary["appels_mcp_medians"], 3)
         self.assertIsNone(BENCH["summarize"](results[-1:])["precision_citations"])
 
+    def test_review_flags_keep_the_original_grade_and_hide_all_content(self):
+        url = "https://example.test/rapport.pdf#page=5"
+        other = "https://example.test/rapport.pdf#page=6"
+        case = {"etat": "documente", "faits": [["12 %"]], "sources": [url], "sources_par_fait": [[url]]}
+        seen = [call({}, {"source": url})]
+        for value, citation, flags in [
+            ("12 %", url, []),
+            ("12 % des ménages", url, ["formulation_a_relire"]),
+            ("12 %", other, ["citation"]),
+            ("12 %", url.split("#")[0], ["citation"]),
+            ("12 mois", url, ["valeur_ou_perimetre"]),
+            ("7 mois", "adresse incorrecte", ["citation", "valeur_ou_perimetre"]),
+            ("− 12 %", url, ["valeur_ou_perimetre"]),
+            ("-12 %", url, ["valeur_ou_perimetre"]),
+            ("12 % maximum", url, ["valeur_ou_perimetre"]),
+            ("12 % en 2030", url, ["valeur_ou_perimetre"]),
+            ("12 % à 17 %", url, ["valeur_ou_perimetre"]),
+        ]:
+            with self.subTest(value=value, citation=citation):
+                reply = answer("documente", (value, [citation]))
+                result = BENCH["score"](case, reply, seen, REVISIONS)
+                before = result.copy()
+                self.assertEqual(BENCH["review_discrepancies"](case, reply, result), flags)
+                self.assertEqual(result, before)
+                self.assertEqual(result["reussi"], not flags)
+        case.update(faits=[["12 %"], ["21 %"]], sources=[url, other], sources_par_fait=[[url], [other]])
+        reply = answer("documente", ("12 %", [other]), ("21 %", [url]))
+        result = BENCH["score"](case, reply, [call({}, {"sources": [url, other]})], REVISIONS)
+        self.assertFalse(result["reussi"])
+        self.assertEqual(BENCH["review_discrepancies"](case, reply, result), ["citation"])
+
     def test_diagnostics_do_not_credit_a_value_from_the_wrong_source_or_drop_units(self):
         source = "https://example.test/notice.pdf#page=12"
         case = {"faits": [["3 mois"]], "sources": [source], "sources_par_fait": [[source]]}
