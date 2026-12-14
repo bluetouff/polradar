@@ -6,6 +6,23 @@ import (
 	"time"
 )
 
+func TestLegislativeOutcomeIntent(t *testing.T) {
+	for _, tc := range []struct {
+		question string
+		vote     bool
+	}{
+		{"La proposition de loi sur l’accès gratuit aux bibliothèques a-t-elle été adoptée ?", true},
+		{"Le texte sur les médiathèques est-il passé ?", true},
+		{"Que proposent les députés pour les bibliothèques ?", false},
+		{"Quel programme a été adopté par les députés du parti ?", false},
+		{"Quelles intentions de vote mesure ce sondage pour les députés ?", false},
+	} {
+		if got := answerIntent(normalize(tc.question), nil, ""); (got == "scrutin") != tc.vote {
+			t.Errorf("%s : intention %s", tc.question, got)
+		}
+	}
+}
+
 func TestEditorialBallotSubjectScope(t *testing.T) {
 	first := actRow{ID: "older", Nature: "vote", Institution: "senat", Date: "2025-11-18",
 		text: "premiere lecture", AnswerSubjects: [][]string{{"acces gratuit"}, {"mediatheques", "bibliotheques"}}}
@@ -23,6 +40,10 @@ func TestEditorialBallotSubjectScope(t *testing.T) {
 		{"voix du senat pour l acces gratuit aux mediatheques en novembre 2026", "", "", 0},
 		{"decompte de l acces gratuit aux mediatheques", "-03-18", "", 0},
 		{"votes du senat en deuxieme lecture sur l acces gratuit aux bibliotheques", "", "", 0},
+		{"vote en 2025 sur l acces gratuit aux bibliotheques", "", "older", 1},
+		{"vote sur le texte de la cmp sur l acces gratuit aux bibliotheques", "", "", 0},
+		{"vote sur l amendement sur l acces gratuit aux mediatheques", "", "", 0},
+		{"vote sur l article unique sur l acces gratuit aux bibliotheques", "", "", 0},
 	} {
 		got := matchingEditorialBallots(index, dataArgs{Nature: "vote"}, tc.text, tc.dayMonth)
 		if len(got) != tc.count || tc.count == 1 && got[0].ID != tc.want {
@@ -59,8 +80,16 @@ func TestPublishedEditorialVoteAnswer(t *testing.T) {
 		{"senat-2026-252", "Le 9 décembre 2026, quel décompte au Sénat sur la défiscalisation des pensions alimentaires ?", "343", "0", "0", "adopté"},
 		{"an17-10400", "Combien de voix pour au vote sur l’éco-PTZ et la rénovation énergétique ?", "64", "0", "54", "adopté"},
 		{"an17-10382", "Quel décompte à l’Assemblée pour le compromis sur l’aide sociale à l’enfance ?", "321", "5", "138", "adopté"},
+		{"an17-10382", "Le compromis sur la protection de l’enfance a-t-il été adopté par les députés ?", "321", "5", "138", "adopté"},
+		{"senat-2026-254", "Comment le Sénat a-t-il voté sur la nationalisation d’ArcelorMittal ?", "114", "230", "0", "rejeté"},
+		{"an17-10425", "Les députés ont-ils approuvé l’information des victimes en cas de sortie de détention ?", "312", "0", "0", "adopté"},
+		{"an17-10425", "Quel est le résultat du scrutin sur l’alerte des victimes en cas de remise en liberté ?", "312", "0", "0", "adopté"},
+		{"an17-10425", "Vote du 14 décembre sur l’information des victimes avant une libération", "312", "0", "0", "adopté"},
 	} {
-		t.Run(tc.id, func(t *testing.T) {
+		t.Run(tc.question, func(t *testing.T) {
+			if tc.id == "an17-10425" && c.Meta.Updated < "2026-12-14" {
+				t.Skip("édition antérieure au scrutin sur l’information des victimes")
+			}
 			response := answerThroughTransports(t, h, tc.question, c.commit)
 			body, err := json.Marshal(response.Data)
 			if err != nil {
@@ -80,7 +109,7 @@ func TestPublishedEditorialVoteAnswer(t *testing.T) {
 			facts := map[string]string{"Voix pour": tc.forVotes, "Voix contre": tc.against, "Abstentions": tc.abstained, "Issue du scrutin": tc.decision}
 			for _, fact := range item.Facts {
 				want, ok := facts[fact.Label]
-				if !ok || fact.ValeurCitable != want || fact.URLSource != row.Source || fact.Period != row.Date {
+				if !ok || fact.ValeurCitable != want || fact.URLSource != row.Source || fact.SourceID != row.ID || fact.Period != row.Date {
 					t.Errorf("fait incorrect : %+v", fact)
 				}
 				delete(facts, fact.Label)
@@ -89,6 +118,37 @@ func TestPublishedEditorialVoteAnswer(t *testing.T) {
 				t.Errorf("faits absents : %v", facts)
 			}
 		})
+	}
+}
+
+func TestPublishedEditorialVoteExclusions(t *testing.T) {
+	data := publishedStore(t)
+	c, err := data.load()
+	if err != nil {
+		t.Fatal(err)
+	}
+	h := handler(data, openUsage(t.TempDir(), time.Now()))
+	for _, question := range []string{
+		"Quel était le vote du Sénat sur l’information des victimes avant une libération ?",
+		"Vote du 13 décembre 2026 sur l’information des victimes avant une libération",
+		"Vote sur l’article premier relatif à la libération de l’agresseur et à l’information des victimes",
+		"Vote sur les victimes",
+		"Vote sur l’indemnisation des victimes de violences sexistes et sexuelles",
+	} {
+		out := answerThroughTransports(t, h, question, c.commit)
+		body, err := json.Marshal(out.Data)
+		if err != nil {
+			t.Fatal(err)
+		}
+		var answer documentaryAnswer
+		if err := json.Unmarshal(body, &answer); err != nil {
+			t.Fatal(err)
+		}
+		for _, item := range answer.Results {
+			if item.ID == "an17-10425" && len(item.Facts) > 0 {
+				t.Errorf("%s : décompte hors périmètre : %+v", question, item)
+			}
+		}
 	}
 }
 

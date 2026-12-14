@@ -37,6 +37,19 @@ func asksRollCallTally(text string) bool {
 			"suffrages favorables", "suffrages defavorables", "se sont prononces contre", "ont soutenu", "ont vote pour", "suffrages exprimes", "votes pour", "votes contre")
 }
 
+// A question about the fate of a bill may never use the word "vote".
+// Keep campaign proposals and voting intentions out of this route.
+func asksLegislativeOutcome(text string) bool {
+	chamber := answerHas(text, "assemblee", "deputes", "senat", "senateurs", "parlement")
+	bill := answerHas(text, "loi", "texte", "ppl", "commission mixte paritaire", "cmp")
+	if (!chamber && !bill) || answerHas(text, "programme", "programmes", "intention de vote", "intentions de vote") {
+		return false
+	}
+	return answerHas(text, "adopte", "adoptee", "rejete", "rejetee", "approuve", "approuvee",
+		"vote", "votee", "scrutin", "est il passe", "est elle passee", "quel sort", "ont tranche", "a tranche",
+		"qu ont decide", "qu a decide", "que s est il passe", "ont ils valide", "a t elle valide")
+}
+
 func normalizeRollCallSubjects(subjects [][]string) bool {
 	if len(subjects) < 2 || len(subjects) > 4 {
 		return false
@@ -56,6 +69,8 @@ func normalizeRollCallSubjects(subjects [][]string) bool {
 	return true
 }
 
+var rollCallYear = regexp.MustCompile(`\b(?:en|de l annee) ((?:19|20)[0-9]{2})\b`)
+
 func matchingEditorialBallots(index *actIndex, scope dataArgs, text, dayMonth string) []*actRow {
 	if scope.Institution == "" {
 		switch {
@@ -65,22 +80,19 @@ func matchingEditorialBallots(index *actIndex, scope dataArgs, text, dayMonth st
 			scope.Institution = "assemblee"
 		}
 	}
-	month := ""
+	datePrefix := ""
 	if scope.Debut == "" {
 		if match := documentaryMonth.FindStringSubmatch(text); match != nil {
-			month = fmt.Sprintf("%s-%02d", match[2], slices.Index(answerMonths, match[1])+1)
+			datePrefix = fmt.Sprintf("%s-%02d", match[2], slices.Index(answerMonths, match[1])+1)
+		} else if match := rollCallYear.FindStringSubmatch(text); match != nil {
+			datePrefix = match[1]
 		}
 	}
 	var selected []*actRow
 	for i := range index.Actes {
 		row := &index.Actes[i]
 		if len(row.AnswerSubjects) == 0 || !matchAct(row, scope, nil) ||
-			!strings.HasPrefix(row.Date, month) || !strings.HasSuffix(row.Date, dayMonth) {
-			continue
-		}
-		// Different readings can concern the same text.
-		if answerHas(text, "premiere lecture") && answerHas(row.text, "deuxieme lecture", "seconde lecture") ||
-			answerHas(text, "deuxieme lecture", "seconde lecture") && answerHas(row.text, "premiere lecture") {
+			!strings.HasPrefix(row.Date, datePrefix) || !strings.HasSuffix(row.Date, dayMonth) {
 			continue
 		}
 		if slices.ContainsFunc(row.AnswerSubjects, func(alternatives []string) bool {
@@ -88,9 +100,27 @@ func matchingEditorialBallots(index *actIndex, scope dataArgs, text, dayMonth st
 		}) {
 			continue
 		}
+		// An amendment, an article and the entire bill can share a subject.
+		// A specified stage must be documented for this particular ballot.
+		if !matchesEditorialVoteScope(text, row.text) {
+			continue
+		}
 		selected = append(selected, row)
 	}
 	return selected
+}
+
+func matchesEditorialVoteScope(text, title string) bool {
+	for _, terms := range [][]string{
+		{"premiere lecture"}, {"seconde lecture", "deuxieme lecture"}, {"nouvelle lecture"},
+		{"lecture definitive"}, {"commission mixte paritaire", "cmp"}, {"motion", "motions"},
+		{"amendement", "amendements"}, {"article", "articles"},
+	} {
+		if answerHas(text, terms...) && !answerHas(title, terms...) {
+			return false
+		}
+	}
+	return amendmentSubjectMatches(text, title)
 }
 
 // Editorial and historical roll calls share the parliamentary search index.

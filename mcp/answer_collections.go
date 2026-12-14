@@ -115,9 +115,9 @@ func (c *snapshot) answerScrutinies(result *documentaryAnswer, question, topic s
 		}
 	}
 	questionText := normalize(question)
-	editorialTally := num == "" && ballot == "" && len(people) == 0 && !asksNominal && !asksDelegation &&
-		asksRollCallTally(questionText)
-	if num != "" || editorialTally || asksDatedVoteTotals(questionText) || asksDatedCensureResult(questionText) || len(people) > 0 {
+	bySubject := num == "" && ballot == "" && len(people) == 0 && !asksNominal && !asksDelegation
+	editorialTally := bySubject && asksRollCallTally(questionText)
+	if num != "" || bySubject || asksDatedVoteTotals(questionText) || asksDatedCensureResult(questionText) || len(people) > 0 {
 		if !validAnswerDates(question) {
 			result.describe("ambigu", "date_scrutin_invalide", "Indiquez une date valide pour le scrutin demandé.")
 			return nil
@@ -203,7 +203,7 @@ func (c *snapshot) answerScrutinies(result *documentaryAnswer, question, topic s
 	}
 	datedCensure := asksDatedCensureResult(questionText) && (a.Institution == "" || a.Institution == "assemblee")
 	var editorialMatches []*actRow
-	if editorialTally && !datedCensure {
+	if bySubject && !datedCensure {
 		editorialMatches = matchingEditorialBallots(index, a, questionText, dayMonth)
 	}
 	if len(editorialMatches) > 1 {
