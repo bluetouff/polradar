@@ -396,3 +396,27 @@ test('la frise et les partages gardent leurs marges de 320 à 1800 pixels', asyn
   }
   expect(errors).toEqual([]);
 });
+
+test('un scrutin sans dossier est accessible depuis la recherche et distingue les mises au point', async ({
+  page,
+}) => {
+  await page.goto('/recherche/#q=10425');
+  const link = '/votes/#scrutin-an17-10425';
+  await page
+    .locator('#search-results a[href="' + link + '"]')
+    .first()
+    .click();
+  await expect(page).toHaveURL(link);
+  const vote = page.locator('article#an17-10425--lepen');
+  await expect(vote).toContainText('312 pour, 0 contre, 0 abstentions');
+  await expect(vote).toContainText('François Ruffin');
+  await expect(vote).toContainText(
+    'Gabriel Attal et Laure Miller ont indiqué avoir voulu voter pour',
+  );
+  await expect(page.locator('#an17-10425--attal')).toHaveCount(0);
+  await expect(
+    vote.locator(
+      'a[href="https://www.assemblee-nationale.fr/dyn/17/scrutins/10425"]',
+    ),
+  ).toBeVisible();
+});

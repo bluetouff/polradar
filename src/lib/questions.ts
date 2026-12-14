@@ -4972,6 +4972,7 @@ interface Definition {
   relatedByVersion?: Record<string, string>;
 }
 const additionalAnswers: Record<string, string[]> = {
+  'social-prix-alimentation': ['melenchon-outre-mer-distribution-plafond-v1'],
   'logement-accession-propriete': [
     'lisnard-vente-logements-sociaux-locataires-sru-v1',
   ],
@@ -5458,6 +5459,7 @@ const additionalAnswers: Record<string, string[]> = {
     'dlf-logiciels-administrations-licences-gratuites-v1',
   ],
   'agriculture-remuneration-contrats': [
+    'melenchon-reunion-reprise-usines-sucre-v1',
     'mourguy-udg-commission-nationale-prix-marges-agricoles-v1',
     'roussel-bfmtv-reguler-marges-transformation-distribution-alimentaire-v1',
     'glucksmann-route-nationale-rendre-marges-agroalimentaires-transparentes-v1',
@@ -5998,6 +6000,7 @@ const additionalAnswers: Record<string, string[]> = {
     'zemmour-supprimer-droit-du-sol-v1',
   ],
   'immigration-aide-medicale-etat': [
+    'melenchon-mayotte-aide-medicale-etat-v1',
     'renaissance-regalien-ame-recommandations-evin-stefanini-v1',
     'collovati-aide-medicale-etat-v1',
     'melenchon-maintenir-acces-ame-soutien-psychosocial-asile-v1',
@@ -6532,6 +6535,8 @@ const additionalAnswers: Record<string, string[]> = {
     'tinland-revenu-universel-v1',
   ],
   'sante-organisation-hospitaliere': [
+    'melenchon-outre-mer-coefficient-hopitaux-v1',
+    'melenchon-mayotte-deuxieme-hopital-v1',
     'lepen-mayotte-hopital-pediatrique-v1',
     'lepen-urgences-geriatriques-hexagone-v1',
     'lisnard-pilotage-local-hopitaux-proximite-v1',
@@ -7278,6 +7283,10 @@ const additionalAnswers: Record<string, string[]> = {
     'zemmour-knafo-supprimer-ademe-v1',
   ],
   'climat-risques-naturels': [
+    'melenchon-antilles-alerte-tsunami-v1',
+    'melenchon-antilles-plan-ouragan-majeur-v1',
+    'melenchon-mayotte-routes-mamoudzou-v1',
+    'melenchon-mayotte-cables-vents-v1',
     'mikolajczak-lieux-frais-canicule-v1',
     'batho-reseaux-energie-adaptation-v1',
     'melenchon-bourget-etat-urgence-ecologique-requisitions-cata-v1',
@@ -7861,6 +7870,22 @@ const additionalAnswers: Record<string, string[]> = {
     'retailleau-supprimer-amenagements-automatiques-prison-v1',
   ],
   'institutions-services-outre-mer': [
+    'melenchon-outre-mer-plan-investissement-v1',
+    'melenchon-martinique-octroi-de-mer-v1',
+    'melenchon-outre-mer-distribution-plafond-v1',
+    'melenchon-outre-mer-coefficient-hopitaux-v1',
+    'melenchon-antilles-sargasses-collecte-large-v1',
+    'melenchon-martinique-piste-aeroport-aime-cesaire-v1',
+    'melenchon-antilles-alerte-tsunami-v1',
+    'melenchon-antilles-plan-ouragan-majeur-v1',
+    'melenchon-guyane-classes-primaire-v1',
+    'melenchon-guyane-foncier-collectivite-peuples-autochtones-v1',
+    'melenchon-mayotte-deuxieme-hopital-v1',
+    'melenchon-mayotte-aide-medicale-etat-v1',
+    'melenchon-mayotte-routes-mamoudzou-v1',
+    'melenchon-mayotte-cables-vents-v1',
+    'melenchon-mayotte-reboisement-eau-v1',
+    'melenchon-reunion-reprise-usines-sucre-v1',
     'lepen-mayotte-hopital-pediatrique-v1',
     'lepen-mayotte-loger-personnel-hopital-v1',
     'lisnard-outre-mer-normes-materiaux-voisins-v1',
@@ -8973,6 +8998,7 @@ const additionalAnswers: Record<string, string[]> = {
     'renaissance-climat-experimenter-fiscalite-carbone-menages-v1',
   ],
   'fiscalite-depenses-publiques': [
+    'melenchon-outre-mer-plan-investissement-v1',
     'polony-reduire-niches-fiscales-v1',
     'philippe-finances-moitie-effort-depenses-sociales-v1',
     'melenchon-budget-2027-restaurer-les-credits-services-publics-v1',
@@ -9682,6 +9708,7 @@ const additionalAnswers: Record<string, string[]> = {
     'villepin-programme-proposition-192-v1',
   ],
   'climat-ressource-en-eau': [
+    'melenchon-mayotte-reboisement-eau-v1',
     'batho-centres-donnees-ressources-v1',
     'ps-securites-vegetaliser-zones-tampons-moitie-rivieres-v1',
     'retailleau-2026-reutiliser-eaux-usees-adaptation-v1',
@@ -9740,6 +9767,7 @@ const additionalAnswers: Record<string, string[]> = {
     'melenchon-garantir-avortement-ensemble-ue-v1',
   ],
   'climat-littoraux': [
+    'melenchon-antilles-sargasses-collecte-large-v1',
     'villepin-preparer-un-plan-pour-le-littoral-a-lhorizon-2050-v2',
     'tondelier-solutions-naturelles-protection-cotes-v1',
     'tondelier-suivi-pollution-eaux-et-sediments-cotiers-v1',
@@ -10225,6 +10253,7 @@ const additionalAnswers: Record<string, string[]> = {
     'darboux-participation-travailleurs-decisions-benefices-v1',
   ],
   'travail-emploi-outre-mer': [
+    'melenchon-reunion-reprise-usines-sucre-v1',
     'rn-rouge-exonerer-charges-bas-salaires-outre-mer-v1',
     'lepen-outremer-soutenir-jeunes-entrepreneurs-v1',
     'darboux-outre-mer-poles-technologiques-v1',

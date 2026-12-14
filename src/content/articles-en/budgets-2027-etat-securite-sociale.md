@@ -1,5 +1,5 @@
 ---
-from: b20923b5f3eadd4ed8c85d0b3fb6354c7cd08a6450698959ce76ebac4b76640c
+from: 48cfc486d8c96c196c16475f2bfbb59c0ee6c2f59c3aacf01eb29680f63a4fb0
 title: 'France’s 2027 state and social security budgets in Parliament'
 description: 'All four motions on revenue failed on 14 December. The government invoked Article 49.3 again on each budget bill.'
 ---
@@ -37,6 +37,8 @@ After both motions failed, [Sébastien Lecornu invoked Article 49.3](https://www
 On **state revenue**, the motion led by Mathilde Panot, Cyrielle Chatelain and Stéphane Peu drew [125 votes](https://www.assemblee-nationale.fr/dyn/17/scrutins/10423). Boris Vallaud’s received [166](https://www.assemblee-nationale.fr/dyn/17/scrutins/10424). The government then invoked Article 49.3 on part two of the state budget bill. [First result on LCP](https://www.youtube.com/watch?v=i3x8-wOR5A8) · [Assembly account](https://www.assemblee-nationale.fr/dyn/actualites-accueil-hub/rejet-de-deux-motions-de-censure-suite-a-l-engagement-de-la-responsabilite-du-gouvernement-49-al.3-sur-la-premiere-partie-du-projet-de-loi-de-fin).
 
 Each motion needs **288 votes** in its own right. MPs can back several motions, as [François Ruffin’s four votes](/en/briefs/budgets-2027-motions-14-decembre/) illustrate. Adding up the totals would count some MPs more than once.
+
+**The National Rally criticised the budget but declined to back the motions.** [Jean-Philippe Tanguy set out his group’s position](https://www.youtube.com/watch?v=MBqn94mdZ0Y&t=425s). Only votes to bring down the government are recorded. An MP’s absence from [the roll call on Boris Vallaud’s motion](https://www.assemblee-nationale.fr/dyn/17/scrutins/10424) therefore cannot be counted as a vote for the budget.
 
 ## Deficit figures by set of accounts and version of the bill
 

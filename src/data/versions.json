@@ -357502,5 +357502,503 @@
       "edition": "l’émission « L’Heure de vérité » du 10 décembre 2026",
       "checked": "2026-12-14"
     }
+  },
+  {
+    "id": "melenchon-outre-mer-plan-investissement-v1",
+    "measureId": "melenchon-outre-mer-plan-investissement",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-14",
+    "recordedAt": "2026-12-14T17:24:57.149Z",
+    "summary": "Proposition présentée dans le plan pour les outre-mer de décembre 2026.",
+    "snapshot": {
+      "title": "Engager 2 milliards d’euros par an pour le plan outre-mer",
+      "description": "Le plan prévoit 10 milliards d’euros sur cinq ans pour l’ensemble des territoires ultramarins. Il ne répartit pas cette enveloppe entre les îles, la Guyane et les différents projets. Sur RCI, Jean-Luc Mélenchon cite le rétablissement de l’impôt sur la fortune comme une piste de recettes, sans en réserver le produit au plan.",
+      "beneficiaries": "Ensemble des territoires ultramarins.",
+      "timing": "Chaque année du quinquennat.",
+      "financing": null,
+      "metrics": [],
+      "amounts": [
+        {
+          "label": "Crédits annuels du plan outre-mer",
+          "value": 2000000000,
+          "unit": "euros",
+          "period": "an",
+          "basis": "non-applicable",
+          "condition": "Pour tous les territoires, soit 10 milliards d’euros sur cinq ans.",
+          "sourceId": "melenchon-plan-outre-mer-20261210"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "melenchon-plan-outre-mer-20261210",
+          "locator": "Section II · Financement sur le quinquennat",
+          "fields": ["timing", "beneficiaries"]
+        },
+        {
+          "sourceId": "melenchon-rci-martinique-20261213-285s",
+          "locator": "4:45 à 6:26 · Financement des investissements dans les outre-mer"
+        }
+      ],
+      "scope": "campagne",
+      "edition": "le plan pour les outre-mer de décembre 2026",
+      "checked": "2026-12-14"
+    }
+  },
+  {
+    "id": "melenchon-martinique-octroi-de-mer-v1",
+    "measureId": "melenchon-martinique-octroi-de-mer",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-14",
+    "recordedAt": "2026-12-14T17:24:57.385Z",
+    "summary": "Proposition présentée dans l’entretien accordé à RCI Martinique le 13 décembre 2026.",
+    "snapshot": {
+      "title": "Conserver l’octroi de mer pour financer les collectivités",
+      "description": "Interrogé en Martinique sur une suppression de l’octroi de mer, Jean-Luc Mélenchon défend les ressources que cette taxe procure aux collectivités. Pour faire baisser les prix, il dit vouloir agir sur les frais qui se cumulent entre le port de départ et la distribution. Il ne fixe aucun taux dans cet entretien.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "melenchon-rci-martinique-20261213-211s",
+          "locator": "3:31 à 4:44 · Octroi de mer et ressources des collectivités"
+        }
+      ],
+      "scope": "campagne",
+      "edition": "l’entretien accordé à RCI Martinique le 13 décembre 2026",
+      "checked": "2026-12-14"
+    }
+  },
+  {
+    "id": "melenchon-outre-mer-distribution-plafond-v1",
+    "measureId": "melenchon-outre-mer-distribution-plafond",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-14",
+    "recordedAt": "2026-12-14T17:24:57.391Z",
+    "summary": "Proposition présentée dans le plan pour les outre-mer de décembre 2026.",
+    "snapshot": {
+      "title": "Limiter à 25 % la part de marché d’un groupe de distribution en outre-mer",
+      "description": "Le texte prévoit de pouvoir imposer la vente de magasins ou d’autres actifs et de renforcer le plafonnement des remises versées par les fournisseurs aux distributeurs. Il ne précise pas la zone géographique sur laquelle calculer les 25 %.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [
+        {
+          "key": "plafond-distribution",
+          "label": "Part de marché maximale par groupe de distribution",
+          "value": 25,
+          "unit": "%",
+          "sourceId": "melenchon-plan-outre-mer-20261210"
+        }
+      ],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "melenchon-plan-outre-mer-20261210",
+          "locator": "Section 2.1 · Monopoles et production locale · Parts de marché des groupes de distribution"
+        },
+        {
+          "sourceId": "melenchon-rci-martinique-20261213-169s",
+          "locator": "2:49 à 3:11 · Choix de démanteler les monopoles"
+        }
+      ],
+      "scope": "campagne",
+      "edition": "le plan pour les outre-mer de décembre 2026",
+      "checked": "2026-12-14"
+    }
+  },
+  {
+    "id": "melenchon-outre-mer-coefficient-hopitaux-v1",
+    "measureId": "melenchon-outre-mer-coefficient-hopitaux",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-14",
+    "recordedAt": "2026-12-14T17:24:57.396Z",
+    "summary": "Proposition présentée dans le plan pour les outre-mer de décembre 2026.",
+    "snapshot": {
+      "title": "Relever le coefficient géographique des établissements de santé de cinq territoires",
+      "description": "Jean-Luc Mélenchon veut augmenter le budget des établissements en relevant le coefficient qui tient compte de leur implantation. Le plan cite cinq territoires sans annoncer de nouveau taux.",
+      "beneficiaries": "Établissements de santé de La Réunion, de Mayotte, de Guadeloupe, de Martinique et de Guyane.",
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "melenchon-plan-outre-mer-20261210",
+          "locator": "Section II · Coefficient géographique des établissements de santé",
+          "fields": ["beneficiaries"]
+        }
+      ],
+      "scope": "campagne",
+      "edition": "le plan pour les outre-mer de décembre 2026",
+      "checked": "2026-12-14"
+    }
+  },
+  {
+    "id": "melenchon-antilles-sargasses-collecte-large-v1",
+    "measureId": "melenchon-antilles-sargasses-collecte-large",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-14",
+    "recordedAt": "2026-12-14T17:24:57.400Z",
+    "summary": "Proposition présentée dans l’entretien accordé à RCI Martinique le 13 décembre 2026.",
+    "snapshot": {
+      "title": "Ramasser les sargasses au large avant leur arrivée sur les côtes des Antilles",
+      "description": "Sur RCI Martinique, Jean-Luc Mélenchon propose de récupérer les algues en mer avant leur échouage et leur décomposition. Cette intervention précise le volet local du plan de lutte contre les sargasses. Il ne chiffre ni la flotte nécessaire ni son coût.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "melenchon-rci-martinique-20261213-572s",
+          "locator": "9:32 à 10:39 · Ramassage des sargasses au large"
+        },
+        {
+          "sourceId": "melenchon-plan-outre-mer-20261210",
+          "locator": "Section 3.1 · Antilles · Plan de lutte contre les marées de sargasses"
+        }
+      ],
+      "scope": "campagne",
+      "edition": "l’entretien accordé à RCI Martinique le 13 décembre 2026",
+      "checked": "2026-12-14"
+    }
+  },
+  {
+    "id": "melenchon-martinique-piste-aeroport-aime-cesaire-v1",
+    "measureId": "melenchon-martinique-piste-aeroport-aime-cesaire",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-14",
+    "recordedAt": "2026-12-14T17:24:57.404Z",
+    "summary": "Proposition présentée dans le plan pour les outre-mer de décembre 2026.",
+    "snapshot": {
+      "title": "Financer intégralement la reconstruction de la piste de l’aéroport Aimé Césaire",
+      "description": "La prise en charge annoncée porte sur le programme de reconstruction de la piste en Martinique. Le texte ne donne ni montant en euros ni calendrier des travaux.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [
+        {
+          "key": "part-piste",
+          "label": "Part du programme de reconstruction financée",
+          "value": 100,
+          "unit": "%",
+          "sourceId": "melenchon-plan-outre-mer-20261210"
+        }
+      ],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "melenchon-plan-outre-mer-20261210",
+          "locator": "Section 3.1 · Antilles · Piste de l’aéroport Aimé Césaire"
+        }
+      ],
+      "scope": "campagne",
+      "edition": "le plan pour les outre-mer de décembre 2026",
+      "checked": "2026-12-14"
+    }
+  },
+  {
+    "id": "melenchon-antilles-alerte-tsunami-v1",
+    "measureId": "melenchon-antilles-alerte-tsunami",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-14",
+    "recordedAt": "2026-12-14T17:24:57.408Z",
+    "summary": "Proposition présentée dans le plan pour les outre-mer de décembre 2026.",
+    "snapshot": {
+      "title": "Installer un système de détection précoce des tsunamis aux Antilles",
+      "description": "Le candidat propose deux implantations possibles, la Martinique ou la Guadeloupe. Le choix du site reste ouvert.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "melenchon-plan-outre-mer-20261210",
+          "locator": "Section 3.1 · Antilles · Détection des tsunamis"
+        }
+      ],
+      "scope": "campagne",
+      "edition": "le plan pour les outre-mer de décembre 2026",
+      "checked": "2026-12-14"
+    }
+  },
+  {
+    "id": "melenchon-antilles-plan-ouragan-majeur-v1",
+    "measureId": "melenchon-antilles-plan-ouragan-majeur",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-14",
+    "recordedAt": "2026-12-14T17:24:57.411Z",
+    "summary": "Proposition présentée dans le plan pour les outre-mer de décembre 2026.",
+    "snapshot": {
+      "title": "Préparer les Antilles aux ouragans majeurs et organiser la reconstruction",
+      "description": "Le plan ouragan majeur Antilles, ou POMA, reprendrait le principe des plans séisme. Il réunirait des actions de prévention et un programme de reconstruction.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "melenchon-plan-outre-mer-20261210",
+          "locator": "Section 3.1 · Antilles · Plan ouragan majeur Antilles"
+        }
+      ],
+      "scope": "campagne",
+      "edition": "le plan pour les outre-mer de décembre 2026",
+      "checked": "2026-12-14"
+    }
+  },
+  {
+    "id": "melenchon-guyane-classes-primaire-v1",
+    "measureId": "melenchon-guyane-classes-primaire",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-14",
+    "recordedAt": "2026-12-14T17:24:57.414Z",
+    "summary": "Proposition présentée dans le plan pour les outre-mer de décembre 2026.",
+    "snapshot": {
+      "title": "Ouvrir 400 classes de primaire en dix ans en Guyane",
+      "description": "Le plan prévoit aussi de construire des écoles pour accueillir les élèves supplémentaires. Le chiffre de 400 porte sur les classes. Le nombre de bâtiments reste à déterminer.",
+      "beneficiaries": null,
+      "timing": "Dans les dix prochaines années selon le plan de décembre 2026.",
+      "financing": null,
+      "metrics": [
+        {
+          "key": "classes-primaire",
+          "label": "Classes à ouvrir dans le primaire",
+          "value": 400,
+          "unit": "classes",
+          "sourceId": "melenchon-plan-outre-mer-20261210"
+        }
+      ],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "melenchon-plan-outre-mer-20261210",
+          "locator": "Section 3.2 · Guyane · Écoles et classes du primaire",
+          "fields": ["timing"]
+        }
+      ],
+      "scope": "campagne",
+      "edition": "le plan pour les outre-mer de décembre 2026",
+      "checked": "2026-12-14"
+    }
+  },
+  {
+    "id": "melenchon-guyane-foncier-collectivite-peuples-autochtones-v1",
+    "measureId": "melenchon-guyane-foncier-collectivite-peuples-autochtones",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-14",
+    "recordedAt": "2026-12-14T17:24:57.418Z",
+    "summary": "Proposition présentée dans le plan pour les outre-mer de décembre 2026.",
+    "snapshot": {
+      "title": "Transférer gratuitement des terres à la collectivité de Guyane et aux peuples autochtones",
+      "description": "Le candidat propose de reprendre les accords de Guyane de 2017. Le nouveau plan distinguerait les 250 000 hectares destinés à la collectivité territoriale des 400 000 hectares destinés à des peuples autochtones.",
+      "beneficiaries": "Collectivité territoriale de Guyane et peuples autochtones.",
+      "timing": null,
+      "financing": null,
+      "metrics": [
+        {
+          "key": "ctg",
+          "label": "Terres pour la Collectivité territoriale de Guyane",
+          "value": 250000,
+          "unit": "hectares",
+          "sourceId": "melenchon-plan-outre-mer-20261210"
+        },
+        {
+          "key": "autochtones",
+          "label": "Terres pour des peuples autochtones",
+          "value": 400000,
+          "unit": "hectares",
+          "sourceId": "melenchon-plan-outre-mer-20261210"
+        }
+      ],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "melenchon-plan-outre-mer-20261210",
+          "locator": "Section 3.2 · Guyane · Transfert gratuit de foncier",
+          "fields": ["beneficiaries"]
+        }
+      ],
+      "scope": "campagne",
+      "edition": "le plan pour les outre-mer de décembre 2026",
+      "checked": "2026-12-14"
+    }
+  },
+  {
+    "id": "melenchon-mayotte-deuxieme-hopital-v1",
+    "measureId": "melenchon-mayotte-deuxieme-hopital",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-14",
+    "recordedAt": "2026-12-14T17:24:57.423Z",
+    "summary": "Proposition présentée dans le plan pour les outre-mer de décembre 2026.",
+    "snapshot": {
+      "title": "Maintenir l’hôpital provisoire de Mayotte jusqu’à l’ouverture du deuxième hôpital",
+      "description": "Jean-Luc Mélenchon veut accélérer la construction du deuxième hôpital de Mayotte. Il lie le maintien du site provisoire à la mise en service du nouvel établissement, sans annoncer de date d’ouverture.",
+      "beneficiaries": null,
+      "timing": "Jusqu’à la mise en service du deuxième hôpital.",
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "melenchon-plan-outre-mer-20261210",
+          "locator": "Section 3.4 · Mayotte · Deuxième hôpital et site provisoire",
+          "fields": ["timing"]
+        }
+      ],
+      "scope": "campagne",
+      "edition": "le plan pour les outre-mer de décembre 2026",
+      "checked": "2026-12-14"
+    }
+  },
+  {
+    "id": "melenchon-mayotte-aide-medicale-etat-v1",
+    "measureId": "melenchon-mayotte-aide-medicale-etat",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-14",
+    "recordedAt": "2026-12-14T17:24:57.426Z",
+    "summary": "Proposition présentée dans le plan pour les outre-mer de décembre 2026.",
+    "snapshot": {
+      "title": "Mettre en place l’aide médicale de l’État à Mayotte",
+      "description": "Le candidat inscrit l’extension de l’AME dans les mesures sanitaires propres à Mayotte. Cette partie du plan ne détaille ni les conditions d’accès ni le calendrier.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "melenchon-plan-outre-mer-20261210",
+          "locator": "Section 3.4 · Mayotte · Accès aux soins et AME"
+        }
+      ],
+      "scope": "campagne",
+      "edition": "le plan pour les outre-mer de décembre 2026",
+      "checked": "2026-12-14"
+    }
+  },
+  {
+    "id": "melenchon-mayotte-routes-mamoudzou-v1",
+    "measureId": "melenchon-mayotte-routes-mamoudzou",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-14",
+    "recordedAt": "2026-12-14T17:24:57.429Z",
+    "summary": "Proposition présentée dans le plan pour les outre-mer de décembre 2026.",
+    "snapshot": {
+      "title": "Rénover les routes de Mayotte et désengorger Mamoudzou",
+      "description": "Le candidat veut adapter le réseau routier aux aléas climatiques et compléter les liaisons autour de Mamoudzou en fonction des besoins des habitants.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "melenchon-plan-outre-mer-20261210",
+          "locator": "Section 3.4 · Mayotte · Routes et desserte de Mamoudzou"
+        }
+      ],
+      "scope": "campagne",
+      "edition": "le plan pour les outre-mer de décembre 2026",
+      "checked": "2026-12-14"
+    }
+  },
+  {
+    "id": "melenchon-mayotte-cables-vents-v1",
+    "measureId": "melenchon-mayotte-cables-vents",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-14",
+    "recordedAt": "2026-12-14T17:24:57.431Z",
+    "summary": "Proposition présentée dans le plan pour les outre-mer de décembre 2026.",
+    "snapshot": {
+      "title": "Enfouir tous les câbles aériens à Mayotte",
+      "description": "Le plan prévoit de faire passer les câbles sous terre pour les protéger des vents violents. Il ne précise pas la durée du chantier.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "melenchon-plan-outre-mer-20261210",
+          "locator": "Section 3.4 · Mayotte · Câbles aériens"
+        }
+      ],
+      "scope": "campagne",
+      "edition": "le plan pour les outre-mer de décembre 2026",
+      "checked": "2026-12-14"
+    }
+  },
+  {
+    "id": "melenchon-mayotte-reboisement-eau-v1",
+    "measureId": "melenchon-mayotte-reboisement-eau",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-14",
+    "recordedAt": "2026-12-14T17:24:57.435Z",
+    "summary": "Proposition présentée dans le plan pour les outre-mer de décembre 2026.",
+    "snapshot": {
+      "title": "Reboiser Mayotte pour favoriser l’infiltration de l’eau",
+      "description": "Le candidat veut rétablir la végétation pour que l’eau pénètre plus facilement dans les sols et alimente les nappes phréatiques. Le texte prévoit aussi de restaurer les mangroves.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "melenchon-plan-outre-mer-20261210",
+          "locator": "Section 3.4 · Mayotte · Végétalisation et infiltration de l’eau"
+        }
+      ],
+      "scope": "campagne",
+      "edition": "le plan pour les outre-mer de décembre 2026",
+      "checked": "2026-12-14"
+    }
+  },
+  {
+    "id": "melenchon-reunion-reprise-usines-sucre-v1",
+    "measureId": "melenchon-reunion-reprise-usines-sucre",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-14",
+    "recordedAt": "2026-12-14T17:24:57.437Z",
+    "summary": "Proposition présentée dans le plan pour les outre-mer de décembre 2026.",
+    "snapshot": {
+      "title": "Aider les acteurs réunionnais à reprendre les usines de la filière canne-sucre",
+      "description": "Jean-Luc Mélenchon propose une aide financière à la reprise locale et s’oppose à la vente des usines à des investisseurs étrangers. Il envisage des coopératives pour préserver les emplois et mieux répartir la valeur entre planteurs et salariés.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "melenchon-plan-outre-mer-20261210",
+          "locator": "Section 3.6 · La Réunion · Reprise des usines de la filière canne-sucre"
+        }
+      ],
+      "scope": "campagne",
+      "edition": "le plan pour les outre-mer de décembre 2026",
+      "checked": "2026-12-14"
+    }
   }
 ]

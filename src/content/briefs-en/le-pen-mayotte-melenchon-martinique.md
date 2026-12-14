@@ -1,5 +1,5 @@
 ---
-from: f469e73e19dd5d2fb3ed30a74c30104095dacc35a7f228f02d4ba2e5e9decd4c
+from: 7da740f3d2af0e8c0fc9e844c1b608f6d5439d5ec572c40744b01de53cf55e61
 alt: 'A ballot envelope above a transparent ballot box, with palm trees and houses along the coast.'
 ---
 
@@ -18,3 +18,5 @@ Her [annual funding target of €40 billion](/en/records/lepen-outremer-budget-a
 [The proposed fund for victims of chlordecone exposure](/en/records/melenchon-creer-un-fonds-pour-les-victimes-du-chlordecone/) · [The sargassum plan](/en/records/melenchon-plan-sargasses-antilles/) · [How the two territories voted in 2022](/en/explainers/martinique-mayotte-deux-tours-2022/)
 
 **14 December update.** In Le Robert on 13 December, Jean-Luc Mélenchon discussed [prices in small shops](https://www.youtube.com/watch?v=xx7gmi4k5tg&t=4033s). He [reiterated](https://www.youtube.com/watch?v=xx7gmi4k5tg&t=3616s) his proposal for [two referendums on New Caledonian independence](/en/records/melenchon-programme-organiser-referendums-independance-nouvelle-caledonie/), one nationwide and then one in New Caledonia. In Mayotte, Marine Le Pen outlined [her proposals for children and hospital staff](/en/briefs/mayotte-hopital-enfants-logement/).
+
+**14 December.** [Marine Le Pen arrived in Réunion](https://www.youtube.com/watch?v=ZCFlu7eTYqM) after Mayotte. In Martinique, [Jean-Luc Mélenchon defended keeping dock dues](/en/records/melenchon-martinique-octroi-de-mer/) on RCI. He proposes [capping retail groups’ market share](/en/records/melenchon-outre-mer-distribution-plafond/) to tackle high prices.

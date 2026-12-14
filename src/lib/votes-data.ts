@@ -93,3 +93,10 @@ export const independentVotes = legislativeVotes.ballots.flatMap((b) =>
       };
     }),
 );
+
+export const independentGroups = legislativeVotes.ballots.flatMap((ballot) => {
+  const records = independentVotes.filter((v) => v.ballot.id === ballot.id);
+  return records.length || !ballot.positions.length
+    ? [{ ballot, records, proposals: relatedProposalsByBallot.get(ballot.id) }]
+    : [];
+});

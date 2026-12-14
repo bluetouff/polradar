@@ -2,7 +2,12 @@ import { consultationData } from './consultation-data';
 import { attributionLabel } from './attribution.mjs';
 import { getCollection } from 'astro:content';
 import { candidates, themes, measures, sources, polls, events } from './data';
-import { voteCases } from './votes-data';
+import {
+  ballotThemes,
+  contextualBallotPath,
+  independentGroups,
+  voteCases,
+} from './votes-data';
 import { chambers, positionLabel, voteCasePath } from './legislative-votes.mjs';
 import { proposalTracks } from './proposal-data';
 import { agenda } from './visual-data';
@@ -328,6 +333,34 @@ async function buildSearchIndex(): Promise<SearchEntry[]> {
       scope: '',
       date: '',
     })),
+    ...independentGroups.map(({ ballot, records }) => {
+      const subject =
+        ballot.number === null
+          ? ballot.shortTitle
+          : 'Scrutin n° ' + ballot.number + ' · ' + ballot.shortTitle;
+      return {
+        id: 'scrutin-' + ballot.id,
+        type: 'vote',
+        title: subject,
+        text: [
+          chambers[ballot.chamber],
+          formatDate(ballot.date),
+          ballot.title,
+          ...records.map(
+            ({ candidate, position }) =>
+              candidate.name + ' · ' + positionLabel(position, ballot),
+          ),
+        ].join('. '),
+        url: contextualBallotPath(ballot.id),
+        candidate: '',
+        candidates: records.map(({ position }) => position.candidate),
+        theme: '',
+        themes: [...new Set(ballotThemes(ballot.id))],
+        year: ballot.date.slice(0, 4),
+        scope: '',
+        date: ballot.date,
+      };
+    }),
     ...proposalTracks.map((track) => ({
       id: 'evolution-' + track.id,
       type: 'evolution',

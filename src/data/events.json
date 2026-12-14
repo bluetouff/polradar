@@ -2744,7 +2744,9 @@
     "candidates": ["tondelier", "melenchon"],
     "sources": [
       "tondelier-suites-coalition-20261214",
-      "tondelier-suites-coalition-20261214-695s"
+      "tondelier-suites-coalition-20261214-695s",
+      "tondelier-grand-jury-20261214",
+      "tondelier-grand-jury-20261214-387s"
     ],
     "title": "Marine Tondelier souhaite élargir la coalition au-delà de LFI et des Écologistes",
     "description": "Dans son entretien du 13 décembre publié le lendemain, Marine Tondelier cite les syndicalistes, les membres d’associations, les experts et les électeurs parmi les participants possibles. Elle n’annonce aucune adhésion dans ce passage."
@@ -2780,9 +2782,65 @@
       "assemblee-scrutin-10423-censure-plf-2027",
       "assemblee-scrutin-10424-censure-plf-2027",
       "assemblee-plf-2027-motions-recettes-1412",
-      "lcp-motion-panot-recettes-etat-1412"
+      "lcp-motion-panot-recettes-etat-1412",
+      "tanguy-plf-20261214",
+      "tanguy-plf-20261214-425s"
     ],
     "title": "L’Assemblée rejette les motions de censure sur les recettes du budget de l’État",
     "description": "Après le recours au 49.3 sur la première partie du budget 2027, la motion de Mathilde Panot recueille 125 voix et celle de Boris Vallaud 166. François Ruffin vote pour les deux. Le gouvernement engage ensuite sa responsabilité sur la seconde partie."
+  },
+  {
+    "id": "melenchon-rci-cout-vie-20261213",
+    "date": "2026-12-13",
+    "kind": "past",
+    "category": "programme",
+    "dateKind": "evenement",
+    "candidates": ["melenchon"],
+    "sources": [
+      "melenchon-rci-martinique-20261213",
+      "melenchon-plan-outre-mer-20261210"
+    ],
+    "title": "En Martinique, Jean-Luc Mélenchon défend les recettes de l’octroi de mer",
+    "description": "Sur RCI, le candidat défend cette ressource des collectivités et met en cause les coûts de distribution. Son plan pour les outre-mer plafonnerait à 25 % les parts de marché des groupes de distribution."
+  },
+  {
+    "id": "ciotti-soutien-lepen-lisnard-20261214",
+    "date": "2026-12-14",
+    "kind": "past",
+    "category": "candidature",
+    "dateKind": "evenement",
+    "candidates": ["lepen", "lisnard"],
+    "sources": [
+      "ciotti-4v-20261214",
+      "ciotti-4v-20261214-268s",
+      "ciotti-4v-20261214-425s"
+    ],
+    "title": "Éric Ciotti maintient son soutien à Marine Le Pen face à David Lisnard",
+    "description": "Dans Les 4 Vérités sur France 2, le président de l’UDR cite les provinces comme point commun avec David Lisnard. Il place leur désaccord sur le terrain de l’alliance avec le Rassemblement national."
+  },
+  {
+    "id": "lepen-arrivee-reunion-20261214",
+    "date": "2026-12-14",
+    "kind": "past",
+    "category": "calendrier",
+    "dateKind": "publication",
+    "candidates": ["lepen"],
+    "sources": ["afp-lepen-arrivee-reunion-20261214"],
+    "title": "Marine Le Pen poursuit son déplacement à La Réunion",
+    "description": "L’AFP diffuse les images de l’arrivée de la candidate du Rassemblement national à La Réunion après son passage à Mayotte."
+  },
+  {
+    "id": "assemblee-information-victimes-20261214",
+    "date": "2026-12-14",
+    "kind": "past",
+    "category": "calendrier",
+    "dateKind": "evenement",
+    "candidates": ["lepen", "ruffin", "attal"],
+    "sources": [
+      "assemblee-scrutin-10425-victimes",
+      "assemblee-ta-404-victimes"
+    ],
+    "title": "L’Assemblée adopte le texte sur l’information des victimes avant une libération",
+    "description": "Les 312 votants ont approuvé le texte sur les violences sexistes et sexuelles, dont Marine Le Pen et François Ruffin. Gabriel Attal a ensuite précisé son intention de voter pour. La mise au point laisse le décompte inchangé."
   }
 ]

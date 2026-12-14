@@ -9,17 +9,10 @@ import {
   legislativeVotes,
   cetaArchive,
   voteCases,
-  independentVotes,
-  relatedProposalsByBallot,
+  independentGroups,
 } from '../lib/votes-data';
 import { chambers, positionLabel } from '../lib/legislative-votes.mjs';
 import '../styles/votes.css';
-const independentGroups = legislativeVotes.ballots.flatMap((ballot) => {
-  const records = independentVotes.filter((v) => v.ballot.id === ballot.id);
-  return records.length || !ballot.positions.length
-    ? [{ ballot, records, proposals: relatedProposalsByBallot.get(ballot.id) }]
-    : [];
-});
 ---
 
 <Base

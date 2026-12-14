@@ -284,15 +284,25 @@ test('le retrait quitte les candidatures en cours et conserve le dossier et la b
   }
 });
 
-test('la recherche expose chaque dossier de votes, évolution, rendez-vous et brève à sa propre adresse', async ({
+test('la recherche expose chaque scrutin autonome, dossier de votes, évolution, rendez-vous et brève à sa propre adresse', async ({
   request,
   page,
 }) => {
   const result = await request.get('/api/recherche.json');
   expect(result.ok()).toBe(true);
   const entries = (await result.json()) as { type: string; url: string }[];
+  await page.goto('/votes/');
+  const individualVotes = await page
+    .locator('main [id^="scrutin-"]')
+    .evaluateAll((anchors) => anchors.map((a) => '/votes/#' + a.id));
   for (const [type, paths] of [
-    ['vote', votes.cases.map((v) => `/votes/dossiers/${v.id}/`)],
+    [
+      'vote',
+      [
+        ...votes.cases.map((v) => `/votes/dossiers/${v.id}/`),
+        ...individualVotes,
+      ],
+    ],
     ['evolution', evolution.tracks.map((v) => '/evolution/#dossier=' + v.id)],
     ['agenda', agenda.events.map((e) => '/agenda/#' + e.id)],
   ] as const) {

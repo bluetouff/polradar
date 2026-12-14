@@ -6,6 +6,8 @@ published: '2026-12-09'
 updated: '2026-12-14'
 sources:
   [
+    tanguy-plf-20261214,
+    tanguy-plf-20261214-425s,
     assemblee-scrutin-10421-censure-plfss-2027,
     assemblee-scrutin-10422-censure-plfss-2027,
     assemblee-scrutin-10423-censure-plf-2027,
@@ -89,6 +91,8 @@ Après ces rejets, [Sébastien Lecornu engage la responsabilité du gouvernement
 Sur les **recettes de l’État**, la motion de Mathilde Panot, Cyrielle Chatelain et Stéphane Peu recueille [125 voix](https://www.assemblee-nationale.fr/dyn/17/scrutins/10423) et celle de Boris Vallaud [166](https://www.assemblee-nationale.fr/dyn/17/scrutins/10424). Le gouvernement utilise ensuite le 49.3 pour la seconde partie du budget de l’État. [Premier résultat sur LCP](https://www.youtube.com/watch?v=i3x8-wOR5A8) · [Compte rendu de la procédure](https://www.assemblee-nationale.fr/dyn/actualites-accueil-hub/rejet-de-deux-motions-de-censure-suite-a-l-engagement-de-la-responsabilite-du-gouvernement-49-al.3-sur-la-premiere-partie-du-projet-de-loi-de-fin).
 
 Le seuil de **288 voix** s’applique à chaque motion séparément. Un député peut en soutenir plusieurs, comme le montrent [les quatre votes de François Ruffin](/breves/budgets-2027-motions-14-decembre/). Additionner les voix compterait donc plusieurs fois les mêmes députés.
+
+**Le RN critique le budget et refuse la censure.** À la tribune, [Jean-Philippe Tanguy explique la position de son groupe](https://www.youtube.com/watch?v=MBqn94mdZ0Y&t=425s). Seules les voix favorables à la censure sont recensées. L’absence d’un nom dans le [scrutin sur la motion de Boris Vallaud](https://www.assemblee-nationale.fr/dyn/17/scrutins/10424) ne permet donc pas de compter un vote en faveur du budget.
 
 ## Les chiffres du déficit selon le périmètre et la version du texte
 

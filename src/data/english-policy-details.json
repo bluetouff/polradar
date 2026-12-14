@@ -6809,5 +6809,139 @@
         "unit": "%"
       }
     }
+  },
+  "melenchon-outre-mer-plan-investissement": {
+    "from": "478a28b38ba0644d81290eec3008d7010e85ad57ff47773186d8d10c7cf11483",
+    "edition": "the December 2026 plan for the overseas territories",
+    "locators": [
+      "Section II · Funding over the five-year term",
+      "4:45 to 6:26 · Funding for investment across the overseas territories"
+    ],
+    "timing": "Each year of the five-year term.",
+    "beneficiaries": "All French overseas territories.",
+    "amounts": [
+      {
+        "label": "Annual funding for the overseas plan",
+        "unit": "euros",
+        "condition": "All territories combined, totalling €10 billion over five years."
+      }
+    ]
+  },
+  "melenchon-martinique-octroi-de-mer": {
+    "from": "ff9a9858a6c1659d9b24d99e8c6387234242e97839563da21d2e5257dcc06b33",
+    "edition": "the interview with RCI Martinique on 13 December 2026",
+    "locators": ["3:31 to 4:44 · Dock dues and local revenue"]
+  },
+  "melenchon-outre-mer-distribution-plafond": {
+    "from": "84fff4dd4b581bc9e394ed09b21abd8ddc8b3cf9aca5c8c98ad9e0c976d53f36",
+    "edition": "the December 2026 plan for the overseas territories",
+    "locators": [
+      "Section 2.1 · Monopolies and local production · Retail groups’ market shares",
+      "2:49 to 3:11 · Breaking up monopolies"
+    ],
+    "metrics": {
+      "plafond-distribution": {
+        "label": "Maximum market share per retail group",
+        "unit": "%"
+      }
+    }
+  },
+  "melenchon-outre-mer-coefficient-hopitaux": {
+    "from": "53fe3726781326c4f14bcb58ef6158fec2483d942a8a6309c39332853b859344",
+    "edition": "the December 2026 plan for the overseas territories",
+    "locators": ["Section II · Geographic adjustment for health facilities"],
+    "beneficiaries": "Health facilities in Réunion, Mayotte, Guadeloupe, Martinique and French Guiana."
+  },
+  "melenchon-antilles-sargasses-collecte-large": {
+    "from": "f61e688d6f97cdc40053c097e11a34ed85908cf800382ea5f4b95441b5995857",
+    "edition": "the interview with RCI Martinique on 13 December 2026",
+    "locators": [
+      "9:32 to 10:39 · Collecting sargassum offshore",
+      "Section 3.1 · French Caribbean · Action plan on sargassum"
+    ]
+  },
+  "melenchon-martinique-piste-aeroport-aime-cesaire": {
+    "from": "75942525bb79a30f38e29c8f3d9f61cfdf1914df42a9f32a7437041071e8f03d",
+    "edition": "the December 2026 plan for the overseas territories",
+    "locators": [
+      "Section 3.1 · French Caribbean · Aimé Césaire airport runway"
+    ],
+    "metrics": {
+      "part-piste": {
+        "label": "Share of the runway reconstruction programme funded",
+        "unit": "%"
+      }
+    }
+  },
+  "melenchon-antilles-alerte-tsunami": {
+    "from": "0ac4f35b4f2d5e965d921737290fe68dab2da9d2da687d2f5d5eed10f43c8ca1",
+    "edition": "the December 2026 plan for the overseas territories",
+    "locators": ["Section 3.1 · French Caribbean · Tsunami detection"]
+  },
+  "melenchon-antilles-plan-ouragan-majeur": {
+    "from": "42046013df6c871c5d7c0e2302aebf2df6d07200479bce4139ed99c5f5a8addd",
+    "edition": "the December 2026 plan for the overseas territories",
+    "locators": ["Section 3.1 · French Caribbean · Major hurricane plan"]
+  },
+  "melenchon-guyane-classes-primaire": {
+    "from": "edc02f278ce6b13e89f944b1ed9f882bee3161c702556819f623da3de7baa23c",
+    "edition": "the December 2026 plan for the overseas territories",
+    "locators": ["Section 3.2 · French Guiana · Schools and primary classes"],
+    "timing": "Over the next ten years according to the December 2026 plan.",
+    "metrics": {
+      "classes-primaire": {
+        "label": "New primary classes",
+        "unit": "classes"
+      }
+    }
+  },
+  "melenchon-guyane-foncier-collectivite-peuples-autochtones": {
+    "from": "683ef26755363244b2d067a1d8b81cb7a802bbd58c1eb4bc6ec28dbb4c529b63",
+    "edition": "the December 2026 plan for the overseas territories",
+    "locators": ["Section 3.2 · French Guiana · Land transfers at no charge"],
+    "beneficiaries": "The territorial authority and Indigenous peoples of French Guiana.",
+    "metrics": {
+      "ctg": {
+        "label": "Land for the territorial authority of French Guiana",
+        "unit": "hectares"
+      },
+      "autochtones": {
+        "label": "Land for Indigenous peoples",
+        "unit": "hectares"
+      }
+    }
+  },
+  "melenchon-mayotte-deuxieme-hopital": {
+    "from": "2c3cddcb8f26496f36eb9c1f6e55feeea7801ae99a4ae214776ce3aaf79868f0",
+    "edition": "the December 2026 plan for the overseas territories",
+    "locators": [
+      "Section 3.4 · Mayotte · Second hospital and temporary facility"
+    ],
+    "timing": "Until the second hospital is operational."
+  },
+  "melenchon-mayotte-aide-medicale-etat": {
+    "from": "99bf1825b6ca41e3dca660715b3368612b34407362a406d75cd6db1e51c4b230",
+    "edition": "the December 2026 plan for the overseas territories",
+    "locators": ["Section 3.4 · Mayotte · Healthcare and AME"]
+  },
+  "melenchon-mayotte-routes-mamoudzou": {
+    "from": "51d47e37c5f5746e5dbbf904e79ec2e30c18ab9dd862cec72c97b190e3b08a2d",
+    "edition": "the December 2026 plan for the overseas territories",
+    "locators": ["Section 3.4 · Mayotte · Roads serving Mamoudzou"]
+  },
+  "melenchon-mayotte-cables-vents": {
+    "from": "c29495b2bb324e890218c46f446b5494814346208464419fcd068d285a395b8a",
+    "edition": "the December 2026 plan for the overseas territories",
+    "locators": ["Section 3.4 · Mayotte · Overhead cables"]
+  },
+  "melenchon-mayotte-reboisement-eau": {
+    "from": "361c1473e23948bb83c4ea5270223862b96ff428579bc16db4f65b172542be2e",
+    "edition": "the December 2026 plan for the overseas territories",
+    "locators": ["Section 3.4 · Mayotte · Vegetation and water infiltration"]
+  },
+  "melenchon-reunion-reprise-usines-sucre": {
+    "from": "13741592cda2300bf142850a198f0ab5fe7dcedaacf031f441ecb64a7199f37c",
+    "edition": "the December 2026 plan for the overseas territories",
+    "locators": ["Section 3.6 · Réunion · Local ownership of sugar mills"]
   }
 }

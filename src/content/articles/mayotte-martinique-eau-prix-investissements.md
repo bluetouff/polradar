@@ -3,9 +3,11 @@ title: 'À Mayotte et en Martinique, qui paierait pour l’eau et la production 
 description: 'Marine Le Pen donne un délai pour l’eau à Mayotte. Jean-Luc Mélenchon chiffre une capacité de financement nationale. David Lisnard veut changer les règles du commerce avec les îles voisines.'
 category: Comprendre
 published: '2026-12-13'
-updated: '2026-12-13'
+updated: '2026-12-14'
 sources:
   [
+    melenchon-plan-outre-mer-20261210,
+    melenchon-rci-martinique-20261213,
     lepen-boueni-20261213,
     lepen-mtsamboro-20261212,
     melenchon-jt-martinique-20261213,
@@ -30,6 +32,18 @@ Au [journal de Martinique La 1ère du 12 décembre](https://www.youtube.com/watc
 Il prend [l’exemple d’hôpitaux qui achèteraient du savon fabriqué sur place](https://www.youtube.com/watch?v=GM4wOffhdOo&t=167s). Le candidat précise qu’il improvise cet exemple. La [proposition sur les achats publics](/mesures/melenchon-martinique-debouches-commande-publique/) laisse donc ouverte la liste des produits concernés.
 
 Interrogé sur le financement, il estime qu’un [pôle public bancaire](/mesures/melenchon-pole-public-bancaire-assurance-bpi/) pourrait orienter **au moins 100 milliards d’euros par an** d’épargne vers l’investissement public [à l’échelle de la France](https://www.youtube.com/watch?v=GM4wOffhdOo&t=496s). Il ne réserve aucune fraction précise de cette somme aux [projets de géothermie et d’énergies marines en Martinique](/mesures/melenchon-martinique-geothermie-energies-marines/).
+
+## Deux milliards par an pour quels projets ?
+
+Le [plan de Jean-Luc Mélenchon pour les outre-mer](https://melenchon2027.fr/programme/plans-thematiques/outre-mer/) prévoit **2 milliards d’euros par an pendant cinq ans**. [Sur RCI, le 13 décembre](https://www.youtube.com/watch?v=mbixLv56gGs&t=285s), il cite un rétablissement de l’impôt sur la fortune parmi les recettes possibles. Il ne chiffre pas la part de cet impôt qui reviendrait aux outre-mer.
+
+Les [10 milliards sur le quinquennat](/mesures/melenchon-outre-mer-plan-investissement/) financeraient un plan commun aux territoires. Les [40 milliards de Marine Le Pen](/mesures/lepen-outremer-budget-annuel-cinq-ans/) désignent le budget annuel total qu’elle vise pour les outre-mer la dernière année. Soustraire ces montants mélangerait deux durées et deux périmètres.
+
+Le deuxième hôpital de Mayotte permet de comparer plus précisément les engagements. [Marine Le Pen prévoit un deuxième pôle hospitalier](/mesures/lepen-mayotte-second-pole-hospitalier/). [Jean-Luc Mélenchon veut accélérer le chantier](/mesures/melenchon-mayotte-deuxieme-hopital/) et maintenir l’hôpital provisoire jusqu’à l’ouverture du nouveau. Son plan prévoit aussi [l’aide médicale de l’État à Mayotte](/mesures/melenchon-mayotte-aide-medicale-etat/).
+
+## En Martinique, agir sur les prix sans supprimer une recette locale
+
+[Sur RCI](https://www.youtube.com/watch?v=mbixLv56gGs&t=211s), Mélenchon défend [l’octroi de mer](/mesures/melenchon-martinique-octroi-de-mer/) qui alimente les budgets locaux. Son plan vise les distributeurs. Au-delà de [25 % de parts de marché](/mesures/melenchon-outre-mer-distribution-plafond/), un groupe pourrait devoir vendre des magasins. La zone de calcul compte ici. Une enseigne peut peser davantage dans une commune que sur toute une île. Le document ne précise pas le territoire retenu.
 
 ## Que faudrait-il négocier à Bruxelles ?
 

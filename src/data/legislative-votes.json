@@ -2487,6 +2487,79 @@
         }
       ],
       "rectification": null
+    },
+    {
+      "id": "an17-10425",
+      "chamber": "assemblee",
+      "term": "17e législature",
+      "number": 10425,
+      "contextOnly": true,
+      "date": "2026-12-14",
+      "dateKind": "seance",
+      "title": "Ensemble de la proposition de loi visant à garantir l’information et la protection effective des victimes de violences sexistes et sexuelles lors de la libération de leur agresseur, texte de la commission mixte paritaire",
+      "shortTitle": "Information des victimes avant une libération",
+      "kind": "ensemble",
+      "decision": "adopte",
+      "context": "Les députés se prononcent sur l’ensemble du compromis amendé en séance. Pour les infractions visées, le texte prévoit d’avertir les victimes avant une sortie, même provisoire, sauf si elles s’y opposent.",
+      "tally": {
+        "voters": 312,
+        "expressed": 312,
+        "for": 312,
+        "against": 0,
+        "abstained": 0,
+        "majority": 157,
+        "nonVoters": null
+      },
+      "source": {
+        "title": "Assemblée nationale · scrutin public n° 10425 du 14 décembre 2026",
+        "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10425",
+        "sha256": "2ca6fae2c122a40503a8a7a6bfbbf499346c84625e329fd47555ec497a7dff51",
+        "checkedAt": "2026-12-14T18:15:33+01:00",
+        "locator": "Synthèse du vote, listes des groupes Rassemblement National et Écologiste et Social, puis mises au point."
+      },
+      "documents": [
+        {
+          "title": "Assemblée nationale · texte adopté n° 404, version provisoire",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/textes/l17t0404_texte-adopte-provisoire.pdf"
+        },
+        {
+          "title": "Assemblée nationale · dossier législatif",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/dossiers/information_protection_victimes_violences_sexuelles_17e"
+        }
+      ],
+      "positions": [
+        {
+          "candidate": "lepen",
+          "officialName": "Marine Le Pen",
+          "officialId": "PA720614",
+          "profileUrl": "https://www.assemblee-nationale.fr/dyn/deputes/PA720614",
+          "choice": "pour",
+          "groupAtTime": "Rassemblement National"
+        },
+        {
+          "candidate": "ruffin",
+          "officialName": "François Ruffin",
+          "officialId": "PA722142",
+          "profileUrl": "https://www.assemblee-nationale.fr/dyn/deputes/PA722142",
+          "choice": "pour",
+          "groupAtTime": "Écologiste et Social"
+        }
+      ],
+      "relatedProposals": [
+        {
+          "versionId": "renaissance-informer-systematiquement-les-victimes-avant-la-liberation-de-lauteur-de-vi-v1",
+          "context": "Renaissance propose aussi un guichet unique pour les victimes. Le vote concerne le texte parlementaire dans son ensemble."
+        },
+        {
+          "versionId": "dlf-droits-victimes-sortie-peine-v1",
+          "context": "Debout la France vise les aménagements de peine et les sorties anticipées. Le texte voté prévoit aussi une information avant une sortie temporaire."
+        },
+        {
+          "versionId": "melenchon-feminisme-telephones-grave-danger-bracelets-v1",
+          "context": "L’article 2 bis permet au juge de saisir le procureur en vue d’une téléprotection. La proposition de campagne associe deux dispositifs."
+        }
+      ],
+      "rectification": "Gabriel Attal et Laure Miller ont indiqué avoir voulu voter pour. Leurs intentions figurent dans les mises au point et ne s’ajoutent pas aux 312 voix pour."
     }
   ],
   "cases": [

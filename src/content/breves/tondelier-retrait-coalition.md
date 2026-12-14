@@ -12,3 +12,5 @@ Les adhérents du parti ont approuvé l’accord avec La France insoumise par **
 Le [texte présenté le 30 novembre](/breves/projet-accord-lfi-ecologistes/) porte aussi sur les élections législatives. Il prévoit des candidatures communes et réserve 95 circonscriptions aux Écologistes. [Lire le protocole](https://lesecologistes.fr/document/5aaH2VyUySaU3GsMOg2Yvl/accord-coalition-v2.pdf)
 
 **Mise à jour du 14 décembre.** Dans un [entretien du 13 décembre diffusé par Les Écologistes](https://www.youtube.com/watch?v=bo9aCi6rR2s&t=695s), Marine Tondelier dit vouloir ouvrir la coalition aux syndicalistes, aux membres d’associations, aux experts et aux électeurs. Elle ne cite pas de nouvelle organisation qui aurait rejoint l’accord.
+
+Au [Grand Jury du 13 décembre](https://www.youtube.com/watch?v=gIk3omfGWns&t=387s), Marine Tondelier précise que chaque formation conserve son programme. Elle distingue les objectifs négociés ensemble des propositions propres aux [Écologistes](/candidats/tondelier/) et à [La France insoumise](/candidats/melenchon/).
