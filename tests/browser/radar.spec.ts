@@ -173,9 +173,7 @@ test('le sélecteur limite les listes à une enquête et ouvre la paire dans son
   const target = pairs.find((p) => p.aNumber === 1 && p.bNumber === 4)!;
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/radar/');
-  await expect(
-    page.locator('#qualifications .rb-cell').first(),
-  ).toBeInViewport();
+  await expect(page.locator('#qualifications .rb-first a')).toBeInViewport();
   await page
     .getByRole('link', { name: 'Comparer le premier tour', exact: true })
     .press('Enter');

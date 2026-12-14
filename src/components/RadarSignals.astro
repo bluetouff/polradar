@@ -5,18 +5,21 @@ import {
   qualificationMap,
   selectRows,
   cellText,
-  symbols as frSymbols,
+  uncertainText,
+  cellReading,
   periodStart,
   dateLabel,
   types as frTypes,
 } from '../lib/radar/signal-model.mjs';
 import { formatDate as frDate, candidates } from '../lib/data';
+import RadarFirstRound from './RadarFirstRound.astro';
+import RadarSearch from './RadarSearch.astro';
 import CandidatePortrait from './CandidatePortrait.astro';
 import '../styles/radar-board.css';
 
 import { englishDate } from '../lib/english';
 import { englishExplorer } from '../lib/radar/english-explorer';
-import { englishSymbols, englishTypes } from '../lib/radar/signal-english.mjs';
+import { englishTypes } from '../lib/radar/signal-english.mjs';
 import { stabilityExample } from '../lib/radar/coverage.mjs';
 import { understanding } from '../lib/radar/understanding';
 import { atlas } from '../lib/radar/atlas.mjs';
@@ -36,7 +39,6 @@ const formatDate = en ? englishDate : frDate;
 const explorer = en ? englishExplorer : frExplorer;
 const feed = en ? englishFeed : frFeed;
 const types = en ? englishTypes : frTypes;
-const symbols = en ? englishSymbols : frSymbols;
 const { asOf } = explorer;
 const matrix = qualificationMap(
   selectRows(explorer, 30, 'end'),
@@ -113,116 +115,139 @@ const menu = [
 ---
 
 <div class="rb" id="qualifications">
+  {latest[0] && (
+    <RadarFirstRound
+      rows={latest[0].rows}
+      people={explorer.people}
+      {language}
+    />
+  )}
+  <RadarSearch home {language} />
   <section aria-labelledby="rb-title" class="rb-map">
     <div class="rb-heading">
       <h2 id="rb-title">
-        {t('Carte des qualifications', 'Who polled in the top two?')}
+        {t(
+          'Combien de fois parmi les deux premiers ?',
+          'How often did each candidate finish in the top two?',
+        )}
       </h2>
-      <a href={link('carte')}>{t('Tout voir ↗', 'Full table ↗')}</a>
+      <a href={link('carte')}>
+        {t('Toutes les enquêtes', 'All surveys')} ({matrix.surveys.length}) →
+      </a>
     </div>
     <p>
       {t(
-        'Présences dans les deux premiers / listes testées. Fin du terrain sur les 30 derniers jours.',
-        'Each fraction shows how often a candidate placed in the top two when listed. Dates show when fieldwork ended.',
+        'On compte les premières et deuxièmes places dans chaque sondage. Seuls les scénarios où le candidat figure sont pris en compte.',
+        'Each column is a first-round poll. Only scenarios that listed the candidate count towards their total.',
       )}
     </p>
     {latest.length ? (
-      <div
-        class="rb-table-wrap"
-        role="region"
-        aria-label={t(
-          'Qualifications par enquête récente',
-          'Top-two finishes by recent survey',
-        )}
-        tabindex="0"
-      >
-        <table class="rb-table">
-          <caption class="rb-sr">
-            {t(
-              'Premier tour, cinq terrains récents au maximum. Chaque fraction compte les listes où la candidature figure parmi les deux premières, sur les listes la testant.',
-              'First round, up to five recent surveys. Each fraction shows how often a candidate placed in the top two out of the lists that included them.',
-            )}
-          </caption>
-          <thead>
-            <tr>
-              <th scope="col">{t('Candidature', 'Candidate')}</th>
-              {latest.map((s) => (
-                <th scope="col" title={s.institute}>
-                  <span>{venues.get(s.institute) ?? s.institute}</span>
-                  <time datetime={s.end}>{dateLabel(s.end)}</time>
+      <>
+        <div
+          class="rb-table-wrap"
+          role="region"
+          aria-label={t(
+            'Qualifications par enquête récente',
+            'Top-two finishes by recent survey',
+          )}
+          tabindex="0"
+        >
+          <table class="rb-table">
+            <caption class="rb-sr">
+              {t(
+                'Présences parmi les deux premiers par candidat et par enquête. Dates de fin de terrain sur les 30 derniers jours.',
+                'Top-two finishes by candidate and poll. Dates show when fieldwork ended in the past 30 days.',
+              )}
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">
+                  {t('Premier tour', 'First round')}
+                  <span class="rb-window">
+                    {t('30 derniers jours', 'Past 30 days')}
+                  </span>
                 </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {matrix.lines.slice(0, 6).map((line) => {
-              const person = people.get(line.id);
-              return (
-                <tr>
-                  <th scope="row">
-                    <a href={link('carte', { candidat: line.id })}>
-                      {person && (
-                        <CandidatePortrait
-                          candidate={person}
-                          compact
-                          {language}
-                        />
-                      )}
-                      <span>{line.name}</span>
-                    </a>
+                {latest.map((s) => (
+                  <th scope="col" title={s.institute}>
+                    <span>{venues.get(s.institute) ?? s.institute}</span>
+                    <time datetime={s.end}>{dateLabel(s.end)}</time>
                   </th>
-                  {latest.map((s, i) => {
-                    const cell = line.cells[i];
-                    const label =
-                      line.name +
-                      ' · ' +
-                      s.institute +
-                      ' · ' +
-                      formatDate(s.end) +
-                      ' · ' +
-                      symbols[cell.status] +
-                      (cell.total
-                        ? ' · ' +
-                          cell.yes +
-                          t(' sur ', ' out of ') +
-                          cell.total +
-                          (cell.unresolved
-                            ? ', ' +
-                              cell.unresolved +
-                              t(' indécis', ' inconclusive')
-                            : '')
-                        : '');
-                    return (
-                      <td>
-                        {cell.total ? (
-                          <a
-                            class={'rb-cell rb-' + cell.status}
-                            aria-label={label}
-                            title={label}
-                            href={link('carte', {
-                              candidat: line.id,
-                              enquete: s.id,
-                            })}
-                          >
-                            {cellText(cell)}
-                          </a>
-                        ) : (
-                          <span
-                            class="rb-cell rb-absent"
-                            aria-label={t('Non testé', 'Not tested')}
-                          >
-                            ·
-                          </span>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {matrix.lines.slice(0, 6).map((line) => {
+                const person = people.get(line.id);
+                return (
+                  <tr>
+                    <th scope="row">
+                      <a href={link('carte', { candidat: line.id })}>
+                        {person && (
+                          <CandidatePortrait
+                            candidate={person}
+                            compact
+                            {language}
+                          />
                         )}
-                      </td>
-                    );
-                  })}
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
-      </div>
+                        <span>{line.name}</span>
+                      </a>
+                    </th>
+                    {latest.map((s, i) => {
+                      const cell = line.cells[i];
+                      const label = [
+                        line.name,
+                        s.institute,
+                        formatDate(s.end),
+                        cellReading(cell, en),
+                      ].join(' · ');
+                      return (
+                        <td>
+                          {cell.total ? (
+                            <a
+                              class={'rb-cell rb-' + cell.status}
+                              aria-label={label}
+                              href={link('carte', {
+                                candidat: line.id,
+                                enquete: s.id,
+                              })}
+                            >
+                              <span>{cellText(cell, en)}</span>
+                              {cell.unresolved ? (
+                                <small>{uncertainText(cell, en)}</small>
+                              ) : (
+                                <span class="rb-dots" aria-hidden="true">
+                                  {Array.from(
+                                    { length: cell.total },
+                                    (_, j) => (
+                                      <i
+                                        class:list={{ filled: j < cell.yes }}
+                                      />
+                                    ),
+                                  )}
+                                </span>
+                              )}
+                            </a>
+                          ) : (
+                            <span class="rb-cell rb-absent">
+                              {cellText(cell, en)}
+                            </span>
+                          )}
+                        </td>
+                      );
+                    })}
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+        <p class="rb-reading">
+          {t(
+            'Choisissez un résultat pour voir les scores et les sources. Les dates indiquent la fin du sondage.',
+            'Select a result for scores and sources. Dates show when fieldwork ended.',
+          )}
+        </p>
+      </>
     ) : (
       <p>
         {t(
@@ -231,23 +256,9 @@ const menu = [
         )}
       </p>
     )}
-    <div class="rb-key">
-      {Object.entries(symbols).map(([k, v]) => (
-        <span>
-          <i class={'rb-' + k}></i>
-          {v}
-        </span>
-      ))}
-      <span>
-        {t(
-          '* Au moins une liste indéterminée',
-          '* At least one inconclusive result',
-        )}
-      </span>
-    </div>
     {feature && (
       <a class="rb-pair" href={'/radar/bascules/#pivot=' + feature.id}>
-        <strong>Avec ou sans {feature.name} →</strong>
+        <strong>Avec ou sans {feature.name} →</strong>
         {feature.rows.map((r: { change: boolean; a: { institut: string } }) => (
           <span>
             <svg
@@ -267,26 +278,20 @@ const menu = [
                 stroke="var(--carbon-signal, #a23a17)"
               />
             </svg>
-            {r.a.institut} · {r.change ? 'Inversion' : 'Même deuxième'}
+            {r.a.institut} · {r.change ? 'Le deuxième change' : 'Même deuxième'}
           </span>
         ))}
       </a>
     )}
     <div class="rb-tools">
-      <a class="rb-more" href={link('carte')}>
-        {en
-          ? 'Surveys in the past 30 days (' + matrix.surveys.length + ')'
-          : 'Les ' + matrix.surveys.length + ' enquêtes'}{' '}
-        →
-      </a>
       {!en && (
         <a class="rb-more" href="/radar/comprendre/#vue=configurations">
-          Configurations →
+          Selon la liste de candidats →
         </a>
       )}
       {example && (
         <a class="rb-more" href={'/radar/bascules/#candidat=' + example.id}>
-          Indicateurs →
+          Stabilité du classement →
         </a>
       )}
       {!en && (
@@ -298,7 +303,9 @@ const menu = [
   </section>
   <section class="rb-log" id="journal" aria-labelledby="rb-log-title">
     <div class="rb-heading">
-      <h2 id="rb-log-title">{t('Journal des signaux', 'Polling signals')}</h2>
+      <h2 id="rb-log-title">
+        {t('Les derniers changements', 'Changes in the polls')}
+      </h2>
       {!en && <a href="/radar/memoire/">Rejouer ↗</a>}
     </div>
     <div
@@ -434,6 +441,19 @@ const menu = [
   }
 </style>
 <script>
+  const reading = document.querySelector('.rb-reading');
+  if (reading) {
+    const hint = reading.textContent;
+    const table = document.querySelector('.rb-table')!;
+    const update = () => {
+      const active = table.querySelector(
+        '.rb-cell:focus-visible, .rb-cell:hover',
+      );
+      reading.textContent = active?.getAttribute('aria-label') ?? hint;
+    };
+    for (const event of ['pointerover', 'pointerout', 'focusin', 'focusout'])
+      table.addEventListener(event, update);
+  }
   const options =
     document.querySelectorAll<HTMLAnchorElement>('[data-rb-days]');
   for (const a of options)

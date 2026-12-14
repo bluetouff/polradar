@@ -10,11 +10,25 @@ test('Les deux rubriques du Radar restent lisibles sur mobile et la case est par
     await page.setViewportSize({ width, height: 844 });
     await page.goto('/radar/');
     await expect(
-      page.getByRole('heading', { name: 'Carte des qualifications' }),
+      page.getByRole('heading', {
+        name: 'Qui arrive en tête au premier tour ?',
+      }),
     ).toBeInViewport();
-    await expect(
-      page.locator('.rb-table tbody a.rb-cell').first(),
-    ).toBeInViewport();
+    await expect(page.locator('.rb-places dt')).toHaveText([
+      '1ʳᵉ place',
+      '2ᵉ place',
+    ]);
+    await expect(page.locator('.rb-places dd').last()).toBeInViewport();
+    await expect(page.locator('.rb-first a')).toBeInViewport();
+    const cell = page.locator('.rb-table tbody a.rb-cell').first();
+    await cell.scrollIntoViewIfNeeded();
+    await expect(cell).toBeInViewport();
+    await expect(cell).toHaveAccessibleName(
+      /deux premiers|Classement indéterminé/,
+    );
+    await expect(page.locator('.rb-table tbody')).not.toContainText(
+      /\d\/\d|[?*]/,
+    );
     await expect(page.locator('.rb-log h2')).toBeVisible();
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth),
@@ -23,6 +37,8 @@ test('Les deux rubriques du Radar restent lisibles sur mobile et la case est par
   const first = page.locator('.rb-table td a').first();
   const name = await first.getAttribute('aria-label');
   const link = new URL((await first.getAttribute('href')) || '', page.url());
+  await first.focus();
+  await expect(page.locator('.rb-reading')).toHaveText(name!);
   await first.press('Enter');
   const panel = page.locator('.rs-inspector');
   await expect(panel).toBeVisible();
@@ -46,6 +62,65 @@ test('Les deux rubriques du Radar restent lisibles sur mobile et la case est par
   await expect(cell).toBeFocused();
   expect(errors).toEqual([]);
 });
+test('Les deux rangs correspondent au dernier sondage de premier tour pour tous les scénarios', async ({
+  page,
+  request,
+}) => {
+  type Row = {
+    survey: string;
+    round: string;
+    end: string;
+    published: string;
+    id: string;
+    results: { id: string; rank: number | null }[];
+  };
+  const doc: {
+    rows: Row[];
+    people: { id: string; name: string }[];
+    asOf: string;
+  } = await (await request.get('/api/radar/explorer.json')).json();
+  const recent = doc.rows
+    .filter(
+      (r) =>
+        r.round === 'premier' && r.end <= doc.asOf && r.published <= doc.asOf,
+    )
+    .sort(
+      (a, b) =>
+        b.end.localeCompare(a.end) ||
+        b.published.localeCompare(a.published) ||
+        a.id.localeCompare(b.id),
+    );
+  const rows = recent.filter((r) => r.survey === recent[0].survey);
+  await page.goto('/radar/');
+  await expect(page.locator('.rb-first time')).toHaveAttribute(
+    'datetime',
+    recent[0].end,
+  );
+  for (const rank of [1, 2]) {
+    const results = page.locator('.rb-places dd').nth(rank - 1);
+    const counts = new Map<string, number>();
+    for (const row of rows) {
+      const winners = row.results.filter((r) => r.rank === rank);
+      if (winners.length === 1)
+        counts.set(winners[0].id, (counts.get(winners[0].id) ?? 0) + 1);
+    }
+    await expect(results.locator('.rb-track .filled')).toHaveCount(rows.length);
+    for (const [id, n] of counts) {
+      const name = doc.people.find((p) => p.id === id)!.name;
+      const line = results
+        .locator('.rb-finish')
+        .filter({ has: page.getByText(name, { exact: true }) });
+      await expect(line.locator('.rb-count')).toHaveText(
+        n + ' fois sur ' + rows.length,
+      );
+      await expect(line.locator('.rb-track i')).toHaveCount(rows.length);
+      await expect(line.locator('.filled')).toHaveCount(n);
+    }
+  }
+  await page.locator('.rb-first a').press('Enter');
+  await expect(page).toHaveURL(/\/(radar\/enquetes|sondages)\//);
+});
+
 test('Les périodes du journal respectent le flux publié et les signaux ouvrent leurs preuves', async ({
   page,
   request,
@@ -154,6 +229,7 @@ test('Sans JavaScript la lecture des résultats et les liens de preuves restent 
     viewport: { width: 320, height: 740 },
   });
   await page.goto('/radar/');
+  await expect(page.locator('.rb-places')).toBeInViewport();
   await expect(page.locator('.rb-table')).toBeVisible();
   await expect(page.locator('#radar-question')).toBeHidden();
   await page.locator('[data-rb-days="30"]').click();

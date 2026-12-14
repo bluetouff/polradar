@@ -24,7 +24,7 @@
   display: none;
 }
 .rs-head,
-.rs-inspector > .rs-links {
+.rs-inspector > .rs-links:first-child {
   justify-content: space-between;
 }
 .rs-head,
@@ -98,7 +98,7 @@
 }
 .rs-map {
   border-collapse: separate;
-  border-spacing: 3px;
+  border-spacing: 0;
   width: 100%;
   margin: 0;
   font-size: 0.92rem;
@@ -111,9 +111,12 @@
   padding: 0;
   vertical-align: middle;
 }
+.rs-map tbody :is(th, td) {
+  border-bottom: 1px solid var(--rb-edge);
+}
 .rs-map th {
   font-weight: 550;
-  min-width: 6.25rem;
+  min-width: 6.75rem;
   position: sticky;
 }
 .rs-map thead th {
@@ -151,11 +154,12 @@
 .rs-map .rb-cell {
   width: 100%;
   border: 0;
-  font-weight: 620;
-  padding: 0.2rem;
+  padding: 0.35rem 0.2rem;
+  font-size: 0.9rem;
+  font-family: inherit;
 }
 .rs-map button[aria-pressed='true'] {
-  box-shadow: inset 0 0 0 3px var(--carbon-shadow, #953c15);
+  box-shadow: inset 0 0 0 2px var(--rb-green);
 }
 .rs-map button:focus-visible {
   outline-offset: -3px;
@@ -171,6 +175,17 @@
 }
 .rs-inspector {
   border-top: 2px solid var(--rb-green);
+}
+.rs-inspector > .rs-links:last-child {
+  border-top: 1px solid var(--rb-edge);
+  padding-top: 0.9rem;
+  margin-top: 1rem;
+}
+.rs-inspector > p {
+  background: var(--carbon-raised, #eff6f3);
+  padding: 0.65rem 0.85rem;
+  color: var(--rb-ink);
+  font-size: 1rem;
 }
 .rs summary {
   cursor: pointer;
@@ -256,7 +271,7 @@
     font-size: 0.85rem;
   }
   .rs-map th {
-    min-width: 5rem;
+    min-width: 5.85rem;
   }
   .rs-scroll {
     scroll-padding-left: 7rem;

@@ -1,7 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
 import RadarSignals from '../../components/RadarSignals.astro';
-import RadarSearch from '../../components/RadarSearch.astro';
 import Icon from '../../components/Icon.astro';
 import '../../styles/radar.css';
 import EnglishPollTable from '../../components/EnglishPollTable.astro';
@@ -89,7 +88,6 @@ const paths = [
     <p class="radar-intro-description">
       French presidential polls and the official notices filed by pollsters.
     </p>
-    <RadarSearch home language="en" />
   </header>
   <RadarSignals language="en" />
   <nav class="radar-paths" aria-label="Explore the polling Radar">

@@ -3,10 +3,11 @@ import { scoreOf, combined } from '../lib/radar/exploration.mjs';
 import {
   windows,
   types as frTypes,
-  symbols as frSymbols,
   periodStart,
   dateLabel,
   cellText,
+  uncertainText,
+  cellReading,
   selectRows,
   qualificationMap,
   pairedPositions,
@@ -18,7 +19,6 @@ import {
 
 import {
   englishTypes,
-  englishSymbols,
   englishRank,
   englishChange,
 } from '../lib/radar/signal-english.mjs';
@@ -26,7 +26,6 @@ const en = document.documentElement.lang === 'en';
 const t = (fr, english) => (en ? english : fr);
 const locale = t('fr-FR', 'en-GB');
 const types = en ? englishTypes : frTypes;
-const symbols = en ? englishSymbols : frSymbols;
 const root = document.querySelector('#radar-signals');
 const switches = JSON.parse(root?.dataset.switches || '[]');
 const profiles = new Set(JSON.parse(root?.dataset.profiles || '[]'));
@@ -327,10 +326,10 @@ function mount(data, feed) {
         ' · ' +
         plural(
           surveys.reduce((s, r) => s + r.rows.length, 0),
-          t('liste', 'list'),
+          t('scénario', 'scenario'),
         ) +
         t(
-          ' au premier tour. Chaque case compte les présences dans les deux premiers sur les listes qui testent le nom.',
+          ' au premier tour. Combien de fois chaque candidat arrive-t-il premier ou deuxième ? Seuls les scénarios où son nom figure comptent.',
           ' in the first round. Each cell shows how often a candidate placed in the top two across the lists that included them.',
         ),
     );
@@ -361,10 +360,6 @@ function mount(data, feed) {
         ),
       );
     }
-    const key = block('div', 'rb-key');
-    for (const [k, v] of Object.entries(symbols))
-      key.append(block('span', '', el('i', undefined, 'rb-' + k), v));
-    output.append(key);
     const inspector = block('aside', 'rs-inspector');
     inspector.tabIndex = -1;
     inspector.hidden = true;
@@ -415,63 +410,51 @@ function mount(data, feed) {
         url({ ...state, enquete: s.id, candidat: l.id }),
       );
       history.replaceState(null, '', detailLink.getAttribute('href'));
+      const more = links(
+        detailLink,
+        view(
+          t('Comparer les candidatures', 'Compare candidate lists'),
+          'conditions',
+          { candidat: l.id },
+        ),
+        anchor(
+          t('Son classement', 'View rankings'),
+          t(
+            '/radar/explorer/#vue=classement&candidat=',
+            '/en/radar/explorer/#vue=classement&candidat=',
+          ) + l.id,
+        ),
+      );
       inspector.replaceChildren(
         links(el('h3', l.name + ' · ' + s.institute), close),
-        text(
-          c.yes +
-            t(' dans les deux premiers, ', ' in the top two, ') +
-            c.no +
-            t(' hors des deux premiers, ', ' outside the top two, ') +
-            c.unresolved +
-            (c.unresolved > 1
-              ? t(' classements indéterminés.', ' inconclusive.')
-              : t(' classement indéterminé.', ' inconclusive.')),
-        ),
+        text(day(s[state.base]) + ' · ' + cellReading(c, en)),
         proofs(
           s.rows.filter((r) => scoreOf(r, l.id)),
           l.id,
         ),
-        links(
-          detailLink,
-          view(
-            t('Comparer les candidatures', 'Compare candidate lists'),
-            'conditions',
-            { candidat: l.id },
-          ),
-          anchor(
-            t('Son classement', 'View rankings'),
-            t(
-              '/radar/explorer/#vue=classement&candidat=',
-              '/en/radar/explorer/#vue=classement&candidat=',
-            ) + l.id,
-          ),
-        ),
+        more,
       );
       if (!en) {
         const flip = switches.find(
           ([survey, a, b]) => survey === s.id && [a, b].includes(l.id),
         );
         if (flip && c.status === 'mixed')
-          inspector
-            .querySelector('.rs-links')
-            .prepend(anchor('Voir la bascule de la deuxième place', flip[3]));
-        inspector
-          .querySelector('.rs-links')
-          .append(
-            anchor(
-              'Stabilité sur 30 jours',
-              '/radar/comprendre/#vue=configurations&candidat=' + l.id,
-            ),
-            ...(profiles.has(l.id)
-              ? [
-                  anchor(
-                    'Les cinq indicateurs',
-                    '/radar/bascules/#candidat=' + l.id,
-                  ),
-                ]
-              : []),
-            anchor('Rejouer les enquêtes', '/radar/memoire/#candidat=' + l.id),
-          );
+          more.prepend(anchor('Voir la bascule de la deuxième place', flip[3]));
+        more.append(
+          anchor(
+            'Stabilité sur 30 jours',
+            '/radar/comprendre/#vue=configurations&candidat=' + l.id,
+          ),
+          ...(profiles.has(l.id)
+            ? [
+                anchor(
+                  'Les cinq indicateurs',
+                  '/radar/bascules/#candidat=' + l.id,
+                ),
+              ]
+            : []),
+          anchor('Rejouer les enquêtes', '/radar/memoire/#candidat=' + l.id),
+        );
       }
       inspector.hidden = false;
       if (focus) {
@@ -489,22 +472,17 @@ function mount(data, feed) {
         const c = l.cells[i],
           td = tr.insertCell();
         if (!c.total) {
-          td.append(el('span', '·', 'rb-cell rb-absent'));
-          td.setAttribute('aria-label', t('Non testé', 'Not tested'));
+          td.append(el('span', cellText(c, en), 'rb-cell rb-absent'));
           continue;
         }
-        const b = el('button', cellText(c), 'rb-cell rb-' + c.status);
+        const b = el('button', cellText(c, en), 'rb-cell rb-' + c.status);
+        if (c.unresolved) b.append(el('small', uncertainText(c, en)));
         b.type = 'button';
         b.setAttribute(
           'aria-label',
-          [
-            l.name,
-            s.institute,
-            day(s[state.base]),
-            symbols[c.status],
-            c.yes + t(' sur ', ' out of ') + c.total,
-            c.unresolved + t(' indécis', ' inconclusive'),
-          ].join(' · '),
+          [l.name, s.institute, day(s[state.base]), cellReading(c, en)].join(
+            ' · ',
+          ),
         );
         b.setAttribute('aria-pressed', 'false');
         b.onclick = () => inspect(s, l, c, b, true);
@@ -518,8 +496,8 @@ function mount(data, feed) {
       box,
       text(
         t(
-          'Ouvrez une case pour les scores et les sources. Un astérisque indique au moins une liste indécise parmi des résultats déjà contrastés.',
-          'Select a cell for results and sources. An asterisk means at least one scenario is inconclusive and the remaining scenarios show different outcomes.',
+          'Ouvrez un résultat pour consulter les scores et les sources. Un classement reste incertain en cas d’égalité pour la deuxième place ou si les scores ne permettent pas de trancher.',
+          'Select a result for scores and sources. Ties for second place and incomplete rankings are flagged as unclear.',
         ),
       ),
       inspector,

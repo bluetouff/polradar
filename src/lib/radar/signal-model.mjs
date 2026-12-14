@@ -11,13 +11,6 @@ export const types = {
   duel: 'Premier duel recensé',
   convergence: 'Convergence',
 };
-export const symbols = {
-  all: 'Toujours',
-  mixed: 'Selon la liste',
-  none: 'Jamais',
-  unknown: 'Indéterminé',
-  absent: 'Non testé',
-};
 export const dateLabel = (day) => day.slice(8) + '/' + day.slice(5, 7);
 export const sign = (value) =>
   (value > 0 ? '+' : '') + value.toLocaleString('fr-FR') + ' pt';
@@ -32,7 +25,7 @@ export function classify(rows, id) {
   const yes = values.filter((s) => s.topTwo === true).length;
   const no = values.filter((s) => s.topTwo === false).length;
   const unresolved = values.length - yes - no;
-  /** @type {keyof typeof symbols} */
+  /** @type {'absent' | 'mixed' | 'unknown' | 'all' | 'none'} */
   const status = !values.length
     ? 'absent'
     : yes && no
@@ -44,11 +37,78 @@ export function classify(rows, id) {
           : 'none';
   return { status, yes, no, unresolved, total: values.length };
 }
-export function cellText(cell) {
-  if (!cell.total) return '·';
-  if (cell.status === 'unknown') return '?';
-  return cell.yes + '/' + cell.total + (cell.unresolved ? '*' : '');
+// A place is counted once per scenario, including when its holder cannot
+// be identified. A tie for first leaves neither place uniquely assigned.
+/**
+ * @param {Array<{results: Array<{id: string, rank: number | null}>}>} rows
+ */
+export function firstRoundPlaces(rows) {
+  return [1, 2].map((rank) => {
+    const counts = new Map();
+    for (const { results } of rows) {
+      const winners = results.filter((r) => r.rank === rank);
+      const tied =
+        winners.length > 1 ||
+        (rank === 2 && results.filter((r) => r.rank === 1).length > 1);
+      const id = tied ? null : (winners[0]?.id ?? null);
+      const key = id ?? tied;
+      const entry = counts.get(key) ?? { id, tied, count: 0 };
+      entry.count++;
+      counts.set(key, entry);
+    }
+    return [...counts.values()].sort(
+      (a, b) =>
+        Number(!a.id) - Number(!b.id) ||
+        b.count - a.count ||
+        (a.id ?? '').localeCompare(b.id ?? '') ||
+        Number(b.tied) - Number(a.tied),
+    );
+  });
 }
+
+export function cellText({ total, yes, unresolved }, en = false) {
+  if (!total) return en ? 'Not listed' : 'Hors liste';
+  if (total === unresolved) return en ? 'Unclear' : 'Incertain';
+  const confirmed = en ? String(yes) : yes + ' fois';
+  const range = yes + (en ? '–' : ' à ') + (yes + unresolved);
+  return (unresolved ? range : confirmed) + (en ? ' of ' : ' sur ') + total;
+}
+
+export function uncertainText({ unresolved, total }, en = false) {
+  if (!unresolved) return '';
+  if (unresolved === total)
+    return total + (en ? ' scenario' : ' scénario') + (total > 1 ? 's' : '');
+  if (en) return unresolved + ' unclear';
+  return unresolved + (unresolved === 1 ? ' incertain' : ' incertains');
+}
+
+export function cellReading(cell, en = false) {
+  const { yes, total, unresolved } = cell;
+  if (!total)
+    return en
+      ? 'Not listed in this poll.'
+      : 'Ce nom ne figure dans aucun scénario de cette enquête.';
+  const plural = total > 1 ? 's' : '';
+  if (unresolved === total)
+    return en
+      ? `Top-two status unknown in ${total} scenario${plural}.`
+      : `Classement indéterminé dans ${total} scénario${plural}.`;
+  if (en) {
+    return (
+      `Top two in ${yes} of ${total} scenario${plural} featuring this candidate.` +
+      (unresolved ? ` Another ${unresolved} could not be decided.` : '')
+    );
+  }
+  if (!yes && !unresolved)
+    return total === 1
+      ? 'Hors des deux premiers dans le seul scénario où ce nom est proposé.'
+      : `Ce nom figure dans ${total} scénarios, jamais parmi les deux premiers.`;
+  return (
+    `Parmi les deux premiers ${yes} fois sur ${total} scénario${plural} où ce nom est proposé.` +
+    (unresolved ? ` Classement incertain dans ${unresolved} cas.` : '')
+  );
+}
+
 export function selectRows(data, days, basis = 'published') {
   const start = periodStart(data.asOf, days);
   return data.rows

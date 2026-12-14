@@ -26,7 +26,9 @@ test('Le raccourci de la carte ouvre la paire d’enquêtes annoncée', async ({
   await expect(link.locator('span')).toHaveText(
     pivot!.rows.map(
       (r: { a: { institut: string }; change: boolean | null }) =>
-        r.a.institut + ' · ' + (r.change ? 'Inversion' : 'Même deuxième'),
+        r.a.institut +
+        ' · ' +
+        (r.change ? 'Le deuxième change' : 'Même deuxième'),
     ),
   );
   await link.press('Enter');
@@ -138,7 +140,7 @@ test('Les cinq indicateurs correspondent à l’export, le lien daté refuse une
   const indicators = page.locator(
     '.rb-map a[href^="/radar/bascules/#candidat="]',
   );
-  await expect(indicators).toHaveAccessibleName(/Indicateurs/);
+  await expect(indicators).toHaveAccessibleName(/Stabilité du classement/);
   await indicators.press('Enter');
   const select = page.locator('#ba-person');
   await expect(select).toBeVisible();

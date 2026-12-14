@@ -1,7 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Icon from '../../components/Icon.astro';
-import RadarSearch from '../../components/RadarSearch.astro';
 import RadarSeries from '../../components/RadarSeries.astro';
 import RadarSignals from '../../components/RadarSignals.astro';
 import RadarSwitch from '../../components/RadarSwitch.astro';
@@ -82,7 +81,6 @@ const previous = radarCore.archives.find(
           Au <time datetime={asOf}>{formatDate(asOf)}</time>
         </a>
       </p>
-      <RadarSearch home />
     </header>
     <section
       id="bilan-radar"

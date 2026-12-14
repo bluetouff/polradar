@@ -10,10 +10,11 @@ import { formatDate as frDate } from '../lib/data';
 import {
   dateLabel,
   cellText,
+  uncertainText,
+  cellReading,
   selectRows,
   qualificationMap,
   periodStart,
-  symbols as frSymbols,
   types as frTypes,
 } from '../lib/radar/signal-model.mjs';
 import '../styles/radar-board.css';
@@ -21,11 +22,7 @@ import '../styles/radar-signals.css';
 
 import { englishDate } from '../lib/english';
 import { englishExplorer } from '../lib/radar/english-explorer';
-import {
-  englishSymbols,
-  englishTypes,
-  englishSections,
-} from '../lib/radar/signal-english.mjs';
+import { englishTypes, englishSections } from '../lib/radar/signal-english.mjs';
 
 const sections = [
   ['carte', 'Qualifications'],
@@ -42,7 +39,6 @@ const formatDate = en ? englishDate : frDate;
 const explorer = en ? englishExplorer : frExplorer;
 const feed = en ? englishFeed : frFeed;
 const types = en ? englishTypes : frTypes;
-const symbols = en ? englishSymbols : frSymbols;
 const { asOf } = explorer;
 const recent = qualificationMap(
   selectRows(explorer, 30, 'end'),
@@ -139,8 +135,8 @@ const latest = feed.signals.filter((s) => s.date >= periodStart(asOf, 30));
       </h2>
       <p>
         {t(
-          'Pour chaque fin de terrain, nombre de listes où la candidature figure aux deux premières places sur celles qui la testent. Le point marque une absence, le point d’interrogation une incertitude et l’astérisque un résultat partiellement indéterminé.',
-          'Each column shows when fieldwork ended. Each fraction shows how often the candidate placed in the top two across the lists that included them. A dot means the candidate was absent. A question mark means the result is inconclusive. An asterisk flags a mix of definite and unresolved results.',
+          'Combien de fois chaque candidat arrive-t-il premier ou deuxième ? Chaque colonne donne la date de fin du sondage. Seuls les scénarios où le nom figure comptent. Les égalités et les rangs impossibles à établir restent incertains.',
+          'Each column shows when fieldwork ended. Only scenarios that listed the candidate count towards their total. Ties at the cut-off and incomplete rankings are flagged as unclear.',
         )}
       </p>
       <div
@@ -174,18 +170,19 @@ const latest = feed.signals.filter((s) => s.date >= periodStart(asOf, 30));
             {recent.lines.map((l) => (
               <tr>
                 <th scope="row">{l.name}</th>
-                {l.cells.map(
-                  (c: { status: keyof typeof symbols; total: number }) => (
-                    <td>
-                      <span
-                        class={'rb-cell rb-' + c.status}
-                        title={symbols[c.status]}
-                      >
-                        {cellText(c)}
-                      </span>
-                    </td>
-                  ),
-                )}
+                {l.cells.map((c) => (
+                  <td>
+                    <span
+                      class={'rb-cell rb-' + c.status}
+                      title={cellReading(c, en)}
+                    >
+                      {cellText(c, en)}
+                      {c.unresolved > 0 && (
+                        <small>{uncertainText(c, en)}</small>
+                      )}
+                    </span>
+                  </td>
+                ))}
               </tr>
             ))}
           </tbody>

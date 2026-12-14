@@ -4,6 +4,9 @@ import { rankedResults, combined } from '../src/lib/radar/exploration.mjs';
 import {
   classify,
   cellText,
+  uncertainText,
+  cellReading,
+  firstRoundPlaces,
   qualificationMap,
   selectRows,
   pairedPositions,
@@ -113,13 +116,62 @@ test('Une seule colonne par enquête, dénominateurs propres à chaque personne'
   const b = lines.find((l) => l.id === 'b');
   assert.equal(b.tests, 2);
   assert.equal(b.qualified, 2);
-  assert.deepEqual(b.cells.map(cellText), ['1/1', '1/3*']);
+  assert.deepEqual(
+    b.cells.map((c) => cellText(c)),
+    ['1 fois sur 1', '1 à 2 sur 3'],
+  );
+  assert.equal(uncertainText(b.cells[1]), '1 incertain');
+  assert.match(cellReading(b.cells[1]), /Classement incertain dans 1 cas/);
   assert.equal(classify([two, tied], 'c').status, 'unknown');
   assert.equal(classify([unseen], 'b').status, 'absent');
   assert.equal(classify([two], 'b').status, 'none');
   assert.equal(classify([one], 'b').status, 'all');
   assert.ok(lines.every((l) => l.id !== combined));
 });
+test('Aucune présence, absence et rang inconnu ont trois lectures différentes', () => {
+  const absent = classify([two], 'd');
+  const none = classify([two, two, two], 'b');
+  const unknown = classify([tied], 'b');
+  assert.equal(cellText(absent), 'Hors liste');
+  assert.equal(cellText(none), '0 fois sur 3');
+  assert.match(
+    cellReading(none),
+    /3 scénarios, jamais parmi les deux premiers/,
+  );
+  assert.equal(cellText(unknown), 'Incertain');
+  assert.equal(cellText(unknown, true), 'Unclear');
+  assert.equal(uncertainText(unknown, true), '1 scenario');
+  assert.equal(uncertainText(none), '');
+});
+
+test('Le premier et le deuxième sont décomptés séparément sans départager les ex æquo', () => {
+  const missing = row('gap', two.end, { a: 31, b: null, c: 12 });
+  const firstTie = row('same', two.end, { a: 30, b: 30, c: 15 });
+  const rows = [one, two, tied, missing, firstTie];
+  const places = firstRoundPlaces(rows);
+  assert.deepEqual(places, [
+    [
+      { id: 'a', tied: false, count: 3 },
+      { id: null, tied: true, count: 1 },
+      { id: null, tied: false, count: 1 },
+    ],
+    [
+      { id: 'b', tied: false, count: 1 },
+      { id: 'c', tied: false, count: 1 },
+      { id: null, tied: true, count: 2 },
+      { id: null, tied: false, count: 1 },
+    ],
+  ]);
+  assert.deepEqual(firstRoundPlaces(rows.toReversed()), places);
+  assert.deepEqual(firstRoundPlaces([]), [[], []]);
+  assert.equal(
+    firstRoundPlaces([
+      row('rn', two.end, { [combined]: 32, a: 15, b: 12 }),
+    ])[0][0].id,
+    combined,
+  );
+});
+
 test('Publication tardive et terrain restent séparés sur des jours civils inclusifs', () => {
   const late = { ...one, published: '2026-12-11' };
   const future = { ...two, published: '2026-12-12' };

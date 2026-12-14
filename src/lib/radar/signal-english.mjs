@@ -7,13 +7,6 @@ export const englishTypes = {
   duel: 'First recorded run-off matchup',
   convergence: 'Pollsters agree on the direction of change',
 };
-export const englishSymbols = {
-  all: 'Always',
-  mixed: 'Depends on the list',
-  none: 'Never',
-  unknown: 'Inconclusive',
-  absent: 'Not tested',
-};
 export const englishSections = {
   carte: 'Top two',
   journal: 'Signal log',

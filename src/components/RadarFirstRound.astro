@@ -1,0 +1,100 @@
+---
+import { candidates, formatDate } from '../lib/data';
+import { englishDate } from '../lib/english';
+import { comparisonSurveys } from '../lib/radar/data';
+import type { Explorer } from '../lib/radar/explorer-data';
+import { firstRoundPlaces } from '../lib/radar/signal-model.mjs';
+import CandidatePortrait from './CandidatePortrait.astro';
+
+interface Props {
+  rows: Explorer['rows'];
+  people: Explorer['people'];
+  language: 'fr' | 'en';
+}
+const { rows, people, language } = Astro.props;
+const en = language === 'en';
+const t = (fr: string, english: string) => (en ? english : fr);
+const poll = rows[0];
+const names = new Map(people.map(({ id, name }) => [id, name]));
+const portraits = new Map(candidates.map((p) => [p.id, p]));
+const places = firstRoundPlaces(rows);
+const survey = comparisonSurveys.find(
+  (s) => s.id === poll.survey && s.firstRoundPairs.length,
+);
+const href = survey
+  ? t('/radar/enquetes/', '/en/radar/surveys/') + survey.id + '/'
+  : poll.url;
+const count = rows.length;
+---
+
+<section class="rb-first" aria-labelledby="rb-first-title">
+  <div class="rb-question">
+    <p>
+      <strong>{poll.institute}</strong>
+      <span>
+        {t('Sondage terminé le', 'Fieldwork ended')}{' '}
+        <time datetime={poll.end}>
+          {(en ? englishDate : formatDate)(poll.end)}
+        </time>
+      </span>
+    </p>
+    <h2 id="rb-first-title">
+      {t(
+        'Qui arrive en tête au premier tour ?',
+        'Who leads in the first round?',
+      )}
+    </h2>
+    <p>
+      {count === 1
+        ? t(
+            'L’institut a proposé une seule liste de candidats.',
+            'The pollster tested one first-round scenario.',
+          )
+        : t(
+            `L’institut a testé ${count} scénarios. Chacun correspond à une liste de candidats proposée aux personnes interrogées.`,
+            `The pollster tested ${count} first-round scenarios. Each scenario puts a list of candidates to voters.`,
+          )}
+    </p>
+  </div>
+  <dl class="rb-places">
+    {places.map((group, i) => (
+      <div>
+        <dt>{i ? t('2ᵉ place', '2nd place') : t('1ʳᵉ place', '1st place')}</dt>
+        <dd>
+          {group.map(({ id, tied, count: n }) => {
+            const person = portraits.get(id);
+            return (
+              <div class:list={['rb-finish', { 'rb-undecided': !id }]}>
+                {person && (
+                  <CandidatePortrait candidate={person} compact {language} />
+                )}
+                <strong>
+                  {tied
+                    ? t('Égalité', 'Tie')
+                    : (names.get(id) ?? t('Rang indéterminé', 'Rank unknown'))}
+                </strong>
+                <span class="rb-track" aria-hidden="true">
+                  {rows.map((_, j) => (
+                    <i class:list={{ filled: j < n }} />
+                  ))}
+                </span>
+                <span class="rb-count">
+                  {n} {t('fois', n === 1 ? 'time' : 'times')}{' '}
+                  <span>
+                    {t('sur', 'out of')} {count}
+                  </span>
+                </span>
+              </div>
+            );
+          })}
+        </dd>
+      </div>
+    ))}
+  </dl>
+  <a href={href}>
+    {survey
+      ? t('Voir les listes et les scores', 'See the lists and scores')
+      : t('Consulter les résultats', 'See the results')}{' '}
+    →
+  </a>
+</section>
