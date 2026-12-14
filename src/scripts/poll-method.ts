@@ -122,5 +122,5 @@ export function renderPollMethod(
   }
   frame.querySelector<HTMLElement>('.poll-file-sources')!.hidden =
     publications.hidden && report.hidden;
-  return notice.href;
+  return poll.resultSource ? report.href : notice.href;
 }

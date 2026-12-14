@@ -11,18 +11,15 @@ import {
   englishPollCopy,
   englishPollChoice,
   englishPollScenario,
-  englishPollScore,
 } from '../lib/english-poll-labels';
 import {
   pollSeries,
   pollColor,
-  pollNoticeLabel,
-  pollScoreLabel,
-  rankedPollResults,
   chartGeometry,
   csvValue,
 } from '../lib/features.mjs';
 import type { DocumentedPoll } from '../lib/data';
+import { pollDisplay } from '../lib/poll-display';
 import { renderPollMethod } from './poll-method';
 const round = document.querySelector<HTMLSelectElement>('#poll-round')!,
   institute = document.querySelector<HTMLSelectElement>('#poll-institute')!,
@@ -56,6 +53,87 @@ const shortDate = (value: string) =>
     year: 'numeric',
     timeZone: 'Europe/Paris',
   }).format(new Date(value + 'T12:00:00Z'));
+function splitBar(share: number) {
+  const box = el('div', undefined, 'poll-split');
+  box.setAttribute('aria-hidden', 'true');
+  const chart = svg('svg', {
+    viewBox: '0 0 100 8',
+    preserveAspectRatio: 'none',
+  });
+  chart.append(svg('rect', { width: String(share), height: '8' }));
+  box.append(chart);
+  return box;
+}
+
+function renderResults(view: ReturnType<typeof pollDisplay>) {
+  bars.dataset.duel = String(view.boundary !== null);
+  if (view.boundary === null) {
+    const scale = el('div', undefined, 'poll-scale');
+    scale.setAttribute('aria-hidden', 'true');
+    scale.append(...view.ticks.map((value) => el('span', value)));
+    bars.append(scale);
+  }
+  for (const item of view.rows) {
+    const row = el('div', undefined, 'poll-bar-row');
+    const face = el('div', undefined, 'poll-face');
+    face.setAttribute('aria-hidden', 'true');
+    const portrait = document.getElementById('poll-face-' + item.id);
+    face.append(
+      portrait instanceof HTMLTemplateElement
+        ? portrait.content.cloneNode(true)
+        : item.initials,
+    );
+    row.append(face, el('span', item.name), el('strong', item.score));
+    if (item.width !== null && view.boundary === null) {
+      const bar = svg('svg', {
+        viewBox: '0 0 100 8',
+        preserveAspectRatio: 'none',
+        'aria-hidden': 'true',
+      });
+      bar.append(
+        svg('rect', { class: 'poll-bar-track', width: '100', height: '8' }),
+        svg('rect', {
+          class: 'poll-bar-fill ' + item.series,
+          width: String(item.width),
+          height: '8',
+        }),
+      );
+      row.append(bar);
+    }
+    bars.append(row);
+  }
+  if (view.boundary !== null) bars.append(splitBar(view.boundary));
+  document.getElementById('poll-sample')!.textContent = view.base;
+  const related = document.getElementById('poll-related')!;
+  related.hidden = !view.first.length && !view.second.length;
+  document.getElementById('poll-jump')!.hidden = related.hidden;
+  workspace.querySelector<HTMLElement>('.poll-more')!.hidden =
+    related.hidden && trend.hidden;
+  for (const [selector, items] of [
+    ['.poll-duels', view.second],
+    ['.poll-lists', view.first],
+  ] as const) {
+    const section = related.querySelector<HTMLElement>(selector)!;
+    section.hidden = !items.length;
+    const container = section.querySelector('div')!;
+    container.replaceChildren();
+    for (const item of items) {
+      const link = el('a');
+      link.href = '#enquete=' + encodeURIComponent(item.id);
+      if (item.share === null) link.textContent = item.title;
+      else {
+        for (const person of item.pair) {
+          const side = el('span', person.name + ' ');
+          side.append(el('strong', person.score));
+          link.append(side);
+        }
+        link.append(splitBar(item.share));
+      }
+      container.append(link);
+    }
+  }
+}
+
 async function start() {
   const data = await publicData<{
       polls: DocumentedPoll[];
@@ -65,7 +143,7 @@ async function start() {
   let rows = groups[0],
     active: string[] = [],
     index = rows.length - 1;
-  function selectGroups(requested?: string) {
+  function selectGroups(requested?: string, wave?: string) {
     const available = groups.filter(
       (group) =>
         group[0].round === round.value &&
@@ -89,7 +167,9 @@ async function start() {
       available.find((group) => group[0].id === scenario.value) ||
       available[0] ||
       [];
-    index = Math.max(0, rows.length - 1);
+    index = wave
+      ? rows.findIndex((row) => row.id === wave)
+      : Math.max(0, rows.length - 1);
     active = [];
     range.max = String(Math.max(0, rows.length - 1));
     range.value = String(index);
@@ -245,7 +325,7 @@ async function start() {
     const hasHistory = rows.length > 1;
     trend.hidden = !hasHistory;
     workspace.dataset.mode = hasHistory ? 'history' : 'snapshot';
-    renderPlot();
+    workspace.hidden = !rows.length;
     bars.replaceChildren();
     method.hidden = !rows.length;
     embedLink.hidden = !rows.length;
@@ -269,6 +349,9 @@ async function start() {
       return;
     }
     const poll = rows[index];
+    const view = pollDisplay(poll, data.polls, english);
+    renderResults(view);
+    renderPlot();
     embedLink.hidden = Boolean(poll.historicalImport);
     if (poll.historicalImport) embedLink.removeAttribute('href');
     else
@@ -282,13 +365,20 @@ async function start() {
     document
       .querySelector('#poll-bar-date')!
       .replaceChildren(
-        `${poll.institute} · ${label(poll)}`,
-        el('br'),
-        t(
-          `Du ${date(poll.fieldworkStart)} au ${date(poll.fieldworkEnd)}`,
-          `${date(poll.fieldworkStart)} to ${date(poll.fieldworkEnd)}`,
+        el('p'),
+        el(
+          'p',
+          t(
+            `Du ${date(poll.fieldworkStart)} au ${date(poll.fieldworkEnd)}`,
+            `${date(poll.fieldworkStart)} to ${date(poll.fieldworkEnd)}`,
+          ),
         ),
       );
+    document
+      .querySelector('#poll-bar-date p')!
+      .append(el('strong', poll.institute), ' · ' + view.scenario);
+    document.getElementById('poll-duel-survey')!.textContent =
+      poll.institute + ' · ' + date(poll.fieldworkEnd);
     document.querySelector('#poll-first-date')!.textContent = date(
       rows[0].fieldworkEnd,
     );
@@ -296,40 +386,6 @@ async function start() {
       rows.at(-1)!.fieldworkEnd,
     );
     range.setAttribute('aria-valuetext', date(poll.fieldworkEnd));
-    for (const result of rankedPollResults(poll)) {
-      const row = el('div', undefined, 'poll-bar-row');
-      row.append(
-        el('span', english ? englishPollChoice(result.name) : result.name),
-        el(
-          'strong',
-          english ? englishPollScore(result) : pollScoreLabel(result),
-        ),
-      );
-      bars.append(row);
-      if (result.percentage === null) continue;
-      const bar = svg('svg', {
-        viewBox: '0 0 300 8',
-        preserveAspectRatio: 'none',
-        'aria-hidden': 'true',
-      });
-      bar.append(
-        svg('rect', {
-          class: 'poll-bar-track',
-          width: '300',
-          height: '6',
-          y: '1',
-          rx: '3',
-        }),
-        svg('rect', {
-          class: `poll-bar-fill series-${pollColor(result.id)}`,
-          width: String((result.percentage / 100) * 300),
-          height: '6',
-          y: '1',
-          rx: '3',
-        }),
-      );
-      row.append(bar);
-    }
     document.querySelector('#poll-no-intention')!.textContent =
       poll.noIntention === null
         ? t(
@@ -341,8 +397,8 @@ async function start() {
             `Without an expressed voting intention: ${number(poll.noIntention)}%. See the survey source for the respondent base.`,
           );
     quickSource.href = renderPollMethod(method, poll, data.sources);
-    quickSource.textContent =
-      t(pollNoticeLabel(poll), 'Official source') + ' ↗';
+    quickSource.textContent = view.source;
+    status.classList.add('poll-announcement');
     status.textContent = `${poll.institute} · ${label(poll)} · ${date(poll.fieldworkEnd)}`;
     history.replaceState(
       null,
@@ -511,17 +567,32 @@ async function start() {
       const group = groups.find((group) =>
         group.some((row) => row.id === poll.id),
       )!;
-      selectGroups(group[0].id);
-      index = rows.findIndex((row) => row.id === poll.id);
-      range.value = String(index);
-      render();
+      selectGroups(group[0].id, poll.id);
     }
     return Boolean(poll);
   }
   if (!openFragment()) selectGroups();
+  // Keep the selected scenario's shareable fragment when jumping within the page.
+  for (const link of workspace.querySelectorAll<HTMLAnchorElement>(
+    '#poll-jump, .poll-scope a',
+  )) {
+    link.addEventListener('click', (event) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
+        return;
+      const section = document.getElementById(link.hash.slice(1));
+      if (!section) return;
+      event.preventDefault();
+      section.tabIndex = -1;
+      section.focus({ preventScroll: true });
+      section.scrollIntoView();
+    });
+  }
   window.addEventListener('hashchange', () => {
-    if (openFragment())
-      document.getElementById('poll-results-heading')?.focus();
+    if (openFragment()) {
+      const heading = document.getElementById('poll-results-heading')!;
+      heading.focus({ preventScroll: true });
+      heading.scrollIntoView({ block: 'start' });
+    }
   });
   let lastWidth = plot.clientWidth;
   new ResizeObserver(() => {
@@ -532,6 +603,7 @@ async function start() {
   }).observe(plot);
 }
 start().catch(() => {
+  status.classList.remove('poll-announcement');
   status.textContent = t(
     'Les contrôles interactifs n’ont pas pu être chargés. Le graphique initial et les notices restent consultables.',
     'The interactive controls could not be loaded. The initial chart and official records are still available.',

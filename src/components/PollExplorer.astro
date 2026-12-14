@@ -1,19 +1,23 @@
 ---
 import Icon from './Icon.astro';
 import PollChart from './PollChart.astro';
-import { type DocumentedPoll, formatDate, sourceById } from '../lib/data';
+import CandidatePortrait from './CandidatePortrait.astro';
+import { pollDisplay } from '../lib/poll-display';
+import { personId } from '../lib/radar/exploration.mjs';
+import '../styles/poll-explorer.css';
+import {
+  candidates,
+  documentedPolls,
+  type DocumentedPoll,
+  formatDate,
+  sourceById,
+} from '../lib/data';
 import { englishDate } from '../lib/english';
 import {
   englishPollChoice,
   englishPollScenario,
-  englishPollScore,
 } from '../lib/english-poll-labels';
-import {
-  pollColor,
-  pollNoticeLabel,
-  pollScoreLabel,
-  rankedPollResults,
-} from '../lib/features.mjs';
+import { pollColor, rankedPollResults } from '../lib/features.mjs';
 
 interface Props {
   initial: DocumentedPoll[];
@@ -26,8 +30,18 @@ const t = (fr: string, en: string) => (english ? en : fr);
 const date = english ? englishDate : formatDate;
 const scenario = (poll: DocumentedPoll) =>
   english ? englishPollScenario(poll) : poll.scenario;
-const score = english ? englishPollScore : pollScoreLabel;
+
 const latest = initial.at(-1)!;
+const view = pollDisplay(latest, documentedPolls, english);
+const identities = new Set(
+  documentedPolls.flatMap((p) => p.results.map((r) => personId(r.id))),
+);
+const portraits = new Map(
+  candidates
+    .filter((person) => identities.has(person.id))
+    .map((person) => [person.id, person]),
+);
+const hasRelated = view.first.length + view.second.length > 0;
 const initialHasHistory = initial.length > 1;
 const selected = rankedPollResults(latest)
   .filter(({ percentage }) => percentage !== null)
@@ -80,155 +94,264 @@ const noIntention =
   data-mode={initialHasHistory ? 'history' : 'snapshot'}
 >
   <section class="poll-breakdown" aria-labelledby="poll-results-heading">
-    <div class="register-heading">
+    <div class="poll-head">
       <h2 id="poll-results-heading" tabindex="-1">
         {t('Intentions de vote', 'Voting intentions')}
       </h2>
-      <button type="button" class="button small" id="poll-export">
-        <Icon name="download" />
-        CSV
-      </button>
-      <button type="button" class="button small" id="poll-export-json">
-        JSON
-      </button>
+      <a id="poll-jump" href="#poll-related" hidden={!hasRelated}>
+        {t('Autres scénarios', 'Other scenarios')} ↓
+      </a>
     </div>
-    <p id="poll-bar-date" class="poll-context">
-      {latest.institute} · {scenario(latest)}
-      <br />
-      {t(
-        'Du ' +
-          date(latest.fieldworkStart) +
-          ' au ' +
-          date(latest.fieldworkEnd),
-        date(latest.fieldworkStart) + ' to ' + date(latest.fieldworkEnd),
-      )}
-    </p>
+    <div id="poll-bar-date">
+      <p>
+        <strong>{latest.institute}</strong> · {view.scenario}
+      </p>
+      <p>
+        {t(
+          'Du ' +
+            date(latest.fieldworkStart) +
+            ' au ' +
+            date(latest.fieldworkEnd),
+          date(latest.fieldworkStart) + ' to ' + date(latest.fieldworkEnd),
+        )}
+      </p>
+    </div>
     <div class="poll-reading-key">
       <span>
         {t('% des intentions exprimées', '% of expressed voting intentions')}
       </span>
       <a
         id="poll-quick-source"
+        rel="noreferrer"
         href={
-          sourceById(latest.noticeSource).url + '#page=' + latest.noticePage
+          sourceById(latest.resultSource ?? latest.noticeSource).url +
+          '#page=' +
+          (latest.resultSource ? latest.resultPage : latest.noticePage)
         }
       >
-        {t(pollNoticeLabel(latest), 'Official source')} ↗
+        {view.source}
       </a>
     </div>
-    <div id="poll-bars">
-      {rankedPollResults(latest).map((result) => (
-        <div class="poll-bar-row">
-          <span>{english ? englishPollChoice(result.name) : result.name}</span>
-          <strong>{score(result)}</strong>
-          {result.percentage !== null && (
-            <svg
-              viewBox="0 0 300 8"
-              preserveAspectRatio="none"
-              aria-hidden="true"
-            >
-              <rect
-                class="poll-bar-track"
-                width="300"
-                height="6"
-                y="1"
-                rx="3"
-              />
-              <rect
-                class={`poll-bar-fill series-${pollColor(result.id)}`}
-                width={(result.percentage / 100) * 300}
-                height="6"
-                y="1"
-                rx="3"
-              />
-            </svg>
-          )}
+    <div id="poll-bars" data-duel={view.boundary !== null ? 'true' : 'false'}>
+      {view.boundary === null && (
+        <div class="poll-scale" aria-hidden="true">
+          {view.ticks.map((tick) => (
+            <span>{tick}</span>
+          ))}
         </div>
-      ))}
+      )}
+      {view.rows.map((row) => {
+        const candidate = portraits.get(row.id);
+        return (
+          <div class="poll-bar-row">
+            <div class="poll-face" aria-hidden="true">
+              {candidate ? (
+                <CandidatePortrait {candidate} compact {language} />
+              ) : (
+                row.initials
+              )}
+            </div>
+            <span>{row.name}</span>
+            <strong>{row.score}</strong>
+            {view.boundary === null && row.width !== null && (
+              <svg
+                viewBox="0 0 100 8"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+              >
+                <rect class="poll-bar-track" width="100" height="8" />
+                <rect
+                  class={`poll-bar-fill ${row.series}`}
+                  width={row.width}
+                  height="8"
+                />
+              </svg>
+            )}
+          </div>
+        );
+      })}
+      {view.boundary !== null && (
+        <div class="poll-split" aria-hidden="true">
+          <svg viewBox="0 0 100 8" preserveAspectRatio="none">
+            <rect width={view.boundary} height="8" />
+          </svg>
+        </div>
+      )}
     </div>
-    <p id="poll-no-intention" class="small muted">
-      {latest.noIntention === null
-        ? t(
-            'Part sans intention exprimée : non renseignée.',
-            'Share without an expressed voting intention: not reported.',
-          )
-        : noIntention}
-    </p>
-    <a
-      class="button small"
-      id="poll-embed-link"
-      hidden={latest.historicalImport}
-      href={
-        latest.historicalImport
-          ? undefined
-          : t('/sondages/integrer/', '/en/polls/embed/') + latest.id + '/'
-      }
-    >
-      <Icon name="source" /> {t('Intégrer ce graphique', 'Embed this chart')}
-    </a>
-  </section>
-  <div id="poll-trend" class="poll-trend" hidden={!initialHasHistory}>
-    <div class="register-heading">
-      <h2>
+    <div class="poll-scope">
+      <span id="poll-sample">{view.base}</span>
+      <p id="poll-no-intention">
+        {latest.noIntention === null
+          ? t(
+              'Part sans intention exprimée : non renseignée.',
+              'Share without an expressed voting intention: not reported.',
+            )
+          : noIntention}
+      </p>
+      <a href="#poll-method">
         {t(
-          'Évolution à scénario identique',
-          'Changes within the same scenario',
-        )}
-      </h2>
-      <span id="poll-wave-total" class="small muted">
-        {initial.length} observation{initial.length > 1 ? 's' : ''}
-      </span>
+          'Question, échantillon et marges d’erreur',
+          'Question, sample and margins of error',
+        )}{' '}
+        ↓
+      </a>
     </div>
-    <div id="poll-plot">
-      {initialHasHistory && (
-        <PollChart rows={initial} selected={selected} {language} />
-      )}
+    <div class="poll-downloads">
+      <a
+        class="button small"
+        id="poll-embed-link"
+        hidden={latest.historicalImport}
+        href={
+          latest.historicalImport
+            ? undefined
+            : t('/sondages/integrer/', '/en/polls/embed/') + latest.id + '/'
+        }
+      >
+        <Icon name="source" /> {t('Intégrer ce graphique', 'Embed this chart')}
+      </a>
+      <button type="button" class="button small" id="poll-export">
+        <Icon name="download" /> CSV
+      </button>
+      <button type="button" class="button small" id="poll-export-json">
+        JSON
+      </button>
     </div>
-    <p class="small muted">
-      {t(
-        'Choisissez une date pour lire le classement. Cochez un nom pour isoler sa courbe.',
-        'Choose a fieldwork date to read the results. Select a name to isolate its series.',
-      )}
-    </p>
-    <div id="poll-legend" class="poll-legend">
-      {latest.results.map((result) => (
-        <label>
-          <input type="checkbox" value={result.id} />
-          <span class={`legend-color series-${pollColor(result.id)}`}></span>
-          <span>{english ? englishPollChoice(result.name) : result.name}</span>
-        </label>
-      ))}
-    </div>
-    <div class="poll-wave-picker">
-      <label for="poll-wave">
-        <Icon name="clock" />
-        {t('Enquête du', 'Survey ending')}{' '}
-        <strong id="poll-selected-date">{date(latest.fieldworkEnd)}</strong>
-      </label>
-      <input
-        id="poll-wave"
-        type="range"
-        min="0"
-        max={initial.length - 1}
-        value={initial.length - 1}
-        step="1"
-        disabled={!initialHasHistory}
-        aria-label={t(
-          'Choisir une vague de sondage',
-          'Choose a survey observation',
-        )}
-      />
-      <div>
-        <span id="poll-first-date">{date(initial[0].fieldworkEnd)}</span>
-        <span id="poll-last-date">{date(latest.fieldworkEnd)}</span>
+  </section>
+  <div class="poll-more" hidden={!hasRelated && !initialHasHistory}>
+    <div id="poll-trend" class="poll-trend" hidden={!initialHasHistory}>
+      <div class="register-heading">
+        <h2>
+          {t(
+            'Évolution à scénario identique',
+            'Changes within the same scenario',
+          )}
+        </h2>
+        <span id="poll-wave-total" class="small muted">
+          {initial.length} observation{initial.length > 1 ? 's' : ''}
+        </span>
       </div>
+      <div id="poll-plot">
+        {initialHasHistory && (
+          <PollChart rows={initial} selected={selected} {language} />
+        )}
+      </div>
+      <p class="small muted">
+        {t(
+          'Choisissez une date pour lire le classement. Cochez un nom pour isoler sa courbe.',
+          'Choose a fieldwork date to read the results. Select a name to isolate its series.',
+        )}
+      </p>
+      <div id="poll-legend" class="poll-legend">
+        {latest.results.map((result) => (
+          <label>
+            <input type="checkbox" value={result.id} />
+            <span class={`legend-color series-${pollColor(result.id)}`}></span>
+            <span>
+              {english ? englishPollChoice(result.name) : result.name}
+            </span>
+          </label>
+        ))}
+      </div>
+      <div class="poll-wave-picker">
+        <label for="poll-wave">
+          <Icon name="clock" />
+          {t('Enquête du', 'Survey ending')}{' '}
+          <strong id="poll-selected-date">{date(latest.fieldworkEnd)}</strong>
+        </label>
+        <input
+          id="poll-wave"
+          type="range"
+          min="0"
+          max={initial.length - 1}
+          value={initial.length - 1}
+          step="1"
+          disabled={!initialHasHistory}
+          aria-label={t(
+            'Choisir une vague de sondage',
+            'Choose a survey observation',
+          )}
+        />
+        <div>
+          <span id="poll-first-date">{date(initial[0].fieldworkEnd)}</span>
+          <span id="poll-last-date">{date(latest.fieldworkEnd)}</span>
+        </div>
+      </div>
+      <p class="chart-caption">
+        {t(
+          'Les courbes relient uniquement des observations dont la question, la base de répondants et le scénario sont comparables au sein du même institut. L’axe horizontal correspond à la fin du terrain. Les marges publiées figurent dans la méthode ci-dessous.',
+          'The lines join observations from the same pollster with comparable wording, respondent bases and candidate lists. The horizontal axis shows when fieldwork ended. The method section records published margins.',
+        )}
+      </p>
     </div>
-    <p class="chart-caption">
-      {t(
-        'Les courbes relient uniquement des observations dont la question, la base de répondants et le scénario sont comparables au sein du même institut. L’axe horizontal correspond à la fin du terrain. Les marges publiées figurent dans la méthode ci-dessous.',
-        'The lines join observations from the same pollster with comparable wording, respondent bases and candidate lists. The horizontal axis shows when fieldwork ended. The method section records published margins.',
-      )}
-    </p>
+    <nav
+      id="poll-related"
+      tabindex="-1"
+      hidden={!hasRelated}
+      aria-label={t('Dans la même enquête', 'In the same survey')}
+    >
+      <section class="poll-duels" hidden={!view.second.length}>
+        <h3>{t('Duels du second tour', 'Run-off matchups')}</h3>
+        <p>
+          <span id="poll-duel-survey">
+            {latest.institute} · {date(latest.fieldworkEnd)}
+          </span>
+          <br />
+          {t(
+            'Intentions exprimées · Repère à 50 %',
+            'Expressed preferences · Midpoint at 50%',
+          )}
+        </p>
+        <div>
+          {view.second.map((item) => (
+            <a
+              href={sourceById(item.source).url + '#page=' + item.page}
+              rel="noreferrer"
+            >
+              {item.share === null ? (
+                item.title
+              ) : (
+                <>
+                  {item.pair.map((person) => (
+                    <span>
+                      {person.name} <strong>{person.score}</strong>
+                    </span>
+                  ))}
+                  <div class="poll-split" aria-hidden="true">
+                    <svg viewBox="0 0 100 8" preserveAspectRatio="none">
+                      <rect width={item.share} height="8" />
+                    </svg>
+                  </div>
+                </>
+              )}
+            </a>
+          ))}
+        </div>
+      </section>
+      <section class="poll-lists" hidden={!view.first.length}>
+        <h3>{t('Listes du premier tour', 'First-round lineups')}</h3>
+        <p>
+          {t(
+            'Autres scénarios de la même enquête',
+            'Other scenarios from the same survey',
+          )}
+        </p>
+        <div>
+          {view.first.map((item) => (
+            <a
+              href={sourceById(item.source).url + '#page=' + item.page}
+              rel="noreferrer"
+            >
+              {item.title}
+            </a>
+          ))}
+        </div>
+      </section>
+    </nav>
   </div>
 </section>
+{Array.from(portraits.values()).map((candidate) => (
+  <template id={'poll-face-' + candidate.id}>
+    <CandidatePortrait {candidate} compact {language} />
+  </template>
+))}
 <p id="poll-status" class="results-meta" role="status" aria-live="polite"></p>
