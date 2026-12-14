@@ -1,0 +1,38 @@
+---
+import { pairs, evidenceFor } from '../lib/radar/data';
+interface Props {
+  except?: string;
+  language?: 'fr' | 'en';
+}
+const { except, language = 'fr' } = Astro.props;
+const en = language === 'en';
+const surveyPath = (id: string) =>
+  (en ? '/en/radar/surveys/' : '/radar/enquetes/') + id + '/';
+---
+
+{pairs
+  .filter((pair) => pair.id !== except)
+  .map((pair) => (
+    <a
+      id={pair.id}
+      class="radar-legacy-pair"
+      href={
+        surveyPath(pair.surveyId) +
+        (evidenceFor(pair.aId).round === 'second' ? '#duels' : '#' + pair.id)
+      }
+    >
+      {en
+        ? 'Open the survey comparison'
+        : 'Voir la comparaison dans son enquête'}
+    </a>
+  ))}
+
+<script>
+  function restorePairLink() {
+    const link = document.getElementById(location.hash.slice(1));
+    if (link instanceof HTMLAnchorElement && link.matches('.radar-legacy-pair'))
+      location.replace(link.href);
+  }
+  restorePairLink();
+  window.addEventListener('hashchange', restorePairLink);
+</script>

@@ -153,3 +153,73 @@ test('les études renvoient à leur lecture et réciproquement sans JavaScript',
     await context.close();
   }
 });
+
+test('les deux listes, leurs sources et le signe des écarts suivent l’inversion au clavier', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  const hash = '#comparaison=paire-bf3f9b5cd79456255d297215';
+  await page.goto('/sondages/comparer/' + hash);
+  const first = page.locator('.pc-row').first();
+  const sources = page.locator('.pc-list a');
+  await expect(first).toContainText('Gabriel Attal');
+  await expect(first).toBeInViewport();
+  await expect(first.locator('[data-a] b')).toHaveText('3 %');
+  await expect(first.locator('[data-b] b')).toHaveText('13 %');
+  await expect(first.locator('.pc-gap strong')).toHaveText('+10 pt');
+  await expect(sources.first()).toHaveAttribute('href', /#page=9$/);
+  await expect(page.locator('#pc-roster section').first()).toContainText(
+    'David Lisnard',
+  );
+  await expect(
+    page.locator('.pc-row').filter({ hasText: 'David Lisnard' }),
+  ).toHaveCount(0);
+  const swap = page.locator('.pc-swap');
+  await swap.focus();
+  await page.keyboard.press('Enter');
+  await expect(swap).toBeFocused();
+  await expect(page).toHaveURL('/sondages/comparer/' + hash + '&inverse=1');
+  await expect(first.locator('.pc-gap strong')).toHaveText('−10 pt');
+  await expect(sources.first()).toHaveAttribute('href', /#page=13$/);
+  await page.reload();
+  await expect(first.locator('[data-a] b')).toHaveText('13 %');
+  await expect(page.locator('#pc-roster section').last()).toContainText(
+    'David Lisnard',
+  );
+  await page.locator('#pc-survey').selectOption('elabe-2026-12-10');
+  await page.locator('#pc-A').selectOption('elabe-2026-12-10-p8');
+  await page.locator('#pc-B').selectOption('elabe-2026-12-10-p15');
+  await expect(
+    page
+      .locator('.pc-row')
+      .filter({ hasText: 'David Lisnard' })
+      .locator('.pc-gap strong'),
+  ).toHaveText('+6,5 pt');
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth),
+  ).toBeLessThanOrEqual(390);
+});
+
+test('une valeur sous le seuil reste distincte d’un écart nul', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  await page.goto(
+    '/sondages/comparer/#comparaison=paire-bf50e1c10ca9f389bfd37d5c',
+  );
+  const uncertain = page.locator('.pc-row').filter({ hasText: 'Bouamrane' });
+  await expect(uncertain.locator('[data-a] b')).toHaveText('< 1 %');
+  await expect(uncertain.locator('.pc-gap strong')).toHaveText(
+    'Non calculable',
+  );
+  await expect(uncertain.locator('svg')).toBeHidden();
+  await expect(
+    page
+      .locator('.pc-row')
+      .filter({ hasText: 'Mélenchon' })
+      .locator('.pc-gap strong'),
+  ).toHaveText('0 pt');
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth),
+  ).toBeLessThanOrEqual(320);
+});

@@ -1,0 +1,226 @@
+---
+import { candidates, initials } from '../lib/data';
+import CandidatePortrait from './CandidatePortrait.astro';
+import Icon from './Icon.astro';
+import { pollMatchData } from '../lib/poll-match';
+import { matchView } from '../lib/poll-match-view';
+import '../styles/poll-match.css';
+
+interface Props {
+  language: 'fr' | 'en';
+}
+const { language } = Astro.props;
+const en = language === 'en';
+const t = (fr: string, eng: string) => (en ? eng : fr);
+const data = pollMatchData(en);
+const group = data.groups.find((g) =>
+  g.matches.some((m) => m.id === data.start),
+);
+const match = group?.matches.find((m) => m.id === data.start);
+const view =
+  group && match ? matchView(group, match, false, data.limit, en) : null;
+const ids = new Set(
+  data.groups.flatMap((g) => g.matches.flatMap((m) => m.rows.map((r) => r.id))),
+);
+const people = new Map(
+  candidates.filter((c) => ids.has(c.id)).map((c) => [c.id, c]),
+);
+---
+
+{group && match && view && (
+  <section
+    id="hypotheses"
+    class="pc"
+    aria-labelledby="pc-title"
+    data-comparisons={JSON.stringify(data)}
+  >
+    <div class="pc-toolbar">
+      <h2 id="pc-title">{t('Premier tour', 'First round')}</h2>
+      <label class="pc-picker pc-survey">
+        <span data-survey-title>{group.title}</span>
+        <select
+          hidden
+          aria-label={t(
+            'Enquête et fin du terrain',
+            'Survey and fieldwork end',
+          )}
+          id="pc-survey"
+        >
+          {data.groups.map((g) => (
+            <option value={g.id} selected={g === group}>
+              {g.title}
+            </option>
+          ))}
+        </select>
+      </label>
+      <button type="button" class="pc-swap" hidden>
+        <Icon name="exchange" />
+        {t('Inverser', 'Swap')}
+      </button>
+    </div>
+    <div class="pc-lists">
+      {view.lists.map((list) => (
+        <div class="pc-list">
+          <label class="pc-picker">
+            <span class="pc-label">
+              <b>
+                {t('Liste', 'List')} {list.letter}
+              </b>
+              <span data-count>{list.countLabel}</span>
+            </span>
+            <strong data-title>{list.title}</strong>
+            <select
+              id={'pc-' + list.letter}
+              hidden
+              aria-label={t('Liste ', 'List ') + list.letter}
+            ></select>
+          </label>
+          <div class="pc-evidence">
+            <span data-base>{list.base}</span>
+            <a href={list.source} rel="noreferrer">
+              {list.sourceLabel}
+            </a>
+          </div>
+        </div>
+      ))}
+    </div>
+    <div class="pc-links">
+      <span>
+        {t(
+          'Intentions de vote exprimées dans une même enquête.',
+          'Expressed voting intentions in one survey.',
+        )}
+      </span>
+      <a href="#pc-roster">
+        <span data-changes>{view.changes}</span> ↓
+      </a>
+    </div>
+    <div class="pc-body">
+      <section class="pc-graph" aria-labelledby="pc-scores">
+        <h3 id="pc-scores">
+          {t('Candidats en commun', 'Candidates on both lists')}
+        </h3>
+        <p>
+          {t(
+            'Écarts en points. À gauche, le score est plus élevé en A. À droite, il est plus élevé en B.',
+            'Gaps in percentage points. Left means higher in A. Right means higher in B.',
+          )}
+        </p>
+        <table aria-labelledby="pc-scores">
+          <thead>
+            <tr>
+              <th scope="col">{t('Candidat', 'Candidate')}</th>
+              <th scope="col">{t('Liste A', 'List A')}</th>
+              <th scope="col">{t('Liste B', 'List B')}</th>
+              <th scope="col" class="pc-axis">
+                <span>
+                  <span>−{data.limit}</span>
+                  <span>0</span>
+                  <span>+{data.limit}</span>
+                </span>
+              </th>
+              <th scope="col">{t('Écart', 'Gap')}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {view.common.map((row) => {
+              const person = people.get(row.id);
+              return (
+                <tr class="pc-row" data-muted={row.muted ? 'true' : 'false'}>
+                  <th scope="row">
+                    <div>
+                      <div class="pc-face" aria-hidden="true">
+                        {person ? (
+                          <CandidatePortrait
+                            candidate={person}
+                            compact
+                            {language}
+                          />
+                        ) : (
+                          initials(row.name)
+                        )}
+                      </div>
+                      <span data-name>{row.name}</span>
+                    </div>
+                  </th>
+                  <td data-a>
+                    <span aria-hidden="true">A </span>
+                    <b>{row.a}</b>
+                  </td>
+                  <td data-b>
+                    <span aria-hidden="true">B </span>
+                    <b>{row.b}</b>
+                  </td>
+                  <td class="pc-meter">
+                    <svg
+                      data-missing={row.delta === null || undefined}
+                      viewBox="0 0 100 10"
+                      preserveAspectRatio="none"
+                      aria-hidden="true"
+                    >
+                      <rect x={row.x} width={row.width} y="1" height="8" />
+                      <line
+                        x1="50"
+                        x2="50"
+                        y1="0"
+                        y2="10"
+                        vector-effect="non-scaling-stroke"
+                      />
+                    </svg>
+                  </td>
+                  <td class="pc-gap">
+                    <strong>{row.gap}</strong>
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+        <p data-cue>{match.cue}</p>
+      </section>
+      <aside id="pc-roster" tabindex="-1" aria-labelledby="pc-roster-heading">
+        <h3 id="pc-roster-heading">
+          {t('Présents sur une seule liste', 'Candidates on just one list')}
+        </h3>
+        <p>
+          {t(
+            'Leur score ne peut pas être comparé.',
+            'Their scores cannot be compared.',
+          )}
+        </p>
+        {view.lists.map((list) => (
+          <section hidden={!list.only.length}>
+            <h4>
+              {t('Uniquement en ', 'Only on list ')}
+              {list.letter} <span>({list.only.length})</span>
+            </h4>
+            <ul role="list">
+              {list.only.map((row) => (
+                <li>
+                  <span>{row.name}</span>
+                  <strong>{row.score}</strong>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+      </aside>
+    </div>
+    <p class="pc-note">
+      {t(
+        'Ces écarts entre deux listes ne mesurent ni une évolution dans le temps ni des reports de voix.',
+        'Differences between lists do not measure changes over time or transfers of votes.',
+      )}{' '}
+      <a data-radar-proof href={match.radar}>
+        {t('Enquête et méthode du Radar', 'Radar survey and method')} →
+      </a>
+    </p>
+    <p class="pc-sr" role="status"></p>
+    {Array.from(people.values()).map((candidate) => (
+      <template id={'pc-person-' + candidate.id}>
+        <CandidatePortrait {candidate} compact {language} />
+      </template>
+    ))}
+  </section>
+)}
+<script src="../scripts/poll-match.ts"></script>

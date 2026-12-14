@@ -2,20 +2,18 @@
 import Base from '../layouts/Base.astro';
 import { pollCommissioner } from '../lib/poll-commissioner';
 import Icon from './Icon.astro';
-import RadarPairs from './RadarPairs.astro';
+import RadarPairLinks from './RadarPairLinks.astro';
+import RadarDuels from './RadarDuels.astro';
+import PollMatch from './PollMatch.astro';
 import '../styles/radar.css';
+import '../styles/radar-comparisons.css';
 import PollMarginTables from './PollMarginTables.astro';
-import { formatDate } from '../lib/data';
+import CandidatePortrait from './CandidatePortrait.astro';
+import { candidates, formatDate } from '../lib/data';
 import { pollComparisonExport as report } from '../lib/poll-comparison-data';
 
 import { englishDate } from '../lib/english';
-import EnglishPollTable from './EnglishPollTable.astro';
-import EnglishPollSources from './EnglishPollSources.astro';
-import {
-  englishPairs,
-  englishPollRecordPath,
-  fieldwork,
-} from '../lib/english-polls';
+import { englishPollRecordPath } from '../lib/english-polls';
 interface Props {
   language?: 'en' | 'fr';
 }
@@ -33,6 +31,20 @@ const fmt = new Intl.NumberFormat(t('fr-FR', 'en-GB'), {
   maximumFractionDigits: 1,
 });
 const values = report.comparisons.flatMap((c) => c.estimates ?? []);
+// Keep each person in the same row, even when a list does not include them.
+const roster = [
+  ...new Map(
+    values.map((row) => [row.id, { id: row.id, name: row.name }]),
+  ).values(),
+];
+const highest = (id: string) =>
+  Math.max(
+    ...values.filter((row) => row.id === id).map((row) => row.mean ?? -1),
+  );
+roster.sort(
+  (a, b) =>
+    highest(b.id) - highest(a.id) || a.name.localeCompare(b.name, language),
+);
 const max = Math.max(
   10,
   Math.ceil(Math.max(0, ...values.map((row) => row.max ?? 0)) / 10) * 10,
@@ -47,208 +59,229 @@ const history = report.backtest;
   title={t('Comparer les scénarios de sondage', 'Compare polling scenarios')}
   alternatePath={t('/en/polls/compare/', '/sondages/comparer/')}
   description={t(
-    'Comparer les intentions de vote sur les mêmes listes de candidats, puis ouvrir chaque notice à la page du résultat.',
-    'Compare voting intentions for the same candidate lists and open each original notice at the results table.',
+    'Comparez deux listes de candidats dans une même enquête, les écarts de score en points et les moyennes à liste identique entre instituts.',
+    'Compare two candidate lists in the same survey, differences in percentage points and pollster averages for identical lineups.',
   )}
   section={t('/sondages/', '/en/polls/')}
 >
-  <header class="page-title feature-title">
-    <span class="feature-emblem">
-      <Icon name="sondages" />
-    </span>
-    <div>
-      <h1>{t('Scénarios comparables', 'Comparable polling scenarios')}</h1>
-      <p>
-        {report.comparisons.length}{' '}
-        {t(
-          'hypothèses rapprochées à partir des questionnaires et des bases de réponse.',
-          'scenarios matched using questionnaires and respondent bases.',
-        )}
-      </p>
-    </div>
-    <a class="button" href="/api/scenarios-sondages.json">
-      <Icon name="download" />{' '}
-      {t(
-        'Matrice et calculs JSON',
-        'Comparison matrix and calculations (JSON)',
-      )}
-    </a>
+  <header class="page-title pc-intro">
+    <h1>{t('Comparer les sondages', 'Compare polls')}</h1>
+    <nav aria-label={t('Dans le comparateur', 'Poll comparisons')}>
+      <a href="#moyennes">
+        {t('Moyennes à liste identique', 'Pollster averages')}
+      </a>
+      <a href={t('#duels', '/en/radar/surveys/')}>
+        {t('Second tour', 'Run-offs')}
+      </a>
+      <a href="#marges">{t('Marges d’erreur', 'Margins of error')}</a>
+    </nav>
   </header>
-  <p class="comparison-key">
-    <span>
-      <i aria-hidden="true"></i>{' '}
-      {t('Moyenne des instituts', 'Average across pollsters')}
-    </span>
-    <span>
-      <b aria-hidden="true"></b>{' '}
-      {t(
-        'Plus bas et plus haut scores observés',
-        'Lowest and highest published scores',
-      )}
-    </span>
-    <span>
-      {t('Échelle commune de 0 à', 'Common scale from 0 to')} {max}
-      {t(' %', '%')}
-    </span>
-    <a href="#marges">{t('Marges d’erreur', 'Margins of error')}</a>
-  </p>
-  <div class="scenario-comparisons">
-    {report.comparisons.map((comparison) => (
-      <section
-        class="scenario-comparison"
-        id={comparison.id}
-        aria-labelledby={comparison.id + '-title'}
-      >
-        <header class="editorial-corner">
-          <div class="small">
-            {comparison.round === 'premier'
-              ? t('Premier tour', 'First round')
-              : t('Second tour', 'Run-off')}{' '}
-            · {comparison.inputs.length} {t('instituts', 'pollsters')}
-          </div>
-          <h2 id={comparison.id + '-title'}>
-            {scenarioTitle(comparison.label)}
-          </h2>
-          <p class="small">
-            {t('Terrains achevés du', 'Fieldwork completed from')}{' '}
-            {date(comparison.from)} {t('au', 'to')} {date(comparison.through)}
-          </p>
-        </header>
-        {comparison.estimates ? (
-          <ul class="comparison-scores">
-            {comparison.estimates.map((result) => (
-              <li>
-                <span>{result.name}</span>
-                {result.mean !== null &&
-                result.min !== null &&
-                result.max !== null ? (
-                  <>
-                    <strong>
-                      {signed(result.mean)}
-                      {t(' %', '%')}
-                    </strong>
-                    <svg
-                      viewBox="0 0 240 16"
-                      aria-hidden="true"
-                      focusable="false"
-                    >
-                      <line
-                        class="comparison-track"
-                        x1="6"
-                        y1="8"
-                        x2="234"
-                        y2="8"
-                      />
-                      <line
-                        x1={x(result.min)}
-                        y1="8"
-                        x2={x(result.max)}
-                        y2="8"
-                      />
-                      <circle cx={x(result.mean)} cy="8" r="4" />
-                    </svg>
-                    <small>
-                      {signed(result.min)} {t('à', 'to')} {signed(result.max)}
-                      {t(' %', '%')}
-                    </small>
-                  </>
-                ) : (
-                  <small>{t('Score incomplet', 'Incomplete score')}</small>
-                )}
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <p>
-            {t(
-              'Deux instituts sont nécessaires pour calculer une moyenne.',
-              'An average requires at least two pollsters.',
-            )}
-          </p>
-        )}
-        <details class="reader-options">
-          <summary>
-            {t(
-              'Terrains, effectifs et notices',
-              'Fieldwork, samples and notices',
-            )}
-          </summary>
-          <p
-            lang={
-              en &&
-              comparison.base !==
-                'Inscrits certains d’aller voter ayant exprimé une intention.'
-                ? 'fr'
-                : undefined
-            }
-          >
-            {en &&
-            comparison.base ===
-              'Inscrits certains d’aller voter ayant exprimé une intention.'
-              ? 'Registered voters who say they are certain to vote and name a candidate.'
-              : comparison.base}
-          </p>
-          <ul class="comparison-sources">
-            {comparison.inputs.map((input) => (
-              <li>
-                <a
-                  href={
-                    en
-                      ? englishPollRecordPath(input.id)
-                      : '/sondages/#enquete=' + input.id
-                  }
-                >
-                  {input.institute} ·{' '}
-                  {pollCommissioner(input.commissioner, language)}
-                </a>
-                <p>
-                  {t('Terrain du', 'Fieldwork')} {date(input.fieldworkStart)}{' '}
-                  {t('au', 'to')} {date(input.fieldworkEnd)}.
-                  {input.usefulSample === null
-                    ? t(
-                        ' Effectif utile non publié.',
-                        ' Effective sample size unpublished.',
-                      )
-                    : ' ' +
-                      fmt.format(input.usefulSample) +
-                      t(
-                        ' répondants dans la base utile.',
-                        ' respondents in the effective sample.',
-                      )}
-                </p>
-                <a href={input.source + '#page=' + input.page} rel="noreferrer">
-                  {t('Résultat, page', 'Result, page')} {input.page}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </details>
-      </section>
-    ))}
+  <div id="within-survey">
+    <PollMatch {language} />
+    <RadarPairLinks {language} />
   </div>
-  {en ? (
-    <section class="panel scenario-method" aria-labelledby="within-survey">
-      <h2 id="within-survey">Comparisons within a survey</h2>
-      <p>
-        <a href="/en/radar/surveys/">
-          Browse all scenario comparisons and run-offs by survey
-        </a>
-        .
-      </p>
-      {englishPairs.map((poll) => (
-        <details class="reader-options" id={poll.id}>
-          <summary>
-            {poll.series[0].evidence.institute} ·{' '}
-            {fieldwork(poll.series[0].evidence)}
-          </summary>
-          <EnglishPollTable {poll} />
-          <EnglishPollSources {poll} />
-        </details>
+  <section class="pc-averages" aria-labelledby="moyennes">
+    <h2 id="moyennes">
+      {t(
+        'Moyennes à liste identique',
+        'Pollster averages for identical lineups',
+      )}
+    </h2>
+    <p>
+      {t(
+        'Chaque moyenne porte sur une même liste de candidats. Les dates et les instituts peuvent varier d’une liste à l’autre.',
+        'Each average covers one candidate list. Dates and pollsters may differ between lists.',
+      )}{' '}
+      <a href="#comparison-method">
+        {t('Méthode de calcul', 'How averages are calculated')}
+      </a>
+    </p>
+    <p class="comparison-key">
+      <span>
+        <i aria-hidden="true"></i>{' '}
+        {t('Moyenne des instituts', 'Average across pollsters')}
+      </span>
+      <span>
+        <b aria-hidden="true"></b>{' '}
+        {t(
+          'Plus bas et plus haut scores observés',
+          'Lowest and highest published scores',
+        )}
+      </span>
+      <span>
+        {t('Échelle commune de 0 à', 'Common scale from 0 to')} {max}
+        {t(' %', '%')}
+      </span>
+      <a href="/api/scenarios-sondages.json">
+        <Icon name="download" />{' '}
+        {t(
+          'Matrice et calculs JSON',
+          'Comparison matrix and calculations (JSON)',
+        )}
+      </a>
+    </p>
+    <div class="scenario-comparisons">
+      {report.comparisons.map((comparison) => (
+        <section
+          class="scenario-comparison"
+          id={comparison.id}
+          aria-labelledby={comparison.id + '-title'}
+        >
+          <header class="editorial-corner">
+            <div class="small">
+              {comparison.round === 'premier'
+                ? t('Premier tour', 'First round')
+                : t('Second tour', 'Run-off')}{' '}
+              · {comparison.inputs.length} {t('instituts', 'pollsters')}
+            </div>
+            <h2 id={comparison.id + '-title'}>
+              {scenarioTitle(comparison.label)}
+            </h2>
+            <p class="small">
+              {t('Terrains achevés du', 'Fieldwork completed from')}{' '}
+              {date(comparison.from)} {t('au', 'to')} {date(comparison.through)}
+            </p>
+          </header>
+          {comparison.estimates ? (
+            <ul class="comparison-scores">
+              {roster.map((person) => {
+                const result = comparison.estimates?.find(
+                  (r) => r.id === person.id,
+                );
+                const candidate = candidates.find((c) => c.id === person.id);
+                return (
+                  <li>
+                    <div class="avg-face" aria-hidden="true">
+                      {candidate && (
+                        <CandidatePortrait {candidate} compact {language} />
+                      )}
+                    </div>
+                    <span>{person.name}</span>
+                    {!result ? (
+                      <small>{t('Non testé', 'Not tested')}</small>
+                    ) : result.mean !== null &&
+                      result.min !== null &&
+                      result.max !== null ? (
+                      <>
+                        <strong>
+                          {signed(result.mean)}
+                          {t(' %', '%')}
+                        </strong>
+                        <svg
+                          viewBox="0 0 240 16"
+                          aria-hidden="true"
+                          focusable="false"
+                        >
+                          <line
+                            class="comparison-track"
+                            x1="6"
+                            y1="8"
+                            x2="234"
+                            y2="8"
+                          />
+                          <line
+                            class="comparison-fill"
+                            x1="6"
+                            y1="8"
+                            x2={x(result.mean)}
+                            y2="8"
+                          />
+                          <line
+                            x1={x(result.min)}
+                            y1="8"
+                            x2={x(result.max)}
+                            y2="8"
+                          />
+                          <circle cx={x(result.mean)} cy="8" r="4" />
+                        </svg>
+                        <small>
+                          {signed(result.min)} {t('à', 'to')}{' '}
+                          {signed(result.max)}
+                          {t(' %', '%')}
+                        </small>
+                      </>
+                    ) : (
+                      <small>{t('Score incomplet', 'Incomplete score')}</small>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          ) : (
+            <p>
+              {t(
+                'Deux instituts sont nécessaires pour calculer une moyenne.',
+                'An average requires at least two pollsters.',
+              )}
+            </p>
+          )}
+          <details class="reader-options">
+            <summary>
+              {t(
+                'Terrains, effectifs et notices',
+                'Fieldwork, samples and notices',
+              )}
+            </summary>
+            <p
+              lang={
+                en &&
+                comparison.base !==
+                  'Inscrits certains d’aller voter ayant exprimé une intention.'
+                  ? 'fr'
+                  : undefined
+              }
+            >
+              {en &&
+              comparison.base ===
+                'Inscrits certains d’aller voter ayant exprimé une intention.'
+                ? 'Registered voters who say they are certain to vote and name a candidate.'
+                : comparison.base}
+            </p>
+            <ul class="comparison-sources">
+              {comparison.inputs.map((input) => (
+                <li>
+                  <a
+                    href={
+                      en
+                        ? englishPollRecordPath(input.id)
+                        : '/sondages/#enquete=' + input.id
+                    }
+                  >
+                    {input.institute} ·{' '}
+                    {pollCommissioner(input.commissioner, language)}
+                  </a>
+                  <p>
+                    {t('Terrain du', 'Fieldwork')} {date(input.fieldworkStart)}{' '}
+                    {t('au', 'to')} {date(input.fieldworkEnd)}.
+                    {input.usefulSample === null
+                      ? t(
+                          ' Effectif utile non publié.',
+                          ' Effective sample size unpublished.',
+                        )
+                      : ' ' +
+                        fmt.format(input.usefulSample) +
+                        t(
+                          ' répondants dans la base utile.',
+                          ' respondents in the effective sample.',
+                        )}
+                  </p>
+                  <a
+                    href={input.source + '#page=' + input.page}
+                    rel="noreferrer"
+                  >
+                    {t('Résultat, page', 'Result, page')} {input.page}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </details>
+        </section>
       ))}
-    </section>
-  ) : (
+    </div>
+  </section>
+  {!en && (
     <div class="radar">
-      <RadarPairs />
+      <RadarDuels />
     </div>
   )}
   <PollMarginTables {language} />
@@ -341,6 +374,44 @@ const history = report.backtest;
 </Base>
 
 <style>
+  .pc-intro {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.45rem 1rem;
+    margin-bottom: 1rem;
+  }
+  .pc-intro nav {
+    display: flex;
+    gap: 0.25rem 1.25rem;
+    flex-wrap: wrap;
+    font-size: 0.88rem;
+  }
+  .pc-intro a,
+  .pc-averages a {
+    color: var(--accent);
+  }
+  .pc-averages {
+    margin-block: 2rem;
+    border-top: 2px solid var(--ink);
+    padding-top: 1.1rem;
+  }
+  .pc-averages h2 {
+    margin: 0;
+    font: 500 1.46rem/1.2 var(--serif);
+    scroll-margin-top: 5rem;
+  }
+  .pc-averages > p {
+    font-size: 0.92rem;
+    color: var(--muted);
+  }
+  @media (max-width: 34rem) {
+    .pc-intro nav {
+      font-size: 0.78rem;
+      gap: 0.3rem 0.85rem;
+    }
+  }
   .comparison-key,
   .scenario-method dl {
     display: flex;
@@ -380,6 +451,14 @@ const history = report.backtest;
     overflow: clip;
     background: var(--panel-gradient);
   }
+  @media (min-width: 52.01rem) {
+    .scenario-comparison {
+      display: grid;
+      grid-template-rows: subgrid;
+      grid-row: span 3;
+      row-gap: 0;
+    }
+  }
   .scenario-comparison header {
     padding: 1rem 1.8rem 1rem 1rem;
     background: linear-gradient(
@@ -405,15 +484,44 @@ const history = report.backtest;
   }
   .comparison-scores li {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-columns: 2rem minmax(0, 1fr) minmax(6.6rem, auto);
     align-items: center;
     column-gap: 0.8rem;
+    min-height: 3.85rem;
     padding-block: 0.45rem;
     border-bottom: 1px solid var(--line);
     font-variant-numeric: tabular-nums;
   }
+  .avg-face {
+    grid-row: 1/3;
+    inline-size: 2rem;
+    block-size: 2rem;
+    overflow: hidden;
+    border-radius: 50%;
+  }
+  .comparison-scores li > span {
+    font-weight: 600;
+    line-height: 1.2;
+  }
+  .comparison-scores li:has(> span + small) > :is(span, small) {
+    grid-row: 1/3;
+  }
+  .comparison-scores .comparison-fill {
+    stroke: var(--carbon-gray, #9acac5);
+    stroke-width: 6px;
+  }
+  .comparison-scores strong {
+    text-align: right;
+    font-size: 1.05rem;
+  }
+  .comparison-scores small {
+    color: var(--muted);
+    text-align: right;
+  }
   .comparison-scores svg {
-    width: 100%;
+    display: block;
+    justify-self: start;
+    width: min(100%, 15rem);
     height: 1.05rem;
     fill: var(--carbon-bright, #166b78);
     stroke: var(--carbon-bright, #166b78);
@@ -424,7 +532,25 @@ const history = report.backtest;
     stroke: var(--carbon-rule, #cbdcde);
     stroke-width: 1.5px;
   }
+  @media (max-width: 30rem) {
+    .comparison-scores {
+      padding: 0 0.55rem;
+    }
+    .comparison-scores li {
+      column-gap: 0.38rem;
+      font-size: 0.84rem;
+      grid-template-columns: 1.7rem minmax(0, 1fr) 5.85rem;
+    }
+    .avg-face {
+      inline-size: 1.7rem;
+      block-size: 1.7rem;
+    }
+    .comparison-scores small {
+      font-size: 0.77rem;
+    }
+  }
   .scenario-comparison details {
+    align-self: start;
     margin: 0.7rem 1rem 1rem;
     background: var(--paper);
   }

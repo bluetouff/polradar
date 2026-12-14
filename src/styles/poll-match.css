@@ -1,0 +1,507 @@
+.pc {
+  --pc-a: var(--carbon-bright, #11695e);
+  --pc-b: var(--carbon-rose, #704583);
+  --pc-field-a: var(--carbon-raised, #eaf5f1);
+  --pc-field-b: var(--carbon-tint, #f3eef7);
+  --pc-rule: color-mix(in srgb, var(--line) 62%, transparent);
+  scroll-margin-top: 5rem;
+  font-variant-numeric: tabular-nums;
+}
+.pc [hidden],
+.pc-meter svg[data-missing] {
+  display: none;
+}
+.pc a {
+  color: var(--accent);
+  text-underline-offset: 0.18em;
+}
+.pc-toolbar,
+.pc-label,
+.pc-evidence,
+.pc-links,
+.pc-swap,
+.pc-row th > div,
+.pc aside li {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+.pc-toolbar {
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+  flex-wrap: wrap;
+}
+.pc-toolbar h2 {
+  margin: 0;
+  font: 500 1.42rem/1.2 var(--serif);
+}
+.pc-picker,
+.pc-swap {
+  position: relative;
+  min-width: 0;
+  min-height: var(--target-size);
+  line-height: 1.28;
+}
+.pc-picker {
+  display: block;
+  cursor: pointer;
+}
+.pc-picker select {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  font: 1rem var(--sans);
+  cursor: pointer;
+}
+.pc-picker:has(select:focus-visible),
+.pc-swap:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+.pc-survey,
+.pc-swap {
+  background: var(--sheet);
+  border: 1px solid var(--line);
+  border-radius: 0.45rem;
+  color: var(--accent);
+  font-size: 0.92rem;
+  font-weight: 650;
+  padding: 0.45rem 0.8rem;
+}
+.pc-survey {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  justify-content: space-between;
+}
+.pc-swap {
+  margin-left: auto;
+  justify-content: center;
+  cursor: pointer;
+}
+.pc-swap .icon {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+.pc-picker:has(select:not([hidden]))::after {
+  content: '';
+  width: 0.47rem;
+  height: 0.47rem;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: translateY(-0.1rem) rotate(45deg);
+  flex: none;
+  margin-inline: 0.25rem;
+}
+.pc-list .pc-picker::after {
+  position: absolute;
+  top: 1.25rem;
+  right: 0.8rem;
+}
+.pc-picker:hover,
+.pc-swap:hover {
+  box-shadow: inset 0 0 0 1px currentColor;
+}
+.pc-lists,
+.pc-body {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+.pc-list {
+  --key: var(--pc-a);
+  background: var(--pc-field-a);
+  color: var(--key);
+  border-radius: 0.55rem;
+  border-top: 0.22rem solid var(--key);
+  display: flex;
+  flex-direction: column;
+  overflow-wrap: anywhere;
+}
+.pc-list + .pc-list {
+  --key: var(--pc-b);
+  background: var(--pc-field-b);
+}
+.pc-list .pc-picker {
+  padding: 0.75rem 1rem 0.5rem;
+  flex: 1;
+}
+.pc-label {
+  font-size: 0.88rem;
+  margin-right: 1.3rem;
+  flex-wrap: wrap;
+  gap: 0.3rem 0.6rem;
+}
+.pc-label b {
+  padding: 0.2rem 0.5rem;
+  border-radius: 0.28rem;
+  background: var(--key);
+  color: var(--carbon-inverse, white);
+  font-weight: 680;
+}
+.pc-list strong {
+  display: block;
+  color: var(--ink);
+  font: 500 1.26rem/1.27 var(--serif);
+  margin-top: 0.55rem;
+  text-wrap: pretty;
+}
+.pc-evidence {
+  font-size: 0.84rem;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding: 0 1rem 0.8rem;
+  gap: 0.25rem 0.4rem;
+}
+.pc-evidence a {
+  color: inherit;
+  font-weight: 630;
+}
+.pc-links {
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 0.86rem;
+  margin: 0.7rem 0 1.1rem;
+  flex-wrap: wrap;
+}
+.pc-links a {
+  display: none;
+}
+.pc-body {
+  grid-template-columns: minmax(0, 2.1fr) minmax(17rem, 1fr);
+  gap: clamp(1.25rem, 2.6vw, 2.75rem);
+  align-items: start;
+}
+.pc-body h3 {
+  margin: 0;
+  font: 500 1.32rem/1.23 var(--serif);
+}
+.pc-body p,
+.pc-note {
+  font-size: 0.88rem;
+  line-height: 1.42;
+  color: var(--muted);
+  margin: 0.35rem 0 0.85rem;
+}
+.pc-graph {
+  container-type: inline-size;
+}
+.pc-graph table {
+  table-layout: fixed;
+  width: 100%;
+  margin: 0;
+  border-collapse: collapse;
+  font: 1rem/1.3 var(--sans);
+  font-variant-numeric: tabular-nums;
+}
+.pc-graph th,
+.pc-graph td {
+  text-align: center;
+  border: 0;
+  border-bottom: 1px solid var(--pc-rule);
+  padding: 0.45rem 0.35rem;
+  background: none;
+  color: var(--ink);
+  vertical-align: middle;
+  overflow-wrap: anywhere;
+}
+.pc-graph th:first-child {
+  text-align: left;
+  width: 32%;
+  padding-left: 0;
+}
+.pc-graph thead th {
+  color: var(--muted);
+  font-weight: 610;
+  font-size: 0.81rem;
+  border-color: var(--line);
+}
+.pc-graph tr > :nth-child(2),
+.pc-graph tr > :nth-child(3) {
+  width: 12%;
+}
+.pc-graph tr > :last-child {
+  width: 15%;
+  text-align: right;
+  padding-right: 0;
+}
+.pc-graph tr > :nth-child(2) {
+  color: var(--pc-a);
+}
+.pc-graph tr > :nth-child(3) {
+  color: var(--pc-b);
+}
+.pc-graph .pc-axis > span {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.76rem;
+}
+.pc-graph .pc-row:hover {
+  background: var(--carbon-raised, #f6f9fa);
+}
+.pc-row th > div {
+  gap: 0.7rem;
+  font-weight: 610;
+}
+.pc-face {
+  flex: none;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 50%;
+  width: 2.45rem;
+  height: 2.45rem;
+  background: var(--light);
+  font-size: 0.79rem;
+}
+.pc-face .portrait {
+  min-height: 0;
+  min-width: 0;
+}
+.pc-row td > span {
+  display: none;
+}
+.pc-row b {
+  font-weight: 630;
+}
+.pc-meter svg {
+  display: block;
+  width: 100%;
+  height: 1rem;
+  background: var(--carbon-raised, #eef3f4);
+  border-radius: 0.17rem;
+}
+.pc-meter rect {
+  fill: var(--pc-a);
+}
+.pc-meter rect[x='50'] {
+  fill: var(--pc-b);
+}
+.pc-meter line {
+  stroke: var(--muted);
+  stroke-width: 1;
+}
+.pc-gap strong {
+  display: inline-block;
+  padding: 0.3rem 0.48rem;
+  border-radius: 0.28rem;
+  font-size: 1.04rem;
+  line-height: 1.15;
+  color: var(--pc-a);
+  background: var(--pc-field-a);
+}
+.pc-row:has(rect[x='50']) .pc-gap strong {
+  color: var(--pc-b);
+  background: var(--pc-field-b);
+}
+.pc-row[data-muted='true'] .pc-meter rect {
+  fill: var(--carbon-gray, #869da7);
+}
+.pc-graph .pc-row[data-muted='true'] .pc-gap strong,
+.pc-graph .pc-row:has(svg[data-missing]) .pc-gap strong {
+  background: none;
+  color: var(--muted);
+  font-weight: 540;
+  font-size: 0.9rem;
+}
+.pc-graph [data-cue] {
+  margin-top: 0.75rem;
+  font-size: 0.8rem;
+}
+.pc aside {
+  background: var(--carbon-raised, #163746);
+  color: var(--carbon-bright, white);
+  padding: 1.2rem;
+  border-radius: 0.6rem;
+  scroll-margin: 5rem;
+}
+.pc aside h3 {
+  color: inherit;
+}
+.pc aside p {
+  color: var(--carbon-muted, #c2dbe0);
+}
+.pc aside h4 {
+  font-size: 0.9rem;
+  margin: 1.05rem 0 0.65rem;
+  color: var(--carbon-silver, #92e0d1);
+}
+.pc aside section + section h4 {
+  color: var(--carbon-rose, #e1bff2);
+}
+.pc aside ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.pc aside li {
+  justify-content: space-between;
+  min-height: 2.6rem;
+  line-height: 1.25;
+  font-size: 0.94rem;
+  padding-block: 0.53rem;
+  border-top: 1px solid #ffffff36;
+}
+.pc aside strong {
+  font-weight: 650;
+  text-align: right;
+}
+.pc-note {
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--line);
+}
+.pc-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  margin: 0;
+}
+@media (max-width: 55rem) {
+  .pc-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pc-links a {
+    display: inline;
+  }
+}
+@media (max-width: 40rem) {
+  .pc-toolbar {
+    gap: 0.5rem;
+  }
+  .pc-toolbar h2 {
+    font-size: 1.16rem;
+  }
+  .pc-survey,
+  .pc-swap {
+    font-size: 0.83rem;
+    padding: 0.38rem 0.55rem;
+    gap: 0.35rem;
+  }
+  .pc-lists {
+    gap: 0.55rem;
+  }
+  .pc-list .pc-picker {
+    padding: 0.55rem 0.65rem 0.45rem;
+  }
+  .pc-list .pc-picker::after {
+    right: 0.45rem;
+    top: 1rem;
+  }
+  .pc-label {
+    font-size: 0.78rem;
+    gap: 0.32rem;
+  }
+  .pc-label b {
+    padding: 0.18rem 0.35rem;
+  }
+  .pc-list strong {
+    font: 620 0.94rem/1.25 var(--sans);
+    margin-top: 0.48rem;
+  }
+  .pc-evidence {
+    display: grid;
+    font-size: 0.78rem;
+    gap: 0.3rem;
+    padding: 0 0.65rem 0.65rem;
+  }
+  .pc-links {
+    font-size: 0.8rem;
+    margin: 0.6rem 0 0.9rem;
+  }
+  .pc-links a {
+    font-weight: 630;
+  }
+  .pc-body h3 {
+    font-size: 1.19rem;
+  }
+  .pc-body p {
+    font-size: 0.82rem;
+    margin-bottom: 0.55rem;
+  }
+}
+@media (max-width: 34rem) {
+  .pc-toolbar h2 {
+    flex-basis: 100%;
+  }
+  .pc-survey {
+    flex: 1;
+  }
+}
+@container (max-width:39rem) {
+  .pc-graph table,
+  .pc-graph tbody {
+    display: block;
+  }
+  .pc-graph thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .pc-graph .pc-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr minmax(0, 2fr) minmax(4.5rem, auto);
+    align-items: center;
+    gap: 0.28rem 0.4rem;
+    padding: 0.55rem 0;
+    border-top: 1px solid var(--pc-rule);
+  }
+  .pc-graph .pc-row > :nth-child(n) {
+    border: 0;
+    width: auto;
+    padding: 0;
+  }
+  .pc-graph .pc-row th {
+    grid-column: 1/4;
+    grid-row: 1;
+  }
+  .pc-row th > div {
+    gap: 0.45rem;
+    font-size: 0.94rem;
+  }
+  .pc-face {
+    width: 1.8rem;
+    height: 1.8rem;
+  }
+  .pc-graph .pc-row td[data-a],
+  .pc-graph .pc-row td[data-b] {
+    text-align: left;
+    font-size: 0.83rem;
+    grid-row: 2;
+  }
+  .pc-row td > span {
+    display: inline;
+    font-size: 0.73rem;
+  }
+  .pc-meter {
+    grid-area: 2/3/3/5;
+  }
+  .pc-meter svg {
+    height: 0.64rem;
+  }
+  .pc-gap {
+    grid-area: 1/4;
+  }
+  .pc-gap strong {
+    font-size: 0.98rem;
+  }
+}
+@media print {
+  .pc aside,
+  .pc aside :is(h3, h4, p) {
+    background: none;
+    color: inherit;
+  }
+  .pc-row,
+  .pc aside li {
+    break-inside: avoid;
+  }
+  .pc-swap {
+    display: none;
+  }
+}
