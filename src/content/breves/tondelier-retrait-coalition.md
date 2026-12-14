@@ -10,3 +10,5 @@ published: '2026-12-13'
 Les adhérents du parti ont approuvé l’accord avec La France insoumise par **67 % des suffrages exprimés**. Le taux de participation de **75 %** mesure la part des membres qui ont pris part au scrutin interne. [Écouter les résultats annoncés par Marine Tondelier](https://www.youtube.com/watch?v=0L2ayraogas&t=51s).
 
 Le [texte présenté le 30 novembre](/breves/projet-accord-lfi-ecologistes/) porte aussi sur les élections législatives. Il prévoit des candidatures communes et réserve 95 circonscriptions aux Écologistes. [Lire le protocole](https://lesecologistes.fr/document/5aaH2VyUySaU3GsMOg2Yvl/accord-coalition-v2.pdf)
+
+**Mise à jour du 14 décembre.** Dans un [entretien du 13 décembre diffusé par Les Écologistes](https://www.youtube.com/watch?v=bo9aCi6rR2s&t=695s), Marine Tondelier dit vouloir ouvrir la coalition aux syndicalistes, aux membres d’associations, aux experts et aux électeurs. Elle ne cite pas de nouvelle organisation qui aurait rejoint l’accord.

@@ -1,5 +1,5 @@
 ---
-from: a80379815e11a29a2e2d40654fd095ddf817f405337c9d662b1b00f8e609e5bd
+from: f469e73e19dd5d2fb3ed30a74c30104095dacc35a7f228f02d4ba2e5e9decd4c
 alt: 'A ballot envelope above a transparent ballot box, with palm trees and houses along the coast.'
 ---
 
@@ -16,3 +16,5 @@ Her [annual funding target of €40 billion](/en/records/lepen-outremer-budget-a
 [Water, prices and investment in the Bouéni speech and the Martinique La 1ère interview](/en/explainers/mayotte-martinique-eau-prix-investissements/).
 
 [The proposed fund for victims of chlordecone exposure](/en/records/melenchon-creer-un-fonds-pour-les-victimes-du-chlordecone/) · [The sargassum plan](/en/records/melenchon-plan-sargasses-antilles/) · [How the two territories voted in 2022](/en/explainers/martinique-mayotte-deux-tours-2022/)
+
+**14 December update.** In Le Robert on 13 December, Jean-Luc Mélenchon discussed [prices in small shops](https://www.youtube.com/watch?v=xx7gmi4k5tg&t=4033s). He [reiterated](https://www.youtube.com/watch?v=xx7gmi4k5tg&t=3616s) his proposal for [two referendums on New Caledonian independence](/en/records/melenchon-programme-organiser-referendums-independance-nouvelle-caledonie/), one nationwide and then one in New Caledonia. In Mayotte, Marine Le Pen outlined [her proposals for children and hospital staff](/en/briefs/mayotte-hopital-enfants-logement/).

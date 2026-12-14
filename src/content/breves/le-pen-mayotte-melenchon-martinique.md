@@ -19,3 +19,5 @@ Sur [Mayotte la 1ère](https://www.youtube.com/watch?v=novxmhcFFJA&t=733s), Mari
 [Les annonces de Bouéni et du journal de Martinique La 1ère sur l’eau, les prix et les investissements](/dossiers/mayotte-martinique-eau-prix-investissements/).
 
 [Le fonds proposé pour les victimes du chlordécone](/mesures/melenchon-creer-un-fonds-pour-les-victimes-du-chlordecone/) · [Le plan contre les sargasses](/mesures/melenchon-plan-sargasses-antilles/) · [Le vote de 2022 dans les deux territoires](/dossiers/martinique-mayotte-deux-tours-2022/)
+
+**Mise à jour du 14 décembre.** Au Robert le 13 décembre, Jean-Luc Mélenchon a évoqué [les prix pratiqués par les petits commerces](https://www.youtube.com/watch?v=xx7gmi4k5tg&t=4033s). Il a aussi [réaffirmé](https://www.youtube.com/watch?v=xx7gmi4k5tg&t=3616s) qu’il organiserait [deux référendums sur l’indépendance de la Nouvelle-Calédonie](/mesures/melenchon-programme-organiser-referendums-independance-nouvelle-caledonie/), le premier à l’échelle nationale, le second sur place. À Mayotte, Marine Le Pen a détaillé [ses propositions pour les enfants et le personnel hospitalier](/breves/mayotte-hopital-enfants-logement/).

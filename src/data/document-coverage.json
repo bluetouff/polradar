@@ -55709,5 +55709,83 @@
         "measureIds": ["melenchon-martinique-geothermie-energies-marines"]
       }
     ]
+  },
+  {
+    "sourceId": "roussel-route-nationale-20261214",
+    "perimeter": "Les échanges chez un équipementier ferroviaire sur les commandes de trains et les horaires de travail.",
+    "unit": "passage",
+    "checked": "2026-12-14",
+    "units": [
+      {
+        "id": "roussel-route-nationale-20261214-269s",
+        "title": "4:29 à 4:49 · Prix des trains et salaires dans la filière",
+        "sourceId": "roussel-route-nationale-20261214-269s",
+        "measureIds": ["roussel-commande-trains-salaires"]
+      },
+      {
+        "id": "roussel-route-nationale-20261214-390s",
+        "title": "6:30 à 6:48 · Horaires des mères qui élèvent seules leurs enfants",
+        "sourceId": "roussel-route-nationale-20261214-390s",
+        "measureIds": ["roussel-horaires-meres-seules"]
+      }
+    ]
+  },
+  {
+    "sourceId": "lepen-hopital-mayotte-20261212",
+    "perimeter": "Les services hospitaliers proposés à Mayotte et dans l’Hexagone, puis le logement des personnels.",
+    "unit": "passage",
+    "checked": "2026-12-14",
+    "units": [
+      {
+        "id": "lepen-hopital-mayotte-20261212-90s",
+        "title": "1:30 à 2:11 · Hôpital pour enfants et urgences pédiatriques à Mayotte",
+        "sourceId": "lepen-hopital-mayotte-20261212-90s",
+        "measureIds": ["lepen-mayotte-hopital-pediatrique"]
+      },
+      {
+        "id": "lepen-hopital-mayotte-20261212-94s",
+        "title": "1:34 à 1:46 · Urgences gériatriques dans l’Hexagone",
+        "sourceId": "lepen-hopital-mayotte-20261212-94s",
+        "measureIds": ["lepen-urgences-geriatriques-hexagone"]
+      },
+      {
+        "id": "lepen-hopital-mayotte-20261212-185s",
+        "title": "3:05 à 4:09 · Foncier et priorité au logement près de l’hôpital",
+        "sourceId": "lepen-hopital-mayotte-20261212-185s",
+        "measureIds": ["lepen-mayotte-loger-personnel-hopital"]
+      }
+    ]
+  },
+  {
+    "sourceId": "lisnard-heure-verite-20261210",
+    "perimeter": "Les passages consacrés à la mise à l’abri des femmes victimes de violences, au financement des écoles, à l’inclusion et au statut des enseignants.",
+    "unit": "passage",
+    "checked": "2026-12-14",
+    "units": [
+      {
+        "id": "lisnard-heure-verite-20261210-4830s",
+        "title": "1:20:30 à 1:21:22 · De l’hébergement municipal à une politique nationale",
+        "sourceId": "lisnard-heure-verite-20261210-4830s",
+        "measureIds": ["lisnard-hebergement-violences-conjugales-trois-jours"]
+      },
+      {
+        "id": "lisnard-heure-verite-20261210-5364s",
+        "title": "1:29:24 à 1:30:20 · Montant du crédit selon les ressources des familles",
+        "sourceId": "lisnard-heure-verite-20261210-5364s",
+        "measureIds": ["lisnard-credit-education-modulation-sociale"]
+      },
+      {
+        "id": "lisnard-heure-verite-20261210-5482s",
+        "title": "1:31:22 à 1:32:00 · Agrément des établissements et accueil des élèves handicapés",
+        "sourceId": "lisnard-heure-verite-20261210-5482s",
+        "measureIds": ["lisnard-agrement-ecoles-cahier-charges-ulis"]
+      },
+      {
+        "id": "lisnard-heure-verite-20261210-5598s",
+        "title": "1:33:18 à 1:33:59 · Choix entre maintien du statut et contrat public mieux payé",
+        "sourceId": "lisnard-heure-verite-20261210-5598s",
+        "measureIds": ["lisnard-enseignants-contrat-public-hausse-salaire"]
+      }
+    ]
   }
 ]

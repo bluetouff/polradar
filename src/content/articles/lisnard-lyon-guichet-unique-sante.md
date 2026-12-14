@@ -3,9 +3,10 @@ title: 'Assurance maladie, que recouvrent les 17 milliards cités par David Lisn
 description: 'À Chassieu, David Lisnard propose un seul interlocuteur pour les remboursements. Les comptes de la santé permettent de mesurer les frais actuels, mais pas la part qui disparaîtrait.'
 category: Comprendre
 published: '2026-12-13'
-updated: '2026-12-13'
+updated: '2026-12-14'
 sources:
   [
+    melenchon-robert-discours-20261214-5043s,
     lisnard-lyon-20261213,
     drees-gestion-sante-2025,
     nouvelle-energie-livre-noir-bureaucratie,
@@ -36,6 +37,10 @@ Pour 2025, la [Drees, le service statistique des ministères sociaux](https://ww
 </figure>
 
 Même avec un seul interlocuteur, il faudra vérifier les droits de l’assuré et verser les remboursements. Pour estimer une économie, il faudrait isoler les tâches qui disparaîtraient et chiffrer le coût du nouveau service. Le candidat ne précise ni l’année de référence de son chiffre ni ce coût dans le passage consacré au guichet unique. [Vérifier le périmètre du chiffre](/economie/declarations/#lisnard-frais-gestion-sante-lyon)
+
+## Qui paierait les lunettes et les soins dentaires ?
+
+Le 13 décembre au Robert, en Martinique, [Jean-Luc Mélenchon](https://www.youtube.com/watch?v=xx7gmi4k5tg&t=5043s) a pris les lunettes et les soins dentaires en exemple pour défendre [la prise en charge intégrale par la Sécurité sociale](/mesures/melenchon-plan-100-secu-soins-prescrits/). Sa proposition change la part de la dépense que paie chaque organisme. Chez David Lisnard, choisir un interlocuteur unique détermine qui traite la demande. Ce choix ne dit pas, à lui seul, combien l’assuré gardera à sa charge.
 
 ## Qui déciderait des soins sur place ?
 

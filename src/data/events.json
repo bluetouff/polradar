@@ -2075,15 +2075,19 @@
   {
     "id": "melenchon-meeting-robert-20261213",
     "date": "2026-12-13",
-    "title": "Jean-Luc Mélenchon annonce un meeting au Robert, en Martinique",
-    "description": "La France insoumise annonce un meeting de Jean-Luc Mélenchon le 13 décembre au domaine de l’Eden, au Robert. Le rendez-vous est annoncé à 17 h en Martinique, soit 22 h à Paris. L’ouverture des portes est annoncée à 15 h 30, heure locale. Un direct est prévu sur la chaîne du candidat.",
-    "kind": "announced",
+    "title": "Au Robert, Jean-Luc Mélenchon défend le remboursement des lunettes et des soins dentaires",
+    "description": "En Martinique, Jean-Luc Mélenchon répond à David Lisnard sur le rôle des complémentaires. Il évoque aussi les petits commerces face à la vie chère et réaffirme son projet de deux référendums sur la Nouvelle-Calédonie. Le discours du 13 décembre a été publié le lendemain.",
+    "kind": "past",
     "category": "meeting",
     "dateKind": "evenement",
     "candidates": ["melenchon"],
     "sources": [
       "lfi-annonce-meeting-robert-20261208",
-      "melenchon-direct-prevu-robert-20261213"
+      "melenchon-direct-prevu-robert-20261213",
+      "melenchon-robert-discours-20261214",
+      "melenchon-robert-discours-20261214-3616s",
+      "melenchon-robert-discours-20261214-4033s",
+      "melenchon-robert-discours-20261214-5043s"
     ]
   },
   {
@@ -2667,5 +2671,118 @@
     "sources": ["melenchon-jt-martinique-20261213"],
     "title": "En Martinique, Jean-Luc Mélenchon propose d’associer les habitants au contrôle des prix",
     "description": "Dans le journal du 12 décembre, diffusé sur sa chaîne le lendemain, il propose aussi de développer la géothermie et les énergies marines pour réduire la dépendance de l’île aux approvisionnements extérieurs."
+  },
+  {
+    "id": "roussel-ferroviaire-tf1-20261214",
+    "date": "2026-12-14",
+    "kind": "past",
+    "category": "programme",
+    "dateKind": "publication",
+    "candidates": ["roussel"],
+    "sources": [
+      "roussel-route-nationale-20261214",
+      "roussel-route-nationale-20261214-269s",
+      "roussel-route-nationale-20261214-390s",
+      "roussel-route-nationale-20261214-452s",
+      "roussel-route-nationale-20261214-488s"
+    ],
+    "title": "Fabien Roussel lie le prix des trains aux salaires dans le ferroviaire",
+    "description": "Dans le reportage de TF1 diffusé le 13 décembre, Fabien Roussel évoque la commande publique et les horaires des mères seules. Interrogé sur TotalEnergies, il précise qu’il entend racheter les actions."
+  },
+  {
+    "id": "lepen-hopital-mayotte-soins-20261212",
+    "date": "2026-12-12",
+    "kind": "past",
+    "category": "programme",
+    "dateKind": "evenement",
+    "candidates": ["lepen"],
+    "sources": [
+      "lepen-hopital-mayotte-20261212",
+      "lepen-hopital-mayotte-20261212-90s",
+      "lepen-hopital-mayotte-20261212-185s"
+    ],
+    "title": "À Mayotte, Marine Le Pen propose un hôpital pour enfants et des logements pour les soignants",
+    "description": "À la sortie de l’hôpital le 12 décembre, Marine Le Pen demande des urgences pédiatriques sur l’île et une priorité de logement près de l’hôpital pour son personnel."
+  },
+  {
+    "id": "lisnard-ecoles-agrement-20261210",
+    "date": "2026-12-10",
+    "kind": "past",
+    "category": "programme",
+    "dateKind": "publication",
+    "candidates": ["lisnard"],
+    "sources": [
+      "lisnard-heure-verite-20261210",
+      "lisnard-heure-verite-20261210-5235s",
+      "lisnard-heure-verite-20261210-5364s",
+      "lisnard-heure-verite-20261210-5482s",
+      "lisnard-heure-verite-20261210-5598s"
+    ],
+    "title": "David Lisnard détaille le crédit éducation et l’agrément des écoles",
+    "description": "Dans « L’Heure de vérité » sur France 2, David Lisnard propose un crédit plus élevé pour les familles modestes. Il cite les unités d’inclusion scolaire parmi les critères d’agrément et présente le choix de statut qu’il offrirait aux enseignants."
+  },
+  {
+    "id": "lisnard-hebergement-violences-20261210",
+    "date": "2026-12-10",
+    "kind": "past",
+    "category": "programme",
+    "dateKind": "publication",
+    "candidates": ["lisnard"],
+    "sources": [
+      "lisnard-heure-verite-20261210",
+      "lisnard-heure-verite-20261210-4830s"
+    ],
+    "title": "David Lisnard veut étendre le dispositif cannois d’hébergement des victimes de violences conjugales",
+    "description": "Dans « L’Heure de vérité », David Lisnard cite un délai de trois jours pour accueillir une femme victime de violences conjugales à Cannes. Il souhaite étendre cette politique à l’échelle nationale."
+  },
+  {
+    "id": "tondelier-elargissement-coalition-20261214",
+    "date": "2026-12-14",
+    "kind": "past",
+    "category": "candidature",
+    "dateKind": "publication",
+    "candidates": ["tondelier", "melenchon"],
+    "sources": [
+      "tondelier-suites-coalition-20261214",
+      "tondelier-suites-coalition-20261214-695s"
+    ],
+    "title": "Marine Tondelier souhaite élargir la coalition au-delà de LFI et des Écologistes",
+    "description": "Dans son entretien du 13 décembre publié le lendemain, Marine Tondelier cite les syndicalistes, les membres d’associations, les experts et les électeurs parmi les participants possibles. Elle n’annonce aucune adhésion dans ce passage."
+  },
+  {
+    "id": "plfss-recettes-motions-20261214",
+    "date": "2026-12-14",
+    "kind": "past",
+    "category": "calendrier",
+    "dateKind": "evenement",
+    "candidates": ["ruffin"],
+    "sources": [
+      "assemblee-scrutin-10421-censure-plfss-2027",
+      "assemblee-scrutin-10422-censure-plfss-2027",
+      "assemblee-plfss-2027-troisieme-partie-1412",
+      "lcp-motion-chatelain-recettes-sociales-1412",
+      "lcp-motion-vallaud-recettes-sociales-1412",
+      "lcp-motion-vallaud-recettes-sociales-1412-34s",
+      "legifrance-constitution-49",
+      "lcp-reponse-plfss-2027-1412"
+    ],
+    "title": "L’Assemblée rejette les deux motions sur les recettes de la Sécurité sociale pour 2027",
+    "description": "Les motions de Cyrielle Chatelain et de Boris Vallaud recueillent respectivement 130 et 172 voix sur les 288 requises. François Ruffin vote pour les deux. Sébastien Lecornu engage ensuite la responsabilité du gouvernement sur la troisième partie et l’ensemble du projet."
+  },
+  {
+    "id": "plf-recettes-motions-20261214",
+    "date": "2026-12-14",
+    "kind": "past",
+    "category": "calendrier",
+    "dateKind": "evenement",
+    "candidates": ["ruffin"],
+    "sources": [
+      "assemblee-scrutin-10423-censure-plf-2027",
+      "assemblee-scrutin-10424-censure-plf-2027",
+      "assemblee-plf-2027-motions-recettes-1412",
+      "lcp-motion-panot-recettes-etat-1412"
+    ],
+    "title": "L’Assemblée rejette les motions de censure sur les recettes du budget de l’État",
+    "description": "Après le recours au 49.3 sur la première partie du budget 2027, la motion de Mathilde Panot recueille 125 voix et celle de Boris Vallaud 166. François Ruffin vote pour les deux. Le gouvernement engage ensuite sa responsabilité sur la seconde partie."
   }
 ]

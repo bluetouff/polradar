@@ -1,5 +1,5 @@
 ---
-from: 0971ba7be1cd4650446ecf1331bf661737a9d6f43b9561bcc4efa057855fdf47
+from: 94bc596fa90f75beb3fe10f9fe45dedaa74b2c4e2369987ca03f9496d41fa8a2
 alt: 'Two microphones beside an open folder and a sprig on a lectern.'
 ---
 
@@ -8,3 +8,5 @@ alt: 'Two microphones beside an open folder and a sprig on a lectern.'
 The Greens’ agreement with La France insoumise won **67% of valid votes**. **Turnout was 75%** of the party membership. [Tondelier gives the results](https://www.youtube.com/watch?v=0L2ayraogas&t=51s).
 
 The [draft published on 30 November](/en/briefs/projet-accord-lfi-ecologistes/) also provides for joint candidates in parliamentary elections, reserving 95 constituencies for the Greens. [Text of the agreement](https://lesecologistes.fr/document/5aaH2VyUySaU3GsMOg2Yvl/accord-coalition-v2.pdf)
+
+**14 December update.** In a [13 December interview published by the Greens](https://www.youtube.com/watch?v=bo9aCi6rR2s&t=695s), Marine Tondelier said she wanted trade unionists, community activists, experts and voters to take part in the coalition. She named no new organisation that had signed up.

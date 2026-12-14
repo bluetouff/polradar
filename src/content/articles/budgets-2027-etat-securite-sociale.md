@@ -1,11 +1,22 @@
 ---
 title: Budgets 2027 de l’État et de la Sécurité sociale au Parlement
-description: Le Sénat a adopté le budget de l’État le 9 décembre, puis la commission mixte paritaire a constaté son désaccord. L’Assemblée a rejeté deux motions de censure sur les comptes sociaux de 2026. Un deuxième 49.3 porte sur les recettes de 2027 et l’article liminaire.
+description: 'Les quatre motions sur les recettes ont été rejetées le 14 décembre. Le gouvernement a de nouveau utilisé le 49.3 sur chacun des deux budgets.'
 category: Économie
 published: '2026-12-09'
-updated: '2026-12-11'
+updated: '2026-12-14'
 sources:
   [
+    assemblee-scrutin-10421-censure-plfss-2027,
+    assemblee-scrutin-10422-censure-plfss-2027,
+    assemblee-scrutin-10423-censure-plf-2027,
+    assemblee-scrutin-10424-censure-plf-2027,
+    assemblee-plfss-2027-troisieme-partie-1412,
+    assemblee-plf-2027-motions-recettes-1412,
+    lcp-motion-chatelain-recettes-sociales-1412,
+    lcp-motion-vallaud-recettes-sociales-1412,
+    lcp-motion-vallaud-recettes-sociales-1412-34s,
+    lcp-motion-panot-recettes-etat-1412,
+    lcp-reponse-plfss-2027-1412,
     senat-scrutin-251-ensemble-plf-2027,
     senat-texte-40-plf-2027-9-decembre,
     senat-cmp-plf-2027-9-decembre,
@@ -45,6 +56,8 @@ sources:
 themes: [fiscalite, institutions, sante, retraites]
 ---
 
+Le **14 décembre**, l’Assemblée a rejeté [quatre motions de censure](/breves/budgets-2027-motions-14-decembre/) sur les recettes des deux budgets. Le gouvernement a aussitôt engagé sa responsabilité sur [la troisième partie et l’ensemble du budget de la Sécurité sociale](https://www.assemblee-nationale.fr/dyn/actualites-accueil-hub/engagement-de-la-responsabilite-du-gouvernement-49-al.3-sur-la-3eme-partie-et-l-ensemble-du-projet-de-loi-financement-de-la-securite-sociale-pour) et sur [la seconde partie du budget de l’État](https://www.assemblee-nationale.fr/dyn/actualites-accueil-hub/rejet-de-deux-motions-de-censure-suite-a-l-engagement-de-la-responsabilite-du-gouvernement-49-al.3-sur-la-premiere-partie-du-projet-de-loi-de-fin).
+
 Le **11 décembre**, l’Assemblée nationale a rejeté les deux motions de censure sur les comptes sociaux de 2026. Sébastien Lecornu a ensuite utilisé de nouveau le 49.3 sur les recettes et l’équilibre de la Sécurité sociale pour 2027. Dans l’après-midi, le Premier ministre a engagé la responsabilité du gouvernement sur les recettes du **budget de l’État**, lors de sa nouvelle lecture. Le Sénat avait adopté ce projet de loi le 9 décembre par **188 voix contre 123**, avec **32 abstentions**, avant un désaccord entre les deux chambres en commission mixte paritaire. [Déroulement de la séance du matin](https://www.assemblee-nationale.fr/dyn/actualites-accueil-hub/depot-d-une-motion-de-censure-suite-a-l-engagement-de-la-responsabilite-du-gouvernement-49-al.3-sur-la-2eme-partie-et-l-article-liminaire-coordi) · [Ordre du jour de l’Assemblée](https://www.assemblee-nationale.fr/dyn/seance-publique) · [Scrutin n° 251 du Sénat](https://www.senat.fr/scrutin-public/2026/scr2026-251.html) · [Résultat de la commission mixte paritaire](https://www.senat.fr/leg/pjl26-263.html).
 
 ## Le budget de l’État repart à l’Assemblée
@@ -66,6 +79,16 @@ Le **8 décembre**, Sébastien Lecornu a engagé la responsabilité du gouvernem
 ## Un second 49.3 porte sur les recettes et l’équilibre de 2027
 
 Au cours de la même séance, le Premier ministre a engagé la responsabilité du gouvernement sur la **deuxième partie**, qui porte sur les recettes et l’équilibre de **2027**, et sur l’**article liminaire pour coordination**. Cyrielle Chatelain, Mathilde Panot, Stéphane Peu et 115 autres députés ont déposé une nouvelle motion de censure. Les dépenses de 2027 relèvent de la **troisième partie** du projet. [Dossier du second engagement](https://www.assemblee-nationale.fr/dyn/17/dossiers/engagement_responsabilite_gouvernement_plfss_2027_deuxieme_partie) · [Séance de l’Assemblée, passage du 49.3](https://videos.assemblee-nationale.fr/video.19864650_6b1baa09d9279.1ere-seance--deux-motions-de-censure--plfss--2027nouvelle-lecture-suite-11-decembre-2026?timecode=11624250) · [Texte de la nouvelle motion](https://www.assemblee-nationale.fr/dyn/17/textes/l17b3488-n27_motion-censure).
+
+## Quatre votes le 14 décembre, deux textes distincts
+
+Le **budget de la Sécurité sociale** revient devant les députés pour ses recettes de 2027. La motion de Cyrielle Chatelain, Mathilde Panot et Stéphane Peu obtient [130 voix](https://www.assemblee-nationale.fr/dyn/17/scrutins/10421), celle de Boris Vallaud [172](https://www.assemblee-nationale.fr/dyn/17/scrutins/10422). La seconde retrouve le score du 11 décembre, mais l’objet du vote a changé. La première partie corrigeait les comptes de 2026. La deuxième fixe les recettes et l’équilibre de l’année suivante. [Réponse de Sébastien Lecornu aux motions](https://www.youtube.com/watch?v=iNXTIb8C0b0) · [Annonce des résultats et règle de décompte](https://www.youtube.com/watch?v=idDmq2P7O60&t=5s).
+
+Après ces rejets, [Sébastien Lecornu engage la responsabilité du gouvernement](https://www.youtube.com/watch?v=3tnvmgIYqa0&t=34s) sur les dépenses. [L’Assemblée précise](https://www.assemblee-nationale.fr/dyn/actualites-accueil-hub/engagement-de-la-responsabilite-du-gouvernement-49-al.3-sur-la-3eme-partie-et-l-ensemble-du-projet-de-loi-financement-de-la-securite-sociale-pour) que cette procédure couvre la troisième partie et l’ensemble du projet. Les motions de Stéphane Peu, Mathilde Panot et Cyrielle Chatelain d’une part, de Boris Vallaud d’autre part, ont été déposées le 14 décembre sur cette nouvelle étape.
+
+Sur les **recettes de l’État**, la motion de Mathilde Panot, Cyrielle Chatelain et Stéphane Peu recueille [125 voix](https://www.assemblee-nationale.fr/dyn/17/scrutins/10423) et celle de Boris Vallaud [166](https://www.assemblee-nationale.fr/dyn/17/scrutins/10424). Le gouvernement utilise ensuite le 49.3 pour la seconde partie du budget de l’État. [Premier résultat sur LCP](https://www.youtube.com/watch?v=i3x8-wOR5A8) · [Compte rendu de la procédure](https://www.assemblee-nationale.fr/dyn/actualites-accueil-hub/rejet-de-deux-motions-de-censure-suite-a-l-engagement-de-la-responsabilite-du-gouvernement-49-al.3-sur-la-premiere-partie-du-projet-de-loi-de-fin).
+
+Le seuil de **288 voix** s’applique à chaque motion séparément. Un député peut en soutenir plusieurs, comme le montrent [les quatre votes de François Ruffin](/breves/budgets-2027-motions-14-decembre/). Additionner les voix compterait donc plusieurs fois les mêmes députés.
 
 ## Les chiffres du déficit selon le périmètre et la version du texte
 

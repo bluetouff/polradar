@@ -6729,5 +6729,85 @@
         "unit": "years"
       }
     }
+  },
+  "roussel-commande-trains-salaires": {
+    "from": "8bf12b12ca67d13313b6ec15def43504006176f90734b9c8d6078df60c508e1b",
+    "edition": "TF1’s Route Nationale report of 13 December 2026",
+    "locators": ["4:29 to 4:49 · Train prices and rail industry wages"],
+    "beneficiaries": "Rail industry workers"
+  },
+  "roussel-horaires-meres-seules": {
+    "from": "baf9e47b0b7c10304fa89f7aa805378aa03f9f6fa3355a65e2380d3d09a4abb9",
+    "edition": "TF1’s Route Nationale report of 13 December 2026",
+    "locators": ["6:30 to 6:48 · Working hours for single mothers"],
+    "beneficiaries": "Single mothers"
+  },
+  "lepen-mayotte-hopital-pediatrique": {
+    "from": "5156274d12de826d6d99554bcd5eae66e852222fbcdb29cd82c0745a0e5d886b",
+    "edition": "Marine Le Pen’s press briefing in Mayotte on 12 December 2026",
+    "locators": [
+      "1:30 to 2:11 · Children’s hospital and paediatric emergency care in Mayotte"
+    ],
+    "beneficiaries": "Children in Mayotte"
+  },
+  "lepen-urgences-geriatriques-hexagone": {
+    "from": "d7e9fa01b91b94c054efc05ff1fd82b398aaf2372e329bb8ea0f0cb7901a8dd8",
+    "edition": "Marine Le Pen’s press briefing in Mayotte on 12 December 2026",
+    "locators": [
+      "1:34 to 1:46 · Geriatric emergency departments in mainland France"
+    ],
+    "beneficiaries": "Older people in mainland France"
+  },
+  "lepen-mayotte-loger-personnel-hopital": {
+    "from": "9f1b493cbcf2054319fa9a270fdf327a327b3218fec06ff133f12d0790987584",
+    "edition": "Marine Le Pen’s press briefing in Mayotte on 12 December 2026",
+    "locators": [
+      "3:05 to 4:09 · Land and priority access to housing near the hospital"
+    ],
+    "beneficiaries": "Clinical and other staff at Mayotte hospital"
+  },
+  "lisnard-hebergement-violences-conjugales-trois-jours": {
+    "from": "badf4f14c2ddba5d27eee5da83984eb71815c11757075e673498993bf9584d20",
+    "edition": "the 10 December 2026 edition of L’Heure de vérité",
+    "locators": [
+      "1:20:30 to 1:21:22 · From a local shelter scheme to a national policy"
+    ],
+    "beneficiaries": "Women experiencing domestic violence",
+    "metrics": {
+      "delai-accueil-local": {
+        "label": "Time to provide shelter under the local scheme",
+        "unit": "days"
+      }
+    }
+  },
+  "lisnard-credit-education-modulation-sociale": {
+    "from": "5ca9b8afc6f6023ff30e21a895aba91c27c922c094f12d5275f9de77d24192cf",
+    "edition": "the 10 December 2026 edition of L’Heure de vérité",
+    "locators": [
+      "1:29:24 to 1:30:20 · How household means affect the education credit"
+    ],
+    "beneficiaries": "Children from lower-income families"
+  },
+  "lisnard-agrement-ecoles-cahier-charges-ulis": {
+    "from": "1c36c82541a954a7f99d83b95962135a7e232a61480572daa877ea94506e743a",
+    "edition": "the 10 December 2026 edition of L’Heure de vérité",
+    "locators": [
+      "1:31:22 to 1:32:00 · School approval and provision for disabled pupils"
+    ],
+    "beneficiaries": "Pupils with disabilities"
+  },
+  "lisnard-enseignants-contrat-public-hausse-salaire": {
+    "from": "dd4bc5b518c8b4a8e8edf82ec83c800257b10b32c55e4951c8d17b54991757ff",
+    "edition": "the 10 December 2026 edition of L’Heure de vérité",
+    "locators": [
+      "1:33:18 to 1:33:59 · Choice between civil service status and a higher-paid public contract"
+    ],
+    "beneficiaries": "Serving teachers choosing a public contract",
+    "metrics": {
+      "hausse-salaire-contrat-public": {
+        "label": "Pay rise discussed in connection with moving to a public contract",
+        "unit": "%"
+      }
+    }
   }
 }

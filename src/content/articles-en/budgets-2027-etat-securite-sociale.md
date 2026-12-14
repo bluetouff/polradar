@@ -1,8 +1,10 @@
 ---
-from: b8efc544d3442f8fe3ad87ff7bc80151d219dcb3c9437ae0a16f880d34d9844e
+from: b20923b5f3eadd4ed8c85d0b3fb6354c7cd08a6450698959ce76ebac4b76640c
 title: 'France’s 2027 state and social security budgets in Parliament'
-description: 'The Senate passed the 2027 state budget bill on 9 December and the joint committee failed to agree. The Assembly rejected two no-confidence motions on the 2026 social security accounts. A second use of Article 49.3 covers 2027 revenue and the introductory article.'
+description: 'All four motions on revenue failed on 14 December. The government invoked Article 49.3 again on each budget bill.'
 ---
+
+On **14 December**, the Assembly rejected [four no-confidence motions](/en/briefs/budgets-2027-motions-14-decembre/) on revenue. The government then invoked Article 49.3 on [part three and the entire social security financing bill](https://www.assemblee-nationale.fr/dyn/actualites-accueil-hub/engagement-de-la-responsabilite-du-gouvernement-49-al.3-sur-la-3eme-partie-et-l-ensemble-du-projet-de-loi-financement-de-la-securite-sociale-pour) and on [part two of the state budget bill](https://www.assemblee-nationale.fr/dyn/actualites-accueil-hub/rejet-de-deux-motions-de-censure-suite-a-l-engagement-de-la-responsabilite-du-gouvernement-49-al.3-sur-la-premiere-partie-du-projet-de-loi-de-fin).
 
 On **11 December**, the National Assembly rejected two no-confidence motions on the 2026 social security accounts. Sébastien Lecornu then used Article 49.3 again on social security revenue and the balance of the accounts for 2027. That afternoon, during a further reading of the **state budget**, the prime minister invoked Article 49.3 on its revenue section. The Senate passed that bill on 9 December by **188 votes to 123**, with **32 abstentions**, before the joint committee failed to agree on a common text. [Assembly’s account of the morning sitting](https://www.assemblee-nationale.fr/dyn/actualites-accueil-hub/depot-d-une-motion-de-censure-suite-a-l-engagement-de-la-responsabilite-du-gouvernement-49-al.3-sur-la-2eme-partie-et-l-article-liminaire-coordi) · [Assembly agenda](https://www.assemblee-nationale.fr/dyn/seance-publique) · [Senate vote 251](https://www.senat.fr/scrutin-public/2026/scr2026-251.html) · [Joint committee outcome](https://www.senat.fr/leg/pjl26-263.html)
 
@@ -25,6 +27,16 @@ On **8 December**, Sébastien Lecornu invoked Article 49.3 on the introductory a
 ## A second use of Article 49.3 covers 2027 revenue and the balance of the accounts
 
 At the same sitting, the prime minister invoked Article 49.3 on the **second part**, covering **2027** revenue and the balance of the accounts, and on the **introductory article to align it with that part**. Cyrielle Chatelain, Mathilde Panot, Stéphane Peu and 115 other MPs filed a new no-confidence motion. Spending for 2027 is covered by the **third part** of the bill. [Record of the second use of Article 49.3](https://www.assemblee-nationale.fr/dyn/17/dossiers/engagement_responsabilite_gouvernement_plfss_2027_deuxieme_partie) · [Assembly video of the announcement](https://videos.assemblee-nationale.fr/video.19864650_6b1baa09d9279.1ere-seance--deux-motions-de-censure--plfss--2027nouvelle-lecture-suite-11-decembre-2026?timecode=11624250) · [Text of the new motion](https://www.assemblee-nationale.fr/dyn/17/textes/l17b3488-n27_motion-censure)
+
+## Four votes on 14 December cover two separate bills
+
+MPs returned to the **social security bill** to consider 2027 revenue. The motion led by Cyrielle Chatelain, Mathilde Panot and Stéphane Peu received [130 votes](https://www.assemblee-nationale.fr/dyn/17/scrutins/10421). Boris Vallaud’s received [172](https://www.assemblee-nationale.fr/dyn/17/scrutins/10422), the same number as on 11 December. The issue before MPs had changed. Part one revised the 2026 accounts. Part two sets revenue and the balance for the following year. [Sébastien Lecornu’s reply to the motions](https://www.youtube.com/watch?v=iNXTIb8C0b0) · [Result and counting rules](https://www.youtube.com/watch?v=idDmq2P7O60&t=5s).
+
+After both motions failed, [Sébastien Lecornu invoked Article 49.3](https://www.youtube.com/watch?v=3tnvmgIYqa0&t=34s) on spending. [The Assembly says](https://www.assemblee-nationale.fr/dyn/actualites-accueil-hub/engagement-de-la-responsabilite-du-gouvernement-49-al.3-sur-la-3eme-partie-et-l-ensemble-du-projet-de-loi-financement-de-la-securite-sociale-pour) this procedure covers part three and the bill as a whole. Stéphane Peu, Mathilde Panot and Cyrielle Chatelain tabled a new motion at this stage on 14 December, as did Boris Vallaud.
+
+On **state revenue**, the motion led by Mathilde Panot, Cyrielle Chatelain and Stéphane Peu drew [125 votes](https://www.assemblee-nationale.fr/dyn/17/scrutins/10423). Boris Vallaud’s received [166](https://www.assemblee-nationale.fr/dyn/17/scrutins/10424). The government then invoked Article 49.3 on part two of the state budget bill. [First result on LCP](https://www.youtube.com/watch?v=i3x8-wOR5A8) · [Assembly account](https://www.assemblee-nationale.fr/dyn/actualites-accueil-hub/rejet-de-deux-motions-de-censure-suite-a-l-engagement-de-la-responsabilite-du-gouvernement-49-al.3-sur-la-premiere-partie-du-projet-de-loi-de-fin).
+
+Each motion needs **288 votes** in its own right. MPs can back several motions, as [François Ruffin’s four votes](/en/briefs/budgets-2027-motions-14-decembre/) illustrate. Adding up the totals would count some MPs more than once.
 
 ## Deficit figures by set of accounts and version of the bill
 

@@ -1,5 +1,5 @@
 ---
-from: 571113b139eaa3f46f0c8d0630db83b0e1c33ac79424caf5a8ca12a1c593dea7
+from: 6de7be26b3d72a365bfb842e0ff8e0b9b9cbb11cdf0aa269927d5c341be1f294
 title: 'What does David Lisnard’s €17 billion health insurance figure cover?'
 description: 'Lisnard wants a single point of contact for health claims. France’s health accounts measure current costs but do not say how much the change would save.'
 ---
@@ -26,6 +26,10 @@ For 2025, [French health statistics agency Drees](https://www.drees.solidarites-
 </figure>
 
 A single administrator would still need to check eligibility and make payments. Estimating savings requires identifying work that would disappear and costing the new service. Lisnard gives neither a reference year nor that cost in this passage. [Check the figures](/en/economy/claims/#lisnard-frais-gestion-sante-lyon)
+
+## Who would pay for glasses and dental care?
+
+Speaking in Le Robert, Martinique, on 13 December, [Jean-Luc Mélenchon](https://www.youtube.com/watch?v=xx7gmi4k5tg&t=5043s) used glasses and dental care to illustrate his proposal for [full social security cover](/en/records/melenchon-plan-100-secu-soins-prescrits/). His proposal changes how much of the bill each insurer pays. Lisnard’s single point of contact determines who processes the claim. That choice alone does not establish how much patients would pay out of pocket.
 
 ## Who would make local decisions?
 

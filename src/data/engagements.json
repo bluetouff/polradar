@@ -2841,7 +2841,7 @@
   {
     "candidate": "roussel",
     "theme": "travail",
-    "title": "Salaires et emploi dans les services publics",
+    "title": "Salaires, horaires de travail et emploi public",
     "bullets": [
       "Augmenter le SMIC et rétablir une indexation des salaires sur l’inflation.",
       "Obliger légalement les entreprises à garantir l’égalité entre femmes et hommes.",
@@ -2851,7 +2851,9 @@
       "Rétablir les CHSCT et les délégués du personnel",
       "Viser une semaine de 32 heures à terme",
       "Porter le SMIC à 1 700 € nets par mois",
-      "Demander dès 2026 une hausse de 30 % du point d’indice de la fonction publique"
+      "Demander dès 2026 une hausse de 30 % du point d’indice de la fonction publique",
+      "Accepter de payer les trains plus cher pour mieux rémunérer les salariés",
+      "Adapter les horaires de travail des mères qui élèvent seules leurs enfants"
     ],
     "sources": [
       "pcf-work",
@@ -2864,12 +2866,13 @@
       "roussel-ffb-20261119-ffb-priorite-aides-tpe-pme",
       "roussel-pcf-20261103-novembre-conference-hausse-generale-salaires",
       "roussel-lci-confrontation-20260909-temps-travail",
-      "roussel-campagne-nos-propositions"
+      "roussel-campagne-nos-propositions",
+      "roussel-route-nationale-20261214"
     ],
     "scope": "orientation",
     "edition": "Discours de novembre 2025 et entretien à Franceinfo de novembre 2026",
     "note": "Position antérieure à la désignation de septembre 2026, conservée avec sa date.",
-    "checked": "2026-11-25",
+    "checked": "2026-12-14",
     "id": "roussel-travail",
     "history": [
       {
@@ -2901,6 +2904,11 @@
         "date": "2026-11-25",
         "event": "Correction éditoriale",
         "summary": "Les résumés du dossier reprennent les périmètres et conditions vérifiés sur les pièces originales."
+      },
+      {
+        "date": "2026-12-14",
+        "event": "Vérification des sources originales",
+        "summary": "Ajout de positions documentées et de leurs passages sources."
       }
     ]
   },
@@ -8825,12 +8833,13 @@
       "lisnard-faciliter-passerelles-enseignement-autres-metiers-video",
       "lisnard-specialise-enfants-handicapes-departements-video",
       "lisnard-analyse-cout-avantages-eloignement-ecoles-video",
-      "lisnard-evaluation-debat-national-ecole-video"
+      "lisnard-evaluation-debat-national-ecole-video",
+      "lisnard-heure-verite-20261210"
     ],
     "scope": "campagne",
     "edition": "Entretien de David Lisnard au Crayon, octobre 2026",
     "note": "",
-    "checked": "2026-11-27",
+    "checked": "2026-12-14",
     "history": [
       {
         "date": "2026-11-19",
@@ -8851,6 +8860,11 @@
         "date": "2026-11-27",
         "event": "Lecture ciblée de l’entretien",
         "summary": "Ajout du passage sur la formation à l’intelligence artificielle et les apprentissages sans écran."
+      },
+      {
+        "date": "2026-12-14",
+        "event": "Vérification des sources originales",
+        "summary": "Ajout de positions documentées et de leurs passages sources."
       }
     ]
   },
@@ -8858,12 +8872,13 @@
     "id": "lisnard-securite-prison",
     "candidate": "lisnard",
     "theme": "securite",
-    "title": "Construire 20 000 places de prison",
+    "title": "Prisons, prévention des violences et protection des victimes",
     "bullets": [
       "Le candidat annonce un programme de construction de places de prison. L’entretien ne fixe pas d’échéance de livraison.",
       "Créer un réseau d’établissements disciplinaires fermés pour les mineurs",
       "Préparer un plan de prévention et de détection des violences sexuelles contre les enfants",
-      "Rendre les auteurs de dégradations financièrement responsables"
+      "Rendre les auteurs de dégradations financièrement responsables",
+      "Étendre le dispositif d’hébergement de Cannes pour les femmes victimes de violences conjugales"
     ],
     "sources": [
       "lisnard-crayon-2026",
@@ -8872,12 +8887,13 @@
       "lisnard-video-sdilu6uwqts-1739",
       "lisnard-ne-delits-mineurs-responsabilite-parents",
       "lisnard-ne-justice-discours-juillet",
-      "lisnard-lyon-20261213"
+      "lisnard-lyon-20261213",
+      "lisnard-heure-verite-20261210"
     ],
     "scope": "campagne",
     "edition": "Entretien de David Lisnard au Crayon, octobre 2026",
     "note": "",
-    "checked": "2026-12-13",
+    "checked": "2026-12-14",
     "history": [
       {
         "date": "2026-11-19",
@@ -8891,6 +8907,11 @@
       },
       {
         "date": "2026-12-13",
+        "event": "Vérification des sources originales",
+        "summary": "Ajout de positions documentées et de leurs passages sources."
+      },
+      {
+        "date": "2026-12-14",
         "event": "Vérification des sources originales",
         "summary": "Ajout de positions documentées et de leurs passages sources."
       }
@@ -24456,11 +24477,15 @@
     "theme": "sante",
     "title": "Santé",
     "bullets": ["Associer les buralistes à la réglementation de la vape"],
-    "sources": ["lepen-lettre-buralistes-20260907", "lepen-boueni-20261213"],
+    "sources": [
+      "lepen-lettre-buralistes-20260907",
+      "lepen-boueni-20261213",
+      "lepen-hopital-mayotte-20261212"
+    ],
     "scope": "campagne",
     "edition": "Présidentielle 2027",
     "note": "Chaque fiche indique le passage et la provenance de sa proposition.",
-    "checked": "2026-12-13",
+    "checked": "2026-12-14",
     "history": [
       {
         "date": "2026-11-28",
@@ -24469,6 +24494,11 @@
       },
       {
         "date": "2026-12-13",
+        "event": "Vérification des sources originales",
+        "summary": "Ajout de positions documentées et de leurs passages sources."
+      },
+      {
+        "date": "2026-12-14",
         "event": "Vérification des sources originales",
         "summary": "Ajout de positions documentées et de leurs passages sources."
       }

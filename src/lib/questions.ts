@@ -5608,6 +5608,7 @@ const additionalAnswers: Record<string, string[]> = {
     'philippe-construire-quatre-millions-de-logements-en-dix-ans-v2',
   ],
   'salaires-enseignants': [
+    'lisnard-enseignants-contrat-public-hausse-salaire-v1',
     'mikolajczak-salaires-enseignants-v1',
     'retailleau-primes-enseignants-affectations-difficiles-v1',
     'melenchon-livre-abroger-pacte-enseignant-v1',
@@ -6531,6 +6532,8 @@ const additionalAnswers: Record<string, string[]> = {
     'tinland-revenu-universel-v1',
   ],
   'sante-organisation-hospitaliere': [
+    'lepen-mayotte-hopital-pediatrique-v1',
+    'lepen-urgences-geriatriques-hexagone-v1',
     'lisnard-pilotage-local-hopitaux-proximite-v1',
     'lepen-mayotte-second-pole-hospitalier-v2',
     'legendre-reouverture-maternites-rurales-v1',
@@ -6919,6 +6922,7 @@ const additionalAnswers: Record<string, string[]> = {
     'lisnard-aligner-zones-non-traitement-et-vente-conseil-v1',
   ],
   'travail-commande-publique': [
+    'roussel-commande-trains-salaires-v1',
     'melenchon-martinique-debouches-commande-publique-v1',
     'melenchon-programme-reviser-commande-publique-en-faveur-ess-v1',
     'glucksmann-reserver-marches-publics-producteurs-europeens-v2',
@@ -7857,6 +7861,8 @@ const additionalAnswers: Record<string, string[]> = {
     'retailleau-supprimer-amenagements-automatiques-prison-v1',
   ],
   'institutions-services-outre-mer': [
+    'lepen-mayotte-hopital-pediatrique-v1',
+    'lepen-mayotte-loger-personnel-hopital-v1',
     'lisnard-outre-mer-normes-materiaux-voisins-v1',
     'lepen-mayotte-dotation-eau-v1',
     'lepen-mayotte-normes-exportation-dechets-v1',
@@ -9585,6 +9591,7 @@ const additionalAnswers: Record<string, string[]> = {
     'branco-voie-ajouter-abeille-embleme-national-v1',
   ],
   'education-inclusion-scolaire': [
+    'lisnard-agrement-ecoles-cahier-charges-ulis-v1',
     'lisnard-specialise-enfants-handicapes-departements-v1',
     'attal-corps-professionnel-aesh-v1',
     'philippe-loi-ecole-inclusive-coordonner-medico-social-v1',
@@ -10014,6 +10021,7 @@ const additionalAnswers: Record<string, string[]> = {
     'tondelier-autoriser-aeration-nocturne-creches-ecoles-v1',
   ],
   'sante-conditions-des-soignants': [
+    'lepen-mayotte-loger-personnel-hopital-v1',
     'lepen-mayotte-fideliser-soignants-v1',
     'lisnard-installation-medecins-incitations-v1',
     'retailleau-alleger-taches-administratives-generalistes-ia-v1',
@@ -10365,12 +10373,14 @@ const additionalAnswers: Record<string, string[]> = {
     'glucksmann-coordonner-position-europeenne-avant-negociations-trump-v1',
   ],
   'travail-vie-professionnelle-famille': [
+    'roussel-horaires-meres-seules-v1',
     'attal-semaine-quatre-jours-heures-mensuelles-v2',
     'philippe-social-reprise-parentale-v1',
     'tondelier-social-conge-parental-v2',
     'dlf-formation-retour-conge-v1',
   ],
   'education-financement-prive': [
+    'lisnard-credit-education-modulation-sociale-v1',
     'villepin-publier-chaque-annee-les-resultats-de-mixite-sociale-des-etablissements-prives-v1',
     'zemmour-financer-public-et-prive-selon-eleves-v1',
     'melenchon-livre-controle-direct-etat-ecoles-privees-sous-contrat-v1',
@@ -10704,6 +10714,7 @@ const additionalAnswers: Record<string, string[]> = {
     'melenchon-placer-antiterrorisme-autorite-premier-ministre-v1',
   ],
   'securite-violences-intrafamiliales': [
+    'lisnard-hebergement-violences-conjugales-trois-jours-v1',
     'villepin-chronique-formation-violences-intrafamiliales-a-l-ecole-v1',
     'melenchon-feminisme-pole-violences-intrafamiliales-cour-appel-v1',
     'ps-egalite-eloigner-auteur-violences-intrafamiliales-v1',

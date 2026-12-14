@@ -357234,5 +357234,273 @@
       "edition": "Marine Le Pen · Discours de Bouéni publié le 13 décembre 2026",
       "checked": "2026-12-13"
     }
+  },
+  {
+    "id": "roussel-commande-trains-salaires-v1",
+    "measureId": "roussel-commande-trains-salaires",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-14",
+    "recordedAt": "2026-12-14T13:19:41.093Z",
+    "summary": "Proposition présentée dans le reportage « Route nationale » de TF1 du 13 décembre 2026.",
+    "snapshot": {
+      "title": "Accepter de payer les trains plus cher pour mieux rémunérer les salariés",
+      "description": "Interrogé sur le coût d’une hausse du SMIC, Fabien Roussel se dit prêt à accepter un prix supérieur dans les commandes publiques de trains en France. Il ne chiffre ni la hausse du prix ni le surcoût pour les acheteurs.",
+      "beneficiaries": "Salariés de la filière ferroviaire",
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "roussel-route-nationale-20261214-269s",
+          "locator": "4:29 à 4:49 · Prix des trains et salaires dans la filière",
+          "fields": ["beneficiaries"]
+        }
+      ],
+      "scope": "orientation",
+      "edition": "le reportage « Route nationale » de TF1 du 13 décembre 2026",
+      "checked": "2026-12-14"
+    }
+  },
+  {
+    "id": "roussel-horaires-meres-seules-v1",
+    "measureId": "roussel-horaires-meres-seules",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-14",
+    "recordedAt": "2026-12-14T13:19:41.289Z",
+    "summary": "Proposition présentée dans le reportage « Route nationale » de TF1 du 13 décembre 2026.",
+    "snapshot": {
+      "title": "Adapter les horaires de travail des mères qui élèvent seules leurs enfants",
+      "description": "À une salariée qui commence avant l’ouverture de l’école, Fabien Roussel répond que les entreprises devraient aménager les horaires des mères seules. Il ne précise pas si les employeurs y seraient tenus.",
+      "beneficiaries": "Mères qui élèvent seules leurs enfants",
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "roussel-route-nationale-20261214-390s",
+          "locator": "6:30 à 6:48 · Horaires des mères qui élèvent seules leurs enfants",
+          "fields": ["beneficiaries"]
+        }
+      ],
+      "scope": "orientation",
+      "edition": "le reportage « Route nationale » de TF1 du 13 décembre 2026",
+      "checked": "2026-12-14"
+    }
+  },
+  {
+    "id": "lepen-mayotte-hopital-pediatrique-v1",
+    "measureId": "lepen-mayotte-hopital-pediatrique",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-14",
+    "recordedAt": "2026-12-14T13:19:41.312Z",
+    "summary": "Proposition présentée dans le point presse de Marine Le Pen à Mayotte du 12 décembre 2026.",
+    "snapshot": {
+      "title": "Créer un hôpital pédiatrique avec des urgences pour enfants à Mayotte",
+      "description": "Marine Le Pen cite l’hôpital Necker à Paris comme modèle pour Mayotte. Elle demande davantage de lits, sans préciser la capacité du futur établissement ni son articulation avec le second pôle hospitalier annoncé à Bouéni.",
+      "beneficiaries": "Enfants à Mayotte",
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "lepen-hopital-mayotte-20261212-90s",
+          "locator": "1:30 à 2:11 · Hôpital pour enfants et urgences pédiatriques à Mayotte",
+          "fields": ["beneficiaries"]
+        }
+      ],
+      "scope": "campagne",
+      "edition": "le point presse de Marine Le Pen à Mayotte du 12 décembre 2026",
+      "checked": "2026-12-14"
+    }
+  },
+  {
+    "id": "lepen-urgences-geriatriques-hexagone-v1",
+    "measureId": "lepen-urgences-geriatriques-hexagone",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-14",
+    "recordedAt": "2026-12-14T13:19:41.317Z",
+    "summary": "Proposition présentée dans le point presse de Marine Le Pen à Mayotte du 12 décembre 2026.",
+    "snapshot": {
+      "title": "Créer des urgences gériatriques dans l’Hexagone",
+      "description": "En comparant les besoins de Mayotte et de l’Hexagone, Marine Le Pen propose pour ce dernier des urgences dédiées aux personnes âgées. Elle ne donne pas de liste d’hôpitaux.",
+      "beneficiaries": "Personnes âgées dans l’Hexagone",
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "lepen-hopital-mayotte-20261212-94s",
+          "locator": "1:34 à 1:46 · Urgences gériatriques dans l’Hexagone",
+          "fields": ["beneficiaries"]
+        }
+      ],
+      "scope": "campagne",
+      "edition": "le point presse de Marine Le Pen à Mayotte du 12 décembre 2026",
+      "checked": "2026-12-14"
+    }
+  },
+  {
+    "id": "lepen-mayotte-loger-personnel-hopital-v1",
+    "measureId": "lepen-mayotte-loger-personnel-hopital",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-14",
+    "recordedAt": "2026-12-14T13:19:41.320Z",
+    "summary": "Proposition présentée dans le point presse de Marine Le Pen à Mayotte du 12 décembre 2026.",
+    "snapshot": {
+      "title": "Loger en priorité le personnel hospitalier près de l’hôpital de Mayotte",
+      "description": "Marine Le Pen demande de libérer des terrains pour y construire des logements. Elle propose une priorité de proximité pour les soignants et les autres personnels de l’hôpital, afin de faciliter les déplacements de garde.",
+      "beneficiaries": "Soignants et autres personnels de l’hôpital de Mayotte",
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "lepen-hopital-mayotte-20261212-185s",
+          "locator": "3:05 à 4:09 · Foncier et priorité au logement près de l’hôpital",
+          "fields": ["beneficiaries"]
+        }
+      ],
+      "scope": "campagne",
+      "edition": "le point presse de Marine Le Pen à Mayotte du 12 décembre 2026",
+      "checked": "2026-12-14"
+    }
+  },
+  {
+    "id": "lisnard-hebergement-violences-conjugales-trois-jours-v1",
+    "measureId": "lisnard-hebergement-violences-conjugales-trois-jours",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-14",
+    "recordedAt": "2026-12-14T13:19:41.323Z",
+    "summary": "Proposition présentée dans l’émission « L’Heure de vérité » du 10 décembre 2026.",
+    "snapshot": {
+      "title": "Étendre le dispositif d’hébergement de Cannes pour les femmes victimes de violences conjugales",
+      "description": "David Lisnard indique qu’à Cannes, le dispositif financé par la ville permet une mise à l’abri en trois jours. Il veut étendre ce dispositif à la France, sans préciser les moyens nécessaires ni garantir ce délai partout.",
+      "beneficiaries": "Femmes victimes de violences conjugales",
+      "timing": null,
+      "financing": null,
+      "metrics": [
+        {
+          "key": "delai-accueil-local",
+          "label": "Délai d’accueil cité pour le dispositif local",
+          "value": 3,
+          "unit": "jours",
+          "sourceId": "lisnard-heure-verite-20261210-4830s"
+        }
+      ],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "lisnard-heure-verite-20261210-4830s",
+          "locator": "1:20:30 à 1:21:22 · De l’hébergement municipal à une politique nationale",
+          "fields": ["beneficiaries"]
+        }
+      ],
+      "scope": "campagne",
+      "edition": "l’émission « L’Heure de vérité » du 10 décembre 2026",
+      "checked": "2026-12-14"
+    }
+  },
+  {
+    "id": "lisnard-credit-education-modulation-sociale-v1",
+    "measureId": "lisnard-credit-education-modulation-sociale",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-14",
+    "recordedAt": "2026-12-14T13:19:41.325Z",
+    "summary": "Proposition présentée dans l’émission « L’Heure de vérité » du 10 décembre 2026.",
+    "snapshot": {
+      "title": "Majorer le crédit éducation pour les enfants de familles modestes",
+      "description": "Le crédit de l’État varierait selon la situation sociale de l’enfant. Interrogé sur une prise en charge complète des frais dans le privé, David Lisnard précise le sens de la modulation sans donner de barème ni garantir la couverture de tous les frais.",
+      "beneficiaries": "Enfants de familles modestes",
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "lisnard-heure-verite-20261210-5364s",
+          "locator": "1:29:24 à 1:30:20 · Montant du crédit selon les ressources des familles",
+          "fields": ["beneficiaries"]
+        }
+      ],
+      "scope": "campagne",
+      "edition": "l’émission « L’Heure de vérité » du 10 décembre 2026",
+      "checked": "2026-12-14"
+    }
+  },
+  {
+    "id": "lisnard-agrement-ecoles-cahier-charges-ulis-v1",
+    "measureId": "lisnard-agrement-ecoles-cahier-charges-ulis",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-14",
+    "recordedAt": "2026-12-14T13:19:41.327Z",
+    "summary": "Proposition présentée dans l’émission « L’Heure de vérité » du 10 décembre 2026.",
+    "snapshot": {
+      "title": "Inclure les unités d’inclusion scolaire dans les critères d’agrément des écoles",
+      "description": "Interrogé sur le risque de refus d’élèves en situation de handicap, David Lisnard propose un agrément de l’État. Il cite les unités localisées pour l’inclusion scolaire (ULIS) parmi les dispositions du cahier des charges, sans dire si chaque école devrait en ouvrir une.",
+      "beneficiaries": "Élèves en situation de handicap",
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "lisnard-heure-verite-20261210-5482s",
+          "locator": "1:31:22 à 1:32:00 · Agrément des établissements et accueil des élèves handicapés",
+          "fields": ["beneficiaries"]
+        }
+      ],
+      "scope": "campagne",
+      "edition": "l’émission « L’Heure de vérité » du 10 décembre 2026",
+      "checked": "2026-12-14"
+    }
+  },
+  {
+    "id": "lisnard-enseignants-contrat-public-hausse-salaire-v1",
+    "measureId": "lisnard-enseignants-contrat-public-hausse-salaire",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-14",
+    "recordedAt": "2026-12-14T13:19:41.329Z",
+    "summary": "Proposition présentée dans l’émission « L’Heure de vérité » du 10 décembre 2026.",
+    "snapshot": {
+      "title": "Proposer aux enseignants en poste un contrat public mieux rémunéré",
+      "description": "David Lisnard évoque une hausse de 20 % puis laisse aux enseignants le choix entre le maintien du statut de fonctionnaire et le passage à un contrat public avec augmentation. Il ne précise pas de calendrier ni de hausse pour ceux qui conserveraient leur statut.",
+      "beneficiaries": "Enseignants en poste optant pour un contrat public",
+      "timing": null,
+      "financing": null,
+      "metrics": [
+        {
+          "key": "hausse-salaire-contrat-public",
+          "label": "Hausse évoquée pour le passage au contrat public",
+          "value": 20,
+          "unit": "%",
+          "sourceId": "lisnard-heure-verite-20261210-5598s"
+        }
+      ],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "lisnard-heure-verite-20261210-5598s",
+          "locator": "1:33:18 à 1:33:59 · Choix entre maintien du statut et contrat public mieux payé",
+          "fields": ["beneficiaries"]
+        }
+      ],
+      "scope": "campagne",
+      "edition": "l’émission « L’Heure de vérité » du 10 décembre 2026",
+      "checked": "2026-12-14"
+    }
   }
 ]

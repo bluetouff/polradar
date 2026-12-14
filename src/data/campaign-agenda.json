@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "cities": [
     {
       "id": "paris",
@@ -1445,10 +1445,13 @@
       "city": null,
       "title": "Meeting de Jean-Luc Mélenchon au Robert (Martinique)",
       "venue": "Domaine de l’Eden, chemin Léwin, Le Robert (Martinique)",
-      "note": "Début annoncé à 17 h en Martinique (UTC−4), soit 22 h à Paris. Ouverture des portes à 15 h 30, heure locale. Un direct est annoncé sur la chaîne du candidat.",
+      "note": "Début annoncé à 17 h en Martinique (UTC−4), soit 22 h à Paris. Ouverture des portes annoncée à 15 h 30, heure locale. Le meeting a eu lieu le 13 décembre. La chaîne de Jean-Luc Mélenchon a publié le discours le 14 décembre.",
       "source": "lfi-annonce-meeting-robert-20261208",
-      "additionalSources": ["melenchon-direct-prevu-robert-20261213"],
-      "status": "annonce"
+      "additionalSources": [
+        "melenchon-direct-prevu-robert-20261213",
+        "melenchon-robert-discours-20261214"
+      ],
+      "status": "tenu"
     },
     {
       "id": "labib-lille-20261211",
