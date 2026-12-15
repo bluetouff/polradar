@@ -230,8 +230,17 @@ test('la recherche CSG, les documents examinés et les absences sont distincts',
     'cotisations sociales vers la CSG',
   );
   const attal = page.locator('#candidat-attal');
-  await expect(attal).toContainText('Supprimer la CSG sur les salaires');
+  await expect(attal).toContainText(
+    'Droit au brut, supprimer la CSG sur les 3 000 premiers euros bruts du salaire',
+  );
+  await expect(attal).toContainText('270 €');
   await attal.locator('summary').click();
+  await expect(
+    attal.getByRole('link', { name: /Le droit au brut/ }).first(),
+  ).toHaveAttribute(
+    'href',
+    'https://attalpresident.fr/programme/mesures/droit-au-brut',
+  );
   await expect(
     attal.getByRole('link', { name: /LCI/ }).first(),
   ).toHaveAttribute('href', /tf1info.fr/);

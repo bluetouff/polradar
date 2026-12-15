@@ -45,7 +45,23 @@ const older: Record<string, string> = {
   'Référendum envisagé en décembre 2028.':
     'The proposal envisages a referendum in December 2028.',
   'EPR supplémentaires proposés': 'Proposed additional EPR reactors',
+  'Salariés. La proposition exposée porte sur les salaires.':
+    'Employees. The proposal concerns wages.',
+  'La fiche « Droit au brut » annonce un démarrage début 2027. Le compte rendu du débat ne date pas la suppression de la ligne CSG.':
+    'The “Droit au brut” policy paper says the plan would start in early 2027. The account of the debate does not say when the CSG levy would end.',
+  'La fiche « Droit au brut » cite des économies sur l’assurance chômage et les indemnités journalières. Elle ne ventile pas entre ces postes la compensation de la seule CSG.':
+    'The “Droit au brut” policy paper cites savings on unemployment insurance and statutory sick pay. It does not specify how much each saving would contribute to replacing CSG revenue.',
+  'Gain maximal annoncé par le candidat':
+    'Maximum gain stated by the candidate',
+  'Gain annoncé au salaire médian de référence de la campagne':
+    'Gain stated at the campaign’s benchmark median wage',
+  'Gain annoncé par Gabriel Attal sur franceinfo au salaire de 2 200 € nets par mois':
+    'Gain stated by Gabriel Attal on franceinfo at €2,200 monthly take-home pay',
+  'Exemple donné dans l’entretien du 9 décembre 2026 pour 2 200 € de salaire net mensuel.':
+    'Example given in the 9 December 2026 interview for €2,200 monthly take-home pay.',
 };
+const historicalText = (text: string) =>
+  Object.hasOwn(older, text) ? older[text] : undefined;
 const period = {
   mois: 'per month',
   an: 'per year',
@@ -79,7 +95,7 @@ export function englishPolicyFields(
         const original = snapshot[key]!;
         const local =
           (original === measure[key] ? detail?.[key] : undefined) ??
-          (Object.hasOwn(older, original) ? older[original] : undefined);
+          historicalText(original);
         return local ? englishText(local) : originalText(original);
       }
       case 'edition':
@@ -120,7 +136,7 @@ export function englishPolicyFields(
                 const label =
                   field && reference?.label === row.label
                     ? field.label
-                    : older[row.label];
+                    : historicalText(row.label);
                 const unit =
                   field && reference?.unit === row.unit ? field.unit : row.unit;
                 const condition =
@@ -146,9 +162,17 @@ export function englishPolicyFields(
                   (current) => JSON.stringify(current) === JSON.stringify(row),
                 );
                 const field = detail?.amounts?.[index];
-                translated &&= Boolean(field);
+                const label = field?.label ?? historicalText(row.label);
+                const condition = row.condition
+                  ? (field?.condition ?? historicalText(row.condition))
+                  : undefined;
+                translated &&= Boolean(
+                  label &&
+                  (field?.unit || row.unit === '€') &&
+                  (!row.condition || condition),
+                );
                 return [
-                  field?.label ?? row.label,
+                  label ?? row.label,
                   number.format(row.value) + ' ' + (field?.unit ?? row.unit),
                   period[row.period],
                   row.basis === 'brut'
@@ -156,7 +180,7 @@ export function englishPolicyFields(
                     : row.basis === 'net'
                       ? 'net'
                       : '',
-                  field?.condition ?? row.condition,
+                  condition ?? row.condition,
                 ]
                   .filter(Boolean)
                   .join(' · ');

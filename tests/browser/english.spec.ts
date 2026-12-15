@@ -2,6 +2,8 @@ import { expect, test, type Page } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
 import sharp from 'sharp';
 import candidates from '../../src/data/candidates.json' with { type: 'json' };
+import polls from '../../src/data/polls.json' with { type: 'json' };
+import sources from '../../src/data/sources.json' with { type: 'json' };
 
 async function fits(page: Page) {
   await page.waitForLoadState();
@@ -193,17 +195,52 @@ for (const viewport of [
         await page.goto('/en/radar/');
         const firstRound = page.locator('#first-round');
         await expect(firstRound.getByRole('table').first()).toBeVisible();
-        await firstRound
-          .getByText('Scenario A · Method and original sources', {
+        const surveys = firstRound.locator('details.en-radar-survey');
+        const records = await surveys.evaluateAll((rows) =>
+          rows.map((row) =>
+            row
+              .querySelector<HTMLAnchorElement>('.en-poll-sources a[hreflang]')
+              ?.hash.slice(1),
+          ),
+        );
+        const scenarios = records.map((id) =>
+          polls.find((poll) => poll.id === id),
+        );
+        const notice = scenarios.findIndex(
+          (poll) => poll && poll.noticeRole !== 'rapport',
+        );
+        expect(notice).toBeGreaterThanOrEqual(0);
+        const report = scenarios.findIndex(
+          (poll) => poll?.noticeRole === 'rapport',
+        );
+        const selected = new Set([0, notice]);
+        if (report >= 0) selected.add(report);
+        for (const index of selected) {
+          const survey = surveys.nth(index);
+          const poll = scenarios[index]!;
+          const source = sources.find((row) => row.id === poll.noticeSource)!;
+          if (!(await survey.evaluate((row) => row.hasAttribute('open'))))
+            await survey.locator(':scope > summary').click();
+          await survey
+            .getByText('Scenario A · Method and original sources', {
+              exact: true,
+            })
+            .click();
+          const label =
+            poll.noticeRole === 'rapport'
+              ? 'Pollster’s report'
+              : 'Official notice';
+          const link = survey.getByRole('link', {
+            name: label + ', page ' + poll.noticePage,
             exact: true,
-          })
-          .first()
-          .click();
-        await expect(
-          firstRound
-            .getByRole('link', { name: /Official notice, page / })
-            .first(),
-        ).toHaveAttribute('href', /^https:\/\/.+#page=\d+$/);
+          });
+          await expect(link).toBeVisible();
+          await expect(link).toHaveAttribute('href', /^https:\/\/.+#page=\d+$/);
+          await expect(link).toHaveAttribute(
+            'href',
+            source.url.split('#')[0] + '#page=' + poll.noticePage,
+          );
+        }
         await expect(
           page.locator('#run-offs').getByRole('table').first(),
         ).toBeVisible();

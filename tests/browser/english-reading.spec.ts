@@ -164,7 +164,10 @@ test('English presentations cover every public version and historical field', as
     historyFields,
   }: {
     policies: { versionId: string; review: string }[];
-    historyFields: Record<string, Record<string, { lang: string }>>;
+    historyFields: Record<
+      string,
+      Record<string, { lang: string; text: string }>
+    >;
   } = await response.json();
   const translated = new Set(
     policies
@@ -181,6 +184,14 @@ test('English presentations cover every public version and historical field', as
       .map(([key]) => [version, key]),
   );
   expect(missing).toEqual([]);
+  const previous = historyFields['attal-csg-salaires-v3'];
+  const revised = historyFields['attal-csg-salaires-v4'];
+  expect(previous.timing.text).toContain('early 2027');
+  expect(previous.amounts.text).toContain('250 €');
+  expect(previous.amounts.text).toContain('9 December 2026');
+  expect(revised.timing.text).toContain('summer 2027');
+  expect(revised.amounts.text).toContain('€3,000');
+  expect(revised.amounts.text).not.toContain('250 €');
 });
 
 test('English policy headings and source references retain the French originals without scripts', async ({
