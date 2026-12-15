@@ -358143,5 +358143,82 @@
       "edition": "Présidentielle 2027 · programme publié par Gabriel Attal",
       "checked": "2026-12-15"
     }
+  },
+  {
+    "id": "attal-csg-salaires-v5",
+    "measureId": "attal-csg-salaires",
+    "number": 5,
+    "kind": "enrichissement",
+    "observedOn": "2026-12-15",
+    "recordedAt": "2026-12-15T09:43:56.448Z",
+    "summary": "Précision sur le montant maximal annoncé au débat du 16 novembre et sur la tranche de salaire indiquée dans la fiche de campagne.",
+    "snapshot": {
+      "title": "Droit au brut, supprimer la CSG sur les 3 000 premiers euros bruts du salaire",
+      "description": "Avec le « droit au brut », Gabriel Attal annonce jusqu’à 270 € nets de plus par mois. Le 14 décembre, sa campagne reprend l’exemple donné sur franceinfo pour un salarié à 2 200 € nets. Les 3 000 € bruts désignent la part du salaire concernée, y compris pour un salarié qui gagne davantage.",
+      "beneficiaries": "Tous les salariés, sur les 3 000 premiers euros bruts de leur salaire.",
+      "timing": "La fiche de campagne annonce l’été 2027.",
+      "financing": "La fiche chiffre la mesure à environ 40 milliards d’euros et cite le gel des dépenses de l’État et des prestations sociales, la simplification administrative et l’assurance chômage. La publication du 14 décembre donne une fourchette de 40 à 50 milliards et cite aussi les indemnités journalières.",
+      "metrics": [],
+      "amounts": [
+        {
+          "label": "Gain maximal annoncé",
+          "value": 270,
+          "unit": "€",
+          "period": "mois",
+          "basis": "net",
+          "condition": "Exonération limitée aux 3 000 premiers euros de salaire brut.",
+          "sourceId": "attal-programme-droit-au-brut"
+        },
+        {
+          "label": "Gain annoncé dans l’exemple du 14 décembre",
+          "value": 270,
+          "unit": "€",
+          "period": "mois",
+          "basis": "net",
+          "condition": "Exemple de la campagne pour un salaire mensuel de 2 200 € nets.",
+          "sourceId": "ed-src-da1db9a8409876a7b58a"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "lci-restos-debat-16-novembre",
+          "locator": "Direct du 16 novembre, 20 h 30 (heure de Paris), intervention de Gabriel Attal.",
+          "fact": {
+            "label": "Gain maximal annoncé au débat du 16 novembre",
+            "subject": "Gain de salaire net lié à la suppression de la CSG",
+            "value": "270",
+            "unit": "€",
+            "period": "mois",
+            "basis": "net",
+            "condition": "Maximum annoncé au débat du 16 novembre, sans précision dans ce passage sur la tranche de salaire."
+          }
+        },
+        {
+          "sourceId": "restos-paris-debat-solidarite",
+          "locator": "Partie consacrée au pouvoir d’achat, proposition de Gabriel Attal sur le salaire net."
+        },
+        {
+          "sourceId": "attal-restos-modele-social",
+          "locator": "Partie sur la rémunération du travail, suppression de la CSG sur les salaires."
+        },
+        {
+          "sourceId": "attal-programme-droit-au-brut",
+          "locator": "Rubriques sur les 3 000 premiers euros bruts, la date d’application et le financement du droit au brut.",
+          "fields": ["timing", "beneficiaries", "financing"]
+        },
+        {
+          "sourceId": "attal-franceinfo-20261209-222s",
+          "locator": "3 min 42 s–4 min 06 s. Suppression proposée de la CSG et exemple à 2 200 € nets par mois."
+        },
+        {
+          "sourceId": "ed-src-da1db9a8409876a7b58a",
+          "locator": "Rubrique sur la fiche de paie, exemple à 2 200 € nets et chiffrage du 14 décembre.",
+          "fields": ["financing"]
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Présidentielle 2027 · droit au brut et débat des Restos du Cœur",
+      "checked": "2026-12-15"
+    }
   }
 ]

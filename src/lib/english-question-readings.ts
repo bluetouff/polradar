@@ -44,7 +44,7 @@ export const healthReadings: Record<string, [string, string]> = {
 export const payrollReadings: Record<string, string> = {
   'polony-salaires-250-euros-nets-v1':
     'The proposal would shift part of employee and employer contributions to CSG. Calculating the change on an individual payslip requires the new rates and contribution bases. The €50 billion estimate given on franceinfo has no stated time period.',
-  'attal-csg-salaires-v4':
+  'attal-csg-salaires-v5':
     'On €2,000 gross monthly pay, CSG is €180.78. Removing it in full would free up that sum before tax if all other deductions stayed the same. The December plan covers the first €3,000 of gross pay. The campaign estimates a gain of up to €270 a month.',
   'zemmour-csg-activite-v3':
     'The deduction removed in this example is €180.78 before tax. The gain for a self-employed worker would depend on their contribution base and other levies.',

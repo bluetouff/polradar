@@ -189,14 +189,25 @@ func TestPublishedAnswerDocumentDivergences(t *testing.T) {
 	}
 	got := httpAnswer.Data
 	if got.Reason != "contextes_documentaires_distincts" || got.State != "partiel" || len(got.Results) != 2 {
-		t.Fatalf("Contexte du maximum et du niveau au salaire médian : %+v", got)
+		t.Fatalf("Périmètre des deux annonces sur la CSG : %+v", got)
 	}
-	for i, want := range []struct{ id, value, label string }{{left, "270", "maximal"}, {right, "250", "médian"}} {
+	// The pinned compatibility edition still describes the median-wage example.
+	value, label := "270", "maximal"
+	if c.commit == answerLegacyCommit {
+		value, label = "250", "médian"
+	}
+	for i, want := range []struct{ id, value, label string }{{left, "270", "maximal"}, {right, value, label}} {
 		item := got.Results[i]
 		if len(item.Facts) != 1 || len(item.Sources) != 1 || item.Facts[0].Value != want.value ||
 			!strings.Contains(item.Facts[0].Label, want.label) || item.Facts[0].SourcePassage == "" ||
 			item.Sources[0].ID != want.id || item.Facts[0].URLSource != item.Sources[0].URL {
 			t.Fatalf("Fait ou source mal attribué : %+v", item)
+		}
+	}
+	if c.commit != answerLegacyCommit {
+		if !strings.Contains(got.Results[0].Facts[0].SourcePassage, "20 h 30") ||
+			!strings.Contains(got.Results[1].Facts[0].Condition, "3 000 premiers euros") {
+			t.Fatal("Le débat et la tranche de salaire du programme doivent rester distincts")
 		}
 	}
 }

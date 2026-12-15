@@ -17,9 +17,9 @@ export const csgPolicySources = {
   attal: {
     measure: 'attal-csg-salaires',
     revision: 2,
-    // This historical scenario uses the November statement. Revision 4
-    // limits relief to the first €3,000 of monthly gross pay.
-    reviewedRevision: 4,
+    // Revision 5 documents the November maximum. The simulator still models
+    // the November statement, before the €3,000 cap specified in revision 4.
+    reviewedRevision: 5,
     source: 'attal-restos-modele-social',
     status: 'Déclaration de campagne du 16 novembre 2026',
     treatment: 'simule',

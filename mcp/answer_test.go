@@ -325,8 +325,13 @@ func TestPublishedAnswer(t *testing.T) {
 		}},
 		{"Quel est l’horizon des économies dans l’affectation du programme de Gabriel Attal ?", "financement", "ambigu", "", nil},
 		{"Compare Gabriel Attal et Raphaël Glucksmann sur la CSG des salaires", "comparaison", "partiel", "attal-csg-salaires", func(t *testing.T, a documentaryAnswer) {
-			if len(a.Results) != 2 || !strings.HasSuffix(a.Results[0].URL, "#version-3") || a.Reason != "version_depassee" {
+			if len(a.Results) != 2 || a.Reason != "version_depassee" {
 				t.Fatal(a)
+			}
+			attal := a.Results[0]
+			if attal.Version != "attal-csg-salaires-v5" || !strings.HasSuffix(attal.URL, "#version-5") ||
+				attal.Relation == nil || attal.Relation.CitedVersion != attal.Version || attal.Relation.CurrentVersion != attal.Version {
+				t.Fatalf("La comparaison doit citer la fiche actualisée : %+v", attal)
 			}
 			glucksmann := a.Results[1]
 			if glucksmann.ID != "glucksmann-csg-salaires" || !strings.HasSuffix(glucksmann.URL, "#version-2") ||

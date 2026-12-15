@@ -17837,7 +17837,16 @@
     "sourceRefs": [
       {
         "sourceId": "lci-restos-debat-16-novembre",
-        "locator": "Direct du 16 novembre, 20 h 30 (heure de Paris), intervention de Gabriel Attal."
+        "locator": "Direct du 16 novembre, 20 h 30 (heure de Paris), intervention de Gabriel Attal.",
+        "fact": {
+          "label": "Gain maximal annoncé au débat du 16 novembre",
+          "subject": "Gain de salaire net lié à la suppression de la CSG",
+          "value": "270",
+          "unit": "€",
+          "period": "mois",
+          "basis": "net",
+          "condition": "Maximum annoncé au débat du 16 novembre, sans précision dans ce passage sur la tranche de salaire."
+        }
       },
       {
         "sourceId": "restos-paris-debat-solidarite",
@@ -17869,7 +17878,7 @@
     "parentId": "attal-fiscalite",
     "candidate": "attal",
     "theme": "fiscalite",
-    "revision": 4
+    "revision": 5
   },
   {
     "id": "glucksmann-csg-salaires",
