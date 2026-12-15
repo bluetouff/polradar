@@ -2,23 +2,37 @@
   "couverture": "extraits",
   "origine": "collecte-verifiee",
   "urlOriginal": "https://attalpresident.fr/programme/mesures/droit-au-brut",
-  "sha256Original": "57e4f974fa04a5f32f858e4486f790a73aa143cd225a59c5a23aa0b6706c77d4",
+  "sha256Original": "faff2d09c4f895aed3b6ca19c89876d9c8012f88c256a60534400778baeca4dd",
   "passages": [
     {
-      "texte": "Gabriel Attal propose de supprimer la CSG sur les revenus d'activité pour augmenter le salaire net de tous les salariés, jusqu'à 270",
-      "repere": "Passage du document",
+      "texte": "sur les 3 000 premiers euros",
+      "repere": "Rubriques sur les 3 000 premiers euros bruts, la date d’application et le financement du droit au brut.",
       "fragment": "main"
     },
     {
-      "texte": "Une hausse de salaire se lit sur la fiche de paie, à la ligne du net. Gabriel Attal la veut d'abord pour les",
-      "repere": "Passage du document",
-      "fragment": "main"
-    },
-    {
-      "texte": "échelle des salaires que cet écart entre le brut et le net se paie le plus durement",
-      "repere": "Passage du document",
+      "texte": "sur les 3 000 premiers euros bruts",
+      "repere": "Rubriques sur les 3 000 premiers euros bruts, la date d’application et le financement du droit au brut.",
       "fragment": "main"
     }
   ],
-  "rattachements": []
+  "rattachements": [
+    {
+      "fiche": "attal-travail-1",
+      "version": 3,
+      "repere": "Rubriques sur les 3 000 premiers euros bruts, la date d’application et le financement du droit au brut.",
+      "ancreFiche": "",
+      "fragment": "main",
+      "empreinte": "67567bbf1ebb416c6bf4285001fb987ea26318f61d9dc17e7434f6a02a19ff45",
+      "termes": ["000", "euros", "premiers"]
+    },
+    {
+      "fiche": "attal-csg-salaires",
+      "version": 5,
+      "repere": "Rubriques sur les 3 000 premiers euros bruts, la date d’application et le financement du droit au brut.",
+      "ancreFiche": "",
+      "fragment": "main",
+      "empreinte": "4a08f2b9c00f1ca3e60e7a16752e55c539671beefed6da326bc1099f3adfe552",
+      "termes": ["000", "bruts", "euros", "premiers"]
+    }
+  ]
 }
