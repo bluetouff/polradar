@@ -202,3 +202,52 @@ func TestPublishedMunicipalEconomy(t *testing.T) {
 		t.Fatal("séries de Rennes incomplètes")
 	}
 }
+
+func TestMunicipalSpellingAndIdentifiers(t *testing.T) {
+	d := territories{Names: map[string]string{
+		"93066": "Saint-Denis", "97411": "Saint-Denis", "31555": "Toulouse",
+		"12345": "Belleville", "54321": "Bellevalle",
+	}}
+	d.indexPlaces()
+	for _, tc := range []struct {
+		q    string
+		want []string
+	}{
+		{"Pauvreté à Saint-Denis (93)", []string{"93066"}},
+		{"Unemployment in Saint-Denis 974", []string{"97411"}},
+		{"Dette de Saint-Denis code Insee 97411", []string{"97411"}},
+		{"Chômage à Saint-Denis 97", nil},
+		{"Poverty in Toulouse 93066", nil},
+		{"Poverty in Toulouse 2024", nil},
+		{"Pauvreté à Toulosue", []string{"31555"}},
+		{"Unemployment in Touluse", []string{"31555"}},
+		{"Poverty in Bellevelle", []string{"12345", "54321"}},
+		{"Poverty in Bellevelle 54", []string{"54321"}},
+		{"Poverty in Belleville 54", nil},
+		{"Poverty in Belleville", []string{"12345"}},
+		{"Chômage des 15 à 24 ans à Toulosue", nil},
+		{"Unemployment among students in Toulosue", nil},
+		{"Poverty in Toulussez", nil},
+		{"Poverty in 3155", nil},
+	} {
+		_, w := municipalQuery(tc.q)
+		got := d.resolvePlace(w)
+		if len(got) == 0 {
+			got = d.placeMatch(w, true)
+		}
+		if !reflect.DeepEqual(got, tc.want) {
+			t.Errorf("%q: got %v, want %v", tc.q, got, tc.want)
+		}
+	}
+	for _, q := range []string{"Unemploymnet in Toulouse", "Pauvretée à Toulouse", "Taux de chômag à Toulouse"} {
+		f, w := municipalQuery(municipalCorrection(q))
+		if len(f) != 1 || !reflect.DeepEqual(d.resolvePlace(w), []string{"31555"}) {
+			t.Errorf("%s: %v %v", q, f, w)
+		}
+	}
+	for _, q := range []string{"Pauvretée et chômag à Toulouse", "Poverty in 31555", "povrtyyy in Toulouse", "detet à Toulouse"} {
+		if got := municipalCorrection(q); got != "" {
+			t.Errorf("%q corrected to %q", q, got)
+		}
+	}
+}

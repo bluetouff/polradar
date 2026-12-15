@@ -1,6 +1,11 @@
 {
   "topics": {
     "median": [
+      "mediane des revenus disponibles",
+      "mediane des revenus",
+      "median annual disposable income",
+      "annual median disposable income",
+      "median disposable annual income",
       "niveau de vie annuel median",
       "revenu annuel median",
       "revenu median annuel",
@@ -18,6 +23,7 @@
       "median standard of living"
     ],
     "poverty": [
+      "pauvrete monetaire",
       "below the poverty threshold",
       "below poverty threshold",
       "under the poverty threshold",
@@ -34,6 +40,11 @@
       "jobless rate"
     ],
     "price": [
+      "prix median du m2",
+      "selling price",
+      "selling prices",
+      "homes sell for",
+      "prices per sqm",
       "prix median de vente",
       "prix au metre carre",
       "median home sale price",
@@ -70,13 +81,20 @@
       "property price"
     ],
     "debt": [
+      "outstanding municipal debt",
+      "owe per person",
+      "owe per resident",
+      "owe per capita",
+      "dette municipale",
+      "dette communale",
       "encours de la dette",
       "encours de dette",
       "outstanding debt",
       "dette",
       "endettement",
       "debt",
-      "indebtedness"
+      "indebtedness",
+      "owe per head"
     ],
     "revenue": [
       "recettes courantes de fonctionnement",
@@ -112,7 +130,7 @@
       "local finances"
     ]
   },
-  "connectors": "a au aux avec d de des du dans en et la le les l un une quel quelle quels quelles est sont combien coutent coute vaut pour par sur se situe comment eleve s donne moi montre trouver voir habitants habitant population personnes gens travailleurs vivent part proportion pourcentage code insee commune municipal municipalite municipale communale ville sous seuil niveau taux actifs prix median mediane m2 logement logements euros the an of what is are how many much does cost costs do and for as in on at share below living live people inhabitants residents resident workers per capita person city town municipality line rate percentage show find me please median prices price",
+  "connectors": "a au aux avec d de des du dans en et la le les l un une quel quelle quels quelles est sont combien coutent coute vaut pour par sur se situe comment eleve s donne moi montre trouver voir habitants habitant population personnes gens travailleurs vivent part proportion pourcentage code insee commune municipal municipalite municipale communale ville sous seuil niveau taux actifs prix median mediane m2 logement logements euros the an of what is are how many much does cost costs do and for as in on at share below living live people inhabitants residents resident workers per capita person city town municipality line rate percentage show find me please prices price percent fraction one",
   "qualifiers": {
     "median": [
       "par unite de consommation",
@@ -123,8 +141,9 @@
       "how high",
       "ou se situe"
     ],
-    "poverty": ["vit", "how widespread", "how high"],
+    "poverty": ["vit", "how widespread", "how high", "touche"],
     "unemployment": [
+      "among economically active",
       "among 15 to 64 year olds",
       "age de 15 a 64 ans",
       "ages de 15 a 64 ans",
@@ -142,7 +161,11 @@
       "labor force",
       "how high",
       "census",
-      "workforce"
+      "workforce",
+      "parmi",
+      "economically active",
+      "ages 15 64",
+      "ages 15 to 64"
     ],
     "price": [
       "maisons et appartements",
@@ -154,9 +177,20 @@
       "sell for",
       "sold for",
       "per sqm",
-      "per sq m"
+      "per sq m",
+      "logements vendus",
+      "des logements",
+      "logements",
+      "homes",
+      "housing"
     ],
-    "debt": ["montant", "is there"],
+    "debt": [
+      "montant",
+      "is there",
+      "per head",
+      "have",
+      "rapporte a la population"
+    ],
     "revenue": ["montant", "collect", "collects", "collected"],
     "expenses": ["montant", "spend", "spends", "spent"]
   }

@@ -154,6 +154,17 @@ for (const en of [false, true]) {
     await expect(
       results.locator('a[href="' + prefix + '#commune=97422"]'),
     ).toBeVisible();
+    await submit(
+      en ? 'Unemployment in Saint-Denis 93066' : 'Chômage à Saint-Denis (93)',
+    );
+    await expect(
+      results.locator('a[href="' + prefix + '#commune=93066"]'),
+    ).toBeVisible();
+    await expect(results.locator('a[href*="#commune="]')).toHaveCount(1);
+    await submit(en ? 'Poverty rate in Toulosue' : 'Pauvreté à Toulosue');
+    await expect(
+      results.locator('a[href="' + prefix + '#commune=31555"]'),
+    ).toBeVisible();
     await submit(en ? 'Median income in Rennes' : 'Revenu médian à Rennes');
     const link = results.locator('a[href="' + prefix + '#commune=35238"]');
     await expect(link).toBeVisible();

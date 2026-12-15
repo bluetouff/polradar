@@ -449,19 +449,13 @@ func (c *snapshot) answerContext(ctx context.Context, a answerArgs) (any, bool, 
 		}
 	}
 	if offset == 0 && a.Constraints == nil && len(a.Include) == 0 && c.contract.major("territoires") == dataMajor {
-		if fields, words := municipalQuery(a.Question); len(words) > 0 {
-			language := a.Language
-			if language == "" && (isEnglishQuestion(a.Question) || englishMunicipalQuery(a.Question)) {
-				language = "en"
-			}
-			result, handled, err := c.municipalAnswer(fields, words, language == "en")
-			if err != nil {
-				return nil, false, err
-			}
-			if handled {
-				value, empty, err := finalizeAnswer(result, a.Format)
-				return c.presentAnswer(value, empty, err, language, false)
-			}
+		result, handled, language, err := c.findMunicipalAnswer(a.Question, a.Language)
+		if err != nil {
+			return nil, false, err
+		}
+		if handled {
+			value, empty, err := finalizeAnswer(result, a.Format)
+			return c.presentAnswer(value, empty, err, language, false)
 		}
 	}
 	resolved := a

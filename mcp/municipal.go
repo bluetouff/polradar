@@ -71,7 +71,9 @@ func municipalQuery(query string) ([]string, []string) {
 	return fields, words
 }
 
-func (d *territories) resolvePlace(words []string) []string {
+// A numeric suffix qualifies a name. Never infer a municipality from a
+// department alone or let a conflicting identifier override an exact name.
+func (d *territories) placeMatch(words []string, fuzzy bool) []string {
 	start, end := 0, len(words)
 	for start < end && answerHas(municipalLexicon.Connectors, words[start]) {
 		start++
@@ -82,32 +84,59 @@ func (d *territories) resolvePlace(words []string) []string {
 	for end > start && answerHas(municipalLexicon.Connectors, words[end-1]) {
 		end--
 	}
-	if end == start+1 {
-		code := strings.ToUpper(words[start])
-		if communeCode.MatchString(code) && d.Names[code] != "" {
-			return []string{code}
+	code := strings.ToUpper(words[end-1])
+	if end == start+1 && communeCode.MatchString(code) && d.Names[code] != "" {
+		return []string{code}
+	}
+	filter := ""
+	if end > start+1 && municipalQualifier.MatchString(code) {
+		filter = code
+		end--
+		words = words[:end]
+		for end > start && answerHas("departement department code insee", words[end-1]) {
+			end--
+			words = words[:end]
+		}
+		if end == start {
+			return nil
 		}
 	}
 	for size := len(words); size >= end-start; size-- {
 		for i := max(0, end-size); i <= min(start, len(words)-size); i++ {
-			name := strings.Join(words[i:i+size], " ")
-			if hits := d.byPlace[name]; len(hits) > 0 {
-				return hits
+			parts := words[i : i+size]
+			key := strings.Join(parts, " ")
+			hits := d.byPlace[key]
+			if len(hits) == 0 {
+				switch parts[0] {
+				case "au", "du":
+					key = "le " + strings.Join(parts[1:], " ")
+				case "aux", "des":
+					key = "les " + strings.Join(parts[1:], " ")
+				}
+				hits = d.byPlace[key]
 			}
-			switch words[i] {
-			case "au", "du":
-				name = "le " + strings.Join(words[i+1:i+size], " ")
-			case "aux", "des":
-				name = "les " + strings.Join(words[i+1:i+size], " ")
-			default:
-				continue
+			if len(hits) == 0 && fuzzy {
+				hits = d.nearbyPlaces(key)
 			}
-			if hits := d.byPlace[name]; len(hits) > 0 {
-				return hits
+			if len(hits) > 0 {
+				if filter == "" {
+					return hits
+				}
+				var qualified []string
+				for _, hit := range hits {
+					if strings.HasPrefix(hit, filter) {
+						qualified = append(qualified, hit)
+					}
+				}
+				return qualified
 			}
 		}
 	}
 	return nil
+}
+
+func (d *territories) resolvePlace(words []string) []string {
+	return d.placeMatch(words, false)
 }
 
 type municipalReading struct {
@@ -183,7 +212,7 @@ var municipalMetrics = []municipalMetric{
 func englishMunicipalQuery(question string) bool {
 	return answerHas(normalize(question), "income", "living standard", "standard of living", "poverty",
 		"unemployment", "unemployed", "jobless", "joblessness", "price", "prices", "home value", "real estate",
-		"square metre", "square meter", "square metres", "square meters", "debt", "indebtedness", "operating", "municipal accounts",
+		"square metre", "square meter", "square metres", "square meters", "debt", "indebtedness", "owe", "operating", "municipal accounts",
 		"municipal finances", "city finances", "local finances")
 }
 
@@ -220,13 +249,8 @@ func (m municipalMetric) english() municipalMetric {
 	return m
 }
 
-func (c *snapshot) municipalAnswer(fields, words []string, en bool) (documentaryAnswer, bool, error) {
+func (c *snapshot) municipalAnswer(fields, codes []string, d *territories, en bool) (documentaryAnswer, bool, error) {
 	var result documentaryAnswer
-	d, err := c.loadTerritories()
-	if err != nil {
-		return result, false, err
-	}
-	codes := d.resolvePlace(words)
 	if len(codes) == 0 || d.Economy == nil {
 		return result, false, nil
 	}
@@ -240,9 +264,12 @@ func (c *snapshot) municipalAnswer(fields, words []string, en bool) (documentary
 	if len(codes) > 1 {
 		choices := slices.Clone(codes)
 		slices.Sort(choices)
-		prompt := "Plusieurs communes portent ce nom. Précisez le code Insee parmi "
+		prompt := "Plusieurs communes correspondent. Précisez le code Insee de la commune recherchée. "
 		if en {
-			prompt = "Several municipalities share this name. Specify one of these INSEE codes: "
+			prompt = "Several municipalities match. Specify the INSEE code of the municipality you mean. "
+		}
+		for i, id := range choices {
+			choices[i] = d.Names[id] + " (" + id + ")"
 		}
 		result.describe("ambigu", "commune_a_preciser", prompt+strings.Join(choices, ", ")+".")
 		return result, true, nil
