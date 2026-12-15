@@ -86,7 +86,7 @@ test('les enquêtes du Radar ont des pages canoniques partageables sans JavaScri
       descriptions.add(content);
       await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
         'content',
-        /^https:\/\/polradar\.fr\/og\/sondages\.png/,
+        /^https:\/\/polradar\.fr\/og\/section-radar-enquetes\.png/,
       );
       await expect(
         page.locator('meta[name="robots"][content*="noindex"]'),
@@ -95,7 +95,9 @@ test('les enquêtes du Radar ont des pages canoniques partageables sans JavaScri
     }
     expect(titles.size).toBe(links.length);
     expect(descriptions.size).toBe(links.length);
-    expect((await request.get('/og/sondages.png')).ok()).toBe(true);
+    expect((await request.get('/og/section-radar-enquetes.png')).ok()).toBe(
+      true,
+    );
   } finally {
     await context.close();
   }

@@ -68,7 +68,7 @@ test('une brève illustrée affiche son dessin et possède sa propre carte de pa
   const slug = 'polony-cahier-doleances-ferroviaire';
   const descriptions: Record<string, string> = briefIllustrations;
   const artPath = '/illustrations/breves/' + slug + '.png';
-  const cardPath = '/partage/breves/' + slug + '.png';
+  const cardPath = '/partage/breves/' + slug + '.png?v=noir-1';
   const context = await browser.newContext({
     javaScriptEnabled: false,
     viewport: { width: 320, height: 800 },
@@ -121,7 +121,7 @@ test('une brève illustrée affiche son dessin et possède sa propre carte de pa
     await page.goto(testOrigin + '/breves/');
     await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
       'content',
-      'https://polradar.fr/og/breves.png',
+      'https://polradar.fr/og/breves.png?v=noir-1',
     );
   } finally {
     await context.close();

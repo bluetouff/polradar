@@ -2,8 +2,17 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import { shareLinks } from '../src/lib/sharing.mjs';
-import { socialImages, socialImageFor } from '../src/lib/social-images.mjs';
+import {
+  sectionCards,
+  socialImages as atlasImages,
+  socialImageFor,
+} from '../src/lib/social-images.mjs';
 import { socialImageHtml } from '../src/lib/social-image-view.mjs';
+import {
+  articleIllustration,
+  artworkPath,
+} from '../src/lib/article-illustrations.mjs';
+const socialImages = [...sectionCards, ...atlasImages];
 const graphemes = (s) =>
   [...new Intl.Segmenter('fr', { granularity: 'grapheme' }).segment(s)].length;
 test('les cinq partages n’ajoutent aucun paramètre de suivi et ignorent recherche et fragment', () => {
@@ -107,7 +116,6 @@ test('l’accueil et toutes les rubriques ont un PNG distinct et les sous-pages 
     '/communes/',
     '/comparer/retraites/',
     '/dossiers/',
-    '/dossiers/retraites-ages-et-conditions/',
     '/engagements/',
     '/mesures/',
     '/mcp/',
@@ -147,8 +155,8 @@ test('l’accueil et toutes les rubriques ont un PNG distinct et les sous-pages 
     ...data('candidates.json').map(({ id }) => `/candidats/${id}/`),
     ...data('economy-series.json').map(({ id }) => `/economie/${id}/`),
   );
-  paths.push('/en/', '/en/consultations/');
-  assert.equal(socialImages.length, paths.length);
+  paths.push(...Object.keys(data('section-cards.json')));
+  assert.equal(socialImages.length, new Set(paths).size);
   const agenda = JSON.parse(
     readFileSync(
       new URL('../src/data/campaign-agenda.json', import.meta.url),
@@ -170,13 +178,7 @@ test('l’accueil et toutes les rubriques ont un PNG distinct et les sous-pages 
   );
   for (const path of paths) assert.equal(socialImageFor(path).path, path);
   for (const card of socialImages) {
-    const dated =
-      card.design !== 'atlas'
-        ? ''
-        : card.graphic.kind === 'portrait' && card.graphic.photo
-          ? '?v=atlas-portraits'
-          : '?v=atlas';
-    assert.equal(card.url, `/og/${card.id}.png${dated}`);
+    assert.equal(card.url, '/og/' + card.id + '.png?v=noir-1');
     assert.equal(socialImageFor(card.path + 'detail/').id, card.id);
   }
   assert.equal(socialImageFor('/mesures/une-fiche/').id, 'mesures');
@@ -184,14 +186,20 @@ test('l’accueil et toutes les rubriques ont un PNG distinct et les sous-pages 
 test('Atlas conserve les références éditoriales et emploie les portraits réutilisables', () => {
   for (const [path, url] of [
     ['/breves/edition/2026-12-05/', '/og/breves.png'],
-    ['/dossiers/budget-etat-loi-speciale/', '/og/dossiers.png'],
-    ['/dossiers/retraites-ages-et-conditions/', '/og/dossier-retraites.png'],
+    [
+      '/dossiers/budget-etat-loi-speciale/',
+      '/partage/dossiers/budget-etat-loi-speciale.png',
+    ],
+    [
+      '/dossiers/retraites-ages-et-conditions/',
+      '/partage/dossiers/retraites-ages-et-conditions.png',
+    ],
     [
       '/breves/lisnard-industrie-france-industrie-decembre-2026/',
       '/partage/breves/lisnard-industrie-france-industrie-decembre-2026.png',
     ],
   ]) {
-    assert.equal(socialImageFor(path).url, url);
+    assert.equal(socialImageFor(path).url, url + '?v=noir-1');
   }
   const candidate = socialImageHtml(socialImageFor('/candidats/philippe/'));
   assert.ok(candidate.includes('Édouard Philippe'));
@@ -251,10 +259,46 @@ test('les visuels échappent leurs libellés et n’intègrent aucun script, év
   const html = socialImageHtml(card);
   assert.ok(html.includes('&lt;img'));
   assert.ok(!html.includes('<img'));
-  for (const c of socialImages) {
+  for (const c of atlasImages) {
     const html = socialImageHtml(c);
     assert.ok(
       !/<script\b|\son[a-z]+=|\sstyle=|(?:src|href)="https?:/i.test(html),
+    );
+  }
+});
+
+test('les décryptages ont leur dessin et une carte par langue, sans chemin libre', () => {
+  const ids = Object.keys(
+    JSON.parse(readFileSync('src/data/article-illustrations.json', 'utf8')),
+  );
+  assert.ok(ids.includes('villepin-abattement-pensions-retraites'));
+  for (const id of ids) {
+    assert.equal(
+      socialImageFor('/en/explainers/' + id + '/', null).url,
+      socialImageFor('/en/explainers/').url,
+    );
+    const src = articleIllustration(id);
+    assert.ok(readFileSync('public' + src).length > 24);
+    for (const [route, folder] of [
+      ['dossiers', 'dossiers'],
+      ['en/explainers', 'explainers'],
+    ]) {
+      const card = socialImageFor('/' + route + '/' + id + '/', 'Titre');
+      assert.equal(card.url, '/partage/' + folder + '/' + id + '.png?v=noir-1');
+      assert.equal(card.alt, 'Polradar · Titre');
+    }
+  }
+  for (const id of [
+    'constructor',
+    '../foo',
+    '%2e%2e',
+    '__proto__',
+    'breves/a/b',
+  ]) {
+    assert.equal(articleIllustration(id), undefined);
+    assert.throws(() => artworkPath(id));
+    assert.ok(
+      !socialImageFor('/dossiers/' + id + '/').url.startsWith('/partage/'),
     );
   }
 });

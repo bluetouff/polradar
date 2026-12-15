@@ -119,7 +119,7 @@ test('English and French brief cards share the drawing and carry separate headli
   const en = socialImageFor('/en/briefs/' + id + '/');
   const fr = socialImageFor('/breves/' + id + '/');
   assert.equal(en.src, fr.src);
-  assert.equal(en.url, '/partage/briefs/' + id + '.png');
+  assert.equal(en.url, '/partage/briefs/' + id + '.png?v=noir-1');
   assert.equal(en.alt, 'Polradar · ' + data('english-briefs')[id][1]);
   for (const path of ['../foo', 'constructor', '%2e%2e', 'editions/2026-12-05'])
     assert.ok(

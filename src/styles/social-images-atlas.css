@@ -13,30 +13,13 @@
 body {
   width: 1200px;
   height: 630px;
-  background: #102630;
-  color: #f0f3eb;
+  background: #000;
+  color: #fffaf2;
   font-family: Archivo, Arial, sans-serif;
-  --field: #335e5e;
-  --tide: #285451;
-  --ink: #f0f3eb;
-  --muted: #ccdfd6;
-  --trace: #91b9af;
-  --signal: #e2ae85;
-}
-
-.palette-sage {
-  --field: #355e51;
-  --tide: #254a40;
-}
-
-.palette-clay {
-  --field: #4a5353;
-  --tide: #4e4745;
-}
-
-.palette-ivory {
-  --field: #3a5660;
-  --tide: #314b58;
+  --ink: #fffaf2;
+  --muted: #e4dfd8;
+  --trace: #c5b6a4;
+  --signal: #ff805e;
 }
 
 .og-card {
@@ -45,10 +28,7 @@ body {
   width: 100%;
   height: 100%;
   overflow: hidden;
-  background:
-    radial-gradient(ellipse at 86% 37%, var(--field) 0%, transparent 58%),
-    radial-gradient(ellipse at 11% 127%, var(--tide) 0%, transparent 48%),
-    linear-gradient(113deg, #102630, #193744 59%, #234745);
+  background: #000;
 }
 
 .atlas-art {
@@ -90,13 +70,13 @@ body {
   justify-content: space-between;
   align-items: center;
   padding-bottom: 12px;
-  border-bottom: 1px solid #c5dbd457;
+  border-bottom: 1px solid #ede1d457;
 }
 
 .atlas-brand svg {
   display: block;
   width: 179px;
-  --logo-signal: #acd0c5;
+  --logo-signal: #ff805e;
 }
 
 .atlas-kicker {
@@ -179,7 +159,7 @@ h1.long {
   flex: 0 0 40%;
   min-width: 0;
   padding-left: 25px;
-  border-left: 1px solid #c9e6d574;
+  border-left: 1px solid #ece0d474;
 }
 
 .atlas-label,
@@ -249,7 +229,7 @@ h1.long {
   left: 660px;
   width: 496px;
   height: 411px;
-  fill: #b6e4d533;
+  fill: #ebc09b33;
   stroke: currentColor;
   stroke-width: 1;
   stroke-linejoin: round;
@@ -271,7 +251,7 @@ h1.long {
   right: 110px;
   width: 302px;
   height: 302px;
-  fill: #91b9af12;
+  fill: #c5b6a412;
   stroke: currentColor;
   stroke-width: 0.45;
   stroke-linecap: round;
@@ -304,10 +284,10 @@ h1.long {
 .atlas-portrait-veil {
   background: linear-gradient(
     0deg,
-    #142c36dc,
+    #000000dc,
     transparent 34%,
     transparent 72%,
-    #102731bd
+    #000000bd
   );
 }
 
@@ -330,8 +310,8 @@ h1.long {
 .atlas-home-art {
   opacity: 0.75;
   background:
-    linear-gradient(90deg, #102630f4, #10263085 51%, #10263017),
-    linear-gradient(0deg, #102630, transparent 30%),
+    linear-gradient(90deg, #0004, #0005 51%, #0007),
+    linear-gradient(0deg, #000, transparent 30%),
     url('/assets/urne-editoriale.webp') center / cover;
 }
 
@@ -367,7 +347,7 @@ h1.long {
 
 .atlas-series-plot {
   fill: none;
-  stroke: #b3dbcb;
+  stroke: #ffcfaa;
   stroke-width: 3.2;
   stroke-linecap: round;
 }

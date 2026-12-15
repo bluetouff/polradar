@@ -139,6 +139,12 @@
   [data-appearance='dark'] img[src^='/illustrations/breves/'] {
     filter: brightness(0) invert(1);
   }
+  [data-appearance='dark'] .article-title.illustrated img {
+    filter: none;
+    background: #fff1d7;
+    border-radius: 1.25rem;
+    padding: 0.65rem;
+  }
   [data-appearance='dark']
     .cover-art:has(.feature-drawing:not([hidden]))
     .cover-illustration {

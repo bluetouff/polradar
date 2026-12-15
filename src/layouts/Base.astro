@@ -87,7 +87,7 @@ const schemaType =
     : canonical.pathname === '/'
       ? 'WebSite'
       : 'WebPage';
-const social = socialImageFor(Astro.url.pathname);
+const social = socialImageFor(Astro.url.pathname, noindex ? null : title);
 const socialImageUrl = new URL(social.url, Astro.site);
 ---
 

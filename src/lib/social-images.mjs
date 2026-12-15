@@ -1,3 +1,4 @@
+import { articleIllustration, artworkPath } from './article-illustrations.mjs';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { francePath, projectFrance } from './campaign-visuals-view.mjs';
@@ -23,6 +24,7 @@ if (
   JSON.parse(readFileSync(resolve('package.json'), 'utf8')).name !== 'polradar'
 )
   throw Error('Exécuter la génération OG depuis la racine de Polradar');
+const version = '?v=noir-1';
 const englishBriefs = read('english-briefs');
 function englishBriefImage(path) {
   const id = /^\/en\/briefs\/([a-z0-9-]+)\/$/.exec(path)?.[1];
@@ -786,23 +788,6 @@ const defs = [
     ),
   ],
   [
-    'dossier-retraites',
-    '/dossiers/retraites-ages-et-conditions/',
-    'Règles, comptes et votes',
-    'Retraites en 2027',
-    'Les règles en vigueur et les programmes par génération.',
-    'navy',
-    tiles(
-      [
-        ['Âge légal · ans', generation1969.ageMonths / 12],
-        ['Durée · trimestres', generation1969.quarters],
-        ['Taux plein · ans', retirement.automaticAgeMonths / 12],
-        ['Programmes', retirement.programmes.length],
-      ],
-      'Régime général · génération 1969 et après',
-    ),
-  ],
-  [
     'dossiers',
     '/dossiers/',
     'Dossiers thématiques',
@@ -1187,7 +1172,7 @@ const economyImages = economy.map((indicator) => {
   ];
 });
 const atlasMap = read('territoires/departements').map(({ path }) => path);
-export const socialImages = [...defs, ...candidateImages, ...economyImages].map(
+const atlasImages = [...defs, ...candidateImages, ...economyImages].map(
   ([id, path, kicker, title, description, palette, graphic]) => {
     const editorial =
       path.startsWith('/dossiers/') || path.startsWith('/breves/');
@@ -1204,11 +1189,6 @@ export const socialImages = [...defs, ...candidateImages, ...economyImages].map(
           : graphic,
       design: editorial ? 'editorial' : 'atlas',
     };
-    const version = editorial
-      ? ''
-      : graphic.kind === 'portrait' && graphic.photo
-        ? '?v=atlas-portraits'
-        : '?v=atlas';
     return {
       ...spec,
       file: `${id}.png`,
@@ -1220,16 +1200,53 @@ export const socialImages = [...defs, ...candidateImages, ...economyImages].map(
     };
   },
 );
-const socialBySpecificity = [...socialImages].sort(
+
+export const sectionCards = Object.entries(read('section-cards')).map(
+  ([path, { art, title }]) => {
+    const existing = atlasImages.find((card) => card.path === path);
+    const id =
+      existing?.id ?? 'section-' + path.slice(1, -1).replaceAll('/', '-');
+    if (!/^[a-z0-9-]+$/.test(id) || typeof title !== 'string' || !title.trim())
+      throw Error('Rubrique OG invalide');
+    return {
+      ...existing,
+      id,
+      path,
+      title,
+      src: artworkPath(art),
+      file: id + '.png',
+      url: '/og/' + id + '.png' + version,
+      alt: 'Polradar · ' + title,
+    };
+  },
+);
+export const socialImages = atlasImages.filter(
+  (card) => !sectionCards.some((section) => section.path === card.path),
+);
+const socialBySpecificity = [...sectionCards, ...socialImages].sort(
   (first, second) => second.path.length - first.path.length,
 );
-export function socialImageFor(pathname) {
-  const path = pathname.endsWith('/') ? pathname : `${pathname}/`;
-  const socialPath = path.startsWith('/radar/enquetes/') ? '/sondages/' : path;
-  const image =
-    englishBriefImage(path) ??
-    briefIllustrationFor(path) ??
-    socialBySpecificity.find((image) => socialPath.startsWith(image.path));
+/**
+ * @param {string} pathname
+ * @param {string | null} [title] A null title marks an unpublished page.
+ */
+export function socialImageFor(pathname, title = '') {
+  const path = pathname.endsWith('/') ? pathname : pathname + '/';
+  const brief = englishBriefImage(path) ?? briefIllustrationFor(path);
+  if (brief) return { ...brief, url: brief.url + version };
+  const match = /^\/(dossiers|en\/explainers)\/([a-z0-9-]+)\/$/.exec(path);
+  // A stale translation keeps a noindex page but has no published artwork.
+  if (match && title !== null && articleIllustration(match[2])) {
+    const folder = match[1] === 'dossiers' ? 'dossiers' : 'explainers';
+    return {
+      path,
+      url: '/partage/' + folder + '/' + match[2] + '.png' + version,
+      alt: 'Polradar · ' + title,
+    };
+  }
+  const image = socialBySpecificity.find((image) =>
+    path.startsWith(image.path),
+  );
   if (!image) throw Error('Image de partage par défaut absente');
   return image;
 }

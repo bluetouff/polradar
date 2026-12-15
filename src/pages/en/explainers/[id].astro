@@ -2,6 +2,7 @@
 import { render } from 'astro:content';
 import Base from '../../../layouts/Base.astro';
 import { surveyLinks } from '../../../lib/radar/survey-page';
+import ArticleHeading from '../../../components/ArticleHeading.astro';
 import ArticleAside from '../../../components/ArticleAside.astro';
 import EnglishSource from '../../../components/EnglishSource.astro';
 import { englishExplainerRoutes } from '../../../lib/english-articles';
@@ -45,14 +46,14 @@ const topics = englishQuestionTopics.filter(({ id }) =>
   </nav>
   {item && Content ? (
     <>
-      <header class="page-title article-title">
+      <ArticleHeading id={item.id}>
         <p class="eyebrow reading-meta">
           {item.category} <span aria-hidden="true">·</span>{' '}
           <time datetime={item.published}>{englishDate(item.published)}</time>
         </p>
         <h1>{item.title}</h1>
         <p>{item.description}</p>
-      </header>
+      </ArticleHeading>
       <div class="article-layout">
         <article class="prose">
           <Content />

@@ -3,7 +3,7 @@ import { openDossier } from './dossier-directory';
 import { test, expect } from '@playwright/test';
 import legislativeVotes from '../../src/data/legislative-votes.json' with { type: 'json' };
 import { chambers, positionLabel } from '../../src/lib/legislative-votes.mjs';
-import { socialImages } from '../../src/lib/social-images.mjs';
+import { socialImages, sectionCards } from '../../src/lib/social-images.mjs';
 
 test('les thèmes, les sources et la recherche utilisent la largeur disponible', async ({
   page,
@@ -327,8 +327,18 @@ test('chaque rubrique sert ses métadonnées et un PNG OG 1200 × 630', async ({
   request,
 }) => {
   const images = new Set<string>();
-  for (const card of socialImages) {
-    await page.goto(card.path);
+  test.slow();
+  const cards = [...socialImages, ...sectionCards];
+  // These two directories have detail pages but no landing page.
+  const examples = new Map([
+    [
+      '/en/records/',
+      '/en/records/arthaud-abolir-salariat-objectif-long-terme/',
+    ],
+    ['/en/questions/', '/en/questions/agriculture-aides-pac/'],
+  ]);
+  for (const card of cards) {
+    await page.goto(examples.get(card.path) ?? card.path);
     const url = await page
       .locator('meta[property="og:image"]')
       .getAttribute('content');
@@ -353,7 +363,7 @@ test('chaque rubrique sert ses métadonnées et un PNG OG 1200 × 630', async ({
     expect(png.readUInt32BE(16)).toBe(1200);
     expect(png.readUInt32BE(20)).toBe(630);
   }
-  expect(images.size).toBe(socialImages.length);
+  expect(images.size).toBe(cards.length);
 });
 
 test('la frise et les partages gardent leurs marges de 320 à 1800 pixels', async ({
@@ -419,4 +429,47 @@ test('un scrutin sans dossier est accessible depuis la recherche et distingue le
       'a[href="https://www.assemblee-nationale.fr/dyn/17/scrutins/10425"]',
     ),
   ).toBeVisible();
+});
+
+test('les décryptages partagent une illustration et publient deux cartes lisibles', async ({
+  page,
+  request,
+}) => {
+  const id = 'villepin-abattement-pensions-retraites';
+  for (const [route, folder] of [
+    ['dossiers', 'dossiers'],
+    ['en/explainers', 'explainers'],
+  ]) {
+    await page.goto('/' + route + '/' + id + '/');
+    const img = page.locator('.article-title img');
+    await img.evaluate((el: HTMLImageElement) => el.decode());
+    await expect(img).toHaveAttribute(
+      'src',
+      '/illustrations/dossiers/villepin.png',
+    );
+    const title = await page.locator('h1').innerText();
+    const url =
+      'https://polradar.fr/partage/' + folder + '/' + id + '.png?v=noir-1';
+    for (const key of ['og:image', 'og:image:secure_url', 'twitter:image']) {
+      await expect(
+        page.locator('meta[property="' + key + '"],meta[name="' + key + '"]'),
+      ).toHaveAttribute('content', url);
+    }
+    await expect(page.locator('meta[property="og:image:alt"]')).toHaveAttribute(
+      'content',
+      'Polradar · ' + title,
+    );
+    const response = await request.get(new URL(url).pathname);
+    expect(response.ok()).toBe(true);
+    for (const width of [320, 1280]) {
+      await page.setViewportSize({ width, height: 900 });
+      await expect(img).toBeVisible();
+      expect(
+        await page.evaluate(() => document.documentElement.scrollWidth),
+      ).toBeLessThanOrEqual(width);
+    }
+    await page.emulateMedia({ colorScheme: 'dark' });
+    await expect(img).toHaveCSS('filter', 'none');
+    await expect(img).toHaveCSS('background-color', 'rgb(255, 241, 215)');
+  }
 });

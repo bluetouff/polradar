@@ -1,0 +1,49 @@
+---
+import { articleIllustration } from '../lib/article-illustrations.mjs';
+interface Props {
+  id: string;
+}
+const src = articleIllustration(Astro.props.id);
+if (!src) throw Error('Illustration du décryptage absente : ' + Astro.props.id);
+---
+
+<header class="page-title article-title illustrated">
+  <div>
+    <slot />
+  </div>
+  <img src={src} width="840" height="460" alt="" />
+</header>
+<style>
+  header.page-title.illustrated {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) min(32%, 24rem);
+    gap: clamp(1rem, 3vw, 3rem);
+    align-items: center;
+    max-width: 100%;
+  }
+  .illustrated div {
+    display: grid;
+    gap: 0.55rem;
+  }
+  .illustrated :global(h1) {
+    hyphens: none;
+    text-wrap: balance;
+  }
+  .illustrated :global(h1 + p) {
+    color: var(--muted);
+  }
+  .illustrated img {
+    width: 100%;
+    height: auto;
+  }
+  @media (max-width: 44rem) {
+    header.page-title.illustrated {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.5rem;
+    }
+    .illustrated img {
+      max-width: 18rem;
+      justify-self: center;
+    }
+  }
+</style>

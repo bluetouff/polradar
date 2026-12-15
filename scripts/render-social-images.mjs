@@ -11,7 +11,8 @@ import {
 } from 'node:fs/promises';
 import sharp from 'sharp';
 import { chromium } from '@playwright/test';
-import { socialImages } from '../src/lib/social-images.mjs';
+import { renderIllustratedSections } from './render-brief-social-images.mjs';
+import { socialImages, sectionCards } from '../src/lib/social-images.mjs';
 import { socialImageHtml } from '../src/lib/social-image-view.mjs';
 
 const output = new URL('../public/og/', import.meta.url);
@@ -337,3 +338,5 @@ try {
   await browser?.close();
   if (server.listening) await new Promise((resolve) => server.close(resolve));
 }
+
+await renderIllustratedSections(sectionCards);

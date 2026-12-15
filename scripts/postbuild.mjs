@@ -88,6 +88,16 @@ const pages = files.filter((file) => file.endsWith('.html'));
 const errors = [];
 const sitemap = [];
 const sitemapDate = dateSchema.or(z.iso.datetime({ offset: true }));
+const articleTitles = new Map(
+  [
+    ...JSON.parse(
+      await readFile(path.join(root, 'api/recherche.json'), 'utf8'),
+    ).filter((row) => row.type === 'dossier'),
+    ...JSON.parse(
+      await readFile(path.join(root, 'api/presentations-en.json'), 'utf8'),
+    ).explainers,
+  ].map(({ url, title }) => [url, title]),
+);
 const verifiedImages = new Set();
 const fingerprint = (bytes) => createHash('sha256').update(bytes).digest('hex');
 const interactive = [
@@ -182,10 +192,8 @@ for (const file of pages) {
       await writeFile(file, html);
     }
   }
-  const expectedImage = new URL(
-    socialImageFor(route).url,
-    'https://polradar.fr',
-  );
+  const social = socialImageFor(route, articleTitles.get(route) ?? null);
+  const expectedImage = new URL(social.url, 'https://polradar.fr');
   const image = html.match(/<meta property="og:image" content="([^"]+)"/);
   const twitter = html.match(/<meta name="twitter:image" content="([^"]+)"/);
   if (
@@ -198,8 +206,8 @@ for (const file of pages) {
     html.match(
       /<meta (?:property="og:image:alt"|name="twitter:image:alt") content="([^"]*)"/g,
     ) ?? [];
-  const alt = socialImageFor(route)
-    .alt.replaceAll('&', '&amp;')
+  const alt = social.alt
+    .replaceAll('&', '&amp;')
     .replaceAll('"', '&quot;')
     .replaceAll('<', '&lt;')
     .replaceAll('>', '&gt;');

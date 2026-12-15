@@ -511,7 +511,7 @@ test('the English share card and archive language links stay in context without 
     );
     await expect(page.locator('meta[property="og:image:alt"]')).toHaveAttribute(
       'content',
-      /Candidates, proposals and polls/,
+      'Polradar · 2022 policy archive',
     );
     await expect(
       page.getByRole('navigation', { name: 'Share this page' }),

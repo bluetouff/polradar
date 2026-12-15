@@ -2,6 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import { surveyLinks } from '../../lib/radar/survey-page';
+import ArticleHeading from '../../components/ArticleHeading.astro';
 import ArticleAside from '../../components/ArticleAside.astro';
 import SourceLinks from '../../components/SourceLinks.astro';
 import RetirementDossier from '../../components/RetirementDossier.astro';
@@ -40,7 +41,7 @@ const interactive = article.id === 'retraites-ages-et-conditions';
     <span>/</span>
     <span>{article.data.category}</span>
   </div>
-  <header class="page-title article-title">
+  <ArticleHeading id={article.id}>
     <p class="eyebrow reading-meta">
       {article.data.category} ·{' '}
       <time datetime={article.data.published}>
@@ -49,7 +50,7 @@ const interactive = article.id === 'retraites-ages-et-conditions';
     </p>
     <h1>{article.data.title}</h1>
     <p>{article.data.description}</p>
-  </header>
+  </ArticleHeading>
   <div class:list={{ 'article-layout': !interactive }}>
     <article class:list={{ prose: !interactive }}>
       {interactive ? <RetirementDossier /> : <Content />}
