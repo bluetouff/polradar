@@ -81,7 +81,12 @@ form.addEventListener('submit', async (event) => {
     const item = reference({
       title: root.dataset.title,
       url,
-      revision: root.dataset.revision ?? null,
+      revision:
+        document.querySelector<HTMLMetaElement>(
+          'meta[name="polradar-copy-revision"]',
+        )?.content ??
+        root.dataset.revision ??
+        null,
     });
     const chosen = choice.value;
     const name = title.value;

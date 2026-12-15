@@ -6,6 +6,9 @@ interface Props {
   language?: 'fr' | 'en';
 }
 const { title, path, language = 'fr' } = Astro.props;
+// Le postbuild actualise déjà l’édition de ces fiches, y compris après reprise du cache.
+const stampedMeasure =
+  import.meta.env.PROD && /^\/mesures\/(?!page\/)[a-z0-9-]+\/$/.test(path);
 const t = (fr: string, en: string) => (language === 'en' ? en : fr);
 ---
 
@@ -14,7 +17,7 @@ const t = (fr: string, en: string) => (language === 'en' ? en : fr);
   id="investigation-action"
   data-title={title}
   data-path={path}
-  data-revision={sourceCommit}
+  data-revision={stampedMeasure ? undefined : sourceCommit}
   hidden
 >
   <button class="button small" type="button" id="investigation-open">

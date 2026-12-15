@@ -15,6 +15,10 @@ test('un dossier d’enquête garde des versions, des notes locales et un export
   const requests: string[] = [];
   page.on('request', (request) => requests.push(request.url()));
   await page.goto('/mesures/melenchon-education-2/#version-3');
+  const edition = await page
+    .locator('meta[name="polradar-copy-revision"]')
+    .getAttribute('content');
+  expect(edition).toMatch(/^[a-f0-9]{40}$/);
   await page.getByRole('button', { name: 'Ajouter à un dossier' }).click();
   await expect(page.getByRole('dialog')).toBeVisible();
   await page.getByLabel('Nom du nouveau dossier').fill('École et retraites');
@@ -41,7 +45,9 @@ test('un dossier d’enquête garde des versions, des notes locales et un export
   const json = page.waitForEvent('download');
   await page.getByRole('button', { name: 'JSON', exact: true }).click();
   const exported = await downloaded(await json);
-  expect(JSON.parse(exported.toString('utf8')).dossiers[0].notes).toBe('');
+  const dossier = JSON.parse(exported.toString('utf8')).dossiers[0];
+  expect(dossier.notes).toBe('');
+  expect(dossier.items[0].revision).toBe(edition);
   await page.getByLabel('Inclure les notes personnelles').check();
   const html = page.waitForEvent('download');
   await page.getByRole('button', { name: 'HTML', exact: true }).click();
