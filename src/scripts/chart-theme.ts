@@ -6,6 +6,7 @@ const ink = new Map(
   ),
 );
 const dataPrefix = 'data:image/svg+xml;base64,';
+const themeKey = 'polradar.chart-theme.v1';
 
 export function parseChart(source: string, carbon: boolean) {
   const xml = new DOMParser().parseFromString(source, 'image/svg+xml');
@@ -140,19 +141,44 @@ export function bindChartTheme(name: string, render: (dark: boolean) => void) {
         String((button.dataset.ink === 'carbon') === dark),
       );
   }
-  // Follow the site until the reader explicitly selects an export palette.
-  const follow = () => apply(root.dataset.appearance === 'dark');
-  const observer = new MutationObserver(follow);
+  // Only an explicit choice pins the export palette, even when it matches the site.
+  let preference: 'light' | 'carbon' | undefined;
+  function update() {
+    apply(
+      preference ? preference === 'carbon' : root.dataset.appearance === 'dark',
+    );
+  }
+  function restore() {
+    try {
+      const saved = localStorage.getItem(themeKey);
+      preference = saved === 'light' || saved === 'carbon' ? saved : undefined;
+    } catch {
+      // Keep the current selection when storage is unavailable.
+    }
+    update();
+  }
+  const observer = new MutationObserver(update);
   observer.observe(root, {
     attributes: true,
     attributeFilter: ['data-appearance'],
   });
+  window.addEventListener('storage', (event) => {
+    if (event.key === themeKey || event.key === null) restore();
+  });
+  window.addEventListener('pageshow', (event) => {
+    if (event.persisted) restore();
+  });
   for (const button of buttons)
     button.addEventListener('click', () => {
-      observer.disconnect();
-      apply(button.dataset.ink === 'carbon');
+      preference = button.dataset.ink === 'carbon' ? 'carbon' : 'light';
+      update();
+      try {
+        localStorage.setItem(themeKey, preference);
+      } catch {
+        // Downloads and embeds still work on this page.
+      }
     });
-  follow();
+  restore();
   for (const picker of pickers) picker.hidden = false;
 }
 

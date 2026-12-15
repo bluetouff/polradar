@@ -28,6 +28,113 @@ async function palette(image: Locator) {
 
 const carbon = { dark: true, signal: true, silver: true };
 
+test('le thème des graphiques reste indépendant entre les pages, les langues et les visites', async ({
+  page,
+  browser,
+  context,
+  baseURL,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/territoires/');
+  const dark = page.locator('[data-ink=carbon]');
+  await expect(dark).toHaveAttribute('aria-pressed', 'true');
+  // Choosing the currently displayed palette is still an explicit choice.
+  await dark.press('Space');
+  await expect(dark).toBeFocused();
+  await page.locator('.appearance-toggle').press('Enter');
+  await page.goto('/en/studio/chart/fiscalite-csg/');
+  await expect(page.locator('html')).toHaveAttribute(
+    'data-appearance',
+    'light',
+  );
+  await expect(dark).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('#code-actualisee')).toHaveValue(/\/carbone\//);
+  await expect(
+    page.locator('[data-chart-asset][download]').first(),
+  ).toHaveAttribute('href', /^\/carbone\//);
+  await page.locator('[data-ink=light]').press('Enter');
+  await page.locator('.appearance-toggle').press('Enter');
+  const next = await browser.newContext({
+    baseURL,
+    storageState: await context.storageState(),
+    colorScheme: 'light',
+  });
+  try {
+    const visit = await next.newPage();
+    await visit.goto('/studio/#fiscalite-csg');
+    await expect(visit.locator('html')).toHaveAttribute(
+      'data-appearance',
+      'dark',
+    );
+    await expect(visit.locator('[data-ink=light]')).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+    await expect(visit.locator('#studio-code')).toHaveValue(/<figure>/);
+    await expect
+      .poll(() => palette(visit.locator('#studio-img')))
+      .toMatchObject({ dark: false });
+  } finally {
+    await next.close();
+  }
+});
+
+test('les onglets et le retour arrière relisent le choix et ignorent les valeurs inconnues', async ({
+  page,
+  context,
+}) => {
+  const key = 'polradar.chart-theme.v1';
+  await page.goto('/territoires/');
+  const link = page.locator('[data-download]');
+  const peer = await context.newPage();
+  await peer.goto('/en/studio/chart/fiscalite-csg/');
+  await peer.locator('[data-ink=light]').press('Enter');
+  await expect(link).toHaveAttribute('download', 'polradar-sru-75056.svg');
+  await peer.evaluate((k) => localStorage.removeItem(k), key);
+  await expect(link).toHaveAttribute(
+    'download',
+    'polradar-sru-75056-carbone.svg',
+  );
+  await peer.close();
+  await page.locator('[data-ink=light]').press('Enter');
+  await page.evaluate((k) => {
+    localStorage.setItem(k, 'unknown');
+    window.dispatchEvent(
+      new PageTransitionEvent('pageshow', { persisted: true }),
+    );
+  }, key);
+  await expect(link).toHaveAttribute(
+    'download',
+    'polradar-sru-75056-carbone.svg',
+  );
+  await page.locator('.appearance-toggle').press('Enter');
+  await expect(link).toHaveAttribute('download', 'polradar-sru-75056.svg');
+});
+
+test('le choix reste utilisable sur la page si le stockage est bloqué', async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(window, 'localStorage', {
+      get() {
+        throw new DOMException('Stockage bloqué', 'SecurityError');
+      },
+    });
+  });
+  await page.goto('/territoires/');
+  await page.locator('[data-ink=light]').press('Enter');
+  await page.locator('.appearance-toggle').press('Enter');
+  await page.locator('.appearance-toggle').press('Enter');
+  await expect(page.locator('[data-download]')).toHaveAttribute(
+    'download',
+    'polradar-sru-75056.svg',
+  );
+  await expect(page.locator('[data-ink=light]')).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  );
+});
+
 test('le Studio, le zoom et les exports partagent le thème choisi, indépendamment du site', async ({
   page,
 }) => {
