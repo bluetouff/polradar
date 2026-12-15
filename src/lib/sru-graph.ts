@@ -4,9 +4,9 @@ import {
   type TerritoryLanguage,
   sruSource,
   sruPage,
-  sruRateLabel,
   sruRateValue,
 } from './dossiers-territoriaux';
+import { sruReading } from './sru-result';
 import { communeCode } from './communes.mjs';
 
 export function sruPicture(
@@ -17,82 +17,81 @@ export function sruPicture(
 ) {
   if (!communeCode.test(code)) throw Error('Code communal invalide');
   const t = (fr: string, en: string) => (language === 'en' ? en : fr);
-  const value = sruRateValue(row.rate);
-  const printed = sruRateLabel(row.rate, language);
-  const target = row.target + t(' %', '%');
+  const reading = sruReading(row, language);
   const title = t('Logement social · ', 'Social housing · ') + name;
-  const alt =
-    title +
-    ' (' +
-    code +
-    t(
-      '). Inventaire au 1er janvier 2025 : ',
-      '). Inventory as at 1 January 2025: ',
-    ) +
-    printed +
-    t('. Objectif indiqué : ', '. Recorded target: ') +
-    target +
-    '.';
-  const end = value === null ? 100 : Math.max(100, Math.ceil(value / 25) * 25);
-  const scale = (v: number) => 32 + (v / end) * 528;
-  const marker = scale(row.target);
-  const nameSize = Math.min(28, Math.floor(885 / Math.max(1, name.length)));
   const stock =
     row.inventory === null
-      ? t(
-          'Nombre de logements non renseigné',
-          'Number of social dwellings not reported',
-        )
+      ? t('Inventaire non chiffré', 'Stock not reported')
       : row.inventory.toLocaleString(t('fr-FR', 'en-GB')) +
-        t(
-          ' logements sociaux inventoriés',
-          ' social dwellings in the inventory',
-        );
-  const chart =
-    value === null
-      ? ''
-      : '<rect x="32" y="169" height="12" rx="5" width="' +
-        (scale(value) - 32).toFixed(2) +
-        '" fill="#2d838e"/>';
-  const svg =
-    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 320" width="600" height="320" role="img" aria-labelledby="t d"><title id="t">' +
-    escapeHtml(title) +
-    '</title><desc id="d">' +
-    escapeHtml(alt) +
-    '</desc><rect width="600" height="320" rx="14" fill="#eaf3f3"/><g font-family="system-ui,sans-serif" fill="#173847"><text x="32" y="36" fill="#3b6069" font-size="15">' +
-    t('LOGEMENT SOCIAL · INSEE ', 'SOCIAL HOUSING · INSEE ') +
-    code +
-    '</text><text x="32" y="75" font-size="' +
-    nameSize +
-    '" font-weight="650">' +
-    escapeHtml(name) +
-    '</text><text x="32" y="116" font-size="25" font-weight="600">' +
-    escapeHtml(printed) +
-    '</text><text x="32" y="141" fill="#415d68" font-size="15">' +
-    t(
-      'des résidences principales · inventaire 2025',
-      'of main residences · 2025 inventory',
-    ) +
-    '</text><rect x="32" y="169" height="12" width="528" rx="5" fill="#cbdddf"/>' +
-    chart +
-    '<path d="M' +
-    marker +
-    ' 158v34" stroke="#754321" stroke-width="3"/><text x="' +
-    marker +
-    '" y="215" text-anchor="middle" font-size="15">' +
-    t('Objectif ', 'Target ') +
-    escapeHtml(target) +
-    '</text><text x="560" y="206" text-anchor="end" font-size="13">' +
-    end +
-    t(' %', '%') +
-    '</text><text x="32" y="257" font-size="18">' +
-    escapeHtml(stock) +
-    '</text><text x="32" y="290" font-size="15">' +
-    t(
-      'Ministère du Logement · inventaire SRU · Polradar',
-      'Ministry of Housing · SRU inventory · Polradar',
-    ) +
-    '</text></g></svg>';
+        t(' logements sociaux', ' social dwellings');
+  const targetLabel =
+    row.inScope && !reading.exempt
+      ? t('Objectif', 'Target')
+      : t('Seuil indiqué', 'Listed threshold');
+  const value = sruRateValue(row.rate);
+  const gap = value === null ? 0 : Math.round((value - row.target) * 100) / 100;
+  const diff = Math.abs(gap).toLocaleString(t('fr-FR', 'en-GB'), {
+    maximumFractionDigits: 2,
+  });
+  const comparison =
+    value !== null && value > 100
+      ? t('Taux atypique publié', 'Unusual reported rate')
+      : reading.exempt
+        ? t('Exemption 2026 à 2028', 'Exempt in 2026–2028')
+        : reading.scale && gap !== 0
+          ? (gap > 0 ? '+' : '−') + diff + (Math.abs(gap) >= 2 ? ' pts' : ' pt')
+          : reading.status;
+  const alt = [
+    title + ' (' + code + ')',
+    t('Inventaire au 1er janvier 2025', 'Inventory on 1 January 2025'),
+    reading.rate,
+    stock,
+    reading.targetLabel + ' ' + reading.target,
+    comparison,
+  ].join(' · ');
+  const nameSize = Math.min(32, Math.floor(535 / Math.max(1, name.length)));
+  const scale = reading.scale;
+  const axis = scale
+    ? `
+    <rect x="26" y="207" width="548" height="13" rx="3" fill="#46606b"/>
+    <rect x="26" y="207" width="${(5.48 * scale.width).toFixed(2)}" height="13" rx="3" fill="#79decd"/>
+    <path d="M${26 + 5.48 * scale.marker} 199v29" stroke="#ffb787" stroke-width="4"/>
+    <text x="26" y="246" font-size="16">0${t(' %', '%')}</text>
+    <text x="574" y="246" text-anchor="end" font-size="16">${scale.end}</text>
+  `
+    : '';
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 320" width="600" height="320" role="img" aria-labelledby="t d">
+    <title id="t">${escapeHtml(title)}</title>
+    <desc id="d">${escapeHtml(alt)}</desc>
+    <defs>
+      <pattern id="windows" width="15" height="17" patternUnits="userSpaceOnUse">
+        <path d="M4 3h7v10H4Z" fill="#0f303c"/>
+      </pattern>
+    </defs>
+    <rect width="600" height="320" fill="#102c39"/>
+    <g aria-hidden="true">
+      <circle cx="488" cy="79" r="52" fill="#ffb787"/>
+      <path d="M422 155V68l35-17v104M503 155V41l23-12v126" fill="#2b6970"/>
+      <path d="M457 51h44v104h-44ZM526 29h45v126h-45Z" fill="#77cabe"/>
+      <path d="M461 65h36v83h-36ZM530 43h37v105h-37Z" fill="url(#windows)"/>
+      <path d="M395 155V99l29-21v77M473 155v-40l21-20v60" fill="#397f82"/>
+      <path d="M424 78h39v77h-39ZM494 95h49v60h-49Z" fill="#fff5e3"/>
+      <path d="M427 84h33v68h-33ZM496 101h44v51h-44Z" fill="url(#windows)"/>
+      <path d="M371 155h208" stroke="#80cfc4" stroke-width="2"/>
+    </g>
+    <g font-family="system-ui,sans-serif" fill="#fffaf0">
+      <text x="26" y="33" font-size="16" fill="#8de0d4">${t('LOGEMENT SOCIAL', 'SOCIAL HOUSING')} · INSEE ${code}</text>
+      <text x="26" y="74" font-size="${nameSize}" font-weight="650">${escapeHtml(name)}</text>
+      <text x="24" y="130" font-size="${reading.exact ? 53 : 26}" font-weight="700" fill="#8de0d4">${escapeHtml(reading.rate)}</text>
+      <text x="26" y="156" font-size="17">${t('Résidences principales · inventaire 2025', 'Main residences · 2025 inventory')}</text>
+      <text x="26" y="191" font-size="19" font-weight="600" fill="#ffbd93">${targetLabel} ${escapeHtml(reading.target)}</text>
+      ${axis}
+      <text x="${scale ? 574 : 26}" text-anchor="${scale ? 'end' : 'start'}" y="${scale ? 191 : 229}" font-size="18">${escapeHtml(comparison)}</text>
+      <text x="26" y="274" font-size="20" font-weight="600">${escapeHtml(stock)}</text>
+      <text x="26" y="301" font-size="16" fill="#c0d8dd">${t('Ministère du Logement · inventaire SRU', 'Ministry of Housing · SRU inventory')}</text>
+      <text x="574" y="301" text-anchor="end" font-size="21" font-weight="700">polradar<tspan fill="#ff956b">.</tspan></text>
+    </g>
+  </svg>`;
   return { svg, alt };
 }
 export function sruImageUrl(svg: string) {

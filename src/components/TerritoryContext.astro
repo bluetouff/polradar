@@ -1,4 +1,5 @@
 ---
+import Icon from './Icon.astro';
 import areas from '../data/territoires/departements.json';
 import apl from '../data/territoires/apl.json';
 import elections from '../data/communes-2022.json';
@@ -31,21 +32,105 @@ const fields = localContext(
   data-areas={JSON.stringify(compact)}
   aria-label={t('Indicateurs de la commune', 'Municipal indicators')}
 >
-  <h4>
-    {t('Soins, population et participation', 'Care, population and turnout')}
-  </h4>
-  <dl>
-    {fields.map((f) => (
-      <div data-context-field={f.key}>
-        <dt>
-          <span>{f.label}</span>
-          <small>{f.unit}</small>
-        </dt>
-        <dd>{f.value}</dd>
-      </div>
-    ))}
+  <p data-context-error hidden role="status">
+    {t(
+      'Certains fichiers n’ont pas pu être chargés. Relancez la recherche pour compléter cette fiche.',
+      'Some files could not be loaded. Search again to complete the local figures.',
+    )}
+  </p>
+  <dl class="local-metrics">
+    {fields
+      .filter((f) => f.unit)
+      .map((f) => (
+        <div data-context-field={f.key}>
+          <dt>
+            <span>{f.label}</span>
+            <small>{f.unit}</small>
+            {f.key === 'population' ? (
+              <svg
+                aria-hidden="true"
+                class="people"
+                viewBox="0 0 64 64"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.5"
+                stroke-linecap="round"
+              >
+                <circle cx="13" cy="24" r="6" />
+                <circle cx="51" cy="24" r="6" />
+                <path d="M3 47v-4a10 10 0 0 1 15-9m28 0a10 10 0 0 1 15 9v4" />
+                <circle cx="32" cy="18" r="9" fill="currentColor" />
+                <path d="M17 53v-7a15 15 0 0 1 30 0v7Z" fill="currentColor" />
+              </svg>
+            ) : (
+              <span
+                class="dial"
+                data-ratio
+                hidden={f.ratio === null}
+                aria-hidden="true"
+              >
+                <svg viewBox="0 0 64 64" fill="none">
+                  <circle
+                    cx="32"
+                    cy="32"
+                    r="28"
+                    pathLength="100"
+                    stroke="currentColor"
+                    stroke-width="7"
+                    stroke-dasharray={f.ratio + ' 100'}
+                    transform="rotate(-90 32 32)"
+                  />
+                </svg>
+                <Icon name={f.key === 'vacancy' ? 'logement' : 'vote'} />
+              </span>
+            )}
+          </dt>
+          <dd>{f.value}</dd>
+        </div>
+      ))}
   </dl>
-  <h4>{t('Comprendre le sujet', 'Related evidence')}</h4>
+  <div class="gp">
+    <div>
+      <h3>
+        <Icon name="sante" />
+        {t('Accès aux généralistes', 'Access to GPs')}
+      </h3>
+      <p>
+        {t(
+          'Consultations accessibles par an et par habitant standardisé en 2024. La moyenne départementale tient compte de la population de chaque commune.',
+          'Consultations available per standardised resident per year in 2024. The department average is weighted by population.',
+        )}
+      </p>
+    </div>
+    <dl>
+      {fields
+        .filter((f) => !f.unit)
+        .map((f) => (
+          <div data-context-field={f.key}>
+            <dt>
+              <span>{f.label}</span>
+              <span
+                class="bar"
+                data-ratio
+                hidden={f.ratio === null}
+                aria-hidden="true"
+              >
+                <svg viewBox="0 0 100 8" preserveAspectRatio="none">
+                  <rect width={f.ratio ?? 0} height="8" fill="currentColor" />
+                </svg>
+              </span>
+            </dt>
+            <dd>{f.value}</dd>
+          </div>
+        ))}
+    </dl>
+  </div>
+  <h3>
+    <Icon name="logement" />
+    {t('Logement social', 'Social housing')}
+  </h3>
+  <slot />
+  <h3>{t('Comprendre le sujet', 'Related evidence')}</h3>
   <p>
     {t(
       'Les propositions portent sur des règles nationales. Les chiffres communaux décrivent le territoire et leur année de mesure.',
@@ -126,41 +211,181 @@ const fields = localContext(
 </section>
 <style>
   .territory-context {
-    grid-column: 1 / -1;
+    --teal: var(--carbon-bright, #14665e);
+    --soft: color-mix(in srgb, var(--teal) 7%, var(--sheet));
+    --track: color-mix(in srgb, var(--teal) 15%, var(--sheet));
   }
-  .territory-context h4 {
-    font-size: 1.15rem;
-    margin: 0.6rem 0;
+  .territory-context h3 {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-size: 1.28rem;
+    margin: 1.6rem 0 0.85rem;
   }
-  .territory-context dl {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
-    gap: 0.65rem;
-  }
-  .territory-context dl > div {
-    border: 1px solid var(--carbon-rule, #aac1c4);
-    border-radius: 0.55rem;
-    background: linear-gradient(
-      145deg,
-      var(--carbon-surface, #fafdfd),
-      var(--carbon-raised, #e4efef)
-    );
-    padding: 0.85rem;
-    color: var(--carbon-bright, #143b46);
-  }
-  .territory-context dt,
-  .territory-context small {
-    font-size: 0.82rem;
-  }
-  .territory-context dt small {
-    display: block;
-    font-weight: 400;
+  .territory-context h3 :global(.icon) {
+    color: var(--teal);
+    flex: none;
   }
   .territory-context dd {
-    margin: 0.25rem 0;
-    font-size: 1.42rem;
+    margin: 0;
     font-variant-numeric: tabular-nums;
+    font-weight: 650;
+    line-height: 1.15;
+  }
+  .local-metrics {
+    display: grid;
+    border-block: 1px solid var(--line);
+    margin-block: 1rem !important;
+  }
+  .local-metrics > div {
+    position: relative;
+    padding: 1rem 4.65rem 1rem 0;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    gap: 0.22rem;
+  }
+  .local-metrics dt {
+    display: contents;
+  }
+  .local-metrics dt > span:first-child {
     font-weight: 600;
+    line-height: 1.25;
+  }
+  .local-metrics small {
+    grid-row: 3;
+    color: var(--muted);
+    line-height: 1.35;
+    font-size: 0.84rem;
+  }
+  .local-metrics dd {
+    font-size: clamp(1.7rem, 3cqi, 2.4rem);
+    letter-spacing: -0.035em;
+    align-self: center;
+  }
+  .local-metrics [data-missing] {
+    padding-inline-end: 0;
+  }
+  .local-metrics [data-missing] .people {
+    display: none;
+  }
+  .local-metrics [data-missing] dd {
+    font-size: 1.05rem;
+    color: var(--muted);
+  }
+  .dial,
+  .people {
+    position: absolute;
+    inset-inline-end: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 3.85rem;
+    color: var(--teal);
+  }
+  .dial {
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: radial-gradient(
+      closest-side,
+      transparent 76%,
+      var(--track) 77% 97%,
+      transparent 98%
+    );
+  }
+  .dial svg,
+  .dial :global(.icon) {
+    grid-area: 1/1;
+  }
+  .dial svg {
+    width: 100%;
+    display: block;
+  }
+  .dial :global(.icon) {
+    width: 1.48rem;
+    height: 1.48rem;
+  }
+  [data-context-field='vacancy'] .dial {
+    color: light-dark(#a54b29, #ffb891);
+  }
+  .gp {
+    display: grid;
+    gap: 1rem 2rem;
+    background: var(--soft);
+    border-radius: 0.6rem;
+    padding: clamp(0.85rem, 2cqi, 1.45rem);
+    align-items: center;
+  }
+  .gp h3 {
+    margin: 0;
+  }
+  .gp p {
+    color: var(--muted);
+    font-size: 0.92rem;
+    line-height: 1.45;
+    margin: 0.45rem 0 0;
+  }
+  .gp dl {
+    display: grid;
+    gap: 0.85rem;
+  }
+  .gp dl > div {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: baseline;
+    gap: 0.25rem 0.55rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+  }
+  .gp dt {
+    display: contents;
+  }
+  .gp dd {
+    font-size: 1.25rem;
+  }
+  .gp dl > [data-missing] {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+  .gp [data-missing] dd {
+    font-size: 0.95rem;
+  }
+  .bar {
+    grid-area: 2/1/3/-1;
+    background: var(--track);
+    color: var(--teal);
+    overflow: hidden;
+    border-radius: 0.2rem;
+  }
+  [data-context-field='department'] .bar {
+    color: var(--muted);
+  }
+  .bar svg {
+    display: block;
+    width: 100%;
+    height: 0.65rem;
+  }
+  @container sru-lookup (min-width: 46rem) {
+    .local-metrics {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      padding-block: 1rem;
+    }
+    .local-metrics > div {
+      padding-block: 0.15rem;
+    }
+    .local-metrics > div + div {
+      border-inline-start: 1px solid var(--line);
+      margin-inline-start: 1.5cqi;
+      padding-inline-start: 1.5cqi;
+    }
+    .gp {
+      grid-template-columns: 2fr 3fr;
+    }
+  }
+  @container sru-lookup (max-width:45.999rem) {
+    .local-metrics > div + div {
+      border-top: 1px solid var(--line);
+    }
   }
   .territory-context nav {
     display: flex;

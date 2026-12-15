@@ -3,6 +3,7 @@ import {
   communeCode,
   integerLabel,
   percentLabel,
+  percentWidth,
   vacancyLabel,
   readCommune,
 } from './communes.mjs';
@@ -28,60 +29,54 @@ export function localContext(
   const t = (fr: string, en: string) => (language === 'en' ? en : fr);
   const unavailable = t('Non disponible', 'Unavailable');
   const number = (value: number) => aplNumber(value, 2, language);
+  const end = Math.ceil(Math.max(5, health ?? 0, department?.value ?? 0));
   return [
     {
-      key: 'access',
-      label: t(
-        'Généralistes · commune, 2024',
-        'GP access · municipality, 2024',
-      ),
-      value: health === null ? unavailable : number(health),
-      unit: t(
-        'consultations accessibles par an et par habitant standardisé',
-        'accessible consultations per standardised resident per year',
-      ),
-    },
-    {
-      key: 'department',
-      label: department
-        ? t('Généralistes · ', 'GP access · ') + department.name + ', 2024'
-        : t('Généralistes · département, 2024', 'GP access · department, 2024'),
-      value: department?.value == null ? unavailable : number(department.value),
-      unit: t(
-        'même unité, moyenne pondérée du département',
-        'same unit, weighted departmental average',
-      ),
-    },
-    {
       key: 'population',
-      label: t('Population · recensement 2023', 'Population · 2023 census'),
+      label: t('Population', 'Population'),
       value: sameArea ? integerLabel(sameArea[0], language) : unavailable,
-      unit: t('habitants', 'residents'),
+      unit: t('habitants en 2023', 'residents in 2023'),
+      ratio: null,
     },
     {
       key: 'vacancy',
-      label: t(
-        'Logements vacants · recensement 2023',
-        'Vacant dwellings · 2023 census',
-      ),
+      label: t('Logements vacants', 'Vacant dwellings'),
       value: sameArea
         ? vacancyLabel(sameArea[2], sameArea[1], language)
         : unavailable,
-      unit: t('part du parc de logements', 'share of all dwellings'),
+      unit: t('du parc en 2023', 'of all dwellings in 2023'),
+      ratio:
+        sameArea && sameArea[1] > 0
+          ? percentWidth(sameArea[2], sameArea[1])
+          : null,
     },
     {
       key: 'participation',
-      label: t(
-        'Présidentielle · 24 avril 2022',
-        'Presidential election · 24 April 2022',
-      ),
+      label: t('Participation à la présidentielle', 'Presidential turnout'),
       value: second
         ? percentLabel(second[1], second[0], language)
         : unavailable,
       unit: t(
-        'part des inscrits ayant voté au second tour',
-        'share of registered voters who voted in the run-off',
+        'des inscrits au 2ᵉ tour · 24 avril 2022',
+        'of registered voters · run-off, 24 April 2022',
       ),
+      ratio:
+        second && second[0] > 0 ? percentWidth(second[1], second[0]) : null,
+    },
+    {
+      key: 'access',
+      label: t('Commune', 'Municipality'),
+      value: health === null ? unavailable : number(health),
+      ratio: health === null ? null : percentWidth(health, end),
+    },
+    {
+      key: 'department',
+      label:
+        t('Département', 'Department') +
+        (department ? ' · ' + department.name : ''),
+      value: department?.value == null ? unavailable : number(department.value),
+      ratio:
+        department?.value == null ? null : percentWidth(department.value, end),
     },
   ];
 }

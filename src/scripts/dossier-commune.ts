@@ -266,11 +266,13 @@ function start(root: HTMLElement) {
     share.addEventListener('click', async () => {
       const code = selectedCode;
       const url = new URL(
-        language === 'en'
-          ? '/en' + (aplCard ? aplPage : sruPage)
-          : aplCard
-            ? aplPage
-            : sruPage,
+        contextArea
+          ? location.pathname
+          : language === 'en'
+            ? '/en' + (aplCard ? aplPage : sruPage)
+            : aplCard
+              ? aplPage
+              : sruPage,
         location.origin,
       );
       url.hash = communeLink(code);

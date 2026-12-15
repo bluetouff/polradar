@@ -31,6 +31,8 @@ const {
 const t = (fr: string, en: string) => (language === 'en' ? en : fr);
 const housing = mode === 'sru';
 const dossier = !housing || sruSummary;
+const Place = crosswalk ? 'h2' : 'h3';
+const Context = crosswalk ? TerritoryContext : 'div';
 const ExportPanel = sruSummary ? 'details' : 'div';
 const ChartPanel = sruSummary ? 'div' : 'figure';
 const ExportCaption = sruSummary ? 'p' : 'figcaption';
@@ -51,6 +53,49 @@ const sampleUrl = sruImageUrl(sample.svg);
   data-sru-summary={sruSummary ? '' : undefined}
   aria-label={t('Données communales', 'Municipal data')}
 >
+  {crosswalk && (
+    <details class="local-coverage">
+      <summary>
+        {t(
+          'Quelles communes sont couvertes ?',
+          'Which municipalities are covered?',
+        )}
+      </summary>
+      <p>
+        {t(
+          'Les 34 875 communes de métropole et des départements d’outre-mer figurent dans l’annuaire au 1ᵉʳ janvier 2026. Les arrondissements de Paris, Lyon et Marseille sont accessibles séparément.',
+          'The directory includes all 34,875 municipalities in mainland France and the overseas departments as of 1 January 2026. Districts of Paris, Lyon and Marseille are listed separately.',
+        )}
+      </p>
+      <ul>
+        <li>
+          {t(
+            'Accès aux généralistes en 2024 pour 34 848 communes.',
+            'GP access in 2024 for 34,848 municipalities.',
+          )}
+        </li>
+        <li>
+          {t(
+            'Population et logements vacants en 2023, participation en 2022 pour 34 772 communes à périmètre comparable.',
+            'Population and vacant dwellings in 2023 and turnout in 2022 for 34,772 municipalities with matching boundaries.',
+          )}
+        </li>
+        <li>
+          {t(
+            'Le fichier du logement social recense 2 206 communes, dont 2 105 avec un taux précis au 1ᵉʳ janvier 2025.',
+            'The social housing file lists 2,206 municipalities, including 2,105 with an exact share on 1 January 2025.',
+          )}
+        </li>
+      </ul>
+      <a href="https://www.insee.fr/fr/information/8740222" rel="noreferrer">
+        {t('Code officiel géographique de l’Insee', 'Insee geographic codes')}
+      </a>{' '}
+      ·{' '}
+      <a href="/api/territoires.json">
+        {t('Données locales (JSON)', 'Local data (JSON)')}
+      </a>
+    </details>
+  )}
   <form role="search" hidden data-form>
     <label for="territory-query">
       {t('Nom de commune ou code Insee', 'Municipality name or Insee code')}
@@ -65,6 +110,7 @@ const sampleUrl = sruImageUrl(sample.svg);
         aria-controls="territory-matches"
       />
       <button class="button" type="submit">
+        {crosswalk && <Icon name="search" />}
         {t('Rechercher', 'Search')}
       </button>
     </div>
@@ -75,124 +121,124 @@ const sampleUrl = sruImageUrl(sample.svg);
     ></ul>
   </form>
   <p class="terrain-note" role="status" data-feedback></p>
-  <div class:list={['terrain-result', housing && !sruSummary && 'has-figure']}>
-    <div>
-      <div class:list={{ 'territory-result-heading': dossier }}>
-        <h3
-          id={dossier ? 'commune-result-name' : undefined}
-          tabindex={dossier ? -1 : undefined}
-          data-place
-        >
-          Paris <small>75056</small>
-        </h3>
-        {dossier && (
-          <button
-            class="territory-share"
-            type="button"
-            hidden
-            data-share-commune
-          >
-            <Icon name="share" /> {t('Copier le lien', 'Copy link')}
-          </button>
-        )}
-      </div>
-      {dossier && (
-        <>
-          <p
-            class="terrain-note territory-share-status"
-            role="status"
-            data-share-status
-          ></p>
-          <div class="territory-share-field" hidden data-share-fallback>
-            <label for="territory-share-url">
-              {t('Lien de la commune', 'Link to this municipality')}
-            </label>
-            <input id="territory-share-url" type="url" readonly />
-          </div>
-        </>
+  <div class="terrain-result">
+    <div class="territory-result-heading">
+      <Place id="commune-result-name" tabindex="-1" data-place>
+        Paris <small>75056</small>
+      </Place>
+      {(dossier || crosswalk) && (
+        <button class="territory-share" type="button" hidden data-share-commune>
+          <Icon name="share" /> {t('Copier le lien', 'Copy link')}
+        </button>
       )}
-      <div
-        role={dossier ? 'status' : undefined}
-        aria-atomic={dossier ? 'true' : undefined}
-        aria-labelledby={dossier ? 'commune-result-name' : undefined}
-      >
-        {sruSummary && <SruResult {language} row={initial} />}
-        {housing ? (
-          <dl class="terrain-details" data-facts>
-            {sruFacts(initial, !sruSummary, language).map(([name, val]) => (
-              <div>
-                <dt>{name}</dt>
-                <dd>{val}</dd>
-              </div>
-            ))}
-          </dl>
-        ) : (
-          <>
-            <AplResult {language} value={initialApl} />
-            <p
-              class="terrain-note"
-              data-apl-territory
-              hidden={initialApl === undefined}
-            >
-              {aplTerritoryLabel('75056', language)}
-            </p>
-            <p
-              class="terrain-map-value terrain-map-outside"
-              data-apl-unavailable
-              hidden={initialApl !== undefined}
-            >
-              {t(
-                'Aucune observation DREES pour ce code.',
-                'DREES has no observation for this code.',
-              )}
-            </p>
-          </>
+    </div>
+    {(dossier || crosswalk) && (
+      <>
+        <p
+          class="terrain-note territory-share-status"
+          role="status"
+          data-share-status
+        ></p>
+        <div class="territory-share-field" hidden data-share-fallback>
+          <label for="territory-share-url">
+            {t('Lien de la commune', 'Link to this municipality')}
+          </label>
+          <input id="territory-share-url" type="url" readonly />
+        </div>
+      </>
+    )}
+    <Context {...(crosswalk ? { language } : {})}>
+      <div class:list={{ 'has-figure': housing && !sruSummary }}>
+        <div
+          role={dossier ? 'status' : undefined}
+          aria-atomic={dossier ? 'true' : undefined}
+          aria-labelledby={dossier ? 'commune-result-name' : undefined}
+        >
+          {sruSummary && <SruResult {language} row={initial} />}
+          {housing ? (
+            <dl class="terrain-details" data-facts>
+              {sruFacts(initial, !sruSummary, language).map(([name, val]) => (
+                <div>
+                  <dt>{name}</dt>
+                  <dd>{val}</dd>
+                </div>
+              ))}
+            </dl>
+          ) : (
+            <>
+              <AplResult {language} value={initialApl} />
+              <p
+                class="terrain-note"
+                data-apl-territory
+                hidden={initialApl === undefined}
+              >
+                {aplTerritoryLabel('75056', language)}
+              </p>
+              <p
+                class="terrain-map-value terrain-map-outside"
+                data-apl-unavailable
+                hidden={initialApl !== undefined}
+              >
+                {t(
+                  'Aucune observation DREES pour ce code.',
+                  'DREES has no observation for this code.',
+                )}
+              </p>
+            </>
+          )}
+        </div>
+        {housing && (
+          <ExportPanel data-local-figure>
+            {sruSummary && (
+              <summary>
+                {t('Exporter le graphique', 'Export the chart')}
+              </summary>
+            )}
+            <ChartPanel>
+              <img
+                data-chart
+                width="600"
+                height="320"
+                alt={sample.alt}
+                src={sampleUrl}
+              />
+              <ExportCaption>
+                <a
+                  href={sampleUrl}
+                  data-download
+                  download="polradar-sru-75056.svg"
+                >
+                  {t('Télécharger le SVG', 'Download the SVG')}
+                </a>
+              </ExportCaption>
+            </ChartPanel>
+            <details>
+              <summary>
+                {t('Intégrer ce graphique', 'Embed this chart')}
+              </summary>
+              <p class="terrain-note">
+                {t(
+                  'L’image figée est incluse dans ce code. Son affichage ne déclenche aucune requête vers Polradar.',
+                  'The code contains a static copy of the image, so it displays without loading anything from Polradar.',
+                )}
+              </p>
+              <label for="territory-embed">
+                {t('HTML à copier', 'HTML to copy')}
+              </label>
+              <textarea
+                id="territory-embed"
+                readonly
+                rows="3"
+                spellcheck="false"
+              >{sruEmbedCode('Paris','75056',initial,language)}</textarea>
+              <button class="button small" data-copy type="button" hidden>
+                {t('Copier le code', 'Copy code')}
+              </button>
+            </details>
+          </ExportPanel>
         )}
       </div>
-    </div>
-    {housing && (
-      <ExportPanel data-local-figure>
-        {sruSummary && (
-          <summary>{t('Exporter le graphique', 'Export the chart')}</summary>
-        )}
-        <ChartPanel>
-          <img
-            data-chart
-            width="600"
-            height="320"
-            alt={sample.alt}
-            src={sampleUrl}
-          />
-          <ExportCaption>
-            <a href={sampleUrl} data-download download="polradar-sru-75056.svg">
-              {t('Télécharger le SVG', 'Download the SVG')}
-            </a>
-          </ExportCaption>
-        </ChartPanel>
-        <details>
-          <summary>{t('Intégrer ce graphique', 'Embed this chart')}</summary>
-          <p class="terrain-note">
-            {t(
-              'L’image figée est incluse dans ce code. Son affichage ne déclenche aucune requête vers Polradar.',
-              'The code contains a static copy of the image, so it displays without loading anything from Polradar.',
-            )}
-          </p>
-          <label for="territory-embed">
-            {t('HTML à copier', 'HTML to copy')}
-          </label>
-          <textarea
-            id="territory-embed"
-            readonly
-            rows="3"
-            spellcheck="false"
-          >{sruEmbedCode('Paris','75056',initial,language)}</textarea>
-          <button class="button small" data-copy type="button" hidden>
-            {t('Copier le code', 'Copy code')}
-          </button>
-        </details>
-      </ExportPanel>
-    )}
-    {crosswalk && <TerritoryContext language={language} />}
+    </Context>
   </div>
   <noscript>
     <p>

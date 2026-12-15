@@ -31,6 +31,8 @@ export function territoryContext(
       json(communeDataPath + code.slice(0, 2) + '.json'),
     ]);
     if (!current()) return;
+    root.querySelector<HTMLElement>('[data-context-error]')!.hidden =
+      healthResult.status === 'fulfilled' && ballots.status === 'fulfilled';
     const map = healthResult.status === 'fulfilled' ? healthResult.value : null;
     const raw =
       map && typeof map === 'object' && Object.hasOwn(map, code)
@@ -59,6 +61,20 @@ export function territoryContext(
       const term = root.querySelector('[data-context-field="' + f.key + '"]')!;
       term.querySelector('dt span')!.textContent = f.label;
       term.querySelector('dd')!.textContent = f.value;
+      const graphic = term.querySelector<HTMLElement>('[data-ratio]');
+      if (graphic) {
+        graphic.hidden = f.ratio === null;
+        if (f.ratio !== null) {
+          graphic
+            .querySelector('circle')
+            ?.setAttribute('stroke-dasharray', f.ratio + ' 100');
+          graphic.querySelector('rect')?.setAttribute('width', String(f.ratio));
+        }
+      }
+      term.toggleAttribute(
+        'data-missing',
+        f.key === 'population' ? !record?.[3] : f.ratio === null,
+      );
     }
     for (const link of root.querySelectorAll<HTMLAnchorElement>(
       '[data-local-topic]',

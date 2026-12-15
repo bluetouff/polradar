@@ -347,20 +347,20 @@
 .territory-lookup[data-territory='sru']:not([data-sru-summary]) {
   container: sru-lookup / inline-size;
 }
-.terrain-result.has-figure {
+.terrain-result .has-figure {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   align-items: start;
   gap: 1rem 1.5rem;
 }
-.terrain-result.has-figure > * {
+.terrain-result .has-figure > * {
   min-inline-size: 0;
 }
-.terrain-result.has-figure figure > img {
+.terrain-result .has-figure figure > img {
   inline-size: 100%;
 }
 @container sru-lookup (min-width: 44.5rem) {
-  .terrain-result.has-figure:has(> [data-local-figure]:not([hidden])) {
+  .terrain-result .has-figure:has(> [data-local-figure]:not([hidden])) {
     grid-template-columns: minmax(18rem, 2fr) minmax(25rem, 3fr);
     grid-template-rows: auto 1fr;
 
@@ -484,5 +484,62 @@
 @media (max-width: 36rem) {
   .terrain-panel .terrain-details > div {
     align-items: start;
+  }
+}
+
+.territory-lookup[data-cross-apl] {
+  & .terrain-details > div:only-child {
+    display: block;
+    padding: 0;
+    border: 0;
+  }
+  & .terrain-details > div:only-child dd {
+    margin-top: 0.3rem;
+    text-align: start;
+    font-weight: 400;
+  }
+  & .local-coverage {
+    margin-bottom: 0.85rem;
+    font-size: 0.92rem;
+    color: var(--muted);
+  }
+  & .local-coverage ul {
+    display: block;
+    list-style: disc;
+    padding-inline-start: 1.25rem;
+  }
+  & .terrain-result {
+    scroll-margin-top: 1rem;
+  }
+  & .territory-result-heading h2 {
+    margin: 0;
+    font-size: clamp(1.55rem, 3cqi, 1.85rem);
+    overflow-wrap: anywhere;
+  }
+  & [data-place] small {
+    display: inline-block;
+    font: 500 0.9rem var(--mono, monospace);
+    color: var(--muted);
+    vertical-align: middle;
+  }
+  & .territory-input button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    background: var(--ink);
+    color: var(--sheet);
+    border-color: var(--ink);
+  }
+  & .territory-input button:hover {
+    text-decoration: underline;
+  }
+  & [data-chart] {
+    border-radius: 0.65rem;
+  }
+}
+@container sru-lookup (max-width: 24rem) {
+  .territory-input button {
+    flex: 1 1 100%;
   }
 }

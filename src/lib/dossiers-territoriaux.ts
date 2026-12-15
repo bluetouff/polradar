@@ -101,6 +101,8 @@ export function sruRateLabel(
   rate: Sru['rate'],
   language: TerritoryLanguage = 'fr',
 ) {
+  if (language === 'en' && rate === 'Entrée au dispositif')
+    return 'New to the scheme';
   if (language === 'en')
     return rate === '>25%'
       ? 'Over 25%'
@@ -122,8 +124,8 @@ export function sruFacts(
       [
         t('Inventaire SRU', 'SRU inventory'),
         t(
-          'Commune absente du fichier ministériel.',
-          'This municipality is absent from the ministry’s inventory.',
+          'Commune absente du fichier ministériel. Le nombre de logements sociaux est inconnu.',
+          'This municipality is absent from the ministry’s inventory. The number of social homes is unknown.',
         ),
       ],
     ];
@@ -169,14 +171,24 @@ export function sruFacts(
   if (withComparison)
     details.unshift(
       [
-        t(
-          'Part de logements sociaux · 1ᵉʳ janvier 2025',
-          'Share of social housing · 1 January 2025',
-        ),
+        (sruRateValue(data.rate) ?? 0) > 100
+          ? t(
+              'Taux atypique supérieur à 100 % dans l’inventaire du 1ᵉʳ janvier 2025',
+              'Unusual rate above 100% in the 1 January 2025 inventory',
+            )
+          : t(
+              'Part de logements sociaux · 1ᵉʳ janvier 2025',
+              'Share of social housing · 1 January 2025',
+            ),
         sruRateLabel(data.rate, language).replace(' %', '\u00a0%'),
       ],
       [
-        t('Objectif indiqué dans le fichier', 'Target recorded in the source'),
+        data.inScope && !data.exempt
+          ? t(
+              'Objectif indiqué dans le fichier',
+              'Target recorded in the source',
+            )
+          : t('Seuil indiqué dans le fichier', 'Threshold in the data file'),
         data.target + t('\u00a0%', '%'),
       ],
     );

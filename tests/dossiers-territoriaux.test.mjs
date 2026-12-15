@@ -68,6 +68,32 @@ test('les éditions SRU et DREES conservent les bornes, les absences et les zér
       .digest('hex'),
     'bdb0c66963252d0ca26405c086aba2c8011a6be32575ba22ec258cc097ea45f1',
   );
+  // Champ du COG 2026 hors arrondissements municipaux et collectivités hors DROM.
+  const codes = names
+    .map(([code]) => code)
+    .filter((code) => !/^(?:751|132|693|975|977|978|98)/.test(code));
+  assert.equal(codes.length, 34875);
+  assert.equal(codes.filter((code) => Object.hasOwn(apl, code)).length, 34848);
+  assert.equal(codes.filter((code) => Object.hasOwn(sru, code)).length, 2206);
+  assert.equal(
+    codes.filter((code) => /^\d+(?:,\d+)?%$/.test(sru[code]?.rate)).length,
+    2105,
+  );
+  const comparable = new Set();
+  for (const prefix of new Set(codes.map((code) => code.slice(0, 2)))) {
+    const rows = JSON.parse(
+      readFileSync(
+        new URL(
+          '../public/data/communes/2022/' + prefix + '.json',
+          import.meta.url,
+        ),
+      ),
+    );
+    for (const [code, , second, census] of rows) {
+      if (census && census[1] > 0 && second?.[0] > 0) comparable.add(code);
+    }
+  }
+  assert.equal(codes.filter((code) => comparable.has(code)).length, 34772);
   const index = new Set(names.map(([code]) => code));
   for (const code of [...Object.keys(sru), ...Object.keys(apl)])
     assert.ok(index.has(code), code);

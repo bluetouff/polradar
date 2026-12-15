@@ -100,3 +100,84 @@ test('Rennes exporte son propre graphique et le lien Studio annonce une carte na
   );
   await expect(page.locator('#studio-date')).toHaveText('DREES · 2024');
 });
+
+test('la fiche distingue une valeur nulle, un taux non chiffré et une absence de données', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  await page.goto('/territoires/');
+  const search = page.locator('#territory-query');
+  const select = async (code: string) => {
+    await search.fill(code);
+    await search.press('Enter');
+    await expect(page.locator('[data-place]')).toBeFocused();
+    await expect(page.locator('[data-place]')).toContainText(code);
+    expect(
+      await page.locator('html').evaluate((el) => el.scrollWidth),
+    ).toBeLessThanOrEqual(320);
+  };
+  const bar = page.locator('[data-context-field=access] [data-ratio]');
+  const circle = page.locator(
+    '[data-context-field=participation] [data-ratio]',
+  );
+  await expect(circle.locator('circle')).toHaveAttribute(
+    'stroke-dasharray',
+    /^74\.0/,
+  );
+  await select('01019');
+  await expect(bar).toBeVisible();
+  await expect(bar.locator('rect')).toHaveAttribute('width', '0');
+  await expect(page.locator('[data-local-figure]')).toBeHidden();
+  await expect(page.locator('[data-facts]')).toContainText(
+    'absente du fichier',
+  );
+  await select('97611');
+  await expect(bar).toBeHidden();
+  await expect(circle).toBeHidden();
+  await select('59002');
+  await expect(page.locator('[data-chart]')).toHaveAttribute(
+    'alt',
+    /Plus de 25 %/,
+  );
+  await expect(circle).toBeVisible();
+  await page.evaluate(() => {
+    Object.defineProperty(navigator, 'clipboard', {
+      value: {
+        async writeText(link: string) {
+          document.documentElement.dataset.copiedCommune = link;
+        },
+      },
+    });
+  });
+  await page.locator('[data-share-commune]').click();
+  await expect(page.locator('[data-share-status]')).toContainText('Lien copié');
+  await expect(page.locator('html')).toHaveAttribute(
+    'data-copied-commune',
+    page.url(),
+  );
+  await select('97120');
+  await expect(page.locator('[data-chart]')).toHaveAttribute(
+    'alt',
+    /Taux atypique/,
+  );
+  await expect(page.locator('[data-facts]')).toContainText('121,87');
+});
+
+test('la synthèse communale est lisible sans script', async ({ browser }) => {
+  const page = await browser.newPage({
+    javaScriptEnabled: false,
+    viewport: { width: 375, height: 844 },
+  });
+  try {
+    await page.goto('/en/local-indicators/');
+    await expect(page.locator('[data-context-field=population] dd')).toHaveText(
+      '2,103,778',
+    );
+    await expect(page.locator('[data-chart]')).toHaveAttribute('alt', /23.21%/);
+    await expect(page.locator('[data-form]')).toBeHidden();
+    await page.locator('.local-coverage summary').click();
+    await expect(page.locator('.local-coverage')).toContainText('34,875');
+  } finally {
+    await page.close();
+  }
+});
