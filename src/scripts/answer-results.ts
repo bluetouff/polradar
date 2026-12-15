@@ -237,11 +237,18 @@ function renderResult(
     row.append(h3);
   }
   const recorded = dayText(entry.date);
+  const ballotDate = entry.typeDate === 'scrutin' && recorded;
+  const dateLabel =
+    entry.typeDate === 'consultation' &&
+    text(entry.versionId) &&
+    text(entry.url).startsWith(site + '/mesures/')
+      ? 'Fiche vérifiée le'
+      : labelFor(dateNames, entry.typeDate);
   const meta = [
     text(entry.auteur),
-    labelFor(scopeNames, entry.statut) || text(entry.statut),
-    recorded &&
-      [labelFor(dateNames, entry.typeDate), recorded].filter(Boolean).join(' '),
+    !(ballotDate && entry.statut === 'scrutin') &&
+      (labelFor(scopeNames, entry.statut) || text(entry.statut)),
+    recorded && [dateLabel, recorded].filter(Boolean).join(' '),
   ].filter(Boolean);
   if (meta.length) row.append(el('p', meta.join(' · '), 'answer-meta'));
   const withdrawal = dayText(entry.dateRetrait);
@@ -268,8 +275,13 @@ function renderResult(
       ),
     );
   }
-  if (text(entry.resume) && text(entry.resume) !== text(passage.texte))
-    row.append(el('p', text(entry.resume)));
+  const excerpt = primaryPassage ? text(passage.texte) : '';
+  const summary = text(entry.resume);
+  const rest =
+    excerpt && summary.startsWith(excerpt + ' ')
+      ? summary.slice(excerpt.length + 1)
+      : summary;
+  if (rest && summary !== excerpt) row.append(el('p', rest));
   const otherPassages = rows(entry.passagesComplementaires)
     .map(renderPassage)
     .filter((passage) => passage !== null);
@@ -320,7 +332,7 @@ function renderResult(
           text(figure.valeurCitable) || [raw, unit].filter(Boolean).join(' ');
       reading.append(value);
       const context = [
-        text(figure.periode),
+        !(ballotDate && figure.periode === entry.date) && text(figure.periode),
         text(figure.base),
         text(figure.condition),
       ]
@@ -558,7 +570,15 @@ export function documentaryAnswer() {
     for (const target of rows(answer.liens)) {
       const label = text(target.libelle);
       const link = label && documentLink(label, target.url);
-      if (link && link.href !== absenceProof?.href) paths.append(link);
+      if (!link || link.href === absenceProof?.href) continue;
+      if (
+        answer.intention === 'scrutin' &&
+        answer.motif === 'liste_bornee' &&
+        target.url === record(answer.couverture).url
+      ) {
+        previewCoverage.replaceChildren(link);
+        previewCoverage.hidden = false;
+      } else paths.append(link);
     }
     paths.hidden = !paths.childElementCount;
     for (const target of rows(answer.clarifications)) {
@@ -728,6 +748,7 @@ export function documentaryAnswer() {
     paths.hidden = true;
     choices.replaceChildren();
     choices.hidden = true;
+    previewCoverage.replaceChildren();
     previewCoverage.hidden = true;
     comparisonSummary.replaceChildren();
     comparisonSummary.hidden = true;

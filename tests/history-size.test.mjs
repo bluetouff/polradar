@@ -25,6 +25,11 @@ test('l’historique Git de plus de 1 Mio préserve les états et les archives p
   const initial = JSON.stringify([old]);
   assert.ok(Buffer.byteLength(initial) > 1024 * 1024);
   await writeFile(file, initial);
+  const sourceTitles = join(directory, 'english-source-titles.json');
+  const labels = JSON.stringify({ Références: 'References' });
+  await writeFile(sourceTitles, labels);
+  await writeFile(join(directory, 'english-source-labels.json'), '{}');
+  await writeFile(join(directory, 'english-programme-editions.json'), '{}');
   const archives = join(cwd, 'public', 'graphiques', 'editions');
   await mkdir(archives, { recursive: true });
   const svg = '<svg xmlns="http://www.w3.org/2000/svg"/>';
@@ -43,7 +48,7 @@ test('l’historique Git de plus de 1 Mio préserve les états et les archives p
   execFileSync('git', ['init', '--quiet'], options);
   execFileSync(
     'git',
-    ['add', '--', 'src/data/versions.json', 'public/graphiques/editions'],
+    ['add', '--', 'src/data', 'public/graphiques/editions'],
     options,
   );
   const base = execFileSync('git', ['write-tree'], options).trim();
@@ -56,8 +61,17 @@ test('l’historique Git de plus de 1 Mio préserve les états et les archives p
       env: { ...env, HISTORY_BASE: base },
     });
   await writeFile(file, JSON.stringify([old, { id: 'v2' }]));
+  await writeFile(
+    join(directory, 'sources.json'),
+    JSON.stringify([{ id: 'source-fr', title: 'Nouvelle pièce française' }]),
+  );
   const added = check();
   assert.equal(added.status, 0, added.stderr);
+  await writeFile(sourceTitles, '{}');
+  const removed = check();
+  assert.equal(removed.status, 1);
+  assert.match(removed.stderr, /Libellé de source perdu/);
+  await writeFile(sourceTitles, labels);
   await writeFile(provenance, manifest + '\n');
   const provenanceRewritten = check();
   assert.equal(provenanceRewritten.status, 1);

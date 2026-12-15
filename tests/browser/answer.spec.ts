@@ -1050,3 +1050,116 @@ test('le texte d’une pièce reste du texte et ses pistes restent distinctes de
     answer.getByRole('link', { name: 'Consulter la pièce' }),
   ).toBeVisible();
 });
+
+test('la date et le texte de la fiche se distinguent de la consultation de sa source', async ({
+  page,
+}) => {
+  const url = 'https://polradar.fr/mesures/philippe-retraites-1/#version-3';
+  const sentence =
+    'Porter progressivement l’âge de départ à 65 ans et la durée de cotisation à 45 ans.';
+  const remainder = 'Progression annoncée sur moins de dix ans.';
+  await page.route('**/api/v1/reponse', (route) =>
+    route.fulfill({
+      json: {
+        donnees: {
+          etat: 'partiel',
+          intention: 'proposition',
+          motif: 'age_legal_non_etabli',
+          resultats: [
+            {
+              id: 'philippe-retraites-1',
+              titre: 'Retraite à 65 ans et 45 annuités',
+              url,
+              versionId: 'philippe-retraites-1-v3',
+              date: '2026-11-17',
+              typeDate: 'consultation',
+              passageIndexe: {
+                nature: 'texte-editorial',
+                texte: sentence,
+                source: { document: 'Fiche Polradar', url },
+              },
+              resume: sentence + ' ' + remainder,
+              sources: [
+                {
+                  id: 'pension',
+                  document: 'Source de la proposition',
+                  url,
+                  consultation: '2026-11-26',
+                },
+              ],
+            },
+          ],
+        },
+      },
+    }),
+  );
+  await page.goto('/recherche/');
+  await page
+    .getByRole('searchbox')
+    .fill(
+      'Quel âge légal et quelle durée de cotisation propose Édouard Philippe ?',
+    );
+  await page
+    .getByRole('button', { name: 'Obtenir une réponse sourcée' })
+    .click();
+  const panel = page.locator('#answer-panel');
+  await expect(panel).toContainText('Fiche vérifiée le 17 novembre 2026');
+  await expect(panel).toContainText('Consulté le 26 novembre 2026');
+  await expect(panel.getByText(sentence)).toHaveCount(1);
+  await expect(panel.getByText(remainder, { exact: true })).toBeVisible();
+});
+
+test('la suite filtrée du scrutin est accessible au clavier avant la liste', async ({
+  page,
+}) => {
+  const url = '/votes/recherche/#debut=2026-12-14&fin=2026-12-14&query=censure';
+  await page.route('**/api/v1/reponse', (route) =>
+    route.fulfill({
+      json: {
+        donnees: {
+          etat: 'partiel',
+          intention: 'scrutin',
+          motif: 'liste_bornee',
+          couverture: { total: 4, limite: 1, url },
+          liens: [
+            { libelle: 'Voir les scrutins de censure de cette séance', url },
+          ],
+          resultats: [
+            {
+              id: 'an17-10421',
+              titre: 'Motion de censure',
+              statut: 'scrutin',
+              date: '2026-12-14',
+              typeDate: 'scrutin',
+              chiffres: [
+                { libelle: 'Voix pour', valeur: '130', periode: '2026-12-14' },
+                {
+                  libelle: 'Seuil requis',
+                  valeur: '288',
+                  periode: 'Séance publique',
+                },
+              ],
+            },
+          ],
+        },
+      },
+    }),
+  );
+  await page.goto('/recherche/');
+  await page
+    .getByRole('searchbox')
+    .fill('Résultats des motions de censure du 14 décembre 2026');
+  await page
+    .getByRole('button', { name: 'Obtenir une réponse sourcée' })
+    .click();
+  const panel = page.locator('#answer-panel');
+  await expect(panel).toContainText('Scrutin du 14 décembre 2026');
+  await expect(panel).not.toContainText('2026-12-14');
+  await expect(panel).toContainText('Séance publique');
+  const link = panel
+    .locator('header')
+    .getByRole('link', { name: /Voir les scrutins/ });
+  await expect(link).toHaveAttribute('href', url);
+  await link.press('Enter');
+  await expect(page).toHaveURL((u) => u.pathname + u.hash === url);
+});

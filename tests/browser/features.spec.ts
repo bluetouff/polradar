@@ -545,9 +545,13 @@ test('la consultation de la source ne redéfinit pas la date de relecture', asyn
 }) => {
   await page.goto('/mesures/philippe-retraites-1/');
   await expect(
-    page.getByText(/Vérification éditoriale de la fiche le 17 novembre 2026/),
+    page.getByText('Vérification éditoriale de la fiche le 17 novembre 2026'),
   ).toBeVisible();
+  await expect(page.locator('header time[datetime="2026-11-17"]')).toHaveText(
+    '17 novembre 2026',
+  );
   const ref = page
+    .getByRole('region', { name: 'Références', exact: true })
     .locator('.precise-sources li')
     .filter({
       has: page.locator(
