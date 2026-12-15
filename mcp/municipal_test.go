@@ -2,6 +2,7 @@ package main
 
 import (
 	"encoding/json"
+	"reflect"
 	"strings"
 	"testing"
 	"time"
@@ -21,9 +22,40 @@ func TestMunicipalFacts(t *testing.T) {
 			if metric.key != tc.key {
 				continue
 			}
-			f, note := metric.read(record{tc.key: json.RawMessage(tc.raw)})
+			f, note := metric.read(record{tc.key: json.RawMessage(tc.raw)}, false)
 			if tc.want == "" && note == "" || tc.want != "" && (note != "" || f.Value != tc.want) {
 				t.Errorf("%s: %+v %s", tc.raw, f, note)
+			}
+		}
+	}
+}
+
+func TestMunicipalEnglishValues(t *testing.T) {
+	for _, tc := range []struct{ key, raw, value, note string }{
+		{"median", `{"median":25100}`, "€25,100 per year per consumption unit", ""},
+		{"poverty", `{"poverty":3}`, "≤ 3%", ""},
+		{"poverty", `{"poverty":97.0}`, "≥ 97%", ""},
+		{"poverty", `{"poverty":"C"}`, "", "withheld for statistical or tax confidentiality"},
+		{"unemployment", `{"unemployment":7.1}`, "7.1%", ""},
+		{"unemployment", `{}`, "", "data unavailable"},
+		{"price", `{"sales":5,"price":10125}`, "€10,125/m²", ""},
+		{"price", `{"sales":1}`, "", "1 sale from July 2021 to June 2026 (at least five sales required to publish a price)"},
+		{"price", `{"sales":0}`, "", "no sales data available"},
+		{"price", `{"sales":"boundary"}`, "", "municipal code or boundaries changed during this period"},
+		{"debt", `{"debt":0}`, "€0 per resident", ""},
+		{"revenue", `{"revenue":1234.50}`, "€1,234.50 per resident", ""},
+		{"expenses", `{"expenses":659.45}`, "€659.45 per resident", ""},
+	} {
+		var row record
+		if err := json.Unmarshal([]byte(tc.raw), &row); err != nil {
+			t.Fatal(err)
+		}
+		for _, metric := range municipalMetrics {
+			if metric.key == tc.key {
+				f, note := metric.read(row, true)
+				if note != tc.note || f.ValeurCitable != tc.value || f.Label == metric.label || f.Basis == metric.basis {
+					t.Errorf("%s: %+v %q", tc.raw, f, note)
+				}
 			}
 		}
 	}
@@ -62,6 +94,43 @@ func TestPublishedMunicipalEconomy(t *testing.T) {
 		t.Skip("édition antérieure aux séries communales")
 	}
 	h := handler(store, openUsage(t.TempDir(), time.Now()))
+	for _, tc := range []struct{ query, label string }{
+		{"Rennes median income", "Median living standard"},
+		{"Marseille poverty rate", "Poverty rate"},
+		{"Ajaccio unemployment rate", "Unemployment rate"},
+		{"Paris house prices", "Median sale price"},
+		{"Municipal debt per capita in Strasbourg", "Outstanding debt at 31 December"},
+	} {
+		args := answerArgs{Question: tc.query, ExpectedRevision: c.commit}
+		read := func(lang string) documentaryAnswer {
+			args.Language = lang
+			out := answerArgsThroughTransports(t, h, args)
+			body, err := json.Marshal(out.Data)
+			if err != nil {
+				t.Fatal(err)
+			}
+			var answer documentaryAnswer
+			if json.Unmarshal(body, &answer) != nil || len(answer.Results) != 1 || len(answer.Results[0].Facts) != 1 {
+				t.Fatalf("%s: %s", tc.query, body)
+			}
+			return answer
+		}
+		fr, en := read("fr"), read("en")
+		if !reflect.DeepEqual(en, read("")) || en.Presentation == nil || en.Presentation.FieldLanguage != "en" ||
+			en.Title != "Local data" || fr.Title != "Données territoriales" ||
+			en.Coverage.Scope == fr.Coverage.Scope || en.Explanation == fr.Explanation || en.Links[0].Label == fr.Links[0].Label {
+			t.Errorf("%s: language selection or labels", tc.query)
+		}
+		a, b := fr.Results[0], en.Results[0]
+		x, y := a.Facts[0], b.Facts[0]
+		if y.Label != tc.label || y.Basis == x.Basis || y.ValeurCitable == "" || x.Value != y.Value ||
+			x.SourcePassage != y.SourcePassage || x.URLSource != y.URLSource || !reflect.DeepEqual(a.Sources, b.Sources) {
+			t.Errorf("%s: %+v / %+v", tc.query, a, b)
+		}
+		if y.Label == "Median sale price" && !strings.Contains(y.Condition, "sales from July 2021 to June 2026") {
+			t.Error(y.Condition)
+		}
+	}
 	for _, tc := range []struct{ question, lang, code, field, source string }{
 		{"Revenu médian à Rennes", "fr", "35238", "median", "income"},
 		{"Marseille poverty rate", "en", "13055", "poverty", "income"},

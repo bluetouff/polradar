@@ -135,6 +135,7 @@ type documentaryAnswer struct {
 	Leads           []answerLink                    `json:"pistes,omitempty" jsonschema:"Documents connexes à consulter. Ils n’étayent pas la demande et ne doivent pas être cités comme preuves."`
 	Parts           []answerPart                    `json:"volets,omitempty"`
 	specificScope   bool
+	fieldLanguage   string
 	Constraints     *answerConstraints `json:"contraintes,omitempty"`
 }
 
@@ -448,17 +449,19 @@ func (c *snapshot) answerContext(ctx context.Context, a answerArgs) (any, bool, 
 		}
 	}
 	if offset == 0 && a.Constraints == nil && len(a.Include) == 0 && c.contract.major("territoires") == dataMajor {
-		result, handled, err := c.municipalAnswer(a.Question)
-		if err != nil {
-			return nil, false, err
-		}
-		if handled {
-			value, empty, err := finalizeAnswer(result, a.Format)
+		if fields, words := municipalQuery(a.Question); len(words) > 0 {
 			language := a.Language
-			if language == "" && isEnglishQuestion(a.Question) {
+			if language == "" && (isEnglishQuestion(a.Question) || englishMunicipalQuery(a.Question)) {
 				language = "en"
 			}
-			return c.presentAnswer(value, empty, err, language, false)
+			result, handled, err := c.municipalAnswer(fields, words, language == "en")
+			if err != nil {
+				return nil, false, err
+			}
+			if handled {
+				value, empty, err := finalizeAnswer(result, a.Format)
+				return c.presentAnswer(value, empty, err, language, false)
+			}
 		}
 	}
 	resolved := a

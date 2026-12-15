@@ -144,6 +144,7 @@ export function evidenceCard(
   entry: Record<string, unknown>,
   translations: Map<string, Record<string, unknown>>,
   supplementary = false,
+  fieldLanguage: 'fr' | 'en' = 'fr',
 ) {
   const article = el(
     'article',
@@ -158,7 +159,8 @@ export function evidenceCard(
   const tags = el('p', undefined, 'en-chips');
   const scope = calculator ? 'Calculator' : copyFor(scopes, entry.statut);
   if (scope) tags.append(el('span', scope, 'en-chip'));
-  if (!copy) tags.append(el('span', 'French original', 'en-note'));
+  if (!copy && fieldLanguage === 'fr')
+    tags.append(el('span', 'French original', 'en-note'));
   if (!calculator && translated?.review === 'machine')
     tags.append(el('span', 'Machine translation', 'en-note'));
   if (tags.childElementCount) article.append(tags);
@@ -197,7 +199,7 @@ export function evidenceCard(
   const summary = text(copy?.summary || entry.resume);
   if (summary) {
     const p = el('p', summary);
-    if (!copy) p.lang = 'fr';
+    if (!copy) p.lang = fieldLanguage;
     article.append(p);
   }
   const exact = record(entry.passageIndexe);
@@ -212,9 +214,9 @@ export function evidenceCard(
     const value = text(fact.valeurCitable) || text(fact.valeur);
     if (!value) continue;
     const dt = el('dt', text(fact.libelle));
-    dt.lang = 'fr';
+    dt.lang = fieldLanguage;
     const dd = el('dd', value);
-    dd.lang = 'fr';
+    dd.lang = fieldLanguage;
     if (fact.condition)
       dd.append(el('span', text(fact.condition), 'en-source-locator'));
     const link = safeAnswerLink('Source passage', fact.urlSource, true);
@@ -226,7 +228,12 @@ export function evidenceCard(
   }
   if (facts.childElementCount)
     article.append(
-      resultDetails('Figures and conditions (French original)', facts),
+      resultDetails(
+        fieldLanguage === 'en'
+          ? 'Figures and conditions'
+          : 'Figures and conditions (French original)',
+        facts,
+      ),
     );
   const sources = sourceList(
     entry.source ? [record(entry.source)] : rows(entry.sources),
@@ -322,6 +329,7 @@ export function renderEnglishAnswer(payload: unknown, question: string) {
   heading.tabIndex = -1;
   const top = el('div', undefined, 'en-panel en-stack en-answer-head');
   const covered = record(result.couverture);
+  const fieldLanguage = presentation.fieldLanguage === 'en' ? 'en' : 'fr';
   const hits = rows(result.resultats);
   top.append(
     el(
@@ -384,12 +392,12 @@ export function renderEnglishAnswer(payload: unknown, question: string) {
   const details = el('div', undefined, 'en-stack');
   if (result.explication) {
     const explanation = el('p', text(result.explication));
-    explanation.lang = 'fr';
+    explanation.lang = fieldLanguage;
     details.append(explanation);
   }
   if (covered.perimetre) {
     const scope = el('p', text(covered.perimetre));
-    scope.lang = 'fr';
+    scope.lang = fieldLanguage;
     details.append(scope);
   }
   for (const item of [...rows(result.clarifications), ...rows(result.liens)]) {
@@ -407,7 +415,7 @@ export function renderEnglishAnswer(payload: unknown, question: string) {
     } else if (translated && !link.hash && !link.search) {
       link.textContent = translated[0];
       link.href = translated[1];
-    } else link.lang = 'fr';
+    } else link.lang = fieldLanguage;
     details.append(link);
   }
   const leads = rows(result.pistes);
@@ -437,7 +445,8 @@ export function renderEnglishAnswer(payload: unknown, question: string) {
   const translations = new Map(
     rows(presentation.items).map((item) => [lookupKey(item), item]),
   );
-  for (const entry of hits) content.append(evidenceCard(entry, translations));
+  for (const entry of hits)
+    content.append(evidenceCard(entry, translations, false, fieldLanguage));
 
   return {
     content,

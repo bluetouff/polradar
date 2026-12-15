@@ -172,12 +172,50 @@ var municipalMetrics = []municipalMetric{
 	{"debt", "Dette au 31 décembre", "€ par habitant", "2025", "Population de référence des comptes communaux", "accounts", "DGFiP · Comptes individuels des communes"},
 }
 
-func (c *snapshot) municipalAnswer(question string) (documentaryAnswer, bool, error) {
-	fields, words := municipalQuery(question)
-	var result documentaryAnswer
-	if len(words) == 0 {
-		return result, false, nil
+// Short searches such as "Ajaccio unemployment rate" lack a question word.
+// Only use these hints after the municipal vocabulary has matched a field.
+func englishMunicipalQuery(question string) bool {
+	return answerHas(normalize(question), "income", "living standard", "standard of living", "poverty",
+		"unemployment", "unemployed", "jobless", "price", "prices", "home value", "real estate",
+		"square metre", "square meter", "debt", "indebtedness", "operating", "municipal accounts",
+		"municipal finances", "city finances", "local finances")
+}
+
+// Localise only the generated metadata. The document name, passage and
+// source identifier are shared with the French record.
+func (m municipalMetric) english() municipalMetric {
+	switch m.key {
+	case "median":
+		m.label = "Median living standard"
+		m.unit = "€ per year per consumption unit"
+		m.basis = "Disposable household income per consumption unit"
+	case "poverty":
+		m.label = "Poverty rate"
+		m.basis = "Threshold set at 60% of the national median living standard"
+	case "unemployment":
+		m.label = "Unemployment rate"
+		m.basis = "Economically active residents aged 15–64 at the census"
+	case "price":
+		m.label = "Median sale price"
+		m.period = "July 2021 to June 2026"
+		m.basis = "Houses and flats"
+	case "revenue", "expenses", "debt":
+		m.unit = "€ per resident"
+		m.basis = "Reference population used in the municipal accounts"
+		switch m.key {
+		case "revenue":
+			m.label = "Operating revenue"
+		case "expenses":
+			m.label = "Operating expenses"
+		case "debt":
+			m.label = "Outstanding debt at 31 December"
+		}
 	}
+	return m
+}
+
+func (c *snapshot) municipalAnswer(fields, words []string, en bool) (documentaryAnswer, bool, error) {
+	var result documentaryAnswer
 	d, err := c.loadTerritories()
 	if err != nil {
 		return result, false, err
@@ -187,10 +225,20 @@ func (c *snapshot) municipalAnswer(question string) (documentaryAnswer, bool, er
 		return result, false, nil
 	}
 	result = newDocumentaryAnswer("territoire")
+	if en {
+		result.fieldLanguage = "en"
+		result.Title = englishAnswerTitles[result.Intent]
+		result.Coverage.Scope = "Municipal data, subject to the coverage of each source"
+		result.Links[0].Label = "Open local indicators"
+	}
 	if len(codes) > 1 {
 		choices := slices.Clone(codes)
 		slices.Sort(choices)
-		result.describe("ambigu", "commune_a_preciser", "Plusieurs communes portent ce nom. Précisez le code Insee parmi "+strings.Join(choices, ", ")+".")
+		prompt := "Plusieurs communes portent ce nom. Précisez le code Insee parmi "
+		if en {
+			prompt = "Several municipalities share this name. Specify one of these INSEE codes: "
+		}
+		result.describe("ambigu", "commune_a_preciser", prompt+strings.Join(choices, ", ")+".")
 		return result, true, nil
 	}
 	code := codes[0]
@@ -200,7 +248,13 @@ func (c *snapshot) municipalAnswer(question string) (documentaryAnswer, bool, er
 	}
 	page := site + "/territoires/#commune=" + code
 	result.Coverage.URL = page
-	result.Links = []answerLink{{"Voir les données de la commune et du département", page}}
+	label := "Voir les données de la commune et du département"
+	explanation := "Les périodes et les périmètres sont indiqués pour chaque chiffre."
+	if en {
+		label = "See the municipality and department figures"
+		explanation = "Each figure includes its reference period and coverage."
+	}
+	result.Links = []answerLink{{label, page}}
 	name := d.Names[code]
 	item := newAnswerItem(code, name, page)
 	var missing []string
@@ -209,14 +263,18 @@ func (c *snapshot) municipalAnswer(question string) (documentaryAnswer, bool, er
 			continue
 		}
 		if data == nil {
-			missing = append(missing, metric.label+" indisponible")
+			if en {
+				missing = append(missing, metric.english().label+" unavailable")
+			} else {
+				missing = append(missing, metric.label+" indisponible")
+			}
 			continue
 		}
 		source := answerSource{ID: metric.source, Document: metric.document, URL: data.Sources[metric.source], Passage: name + " · code Insee " + code}
 		item.addSource(source)
-		fact, note := metric.read(data.Values)
+		fact, note := metric.read(data.Values, en)
 		if note != "" {
-			missing = append(missing, metric.label+" · "+note)
+			missing = append(missing, fact.Label+" · "+note)
 			continue
 		}
 		fact.SourcePassage = source.Passage
@@ -224,7 +282,7 @@ func (c *snapshot) municipalAnswer(question string) (documentaryAnswer, bool, er
 	}
 	item.Summary = strings.Join(missing, ". ")
 	result.Results = append(result.Results, item)
-	result.finish(1, "Les périodes et les périmètres sont indiqués pour chaque chiffre.")
+	result.finish(1, explanation)
 	if len(missing) > 0 {
 		result.describe("partiel", "releve_communal_incomplet", item.Summary)
 	}
@@ -261,29 +319,39 @@ func validMunicipalValues(row record) bool {
 	return row["price"] == nil || sales >= 5
 }
 
-func (m municipalMetric) read(row record) (answerFact, string) {
+func (m municipalMetric) read(row record, en bool) (answerFact, string) {
+	if en {
+		m = m.english()
+	}
+	text := func(fr, english string) string {
+		if en {
+			return english
+		}
+		return fr
+	}
 	f := answerFact{Label: m.label, Value: string(row[m.key]), Unit: m.unit, Period: m.period, Basis: m.basis, SourceID: m.source}
 	if f.Value == `"C"` {
-		return f, "non diffusé (secret statistique ou fiscal)"
+		return f, text("non diffusé (secret statistique ou fiscal)", "withheld for statistical or tax confidentiality")
 	}
 	if m.key == "price" {
 		switch sales := string(row["sales"]); sales {
 		case `"boundary"`:
-			return f, "code ou périmètre modifié sur la période"
+			return f, text("code ou périmètre modifié sur la période", "municipal code or boundaries changed during this period")
 		case "", "0":
-			return f, "aucune série de ventes disponible"
+			return f, text("aucune série de ventes disponible", "no sales data available")
 		default:
-			f.Condition = sales + " ventes de juillet 2021 à juin 2026"
+			unit := text(" ventes de ", " sales from ")
 			if sales == "1" {
-				f.Condition = "1 vente de juillet 2021 à juin 2026"
+				unit = text(" vente de ", " sale from ")
 			}
+			f.Condition = sales + unit + m.period
 			if f.Value == "" {
-				return f, f.Condition + " (minimum de cinq ventes pour publier un prix)"
+				return f, f.Condition + text(" (minimum de cinq ventes pour publier un prix)", " (at least five sales required to publish a price)")
 			}
 		}
 	}
 	if f.Value == "" {
-		return f, "donnée indisponible"
+		return f, text("donnée indisponible", "data unavailable")
 	}
 	if m.key == "poverty" {
 		switch f.Value {
@@ -291,6 +359,17 @@ func (m municipalMetric) read(row record) (answerFact, string) {
 			f.Value = "≤ 3"
 		case "97", "97.0":
 			f.Value = "≥ 97"
+		}
+	}
+	if en {
+		value := f.Value
+		if parts := answerNumberParts.FindStringSubmatch(value); parts != nil {
+			value = groupedAnswerNumber(parts, ',', '.')
+		}
+		if f.Unit == "%" {
+			f.ValeurCitable = value + "%"
+		} else {
+			f.ValeurCitable = "€" + value + strings.TrimPrefix(f.Unit, "€")
 		}
 	}
 	return f, ""

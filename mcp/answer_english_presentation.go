@@ -20,6 +20,7 @@ const englishMethodPage = "/en/method/"
 
 type englishAnswerPresentation struct {
 	Language       string                    `json:"language"`
+	FieldLanguage  string                    `json:"fieldLanguage,omitempty" jsonschema:"Language of the generated labels and facts. Original documents and source passages retain their own language."`
 	Title          string                    `json:"title"`
 	Guidance       string                    `json:"guidance"`
 	Items          []englishItemPresentation `json:"items,omitempty"`
@@ -305,6 +306,7 @@ func (c *snapshot) presentAnswer(value any, empty bool, err error, language stri
 		return value, empty, err
 	}
 	result.Presentation = englishPresentation(result.Intent, result.State, result.Reason)
+	result.Presentation.FieldLanguage = result.fieldLanguage
 	if !batch {
 		edition, err := c.englishEdition()
 		if err != nil {

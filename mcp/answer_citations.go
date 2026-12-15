@@ -64,6 +64,23 @@ func answerExpandedUnit(unit string) string {
 	}
 }
 
+// Format the original digits without rounding or dropping trailing zeros.
+func groupedAnswerNumber(parts []string, group, decimal rune) string {
+	var localized strings.Builder
+	localized.WriteString(parts[1])
+	for i, digit := range parts[2] {
+		if i > 0 && (len(parts[2])-i)%3 == 0 {
+			localized.WriteRune(group)
+		}
+		localized.WriteRune(digit)
+	}
+	if parts[3] != "" {
+		localized.WriteRune(decimal)
+		localized.WriteString(parts[3])
+	}
+	return localized.String()
+}
+
 func answerCitationValue(fact answerFact) string {
 	if fact.Unit == "" {
 		if date, err := time.Parse(time.DateOnly, fact.Value); err == nil {
@@ -78,19 +95,7 @@ func answerCitationValue(fact answerFact) string {
 	}
 	value := fact.Value
 	if parts := answerNumberParts.FindStringSubmatch(value); parts != nil {
-		var localized strings.Builder
-		localized.WriteString(parts[1])
-		for i, digit := range parts[2] {
-			if i > 0 && (len(parts[2])-i)%3 == 0 {
-				localized.WriteRune('\u202f')
-			}
-			localized.WriteRune(digit)
-		}
-		if parts[3] != "" {
-			localized.WriteByte(',')
-			localized.WriteString(parts[3])
-		}
-		value = localized.String()
+		value = groupedAnswerNumber(parts, '\u202f', ',')
 		if fact.Unit == "fois" && answerHas(normalize(fact.Label), "facteur", "multiplicateur") {
 			return "×" + value
 		}
