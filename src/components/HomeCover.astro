@@ -366,6 +366,16 @@ const displayDate = new Intl.DateTimeFormat(en ? 'en-GB' : 'fr-FR', {
     visibility: hidden;
   }
   @media (max-width: 40rem) {
+    .cover-copy:has(.cover-story:not([hidden])) .cover-default,
+    .cover-copy:has(.cover-story:not([hidden])) .cover-dates dl {
+      column-gap: 0.55rem;
+    }
+    .cover-copy:has(.cover-story:not([hidden])) .cover-dates dl div {
+      column-gap: 0.22rem;
+    }
+    .cover-copy:has(.cover-story:not([hidden])) h1 {
+      font-size: 1rem;
+    }
     .cover-calendar:has(.cover-story:not([hidden])) .cover-read:first-child {
       flex-basis: 100%;
       order: 3;
