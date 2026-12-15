@@ -22,6 +22,7 @@ const themeLabel = (theme: (typeof themes)[number]) =>
   title={t('Mon suivi', 'My watchlist')}
   frenchPath="/suivi/"
   section="/suivi/"
+  mainClass={en ? undefined : 'watch-index'}
   noindex
   share={false}
 >
@@ -90,7 +91,9 @@ const themeLabel = (theme: (typeof themes)[number]) =>
         <header class="follow-index-heading">
           <Icon name="people" />
           <h2 id="follow-candidate-title">{t('Candidats', 'Candidates')}</h2>
-          <span>{candidates.length}</span>
+          <span>
+            {!en && <b data-follow-count="candidates" />} {candidates.length}
+          </span>
         </header>
         <div
           class="follow-candidate-filter"
@@ -129,7 +132,8 @@ const themeLabel = (theme: (typeof themes)[number]) =>
                     <CandidatePortrait
                       candidate={candidate}
                       {language}
-                      compact
+                      compact={en}
+                      gallery={!en}
                     />
                   </div>
                   <span>{candidate.name}</span>
@@ -153,7 +157,9 @@ const themeLabel = (theme: (typeof themes)[number]) =>
         <header class="follow-index-heading">
           <Icon name="layers" />
           <h2 id="follow-theme-title">{t('Thèmes', 'Topics')}</h2>
-          <span>{themes.length}</span>
+          <span>
+            {!en && <b data-follow-count="themes" />} {themes.length}
+          </span>
         </header>
         <ul class="follow-theme-list" role="list">
           {themes.map((theme) => (
@@ -594,5 +600,173 @@ const themeLabel = (theme: (typeof themes)[number]) =>
   }
   #saved-views-list :global(button) {
     min-height: var(--target-size, 44px);
+  }
+
+  :global(.watch-index) .follow-selector {
+    gap: clamp(1rem, 3vw, 3rem);
+  }
+  @media (min-width: 56.01rem) {
+    :global(.watch-index) .follow-selector {
+      grid-template-columns: minmax(0, 1.58fr) minmax(18rem, 1fr);
+    }
+  }
+  :global(.watch-index) .follow-workspace-bar {
+    background: transparent;
+    border: 0;
+    margin-block-end: 0.3rem;
+  }
+  :global(.watch-index) .follow-index {
+    border: 0;
+    border-block-start: 2px solid var(--ink);
+    border-radius: 0;
+    padding: 0;
+    background: none;
+  }
+  :global(.watch-index) .follow-index-heading {
+    min-height: 3.1rem;
+    margin: 0;
+  }
+  :global(.watch-index) .follow-index-heading .icon,
+  :global(.watch-index) .follow-index-heading b {
+    color: var(--carmine);
+  }
+  :global(.watch-index) .follow-index-heading span {
+    font: 540 0.95rem var(--sans);
+    font-variant-numeric: tabular-nums;
+  }
+  :global(.watch-index) #follow-candidate-search {
+    background: var(--paper);
+    border-color: var(--line);
+    border-radius: 0.25rem;
+  }
+  :global(.watch-index) .follow-candidate-filter {
+    margin-bottom: 1rem;
+  }
+  :global(.watch-index) .follow-candidate-list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.15rem clamp(0.6rem, 1.25vw, 1.2rem);
+  }
+  :global(.watch-index) .follow-candidate-list li {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.45rem;
+    border: 0;
+    padding: 0;
+  }
+  :global(.watch-index) .follow-person {
+    flex-direction: column;
+    text-align: center;
+    text-decoration: none;
+    font: 550 clamp(1.02rem, 1.33vw, 1.25rem)/1.15 var(--serif);
+  }
+  :global(.watch-index) .follow-avatar {
+    border-radius: 0;
+    width: 100%;
+    aspect-ratio: 1.24;
+    height: auto;
+    filter: grayscale(1);
+  }
+  :global(.watch-index) .follow-person:is(:hover, :focus-visible) {
+    text-decoration: underline;
+  }
+  :global(.watch-index)
+    li:is(:focus-within, :hover, :has([aria-pressed='true']))
+    .follow-avatar {
+    filter: none;
+  }
+  :global(.watch-index) .follow-index :global(.follow-button) {
+    max-width: none;
+    border-radius: 0.2rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    background: none;
+    color: var(--ink);
+    gap: 0.4rem;
+  }
+  :global(.watch-index)
+    .follow-index
+    :global(.follow-button[aria-pressed='true']) {
+    background: var(--ink);
+    color: var(--paper);
+    border-color: var(--ink);
+  }
+  :global(.watch-index) .follow-index :global(.follow-button:hover) {
+    border-color: var(--carmine);
+  }
+  :global(.watch-index) .follow-theme-list {
+    grid-template-columns: 1fr;
+  }
+  :global(.watch-index) .follow-theme-list li {
+    min-height: 3.8rem;
+    gap: 0.75rem;
+  }
+  :global(.watch-index) .follow-theme-list .icon {
+    width: 1.35rem;
+    height: 1.35rem;
+    color: var(--blue);
+  }
+  :global(.watch-index) .follow-theme-list li:has([aria-pressed='true']) .icon {
+    color: var(--carmine);
+  }
+  :global(.watch-index) .follow-theme-list :global(.follow-button) {
+    min-width: 8rem;
+    border-color: transparent;
+  }
+  :global(.watch-index) .follow-theme-list li > span {
+    font: 500 1.12rem/1.2 var(--serif);
+  }
+  :global(.watch-index) .follow-theme-list li:has([aria-pressed='true']) {
+    border-color: var(--carmine);
+  }
+  @media (max-width: 40rem) {
+    :global(.watch-index) .follow-candidate-list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    :global(.watch-index) .follow-theme-list li {
+      gap: 0.4rem;
+    }
+    :global(.watch-index) .follow-theme-list :global(.follow-button) {
+      min-width: 0;
+      max-width: 45%;
+    }
+    :global(.watch-index) .follow-workspace-bar nav a {
+      padding-inline: 0;
+      font-size: 0.82rem;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .follow-avatar {
+      transition: filter 0.2s ease-out;
+    }
+  }
+
+  :global(.watch-index) #follow-app {
+    container: watch / inline-size;
+    overflow-wrap: anywhere;
+  }
+  @container watch (max-width:17rem) {
+    .follow-workspace-bar nav,
+    :global(.watch-index) .follow-candidate-list {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    #follow-app :global(.since-header > div),
+    #follow-app :global(.since-heading h2) {
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+    #follow-app :global(.since-heading) {
+      flex-wrap: wrap;
+    }
+    .follow-index-heading,
+    .follow-theme-list li {
+      flex-wrap: wrap;
+      padding-block: 0.4rem;
+    }
+    :global(.watch-index) .follow-theme-list :global(.follow-button) {
+      max-width: 100%;
+    }
+    .follow-theme-list li > span {
+      flex-basis: 60%;
+    }
   }
 </style>

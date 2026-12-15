@@ -1,5 +1,9 @@
 ---
 import type { CampaignBrief } from '../lib/briefs';
+import {
+  briefIllustrationWidth,
+  briefIllustrationHeight,
+} from '../lib/brief-illustrations.mjs';
 import { formatDate } from '../lib/data';
 import { englishDate } from '../lib/english';
 import Icon from './Icon.astro';
@@ -10,6 +14,7 @@ interface Props {
     };
     event: Pick<CampaignBrief['event'], 'category'>;
     href: string;
+    illustration?: CampaignBrief['illustration'];
   }[];
   language?: 'fr' | 'en';
   lead?: boolean;
@@ -52,9 +57,19 @@ const icons: Record<string, string> = {
   ]}
   role="list"
 >
-  {items.map(({ article, event, href }) => (
-    <li>
+  {items.map(({ article, event, href, illustration }, index) => (
+    <li class:list={{ illustrated: list && illustration }}>
       <a href={href}>
+        {list && illustration && (
+          <img
+            src={illustration.src}
+            alt={illustration.alt}
+            width={briefIllustrationWidth}
+            height={briefIllustrationHeight}
+            loading={index === 0 ? 'eager' : 'lazy'}
+            decoding="async"
+          />
+        )}
         <span class="brief-meta">
           <span class="brief-kind">
             <Icon name={icons[event.category]} />
@@ -219,6 +234,80 @@ const icons: Record<string, string> = {
       var(--carbon-surface, #f4faf7),
       var(--carbon-raised, #daebe6)
     );
+  }
+  .brief-list:has(.illustrated) {
+    background: transparent;
+    border: 0;
+    border-top: 2px solid var(--ink);
+    border-radius: 0;
+  }
+  .brief-list .illustrated > a {
+    grid-template-columns: minmax(0, 1fr) 29%;
+    gap: 0.55rem 1rem;
+    padding: 1.15rem 0.25rem;
+  }
+  .brief-list .illustrated img {
+    grid-area: 1 / 2 / 4;
+    width: 100%;
+    height: auto;
+    align-self: center;
+    filter: var(--cover-ink, none);
+  }
+  .brief-list .illustrated .brief-meta {
+    grid-area: 1 / 1;
+    flex-direction: row;
+    justify-content: start;
+    align-items: center;
+    border: 0;
+    padding: 0;
+  }
+  .illustrated .brief-kind {
+    color: var(--carmine);
+    font: 680 0.72rem/1.35 var(--sans);
+    letter-spacing: 0.075em;
+    text-transform: uppercase;
+  }
+  .illustrated :global(.brief-arrow),
+  .illustrated .brief-kind :global(.icon) {
+    display: none;
+  }
+  .brief-list .illustrated strong {
+    grid-area: 2 / 1;
+    font-weight: 550;
+  }
+  .brief-list .illustrated .brief-summary {
+    grid-area: 3 / 1;
+  }
+  @container (min-width: 37rem) {
+    .brief-list .illustrated > a {
+      grid-template-rows: 1fr auto 1fr;
+    }
+    .brief-list .illustrated .brief-meta {
+      align-self: end;
+    }
+    .brief-list .illustrated .brief-summary {
+      align-self: start;
+    }
+    .brief-list .illustrated:first-child > a {
+      grid-template-columns: minmax(0, 1fr) 41%;
+      align-content: center;
+      padding-block: 1.55rem;
+    }
+    .illustrated:first-child strong {
+      font-size: 1.7rem;
+    }
+  }
+  @container (max-width: 36.99rem) {
+    .brief-list .illustrated .brief-meta {
+      grid-column: 1/-1;
+    }
+    .brief-list .illustrated img {
+      grid-row: 2;
+    }
+    .brief-list .illustrated .brief-summary {
+      grid-column: 1/-1;
+      font-size: 0.88rem;
+    }
   }
   .brief-led li:first-child .brief-meta {
     border-block-end: 1px solid var(--carbon-rule, #afc6c2);

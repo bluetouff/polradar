@@ -1002,3 +1002,131 @@
     }
   }
 }
+
+.vote-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.5rem;
+  font-size: 0.86rem;
+  font-weight: 580;
+  color: var(--blue);
+  margin-block: 0.8rem;
+}
+.vote-index .votes-title .button {
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: 0.2rem;
+}
+.vote-index .votes-title .button:hover {
+  background: var(--carmine);
+}
+.vote-index .dossier-picker {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+.vote-index .dossier-picker label {
+  display: grid;
+  align-content: start;
+  font: 600 0.85rem/1.35 var(--sans);
+  gap: 0.4rem;
+  margin: 0;
+}
+.vote-index .dossier-picker label:has([data-vote-select]) {
+  display: none;
+}
+.vote-index .votes-ready .dossier-picker label:has([data-vote-select]) {
+  display: grid;
+}
+.vote-index .dossier-picker select {
+  min-width: 0;
+  width: 100%;
+  min-height: 2.75rem;
+  color: var(--ink);
+  background-color: var(--paper);
+  font-size: 1rem;
+  font-weight: 450;
+  text-overflow: ellipsis;
+  padding-inline-end: 2.1rem;
+}
+.vote-index .dossier-directory {
+  grid-column: 1/-1;
+  background: transparent;
+  border: none;
+}
+.vote-index .dossier-directory > summary {
+  background: none;
+  padding: 0.65rem 0;
+  border-block: 1px solid var(--ink);
+  border-radius: 0;
+  font: 540 1.3rem/1.2 var(--serif);
+}
+.vote-index .dossier-directory .catalog-pager {
+  padding: 0.35rem 0;
+  margin: 0;
+  border: none;
+  background: none;
+}
+.vote-index .votes-workspace .subject-directory {
+  padding: 0;
+  gap: 1.6rem clamp(1rem, 2.4vw, 2.3rem);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+}
+.vote-index .dossier-directory .subject-directory .subject-card {
+  background: transparent;
+  border-block-start: 2px solid var(--ink);
+  padding: 0.85rem 0 0.45rem;
+  gap: 0.5rem;
+}
+.vote-index .dossier-directory .subject-card > strong {
+  font: 560 1.33rem/1.15 var(--serif);
+  text-wrap: pretty;
+}
+.vote-index .dossier-directory .subject-card .subject-topic {
+  font-weight: 600;
+  color: var(--carmine);
+}
+.vote-index .subject-card .vote-preview {
+  margin-top: auto;
+  border: 0;
+  gap: 0.4rem;
+}
+.vote-index .subject-card .subject-person {
+  margin: 0;
+  font-weight: 620;
+  font-size: 0.91rem;
+  color: var(--ink);
+}
+.vote-index .subject-directory .subject-card:is(:hover, :focus-visible) {
+  border-color: var(--carmine);
+}
+.vote-index .subject-card:is(:hover, :focus-visible) > strong {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+@media (max-width: 44rem) {
+  .vote-links {
+    font-size: 0.8rem;
+    gap: 0.3rem 0.9rem;
+  }
+  .vote-index .votes-title {
+    gap: 0.6rem;
+  }
+  .vote-index .dossier-picker {
+    gap: 0.6rem;
+  }
+  .vote-index .dossier-picker label {
+    font-size: 0.79rem;
+  }
+}
+
+.vote-index .distribution {
+  container: chambers / inline-size;
+}
+@container chambers (max-width:14rem) {
+  .vote-index .distribution ul {
+    grid-template-columns: minmax(0, 1fr);
+    overflow-wrap: anywhere;
+  }
+}

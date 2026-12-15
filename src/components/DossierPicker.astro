@@ -1,4 +1,5 @@
 ---
+import BallotArc from './BallotArc.astro';
 import Icon from './Icon.astro';
 import PagedResults from './PagedResults.astro';
 import { voteCasePath } from '../lib/legislative-votes.mjs';
@@ -42,7 +43,9 @@ const ordered = [...choices].sort(
       data-vote-select={votes || undefined}
       data-evidence-select={!votes || undefined}
     >
-      <option value="">{english ? 'All dossiers' : 'Tous les dossiers'}</option>
+      <option value="">
+        {english ? 'All dossiers' : votes ? 'Choisir' : 'Tous les dossiers'}
+      </option>
       {ordered.map((choice) => (
         <option value={choice.id}>
           {choice.title} · {choice.candidate.name}
@@ -50,6 +53,23 @@ const ordered = [...choices].sort(
       ))}
     </select>
   </label>
+  {votes && !english && (
+    <label class="vote-filter" hidden>
+      Filtrer par candidat
+      <select data-vote-candidate>
+        <option value="">Tous</option>
+        {[
+          ...new Map(
+            choices.map(({ candidate }) => [candidate.id, candidate]),
+          ).values(),
+        ]
+          .sort((a, b) => a.id.localeCompare(b.id, 'fr'))
+          .map(({ id, name }) => (
+            <option value={id}>{name}</option>
+          ))}
+      </select>
+    </label>
+  )}
   <details open class="dossier-directory">
     <summary>
       <Icon name="layers" />
@@ -64,6 +84,7 @@ const ordered = [...choices].sort(
           <a
             class="subject-card"
             data-page-item
+            data-voter={votes ? choice.candidate.id : undefined}
             href={votes ? voteCasePath(choice.id) : `#${key}=${choice.id}`}
             id={votes ? `dossier=${choice.id}` : undefined}
             data-ballots={votes ? choice.ballotIds?.join(' ') : undefined}
@@ -81,46 +102,7 @@ const ordered = [...choices].sort(
             {choice.ballot && (
               <span class="vote-preview">
                 <span>Résultat du scrutin</span>
-                {choice.ballot.kind === 'motion-censure' ? (
-                  <strong>
-                    {choice.ballot.tally.for} voix pour la motion ·{' '}
-                    {choice.ballot.tally.majority} requises
-                  </strong>
-                ) : (
-                  <>
-                    <svg
-                      viewBox={`0 0 ${choice.ballot.tally.voters} 1`}
-                      preserveAspectRatio="none"
-                      aria-hidden="true"
-                    >
-                      <rect
-                        width={choice.ballot.tally.for}
-                        height="1"
-                        fill="var(--carbon-silver, #23736e)"
-                      />
-                      <rect
-                        x={choice.ballot.tally.for}
-                        width={choice.ballot.tally.against!}
-                        height="1"
-                        fill="var(--carbon-signal, #a75839)"
-                      />
-                      <rect
-                        x={choice.ballot.tally.expressed}
-                        width={choice.ballot.tally.abstained!}
-                        height="1"
-                        fill="var(--carbon-gray, #7c8794)"
-                      />
-                    </svg>
-                    <strong>
-                      {choice.ballot.tally.for} pour ·{' '}
-                      {choice.ballot.tally.against} contre ·{' '}
-                      {choice.ballot.tally.abstained}{' '}
-                      {choice.ballot.tally.abstained! > 1
-                        ? 'abstentions'
-                        : 'abstention'}
-                    </strong>
-                  </>
-                )}
+                <BallotArc ballot={choice.ballot} />
               </span>
             )}
             {choice.comparison && (
@@ -168,11 +150,6 @@ const ordered = [...choices].sort(
   .amount-preview > span {
     color: var(--carbon-silver, #495f69);
     font-size: 0.77rem;
-  }
-  .vote-preview svg {
-    width: 100%;
-    height: 0.55rem;
-    border-radius: 0.15rem;
   }
   .subject-card .vote-preview strong,
   .subject-card .track-preview strong {

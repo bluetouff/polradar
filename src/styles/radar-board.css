@@ -522,3 +522,207 @@
     width: 44%;
   }
 }
+
+.rb .rb-gallery {
+  background: none;
+  border-block: 1px solid var(--ink);
+  padding: clamp(0.7rem, 2vw, 1.7rem) 0;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.45fr);
+  gap: 0 clamp(1.3rem, 4vw, 4rem);
+}
+.rb-gallery .rb-question {
+  min-width: 0;
+}
+.rb-gallery .rb-question h2 {
+  font-size: clamp(1.42rem, 2.1vw, 1.75rem);
+}
+.rb-gallery .rb-question strong,
+.rb-gallery .rb-places dt {
+  color: var(--carmine);
+}
+.rb-gallery .rb-question p:last-of-type {
+  margin-top: 0.65rem;
+  line-height: 1.45;
+}
+.rb-scenario {
+  display: grid;
+  gap: 0.3rem;
+  margin-block-start: 1rem;
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+.rb-scenario select {
+  min-height: 2.75rem;
+  font: 500 1rem var(--sans);
+  width: 100%;
+  min-width: 0;
+  padding-inline-end: 2.2rem;
+  text-overflow: ellipsis;
+  color: var(--ink);
+  background-color: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 0.2rem;
+}
+.rb-selection {
+  color: var(--muted);
+  font-weight: 450;
+}
+.rb-gallery .rb-places {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(0.6rem, 2.2vw, 2.25rem);
+}
+.rb-gallery:not(.rb-single) .rb-places:has(dd .rb-finish + .rb-finish) {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.1fr);
+}
+.rb-gallery .rb-places > div {
+  display: block;
+  position: relative;
+  border: none;
+  margin: 0;
+  padding: 0;
+}
+.rb-gallery .rb-places > div + div::before {
+  position: absolute;
+  content: '';
+  inset: 0 auto 0 calc(-1 * clamp(0.3rem, 1.1vw, 1.125rem));
+  border-left: 1px solid var(--line);
+}
+.rb-gallery .rb-places dt {
+  text-align: center;
+  font: 650 0.83rem/1.35 var(--sans);
+  padding-block-end: 0.6rem;
+}
+.rb-gallery .rb-places dd {
+  display: flex;
+  gap: clamp(0.45rem, 1.4vw, 1.45rem);
+}
+.rb-gallery .rb-finish {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin: 0;
+  text-align: center;
+}
+.rb-gallery .rb-finish .portrait {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.16;
+  max-width: 13rem;
+  border-radius: 0;
+  filter: grayscale(1);
+}
+.rb-gallery .rb-finish strong {
+  font: 560 clamp(1.05rem, 1.6vw, 1.35rem)/1.1 var(--serif);
+}
+.rb-gallery .rb-track {
+  width: 100%;
+  max-width: 13rem;
+  margin-top: auto;
+}
+.rb-gallery .rb-track i {
+  border-radius: 0;
+  height: 0.48rem;
+  background: var(--line);
+}
+.rb-gallery .rb-track i.filled {
+  background: var(--ink);
+}
+.rb-gallery .rb-count {
+  font-size: 1.06rem;
+}
+.rb-gallery .rb-score {
+  color: var(--carmine);
+  font-weight: 620;
+  font-size: 1.45rem;
+}
+.rb-single .rb-track {
+  display: none;
+}
+.rb-gallery.rb-single .portrait,
+.rb-gallery .rb-finish:hover .portrait {
+  filter: none;
+}
+.rb-gallery > a {
+  min-height: 44px;
+  color: var(--blue);
+}
+@media (max-width: 49rem) {
+  .rb .rb-gallery {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .rb-gallery .rb-places {
+    grid-area: auto;
+    margin-top: 1rem;
+  }
+  .rb-gallery .rb-question p:last-of-type {
+    font-size: 0.9rem;
+  }
+  .rb-scenario {
+    margin-top: 0.65rem;
+  }
+}
+@media (max-width: 32rem) {
+  .rb-gallery .rb-finish strong {
+    min-height: 2.2em;
+  }
+  .rb-gallery .rb-finish .portrait {
+    aspect-ratio: 0.86;
+  }
+  .rb-gallery .rb-finish strong {
+    font-size: 1rem;
+  }
+  .rb-gallery .rb-count,
+  .rb-gallery .rb-count span {
+    font-size: 0.83rem;
+    white-space: normal;
+  }
+  .rb-gallery .rb-places dt {
+    font-size: 0.8rem;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .rb-gallery .portrait {
+    transition: filter 0.2s ease-out;
+  }
+}
+@media not (scripting: enabled) {
+  .rb-scenario {
+    display: none;
+  }
+}
+
+.rb .radar-search {
+  container: radar-input / inline-size;
+}
+@container radar-input (max-width:17rem) {
+  .rb .radar-search nav.intentions {
+    grid-template-columns: minmax(0, 1fr);
+    overflow-wrap: anywhere;
+  }
+  .rb .radar-search form {
+    flex-wrap: wrap;
+  }
+  .rb .radar-search input {
+    width: 50%;
+  }
+}
+@container (max-width:16rem) {
+  .rb-table,
+  #hypotheses .radar-hypothesis-table {
+    min-width: 18rem;
+  }
+  #hypotheses .radar-scores {
+    overflow-x: auto;
+    padding-block: 0.25rem;
+  }
+  #hypotheses .radar-table-controls :is(label, select) {
+    max-width: 100%;
+    min-width: 0;
+  }
+}
+#chronologie-catalogue .radar-result li {
+  overflow-wrap: anywhere;
+}

@@ -1113,3 +1113,225 @@
     border-top: 1px solid var(--line);
   }
 }
+
+.people-index > .registry-heading {
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-bottom: 1rem;
+}
+.people-index .registry-title-line .registry-count {
+  margin: 0;
+  font-size: 0.84rem;
+}
+.people-index .registry-count strong {
+  font-size: 1.55rem;
+  color: var(--carmine);
+}
+.people-index .registry-controls {
+  padding: 0;
+  gap: 0.6rem 1rem;
+  background: none;
+  border: 0;
+  margin-bottom: 0;
+  align-items: center;
+}
+.people-index .registry-controls > p {
+  grid-column: 1/3;
+  margin: 0;
+}
+.registry-view {
+  display: flex;
+  flex-wrap: wrap;
+  max-width: 100%;
+  justify-self: end;
+}
+.registry-view button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.55rem 0.85rem;
+  min-height: 2.75rem;
+  background: none;
+  color: var(--muted);
+  font-size: 0.86rem;
+  font-weight: 580;
+  border: 0;
+  border-bottom: 2px solid var(--line);
+}
+.registry-view button[aria-pressed='true'] {
+  border-color: var(--carmine);
+  color: var(--carmine);
+}
+.registry-view button:hover {
+  color: var(--ink);
+}
+.registry-view .icon {
+  width: 1rem;
+  height: 1rem;
+}
+.people-index #resultats .catalog-pager {
+  padding: 0.45rem 0;
+  margin: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  border-block-start: 1px solid var(--line);
+}
+.people-index .candidate-gallery .person {
+  --inset: 0rem;
+  padding-bottom: 1rem;
+  background: none;
+}
+.people-index .person .person-visual {
+  aspect-ratio: 0.96;
+  border-radius: 0;
+}
+.people-index .person-open {
+  background: var(--paper);
+  color: var(--ink);
+  width: 1.85rem;
+  height: 1.85rem;
+}
+.people-index .person-title h2 {
+  font-weight: 560;
+  font-size: clamp(1.05rem, 1.52vw, 1.4rem);
+}
+.people-index .person .portrait img {
+  filter: grayscale(1);
+}
+.people-index
+  .person:is(:hover, :focus-within, [data-theme-match='yes'])
+  .portrait
+  img {
+  filter: none;
+}
+.people-index .person:is(:hover, :focus-within) .person-open {
+  color: var(--paper);
+  background: var(--carmine);
+}
+.people-index .person-topics span {
+  border-radius: 0;
+}
+.people-index .person-topics [data-covered='yes'] {
+  background: var(--ink);
+}
+.people-index .person-topics [data-active='yes'][data-covered='yes'] {
+  background: var(--carmine);
+  outline-color: var(--carmine);
+}
+.people-index .person[data-theme-match='yes'] .person-count {
+  color: var(--carmine);
+}
+.people-index .person-count {
+  font-size: 0.84rem;
+}
+.people-index .person-status {
+  margin-block: 0.2rem 0.55rem;
+}
+#candidate-list[data-layout='liste'] {
+  grid-template-columns: 1fr;
+  gap: 0;
+}
+#candidate-list[data-layout='liste'] .person {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr) minmax(0, 0.8fr);
+  gap: 0.4rem 1rem;
+  align-items: center;
+  padding: 0.6rem 0;
+}
+#candidate-list[data-layout='liste'] .person-link {
+  display: flex;
+  align-items: center;
+  gap: 0.95rem;
+  grid-row: 1/3;
+}
+#candidate-list[data-layout='liste'] .person-visual {
+  width: clamp(3.2rem, 7vw, 5.25rem);
+  flex: none;
+}
+#candidate-list[data-layout='liste'] .person-title {
+  padding: 0;
+}
+#candidate-list[data-layout='liste'] .person-open {
+  display: none;
+}
+#candidate-list[data-layout='liste'] .person-status {
+  grid-area: 1/2/3;
+  margin: 0;
+}
+#candidate-list[data-layout='liste'] .person-topics {
+  grid-area: 2/3;
+  margin: 0;
+  align-self: start;
+}
+#candidate-list[data-layout='liste'] .person-count {
+  grid-area: 1/3;
+  align-self: end;
+}
+@media (max-width: 44rem) {
+  .people-index > .registry-heading .button {
+    font-size: 0.82rem;
+    padding: 0.45rem 0.8rem;
+  }
+  .people-index .registry-controls > p {
+    grid-column: 1;
+  }
+  .registry-view {
+    justify-self: start;
+  }
+  #candidate-list[data-layout='liste'] .person {
+    grid-template-columns: minmax(0, 1fr) minmax(6.6rem, 30%);
+    column-gap: 0.6rem;
+  }
+  #candidate-list[data-layout='liste'] .person-status {
+    grid-area: 3/1/4/-1;
+  }
+  #candidate-list[data-layout='liste'] .person-topics {
+    grid-area: 2/2;
+    gap: 0.12rem;
+  }
+  #candidate-list[data-layout='liste'] .person-count {
+    grid-area: 1/2;
+  }
+  #candidate-list[data-layout='liste'] .person-link {
+    gap: 0.55rem;
+  }
+  #candidate-list[data-layout='liste'] .person-title h2 {
+    font-size: 1.05rem;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .people-index .person .portrait img {
+    transition: filter 0.2s ease-out;
+  }
+}
+
+.people-index .registry-controls label,
+.people-index .registry-controls > p {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 44rem) {
+  .people-index .registry-controls:has(.registry-extra) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .people-index .registry-extra > div {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+  }
+  .people-index .candidate-gallery:not([data-layout='liste']) {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr));
+  }
+}
+.people-index #resultats {
+  container: registry / inline-size;
+}
+@container registry (max-width:16rem) {
+  #candidate-list[data-layout='liste'] .person {
+    display: flex;
+    align-items: stretch;
+  }
+  #candidate-list[data-layout='liste'] .person-link {
+    flex-wrap: wrap;
+  }
+}

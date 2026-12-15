@@ -19,6 +19,7 @@ import '../styles/votes.css';
 <Base
   title="Propositions et votes passés"
   section="/votes/"
+  mainClass="vote-index"
   description="Les propositions de campagne et les scrutins nominatifs de l’Assemblée nationale, du Sénat et du Parlement européen, avec les résultats et les sources."
 >
   <header class="page-title votes-title">
@@ -35,19 +36,10 @@ import '../styles/votes.css';
       Rechercher un scrutin ou un texte
     </a>
   </header>
-  <nav
-    class="feature-actions"
-    aria-label="Vérifier les votes et les déclarations"
-  >
-    <a class="button" href="#registres">
-      Registres des scrutins
-    </a>
-    <a class="button" href="/votes/textes-senat/">
-      Textes déposés au Sénat
-    </a>
-    <a class="button" href="/economie/declarations/">
-      Déclarations et chiffres publics
-    </a>
+  <nav class="vote-links" aria-label="Vérifier les votes et les déclarations">
+    <a href="#registres">Registres des scrutins</a>
+    <a href="/votes/textes-senat/">Textes déposés au Sénat</a>
+    <a href="/economie/declarations/">Déclarations et chiffres publics</a>
   </nav>
   <div class="votes-workspace" data-votes-workspace>
     <DossierPicker

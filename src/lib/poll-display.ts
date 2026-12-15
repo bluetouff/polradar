@@ -98,7 +98,11 @@ export function pollDisplay(
           pair:
             share === null
               ? []
-              : other.results.map((r) => ({ name: name(r), score: score(r) })),
+              : other.results.map((r) => ({
+                  id: personId(r.id),
+                  name: name(r),
+                  score: score(r),
+                })),
         };
       });
   return {

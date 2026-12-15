@@ -6,6 +6,9 @@ if (list) {
     ...list.querySelectorAll<HTMLElement>('[data-page-item],.measure-row'),
   ];
   const groups = [...list.querySelectorAll<HTMLElement>('[data-page-group]')];
+  const filter = list
+    .closest('.dossier-picker')
+    ?.querySelector<HTMLSelectElement>('[data-vote-candidate]');
   const paginate = domPager(root, restore);
   function restore() {
     const target = document.getElementById(location.hash.slice(1));
@@ -15,12 +18,40 @@ if (list) {
             (el) => el === target || target.contains(el) || el.contains(target),
           )
         : null;
-    paginate(rows, { target: row });
+    const candidate = new URLSearchParams(location.hash.slice(1)).get(
+      'candidat',
+    );
+    const selected =
+      filter &&
+      candidate &&
+      rows.some((item) => item.dataset.voter === candidate)
+        ? candidate
+        : '';
+    if (filter) filter.value = selected;
+    const matches = selected
+      ? rows.filter((item) => {
+          item.hidden = item.dataset.voter !== selected;
+          return !item.hidden;
+        })
+      : rows;
+    paginate(matches, { target: row });
     groups.forEach(
       (group) =>
         (group.hidden = !group.querySelector('.measure-row:not([hidden])')),
     );
     if (row && target) target.scrollIntoView();
+  }
+  if (filter) {
+    filter.closest('label')!.hidden = false;
+    filter.addEventListener('change', () => {
+      const url = new URL(location.href);
+      url.searchParams.delete('page');
+      url.hash = filter.value
+        ? new URLSearchParams({ candidat: filter.value }).toString()
+        : '';
+      history.replaceState(null, '', url);
+      restore();
+    });
   }
   restore();
 }

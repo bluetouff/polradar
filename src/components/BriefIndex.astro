@@ -192,10 +192,8 @@ const olderEditions = editions.slice(recentEditions.length);
     row-gap: 0.3rem;
   }
   .brief-days {
-    padding: clamp(0.75rem, 2vw, 1rem);
-    border: 1px solid var(--line);
-    border-radius: var(--surface-radius);
-    background: var(--light);
+    padding-block: 0.85rem;
+    border-block-start: 2px solid var(--ink);
     overflow-wrap: anywhere;
   }
   .brief-days h2 {
@@ -214,8 +212,7 @@ const olderEditions = editions.slice(recentEditions.length);
     margin: 0;
     padding: 0;
     list-style: none;
-    border: 1px solid var(--line);
-    border-radius: var(--surface-radius);
+    border-block: 1px solid var(--line);
     background: var(--line);
     overflow: hidden;
   }
@@ -227,7 +224,7 @@ const olderEditions = editions.slice(recentEditions.length);
     block-size: 100%;
     min-block-size: var(--target-size);
     padding: 0.45rem 0.6rem;
-    background: var(--sheet);
+    background: var(--paper);
     color: var(--ink);
     text-decoration: none;
     text-underline-offset: 0.18em;
@@ -259,7 +256,8 @@ const olderEditions = editions.slice(recentEditions.length);
     grid-template-columns: minmax(0, 1fr) auto;
     gap: 0.25rem 0.5rem;
     padding: 0.65rem 0.75rem 0.65rem 0.65rem;
-    border-inline-start: 2px solid var(--accent);
+    border-inline-start: 2px solid var(--carmine);
+    background: var(--light);
   }
   .brief-day-label {
     grid-column: 1 / -1;
@@ -271,6 +269,7 @@ const olderEditions = editions.slice(recentEditions.length);
     font-size: 0.86rem;
   }
   .brief-day-latest time strong {
+    color: var(--carmine);
     display: inline;
     margin-inline-end: 0.15rem;
     font: 400 1.45rem / 1.05 var(--serif);
@@ -329,6 +328,13 @@ const olderEditions = editions.slice(recentEditions.length);
     }
   }
   @media (max-width: 44rem) {
+    .brief-days {
+      padding-block: 0;
+      border-top: 0;
+    }
+    .brief-index-layout {
+      gap: 0.45rem;
+    }
     .brief-days .reading-meta {
       position: absolute;
       clip-path: inset(50%);

@@ -125,6 +125,15 @@ if (controls) {
     update(false);
   }
   controls.hidden = false;
+  const views = controls.querySelectorAll<HTMLButtonElement>('[data-layout]');
+  for (const button of views) {
+    button.addEventListener('click', () => {
+      document.getElementById('candidate-list')!.dataset.layout =
+        button.dataset.layout;
+      for (const view of views)
+        view.setAttribute('aria-pressed', String(view === button));
+    });
+  }
   query.addEventListener('input', () => update());
   theme.addEventListener('change', () => update());
   statusFilter.addEventListener('change', () => update());

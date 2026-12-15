@@ -1,0 +1,36 @@
+---
+import {
+  briefIllustration,
+  briefIllustrationWidth,
+  briefIllustrationHeight,
+} from '../lib/brief-illustrations.mjs';
+interface Props {
+  subject: 'commune' | 'recherche';
+}
+const art = briefIllustration(
+  Astro.props.subject === 'commune'
+    ? 'natacha-polony-reunions-nievre'
+    : 'le-havre-enquete-depenses-communaute-urbaine',
+);
+---
+
+{art && (
+  <img
+    class="lookup-art"
+    src={art.src}
+    alt=""
+    width={briefIllustrationWidth}
+    height={briefIllustrationHeight}
+    decoding="async"
+  />
+)}
+<style>
+  .lookup-art {
+    display: block;
+    width: 100%;
+    height: auto;
+    filter: var(--cover-ink, none);
+    align-self: center;
+    justify-self: end;
+  }
+</style>

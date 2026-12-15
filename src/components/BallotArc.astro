@@ -1,0 +1,112 @@
+---
+import type { voteCases } from '../lib/votes-data';
+interface Props {
+  ballot: (typeof voteCases)[number]['ballots'][number];
+}
+const { ballot } = Astro.props;
+const { tally } = ballot;
+const motion = ballot.kind === 'motion-censure';
+const groups = motion
+  ? []
+  : [
+      { label: 'pour', votes: tally.for, offset: 0 },
+      { label: 'contre', votes: tally.against!, offset: tally.for },
+      {
+        label: tally.abstained! > 1 ? 'abstentions' : 'abstention',
+        votes: tally.abstained!,
+        offset: tally.expressed,
+      },
+    ];
+---
+
+{motion ? (
+  <strong>
+    {tally.for} voix pour la motion · {tally.majority} requises
+  </strong>
+) : (
+  <span class="division">
+    <svg
+      role="img"
+      aria-label={`${tally.voters} votants`}
+      viewBox="0 0 124 69"
+      fill="none"
+    >
+      {groups.map(({ votes, offset }) => (
+        <path
+          d="M 9 62 A 53 53 0 0 1 115 62"
+          pathLength={tally.voters}
+          stroke-width="14"
+          stroke="currentColor"
+          stroke-dasharray={votes + ' ' + tally.voters}
+          stroke-dashoffset={-offset}
+        />
+      ))}
+      <text x="62" y="46" text-anchor="middle" fill="currentColor">
+        {tally.voters}
+      </text>
+      <text x="62" y="61" text-anchor="middle" fill="currentColor">
+        votants
+      </text>
+    </svg>
+    <strong>
+      {groups.map(({ votes, label }) => (
+        <span>
+          <b>{votes}</b> {label}
+        </span>
+      ))}
+    </strong>
+  </span>
+)}
+<style>
+  .division {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    width: 100%;
+    gap: 0.8rem;
+    color: var(--ink);
+  }
+  .division svg {
+    width: 100%;
+    max-width: 9rem;
+    margin-inline: auto;
+    font: 500 11px var(--sans);
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+  text:first-of-type {
+    font: 550 24px var(--serif);
+  }
+  .division strong {
+    display: grid;
+    gap: 0.18rem;
+    font: 440 0.81rem/1.35 var(--sans);
+  }
+  .division strong span {
+    display: flex;
+    align-items: center;
+    gap: 0.32rem;
+  }
+  .division b {
+    font-weight: 680;
+    font-variant-numeric: tabular-nums;
+  }
+  .division strong span::before {
+    content: '';
+    width: 0.5rem;
+    height: 0.5rem;
+    background: var(--vote);
+    border-radius: 50%;
+  }
+  .division :is(path, span):nth-of-type(1) {
+    --vote: var(--carbon-bright, #146662);
+  }
+  .division :is(path, span):nth-of-type(2) {
+    --vote: var(--carmine);
+  }
+  .division :is(path, span):nth-of-type(3) {
+    --vote: var(--carbon-gray, #8293a1);
+  }
+  path {
+    color: var(--vote);
+  }
+</style>

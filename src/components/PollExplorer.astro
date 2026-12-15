@@ -312,7 +312,16 @@ const noIntention =
               ) : (
                 <>
                   {item.pair.map((person) => (
-                    <span>
+                    <span class="duel-side">
+                      {!english && portraits.has(person.id) && (
+                        <span class="duel-face" aria-hidden="true">
+                          <CandidatePortrait
+                            candidate={portraits.get(person.id)!}
+                            compact
+                            {language}
+                          />
+                        </span>
+                      )}
                       {person.name} <strong>{person.score}</strong>
                     </span>
                   ))}

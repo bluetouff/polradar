@@ -405,3 +405,142 @@
     display: none;
   }
 }
+
+.survey-index .poll-index-facts dd {
+  color: var(--carmine);
+}
+.survey-index #poll-options {
+  border-radius: 0;
+  border-inline: 0;
+  padding-inline: 0;
+  background: none;
+}
+.survey-index #poll-options summary {
+  color: var(--ink);
+}
+.survey-index #poll-bar-date {
+  border-color: var(--carmine);
+}
+.survey-index #poll-bars .poll-face,
+.survey-index #poll-bars .portrait {
+  border-radius: 0;
+}
+.survey-index #poll-bars:not([data-duel='true']) .poll-bar-row > span {
+  font: 550 1.16rem/1.16 var(--serif);
+}
+.survey-index #poll-bars .poll-bar-row > svg {
+  border-radius: 0;
+}
+.survey-index #poll-bars .poll-bar-row:hover {
+  background: var(--light);
+}
+.survey-index .poll-face img,
+.duel-face img {
+  filter: grayscale(1);
+}
+.survey-index
+  :is(.poll-bar-row:hover, .poll-duels a:is(:hover, :focus-visible))
+  img {
+  filter: none;
+}
+.survey-index #poll-bars[data-duel='true'] {
+  --face: clamp(5.5rem, 15vw, 9rem);
+  border-block-start: 1px solid var(--ink);
+  padding-block-start: 0.65rem;
+}
+.survey-index #poll-bars[data-duel='true'] .poll-bar-row > span {
+  font: 550 clamp(1.15rem, 1.8vw, 1.55rem)/1.12 var(--serif);
+}
+.survey-index #poll-bars[data-duel='true'] .poll-bar-row strong {
+  font-size: clamp(1.4rem, 3vw, 2rem);
+}
+.survey-index #poll-related .poll-duels {
+  background: var(--carbon-surface, #162e3a);
+  border-radius: 0;
+  border-top: 3px solid var(--carbon-signal, #192f3b);
+  container-type: inline-size;
+}
+.survey-index #poll-related .poll-duels h3 {
+  font-size: 1.45rem;
+}
+.survey-index #poll-related .poll-duels .duel-side {
+  position: relative;
+  min-height: 3.3rem;
+  overflow-wrap: anywhere;
+  line-height: 1.25;
+  font-size: 0.9rem;
+  padding-inline-start: 3.5rem;
+}
+.survey-index #poll-related .duel-side + .duel-side {
+  padding-inline: 0 3.5rem;
+}
+.duel-face {
+  display: block;
+  width: 2.9rem;
+  height: 3.25rem;
+  position: absolute;
+  inset: 0 auto auto 0;
+  overflow: hidden;
+}
+.duel-side + .duel-side .duel-face {
+  left: auto;
+  right: 0;
+}
+.survey-index .poll-duels .duel-side:not(:has(.duel-face)) {
+  padding: 0;
+}
+.survey-index .poll-duels .poll-split svg {
+  border-radius: 0;
+  height: 0.5rem;
+}
+.survey-index .poll-duels .duel-side strong {
+  font-size: 1.35rem;
+  letter-spacing: -0.02em;
+}
+@container (max-width:23rem) {
+  .survey-index #poll-related .poll-duels a .duel-side {
+    padding: 0;
+  }
+  .duel-face {
+    position: static;
+  }
+  .duel-side + .duel-side .duel-face {
+    align-self: end;
+  }
+}
+@container (max-width:40rem) {
+  .survey-index #poll-bars:not([data-duel='true']) .poll-bar-row > span {
+    font-size: 1.06rem;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .survey-index .poll-face img,
+  .duel-face img {
+    transition: filter 0.2s ease-out;
+  }
+}
+
+.survey-index :is(.poll-quick-links, .poll-resources, .duel-side) {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 36rem) {
+  main.survey-index nav.poll-quick-links {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr));
+  }
+}
+@container (max-width:15rem) {
+  .survey-index #poll-bars .poll-scale span:is(:nth-child(2), :nth-child(4)) {
+    display: none;
+  }
+  .survey-index #poll-bars .poll-scale {
+    margin-left: 0;
+  }
+  .survey-index #poll-bars .poll-bar-row:not(:has(svg)) > strong {
+    overflow-wrap: anywhere;
+    max-width: 100%;
+  }
+  .survey-index #poll-bars[data-duel='true'] {
+    --face: 3rem;
+    gap: 0.45rem;
+  }
+}

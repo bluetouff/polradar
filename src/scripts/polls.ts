@@ -123,7 +123,14 @@ function renderResults(view: ReturnType<typeof pollDisplay>) {
       if (item.share === null) link.textContent = item.title;
       else {
         for (const person of item.pair) {
-          const side = el('span', person.name + ' ');
+          const side = el('span', person.name + ' ', 'duel-side');
+          const portrait = document.getElementById('poll-face-' + person.id);
+          if (!english && portrait instanceof HTMLTemplateElement) {
+            const face = el('span', undefined, 'duel-face');
+            face.setAttribute('aria-hidden', 'true');
+            face.append(portrait.content.cloneNode(true));
+            side.prepend(face);
+          }
           side.append(el('strong', person.score));
           link.append(side);
         }

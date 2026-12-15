@@ -1,6 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
-import Icon from '../../components/Icon.astro';
+import LookupArt from '../../components/LookupArt.astro';
 import DossierCommune from '../../components/DossierCommune.astro';
 import { sruSource, aplPage } from '../../lib/dossiers-territoriaux';
 import '../../styles/dossiers-terrain.css';
@@ -11,10 +11,7 @@ import '../../styles/dossiers-terrain.css';
   section="/territoires/"
   description="Logements sociaux, médecins généralistes, population, logements vacants et participation électorale par commune, avec les définitions, les millésimes et les propositions associées."
 >
-  <header class="page-title feature-title">
-    <span class="feature-emblem">
-      <Icon name="map-pin" />
-    </span>
+  <header class="page-title commune-title">
     <div>
       <h1>Les chiffres de ma commune</h1>
       <p>
@@ -22,14 +19,15 @@ import '../../styles/dossiers-terrain.css';
         garde son année et son périmètre.
       </p>
     </div>
+    <LookupArt subject="commune" />
+    <nav aria-label="Données locales">
+      <a href="#commune">Chercher une commune</a>
+      <a data-election-link href="/communes/">
+        Résultats de 2022
+      </a>
+      <a href={aplPage}>Accès aux soins par département</a>
+    </nav>
   </header>
-  <nav class="reading-links" aria-label="Données locales">
-    <a href="#commune">Chercher une commune</a>
-    <a data-election-link href="/communes/">
-      Résultats de 2022
-    </a>
-    <a href={aplPage}>Accès aux soins par département</a>
-  </nav>
   <section class="terrain-panel" id="commune">
     <DossierCommune mode="sru" crosswalk />
     <p class="terrain-note">
@@ -43,3 +41,99 @@ import '../../styles/dossiers-terrain.css';
     </p>
   </section>
 </Base>
+<style>
+  header.page-title.commune-title {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) min(30%, 20rem);
+    gap: 0.6rem 1rem;
+    align-content: center;
+    padding-block: 0.2rem 0.9rem;
+    margin-bottom: 1rem;
+  }
+  .commune-title :global(.lookup-art) {
+    grid-area: 1/2/3;
+  }
+  .commune-title > div {
+    align-self: end;
+  }
+  .commune-title nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem 1.15rem;
+    align-self: start;
+    color: var(--blue);
+    font: 580 0.88rem/1.48 var(--sans);
+  }
+  #commune {
+    background: transparent;
+    padding: 0;
+    border: none;
+    margin-top: 0;
+  }
+  #commune :global(.terrain-result) {
+    padding-top: 1.05rem;
+    border-top: 2px solid var(--ink);
+  }
+  #commune :global(.territory-result-heading h2) {
+    font: 560 1.7rem/1.25 var(--serif);
+  }
+  #commune :global(.local-metrics div:not([data-missing]) dd) {
+    font: 540 clamp(1.95rem, 3.8cqi, 3rem)/1.1 var(--serif);
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+  @media (max-width: 44rem) {
+    header.page-title.commune-title {
+      gap: 0.55rem 0.4rem;
+      grid-template-columns: minmax(0, 1fr) 32%;
+    }
+    .commune-title > div {
+      display: contents;
+    }
+    .commune-title :global(.lookup-art) {
+      grid-row: 1;
+    }
+    .commune-title :is(p, nav) {
+      grid-column: 1/-1;
+    }
+    .commune-title nav {
+      font-size: 0.82rem;
+    }
+    .commune-title a {
+      min-height: 1.6rem;
+    }
+  }
+
+  @container sru-lookup (max-width:16rem) {
+    #commune :global(.local-metrics > div) {
+      min-width: 0;
+      padding-inline-end: 0;
+      overflow-wrap: anywhere;
+    }
+    #commune :global(.local-metrics div:not([data-missing]) dd) {
+      font-size: clamp(1.05rem, 14cqi, 1.95rem);
+    }
+    #commune :global(.local-metrics :is(.people, .dial)) {
+      position: static;
+      transform: none;
+      width: 2.5rem;
+      grid-row: 4;
+    }
+    #commune :global(.gp) {
+      padding: 0.45rem;
+      overflow-wrap: anywhere;
+      grid-template-columns: minmax(0, 1fr);
+    }
+    #commune :global(.gp h3) {
+      flex-wrap: wrap;
+    }
+    #commune :global(.gp dl > div) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    #commune :global(.gp dd) {
+      grid-row: 2;
+    }
+    #commune :global(.gp .bar) {
+      grid-row: 3;
+    }
+  }
+</style>

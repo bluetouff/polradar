@@ -10,6 +10,7 @@ import Pager from '../components/Pager.astro';
 import SearchResultCards from '../components/SearchResultCards.astro';
 import AnswerResults from '../components/AnswerResults.astro';
 import SearchQuery from '../components/SearchQuery.astro';
+import LookupArt from '../components/LookupArt.astro';
 import { pageRange } from '../lib/pagination';
 import '../styles/search-workbench.css';
 interface Props {
@@ -53,6 +54,7 @@ const recent = current
 <Base title={page === 1 ? 'Recherche' : `Recherche · page ${page}`} noindex>
   <header class="page-title">
     <h1>Recherche</h1>
+    <LookupArt subject="recherche" />
     <p>
       Candidats, propositions, lois, scrutins et chiffres publics.
       <a href="/mentions/confidentialite/#recherche">
@@ -61,6 +63,7 @@ const recent = current
     </p>
   </header>
   <form inert id="search-form" class="search-workbench" role="search">
+    <LookupArt subject="recherche" />
     <SearchQuery
       id="search-query"
       label="Rechercher dans Polradar"
@@ -344,6 +347,62 @@ const recent = current
   .search-workbench .reader-options {
     margin-block-end: 0;
   }
+  #search-form {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) min(31%, 25rem);
+    column-gap: clamp(1rem, 4vw, 4rem);
+    max-width: none;
+    padding: 0.3rem 0;
+    border: 0;
+    box-shadow: none;
+    background: none;
+  }
+  #search-form > :global(*) {
+    grid-column: 1;
+    min-width: 0;
+  }
+  #search-form > :global(.lookup-art) {
+    grid-area: 1/2/5;
+  }
+  #search-form :global(#search-query) {
+    border: 1px solid var(--ink);
+    font-size: 1.12rem;
+    border-radius: 0.2rem;
+  }
+  #search-form #search-options {
+    border-inline: none;
+    border-radius: 0;
+    background: none;
+    padding-inline: 0;
+  }
+  header.page-title :global(.lookup-art) {
+    display: none;
+  }
+  @media (max-width: 48rem) {
+    #search-form {
+      display: block;
+    }
+    #search-form > :global(.lookup-art) {
+      display: none;
+    }
+    header.page-title {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 32%;
+      align-items: center;
+    }
+    header.page-title :global(.lookup-art) {
+      display: block;
+      max-width: 9rem;
+    }
+    header.page-title p {
+      grid-column: 1/-1;
+    }
+  }
+  @media not (scripting: enabled) {
+    #search-form[inert] {
+      display: none;
+    }
+  }
   .facet-filters > .candidate-filter {
     flex-basis: 15rem;
   }
@@ -404,7 +463,9 @@ const recent = current
     margin-block: 1.25rem;
   }
   .search-discovery h2 {
-    font-size: 1.12rem;
+    font: 550 1.35rem/1.25 var(--serif);
+    border-top: 2px solid var(--ink);
+    padding-top: 0.9rem;
     margin: 0 0 0.4rem;
   }
   .search-discovery ul {
@@ -458,6 +519,9 @@ const recent = current
   }
   .discovery-topics a {
     text-decoration: none;
+    border-bottom: 1px solid var(--line);
+    font-weight: 550;
+    font-size: 0.91rem;
   }
   .discovery-topics a:hover {
     text-decoration: underline;
@@ -468,8 +532,6 @@ const recent = current
   }
   .discovery-recent {
     grid-column: 1 / -1;
-    border-block-start: 1px solid var(--line);
-    padding-top: 0.85rem;
   }
   .discovery-recent ul {
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
@@ -481,8 +543,10 @@ const recent = current
     padding-block: 0.4rem;
   }
   .discovery-recent time {
-    color: var(--muted);
-    font-size: 0.78rem;
+    color: var(--carmine);
+    font-size: 0.82rem;
+    font-weight: 590;
+    grid-row: 1;
   }
   .advanced-results :global(.result-meta) {
     font: 600 0.78rem/1.35 var(--sans);

@@ -405,6 +405,17 @@ async function start() {
       );
     }
     if (!app) return;
+    for (const kind of ['candidates', 'themes'] as const) {
+      const count = app.querySelector<HTMLElement>(
+        `[data-follow-count="${kind}"]`,
+      );
+      if (count)
+        count.textContent =
+          count
+            .closest('section')!
+            .querySelectorAll('[data-follow-kind][aria-pressed="true"]')
+            .length + ' /';
+    }
     updateFeed?.(prefs, previousVisit);
     const result = document.querySelector<HTMLElement>('#follow-results')!,
       feeds = document.querySelector<HTMLElement>('#follow-feeds')!;

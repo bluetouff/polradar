@@ -25,9 +25,18 @@ const href = survey
   ? t('/radar/enquetes/', '/en/radar/surveys/') + survey.id + '/'
   : poll.url;
 const count = rows.length;
+const scenarios = rows.map((row) => firstRoundPlaces([row]));
+const gallery =
+  !en &&
+  places[0].length === 1 &&
+  places[1].length <= 2 &&
+  places.flat().every(({ id }) => id && portraits.has(id));
 ---
 
-<section class="rb-first" aria-labelledby="rb-first-title">
+<section
+  class:list={['rb-first', { 'rb-gallery': gallery }]}
+  aria-labelledby="rb-first-title"
+>
   <div class="rb-question">
     <p>
       <strong>{poll.institute}</strong>
@@ -55,8 +64,22 @@ const count = rows.length;
             `The pollster tested ${count} first-round scenarios. Each scenario puts a list of candidates to voters.`,
           )}
     </p>
+    {!en && count > 1 && (
+      <label class="rb-scenario">
+        Isoler un scénario
+        <select disabled aria-controls="rb-podium">
+          <option value="">Tous les scénarios ({count})</option>
+          {rows.map((row, index) => (
+            <option value={index} data-href={row.url}>
+              {row.title}
+            </option>
+          ))}
+        </select>
+        <span hidden class="rb-selection"></span>
+      </label>
+    )}
   </div>
-  <dl class="rb-places">
+  <dl class="rb-places" id="rb-podium" aria-live="polite">
     {places.map((group, i) => (
       <div>
         <dt>{i ? t('2ᵉ place', '2nd place') : t('1ʳᵉ place', '1st place')}</dt>
@@ -66,7 +89,11 @@ const count = rows.length;
             return (
               <div class:list={['rb-finish', { 'rb-undecided': !id }]}>
                 {person && (
-                  <CandidatePortrait candidate={person} compact {language} />
+                  <CandidatePortrait
+                    candidate={person}
+                    compact={!gallery}
+                    {language}
+                  />
                 )}
                 <strong>
                   {tied
@@ -74,10 +101,30 @@ const count = rows.length;
                     : (names.get(id) ?? t('Rang indéterminé', 'Rank unknown'))}
                 </strong>
                 <span class="rb-track" aria-hidden="true">
-                  {rows.map((_, j) => (
-                    <i class:list={{ filled: j < n }} />
-                  ))}
+                  {scenarios.map((scenario, j) => {
+                    const place = scenario[i][0];
+                    const filled = en
+                      ? j < n
+                      : place.id === id && place.tied === tied;
+                    const score =
+                      filled && id
+                        ? rows[j].results.find(
+                            (r: { id: string }) => r.id === id,
+                          )?.value
+                        : null;
+                    return (
+                      <i
+                        class:list={{ filled }}
+                        data-score={
+                          en || score == null
+                            ? undefined
+                            : score.toLocaleString('fr-FR') + ' %'
+                        }
+                      />
+                    );
+                  })}
                 </span>
+                {!en && <span class="rb-score" hidden></span>}
                 <span class="rb-count">
                   {n} {t('fois', n === 1 ? 'time' : 'times')}{' '}
                   <span>
@@ -98,3 +145,41 @@ const count = rows.length;
     →
   </a>
 </section>
+<script>
+  const prompt = document.querySelector<HTMLLabelElement>('.rb-scenario');
+  if (prompt) {
+    const select = prompt.querySelector('select')!;
+    const section = prompt.closest('section')!;
+    const link = section.querySelector('a')!;
+    const all = link.href;
+    const text = link.textContent;
+    const description = prompt.querySelector<HTMLElement>('.rb-selection')!;
+    function showScenario() {
+      const option = select.selectedOptions[0];
+      const single = !!option?.dataset.href;
+      description.hidden = !single;
+      description.textContent = single
+        ? option.textContent + ' · Intentions de vote exprimées'
+        : '';
+      section.classList.toggle('rb-single', single);
+      for (const entry of section.querySelectorAll<HTMLElement>('.rb-finish')) {
+        const mark =
+          entry.querySelectorAll<HTMLElement>('.rb-track i')[
+            select.selectedIndex - 1
+          ];
+        entry.hidden = single && !mark?.classList.contains('filled');
+        entry.querySelector<HTMLElement>('.rb-count')!.hidden = single;
+        const score = entry.querySelector<HTMLElement>('.rb-score')!;
+        score.textContent = single ? (mark?.dataset.score ?? '') : '';
+        score.hidden = !score.textContent;
+      }
+      link.href = option?.dataset.href || all;
+      link.textContent = single
+        ? 'Voir tous les scores de cette liste →'
+        : text;
+    }
+    select.disabled = false;
+    select.addEventListener('change', showScenario);
+    showScenario();
+  }
+</script>

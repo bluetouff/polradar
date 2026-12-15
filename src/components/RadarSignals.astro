@@ -432,7 +432,7 @@ const menu = [
   }
   @media (max-width: 34rem) {
     .rb-index {
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.6rem), 1fr));
       gap: 1rem 0.7rem;
     }
     .rb-index a {

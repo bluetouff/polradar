@@ -111,10 +111,6 @@
     color: var(--carbon-bright, #235567);
     font-size: 0.82rem;
   }
-  main .subject-card .vote-preview svg {
-    border-radius: 1rem;
-    height: 0.48rem;
-  }
   main .topic-atlas {
     gap: clamp(0.65rem, 1.15vw, 1rem);
   }

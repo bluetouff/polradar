@@ -29,6 +29,7 @@ const statuses = [
   title="Candidats à la présidentielle 2027"
   description="Retrouvez les candidatures à la présidentielle 2027, leur statut, les propositions documentées et les textes cités dans chaque dossier."
   section="/candidats/"
+  mainClass="people-index"
 >
   <header class="registry-heading">
     <div>
@@ -39,11 +40,10 @@ const statuses = [
           <span>candidatures suivies</span>
         </p>
       </div>
-      <p>
-        Statut, propositions, programme et votes documentés pour chaque
-        candidat.
-      </p>
     </div>
+    <a class="button primary" href="/comparer/">
+      <Icon name="exchange" /> Comparer les programmes
+    </a>
   </header>
   <div class="registry-controls" data-candidate-controls hidden>
     <label>
@@ -81,11 +81,28 @@ const statuses = [
       </div>
     </details>
     <p role="status" data-candidate-status aria-live="polite"></p>
-  </div>
-  <div class="registry-legend">
-    <span>Par ordre alphabétique du nom</span>
-    <p>Les repères colorés indiquent les thèmes documentés dans Polradar.</p>
-    <a href="/credits-photos/">Crédits photos ↗</a>
+    <div
+      class="registry-view"
+      role="group"
+      aria-label="Affichage des candidatures"
+    >
+      <button
+        type="button"
+        aria-pressed="true"
+        aria-controls="candidate-list"
+        data-layout="portraits"
+      >
+        <Icon name="people" /> Portraits
+      </button>
+      <button
+        type="button"
+        aria-pressed="false"
+        aria-controls="candidate-list"
+        data-layout="liste"
+      >
+        <Icon name="menu" /> Liste
+      </button>
+    </div>
   </div>
   <PagedResults total={activeCandidates.length}>
     <div class="candidate-gallery" id="candidate-list">
@@ -94,11 +111,13 @@ const statuses = [
       ))}
     </div>
   </PagedResults>
+  <div class="registry-legend">
+    <span>Par ordre alphabétique du nom</span>
+    <p>Les repères colorés indiquent les thèmes documentés dans Polradar.</p>
+    <a href="/credits-photos/">Crédits photos ↗</a>
+  </div>
   <aside class="registry-tools">
     <nav class="feature-actions" aria-label="Explorer les candidatures">
-      <a class="button" href="/comparer/">
-        Comparer les programmes
-      </a>
       <a class="button" href="/themes/">
         Parcourir les thèmes
       </a>
