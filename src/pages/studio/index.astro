@@ -1,4 +1,5 @@
 ---
+import ChartInk from '../../components/ChartInk.astro';
 import Base from '../../layouts/Base.astro';
 import Icon from '../../components/Icon.astro';
 import { studioCreditHeight, studioRights } from '../../lib/studio-rights';
@@ -221,7 +222,10 @@ const institutes = [
         <select id="studio-card"></select>
       </div>
       <figure>
-        <figcaption class="reading-meta">Aperçu du fichier</figcaption>
+        <figcaption class="reading-meta">
+          <span class="studio-file-label">Aperçu du fichier</span>
+          <ChartInk id="studio-ink" />
+        </figcaption>
         <img
           id="studio-img"
           src={first.live}

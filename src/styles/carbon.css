@@ -97,6 +97,7 @@
     --carbon-rose: #ffacae;
     --carbon-ember: #cb3542;
     --carbon-gray: #a0a0a0;
+    --carbon-map-high: #c8c8c8;
     --carbon-ash: #686868;
     --cover-backdrop: transparent;
     --cover-ink: grayscale(1) invert(1) contrast(1.05) brightness(1.12);
@@ -161,6 +162,29 @@
   }
   [data-appearance='dark'] .dossier-chart [fill='#a5b8c2'] {
     fill: var(--carbon-gray);
+  }
+  [data-appearance='dark'] .dossier-chart [fill='#f1f7f5'] {
+    fill: var(--carbon-raised);
+  }
+  [data-appearance='dark'] .dossier-chart [stroke='#24665f'] {
+    stroke: var(--carbon-signal);
+  }
+  [data-appearance='dark'] .dossier-chart g[fill='#173746'] {
+    fill: var(--carbon-bright);
+  }
+  [data-appearance='dark'] .dossier-chart rect[fill='#173746'] {
+    fill: var(--carbon-deep-red);
+  }
+  [data-appearance='dark'] [aria-labelledby='ofgl-graph-title'] {
+    [fill='#586a78'] {
+      fill: var(--carbon-ash);
+    }
+    [fill='#236b79'] {
+      fill: var(--carbon-silver);
+    }
+    [fill='#466da5'] {
+      fill: var(--carbon-signal);
+    }
   }
   [data-appearance='dark'] select {
     appearance: auto;

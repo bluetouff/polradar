@@ -260,7 +260,11 @@
   color: var(--carbon-bright, #173543);
 }
 .studio-zoom::backdrop {
-  background: rgb(17 42 58 / 72%);
+  background: color-mix(
+    in srgb,
+    var(--carbon-inverse, #112a3a) 72%,
+    transparent
+  );
 }
 .studio-zoom header {
   display: flex;

@@ -119,7 +119,8 @@
 }
 .terrain-map .selected-area {
   stroke: var(--carbon-signal, #8b3f15);
-  stroke-width: 3;
+  stroke-width: 4;
+  vector-effect: non-scaling-stroke;
   paint-order: stroke fill;
 }
 .terrain-map-lookup select {

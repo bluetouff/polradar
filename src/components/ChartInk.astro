@@ -1,0 +1,94 @@
+---
+interface Props {
+  id: 'studio-ink' | 'embed-ink' | 'paths-ink' | 'payroll-ink';
+  language?: 'fr' | 'en';
+}
+const { id, language = 'fr' } = Astro.props;
+// Separate the pale map classes from the unavailable area and the paper.
+const ramp =
+  '.025 .08 .17 .33 .38 .44 .50 .56 .62 .68 .73 .78 .82 .86 .9 .94 .97 .99 1 1 1';
+---
+
+<svg
+  class="chart-ink"
+  width="0"
+  height="0"
+  viewBox="0 0 1 1"
+  aria-hidden="true"
+>
+  <filter
+    id={id}
+    x="0%"
+    y="0%"
+    width="100%"
+    height="100%"
+    color-interpolation-filters="sRGB"
+  >
+    <feColorMatrix
+      in="SourceGraphic"
+      values="
+      -0.15 -0.75 -0.10 0 1
+      -0.15 -0.75 -0.10 0 1
+      -0.15 -0.75 -0.10 0 1
+       0     0     0    1 0"
+    />
+    <feComponentTransfer result="ink">
+      <feFuncR type="table" tableValues={ramp} />
+      <feFuncG type="table" tableValues={ramp} />
+      <feFuncB type="table" tableValues={ramp} />
+    </feComponentTransfer>
+    {/* Isolate the rust and violet series from the teal inks and neutral paper. */}
+    <feColorMatrix
+      in="SourceGraphic"
+      values="
+      0   0 0 0 1
+      0   0 0 0 .4
+      0   0 0 0 .42
+      9 -13 4 0 -.2"
+    />
+    <feComposite in2="ink" operator="atop" />
+  </filter>
+</svg>
+{id !== 'payroll-ink' && (
+  <span class="chart-ink-note">
+    {language === 'en'
+      ? 'Carbon preview · Full-colour export'
+      : 'Aperçu Carbone · Export en couleurs'}
+  </span>
+)}
+
+<style is:global>
+  .chart-ink {
+    position: absolute;
+    pointer-events: none;
+  }
+  .chart-ink-note {
+    display: none;
+  }
+  @media screen and (forced-colors: none) {
+    [data-appearance='dark'] {
+      .studio-file-label {
+        display: none;
+      }
+      .chart-ink-note {
+        display: block;
+        margin-block-end: 0.6rem;
+        color: var(--muted);
+        font-size: 0.82rem;
+      }
+      .studio-proof figure img,
+      .studio-zoom-scroll img {
+        filter: url(#studio-ink);
+      }
+      .embed-preview img {
+        filter: url(#embed-ink);
+      }
+      .rp-publication img {
+        filter: url(#paths-ink);
+      }
+      .payroll-chart {
+        filter: url(#payroll-ink);
+      }
+    }
+  }
+</style>

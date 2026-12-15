@@ -1,4 +1,5 @@
 ---
+import ChartInk from './ChartInk.astro';
 import DataGraphicEmbed from './DataGraphicEmbed.astro';
 import SalaryCalculator from './SalaryCalculator.astro';
 import {
@@ -49,7 +50,9 @@ const salaryData = {
       </p>
     </div>
     <figure>
+      <ChartInk id="payroll-ink" />
       <img
+        class="payroll-chart"
         src={salaryImage}
         width={graphic.width}
         height={graphic.height + studioCreditHeight}

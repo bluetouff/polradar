@@ -21,7 +21,10 @@ const { mode, language = 'fr' } = Astro.props;
 const t = (fr: string, en: string) => (language === 'en' ? en : fr);
 const aplBins = aplScale(language);
 const health = mode === 'apl';
-const outside = { label: t('Hors champ', 'Outside scope'), fill: '#dadcda' };
+const outside = {
+  label: t('Hors champ', 'Outside scope'),
+  fill: 'var(--carbon-selected, #dadcda)',
+};
 const islands = ['Guadeloupe', 'Martinique', 'Guyane', 'La Réunion', 'Mayotte'];
 ---
 
@@ -329,10 +332,13 @@ const islands = ['Guadeloupe', 'Martinique', 'Guyane', 'La Réunion', 'Mayotte']
       document
         .querySelector('.terrain-map .selected-area')
         ?.classList.remove('selected-area');
-      if (option.value)
-        document
-          .getElementById('apl-dep-' + option.value)
-          ?.classList.add('selected-area');
+      if (!option.value) return;
+      const area = document.getElementById('apl-dep-' + option.value);
+      if (area) {
+        // Paint the outline above adjacent departments on shared boundaries.
+        area.parentElement?.append(area);
+        area.classList.add('selected-area');
+      }
     };
     selector.addEventListener('change', update);
     window.addEventListener('pageshow', update);

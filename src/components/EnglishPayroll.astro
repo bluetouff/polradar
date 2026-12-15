@@ -1,4 +1,5 @@
 ---
+import ChartInk from './ChartInk.astro';
 import SalaryCalculator from './SalaryCalculator.astro';
 import { euro, payrolls, salaryGraphic, salaryLaw } from '../lib/csg-paie.mjs';
 import { studioCreditHeight } from '../lib/studio-rights';
@@ -38,7 +39,9 @@ const example = payrolls[0];
       </p>
     </div>
     <figure>
+      <ChartInk id="payroll-ink" />
       <img
+        class="payroll-chart"
         src="/en/studio/assets/fiscalite-csg.svg"
         width={graphic.width}
         height={graphic.height + studioCreditHeight}

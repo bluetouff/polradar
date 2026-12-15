@@ -214,7 +214,7 @@ const title = 'Mémoire du premier tour';
           <p id="rm-caption">
             Les pointillés indiquent la date de comparaison si elle est visible.
             Les traits sous le graphique marquent les publications.{' '}
-            <span>Les points bleus situent les faits de campagne.</span>
+            <span>Les points situent les faits de campagne.</span>
           </p>
         </section>
         <section class="rm-summary" aria-labelledby="rm-heading">
@@ -296,14 +296,23 @@ const title = 'Mémoire du premier tour';
             aria-hidden="true"
           >
             {graph.paths.map((d, i) => (
-              <path d={d} fill={['#ddaa42', '#ad4522', '#0b655b'][i]} />
+              <path
+                d={d}
+                fill={
+                  [
+                    'var(--carbon-rose, #ddaa42)',
+                    'var(--carbon-signal, #ad4522)',
+                    'var(--carbon-silver, #0b655b)',
+                  ][i]
+                }
+              />
             ))}
           </svg>
           <p>
             Du {formatDate(days[0].date)} au {formatDate(last.date)}. À chaque
-            date, les tests des 30 derniers jours avec la candidature parmi les
-            deux premiers en vert, hors des deux premiers en orange et
-            indéterminés en jaune.
+            date, le graphique regroupe les tests des 30 derniers jours. De bas
+            en haut figurent les tests où la candidature arrive parmi les deux
+            premiers, ceux où elle arrive au-delà et les résultats indéterminés.
           </p>
           <details>
             <summary>
@@ -370,7 +379,7 @@ const title = 'Mémoire du premier tour';
         </p>
         <p>
           Les événements de campagne sont documentés de façon partielle. Les
-          points bleus signalent les dates de la candidature et les sujets
+          points de la frise signalent les dates de la candidature et les sujets
           communs dans la période affichée.
         </p>
         <p>

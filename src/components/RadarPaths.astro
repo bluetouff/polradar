@@ -1,4 +1,5 @@
 ---
+import ChartInk from './ChartInk.astro';
 import Base from '../layouts/Base.astro';
 import { explorer as french } from '../lib/radar/explorer-data';
 import { englishExplorer } from '../lib/radar/english-explorer';
@@ -140,6 +141,7 @@ const views = [
           'Live images follow new releases. Frozen copies include the SVG in the HTML. Use the check link to review the original data when you return.',
         )}
       </p>
+      <ChartInk id="paths-ink" {language} />
       {graphics.map(
         ({
           graphic: g,

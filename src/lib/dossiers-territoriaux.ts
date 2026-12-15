@@ -32,20 +32,30 @@ export const aplNumber = (
   });
 
 export const aplBins = [
-  { label: 'Moins de 3', short: '< 3', level: 'Accès faible', fill: '#c1dfe1' },
+  {
+    label: 'Moins de 3',
+    short: '< 3',
+    level: 'Accès faible',
+    fill: 'var(--carbon-ash, #c1dfe1)',
+  },
   {
     label: '3 à moins de 4',
     short: '3 à < 4',
     level: 'Accès intermédiaire bas',
-    fill: '#73b2b8',
+    fill: 'var(--carbon-gray, #73b2b8)',
   },
   {
     label: '4 à moins de 5',
     short: '4 à < 5',
     level: 'Accès intermédiaire haut',
-    fill: '#287b88',
+    fill: 'var(--carbon-map-high, #287b88)',
   },
-  { label: '5 ou plus', short: '≥ 5', level: 'Accès élevé', fill: '#123e52' },
+  {
+    label: '5 ou plus',
+    short: '≥ 5',
+    level: 'Accès élevé',
+    fill: 'var(--carbon-bright, #123e52)',
+  },
 ];
 
 export function aplBand(value: number) {
