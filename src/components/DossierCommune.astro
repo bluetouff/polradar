@@ -2,6 +2,7 @@
 import AplResult from './AplResult.astro';
 import Icon from './Icon.astro';
 import SruResult from './SruResult.astro';
+import { economyCoverage } from '../lib/municipal-economy-data';
 import TerritoryContext from './TerritoryContext.astro';
 import annuaireUrl from '../data/territoires/annuaire.json?url';
 import sruUrl from '../data/territoires/sru.json?url';
@@ -68,6 +69,29 @@ const sampleUrl = sruImageUrl(sample.svg);
         )}
       </p>
       <ul>
+        <li>
+          {t(
+            'En 2023, le niveau de vie médian est disponible pour ',
+            'In 2023, median living standards are available for ',
+          )}
+          {economyCoverage.median.toLocaleString(t('fr-FR', 'en-GB'))}
+          {t(
+            ' communes, le taux de pauvreté pour ',
+            ' municipalities, poverty rates for ',
+          )}
+          {economyCoverage.poverty.toLocaleString(t('fr-FR', 'en-GB'))}
+          {t(' et le chômage pour ', ' and unemployment for ')}
+          {economyCoverage.unemployment.toLocaleString(t('fr-FR', 'en-GB'))}.
+        </li>
+        <li>
+          {t('Prix médian au m² pour ', 'Median sale price per m² for ')}
+          {economyCoverage.price.toLocaleString(t('fr-FR', 'en-GB'))}
+          {t(
+            ' communes et finances 2025 pour ',
+            ' municipalities and 2025 accounts for ',
+          )}
+          {economyCoverage.debt.toLocaleString(t('fr-FR', 'en-GB'))}.
+        </li>
         <li>
           {t(
             'Accès aux généralistes en 2024 pour 34 848 communes.',

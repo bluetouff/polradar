@@ -1,4 +1,5 @@
 ---
+import MunicipalEconomy from './MunicipalEconomy.astro';
 import Icon from './Icon.astro';
 import areas from '../data/territoires/departements.json';
 import apl from '../data/territoires/apl.json';
@@ -89,6 +90,13 @@ const fields = localContext(
         </div>
       ))}
   </dl>
+  <MunicipalEconomy {language} />
+  <p data-economy-unavailable hidden>
+    {t(
+      'Les données économiques sont disponibles à l’échelle des communes de métropole et des départements d’outre-mer.',
+      'Economic data are provided for municipalities in mainland France and the overseas departments.',
+    )}
+  </p>
   <div class="gp">
     <div>
       <h3>

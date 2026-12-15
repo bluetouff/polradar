@@ -1,0 +1,38 @@
+[
+  {
+    "file": "cog.csv",
+    "url": "https://www.insee.fr/fr/statistiques/fichier/8740222/v_commune_2026.csv",
+    "bytes": 3565935,
+    "sha256": "7be1153de3a63df48fa0ca77f8490c8a0c5c9c4eb12f5cec1ca7f70b0237b1d3"
+  },
+  {
+    "file": "mvt.csv",
+    "url": "https://www.insee.fr/fr/statistiques/fichier/8740222/v_mvt_commune_2026.csv",
+    "bytes": 2076555,
+    "sha256": "8b339fad8232e97233af3fd9468715af845e2cf8b14cb67b24d9a301ef8645f1"
+  },
+  {
+    "file": "comparateur.zip",
+    "url": "https://www.insee.fr/fr/statistiques/fichier/2521169/comparateur_csv.zip",
+    "bytes": 18103440,
+    "sha256": "6d7fff2db2be0fe499ae18426c807e82ab458bf21941d627dd64e427816254b0"
+  },
+  {
+    "file": "emploi.zip",
+    "url": "https://www.insee.fr/fr/statistiques/fichier/9002680/DS_RP_EMPLOI_LR_PRINC_2023_CSV_FR.zip",
+    "bytes": 121040685,
+    "sha256": "f51238c0fad35faec851a02c868e711c0270eb7daeac04819d791a0f4a90b60f"
+  },
+  {
+    "file": "dvf.csv",
+    "url": "https://data-pipeline-open.s3.sbg.io.cloud.ovh.net/dvf/stats_whole_period.csv",
+    "bytes": 30643518,
+    "sha256": "eca12b1b1b45274e315859135d5f4ac15137f3e084712ea9b614b11c4a100722"
+  },
+  {
+    "file": "finances.csv",
+    "url": "https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/comptes-individuels-des-communes-fichier-global-2025/exports/csv?use_labels=true",
+    "bytes": 51450920,
+    "sha256": "88906dfc6f4d488f7b8af8ea74b640e3f7d25504f4f91f3cac6c413e8a2edbe3"
+  }
+]

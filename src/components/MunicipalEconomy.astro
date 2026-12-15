@@ -1,0 +1,332 @@
+---
+import Icon from './Icon.astro';
+import { economyAreas } from '../lib/municipal-economy-data';
+import {
+  economyReading,
+  economySources,
+  economyPath,
+} from '../lib/municipal-economy';
+const { language } = Astro.props as { language: 'fr' | 'en' };
+const t = (fr: string, en: string) => (language === 'en' ? en : fr);
+const paris = economyAreas['75'];
+const reading = economyReading(
+  paris.communes['75056'],
+  paris.reference,
+  language,
+);
+const labels = {
+  median: [
+    t('Niveau de vie médian', 'Median living standard'),
+    t(
+      'Revenu disponible annuel par unité de consommation',
+      'Annual disposable income per consumption unit',
+    ),
+    'euro',
+  ],
+  poverty: [
+    t('Pauvreté', 'Poverty rate'),
+    t(
+      'Sous 60 % du niveau de vie médian national',
+      'Below 60% of the national median living standard',
+    ),
+    'people',
+  ],
+  unemployment: [
+    t('Chômage', 'Unemployment'),
+    t(
+      'Parmi les actifs de 15 à 64 ans au recensement',
+      'Among economically active residents aged 15–64 in the census',
+    ),
+    'travail',
+  ],
+  price: [
+    t('Prix de vente médian', 'Median sale price'),
+    t(
+      'Maisons et appartements · juillet 2021 à juin 2026',
+      'Houses and flats · July 2021 to June 2026',
+    ),
+    'logement',
+  ],
+};
+const accounts = {
+  revenue: t('Produits de fonctionnement', 'Operating revenue'),
+  expenses: t('Charges de fonctionnement', 'Operating expenses'),
+  debt: t('Dette au 31 décembre', 'Debt on 31 December'),
+};
+---
+
+<section class="economy" data-economy>
+  <h3>
+    {t(
+      'Revenus, emploi et immobilier',
+      'Income, employment and housing prices',
+    )}
+  </h3>
+  <p class="scope">
+    {t(
+      'Insee 2023 pour les revenus et l’emploi. Chaque ligne compare la commune à son département sur la même échelle.',
+      'Income and employment figures from Insee, 2023. Each row compares the municipality and department on the same scale.',
+    )}
+  </p>
+  <div class="comparisons">
+    {reading.comparisons.map((item) => (
+      <div class="metric" data-economic-field={item.key}>
+        <div class="label">
+          <Icon name={labels[item.key][2]} />
+          <div>
+            <h4>{labels[item.key][0]}</h4>
+            <span>{labels[item.key][1]}</span>
+            {item.key === 'price' && (
+              <strong data-sales>{reading.saleNote}</strong>
+            )}
+          </div>
+        </div>
+        <dl>
+          {(
+            [
+              [
+                'commune',
+                t('Commune', 'Municipality'),
+                item.value,
+                item.localWidth,
+              ],
+              [
+                'department',
+                t('Département', 'Department') + ' · Paris',
+                item.reference,
+                item.refWidth,
+              ],
+            ] as const
+          ).map(([key, title, value, width]) => (
+            <div data-level={key}>
+              <dt>{title}</dt>
+              <dd>{value}</dd>
+              <dd class="track" aria-hidden="true" hidden={width === null}>
+                <svg viewBox="0 0 100 5" preserveAspectRatio="none">
+                  <rect height="5" width={width ?? 0} fill="currentColor" />
+                </svg>
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    ))}
+  </div>
+  <div class="accounts">
+    <h3>
+      <Icon name="institutions" />
+      {t('Finances communales', 'Municipal finances')}
+    </h3>
+    <p>
+      {t(
+        'Comptes 2025 en euros par habitant. Les produits et les charges portent sur l’année. La dette est le montant restant dû à la fin de l’année.',
+        '2025 accounts in euros per resident. Revenue and expenses cover the year. Debt is the outstanding balance at year-end.',
+      )}
+    </p>
+    <dl>
+      {reading.accounts.map(({ key, value }) => (
+        <div>
+          <dt>{accounts[key]}</dt>
+          <dd data-account={key}>{value}</dd>
+        </div>
+      ))}
+    </dl>
+    <p data-negative hidden>
+      {t(
+        'Une valeur négative figure dans les comptes publiés par la DGFiP. Elle est reproduite telle quelle.',
+        'A negative value appears in the published government accounts and is shown as reported.',
+      )}
+    </p>
+  </div>
+  <details>
+    <summary>
+      {t(
+        'Sources, calculs et données manquantes',
+        'Sources, calculations and missing figures',
+      )}
+    </summary>
+    <p>
+      <a href={economySources.income} rel="noreferrer">
+        Insee · Filosofi 2023
+      </a>{' '}
+      {t(
+        'Le revenu disponible tient compte des impôts directs, des prestations et de la composition du ménage. La moitié des personnes vit sous la médiane. « Non diffusé » indique le secret statistique ou fiscal. Les taux de pauvreté sont arrondis par l’Insee et bornés à 3 % et 97 %.',
+        'Disposable income accounts for direct taxes, benefits and household size. Half the population lives below the median. Withheld values are protected by statistical or tax confidentiality. Insee rounds poverty rates and limits publication to the 3%–97% range.',
+      )}
+    </p>
+    <p>
+      <a href={economySources.work} rel="noreferrer">
+        {t('Insee · recensement 2023', 'Insee · 2023 census')}
+      </a>{' '}
+      {t(
+        'Le taux rapporte les personnes se déclarant au chômage aux actifs de 15 à 64 ans résidant sur place. Sa définition diffère de celle du Bureau international du travail.',
+        'The rate divides self-reported unemployed residents by the local labour force aged 15–64. The census definition differs from the ILO definition.',
+      )}
+    </p>
+    <p>
+      <a href={economySources.price} rel="noreferrer">
+        {t('Statistiques DVF', 'DVF statistics')}
+      </a>{' '}
+      {t(
+        'Les prix au m² couvrent cinq ans de ventes portant sur un seul logement, y compris les ventes sur plan et les adjudications. Polradar exige au moins cinq ventes et écarte les séries en cas de fusion, de scission ou de changement de code. La DVF ne couvre ni l’Alsace, ni la Moselle, ni Mayotte.',
+        'Prices per m² cover five years of single-dwelling sales, including off-plan sales and auctions. Polradar requires at least five sales and excludes mergers, splits and code changes. DVF excludes Alsace, Moselle and Mayotte.',
+      )}
+    </p>
+    <p>
+      <a href={economySources.accounts} rel="noreferrer">
+        {t(
+          'DGFiP · comptes individuels des communes 2025',
+          'DGFiP · 2025 municipal accounts',
+        )}
+      </a>{' '}
+      {t(
+        'Les montants par habitant sont ceux publiés par la DGFiP, avec sa propre population de référence. Une donnée absente ne vaut pas zéro.',
+        'Per-resident figures use the population in the published accounts. Missing values do not mean zero.',
+      )}
+    </p>
+    <a data-economy-source href={economyPath('75')}>
+      {t('Données du département (JSON)', 'Department data (JSON)')}
+    </a>
+  </details>
+</section>
+<style>
+  .economy h3 {
+    margin: 1.55rem 0 0.45rem;
+    font-size: 1.3rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .economy p {
+    font-size: 0.92rem;
+    line-height: 1.5;
+    margin: 0 0 0.9rem;
+  }
+  .scope,
+  .label span,
+  .metric dt {
+    color: var(--muted);
+  }
+  .comparisons {
+    border-top: 1px solid var(--line);
+  }
+  .metric {
+    display: grid;
+    align-items: center;
+    gap: 0.7rem 2rem;
+    border-bottom: 1px solid var(--line);
+    padding: 1.05rem 0;
+  }
+  .label {
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-start;
+  }
+  .label :global(.icon) {
+    color: var(--teal);
+    width: 1.6rem;
+    height: 1.6rem;
+    flex: none;
+    margin-top: 0.12rem;
+  }
+  .label h4 {
+    font-size: 1.1rem;
+    line-height: 1.3;
+    margin: 0 0 0.2rem;
+  }
+  .label span,
+  .label strong {
+    font-size: 0.9rem;
+    display: block;
+    line-height: 1.45;
+  }
+  .label strong {
+    font-weight: 600;
+  }
+  .metric dl {
+    display: grid;
+    gap: 0.52rem;
+  }
+  .metric dl > div {
+    display: flex;
+    align-items: baseline;
+    gap: 0.25rem 0.6rem;
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+  dt {
+    font-size: 0.91rem;
+    line-height: 1.3;
+  }
+  .metric dd {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.25;
+  }
+  [data-level='commune'] dd {
+    color: var(--teal);
+    font-size: 1.18rem;
+  }
+  .track {
+    width: 100%;
+    border-radius: 0.18rem;
+    background: var(--track);
+    overflow: hidden;
+    color: var(--muted);
+  }
+  .track svg {
+    display: block;
+    width: 100%;
+    height: 0.45rem;
+  }
+  .accounts {
+    background: var(--soft);
+    margin-top: 1.25rem;
+    border-radius: 0.6rem;
+    padding: clamp(0.85rem, 2cqi, 1.45rem);
+  }
+  .accounts h3 {
+    margin: 0 0 0.45rem;
+  }
+  .accounts dl {
+    display: grid;
+    gap: 1rem;
+  }
+  .accounts dt {
+    font-weight: 500;
+    color: var(--muted);
+  }
+  .accounts dd {
+    font-size: clamp(1.25rem, 2.1cqi, 1.8rem);
+    font-weight: 650;
+    letter-spacing: -0.025em;
+    margin: 0.2rem 0 0;
+    line-height: 1.15;
+    font-variant-numeric: tabular-nums;
+  }
+  .accounts [data-negative] {
+    margin: 0.85rem 0 0;
+  }
+  details {
+    margin-top: 0.7rem;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 0.8rem;
+  }
+  summary {
+    padding-block: 0.55rem;
+  }
+  @container sru-lookup (min-width: 46rem) {
+    .metric {
+      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    }
+    .accounts dl {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .accounts dl > div + div {
+      border-inline-start: 1px solid var(--line);
+      padding-inline-start: 1.25rem;
+    }
+  }
+</style>

@@ -117,7 +117,7 @@ const readerEntries = [
     'territoire',
     '/territoires/',
     'Les chiffres de ma commune',
-    'Données locales par commune et département. Accès aux médecins, logement social et résultats électoraux.',
+    'Données locales par commune et département. Revenu médian, taux de pauvreté et de chômage, prix immobiliers au m², finances communales et dette par habitant. Accès aux médecins, logement social et résultats électoraux.',
   ],
   [
     'territoire',

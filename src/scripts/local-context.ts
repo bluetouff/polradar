@@ -1,3 +1,4 @@
+import { economyLoader, showEconomy } from './municipal-economy';
 import elections from '../data/communes-2022.json';
 import { communeCode, communeDataPath, readCommune } from '../lib/communes.mjs';
 import {
@@ -18,6 +19,7 @@ export function territoryContext(
   aplUrl: string,
   language: 'fr' | 'en' = 'fr',
 ) {
+  const economy = economyLoader(json);
   const areas = JSON.parse(root.dataset.areas!) as Department[];
   let health: Promise<unknown> | undefined;
   return async (code: string, current: () => boolean) => {
@@ -26,13 +28,24 @@ export function territoryContext(
       health = undefined;
       throw e;
     });
-    const [healthResult, ballots] = await Promise.allSettled([
+    const department = territoryDepartment(code, areas);
+    const [healthResult, ballots, economicResult] = await Promise.allSettled([
       health,
       json(communeDataPath + code.slice(0, 2) + '.json'),
+      economy(department, code),
     ]);
     if (!current()) return;
     root.querySelector<HTMLElement>('[data-context-error]')!.hidden =
-      healthResult.status === 'fulfilled' && ballots.status === 'fulfilled';
+      healthResult.status === 'fulfilled' &&
+      ballots.status === 'fulfilled' &&
+      economicResult.status === 'fulfilled';
+    showEconomy(
+      root,
+      economicResult.status === 'fulfilled' ? economicResult.value : null,
+      language,
+    );
+    root.querySelector<HTMLElement>('[data-economy-unavailable]')!.hidden =
+      economicResult.status === 'rejected' || economicResult.value !== null;
     const map = healthResult.status === 'fulfilled' ? healthResult.value : null;
     const raw =
       map && typeof map === 'object' && Object.hasOwn(map, code)
@@ -52,12 +65,7 @@ export function territoryContext(
           elections.rounds.map((r) => r.candidates.length),
         );
     }
-    for (const f of localContext(
-      apl,
-      territoryDepartment(code, areas),
-      record,
-      language,
-    )) {
+    for (const f of localContext(apl, department, record, language)) {
       const term = root.querySelector('[data-context-field="' + f.key + '"]')!;
       term.querySelector('dt span')!.textContent = f.label;
       term.querySelector('dd')!.textContent = f.value;
