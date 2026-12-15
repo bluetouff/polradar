@@ -9,6 +9,22 @@ import {
 import { sruReading } from './sru-result';
 import { communeCode } from './communes.mjs';
 
+// Only the preview follows the embedding page's color scheme. The SVG used
+// for downloads and third-party embeds stays independent of the reader.
+const previewStyle = `<style>
+  @media (prefers-color-scheme: dark) {
+    [fill="#102c39"] { fill: #101010 }
+    [fill="#0f303c"] { fill: #181818 }
+    [fill="#2b6970"], [fill="#46606b"] { fill: #474747 }
+    [fill="#397f82"] { fill: #737373 }
+    [fill="#77cabe"], [fill="#c0d8dd"] { fill: #b6b6b6 }
+    [fill="#fff5e3"], [fill="#fffaf0"], [fill="#79decd"], [fill="#8de0d4"] { fill: #fafafa }
+    [fill="#ffb787"], [fill="#ffbd93"], [fill="#ff956b"] { fill: #ff666b }
+    [stroke="#80cfc4"] { stroke: #b6b6b6 }
+    [stroke="#ffb787"] { stroke: #ff666b }
+  }
+</style>`;
+
 export function sruPicture(
   name: string,
   code: string,
@@ -60,9 +76,10 @@ export function sruPicture(
     <text x="574" y="246" text-anchor="end" font-size="16">${scale.end}</text>
   `
     : '';
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 320" width="600" height="320" role="img" aria-labelledby="t d">
+  const header = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 320" width="600" height="320" role="img" aria-labelledby="t d">
     <title id="t">${escapeHtml(title)}</title>
-    <desc id="d">${escapeHtml(alt)}</desc>
+    <desc id="d">${escapeHtml(alt)}</desc>`;
+  const drawing = `
     <defs>
       <pattern id="windows" width="15" height="17" patternUnits="userSpaceOnUse">
         <path d="M4 3h7v10H4Z" fill="#0f303c"/>
@@ -92,7 +109,11 @@ export function sruPicture(
       <text x="574" y="301" text-anchor="end" font-size="21" font-weight="700">polradar<tspan fill="#ff956b">.</tspan></text>
     </g>
   </svg>`;
-  return { svg, alt };
+  return {
+    svg: header + drawing,
+    preview: header + previewStyle + drawing,
+    alt,
+  };
 }
 export function sruImageUrl(svg: string) {
   const bytes = new TextEncoder().encode(svg);

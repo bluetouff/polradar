@@ -142,14 +142,18 @@ function start(root: HTMLElement) {
       if (figure) {
         figure.hidden = typeof record !== 'object' || record === null;
         if (record && typeof record === 'object') {
-          const { svg, alt } = sruPicture(entry.name, code, record, language),
-            url = sruImageUrl(svg);
+          const { svg, preview, alt } = sruPicture(
+            entry.name,
+            code,
+            record,
+            language,
+          );
           const img = figure.querySelector('img')!,
             download = figure.querySelector('a')!,
             textarea = figure.querySelector('textarea')!;
-          img.src = url;
+          img.src = sruImageUrl(preview);
           img.alt = alt;
-          download.href = url;
+          download.href = sruImageUrl(svg);
           download.download = 'polradar-sru-' + code + '.svg';
           textarea.value = sruEmbedCode(entry.name, code, record, language);
         }

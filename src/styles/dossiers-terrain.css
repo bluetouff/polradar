@@ -547,6 +547,9 @@
   font: 500 0.8rem/1.45 var(--sans);
   color: var(--muted);
 }
+:root:not([data-appearance='dark']) .chart-preview-label > span {
+  display: none;
+}
 [data-chart-dialog] {
   background: var(--sheet);
   color: var(--ink);

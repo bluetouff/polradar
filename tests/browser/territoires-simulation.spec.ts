@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
+import sharp from 'sharp';
 import apl from '../../src/data/territoires/apl.json' with { type: 'json' };
 import departments from '../../src/data/territoires/departements.json' with { type: 'json' };
 test('la paie est calculée sur place sans transmettre ni conserver le salaire', async ({
@@ -69,6 +70,59 @@ test('le même territoire relie l’offre de soins, le logement et les résultat
   expect(
     await page.evaluate(() => document.documentElement.scrollWidth),
   ).toBeLessThanOrEqual(366);
+});
+
+test('Carbone adapte le graphique et son zoom sans modifier le SVG exporté', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ colorScheme: 'light', reducedMotion: 'reduce' });
+  await page.goto('/territoires/');
+  const preview = page.locator('[data-local-figure] [data-chart]').first();
+  const toggle = page.locator('.appearance-toggle');
+  const link = page.locator('[data-download]');
+  const original = await link.getAttribute('href');
+  const palette = async (image: typeof preview) => {
+    const rgb = await sharp(await image.screenshot())
+      .removeAlpha()
+      .raw()
+      .toBuffer();
+    const colors = new Set<number>();
+    for (let i = 0; i < rgb.length; i += 3) colors.add(rgb.readUIntBE(i, 3));
+    return colors.has(0x101010) &&
+      colors.has(0xff666b) &&
+      colors.has(0xfafafa) &&
+      !colors.has(0x102c39)
+      ? 'carbone'
+      : colors.has(0x102c39) && colors.has(0x79decd)
+        ? 'clair'
+        : 'autre';
+  };
+  await expect.poll(() => palette(preview)).toBe('clair');
+  await toggle.press('Enter');
+  await expect.poll(() => palette(preview)).toBe('carbone');
+  await expect(link).toHaveAttribute('href', original!);
+  const input = page.locator('#territory-query');
+  await input.fill('35238');
+  await input.press('Enter');
+  await expect(preview).toHaveAttribute('alt', /Rennes/);
+  await expect.poll(() => palette(preview)).toBe('carbone');
+  const zoom = page.locator('[data-expand-chart]');
+  await zoom.press('Enter');
+  await expect
+    .poll(() => palette(page.locator('[data-chart-dialog] img')))
+    .toBe('carbone');
+  await page.keyboard.press('Escape');
+  await expect(zoom).toBeFocused();
+  const url = await link.getAttribute('href');
+  expect(url).not.toBe(original);
+  expect(await page.locator('#territory-embed').inputValue()).toContain(url);
+  expect(Buffer.from(url!.split(',')[1], 'base64').toString()).not.toContain(
+    'prefers-color-scheme',
+  );
+  await toggle.press('Enter');
+  await expect.poll(() => palette(preview)).toBe('clair');
+  await expect(link).toHaveAttribute('href', url!);
 });
 
 test('Rennes exporte son propre graphique et le lien Studio annonce une carte nationale', async ({

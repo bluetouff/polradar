@@ -196,14 +196,17 @@ const sampleUrl = sruImageUrl(sample.svg);
             )}
             <ChartPanel>
               <span class="chart-preview-label">
-                {t('Aperçu du fichier', 'File preview')}
+                {t('Aperçu du graphique', 'Chart preview')}
+                <span>
+                  {t(' · Export en couleurs', ' · Full-colour export')}
+                </span>
               </span>
               <img
                 data-chart
                 width="600"
                 height="320"
                 alt={sample.alt}
-                src={sampleUrl}
+                src={sruImageUrl(sample.preview)}
               />
               <ExportCaption>
                 <button
