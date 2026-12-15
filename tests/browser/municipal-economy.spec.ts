@@ -126,3 +126,36 @@ for (const path of ['/territoires/', '/en/local-indicators/']) {
     await checkWidth();
   });
 }
+
+for (const en of [false, true]) {
+  test(`recherche locale par nom et distinction des homonymes (${en ? 'en' : 'fr'})`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 375, height: 810 });
+    await page.goto(en ? '/en/search/' : '/recherche/');
+    if (en)
+      await page
+        .locator('[data-en-search] select[name=mode]')
+        .selectOption('recherche');
+    const field = page.locator(en ? '#en-question' : '#search-query');
+    const results = page.locator(en ? '[data-en-answer]' : '#search-results');
+    const prefix = en ? '/en/local-indicators/' : '/territoires/';
+    const submit = async (q: string) => {
+      await field.fill(q);
+      await field.press('Enter');
+    };
+    await submit(en ? 'Poverty rate in Saint-Denis' : 'Pauvreté à Saint-Denis');
+    await expect(results.locator('a[href*="#commune="]')).toHaveCount(4);
+    await submit(en ? 'Median income in Rennes' : 'Revenu médian à Rennes');
+    const link = results.locator('a[href="' + prefix + '#commune=35238"]');
+    await expect(link).toBeVisible();
+    await link.focus();
+    await page.keyboard.press('Enter');
+    await expect(page.locator('[data-place]')).toContainText('Rennes');
+    await expect(
+      page
+        .locator('[data-economic-field=median] [data-level=commune] dd')
+        .first(),
+    ).toHaveText(en ? '€25,100' : '25 100 €');
+  });
+}

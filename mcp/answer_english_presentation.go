@@ -312,6 +312,9 @@ func (c *snapshot) presentAnswer(value any, empty bool, err error, language stri
 		}
 		edition.attachItems(result.Presentation, result.Results)
 		path, fragment, _ := strings.Cut(result.Coverage.URL, "#")
+		if result.Intent == "territoire" && path == site+"/territoires/" && communeCode.MatchString(strings.TrimPrefix(fragment, "commune=")) {
+			result.Presentation.Dossier = &englishLink{"See the municipality and department figures", site + "/en/local-indicators/#" + fragment}
+		}
 		if local, ok := strings.CutPrefix(path, site+"/questions/"); ok {
 			if q := edition.questions[strings.TrimSuffix(local, "/")]; q.ID != "" && path == q.OriginalURL {
 				result.Presentation.Title = q.Title

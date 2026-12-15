@@ -159,7 +159,7 @@ var answerRoutes = map[string]answerRoute{
 	"financement":  {"Financements documentés", "Montants et hypothèses sourcés", "/budget-programmes/", "Consulter les budgets des programmes"},
 	"verification": {"Déclarations vérifiées", "Déclarations rapprochées d’une mesure officielle", "/economie/declarations/", "Consulter les déclarations examinées"},
 	"simulation":   {"Simulations documentées", "Simulateurs et hypothèses disponibles", "/economie/simulateurs/", "Choisir un simulateur"},
-	"territoire":   {"Données territoriales", "Communes couvertes par les relevés SRU et APL", "/territoires/", "Ouvrir Ma commune"},
+	"territoire":   {"Données territoriales", "Données par commune, selon la couverture de chaque source", "/territoires/", "Ouvrir Ma commune"},
 	"inconnue":     {"Question hors périmètre", "Publications et données documentées", "/methode/", "Consulter le périmètre de Polradar"},
 }
 
@@ -445,6 +445,20 @@ func (c *snapshot) answerContext(ctx context.Context, a answerArgs) (any, bool, 
 		offset, err = c.answerCursorOffset(a)
 		if err != nil {
 			return nil, false, err
+		}
+	}
+	if offset == 0 && a.Constraints == nil && len(a.Include) == 0 && c.contract.major("territoires") == dataMajor {
+		result, handled, err := c.municipalAnswer(a.Question)
+		if err != nil {
+			return nil, false, err
+		}
+		if handled {
+			value, empty, err := finalizeAnswer(result, a.Format)
+			language := a.Language
+			if language == "" && isEnglishQuestion(a.Question) {
+				language = "en"
+			}
+			return c.presentAnswer(value, empty, err, language, false)
 		}
 	}
 	resolved := a

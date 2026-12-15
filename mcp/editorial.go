@@ -25,6 +25,11 @@ type dossiers struct {
 	path          string
 }
 type territories struct {
+	Economy *struct {
+		Version     int
+		Departments map[string]string
+	}
+	byPlace     map[string][]string
 	Names       map[string]string
 	SRU         map[string]json.RawMessage
 	APL         map[string]json.RawMessage
@@ -359,7 +364,15 @@ func (c *snapshot) territory(a territoryArgs) (any, bool, error) {
 	if !ok {
 		return map[string]any{"commune": nil}, true, nil
 	}
-	return map[string]any{"commune": name, "codeInsee": code, "inventaireSRU": d.SRU[code], "accessibiliteGeneralistes": d.APL[code], "definitions": d.Definitions}, false, nil
+	row := map[string]any{"commune": name, "codeInsee": code, "inventaireSRU": d.SRU[code], "accessibiliteGeneralistes": d.APL[code], "definitions": d.Definitions}
+	data, err := c.municipalData(d, code)
+	if err != nil {
+		return nil, false, err
+	}
+	if data != nil {
+		row["economie"] = data
+	}
+	return row, false, nil
 }
 
 func (c *snapshot) loadTerritories() (*territories, error) {
@@ -373,6 +386,7 @@ func (c *snapshot) loadTerritories() (*territories, error) {
 		if readData(filepath.Join(c.root, "api", "territoires.json"), territoriesLimit, &d) != nil || d.Names == nil || d.SRU == nil || d.APL == nil || d.Definitions == nil {
 			return nil, invalidCorpus
 		}
+		d.indexPlaces()
 		c.territorial = &d
 	}
 	return c.territorial, nil

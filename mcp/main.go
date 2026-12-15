@@ -176,7 +176,7 @@ func protocol(data *store, activity *usage) http.Handler {
 	register(server, data, "polradar_comparer", "Comparer deux à six candidatures sur la même question. Reprendre son identifiant dans polradar_question.", (*snapshot).compare)
 	register(server, data, "polradar_votes", "Lire les positions individuelles déjà rapprochées des propositions de campagne. Pour trouver un scrutin de séance, son résultat ou ses totaux, utiliser polradar_donnees avec collection=parlement et recherche=true.", (*snapshot).votes)
 	register(server, data, "polradar_changements", "Distinguer trajectoires (kind=programme) et corrections (kind=correction). Choisir dateBasis pour dater la pièce ou son observation.", (*snapshot).changes)
-	register(server, data, "polradar_territoires", "Lire le logement social SRU et l’accessibilité aux généralistes pour un code INSEE.", (*snapshot).territory)
+	register(server, data, "polradar_territoires", "Lire par code Insee le niveau de vie médian, la pauvreté, le chômage, les prix immobiliers, les comptes communaux, le logement social et l’accès aux généralistes. Pour une commune par nom, utiliser polradar_answer.", (*snapshot).territory)
 	register(server, data, "polradar_methodologie", "Lire les règles d’attribution, de fraîcheur et de couverture.", (*snapshot).methodology)
 	registerPublicResources(server, data)
 	// Known, dispatched tools only. Discovery, unknown names and report reads never increment the public counters.

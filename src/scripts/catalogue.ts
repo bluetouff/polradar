@@ -45,6 +45,7 @@ interface Options<T> {
   count: HTMLElement;
   load: () => Promise<T[]>;
   select: (rows: T[], filters: URLSearchParams) => T[];
+  lookup?: (filters: URLSearchParams) => Promise<T[]>;
   loadPage?: (
     filters: URLSearchParams,
     page: string | number | null,
@@ -72,6 +73,7 @@ export function catalogue<T>({
   count,
   load,
   select,
+  lookup,
   loadPage,
   card,
   noun,
@@ -231,7 +233,9 @@ export function catalogue<T>({
         !filters.size && pageRange(initialTotal, page).page === initial;
       let compact: CataloguePage<T> | undefined;
       let fallback = false;
-      if (!useInitial) {
+      const matches = !useInitial && lookup ? await lookup(filters) : [];
+      if (ticket !== generation) return;
+      if (!matches.length && !useInitial) {
         if (displayed === 'empty') results.replaceChildren();
         const progress = (phase: CatalogueProgress) => {
           if (ticket === generation)
@@ -259,9 +263,14 @@ export function catalogue<T>({
         } else progress(catalogueReady ? 'searching' : 'loading');
         if (ticket !== generation) return;
       }
-      const entries = useInitial || compact ? null : await all();
+      const entries =
+        useInitial || compact || matches.length ? null : await all();
       if (ticket !== generation) return;
-      const filtered = entries === null ? null : select(entries, filters);
+      const filtered = matches.length
+        ? matches
+        : entries === null
+          ? null
+          : select(entries, filters);
       const range =
         compact?.range ?? pageRange(filtered?.length ?? initialTotal, page);
       renderedPage = range.page;
@@ -394,5 +403,9 @@ export function catalogue<T>({
   }
   restore();
   form.hidden = false;
-  return async () => select(await all(), read());
+  return async () => {
+    const filters = read();
+    const matches = await lookup?.(filters);
+    return matches?.length ? matches : select(await all(), filters);
+  };
 }

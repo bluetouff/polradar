@@ -1,11 +1,12 @@
+import { municipalSearch } from './municipal-search';
 import { saveView } from './saved-views';
 import {
   englishQuestionPath,
   englishSearchFacets,
 } from '../lib/english-evidence-links.mjs';
-import { renderEnglishAnswer } from './english-answer-view';
+import { record, renderEnglishAnswer } from './english-answer-view';
 import { englishAnswerExport, englishCatalogue } from './english-catalogue';
-import { el } from './ui';
+import { anchor, el } from './ui';
 
 const form = document.querySelector<HTMLFormElement>('[data-en-search]');
 const result = document.querySelector<HTMLElement>('[data-en-answer]');
@@ -101,6 +102,37 @@ if (form && result && notice && cancel && input && modeField) {
         if (focus) view.heading.focus();
         return;
       }
+      const localFilters =
+        !selection.filters.size ||
+        (selection.filters.size === 1 &&
+          selection.filters.get('type') === 'territoire');
+      const places =
+        !ask && !cursor && !selection.revision && localFilters
+          ? await municipalSearch(selection.question, true).catch(() => [])
+          : [];
+      if (active !== current) return;
+      const showPlaces = () => {
+        const heading = el(
+          'h2',
+          places.length > 1 ? 'Choose the municipality' : 'Local figures',
+        );
+        heading.tabIndex = -1;
+        const list = el('ul');
+        for (const place of places) {
+          const row = el('li');
+          row.append(anchor(place.title + ' · ' + place.text, place.url));
+          list.append(row);
+        }
+        result!.replaceChildren(heading, list);
+        result!.hidden = false;
+        notice!.textContent = '';
+        if (focus) heading.focus();
+      };
+      if (
+        places.length &&
+        (selection.search || places.length > 1 || selection.filters.size)
+      )
+        return showPlaces();
       const { candidate, theme, type, year, archives } = Object.fromEntries(
         selection.filters,
       );
@@ -159,6 +191,12 @@ if (form && result && notice && cancel && input && modeField) {
       if (!response.ok) throw new Error('Answer unavailable');
       const payload: unknown = await response.json();
       if (active !== current) return;
+      // Website and answer service can run different editions during rollout.
+      if (
+        places.length &&
+        record(record(payload).donnees).intention !== 'territoire'
+      )
+        return showPlaces();
       const view = renderEnglishAnswer(payload, selection.question);
       if (selection.revision && selection.revision !== view.revision) {
         showError(

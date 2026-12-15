@@ -1,3 +1,5 @@
+import { economyAreas } from '../../lib/municipal-economy-data';
+import { economyPath } from '../../lib/municipal-economy';
 import { readFileSync } from 'node:fs';
 import { updateCommuneIndex } from '../../lib/communes.mjs';
 import changes from '../../data/territoires/annuaire.json';
@@ -17,6 +19,12 @@ export function GET() {
   return Response.json({
     version: 1,
     names: Object.fromEntries(updateCommuneIndex(index, changes)),
+    economy: {
+      version: 1,
+      departments: Object.fromEntries(
+        Object.keys(economyAreas).map((area) => [area, economyPath(area)]),
+      ),
+    },
     sru,
     apl,
     definitions: {

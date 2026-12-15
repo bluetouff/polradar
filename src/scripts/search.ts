@@ -1,3 +1,4 @@
+import { municipalSearch } from './municipal-search';
 import { catalogue } from './catalogue';
 import { compactSearch } from './search-worker-client';
 import { documentaryAnswer } from './answer-results';
@@ -389,6 +390,15 @@ const selection = catalogue<SearchEntry>({
     return state;
   },
   load: () => publicData<SearchEntry[]>('/api/recherche.json'),
+  async lookup(filters) {
+    const type = filters.get('type');
+    if (
+      (type && type !== 'territoire') ||
+      [...filters.keys()].some((key) => key !== 'q' && key !== 'type')
+    )
+      return [];
+    return municipalSearch(filters.get('q') ?? '').catch(() => []);
+  },
   loadPage: compactSearch(),
   select: (entries, params) =>
     filterEntries(entries, {

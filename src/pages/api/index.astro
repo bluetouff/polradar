@@ -73,7 +73,12 @@ const exports = [
         Ajoutez le chemin à <code>{endpoint}</code>. Les collections se
         consultent avec <code>GET</code> et <code>HEAD</code>. À partir du
         service 1.6,
-        <code>POST /reponse</code> reçoit la question dans le corps JSON.
+        <code>POST /reponse</code> reçoit la question dans le corps JSON. Pour
+        les données locales, indiquez une commune ou son code Insee, par exemple
+        « Taux de chômage à Ajaccio ». Pour télécharger les séries, ouvrez{' '}
+        <a href="/api/territoires.json">l’annuaire</a> puis suivez le lien du
+        département dans <code>economy.departments</code>. Les fichiers
+        indiquent les sources, les périodes et les données non diffusées.
       </p>
       <dl class="dev-routes">
         {apiRoutes.map((route) => (

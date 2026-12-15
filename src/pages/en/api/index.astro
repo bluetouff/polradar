@@ -66,7 +66,11 @@ const exports = [
       <p>
         Append the path to <code>{endpoint}</code>. Use <code>POST</code> for
         questions and <code>GET</code> or <code>HEAD</code> for the other
-        endpoints.
+        endpoints. For local figures, give the municipality name or its INSEE
+        code, for example “Unemployment rate in Ajaccio”. To download the data,
+        follow a department link under <code>economy.departments</code> in the{' '}
+        <a href="/api/territoires.json">municipality directory</a>. Each file
+        includes sources, periods and notes on withheld values.
       </p>
       <dl class="dev-routes">
         {apiRoutes.map(({ path, titleEn }) => (
