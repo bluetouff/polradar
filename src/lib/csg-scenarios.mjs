@@ -17,9 +17,9 @@ export const csgPolicySources = {
   attal: {
     measure: 'attal-csg-salaires',
     revision: 2,
-    // Revision 3 adds a second campaign estimate. The model still uses the
-    // November statement on abolishing employees’ CSG.
-    reviewedRevision: 3,
+    // This historical scenario uses the November statement. Revision 4
+    // limits relief to the first €3,000 of monthly gross pay.
+    reviewedRevision: 4,
     source: 'attal-restos-modele-social',
     status: 'Déclaration de campagne du 16 novembre 2026',
     treatment: 'simule',
@@ -57,8 +57,10 @@ export const csgScenarioPolicies = /** @type {const} */ ([
   {
     key: 'attal',
     author: 'Gabriel Attal',
-    title: 'Suppression de la CSG salariale',
-    status: 'Déclaration de campagne du 16 novembre 2026',
+    title:
+      'Suppression intégrale de la CSG salariale, hypothèse du 16 novembre 2026',
+    status:
+      'Calcul sur tout le salaire en novembre. Le programme de décembre limite la mesure aux 3 000 premiers euros bruts.',
     measure: '/mesures/attal-csg-salaires/',
     source: csgScenarioSources.attal,
     passage:

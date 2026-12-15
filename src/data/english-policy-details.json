@@ -87,31 +87,29 @@
     "beneficiaries": "Lower-income households saving into funded pensions."
   },
   "attal-csg-salaires": {
-    "from": "041bb46b21d55fffec63efc256af9151c8d5ad88a447ffa1be0d46a0fff537a2",
+    "from": "f358424635bbaf1ee07300f602fadf4a2267b043304351312d6a2cd3237e730a",
     "edition": "2027 presidential election · “Droit au brut” proposal and Restos du Cœur debate",
-    "beneficiaries": "Employees. The proposal concerns wages.",
-    "timing": "The campaign’s policy paper says the plan would start in early 2027. Its account of the debate does not say when the levy would end.",
-    "financing": "The campaign policy sheet cites savings on unemployment insurance and statutory sick pay. It does not break down how much each saving would contribute to replacing CSG revenue.",
+    "beneficiaries": "All employees, on the first €3,000 of gross pay.",
+    "timing": "The policy paper says summer 2027.",
+    "financing": "The policy paper estimates a cost of about €40 billion and cites freezes on state spending and benefits, administrative simplification and unemployment insurance. The campaign’s 14 December article gives a €40 billion to €50 billion range and also cites statutory sick pay.",
     "locators": [
       "Live coverage on 16 November at 20:30 (Paris time) · Remarks by Gabriel Attal",
       "Gabriel Attal’s proposal on take-home pay in the section on purchasing power.",
       "Section on pay · Abolishing the CSG levy on wages.",
-      "The campaign’s estimate of the gain for someone on the median wage and the paragraph on funding the proposed pay increase.",
-      "3:42–4:06 · Proposal to abolish the CSG social levy, with an example for someone taking home €2,200 a month"
+      "First €3,000 of gross pay, start date and funding of the proposal.",
+      "3:42–4:06 · Proposal to abolish the CSG social levy, with an example for someone taking home €2,200 a month",
+      "Payslip section, example at €2,200 take-home pay and estimate on 14 December."
     ],
     "amounts": [
       {
-        "label": "Maximum gain stated by the candidate",
-        "unit": "€"
-      },
-      {
-        "label": "Gain shown at the campaign’s benchmark salary",
-        "unit": "€"
-      },
-      {
-        "label": "Gain stated on franceinfo at €2,200 monthly take-home pay",
+        "label": "Maximum gain stated by the campaign",
         "unit": "€",
-        "condition": "Example given in the 9 December 2026 interview for €2,200 monthly take-home pay."
+        "condition": "Relief limited to the first €3,000 of gross pay."
+      },
+      {
+        "label": "Gain in the 14 December example",
+        "unit": "€",
+        "condition": "Campaign example for an employee taking home €2,200 a month."
       }
     ]
   },
@@ -6943,5 +6941,32 @@
     "from": "13741592cda2300bf142850a198f0ab5fe7dcedaacf031f441ecb64a7199f37c",
     "edition": "the December 2026 plan for the overseas territories",
     "locators": ["Section 3.6 · Réunion · Local ownership of sugar mills"]
+  },
+  "villepin-retraites-abattement-pensions": {
+    "from": "61a8676fbeb49ef8ba5c501b42992d7a4e13794bdd7b8e0f5f2822290de40235",
+    "edition": "Dominique de Villepin’s franceinfo interview on 13 December 2026",
+    "locators": [
+      "4:12 to 4:56 · 10% pension allowance and proposed exceptions"
+    ],
+    "beneficiaries": "Pensioners. Precise income and responsibility criteria remain open."
+  },
+  "attal-travail-1": {
+    "from": "b4212dd495f68efd1cdcf7abc50f61f4d51124a545672a24db7ef4dfab96adbd",
+    "edition": "2027 presidential election · Programme published by Gabriel Attal",
+    "beneficiaries": "All employees, on the first €3,000 of gross pay.",
+    "timing": "The policy paper says summer 2027.",
+    "financing": "The policy paper estimates a cost of about €40 billion and cites freezes on state spending and benefits, administrative simplification and unemployment insurance. The campaign’s 14 December article gives a €40 billion to €50 billion range and also cites statutory sick pay.",
+    "locators": [
+      "Payslip section, example at €2,200 take-home pay and estimate on 14 December.",
+      "First €3,000 of gross pay, start date and funding of the proposal.",
+      "Original policy brief · Raising take-home pay"
+    ],
+    "amounts": [
+      {
+        "label": "Gain in the 14 December example",
+        "unit": "€",
+        "condition": "Campaign example for an employee taking home €2,200 a month."
+      }
+    ]
   }
 }

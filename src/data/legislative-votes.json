@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "checked": "2026-12-14",
+  "checked": "2026-12-15",
   "readingSources": [
     {
       "ballotId": "pe8-20170215-ceta",
@@ -2560,6 +2560,140 @@
         }
       ],
       "rectification": "Gabriel Attal et Laure Miller ont indiqué avoir voulu voter pour. Leurs intentions figurent dans les mises au point et ne s’ajoutent pas aux 312 voix pour."
+    },
+    {
+      "id": "an17-10426",
+      "chamber": "assemblee",
+      "term": "17e législature",
+      "number": 10426,
+      "contextOnly": true,
+      "date": "2026-12-14",
+      "dateKind": "seance",
+      "title": "Ensemble de la proposition de loi visant à moderniser et à rééquilibrer le fonctionnement du titre-restaurant, texte de la commission mixte paritaire",
+      "shortTitle": "Titres-restaurant et plafonds de paiement",
+      "kind": "ensemble",
+      "decision": "adopte",
+      "context": "Le compromis prévoit deux plafonds journaliers jusqu’à fin 2032. Celui du restaurant serait supérieur de 20 à 50 % à celui du commerce alimentaire. Un décret doit fixer les montants et les conditions de cumul.",
+      "tally": {
+        "voters": 296,
+        "expressed": 220,
+        "for": 220,
+        "against": 0,
+        "abstained": 76,
+        "majority": 111,
+        "nonVoters": null
+      },
+      "source": {
+        "title": "Assemblée nationale · scrutin public n° 10426 du 14 décembre 2026",
+        "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10426",
+        "sha256": "d4b82c05ecf8da235b5271f436e8456548c93f28918cc8255162cf2232a23570",
+        "checkedAt": "2026-12-15T09:26:54+01:00",
+        "locator": "Synthèse du vote, listes des groupes Rassemblement National et Ensemble pour la République, puis mises au point."
+      },
+      "documents": [
+        {
+          "title": "Assemblée nationale · texte adopté n° 405, version provisoire",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/textes/l17t0405_texte-adopte-provisoire.pdf"
+        },
+        {
+          "title": "Assemblée nationale · dossier législatif",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/dossiers/moderniser_fonctionnement_titre_restaurant_17e"
+        }
+      ],
+      "positions": [
+        {
+          "candidate": "attal",
+          "officialName": "Gabriel Attal",
+          "officialId": "PA722190",
+          "profileUrl": "https://www.assemblee-nationale.fr/dyn/deputes/PA722190",
+          "choice": "pour",
+          "groupAtTime": "Ensemble pour la République"
+        },
+        {
+          "candidate": "lepen",
+          "officialName": "Marine Le Pen",
+          "officialId": "PA720614",
+          "profileUrl": "https://www.assemblee-nationale.fr/dyn/deputes/PA720614",
+          "choice": "pour",
+          "groupAtTime": "Rassemblement National"
+        }
+      ],
+      "relatedProposals": [
+        {
+          "versionId": "ps-ouvrir-les-titres-restaurant-a-tous-les-salaries-v1",
+          "context": "Le Parti socialiste propose d’étendre le bénéfice des titres à tous les salariés. Les plafonds du texte voté concernent leur utilisation."
+        }
+      ],
+      "rectification": "Aurélien Taché et Andrée Taurinya, comptés parmi les voix pour, ont indiqué avoir voulu s’abstenir. Le décompte officiel reste inchangé."
+    },
+    {
+      "id": "an17-10427",
+      "chamber": "assemblee",
+      "term": "17e législature",
+      "number": 10427,
+      "contextOnly": true,
+      "date": "2026-12-14",
+      "dateKind": "seance",
+      "title": "Ensemble du projet de loi relatif à la résilience des infrastructures critiques et au renforcement de la cybersécurité, texte de la commission mixte paritaire",
+      "shortTitle": "Cybersécurité et résilience des infrastructures critiques",
+      "kind": "ensemble",
+      "decision": "adopte",
+      "context": "Les députés se prononcent sur l’ensemble du compromis. Son article 17 prévoit notamment que les entités essentielles et importantes avertissent les usagers directement touchés par un incident important, sous réserve des secrets de défense et de sécurité nationale.",
+      "tally": {
+        "voters": 292,
+        "expressed": 288,
+        "for": 230,
+        "against": 58,
+        "abstained": 4,
+        "majority": 145,
+        "nonVoters": null
+      },
+      "source": {
+        "title": "Assemblée nationale · scrutin public n° 10427 du 14 décembre 2026",
+        "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10427",
+        "sha256": "b5d0459546b60be04dfd97e1b9da05a6ef488385bd60c5760af5e0e8c1ad1b9f",
+        "checkedAt": "2026-12-15T09:26:55+01:00",
+        "locator": "Synthèse du vote, listes des groupes Rassemblement National et Ensemble pour la République, puis mises au point."
+      },
+      "documents": [
+        {
+          "title": "Assemblée nationale · texte adopté n° 406, version provisoire",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/textes/l17t0406_texte-adopte-provisoire.pdf"
+        },
+        {
+          "title": "Assemblée nationale · dossier législatif",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/dossiers/DLR5L17N50731"
+        }
+      ],
+      "positions": [
+        {
+          "candidate": "attal",
+          "officialName": "Gabriel Attal",
+          "officialId": "PA722190",
+          "profileUrl": "https://www.assemblee-nationale.fr/dyn/deputes/PA722190",
+          "choice": "pour",
+          "groupAtTime": "Ensemble pour la République"
+        },
+        {
+          "candidate": "lepen",
+          "officialName": "Marine Le Pen",
+          "officialId": "PA720614",
+          "profileUrl": "https://www.assemblee-nationale.fr/dyn/deputes/PA720614",
+          "choice": "pour",
+          "groupAtTime": "Rassemblement National"
+        }
+      ],
+      "relatedProposals": [
+        {
+          "versionId": "roussel-securite-anssi-cyber-v1",
+          "context": "Fabien Roussel propose de renforcer les moyens de l’ANSSI. Le vote porte sur l’ensemble du cadre de résilience et de cybersécurité."
+        },
+        {
+          "versionId": "villepin-cybersecurite-chaine-alimentaire-v1",
+          "context": "Dominique de Villepin vise les opérateurs d’importance vitale de la filière alimentaire. Le projet de loi couvre plusieurs secteurs."
+        }
+      ],
+      "rectification": null
     }
   ],
   "cases": [

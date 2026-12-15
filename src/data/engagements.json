@@ -1353,12 +1353,13 @@
       "attal-index-semaine-quatre-jours",
       "attal-index-horaires-adaptes-vie-de-famille",
       "attal-calcul-europeen",
-      "attal-lci-replay-u2p-20261112-larochelle"
+      "attal-lci-replay-u2p-20261112-larochelle",
+      "ed-src-da1db9a8409876a7b58a"
     ],
     "scope": "campagne",
     "edition": "Campagne 2027",
     "note": "",
-    "checked": "2026-11-25",
+    "checked": "2026-12-15",
     "id": "attal-travail",
     "history": [
       {
@@ -1380,6 +1381,11 @@
         "date": "2026-11-25",
         "event": "Relecture des sources d’origine",
         "summary": "Une nouvelle fiche référencée."
+      },
+      {
+        "date": "2026-12-15",
+        "event": "Vérification des sources originales",
+        "summary": "Actualisation de l’exemple de salaire net publié le 14 décembre."
       }
     ]
   },
@@ -1414,12 +1420,14 @@
       "attal-detail-aucune-hausse-impot-heritage",
       "attal-programme-zero-deficit-2037",
       "attal-campagne-heure-verite-20261124",
-      "attal-lci-replay-u2p-20261112-larochelle"
+      "attal-lci-replay-u2p-20261112-larochelle",
+      "attal-programme-droit-au-brut",
+      "ed-src-da1db9a8409876a7b58a"
     ],
     "scope": "campagne",
     "edition": "Campagne 2027",
     "note": "Objectif de campagne ; la réalisation n’est pas garantie par cette annonce.",
-    "checked": "2026-11-20",
+    "checked": "2026-12-15",
     "id": "attal-fiscalite",
     "history": [
       {
@@ -1431,6 +1439,11 @@
         "date": "2026-11-20",
         "event": "Enrichissement du dossier",
         "summary": "Ajout de précisions issues des publications et interventions citées."
+      },
+      {
+        "date": "2026-12-15",
+        "event": "Vérification des sources originales",
+        "summary": "Précisions sur le plafond de salaire brut et le calendrier de la suppression de CSG."
       }
     ]
   },
@@ -14312,17 +14325,23 @@
       "villepin-chapitre-153",
       "villepin-chapitre-163",
       "villepin-chronique-europe",
-      "villepin-synthese-mesures"
+      "villepin-synthese-mesures",
+      "villepin-franceinfo-20261213"
     ],
     "scope": "campagne",
     "edition": "Réussir à nouveau · présidentielle 2027",
     "note": "",
-    "checked": "2026-11-24",
+    "checked": "2026-12-15",
     "history": [
       {
         "date": "2026-11-24",
         "event": "Lecture du programme",
         "summary": "1 nouvelle fiche documentée."
+      },
+      {
+        "date": "2026-12-15",
+        "event": "Vérification des sources originales",
+        "summary": "Ajout de positions documentées et de leurs passages sources."
       }
     ]
   },

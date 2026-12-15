@@ -38,13 +38,13 @@ const appel = scenarioDocument(csgPolicySources.appel);
 const glucksmann = scenarioDocument(csgPolicySources.glucksmann);
 const salaryProgram =
   'https://attalpresident.fr/programme/mesures/droit-au-brut';
-const salaryInterview = sourceById('attal-franceinfo-20261209-222s').url;
+const salaryPlan = sourceById('ed-src-da1db9a8409876a7b58a').url;
 const scenarios = [
   {
     key: 'attal',
     title: english
-      ? 'Abolish employees’ CSG'
-      : 'Suppression de la CSG salariale',
+      ? 'November scenario on all pay. December proposal limited to the first €3,000 of gross pay.'
+      : 'Calcul de novembre sur tout le salaire. Projet de décembre limité aux 3 000 premiers euros bruts.',
     status: english ? 'Campaign statement, 16 November 2026' : attal.status,
     document: attal,
   },
@@ -227,32 +227,26 @@ const scenarios = [
           <h3>Gabriel Attal</h3>
           <p class="csg-budget-number">
             {english
-              ? 'Cost of the CSG change alone is still unknown'
-              : 'Coût de la seule CSG à chiffrer'}
+              ? 'Campaign estimate of €40bn to €50bn'
+              : '40 à 50 Md€ selon la campagne'}
           </p>
           <p>
-            {english ? 'The ' : 'Le '}
             <a href={salaryProgram} rel="noreferrer">
-              Droit au brut
+              {english ? 'The December policy paper' : 'La fiche de décembre'}
             </a>
             {english
-              ? ' plan puts the combined benefit of several payroll cuts at €250 a month on take-home pay of €2,200. The 16 November statement puts the figure for the plan at up to €270.'
-              : ' annonce 250 € de plus par mois à 2 200 € nets pour un ensemble de baisses de prélèvements. Le compte rendu du 16 novembre annonce jusqu’à 270 € pour ce projet.'}
+              ? ' estimates a cost of about €40 billion. Relief would apply to the first €3,000 of monthly gross pay from summer 2027, with a stated maximum gain of €270 a month.'
+              : ' chiffre la mesure à environ 40 milliards d’euros. À partir de l’été 2027, elle viserait les 3 000 premiers euros bruts du salaire mensuel, pour un gain annoncé de 270 € par mois au maximum.'}
           </p>
           <p>
-            {english
-              ? 'On 9 December, Attal gave a different estimate of €270 a month on the same €2,200 take-home pay.'
-              : 'Le 9 décembre, Gabriel Attal a donné une autre estimation, à 270 € par mois pour le même salaire de 2 200 € nets.'}{' '}
-            <a href={salaryInterview} rel="noreferrer">
+            <a href={salaryPlan} rel="noreferrer">
               {english
-                ? 'Listen to the franceinfo interview at 3:42.'
-                : 'Entretien franceinfo à 3 min 42 s.'}
+                ? 'The 14 December article'
+                : 'La publication du 14 décembre'}
             </a>
-          </p>
-          <p>
             {english
-              ? 'The announced savings include unemployment insurance and daily benefits. The share assigned to offsetting the CSG cut alone is still unknown.'
-              : 'Les économies annoncées portent notamment sur l’assurance chômage et les indemnités journalières. Le montant dédié à la compensation de la seule CSG reste à établir.'}
+              ? ' gives a €40 billion to €50 billion range and cites savings on unemployment insurance and sick pay. The calculator above uses the earlier scenario from 16 November. Above €3,000 gross it overstates the relief under the December plan.'
+              : ' avance une fourchette de 40 à 50 milliards et cite des économies sur l’assurance chômage et les indemnités journalières. Le calcul du 16 novembre ci-dessus surestime le gain du projet de décembre au-delà de 3 000 € bruts.'}
           </p>
         </li>
         <li class="scenario-figure">
@@ -342,8 +336,8 @@ const scenarios = [
       </p>
       <p>
         {english
-          ? `Abolition removes all CSG on this salary. L’Appel au Peuple would cut CSG by 50% on the portion of monthly gross pay up to €2,500 and by 25% on the portion between €2,500 and €4,000. The estimate rounds the weighted salary to the nearest cent before applying the two CSG rates. CRDS and other contributions stay the same in both cases. Above ${money(salaryExampleLimit)} a month the contribution base changes, so the estimate stops at that level.`
-          : `La suppression retire toute la CSG sur ce salaire. Pour L’Appel au Peuple, la baisse est de 50 % sur la fraction de brut jusqu’à 2 500 €, puis de 25 % sur la fraction entre 2 500 € et 4 000 €. Le calcul applique ces proportions aux deux composantes de CSG, après arrondi des tranches pondérées au centime. La CRDS et les autres cotisations sont inchangées dans les deux exemples. Au-delà de ${money(salaryExampleLimit)} par mois, l’assiette change et ce scénario s’arrête.`}
+          ? `The 16 November scenario removes all CSG on this salary. L’Appel au Peuple would cut CSG by 50% on the portion of monthly gross pay up to €2,500 and by 25% on the portion between €2,500 and €4,000. The estimate rounds the weighted salary to the nearest cent before applying the two CSG rates. CRDS and other contributions stay the same in both cases. Above ${money(salaryExampleLimit)} a month the contribution base changes, so the estimate stops at that level.`
+          : `Le scénario du 16 novembre retire toute la CSG sur ce salaire. Pour L’Appel au Peuple, la baisse est de 50 % sur la fraction de brut jusqu’à 2 500 €, puis de 25 % sur la fraction entre 2 500 € et 4 000 €. Le calcul applique ces proportions aux deux composantes de CSG, après arrondi des tranches pondérées au centime. La CRDS et les autres cotisations sont inchangées dans les deux exemples. Au-delà de ${money(salaryExampleLimit)} par mois, l’assiette change et ce scénario s’arrête.`}
       </p>
     </details>
     <p>

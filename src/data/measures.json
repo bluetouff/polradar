@@ -780,18 +780,34 @@
     "parentId": "attal-travail",
     "candidate": "attal",
     "theme": "travail",
-    "revision": 2,
-    "title": "Rapprocher le salaire net du brut en supprimant des cotisations",
-    "description": "Avec son « droit au brut », Gabriel Attal vise 250 € nets supplémentaires par mois pour un salarié au salaire médian, dès le début de 2027. Son programme cite des économies sur l’assurance chômage et les indemnités journalières pour financer la baisse des cotisations.",
-    "beneficiaries": null,
-    "timing": null,
-    "financing": null,
+    "revision": 3,
+    "title": "Augmenter le salaire net avec le « droit au brut »",
+    "description": "Dans son plan pour les salaires du 14 décembre, Gabriel Attal donne l’exemple d’une paie de 2 200 € nets par mois. Il estime le gain à 270 € nets mensuels, soit 3 240 € sur douze mois. La suppression de CSG porterait sur les 3 000 premiers euros de salaire brut. Le gain varie selon la paie.",
+    "beneficiaries": "Tous les salariés, sur les 3 000 premiers euros bruts de leur salaire.",
+    "timing": "La fiche de campagne annonce l’été 2027.",
+    "financing": "La fiche chiffre la mesure à environ 40 milliards d’euros et cite le gel des dépenses de l’État et des prestations sociales, la simplification administrative et l’assurance chômage. La publication du 14 décembre donne une fourchette de 40 à 50 milliards et cite aussi les indemnités journalières.",
     "metrics": [],
-    "amounts": [],
+    "amounts": [
+      {
+        "label": "Gain annoncé dans l’exemple du 14 décembre",
+        "value": 270,
+        "unit": "€",
+        "period": "mois",
+        "basis": "net",
+        "condition": "Exemple de la campagne pour un salaire mensuel de 2 200 € nets.",
+        "sourceId": "ed-src-da1db9a8409876a7b58a"
+      }
+    ],
     "sourceRefs": [
       {
+        "sourceId": "ed-src-da1db9a8409876a7b58a",
+        "locator": "Rubrique sur la fiche de paie, exemple à 2 200 € nets et chiffrage du 14 décembre.",
+        "fields": ["financing"]
+      },
+      {
         "sourceId": "attal-programme-droit-au-brut",
-        "locator": "Fiche officielle du programme, présentation de la mesure et modalités exposées dans le corps du texte."
+        "locator": "Rubriques sur les 3 000 premiers euros bruts, la date d’application et le financement du droit au brut.",
+        "fields": ["timing", "beneficiaries", "financing"]
       },
       {
         "sourceId": "attal-work",
@@ -800,7 +816,7 @@
     ],
     "scope": "campagne",
     "edition": "Présidentielle 2027 · programme publié par Gabriel Attal",
-    "checked": "2026-11-20"
+    "checked": "2026-12-15"
   },
   {
     "id": "attal-travail-2",
@@ -17792,37 +17808,30 @@
     "checked": "2026-11-20"
   },
   {
-    "title": "Supprimer la CSG sur les salaires",
-    "description": "Gabriel Attal propose de supprimer la CSG salariale dans le cadre du « droit au brut ». Le 9 décembre sur franceinfo, il annonce 270 € nets de gain mensuel pour un salaire de 2 200 € nets. Sa fiche de programme annonce 250 € au même salaire de référence.",
-    "beneficiaries": "Salariés. La proposition exposée porte sur les salaires.",
-    "timing": "La fiche « Droit au brut » annonce un démarrage début 2027. Le compte rendu du débat ne date pas la suppression de la ligne CSG.",
-    "financing": "La fiche « Droit au brut » cite des économies sur l’assurance chômage et les indemnités journalières. Elle ne ventile pas entre ces postes la compensation de la seule CSG.",
+    "title": "Droit au brut, supprimer la CSG sur les 3 000 premiers euros bruts du salaire",
+    "description": "Avec le « droit au brut », Gabriel Attal annonce jusqu’à 270 € nets de plus par mois. Le 14 décembre, sa campagne reprend l’exemple donné sur franceinfo pour un salarié à 2 200 € nets. Les 3 000 € bruts désignent la part du salaire concernée, y compris pour un salarié qui gagne davantage.",
+    "beneficiaries": "Tous les salariés, sur les 3 000 premiers euros bruts de leur salaire.",
+    "timing": "La fiche de campagne annonce l’été 2027.",
+    "financing": "La fiche chiffre la mesure à environ 40 milliards d’euros et cite le gel des dépenses de l’État et des prestations sociales, la simplification administrative et l’assurance chômage. La publication du 14 décembre donne une fourchette de 40 à 50 milliards et cite aussi les indemnités journalières.",
     "metrics": [],
     "amounts": [
       {
-        "label": "Gain maximal annoncé par le candidat",
+        "label": "Gain maximal annoncé",
         "value": 270,
         "unit": "€",
         "period": "mois",
         "basis": "net",
-        "sourceId": "lci-restos-debat-16-novembre"
-      },
-      {
-        "label": "Gain annoncé au salaire médian de référence de la campagne",
-        "value": 250,
-        "unit": "€",
-        "period": "mois",
-        "basis": "net",
+        "condition": "Exonération limitée aux 3 000 premiers euros de salaire brut.",
         "sourceId": "attal-programme-droit-au-brut"
       },
       {
-        "label": "Gain annoncé par Gabriel Attal sur franceinfo au salaire de 2 200 € nets par mois",
+        "label": "Gain annoncé dans l’exemple du 14 décembre",
         "value": 270,
         "unit": "€",
         "period": "mois",
         "basis": "net",
-        "condition": "Exemple donné dans l’entretien du 9 décembre 2026 pour 2 200 € de salaire net mensuel.",
-        "sourceId": "attal-franceinfo-20261209-222s"
+        "condition": "Exemple de la campagne pour un salaire mensuel de 2 200 € nets.",
+        "sourceId": "ed-src-da1db9a8409876a7b58a"
       }
     ],
     "sourceRefs": [
@@ -17840,21 +17849,27 @@
       },
       {
         "sourceId": "attal-programme-droit-au-brut",
-        "locator": "Gain annoncé au salaire médian et paragraphe sur le financement du choc de salaires."
+        "locator": "Rubriques sur les 3 000 premiers euros bruts, la date d’application et le financement du droit au brut.",
+        "fields": ["timing", "beneficiaries", "financing"]
       },
       {
         "sourceId": "attal-franceinfo-20261209-222s",
         "locator": "3 min 42 s–4 min 06 s. Suppression proposée de la CSG et exemple à 2 200 € nets par mois."
+      },
+      {
+        "sourceId": "ed-src-da1db9a8409876a7b58a",
+        "locator": "Rubrique sur la fiche de paie, exemple à 2 200 € nets et chiffrage du 14 décembre.",
+        "fields": ["financing"]
       }
     ],
     "scope": "campagne",
     "edition": "Présidentielle 2027 · droit au brut et débat des Restos du Cœur",
-    "checked": "2026-12-11",
+    "checked": "2026-12-15",
     "id": "attal-csg-salaires",
     "parentId": "attal-fiscalite",
     "candidate": "attal",
     "theme": "fiscalite",
-    "revision": 3
+    "revision": 4
   },
   {
     "id": "glucksmann-csg-salaires",
@@ -289887,5 +289902,29 @@
     "scope": "campagne",
     "edition": "le plan pour les outre-mer de décembre 2026",
     "checked": "2026-12-14"
+  },
+  {
+    "id": "villepin-retraites-abattement-pensions",
+    "parentId": "villepin-retraites-programme",
+    "candidate": "villepin",
+    "theme": "retraites",
+    "revision": 1,
+    "title": "Réserver l’abattement fiscal de 10 % sur les pensions à certains retraités",
+    "description": "Dominique de Villepin supprimerait l’abattement pour les retraités les plus aisés. Il évoque environ 2 000 € sans préciser le revenu retenu ni si le montant concerne une personne ou le foyer. Il maintiendrait l’avantage pour les retraités en difficulté, ceux qui travaillent encore et ceux qui exercent des responsabilités exceptionnelles, par exemple dans une association.",
+    "beneficiaries": "Retraités. Les critères précis de revenu et de responsabilité restent à définir.",
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "villepin-franceinfo-20261213-252s",
+        "locator": "4:12 à 4:56 · Abattement de 10 % sur les pensions et exceptions envisagées",
+        "fields": ["beneficiaries"]
+      }
+    ],
+    "scope": "campagne",
+    "edition": "l’entretien de Dominique de Villepin sur franceinfo du 13 décembre 2026",
+    "checked": "2026-12-15"
   }
 ]

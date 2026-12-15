@@ -5728,6 +5728,7 @@ const additionalAnswers: Record<string, string[]> = {
     'cheve-deposer-soutenir-avis-v1',
   ],
   'retraites-protection-revenus': [
+    'villepin-retraites-abattement-pensions-v1',
     'mikolajczak-baisse-hautes-pensions-v1',
     'polony-desindexer-pensions-2500-euros-v1',
     'kazib-calculer-pension-dix-meilleures-annees-v1',
@@ -8622,6 +8623,7 @@ const additionalAnswers: Record<string, string[]> = {
     'retailleau-exonerer-cfe-part-industrielle-v1',
   ],
   'fiscalite-patrimoine-et-revenus': [
+    'villepin-retraites-abattement-pensions-v1',
     'mikolajczak-impot-unique-patrimoine-v1',
     'polony-hauts-patrimoines-heritages-v1',
     'attal-imposition-minimale-grandes-fortunes-v1',
@@ -11184,8 +11186,8 @@ const scopedComplements: Record<string, Record<string, string>> = {
   'travail-salaire-minimum': {
     'riner-smic-revalorisation-premiere-etape-v2':
       'Le passage porte sur la revalorisation déjà annoncée et laisse ouvert le niveau du SMIC qui serait retenu ensuite.',
-    'attal-travail-1-v2':
-      'Le programme présente le « droit au brut » comme un moyen de favoriser la progression des salariés proches du SMIC. Le gain de 250 € concerne le salaire médian. Le passage ne chiffre pas le gain au SMIC et ne propose pas de nouveau montant du salaire minimum.',
+    'attal-travail-1-v3':
+      'Les 270 € illustrent le cas d’un salaire de 2 200 € nets par mois. La campagne ne donne pas le gain au SMIC dans cet exemple et ne propose ici aucun nouveau montant du salaire minimum.',
     'philippe-nov28-accelerer-lalignement-du-smic-de-mayotte-sur-celui-de-lhexagone-v1':
       'La réforme du minimum salarial concerne spécifiquement Mayotte.',
     'labib-parti-plancher-revenus-2200-octobre-v1':
