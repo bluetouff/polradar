@@ -344,7 +344,9 @@ test('un manque documentaire puis une panne laissent une recherche locale utilis
   await page.getByRole('searchbox').fill(question);
   await page.getByRole('button', { name: 'Obtenir la réponse' }).click();
   await expect(
-    page.getByRole('heading', { name: 'Aucun document retrouvé' }),
+    page.getByRole('heading', {
+      name: 'Aucune pièce retrouvée dans le périmètre consulté',
+    }),
   ).toBeFocused();
   await expect(
     page.getByRole('link', { name: 'Explorer les thèmes' }),
@@ -616,6 +618,11 @@ test('les pistes ne sont pas des preuves, y compris avec le service précédent'
       'sans-resultat',
     );
     await expect(page.locator('#answer-results li')).toHaveCount(0);
+    await expect(
+      page.getByRole('heading', {
+        name: 'Des pistes à consulter, sans réponse établie',
+      }),
+    ).toBeVisible();
     const related = page.getByRole('region', {
       name: 'Pistes de consultation',
     });

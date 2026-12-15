@@ -6,11 +6,15 @@ Les contributions au code original relèvent de l’AGPL-3.0-only et les contrib
 
 Pour une source, renseigner son URL HTTPS publique, son auteur dans le titre, son type, sa date de publication lorsqu’elle est connue et la date de consultation effective. Ne pas déduire une heure de publication du chemin d’une URL.
 
+Une nouvelle source française se publie avec son titre original. Si aucune traduction du titre n’existe, les pages de référence conservent le texte français et l’attribut `lang="fr"`. Le contrôle d’historique vérifie que les libellés déjà disponibles restent accessibles. Les règles propres aux passages, versions, éditions et événements restent inchangées.
+
 Pour une fiche, conserver l’attribution, le millésime, les unités et le calendrier. Distinguer une proposition de campagne, un projet de parti, une orientation et une archive. Lors d’une modification substantielle, ajouter une entrée à l’historique. Ne pas réécrire une ancienne version pour masquer un changement.
 
 Une mesure dans `measures.json` correspond à une proposition ou orientation distincte. Plusieurs mesures du même candidat sur un même thème sont permises. Renseigner les bénéficiaires, calendrier et financement uniquement après lecture de la source ; garder `null` lorsque la fiche ne les documente pas. Les paramètres et montants ont chacun leur unité et leur source. Les montants conservent période et base brut/net.
 
 À chaque changement, ajouter dans `versions.json` un snapshot complet, avec un numéro consécutif, la date d’observation et l’heure effective d’enregistrement. Choisir `enrichissement` pour une précision de fiche, `correction` pour corriger une erreur, `programme` seulement pour une évolution politique documentée. `import` est réservé à la première version. Ne pas attribuer d’heure rétrospective aux fiches initiales. Mettre la mesure courante et son numéro de révision en accord avec le dernier snapshot. Exécuter `node scripts/check-history.mjs` ; les versions antérieures sont immuables.
+
+Pour les trajectoires documentaires, `reviewHash` contrôle les états et les sources. `qualificationHash` lie cette empreinte à la méthode versionnée, aux catégories, à la date de revue, à la fenêtre, à la cohorte ordonnée et aux transitions annotées. L’API conserve `review.status` et précise `review.evidenceStatus` et `review.qualification.status`. Un écart appelle une relecture. Ne renouveler l’empreinte qu’après revue motivée. Ces contrôles ne vérifient ni le bien-fondé du jugement ni l’état actuel des pages distantes.
 
 Pour un sondage, conserver la notice et sa page, le terrain, la publication, la population, les échantillons global/inscrit/utile, le tour, les candidatures, les résultats et les marges indiquées. Un changement de questionnaire, institut, méthode, tour ou composition doit produire une série distincte. Documenter toute incohérence de la notice. Les pourcentages sans intention exprimée sont distincts des résultats par candidat.
 

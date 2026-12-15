@@ -40,6 +40,45 @@ export function reviewDigest(value) {
     .digest('hex');
 }
 
+// The evidence digest is an input to the qualification, not its substitute.
+// A changed source and a changed annotation must be distinguishable.
+export function transitionReview(
+  evidence,
+  evolution,
+  reviewedOn,
+  method,
+  transitionKinds,
+) {
+  const { start, end, tracks, transitions, reviewHash, qualificationHash } =
+    evolution;
+  const matches =
+    reviewDigest({
+      method,
+      transitionKinds,
+      reviewedOn,
+      start,
+      end,
+      tracks,
+      transitions,
+      reviewHash,
+    }) === qualificationHash;
+  const warning =
+    'Qualification à relire. La méthode, le périmètre ou les annotations ont changé depuis la revue.';
+  return {
+    ...evidence,
+    evidenceStatus: evidence.status,
+    qualification: {
+      id: 'controle-des-transitions',
+      version: 1,
+      status: matches ? 'conforme' : 'a-relire',
+    },
+    status: matches ? evidence.status : 'a-relire',
+    message: matches
+      ? evidence.message
+      : [evidence.message, warning].filter(Boolean).join(' '),
+  };
+}
+
 export function reviewStatus(expected, records, versions) {
   const stale =
     versions.some((v) => v.reviewed !== v.current) ||

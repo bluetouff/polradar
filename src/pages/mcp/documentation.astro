@@ -865,7 +865,18 @@ const steps = [
           indicateur, utilisez son titre ou son code de série.
         </li>
         <li>
-          <code>parlement</code> retourne les scrutins de l’Assemblée.
+          Avec <code>parlement</code>, utilisez <code>recherche: true</code>{' '}
+          pour trouver un acte, puis reprenez son <code>id</code> exact avec la
+          même collection et <code>expectedRevision</code>, sans les filtres de
+          liste. Pour deux à huit actes, passez ces couples dans{' '}
+          <code>reads</code>
+          et gardez la révision au niveau de la demande.
+          <code>typeLecture</code> distingue le relevé nominatif (
+          <code>releve-nominatif</code>), la synthèse de scrutin (
+          <code>synthese-editoriale</code>) et la notice (<code>notice</code>).
+          Pour <code>an17-10421</code>, lisez la décision et les totaux de la
+          synthèse. Le seuil requis diffère des suffrages exprimés. Respectez{' '}
+          <code>limite</code> et citez <code>publication.source</code>.
           L’identifiant <code>VTANR5L16V3213</code> donne le vote sur
           l’immigration du 19 décembre 2023, les positions individuelles, les
           groupes et le lien vers le relevé officiel. Le filtre{' '}

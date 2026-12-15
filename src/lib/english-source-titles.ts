@@ -1,6 +1,6 @@
-import additionalTitles from '../data/english-source-labels.json';
-import titles from '../data/english-source-titles.json';
-import programmeTitles from '../data/english-programme-editions.json';
+import additionalTitles from '../data/english-source-labels.json' with { type: 'json' };
+import titles from '../data/english-source-titles.json' with { type: 'json' };
+import programmeTitles from '../data/english-programme-editions.json' with { type: 'json' };
 
 const translations: Record<string, string> = {
   ...additionalTitles,

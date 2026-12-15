@@ -43,6 +43,42 @@ for (const [file, key] of [
   console.log(`${file} : ${before.length} états antérieurs conservés.`);
 }
 
+// A new French reference needs no translation. Previously available
+// readings must remain available, even when moved between dictionaries.
+const dictionaries = [
+  'source-labels',
+  'programme-editions',
+  'source-titles',
+].map((name) => 'src/data/english-' + name + '.json');
+const previousLabels = new Set();
+const currentLabels = new Map();
+for (const file of dictionaries) {
+  const exists = execFileSync(
+    'git',
+    ['ls-tree', '--name-only', base, '--', file],
+    { encoding: 'utf8' },
+  ).trim();
+  if (exists) {
+    const previous = JSON.parse(
+      execFileSync('git', ['cat-file', 'blob', base + ':' + file], {
+        encoding: 'utf8',
+        maxBuffer: 8 * 1024 * 1024,
+      }),
+    );
+    for (const key of Object.keys(previous)) previousLabels.add(key);
+  }
+  for (const [key, value] of Object.entries(
+    JSON.parse(readFileSync(file, 'utf8')),
+  )) {
+    if (typeof value !== 'string' || !value.trim())
+      throw Error('Libellé de source vide : ' + key);
+    currentLabels.set(key, value);
+  }
+}
+for (const key of previousLabels)
+  if (!currentLabels.has(key)) throw Error('Libellé de source perdu : ' + key);
+console.log(previousLabels.size + ' libellés de sources conservés.');
+
 // Published images and their provenance remain immutable after a redesign.
 const archivePaths = execFileSync(
   'git',

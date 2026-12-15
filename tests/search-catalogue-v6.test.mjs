@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import { gzipSync, gunzipSync } from 'node:zlib';
 import {
   packSearchCatalogue,
+  buildCompactSearch,
+  readCompactSearch,
   unpackSearchCatalogue,
 } from '../src/lib/search-inverted.mjs';
 
@@ -22,6 +24,22 @@ function measure(slug, title) {
     date: '2026-12-01',
   };
 }
+
+test('Un terme répété ne change ni le poids du titre ni le nombre de résultats', () => {
+  const rows = [
+    { ...measure('texte', 'Au travail'), text: 'Revenu revenu revenu' },
+    { ...measure('titre', 'Revenu'), text: 'Revenu revenu' },
+    {
+      ...measure('unicode', 'Καλημέρα'),
+      text: '1 700 euros · contribution sociale généralisée',
+    },
+  ];
+  const index = buildCompactSearch(rows);
+  assert.deepEqual(index.deltas[index.words.indexOf('revenu')], [2, 3]);
+  const select = readCompactSearch(index);
+  assert.deepEqual(select({ q: 'revenu' }), [rows[1], rows[0]]);
+  assert.deepEqual(select({ q: 'Καλημέρα 1700 € CSG' }), [rows[2]]);
+});
 
 function roundTrip(rows) {
   const bytes = gzipSync(JSON.stringify(packSearchCatalogue(rows)));

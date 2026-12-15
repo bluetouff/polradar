@@ -284,7 +284,8 @@ const related = [
         </p>
       )}
       <p>
-        {measure.edition} · fiche vérifiée le {formatDate(measure.checked)}
+        {measure.edition} · Vérification éditoriale de la fiche le{' '}
+        <time datetime={measure.checked}>{formatDate(measure.checked)}</time>
       </p>
     </div>
   </header>
@@ -532,6 +533,14 @@ const related = [
                     </time>
                   </span>
                 </div>
+                {source.updated && source.updated > measure.checked && (
+                  <p class="documentary-note">
+                    La mise à jour déclarée de cette source est postérieure à la
+                    vérification de la fiche du {formatDate(measure.checked)}.
+                    La date de consultation indique le dernier accès au
+                    document. Elle ne vaut pas relecture de la fiche.
+                  </p>
+                )}
               </li>
             );
           })}

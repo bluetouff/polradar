@@ -65,6 +65,11 @@ test('la date, les dernières vagues et le déclenchement ont leurs propres preu
     );
     const read = page.locator('.ra-lead');
     await expect(read).toHaveAttribute('data-lead', state);
+    await expect(read.locator('.ra-coverage dd')).toHaveText([
+      '1',
+      '1',
+      day === '02' ? '1' : '0',
+    ]);
     await expect(read).toContainText(
       (day === '02' ? '2' : '0') + ' sur 2 pour A',
     );

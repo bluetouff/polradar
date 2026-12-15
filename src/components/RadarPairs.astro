@@ -152,6 +152,13 @@ if (recentDuelSurvey && !recent.some(({ duels }) => duels.length))
                 />
               )}
             </div>
+            {!survey && (
+              <p class="radar-note">
+                L’exemple initial privilégie le contraste. La somme des écarts
+                absolus entre scores communs y est la plus élevée parmi les
+                paires retenues. Il ne représente pas l’ensemble des enquêtes.
+              </p>
+            )}
             <div class="radar-comparison-body">
               <div class="radar-comparison-main">
                 <dl class="radar-hypothesis-names">
@@ -170,6 +177,14 @@ if (recentDuelSurvey && !recent.some(({ duels }) => duels.length))
                     </div>
                   ))}
                 </dl>
+                {threshold !== null && (
+                  <p class="radar-note">
+                    Les écarts jusqu’à environ {rounded.format(threshold)}{' '}
+                    points sont grisés. Ce repère théorique, calculé sur la plus
+                    petite base utile, ne teste pas la significativité d’un
+                    écart entre scénarios appariés.
+                  </p>
+                )}
                 <RadarPairTable
                   pair={pair}
                   names={names}
@@ -256,12 +271,6 @@ if (recentDuelSurvey && !recent.some(({ duels }) => duels.length))
                   Les pourcentages portent sur les intentions de vote exprimées.
                   « Non testé » indique une absence de la liste.
                 </p>
-                {threshold !== null && (
-                  <p class="radar-note">
-                    Les écarts jusqu’à environ {rounded.format(threshold)}{' '}
-                    points sont grisés. Ce repère est indicatif.
-                  </p>
-                )}
                 <div class="radar-actions">
                   {!survey && (
                     <a href={href}>Voir toutes les hypothèses de l’enquête</a>

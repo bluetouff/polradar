@@ -23,11 +23,24 @@ func isCensureMotion(act *actRow) bool {
 	return act.Institution == "assemblee" && answerHas(normalize(act.Titre), "motion de censure")
 }
 
-var censureRequestNoise = wordSet("deux obtenues obtenus requis requises seuil")
+var censureRequestNoise = wordSet("resultats sort obtenues obtenus requis requises seuil")
+var motionCount = regexp.MustCompile(`\b(deux|trois|quatre|cinq|six|sept|huit|neuf|dix|[0-9]{1,2}) motions de censure\b`)
+
+func requestedMotionCount(topic string) (string, int) {
+	m := motionCount.FindStringSubmatch(topic)
+	if m == nil {
+		return topic, 0
+	}
+	n, err := strconv.Atoi(m[1])
+	if err != nil {
+		n = 2 + slices.Index([]string{"deux", "trois", "quatre", "cinq", "six", "sept", "huit", "neuf", "dix"}, m[1])
+	}
+	return strings.Replace(topic, m[0], "motions de censure", 1), n
+}
 
 func asksDatedCensureResult(text string) bool {
 	return answerHas(text, "motion de censure", "motions de censure") &&
-		answerHas(text, "voix", "suffrages", "seuil", "majorite", "resultat", "resultats") &&
+		answerHas(text, "voix", "suffrages", "seuil", "majorite", "resultat", "resultats", "sort") &&
 		(answerLongDate.MatchString(text) || answerISOWords.MatchString(text) || answerVoteDayMonth.MatchString(text))
 }
 

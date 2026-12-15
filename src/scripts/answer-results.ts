@@ -6,7 +6,7 @@ const site = 'https://polradar.fr';
 const statusTitles: Record<string, string> = {
   documente: 'Documents retrouvés',
   partiel: 'Réponse partielle',
-  'sans-resultat': 'Aucun document retrouvé',
+  'sans-resultat': 'Aucune pièce retrouvée dans le périmètre consulté',
   ambigu: 'Question à préciser',
   'hors-perimetre': 'Question hors du corpus',
 };
@@ -699,7 +699,15 @@ export function documentaryAnswer() {
       : legacyNeighbours
         ? 'Je n’ai trouvé aucun élément qui établit cette demande dans le corpus.'
         : text(answer.explication);
-    present(title, detail, state);
+    present(
+      state === 'sans-resultat' &&
+        !absenceProof &&
+        relatedLinks.childElementCount
+        ? 'Des pistes à consulter, sans réponse établie'
+        : title,
+      detail,
+      state,
+    );
     displayed = value;
   }
 

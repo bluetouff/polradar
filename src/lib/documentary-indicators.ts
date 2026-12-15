@@ -21,6 +21,7 @@ import {
   passageKey,
   qualifiesEvidence,
   reviewStatus,
+  transitionReview,
 } from './documentary-review.mjs';
 
 const reviewHash = z.string().regex(/^[a-f0-9]{64}$/);
@@ -63,6 +64,7 @@ const data = z
       .max(24),
     evolution: z.strictObject({
       reviewHash,
+      qualificationHash: reviewHash,
       start: dateSchema,
       end: dateSchema,
       tracks: z.array(idSchema).min(1).max(24),
@@ -429,12 +431,18 @@ const summary = !Q
 export const documentaryEvolution = {
   id: 'evolutions-revues-2022-2026',
   family: 'évolutions' as const,
-  review: reviewStatus(
-    data.evolution.reviewHash,
-    data.evolution.tracks.map((id) =>
-      tracks.get(id)!.states.map((s) => [s, sourceById(s.source.id)]),
+  review: transitionReview(
+    reviewStatus(
+      data.evolution.reviewHash,
+      data.evolution.tracks.map((id) =>
+        tracks.get(id)!.states.map((s) => [s, sourceById(s.source.id)]),
+      ),
+      [],
     ),
-    [],
+    data.evolution,
+    data.reviewedOn,
+    documentaryMethods.evolution,
+    transitionKinds,
   ),
   title: 'Ce qui a changé',
   definition:

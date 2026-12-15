@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { readFileSync } from 'node:fs';
+import { sourceTitle } from '../src/lib/english-source-titles.ts';
 import { englishDocumentAuthor } from '../src/lib/english-document-author.mjs';
 import { socialImageFor } from '../src/lib/social-images.mjs';
 
@@ -91,8 +92,19 @@ test('source labels and reading notes cover the documentary register and all cit
     ...data('english-digital'),
   };
   const measures = new Map(data('measures').map((row) => [row.id, row]));
-  for (const { title } of data('sources'))
-    assert.ok(Object.hasOwn(titles, title), title);
+  for (const { title } of data('sources')) {
+    const original = { text: title, lang: 'fr' };
+    assert.deepEqual(sourceTitle(title, 'fr'), original);
+    const copy = sourceTitle(title, 'en');
+    assert.ok(copy.text.trim(), title);
+    assert.deepEqual(
+      copy,
+      Object.hasOwn(titles, title)
+        ? { text: titles[title], lang: 'en' }
+        : original,
+      title,
+    );
+  }
   for (const { edition } of [...measures.values(), ...data('engagements')])
     assert.ok(
       Object.hasOwn(titles, edition) || Object.hasOwn(editions, edition),
@@ -113,6 +125,19 @@ test('source labels and reading notes cover the documentary register and all cit
           measureIds.some((id) => measures.get(id)?.title === title),
         title,
       );
+});
+test('Une source FR conserve son titre et sa langue sans traduction préalable', () => {
+  const trigger = data('sources').find(
+    ({ id }) => id === 'ed-src-da1db9a8409876a7b58a',
+  );
+  assert.equal(sourceTitle(trigger.title, 'en').lang, 'en');
+  for (const title of [
+    'Document de contrôle en français',
+    'constructor',
+    '__proto__',
+  ]) {
+    assert.deepEqual(sourceTitle(title, 'en'), { text: title, lang: 'fr' });
+  }
 });
 test('English and French brief cards share the drawing and carry separate headlines', () => {
   const id = 'lisnard-industrie-france-industrie-decembre-2026';

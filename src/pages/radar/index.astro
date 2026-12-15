@@ -24,7 +24,12 @@ import { pathData } from '../../lib/radar/path-index';
 import { digest } from '../../lib/radar/polls.mjs';
 import '../../styles/radar.css';
 
+import { firstRoundCoverage } from '../../lib/radar/lead.mjs';
 const n = new Intl.NumberFormat('fr-FR');
+const coverage = firstRoundCoverage(
+  explorer,
+  new Map(analysisIndex.methods.map((m) => [m.id, m])),
+);
 const latestDuels = comparisonSurveys.find(({ duels }) => duels.length > 0);
 const paths = [
   {
@@ -138,6 +143,25 @@ const previous = radarCore.archives.find(
           <dd>{n.format(edition.counts.institutes)}</dd>
         </div>
       </dl>
+      <p class="radar-comparability">
+        <strong>Premier tour sur 30 jours.</strong>{' '}
+        {coverage.totalPerimetres ? (
+          <>
+            <strong>
+              {coverage.minimumAtteint} sur {coverage.totalPerimetres}
+            </strong>{' '}
+            périmètres documentés réunissent au moins deux instituts avec la
+            même liste de candidats et des conditions d’enquête comparables.
+            {coverage.minimumAtteint === 0 &&
+              ' Les écarts restent lisibles dans chaque enquête. On ne peut pas confirmer une avance entre instituts.'}
+          </>
+        ) : (
+          'Aucun périmètre documenté pour comparer les instituts.'
+        )}{' '}
+        <a href="/radar/analyses/#vue=alertes&regle=lead&minimum=2&jours=30">
+          Vérifier une avance entre deux candidats
+        </a>
+      </p>
       {changes.status === 'disponible' && previous && (
         <p>
           Depuis{' '}

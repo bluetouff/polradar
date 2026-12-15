@@ -165,14 +165,21 @@ const editorialTerms = [
   [/\b(pouvoir|cout) d['’]achat\b/g, '$1 achat'],
   [/\beuros?\b/g, '€'],
 ];
+// Most fields contain no phrase to expand. Avoid six passes through each
+// field while retaining the ordered substitutions when any rule matches.
+const hasEditorialPhrase = new RegExp(
+  editorialTerms.map(([pattern]) => pattern.source).join('|'),
+);
 function searchTokens(normalized, index = false) {
   const original = normalized
     .replaceAll('œ', 'oe')
     .replaceAll('æ', 'ae')
     .replace(/\b\d{1,3}(?: \d{3})+\b/g, (number) => number.replaceAll(' ', ''));
   let expanded = original;
-  for (const [phrase, acronym] of editorialTerms)
-    expanded = expanded.replace(phrase, acronym);
+  if (hasEditorialPhrase.test(original)) {
+    for (const [phrase, acronym] of editorialTerms)
+      expanded = expanded.replace(phrase, acronym);
+  }
   let searchable =
     index && original !== expanded ? `${original} ${expanded}` : expanded;
   if (
@@ -191,7 +198,12 @@ function searchTokens(normalized, index = false) {
     /\b(?:centres?|poles?|etablissements?) hospitaliers?\b/.test(original)
   )
     searchable += ' hopital';
-  const words = searchable.match(/[\p{L}\p{N}]+(?:[.,]\d+)?|[%€]/gu) || [];
+  const words =
+    searchable.match(
+      /[^\x00-\x7f’«»–…€]/.test(searchable)
+        ? /[\p{L}\p{N}]+(?:[.,]\d+)?|[%€]/gu
+        : /[a-zA-Z0-9]+(?:[.,]\d+)?|[%€]/g,
+    ) || [];
   const folded = canonicalWords(words, index);
   // The two index callers already insert the tokens into sets. Fold in
   // place instead of building and traversing a second set for every field.
@@ -235,15 +247,7 @@ function searchRowText(row) {
     : text;
 }
 
-export function indexedSearchEntry(row, retain = true) {
-  const cached = retain ? indexedWords.get(row) : undefined;
-  if (
-    cached?.originalTitle === row.title &&
-    cached?.originalText === row.text &&
-    cached?.originalType === row.type &&
-    cached?.originalUrl === row.url
-  )
-    return cached;
+export function searchIndexTerms(row) {
   const heading = normalize(row.title);
   const title = new Set(searchTokens(heading, true));
   const body = normalize(searchRowText(row));
@@ -258,8 +262,21 @@ export function indexedSearchEntry(row, retain = true) {
     title.add('assurance');
     title.add('maladie');
   }
+  return { heading, title, body: searchTokens(body, true) };
+}
+
+export function indexedSearchEntry(row, retain = true) {
+  const cached = retain ? indexedWords.get(row) : undefined;
+  if (
+    cached?.originalTitle === row.title &&
+    cached?.originalText === row.text &&
+    cached?.originalType === row.type &&
+    cached?.originalUrl === row.url
+  )
+    return cached;
+  const { heading, title, body } = searchIndexTerms(row);
   const words = new Set(title);
-  for (const word of searchTokens(body, true)) words.add(word);
+  for (const word of body) words.add(word);
   const result = {
     originalTitle: row.title,
     originalText: row.text,

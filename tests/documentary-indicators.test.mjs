@@ -3,7 +3,13 @@ import {
   qualifiesEvidence,
   reviewDigest,
   reviewStatus,
+  transitionReview,
 } from '../src/lib/documentary-review.mjs';
+import pilot from '../src/data/indicateurs-documentaires.json' with { type: 'json' };
+import {
+  documentaryMethods,
+  transitionKinds,
+} from '../src/lib/documentary-indicator-method.mjs';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {
@@ -246,4 +252,48 @@ test('Changement de pièce ou de version complémentaire, sans requalification d
     ).categories.K,
     0,
   );
+});
+test('Le contrôle des transitions distingue les pièces et la qualification relue', () => {
+  const evidence = reviewStatus(reviewDigest([]), [], []);
+  const check = (
+    row,
+    method = documentaryMethods.evolution,
+    pieces = evidence,
+  ) => transitionReview(pieces, row, pilot.reviewedOn, method, transitionKinds);
+  const current = check(pilot.evolution);
+  assert.equal(current.status, 'conforme');
+  assert.equal(current.qualification.status, 'conforme');
+  for (const change of [
+    (row) => (row.start = '2020-01-01'),
+    (row) => (row.end = '2030-01-01'),
+    (row) => row.tracks.pop(),
+    (row) =>
+      (row.transitions[0].kind =
+        row.transitions[0].kind === 'maintien' ? 'precision' : 'maintien'),
+    (row) => (row.transitions[0].note += ' Ajout'),
+    (row) => (row.transitions[0].author += ' x'),
+    (row) => (row.reviewHash = '0'.repeat(64)),
+  ]) {
+    const copy = structuredClone(pilot.evolution);
+    change(copy);
+    const verification = check(copy);
+    assert.equal(verification.status, 'a-relire');
+    assert.equal(verification.evidenceStatus, 'conforme');
+    assert.equal(verification.qualification.status, 'a-relire');
+    assert.match(verification.message, /Qualification à relire/);
+  }
+  assert.equal(
+    check(pilot.evolution, { ...documentaryMethods.evolution, version: 2 })
+      .status,
+    'a-relire',
+  );
+  const changed = check(
+    pilot.evolution,
+    documentaryMethods.evolution,
+    reviewStatus(reviewDigest([]), [1], []),
+  );
+  assert.equal(changed.status, 'a-relire');
+  assert.equal(changed.qualification.status, 'conforme');
+  assert.equal(changed.evidenceStatus, 'a-relire');
+  assert.deepEqual(check(pilot.evolution), current);
 });

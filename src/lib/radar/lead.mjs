@@ -5,6 +5,41 @@ import { periodStart } from './signal-model.mjs';
 export const leadVersion = 'convergence-v2';
 const order = (x, y) => (x.id < y.id ? -1 : x.id > y.id ? 1 : 0);
 
+function rosterKey(row) {
+  return row.results
+    .map((s) => s.id)
+    .sort()
+    .join('/');
+}
+function scopeKey(liste, method) {
+  return [liste, method.leadScope, method.leadBasis].join(':');
+}
+
+// Coverage of the entire first round. This does not select a pair or
+// compute a lead. Only currentLead evaluates the latest scores.
+export function firstRoundCoverage(data, methods, days = 30) {
+  const start = periodStart(data.asOf, days);
+  const groups = new Map();
+  for (const row of data.rows) {
+    if (
+      row.round !== 'premier' ||
+      row.published > data.asOf ||
+      row.end < start ||
+      row.end > data.asOf
+    )
+      continue;
+    const method = methods.get(row.id);
+    if (!method?.leadScope || !method.leadBasis) continue;
+    const key = scopeKey(rosterKey(row), method);
+    if (!groups.has(key)) groups.set(key, new Set());
+    groups.get(key).add(canonicalInstitute(row.institute));
+  }
+  return {
+    totalPerimetres: groups.size,
+    minimumAtteint: [...groups.values()].filter((set) => set.size >= 2).length,
+  };
+}
+
 // The grouping key is prepared from the reviewed questionnaire at build time.
 // The roster is checked independently. An old edition is never proof of equivalence.
 export function currentLead(data, rule, methods) {
@@ -28,11 +63,8 @@ export function currentLead(data, rule, methods) {
       horsPerimetre.push(row.id);
       continue;
     }
-    const liste = row.results
-      .map((s) => s.id)
-      .sort()
-      .join('/');
-    const key = [liste, method.leadScope, method.leadBasis].join(':');
+    const liste = rosterKey(row);
+    const key = scopeKey(liste, method);
     if (!groups.has(key)) groups.set(key, { liste, method, waves: new Map() });
     const { waves } = groups.get(key);
     const institute = canonicalInstitute(row.institute);

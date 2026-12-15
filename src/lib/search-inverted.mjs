@@ -2,7 +2,7 @@ import {
   allowsSearchPrefix,
   allowsSearchTypo,
   filterEntries,
-  indexedSearchEntry,
+  searchIndexTerms,
   matchesSearchFilters,
   matchingCohorts,
   normalize,
@@ -315,20 +315,24 @@ export function buildCompactSearch(rows) {
   /** @type {string[]} */
   const headings = [];
   const terms = new Map();
-  rows.forEach((row, id) => {
-    // The postings supersede per-row word sets, so the Worker can release them.
-    const { title, words, heading } = indexedSearchEntry(row, false);
-    headings.push(heading);
-    for (const word of words) {
-      let term = terms.get(word);
-      if (!term) {
-        term = { previous: -1, deltas: [] };
-        terms.set(word, term);
-      }
-      // Lower bit records an exact match in the title. Upper bits are row deltas.
-      term.deltas.push((id - term.previous) * 2 + Number(title.has(word)));
-      term.previous = id;
+  // Post title words first. The last row id is also a duplicate guard,
+  // so a repeated term never needs a second Set or a lookup in the title.
+  function post(word, id, inTitle) {
+    let term = terms.get(word);
+    if (!term) {
+      term = { previous: -1, deltas: [] };
+      terms.set(word, term);
     }
+    // Lower bit records an exact match in the title. Upper bits are row deltas.
+    if (term.previous === id) return;
+    term.deltas.push((id - term.previous) * 2 + inTitle);
+    term.previous = id;
+  }
+  rows.forEach((row, id) => {
+    const { title, body, heading } = searchIndexTerms(row);
+    headings.push(heading);
+    for (const word of title) post(word, id, 1);
+    for (const word of body) post(word, id, 0);
   });
   const words = [...terms.keys()].sort();
   return {

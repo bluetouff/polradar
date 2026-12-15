@@ -540,6 +540,26 @@ test('les nouvelles fiches gardent les grands nombres lisibles', async ({
   }
 });
 
+test('la consultation de la source ne redéfinit pas la date de relecture', async ({
+  page,
+}) => {
+  await page.goto('/mesures/philippe-retraites-1/');
+  await expect(
+    page.getByText(/Vérification éditoriale de la fiche le 17 novembre 2026/),
+  ).toBeVisible();
+  const ref = page
+    .locator('.precise-sources li')
+    .filter({
+      has: page.locator(
+        'a[href^="https://www.edouardphilippe.fr/programme/retraites"]',
+      ),
+    })
+    .first();
+  await expect(ref).toContainText('18 novembre 2026');
+  await expect(ref).toContainText('Source consultée le 26 novembre 2026');
+  await expect(ref).toContainText('ne vaut pas relecture');
+});
+
 test('le déficit corrigé conserve sa version précédente et ses dates', async ({
   page,
 }) => {

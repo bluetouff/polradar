@@ -203,6 +203,11 @@ func (c *snapshot) answerScrutinies(result *documentaryAnswer, question, topic s
 		return err
 	}
 	datedCensure := asksDatedCensureResult(questionText) && (a.Institution == "" || a.Institution == "assemblee")
+	pluralMotions := datedCensure && num == "" && ballot == "" && len(dates) == 1 && answerHas(topic, "motions de censure")
+	motionTotal := 0
+	if pluralMotions {
+		topic, motionTotal = requestedMotionCount(topic)
+	}
 	var editorialMatches []*actRow
 	if bySubject && !(datedCensure && answerHas(questionText, "motions de censure")) {
 		editorialMatches = matchingEditorialBallots(index, a, questionText, dayMonth)
@@ -263,7 +268,6 @@ func (c *snapshot) answerScrutinies(result *documentaryAnswer, question, topic s
 			terms = nil
 		}
 	}
-	twoCensureMotions := datedCensure && answerHas(topic, "deux motions")
 	total := 0
 	selected := make([]*actRow, 0, answerLimit)
 	rows := index.Actes
@@ -456,6 +460,12 @@ func (c *snapshot) answerScrutinies(result *documentaryAnswer, question, topic s
 		result.Results = append(result.Results, item)
 	}
 	result.finish(total, "Les résultats donnent l’objet du scrutin et son lien officiel.")
+	if pluralMotions && total > len(result.Results) {
+		params := url.Values{"query": {"censure"}, "debut": {a.Debut}, "fin": {a.Fin}, "institution": {"assemblee"}, "nature": {"vote"}, "edition": {index.Empreinte}}
+		result.Coverage.URL = site + "/votes/recherche/#" + params.Encode()
+		result.Links = []answerLink{{"Voir les scrutins de censure de cette séance", result.Coverage.URL}}
+		result.Explanation = fmt.Sprintf("%d motions affichées sur %d dans ce registre. Retrouvez les autres scrutins et leurs sources dans la séance.", len(result.Results), total)
+	}
 	switch {
 	case condition != "":
 		state := "documente"
@@ -473,9 +483,11 @@ func (c *snapshot) answerScrutinies(result *documentaryAnswer, question, topic s
 		}
 	case firstMatches > 1 || secondMatches > 1:
 		result.describe("ambigu", "numero_reutilise", "Plusieurs scrutins portent un numéro demandé. Indiquez la législature avec la date ou la référence officielle.")
-	case (secondNum != "" || twoCensureMotions) && total == 1:
+	case pluralMotions && motionTotal > 0 && total > 0 && motionTotal != total:
+		result.describe("partiel", "nombre_scrutins_different", fmt.Sprintf("Le nombre de motions indiqué dans la question diffère du total documenté (%d).", total))
+	case secondNum != "" && total == 1:
 		result.describe("partiel", "scrutin_non_documente", "Un seul des deux scrutins est documenté dans le périmètre demandé.")
-	case (datedTotals || datedNominal) && total > 1 && !(twoCensureMotions && total == 2):
+	case (datedTotals || datedNominal) && total > 1 && !pluralMotions:
 		result.describe("ambigu", "scrutin_a_preciser", "Plusieurs scrutins correspondent à l’objet et à la date. Indiquez la référence officielle ou la disposition examinée.")
 	case articleTitle != "" && total > 1:
 		result.describe("ambigu", "scrutin_a_preciser", "Plusieurs scrutins portent sur cet article à cette date. Indiquez la référence officielle.")

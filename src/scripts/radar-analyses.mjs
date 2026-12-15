@@ -264,6 +264,23 @@ async function start() {
       ),
     );
     panel.dataset.lead = current.etat;
+    const counts = el('dl', undefined, 'ra-coverage');
+    for (const [name, value] of [
+      ['Périmètres documentés', groupes.length],
+      ['Avec au moins ' + minimum + ' instituts', enough.length],
+      ['Avance confirmée de ' + person(a), convergent.length],
+    ]) {
+      counts.append(box('', el('dt', name), el('dd', String(value))));
+    }
+    panel.append(counts);
+    if (!enough.length)
+      panel.append(
+        p(
+          groupes.length
+            ? 'On peut lire les écarts dans chaque enquête. Trop peu d’instituts ont testé la même liste dans des conditions comparables pour confirmer une avance.'
+            : 'Vérifiez les deux noms et la période. Les scénarios restent consultables enquête par enquête.',
+        ),
+      );
     const reading = (g) => {
       const ids = g.instituts.flatMap((i) => i.preuves.map((r) => r.id));
       const first = rows.get(ids[0]);

@@ -186,6 +186,45 @@ func (c *snapshot) searchActs(a dataArgs) (any, bool, error) {
 	return map[string]any{"collection": "parlement", "total": total, "offset": start, "suivant": nextPageOffset(start, len(selected), total), "publications": selected, "rubrique": site + "/votes/recherche/", "couverture": actCoverage(x, a), "empreinteIndex": x.Empreinte}, len(selected) == 0, nil
 }
 
+// The common catalogue exposes several namespaces. Only the exact indexed
+// id can resolve a notice. A narrative vote is not a roll call.
+func (c *snapshot) indexedActDetail(id string) (any, bool, error) {
+	missing := map[string]any{"collection": "parlement", "publication": nil}
+	if !dataReadID.MatchString(id) {
+		return missing, true, nil
+	}
+	x, err := c.actIndex()
+	if err != nil {
+		return nil, false, err
+	}
+	for i := range x.Actes {
+		row := &x.Actes[i]
+		if row.ID != id {
+			continue
+		}
+		out := map[string]any{"collection": "parlement", "publication": row, "empreinteIndex": x.Empreinte, "rubrique": site + "/votes/recherche/", "typeLecture": "notice", "limite": "Notice du registre. Consulter la source officielle pour le document intégral."}
+		if row.Nature == "vote" {
+			out["limite"] = "Cette lecture ne fournit pas de relevé nominatif. Voir la source officielle."
+			if row.EditorialID == id {
+				summary, err := c.editorialRollSummary(row)
+				if err != nil {
+					return nil, false, err
+				}
+				if summary.counts != nil {
+					out["typeLecture"] = "synthese-editoriale"
+					out["decision"] = summary.decision
+					out["totaux"] = summary.counts
+					if row.sessionURL != "" {
+						out["compteRendu"] = row.sessionURL
+					}
+				}
+			}
+		}
+		return out, false, nil
+	}
+	return missing, true, nil
+}
+
 func (c *snapshot) supplementaryAct(id string, index *parliamentIndex) (any, bool, error) {
 	x, err := c.actIndex()
 	if err != nil {
@@ -225,7 +264,7 @@ func (c *snapshot) supplementaryAct(id string, index *parliamentIndex) (any, boo
 		if row.TitreEn != "" {
 			pub["objetEn"] = row.TitreEn
 		}
-		return map[string]any{"collection": "parlement", "publication": pub, "rubrique": site + "/votes/recherche/", "personnes": names, "mandats": mandates, "groupes": groups, "jeuVerifieLe": index.Consultation, "licenceSource": index.LicenceSource}, false, nil
+		return map[string]any{"collection": "parlement", "publication": pub, "typeLecture": "releve-nominatif", "rubrique": site + "/votes/recherche/", "personnes": names, "mandats": mandates, "groupes": groups, "jeuVerifieLe": index.Consultation, "licenceSource": index.LicenceSource}, false, nil
 	}
 	return map[string]any{"collection": "parlement", "publication": nil}, true, nil
 }

@@ -140,6 +140,30 @@
   padding: 0.33rem 0;
   line-height: 1.45;
 }
+.ra-coverage {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+  border-block: 1px solid var(--rb-edge);
+  gap: 0.65rem 1rem;
+  padding-block: 0.8rem;
+  margin: 1rem 0;
+}
+.ra-coverage > div {
+  display: flex;
+  align-items: baseline;
+  gap: 0.65rem;
+}
+.ra-coverage dt {
+  font-size: 0.92rem;
+  line-height: 1.35;
+}
+.ra-coverage dd {
+  order: -1;
+  margin: 0;
+  color: var(--rb-green);
+  font: 600 1.4rem/1.1 var(--serif);
+  font-variant-numeric: tabular-nums;
+}
 .ra .ra-result {
   margin: 0.65rem 0;
   font-size: 0.94rem;

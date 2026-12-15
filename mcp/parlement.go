@@ -106,6 +106,9 @@ func (c *snapshot) rollMonth(m parliamentMonth) (*parliamentRollMonth, error) {
 }
 
 func (c *snapshot) parliamentaryData(a dataArgs) (any, bool, error) {
+	if a.ID != "" && !ballotPattern.MatchString(a.ID) {
+		return c.indexedActDetail(a.ID)
+	}
 	index, e := c.rollIndex()
 	if e != nil {
 		return nil, false, e
@@ -114,9 +117,6 @@ func (c *snapshot) parliamentaryData(a dataArgs) (any, bool, error) {
 	missing := map[string]any{"collection": a.Collection, "publication": nil}
 	if a.ID != "" {
 		parts := ballotPattern.FindStringSubmatch(a.ID)
-		if parts == nil {
-			return missing, true, nil
-		}
 		term, _ := strconv.Atoi(parts[1])
 		no, _ := strconv.Atoi(parts[2])
 		for _, m := range index.Lots {
@@ -160,7 +160,7 @@ func (c *snapshot) parliamentaryData(a dataArgs) (any, bool, error) {
 					groups[p.Groupe] = g
 				}
 			}
-			return map[string]any{"collection": a.Collection, "publication": b, "rubrique": pageURL, "personnes": names, "mandats": mandates, "groupes": groups, "jeuVerifieLe": index.Consultation, "licenceSource": index.LicenceSource}, false, nil
+			return map[string]any{"collection": a.Collection, "publication": b, "typeLecture": "releve-nominatif", "rubrique": pageURL, "personnes": names, "mandats": mandates, "groupes": groups, "jeuVerifieLe": index.Consultation, "licenceSource": index.LicenceSource}, false, nil
 		}
 		if term == 17 && index.ScrutinsSupplementaires > 0 {
 			return c.supplementaryAct(a.ID, index)

@@ -1,6 +1,7 @@
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"regexp"
 	"slices"
@@ -254,6 +255,80 @@ func (request programmeMetricRequest) facts(item answerItem, language map[string
 		matches = append(matches, fact)
 	}
 	return matches
+}
+
+// Match a joint request only where the same current, personally attributed
+// version documents both parameters. Leave claims containing numbers, a
+// different author, a date or other conditions to the normal claim checks.
+var retirementTermsWords = wordSet("a au apres age et cotisation cotisations de d des du depart combien duree annees annuites annuite la le les legal pour propose proposee proposees souhaite envisage veut prevoit il elle t quel quelle quels quelles est sont en partir retraite retraites cible faut nombre fixer fixe")
+
+func (c *snapshot) answerRetirementTerms(result *documentaryAnswer, person candidate, topic string) bool {
+	if !answerHas(topic, "age") || !answerHas(topic, "retraite", "retraites") || !answerHas(topic, "annuites", "annuite", "duree de cotisation", "annees de cotisation", "annees de cotisations") {
+		return false
+	}
+	for _, word := range strings.Fields(topic) {
+		if !retirementTermsWords[word] {
+			return false
+		}
+	}
+	var selected answerItem
+	for _, i := range c.searchIndex.candidates[person.ID] {
+		m := c.Measures[i]
+		if m.Candidate != person.ID || m.Scope != "campagne" || !programmeAuthorMatches(m, person, "personnel") {
+			continue
+		}
+		if len(m.Metrics) < 2 {
+			continue
+		}
+		item := c.measureAnswer(m)
+		if item.Version == "" {
+			continue
+		}
+		var joint []answerFact
+		for _, raw := range m.Metrics {
+			var metric struct {
+				Key, Label, Unit, SourceID string
+				Value                      json.Number
+			}
+			if json.Unmarshal(raw, &metric) != nil {
+				return false
+			}
+			if metric.Key != "age-depart" && metric.Key != "annuites" {
+				continue
+			}
+			if metric.Key == "age-depart" && metric.Unit != "ans" || metric.Key == "annuites" && metric.Unit != "annuités" {
+				return false
+			}
+			for _, fact := range item.Facts {
+				if fact.Label == metric.Label && fact.Unit == metric.Unit && fact.SourceID == metric.SourceID && fact.Value == metric.Value.String() && answerFactURL(fact, item.Sources) != "" {
+					joint = append(joint, fact)
+				}
+			}
+		}
+		if len(joint) != 2 || joint[0].Unit == joint[1].Unit || joint[0].SourceID != joint[1].SourceID {
+			continue
+		}
+		if selected.ID != "" {
+			return false
+		}
+		item.Facts = joint
+		for _, detail := range []*string{m.Timing, m.Beneficiaries} {
+			if detail != nil && !strings.Contains(item.Summary, *detail) {
+				item.Summary += " " + *detail
+			}
+		}
+		selected = item
+	}
+	if selected.ID == "" {
+		return false
+	}
+	result.Results = []answerItem{selected}
+	result.Coverage.Scope = "Proposition de campagne attribuée à " + person.Name
+	result.finish(1, "L’âge de départ et la durée de cotisation proviennent de la même fiche.")
+	if answerHas(topic, "legal") {
+		result.describe("partiel", "age_legal_non_etabli", "La fiche donne un âge de départ cible. Elle ne suffit pas à établir qu’il s’agit de l’âge légal.")
+	}
+	return true
 }
 
 // Require all terms of each question, exactly one match, and a source for the

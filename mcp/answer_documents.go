@@ -310,6 +310,9 @@ func (c *snapshot) answerProposals(result *documentaryAnswer, question, topic st
 			}
 		}
 	}
+	if person.ID != "" && qualifier != "parti" && c.answerRetirementTerms(result, person, topic) {
+		return nil
+	}
 	if qualifier != "" {
 		result.specificScope = true
 		err := c.answerRefinedProgramme(result, person, programmeWords(naturalProgrammeTopic(topic, qualifier)), qualifier)
