@@ -77,6 +77,37 @@ func TestMunicipalIntentScope(t *testing.T) {
 	}
 }
 
+func TestMunicipalQualifiersStayWithinScope(t *testing.T) {
+	d := territories{Names: map[string]string{"97422": "Le Tampon", "76351": "Le Havre", "35238": "Rennes"}}
+	d.indexPlaces()
+	for _, tc := range []struct{ query, field, code string }{
+		{"Niveau de vie par unité de consommation au Havre", "median", "76351"},
+		{"Annual median income in Rennes", "median", "35238"},
+		{"Share living below the poverty threshold in Le Tampon", "poverty", "97422"},
+		{"Taux de chômage de la population active au Tampon", "unemployment", "97422"},
+		{"Unemployment among 15–64 year olds in Le Havre", "unemployment", "76351"},
+		{"Prix de vente au m² des maisons et appartements du Havre", "price", "76351"},
+		{"Operating expenditure per resident in Rennes", "expenses", "35238"},
+		{"Montant de la dette par habitant du Tampon", "debt", "97422"},
+	} {
+		fields, words := municipalQuery(tc.query)
+		if len(fields) != 1 || fields[0] != tc.field || !reflect.DeepEqual(d.resolvePlace(words), []string{tc.code}) {
+			t.Errorf("%s: %v %v", tc.query, fields, words)
+		}
+	}
+	for _, query := range []string{
+		"Chômage des 15 à 24 ans au Havre", "Unemployment among students in Rennes",
+		"Poverty threshold in Rennes", "Pauvreté des 15 à 64 ans au Tampon",
+		"Median income per household in Rennes", "Loyer au m² du Havre",
+		"Operating revenue in Rennes in 2010", "Dette de Rennes ou du Havre",
+	} {
+		_, words := municipalQuery(query)
+		if got := d.resolvePlace(words); len(got) > 0 {
+			t.Errorf("%s: %v", query, got)
+		}
+	}
+}
+
 func TestPublishedMunicipalEconomy(t *testing.T) {
 	store := publishedStore(t)
 	c, err := store.load()

@@ -1,6 +1,12 @@
 {
   "topics": {
     "median": [
+      "niveau de vie annuel median",
+      "revenu annuel median",
+      "revenu median annuel",
+      "median annual income",
+      "annual median income",
+      "median yearly income",
       "revenu median disponible",
       "revenu median",
       "revenus medians",
@@ -11,8 +17,16 @@
       "median living standard",
       "median standard of living"
     ],
-    "poverty": ["pauvrete", "poverty"],
+    "poverty": [
+      "below the poverty threshold",
+      "below poverty threshold",
+      "under the poverty threshold",
+      "under the poverty line",
+      "pauvrete",
+      "poverty"
+    ],
     "unemployment": [
+      "joblessness",
       "chomage",
       "chomeurs",
       "unemployment",
@@ -20,6 +34,15 @@
       "jobless rate"
     ],
     "price": [
+      "prix median de vente",
+      "prix au metre carre",
+      "median home sale price",
+      "median property sale price",
+      "prix au m2",
+      "home sale price",
+      "house sale price",
+      "square metres",
+      "square meters",
       "prix de l immobilier",
       "prix immobilier",
       "prix immobiliers",
@@ -46,14 +69,30 @@
       "sale price",
       "property price"
     ],
-    "debt": ["dette", "endettement", "debt", "indebtedness"],
+    "debt": [
+      "encours de la dette",
+      "encours de dette",
+      "outstanding debt",
+      "dette",
+      "endettement",
+      "debt",
+      "indebtedness"
+    ],
     "revenue": [
+      "recettes courantes de fonctionnement",
+      "operating revenues",
       "produits de fonctionnement",
       "recettes de fonctionnement",
       "operating revenue",
       "operating income"
     ],
     "expenses": [
+      "depense t elle en fonctionnement",
+      "depenses courantes de fonctionnement",
+      "depense en fonctionnement",
+      "operating spending",
+      "operating expenditure",
+      "operating expenditures",
       "charges de fonctionnement",
       "depenses de fonctionnement",
       "operating costs",
@@ -73,5 +112,52 @@
       "local finances"
     ]
   },
-  "connectors": "a au aux avec d de des du dans en et la le les l un une quel quelle quels quelles est sont combien coutent coute vaut pour par sur se situe comment eleve s donne moi montre trouver voir habitants habitant population personnes gens travailleurs vivent part proportion pourcentage code insee commune municipal municipalite municipale communale ville sous seuil niveau taux actifs prix median mediane m2 logement logements euros the an of what is are how many much does cost costs do and for as in on at share below living live people inhabitants residents resident workers per capita person city town municipality line rate percentage show find me please median prices price"
+  "connectors": "a au aux avec d de des du dans en et la le les l un une quel quelle quels quelles est sont combien coutent coute vaut pour par sur se situe comment eleve s donne moi montre trouver voir habitants habitant population personnes gens travailleurs vivent part proportion pourcentage code insee commune municipal municipalite municipale communale ville sous seuil niveau taux actifs prix median mediane m2 logement logements euros the an of what is are how many much does cost costs do and for as in on at share below living live people inhabitants residents resident workers per capita person city town municipality line rate percentage show find me please median prices price",
+  "qualifiers": {
+    "median": [
+      "par unite de consommation",
+      "par uc",
+      "per consumption unit",
+      "per year",
+      "par an",
+      "how high",
+      "ou se situe"
+    ],
+    "poverty": ["vit", "how widespread", "how high"],
+    "unemployment": [
+      "among 15 to 64 year olds",
+      "age de 15 a 64 ans",
+      "ages de 15 a 64 ans",
+      "among 15 64 year olds",
+      "15 to 64 year olds",
+      "15 a 64 ans",
+      "aged 15 to 64",
+      "15 64 year olds",
+      "15 64 ans",
+      "aged 15 64",
+      "population active",
+      "au recensement",
+      "du recensement",
+      "labour force",
+      "labor force",
+      "how high",
+      "census",
+      "workforce"
+    ],
+    "price": [
+      "maisons et appartements",
+      "appartements et maisons",
+      "se vend",
+      "se vendent",
+      "a la vente",
+      "of housing",
+      "sell for",
+      "sold for",
+      "per sqm",
+      "per sq m"
+    ],
+    "debt": ["montant", "is there"],
+    "revenue": ["montant", "collect", "collects", "collected"],
+    "expenses": ["montant", "spend", "spends", "spent"]
+  }
 }

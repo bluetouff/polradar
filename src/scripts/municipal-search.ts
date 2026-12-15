@@ -27,6 +27,7 @@ const labels = {
   accounts: ['Finances communales', 'Municipal finances'],
 };
 type Topic = keyof typeof labels;
+const qualifiers: Partial<Record<Topic, string[]>> = terms.qualifiers;
 const phrases = Object.entries(terms.topics) as [Topic, string[]][];
 type Directory = Map<string, [string, string][]>;
 let directory: Promise<Directory> | undefined;
@@ -63,6 +64,10 @@ export async function municipalSearch(
       if (!text.includes(token)) continue;
       if (!topics.includes(key)) topics.push(key);
       text = text.replaceAll(token, ' ');
+    }
+    if (topics.includes(key)) {
+      for (const phrase of qualifiers[key] ?? [])
+        text = text.replaceAll(' ' + phrase + ' ', ' ');
     }
   }
   if (!topics.length) return [];

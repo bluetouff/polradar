@@ -15,6 +15,7 @@ var municipalTerms []byte
 
 type municipalVocabulary struct {
 	Topics     map[string][]string
+	Qualifiers map[string][]string
 	Connectors string
 }
 
@@ -51,6 +52,11 @@ func municipalQuery(query string) ([]string, []string) {
 			}
 		}
 		if found {
+			// A qualifier only applies to its own indicator. In particular,
+			// do not discard arbitrary age bands, years or population groups.
+			for _, phrase := range municipalLexicon.Qualifiers[key] {
+				text = strings.ReplaceAll(text, " "+phrase+" ", " ")
+			}
 			if key == "accounts" {
 				fields = append(fields, "revenue", "expenses", "debt")
 			} else {
@@ -176,8 +182,8 @@ var municipalMetrics = []municipalMetric{
 // Only use these hints after the municipal vocabulary has matched a field.
 func englishMunicipalQuery(question string) bool {
 	return answerHas(normalize(question), "income", "living standard", "standard of living", "poverty",
-		"unemployment", "unemployed", "jobless", "price", "prices", "home value", "real estate",
-		"square metre", "square meter", "debt", "indebtedness", "operating", "municipal accounts",
+		"unemployment", "unemployed", "jobless", "joblessness", "price", "prices", "home value", "real estate",
+		"square metre", "square meter", "square metres", "square meters", "debt", "indebtedness", "operating", "municipal accounts",
 		"municipal finances", "city finances", "local finances")
 }
 

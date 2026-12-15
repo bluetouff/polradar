@@ -146,6 +146,14 @@ for (const en of [false, true]) {
     };
     await submit(en ? 'Poverty rate in Saint-Denis' : 'Pauvreté à Saint-Denis');
     await expect(results.locator('a[href*="#commune="]')).toHaveCount(4);
+    await submit(
+      en
+        ? 'Census unemployment rate in Le Tampon'
+        : 'Part de la population active au chômage au Tampon',
+    );
+    await expect(
+      results.locator('a[href="' + prefix + '#commune=97422"]'),
+    ).toBeVisible();
     await submit(en ? 'Median income in Rennes' : 'Revenu médian à Rennes');
     const link = results.locator('a[href="' + prefix + '#commune=35238"]');
     await expect(link).toBeVisible();
