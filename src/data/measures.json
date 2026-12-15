@@ -264783,9 +264783,9 @@
     "candidate": "lisnard",
     "theme": "institutions",
     "parentId": "lisnard-campagne-2027-institutions",
-    "revision": 1,
-    "title": "Se dire favorable à une modification du calendrier du second tour",
-    "description": "David Lisnard estime préférable de déplacer le second tour de l’élection présidentielle, annoncé le lendemain du 1er mai. Il n’avance pas d’autre date dans cet entretien.",
+    "revision": 2,
+    "title": "Avancer les dates de la présidentielle de 2027",
+    "description": "En novembre, David Lisnard souhaitait déplacer le second tour prévu au lendemain du 1er mai. Le 15 décembre sur RTL, il précise qu’il préfère avancer les dates du scrutin. Il ne propose pas de nouvelles dates dans cet échange.",
     "beneficiaries": null,
     "timing": null,
     "financing": null,
@@ -264795,11 +264795,19 @@
       {
         "sourceId": "lisnard-video-awwtguq2da-3326",
         "locator": "55:26 à 55:56 · Appréciation du calendrier de la présidentielle."
+      },
+      {
+        "sourceId": "lisnard-entretien-rtl-20261215-858s",
+        "locator": "14:18 à 14:57 · Avancement des dates de la présidentielle"
+      },
+      {
+        "sourceId": "le-monde-lisnard-incivisme-20261215",
+        "locator": "Direct du 15 décembre à 9 h 48, réponse sur les incivilités et le calendrier électoral."
       }
     ],
     "scope": "orientation",
-    "edition": "BFMTV · Le Grand Oral avec David Lisnard le 22 novembre 2026",
-    "checked": "2026-11-29"
+    "edition": "l’entretien de David Lisnard sur RTL du 15 décembre 2026",
+    "checked": "2026-12-15"
   },
   {
     "id": "attal-nov29-annee-blanche-depenses-etat",
@@ -271825,10 +271833,10 @@
     "candidate": "lisnard",
     "theme": "immigration",
     "parentId": "lisnard-campagne-2027-immigration",
-    "revision": 2,
+    "revision": 3,
     "title": "Étendre la déchéance de nationalité à certains binationaux récemment naturalisés",
-    "description": "Après avoir défendu un réexamen du dispositif en novembre, David Lisnard se prononce le 10 décembre sur France 2 pour la déchéance de nationalité des binationaux récemment naturalisés auteurs de délits graves et répétés. Il ne fixe ni seuil d’ancienneté ni liste détaillée d’infractions.",
-    "beneficiaries": "Binationaux récemment naturalisés auteurs de délits graves et répétés, selon le périmètre énoncé dans l’entretien.",
+    "description": "Le 10 décembre sur France 2, David Lisnard vise les binationaux récemment naturalisés. Le 15 décembre sur RTL, il propose d’étendre l’article 25 du code civil aux crimes et délits graves et répétés. Il évoque une période probatoire sans en fixer la durée et renvoie au Parlement le choix des infractions.",
+    "beneficiaries": "Binationaux récemment naturalisés auteurs de crimes ou délits graves et répétés, selon le candidat.",
     "timing": null,
     "financing": null,
     "metrics": [],
@@ -271845,11 +271853,19 @@
       {
         "sourceId": "le-monde-lisnard-heure-verite-20261211",
         "locator": "Compte rendu de la proposition sur les binationaux récemment naturalisés."
+      },
+      {
+        "sourceId": "lisnard-entretien-rtl-20261215-563s",
+        "locator": "9:23 à 10:40 · Extension de la déchéance de nationalité et rôle du Parlement"
+      },
+      {
+        "sourceId": "rtl-lisnard-decheance-20261215",
+        "locator": "Réponse sur l’article 25 et passage sur la liste des infractions."
       }
     ],
     "scope": "orientation",
-    "edition": "Sécurité, immigration… David Lisnard révèle son programme présidentiel au Figaro Magazine",
-    "checked": "2026-12-11"
+    "edition": "l’entretien de David Lisnard sur RTL du 15 décembre 2026",
+    "checked": "2026-12-15"
   },
   {
     "id": "lisnard-figaro-envisager-referendum-article-11-malgre-opposition",
@@ -289934,6 +289950,33 @@
     ],
     "scope": "campagne",
     "edition": "l’entretien de Dominique de Villepin sur franceinfo du 13 décembre 2026",
+    "checked": "2026-12-15"
+  },
+  {
+    "id": "lisnard-incivisme-cause-nationale",
+    "parentId": "lisnard-climat-hydraulique",
+    "candidate": "lisnard",
+    "theme": "climat",
+    "revision": 1,
+    "title": "Faire de la lutte contre les incivilités une cause nationale",
+    "description": "Sur RTL, David Lisnard cite les canettes et les bouteilles jetées dans la rue. Il veut faire de la lutte contre les incivilités une cause nationale. Dans cet échange, il ne précise ni les moyens ni les sanctions envisagées.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "lisnard-entretien-rtl-20261215-382s",
+        "locator": "6:22 à 6:55 · Déchets dans la rue et lutte contre les incivilités"
+      },
+      {
+        "sourceId": "le-monde-lisnard-incivisme-20261215",
+        "locator": "Direct du 15 décembre à 9 h 48, réponse sur les incivilités et le calendrier électoral."
+      }
+    ],
+    "scope": "orientation",
+    "edition": "l’entretien de David Lisnard sur RTL du 15 décembre 2026",
     "checked": "2026-12-15"
   }
 ]

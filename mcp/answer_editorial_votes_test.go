@@ -86,6 +86,11 @@ func TestPublishedEditorialVoteAnswer(t *testing.T) {
 		{"an17-10425", "Les députés ont-ils approuvé l’information des victimes en cas de sortie de détention ?", "312", "0", "0", "adopté"},
 		{"an17-10425", "Quel est le résultat du scrutin sur l’alerte des victimes en cas de remise en liberté ?", "312", "0", "0", "adopté"},
 		{"an17-10425", "Vote du 14 décembre sur l’information des victimes avant une libération", "312", "0", "0", "adopté"},
+		{"an17-10428", "Quel résultat au scrutin 10428 sur l’épargne salariale à l’Assemblée nationale ?", "63", "174", "3", "rejeté"},
+		{"an17-10429", "Quel est le résultat du scrutin 10429 ?", "325", "159", "5", "adopté"},
+		{"an17-10429", "Combien de voix pour, contre et d’abstentions au scrutin 10429 ?", "325", "159", "5", ""},
+		{"an17-10428", "Les députés ont-ils adopté la motion de rejet préalable sur l’épargne salariale ?", "63", "174", "3", "rejeté"},
+		{"an17-10429", "Les députés ont-ils adopté le compromis sur le déblocage de l’épargne salariale ?", "325", "159", "5", "adopté"},
 	} {
 		t.Run(tc.question, func(t *testing.T) {
 			if tc.id == "an17-10425" && c.Meta.Updated < "2026-12-14" {
@@ -108,6 +113,9 @@ func TestPublishedEditorialVoteAnswer(t *testing.T) {
 				t.Fatalf("objet ou référence incorrects : %+v", item)
 			}
 			facts := map[string]string{"Voix pour": tc.forVotes, "Voix contre": tc.against, "Abstentions": tc.abstained, "Issue du scrutin": tc.decision}
+			if tc.decision == "" {
+				delete(facts, "Issue du scrutin")
+			}
 			for _, fact := range item.Facts {
 				want, ok := facts[fact.Label]
 				if !ok || fact.ValeurCitable != want || fact.URLSource != row.Source || fact.SourceID != row.ID || fact.Period != row.Date {

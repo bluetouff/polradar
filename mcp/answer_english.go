@@ -17,6 +17,8 @@ func alias(pattern, text string) englishAlias {
 // These phrases identify English queries that lack a question word, including
 // keywords entered in the catalogue.
 var englishTopicPhrases = []englishAlias{
+	alias("anti ?social behavio[u]?r", "incivilités"),
+	alias("(?:loss|deprivation|revocation) of (?:French )?(?:citizenship|nationality)", "déchéance de nationalité"),
 	alias("(?:France['’]s |French )?(?:pension|retirement)(?: system)? (?:reforms?|overhaul)(?: in France)?", "réforme des retraites"),
 	alias("(?:reforms?|changes) (?:to|of|in) (?:France['’]s |(?:the )?French |the )?(?:pension|retirement) system", "réforme des retraites"),
 	alias("cost of living|purchasing power", "pouvoir d’achat"),

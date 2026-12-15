@@ -55833,5 +55833,33 @@
         "measureIds": ["villepin-retraites-abattement-pensions"]
       }
     ]
+  },
+  {
+    "sourceId": "lisnard-entretien-rtl-20261215",
+    "perimeter": "Extraits de l’entretien sur les déchets dans la rue, la déchéance de nationalité et les dates du scrutin",
+    "unit": "passage",
+    "checked": "2026-12-15",
+    "units": [
+      {
+        "id": "lisnard-entretien-rtl-20261215-382s",
+        "title": "6:22 à 6:55 · Déchets dans la rue et lutte contre les incivilités",
+        "sourceId": "lisnard-entretien-rtl-20261215-382s",
+        "measureIds": ["lisnard-incivisme-cause-nationale"]
+      },
+      {
+        "id": "lisnard-entretien-rtl-20261215-563s",
+        "title": "9:23 à 10:40 · Extension de la déchéance de nationalité et rôle du Parlement",
+        "sourceId": "lisnard-entretien-rtl-20261215-563s",
+        "measureIds": [
+          "lisnard-figaro-reexaminer-decheance-binationaux-auteurs-delits"
+        ]
+      },
+      {
+        "id": "lisnard-entretien-rtl-20261215-858s",
+        "title": "14:18 à 14:57 · Avancement des dates de la présidentielle",
+        "sourceId": "lisnard-entretien-rtl-20261215-858s",
+        "measureIds": ["lisnard-nov29-decaler-second-tour-apres-premier-mai"]
+      }
+    ]
   }
 ]

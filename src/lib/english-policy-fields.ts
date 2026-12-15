@@ -37,6 +37,8 @@ export const englishPolicyFieldLabels: Record<Key, string> = {
 };
 
 const older: Record<string, string> = {
+  'Binationaux récemment naturalisés auteurs de délits graves et répétés, selon le périmètre énoncé dans l’entretien.':
+    'Recently naturalised dual nationals who commit serious and repeated offences, as described in the interview.',
   'Épargne des ménages. Modalités de collecte et montant non précisés.':
     'Household savings. The proposal does not specify how the money would be collected or how much would be raised.',
   'Assurés concernés par le projet de réforme des retraites.':

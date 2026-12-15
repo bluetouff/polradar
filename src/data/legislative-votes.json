@@ -2694,6 +2694,125 @@
         }
       ],
       "rectification": null
+    },
+    {
+      "id": "an17-10428",
+      "chamber": "assemblee",
+      "term": "17e législature",
+      "number": 10428,
+      "contextOnly": true,
+      "date": "2026-12-15",
+      "dateKind": "seance",
+      "title": "Motion de rejet préalable, déposée par Mme Mathilde Panot, de la proposition de loi visant au renforcement de l'attractivité de l'épargne salariale et à la mise en œuvre d'une procédure de déblocage exceptionnelle (texte de la commission mixte paritaire)",
+      "shortTitle": "Épargne salariale, motion de rejet préalable",
+      "kind": "motion-rejet",
+      "decision": "rejete",
+      "context": "Mathilde Panot a déposé une motion pour écarter le texte avant son examen. Les députés l’ont rejetée. Ils ont ensuite voté sur le compromis au scrutin n° 10429.",
+      "tally": {
+        "voters": 240,
+        "expressed": 237,
+        "majority": 119,
+        "for": 63,
+        "against": 174,
+        "abstained": 3,
+        "nonVoters": null
+      },
+      "source": {
+        "title": "Assemblée nationale · scrutin public n° 10428 du 15 décembre 2026",
+        "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10428",
+        "sha256": "c6e472c4a7e16381cbd2161abcdffad059802cb7c0becd59ad17a9d2780b7663",
+        "checkedAt": "2026-12-15T19:57:22+01:00",
+        "locator": "Synthèse du vote et mises au point."
+      },
+      "documents": [
+        {
+          "title": "Assemblée nationale · texte de la commission mixte paritaire, article 1er",
+          "url": "https://www.assemblee-nationale.fr/dyn/opendata/PIONANR5L17BTC3599.html"
+        },
+        {
+          "title": "Assemblée nationale · dossier législatif",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/dossiers/DLR5L17N53699"
+        }
+      ],
+      "positions": [],
+      "rectification": "Isabelle Delyon a indiqué ne pas avoir pris part au scrutin."
+    },
+    {
+      "id": "an17-10429",
+      "chamber": "assemblee",
+      "term": "17e législature",
+      "number": 10429,
+      "contextOnly": true,
+      "date": "2026-12-15",
+      "dateKind": "seance",
+      "title": "Ensemble de la proposition de loi visant au renforcement de l'attractivité de l'épargne salariale et à la mise en œuvre d'une procédure de déblocage exceptionnelle (texte de la commission mixte paritaire)",
+      "shortTitle": "Déblocage exceptionnel de l’épargne salariale, vote sur le compromis",
+      "kind": "ensemble",
+      "decision": "adopte",
+      "context": "L’Assemblée adopte le compromis. Son article 1er prévoit un retrait unique pour acheter des biens ou des services, dans la limite de 7 500 € nets de prélèvements sociaux. Le bénéficiaire aurait un an après la promulgation pour réclamer la participation ou l’intéressement placés avant le 1er janvier 2027. Le texte exclut les plans de retraite et certains fonds solidaires. Pour certains placements, il exige un accord ou une décision de l’employeur.",
+      "tally": {
+        "voters": 489,
+        "expressed": 484,
+        "majority": 243,
+        "for": 325,
+        "against": 159,
+        "abstained": 5,
+        "nonVoters": null
+      },
+      "source": {
+        "title": "Assemblée nationale · scrutin public n° 10429 du 15 décembre 2026",
+        "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10429",
+        "sha256": "8ea15fc88897e5e45a74853e9a17b6da7ba44f970e38d18f7497078c4667be00",
+        "checkedAt": "2026-12-15T19:57:22+01:00",
+        "locator": "Synthèse du vote, listes des groupes Rassemblement National, Ensemble pour la République et Écologiste et Social, puis mises au point."
+      },
+      "documents": [
+        {
+          "title": "Assemblée nationale · texte de la commission mixte paritaire, article 1er",
+          "url": "https://www.assemblee-nationale.fr/dyn/opendata/PIONANR5L17BTC3599.html"
+        },
+        {
+          "title": "Assemblée nationale · dossier législatif",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/dossiers/DLR5L17N53699"
+        }
+      ],
+      "positions": [
+        {
+          "candidate": "attal",
+          "officialName": "Gabriel Attal",
+          "officialId": "PA722190",
+          "profileUrl": "https://www.assemblee-nationale.fr/dyn/deputes/PA722190",
+          "choice": "pour",
+          "groupAtTime": "Ensemble pour la République"
+        },
+        {
+          "candidate": "lepen",
+          "officialName": "Marine Le Pen",
+          "officialId": "PA720614",
+          "profileUrl": "https://www.assemblee-nationale.fr/dyn/deputes/PA720614",
+          "choice": "pour",
+          "groupAtTime": "Rassemblement National"
+        },
+        {
+          "candidate": "ruffin",
+          "officialName": "François Ruffin",
+          "officialId": "PA722142",
+          "profileUrl": "https://www.assemblee-nationale.fr/dyn/deputes/PA722142",
+          "choice": "contre",
+          "groupAtTime": "Écologiste et Social"
+        }
+      ],
+      "rectification": null,
+      "relatedProposals": [
+        {
+          "versionId": "attal-u2p-utiliser-epargne-salariale-reprise-entreprise-v1",
+          "context": "Gabriel Attal propose de mobiliser l’épargne salariale pour reprendre une entreprise. Le déblocage exceptionnel de l’article 1er vise les achats de biens et de services."
+        },
+        {
+          "versionId": "roussel-ess-epargne-salariale-reprises-v1",
+          "context": "Fabien Roussel propose de financer des reprises en coopérative. Le scrutin porte sur l’ensemble du compromis sur l’épargne salariale."
+        }
+      ]
     }
   ],
   "cases": [

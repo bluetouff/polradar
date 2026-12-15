@@ -6712,6 +6712,7 @@ const additionalAnswers: Record<string, string[]> = {
     'lepen-logement-renovation-ptz-v2',
   ],
   'climat-economie-circulaire': [
+    'lisnard-incivisme-cause-nationale-v1',
     'lepen-mayotte-normes-exportation-dechets-v1',
     'lepen-mayotte-traitement-dechets-v1',
     'dupont-aignan-renforcer-les-controles-et-les-sanctions-contre-lobsolescence-programmee-v1',
@@ -8723,7 +8724,7 @@ const additionalAnswers: Record<string, string[]> = {
   ],
   'immigration-nationalite': [
     'philippe-supprimer-lautomaticite-de-lacquisition-de-la-nationalite-v1',
-    'lisnard-figaro-reexaminer-decheance-binationaux-auteurs-delits-v2',
+    'lisnard-figaro-reexaminer-decheance-binationaux-auteurs-delits-v3',
     'retailleau-nov29-conserver-double-nationalite-v1',
     'zemmour-decheance-nationalite-binationaux-crimes-v1',
     'lepen-renoncer-interdiction-binationalite-v1',
@@ -10764,7 +10765,7 @@ const additionalAnswers: Record<string, string[]> = {
   ],
   'institutions-election-financement-campagnes': [
     'riner-avancer-election-presidentielle-v1',
-    'lisnard-nov29-decaler-second-tour-apres-premier-mai-v1',
+    'lisnard-nov29-decaler-second-tour-apres-premier-mai-v2',
   ],
   'logement-regles-parc-locatif-prive': [
     'philippot-supprimer-dpe-v1',
@@ -12492,7 +12493,7 @@ const scopedComplements: Record<string, Record<string, string>> = {
       'Le chapitre propose de sortir de la PAC. Il ne décrit pas de barème national de remplacement pour les aides.',
   },
   'institutions-organisation-scrutin': {
-    'lisnard-nov29-decaler-second-tour-apres-premier-mai-v1':
+    'lisnard-nov29-decaler-second-tour-apres-premier-mai-v2':
       'La prise de parole porte sur le calendrier du scrutin.',
     'glucksmann-revoir-date-election-presidentielle-autour-premier-mai-v1':
       'La position porte sur le calendrier de la présidentielle.',

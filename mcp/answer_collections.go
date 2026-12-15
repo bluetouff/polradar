@@ -164,12 +164,13 @@ func (c *snapshot) answerScrutinies(result *documentaryAnswer, question, topic s
 	}
 	// Use the official summary for aggregate questions even when no person is named.
 	var totals []voteAnswerField
-	wantsDecision := false
+	wantsDecision, wantsNumberedResult := false, false
 	if len(people) == 0 {
 		query := topic
 		if num != "" {
 			// These expressions name an aggregate, rather than the subject of the vote.
 			query = numberedVoteFields.Replace(query)
+			wantsNumberedResult = answerHas(query, "quel resultat", "quel est le resultat")
 		}
 		for _, field := range voteAnswerFields {
 			if answerHas(query, field.terms...) {
@@ -177,7 +178,7 @@ func (c *snapshot) answerScrutinies(result *documentaryAnswer, question, topic s
 			}
 		}
 		wantsDecision = answerHas(query, "adopte", "adoptee", "rejete", "rejetee", "issue du vote", "issue du scrutin", "a t elle passe le vote", "a t il passe le vote") ||
-			num != "" && answerHas(query, "quel resultat", "quel est le resultat")
+			wantsNumberedResult
 	}
 	if num != "" {
 		topic = strings.Join(strings.Fields(numberedVoteTopic.Replace(" "+topic+" ")), " ")
@@ -364,7 +365,9 @@ func (c *snapshot) answerScrutinies(result *documentaryAnswer, question, topic s
 		item.addSource(official)
 		fields, decision := totals, wantsDecision
 		censure := isCensureMotion(r)
-		if len(editorialMatches) == 1 && !censure {
+		numberedResult := wantsNumberedResult && secondNum == "" && total == 1 && r.EditorialID != "" &&
+			!asksNominal && !asksDelegation
+		if (len(editorialMatches) == 1 || numberedResult) && !censure {
 			fields = appendRequiredVoteFields(totals,
 				voteAnswerField{key: "pour", label: "Voix pour"},
 				voteAnswerField{key: "contre", label: "Voix contre"},
@@ -508,7 +511,7 @@ var voteAnswerFields = []voteAnswerField{
 	{"exprimes", "Suffrages exprimés", []string{"suffrages exprimes", "suffrages ont ete exprimes"}},
 	{"majorite", "Majorité absolue", []string{"majorite absolue", "seuil requis", "seuil d adoption", "seuil pour adopter", "voix requises"}},
 	{"pour", "Voix pour", []string{"voix pour", "votes pour", "voix favorables", "suffrages favorables", "etaient favorables", "voix ont approuve", "deputes ont soutenu", "ont vote pour", "voix se sont portees pour"}},
-	{"contre", "Voix contre", []string{"voix contre", "votes contre", "combien d oppositions", "voix pour et contre", "votes pour et contre", "voix defavorables", "suffrages defavorables", "se sont prononces contre", "ont vote contre"}},
+	{"contre", "Voix contre", []string{"voix contre", "votes contre", "combien d oppositions", "voix pour et contre", "votes pour et contre", "voix pour contre", "votes pour contre", "voix defavorables", "suffrages defavorables", "se sont prononces contre", "ont vote contre"}},
 	{"abstention", "Abstentions", []string{"abstentions", "se sont abstenus", "se sont abstenues"}},
 }
 
