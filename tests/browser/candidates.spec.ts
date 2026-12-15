@@ -190,9 +190,17 @@ test('le filtre de statut et la preuve de candidature préservent les retraits',
     'href',
     '/',
   );
-  await expect(
-    page.getByRole('link', { name: 'Programme et propositions' }),
-  ).toHaveAttribute('href', '#mesures-du-candidat');
+  const sections = page.locator('.profile-sections');
+  await expect(sections).toHaveJSProperty('open', false);
+  await sections.locator('summary').press('Enter');
+  const programme = sections.getByRole('link', {
+    name: 'Programme et propositions',
+  });
+  await expect(programme).toBeVisible();
+  await expect(programme).toHaveAttribute('href', '#mesures-du-candidat');
+  await programme.press('Enter');
+  await expect(page).toHaveURL(/#mesures-du-candidat$/);
+  await expect(page.locator('#mesures-du-candidat')).toBeInViewport();
 });
 
 test('la carte distingue les conditions et conserve les chiffres lors des changements d’axe', async ({
