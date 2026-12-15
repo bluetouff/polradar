@@ -99,3 +99,30 @@ test('les cinq thèmes et les sources sont présents sur la fiche statique sans 
     await page.close();
   }
 });
+
+for (const path of ['/territoires/', '/en/local-indicators/']) {
+  test(`les indicateurs et les sources restent lisibles à 200 % sur mobile (${path})`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 320, height: 780 });
+    await page.goto(path);
+    await page.evaluate(async () => {
+      document.documentElement.style.setProperty(
+        'font-size',
+        '200%',
+        'important',
+      );
+      await document.fonts.ready;
+    });
+    const checkWidth = async () => {
+      expect(
+        await page.locator('html').evaluate((node) => node.scrollWidth),
+      ).toBeLessThanOrEqual(320);
+    };
+    await checkWidth();
+    await page.locator('[data-economy] summary').focus();
+    await page.keyboard.press('Enter');
+    await expect(page.locator('[data-economy-source]')).toBeVisible();
+    await checkWidth();
+  });
+}

@@ -190,7 +190,11 @@ const accounts = {
   </details>
 </section>
 <style>
+  .economy {
+    overflow-wrap: anywhere;
+  }
   .economy h3 {
+    flex-wrap: wrap;
     margin: 1.55rem 0 0.45rem;
     font-size: 1.3rem;
     display: flex;
@@ -289,6 +293,7 @@ const accounts = {
   }
   .accounts h3 {
     margin: 0 0 0.45rem;
+    font-size: clamp(1rem, 12cqi, 1.3rem);
   }
   .accounts dl {
     display: grid;
@@ -316,6 +321,15 @@ const accounts = {
   }
   summary {
     padding-block: 0.55rem;
+  }
+  @container sru-lookup (max-width: 16rem) {
+    .label {
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+    .accounts {
+      padding: 0.45rem;
+    }
   }
   @container sru-lookup (min-width: 46rem) {
     .metric {

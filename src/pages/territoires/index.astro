@@ -103,38 +103,4 @@ import '../../styles/dossiers-terrain.css';
       min-height: 1.6rem;
     }
   }
-
-  @container sru-lookup (max-width:16rem) {
-    #commune :global(.local-metrics > div) {
-      min-width: 0;
-      padding-inline-end: 0;
-      overflow-wrap: anywhere;
-    }
-    #commune :global(.local-metrics div:not([data-missing]) dd) {
-      font-size: clamp(1.05rem, 14cqi, 1.95rem);
-    }
-    #commune :global(.local-metrics :is(.people, .dial)) {
-      position: static;
-      transform: none;
-      width: 2.5rem;
-      grid-row: 4;
-    }
-    #commune :global(.gp) {
-      padding: 0.45rem;
-      overflow-wrap: anywhere;
-      grid-template-columns: minmax(0, 1fr);
-    }
-    #commune :global(.gp h3) {
-      flex-wrap: wrap;
-    }
-    #commune :global(.gp dl > div) {
-      grid-template-columns: minmax(0, 1fr);
-    }
-    #commune :global(.gp dd) {
-      grid-row: 2;
-    }
-    #commune :global(.gp .bar) {
-      grid-row: 3;
-    }
-  }
 </style>
