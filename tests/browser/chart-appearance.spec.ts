@@ -37,9 +37,12 @@ test('le thème des graphiques reste indépendant entre les pages, les langues e
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/territoires/');
   const dark = page.locator('[data-ink=carbon]');
-  await expect(dark).toHaveAttribute('aria-pressed', 'true');
+  await expect(
+    page.getByRole('button', { name: 'Automatique', exact: true }),
+  ).toHaveAttribute('aria-pressed', 'true');
   // Choosing the currently displayed palette is still an explicit choice.
   await dark.press('Space');
+  await expect(dark).toHaveAttribute('aria-pressed', 'true');
   await expect(dark).toBeFocused();
   await page.locator('.appearance-toggle').press('Enter');
   await page.goto('/en/studio/chart/fiscalite-csg/');
@@ -90,7 +93,14 @@ test('les onglets et le retour arrière relisent le choix et ignorent les valeur
   await peer.goto('/en/studio/chart/fiscalite-csg/');
   await peer.locator('[data-ink=light]').press('Enter');
   await expect(link).toHaveAttribute('download', 'polradar-sru-75056.svg');
-  await peer.evaluate((k) => localStorage.removeItem(k), key);
+  await peer
+    .getByRole('button', { name: 'Automatic', exact: true })
+    .press('Enter');
+  expect(await peer.evaluate((k) => localStorage.getItem(k), key)).toBeNull();
+  await expect(page.locator('[data-ink=auto]')).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  );
   await expect(link).toHaveAttribute(
     'download',
     'polradar-sru-75056-carbone.svg',
@@ -133,6 +143,50 @@ test('le choix reste utilisable sur la page si le stockage est bloqué', async (
     'aria-pressed',
     'true',
   );
+  await page.locator('[data-ink=auto]').press('Enter');
+  await expect(page.locator('[data-download]')).toHaveAttribute(
+    'download',
+    'polradar-sru-75056-carbone.svg',
+  );
+});
+
+test('Automatique suit le site après un choix identique et après une nouvelle visite', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 780 });
+  await page.goto('/territoires/');
+  const automatic = page.getByRole('button', {
+    name: 'Automatique',
+    exact: true,
+  });
+  const link = page.locator('[data-download]');
+  const code = page.locator('#territory-embed');
+  const dark = await link.getAttribute('href');
+  await page.locator('[data-ink=carbon]').press('Enter');
+  await automatic.press('Space');
+  await expect(automatic).toBeFocused();
+  await expect(automatic).not.toHaveCSS('outline-style', 'none');
+  await expect(page.locator('[data-ink][aria-pressed=true]')).toHaveText(
+    'Automatique',
+  );
+  await expect(link).toHaveAttribute('href', dark!);
+  await page.locator('.appearance-toggle').press('Enter');
+  await expect(link).toHaveAttribute('download', 'polradar-sru-75056.svg');
+  expect(await code.inputValue()).toContain(await link.getAttribute('href'));
+  await page.reload();
+  await expect(automatic).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('html')).toHaveAttribute(
+    'data-appearance',
+    'light',
+  );
+  await page.locator('.appearance-toggle').press('Enter');
+  await expect(link).toHaveAttribute('href', dark!);
+  expect(await code.inputValue()).toContain(dark);
+  for (const button of await page.locator('[data-ink]').all()) {
+    const box = (await button.boundingBox())!;
+    expect(box.height).toBeGreaterThanOrEqual(44);
+    expect(box.x + box.width).toBeLessThanOrEqual(320);
+  }
 });
 
 test('le Studio, le zoom et les exports partagent le thème choisi, indépendamment du site', async ({

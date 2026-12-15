@@ -6,6 +6,12 @@ interface Props {
 const { language = 'fr', target = 'published' } = Astro.props;
 const en = language === 'en';
 const label = en ? 'Chart theme' : 'Thème du graphique';
+const choices = [
+  ['auto', en ? 'Automatic' : 'Automatique'],
+  ['light', en ? 'Light' : 'Clair'],
+  ['carbon', en ? 'Carbon' : 'Carbone'],
+];
+const automatic = en ? 'Follow the site theme' : 'Suivre le thème du site';
 ---
 
 <div
@@ -17,14 +23,33 @@ const label = en ? 'Chart theme' : 'Thème du graphique';
 >
   <span>{label}</span>
   <div>
-    {['light', 'carbon'].map((value, i) => (
-      <button type="button" data-ink={value} aria-pressed={i === 0}>
-        <svg viewBox="0 0 24 20" width="24" height="20" aria-hidden="true">
-          <rect x=".5" y=".5" width="23" height="19" rx="3" />
-          <path d="M5 6h14M5 14h7" />
-          <path d="M5 10h10" />
-        </svg>
-        {i === 0 ? (en ? 'Light' : 'Clair') : en ? 'Carbon' : 'Carbone'}
+    {choices.map(([value, name]) => (
+      <button
+        type="button"
+        data-ink={value}
+        aria-pressed={value === 'auto'}
+        title={value === 'auto' ? automatic : undefined}
+      >
+        {value === 'auto' ? (
+          <svg viewBox="0 0 24 20" width="24" height="20" aria-hidden="true">
+            <circle
+              cx="12"
+              cy="10"
+              r="8"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+            />
+            <path d="M12 2a8 8 0 0 1 0 16Z" fill="currentColor" />
+          </svg>
+        ) : (
+          <svg viewBox="0 0 24 20" width="24" height="20" aria-hidden="true">
+            <rect x=".5" y=".5" width="23" height="19" rx="3" />
+            <path d="M5 6h14M5 14h7" />
+            <path d="M5 10h10" />
+          </svg>
+        )}
+        {name}
       </button>
     ))}
   </div>
@@ -46,7 +71,9 @@ const label = en ? 'Chart theme' : 'Thème du graphique';
   }
   .chart-theme > div {
     display: flex;
-    flex-wrap: wrap;
+    width: 23rem;
+    max-width: 100%;
+    container: chart-options / inline-size;
     gap: 0.22rem;
     padding: 0.2rem;
     background: var(--light);
@@ -68,7 +95,20 @@ const label = en ? 'Chart theme' : 'Thème du graphique';
     margin: 0;
     font: inherit;
     cursor: pointer;
-    flex: 1;
+    flex: 1 1 auto;
+  }
+  @container chart-options (width < 22rem) {
+    .chart-theme button[data-ink] {
+      flex-direction: column;
+      gap: 0.2rem;
+      padding: 0.35rem 0.25rem;
+    }
+  }
+  @container chart-options (width < 14rem) {
+    .chart-theme button[data-ink] {
+      font-size: 0.77rem;
+      overflow-wrap: anywhere;
+    }
   }
   .chart-theme button[data-ink]:hover {
     color: var(--ink);
@@ -93,7 +133,10 @@ const label = en ? 'Chart theme' : 'Thème du graphique';
     stroke-width: 2;
     stroke-linecap: round;
   }
-  .chart-theme path:last-child {
+  [data-ink='auto'] svg {
+    stroke: none;
+  }
+  [data-ink='light'] path:last-child {
     stroke: #287b88;
   }
   [data-ink='carbon'] svg {

@@ -131,27 +131,27 @@ export function bindChartTheme(name: string, render: (dark: boolean) => void) {
   ]);
   const root = document.documentElement;
   let active: boolean | undefined;
-  function apply(dark: boolean) {
-    if (dark === active) return;
-    render(dark);
-    active = dark;
+  let preference: 'auto' | 'light' | 'carbon' = 'auto';
+  function update() {
+    const dark =
+      preference === 'auto'
+        ? root.dataset.appearance === 'dark'
+        : preference === 'carbon';
+    // The choice can change without changing the displayed palette.
+    if (dark !== active) {
+      render(dark);
+      active = dark;
+    }
     for (const button of buttons)
       button.setAttribute(
         'aria-pressed',
-        String((button.dataset.ink === 'carbon') === dark),
+        String(button.dataset.ink === preference),
       );
-  }
-  // Only an explicit choice pins the export palette, even when it matches the site.
-  let preference: 'light' | 'carbon' | undefined;
-  function update() {
-    apply(
-      preference ? preference === 'carbon' : root.dataset.appearance === 'dark',
-    );
   }
   function restore() {
     try {
       const saved = localStorage.getItem(themeKey);
-      preference = saved === 'light' || saved === 'carbon' ? saved : undefined;
+      preference = saved === 'light' || saved === 'carbon' ? saved : 'auto';
     } catch {
       // Keep the current selection when storage is unavailable.
     }
@@ -170,10 +170,14 @@ export function bindChartTheme(name: string, render: (dark: boolean) => void) {
   });
   for (const button of buttons)
     button.addEventListener('click', () => {
-      preference = button.dataset.ink === 'carbon' ? 'carbon' : 'light';
+      const choice = button.dataset.ink;
+      if (choice !== 'auto' && choice !== 'light' && choice !== 'carbon')
+        return;
+      preference = choice;
       update();
       try {
-        localStorage.setItem(themeKey, preference);
+        if (preference === 'auto') localStorage.removeItem(themeKey);
+        else localStorage.setItem(themeKey, preference);
       } catch {
         // Downloads and embeds still work on this page.
       }

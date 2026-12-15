@@ -201,6 +201,10 @@
   place-items: center;
   border-block: 1px solid var(--carbon-rule, #bdd1d4);
 }
+.studio-proof figure > figcaption {
+  min-width: 0;
+  max-width: 100%;
+}
 .studio-proof figure img {
   width: auto;
   height: auto;
