@@ -43,26 +43,7 @@ const statuses = [
         Statut, propositions, programme et votes documentés pour chaque
         candidat.
       </p>
-      <nav class="feature-actions" aria-label="Explorer les candidatures">
-        <a class="button" href="/comparer/">
-          Comparer les programmes
-        </a>
-        <a class="button" href="/themes/">
-          Parcourir les thèmes
-        </a>
-        <a class="button" href="/patrimoine/">
-          Consulter le patrimoine déclaré
-        </a>
-      </nav>
     </div>
-    <a class="divergence-invite" href="/echiquier/">
-      <Icon name="exchange" />
-      <span>
-        <strong>Échiquier politique</strong>
-        <small>Partis, positions et données par candidature</small>
-      </span>
-      <span aria-hidden="true">↗</span>
-    </a>
   </header>
   <div class="registry-controls" data-candidate-controls hidden>
     <label>
@@ -74,24 +55,31 @@ const statuses = [
         autocomplete="off"
       />
     </label>
-    <label>
-      <span>Statut de la candidature</span>
-      <select data-candidate-status-filter>
-        <option value="">Tous les statuts</option>
-        {statuses.map((status) => (
-          <option value={status}>{status}</option>
-        ))}
-      </select>
-    </label>
-    <label>
-      <span>Explorer les fiches par thème</span>
-      <select data-candidate-theme>
-        <option value="">Tous les thèmes</option>
-        {themes.map((theme) => (
-          <option value={theme.id}>{theme.label}</option>
-        ))}
-      </select>
-    </label>
+    <details open data-narrow class="registry-extra">
+      <summary>
+        Filtres <span></span>
+      </summary>
+      <div>
+        <label>
+          <span>Statut de la candidature</span>
+          <select data-candidate-status-filter>
+            <option value="">Tous les statuts</option>
+            {statuses.map((status) => (
+              <option value={status}>{status}</option>
+            ))}
+          </select>
+        </label>
+        <label>
+          <span>Explorer les fiches par thème</span>
+          <select data-candidate-theme>
+            <option value="">Tous les thèmes</option>
+            {themes.map((theme) => (
+              <option value={theme.id}>{theme.label}</option>
+            ))}
+          </select>
+        </label>
+      </div>
+    </details>
     <p role="status" data-candidate-status aria-live="polite"></p>
   </div>
   <div class="registry-legend">
@@ -106,6 +94,27 @@ const statuses = [
       ))}
     </div>
   </PagedResults>
+  <aside class="registry-tools">
+    <nav class="feature-actions" aria-label="Explorer les candidatures">
+      <a class="button" href="/comparer/">
+        Comparer les programmes
+      </a>
+      <a class="button" href="/themes/">
+        Parcourir les thèmes
+      </a>
+      <a class="button" href="/patrimoine/">
+        Consulter le patrimoine déclaré
+      </a>
+    </nav>
+    <a class="divergence-invite" href="/echiquier/">
+      <Icon name="exchange" />
+      <span>
+        <strong>Échiquier politique</strong>
+        <small>Partis, positions et données par candidature</small>
+      </span>
+      <span aria-hidden="true">↗</span>
+    </a>
+  </aside>
   <section
     class="withdrawn-registry"
     data-withdrawn-registry

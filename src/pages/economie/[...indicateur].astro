@@ -88,6 +88,46 @@ const flaggedLatest = series?.latest[2];
   </header>
 
   <div class:list={['economy', { 'economy-atlas': !series }]}>
+    {series && (
+      <section class="economy-detail" aria-labelledby="economy-series-title">
+        <header>
+          <div>
+            <h2 id="economy-series-title">Série publiée</h2>
+            <div class="economy-reading">
+              <strong>{printedNumber(series.latest[1]!)}</strong>
+              <span>{economyUnitLabel(series)}</span>
+            </div>
+            <p>
+              {labelPeriod(series.latest[0])} ·{' '}
+              {frequencyLabels[series.frequency]}
+              {flaggedLatest && ` · ${observationFlag(flaggedLatest)}`}
+            </p>
+          </div>
+          <p>
+            Jeu Eurostat mis à jour le{' '}
+            <time datetime={series.updatedAt}>
+              {dateTime.format(new Date(series.updatedAt))}
+            </time>
+            .
+          </p>
+        </header>
+        <EconomyCurve
+          title={series.title}
+          inspectUnit={economyUnitLabel(series)}
+          points={series.observations}
+          frequency={series.frequency}
+        />
+        <div class="economy-links">
+          <a href={series.links.table}>Table Eurostat ↗</a>
+          <a href={series.links.api}>Extraction filtrée ↗</a>
+          {statements.some(({ indicatorId }) => indicatorId === series.id) && (
+            <a href="/economie/declarations/">
+              Déclarations sur cet indicateur ↗
+            </a>
+          )}
+        </div>
+      </section>
+    )}
     <nav class="economy-nav" aria-label="Données et déclarations">
       <a href="/economie/" aria-current={!series ? 'page' : undefined}>
         <Icon name="markets" /> Indicateurs
@@ -107,49 +147,8 @@ const flaggedLatest = series?.latest[2];
         <Icon name="source" /> JSON
       </a>
     </nav>
-
     {series ? (
       <>
-        <section class="economy-detail" aria-labelledby="economy-series-title">
-          <header>
-            <div>
-              <h2 id="economy-series-title">Série publiée</h2>
-              <div class="economy-reading">
-                <strong>{printedNumber(series.latest[1]!)}</strong>
-                <span>{economyUnitLabel(series)}</span>
-              </div>
-              <p>
-                {labelPeriod(series.latest[0])} ·{' '}
-                {frequencyLabels[series.frequency]}
-                {flaggedLatest && ` · ${observationFlag(flaggedLatest)}`}
-              </p>
-            </div>
-            <p>
-              Jeu Eurostat mis à jour le{' '}
-              <time datetime={series.updatedAt}>
-                {dateTime.format(new Date(series.updatedAt))}
-              </time>
-              .
-            </p>
-          </header>
-          <EconomyCurve
-            title={series.title}
-            points={series.observations}
-            frequency={series.frequency}
-          />
-          <div class="economy-links">
-            <a href={series.links.table}>Table Eurostat ↗</a>
-            <a href={series.links.api}>Extraction filtrée ↗</a>
-            {statements.some(
-              ({ indicatorId }) => indicatorId === series.id,
-            ) && (
-              <a href="/economie/declarations/">
-                Déclarations sur cet indicateur ↗
-              </a>
-            )}
-          </div>
-        </section>
-
         {graphic && seriesData && (
           <DataGraphicEmbed
             studioId={'economie-' + series.id}
@@ -181,15 +180,18 @@ const flaggedLatest = series?.latest[2];
       </>
     ) : (
       <>
-        <nav class="economy-index" aria-label="Familles d’indicateurs">
-          {groups.map((group) => (
-            <a href={`#${group.id}`}>
-              <Icon name={group.icon} />
-              <span>{group.label}</span>
-              <small>{group.rows.length} séries</small>
-            </a>
-          ))}
-        </nav>
+        <details open data-narrow class="economy-toc">
+          <summary>Familles d’indicateurs</summary>
+          <nav class="economy-index" aria-label="Familles d’indicateurs">
+            {groups.map((group) => (
+              <a href={`#${group.id}`}>
+                <Icon name={group.icon} />
+                <span>{group.label}</span>
+                <small>{group.rows.length} séries</small>
+              </a>
+            ))}
+          </nav>
+        </details>
 
         {groups.map((group) => (
           <section

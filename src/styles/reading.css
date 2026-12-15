@@ -409,3 +409,69 @@
     text-underline-offset: 0.2em;
   }
 }
+@media screen {
+  html[lang='fr']
+    main
+    :is(
+      .page-title,
+      .atlas-title,
+      .economy-atlas-title,
+      .registry-heading,
+      .register-heading,
+      .feature-title,
+      .editorial-heading
+    )
+    h1 {
+    font: 580 clamp(1.5rem, 2.1vw, 1.75rem)/1.13 var(--serif);
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+  main
+    :is(
+      .reading-meta,
+      .source-card dl,
+      .source-card .tag,
+      .source-card p,
+      .subject-card .subject-topic,
+      .brief-byline,
+      .document-meta,
+      .watch-checked
+    ) {
+    font-size: max(0.8125rem, 12px);
+    font-family: var(--sans);
+    font-variant-numeric: tabular-nums;
+  }
+  main
+    :is(
+      .sources-grid .source-card,
+      .dossier-directory a.subject-card:not([aria-current]),
+      .comparison-related .retirement-entry
+    ) {
+    background: var(--sheet);
+    border-radius: 0;
+    border: 0;
+    border-top: 1px solid var(--line);
+    box-shadow: none;
+    padding-block: 0.85rem;
+  }
+  main :is(.source-card, .subject-card, .comparison-related) a {
+    text-underline-offset: 0.2em;
+    text-decoration-thickness: 1px;
+  }
+  main .sources-grid .source-card :is(h2, h3) {
+    text-wrap: pretty;
+    line-height: 1.34;
+  }
+  main .dossier-directory .subject-card .subject-topic {
+    font-size: 0.79rem;
+  }
+  main .dossier-directory .subject-card:hover,
+  main .comparison-related .retirement-entry:hover {
+    background: var(--light);
+  }
+  :is(main, header, footer)
+    :is(button, a, summary, input, select, textarea):focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 3px;
+  }
+}

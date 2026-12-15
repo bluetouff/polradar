@@ -155,6 +155,10 @@ function start(root: HTMLElement) {
         }
       }
       selectedCode = code;
+      const election = document.querySelector<HTMLAnchorElement>(
+        '[data-election-link]',
+      );
+      if (election) election.hash = communeLink(code);
       if (shareStatus) shareStatus.textContent = '';
       if (shareFallback) shareFallback.hidden = true;
       result.hidden = false;
@@ -296,6 +300,20 @@ function start(root: HTMLElement) {
     if (code) void show(code);
     else if (!location.hash) void show('75056');
   });
+  const zoom = root.querySelector<HTMLButtonElement>('[data-expand-chart]');
+  const dialog = root.querySelector<HTMLDialogElement>('[data-chart-dialog]');
+  if (zoom && dialog) {
+    zoom.hidden = false;
+    zoom.addEventListener('click', () => {
+      const img = root.querySelector<HTMLImageElement>('[data-chart]');
+      if (!img) return;
+      dialog.querySelector('div')!.replaceChildren(img.cloneNode(true));
+      dialog.showModal();
+    });
+    dialog.addEventListener('close', () =>
+      dialog.querySelector('div')!.replaceChildren(),
+    );
+  }
   const initial = parseCommuneLink(location.hash);
   const navigation = performance.getEntriesByType('navigation')[0] as
     PerformanceNavigationTiming | undefined;

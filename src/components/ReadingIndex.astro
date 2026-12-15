@@ -1,0 +1,157 @@
+---
+import PagedResults from './PagedResults.astro';
+import { pageSize } from '../lib/pagination';
+interface Props {
+  id: string;
+  total: number;
+  language?: 'fr' | 'en';
+  label: string;
+  search?: string;
+  topics?: string[];
+}
+const { id, total, language = 'fr', label, search, topics } = Astro.props;
+const en = language === 'en';
+---
+
+<div data-reading-index={id}>
+  {search && total > pageSize && (
+    <form hidden role="search" aria-label={search}>
+      <input
+        type="search"
+        name="q"
+        maxlength="120"
+        placeholder={search}
+        aria-label={search}
+      />
+      {topics && (
+        <select name="topic" aria-label={en ? 'Topic' : 'Thème'}>
+          <option value="">{en ? 'All topics' : 'Tous les thèmes'}</option>
+          {topics.map((t) => (
+            <option>{t}</option>
+          ))}
+        </select>
+      )}
+      <button type="reset" class="button small">
+        {en ? 'Clear' : 'Effacer'}
+      </button>
+      <output aria-live="polite"></output>
+    </form>
+  )}
+  <PagedResults {id} {language} {total} {label}>
+    <slot />
+  </PagedResults>
+</div>
+<script>
+  import { domPager } from '../scripts/pager';
+  import { normalize } from '../lib/features.mjs';
+  for (const host of document.querySelectorAll<HTMLElement>(
+    '[data-reading-index]',
+  )) {
+    const root = host.querySelector<HTMLElement>(
+      ':scope > [data-paged-results]',
+    )!;
+    const id = root.id;
+    const form = host.querySelector<HTMLFormElement>(':scope > form');
+    const input = form?.querySelector('input');
+    const select = form?.querySelector('select');
+    const list = root.querySelector<HTMLElement>(
+      ':scope > :not([data-pager])',
+    )!;
+    const entries = Array.from(list.children, (el) => ({
+      row: el as HTMLElement,
+      text: form
+        ? normalize(
+            el.querySelector(':scope > summary')?.textContent ?? el.textContent,
+          )
+        : '',
+    }));
+    const page = domPager(root, refresh, { key: id, fragment: id });
+    function refresh() {
+      const params = new URLSearchParams(location.hash.slice(1));
+      if (input) input.value = (params.get(id + '-q') ?? '').slice(0, 120);
+      if (select) {
+        select.value = params.get(id + '-theme') ?? '';
+        if (select.selectedIndex < 0) select.selectedIndex = 0;
+      }
+      const words = normalize(input?.value ?? '')
+        .split(' ')
+        .filter(Boolean);
+      const target = document.getElementById(location.hash.slice(1));
+      const matches: HTMLElement[] = [];
+      let anchor: HTMLElement | undefined;
+      for (const { row, text } of entries) {
+        const show =
+          (!select?.value || row.dataset.topic === select.value) &&
+          words.every((word) => text.includes(word));
+        row.hidden = !show;
+        if (show) matches.push(row);
+        if (target && row.contains(target)) anchor = row;
+      }
+      page(matches, { target: anchor });
+      if (form) {
+        const en = document.documentElement.lang === 'en';
+        form.querySelector('output')!.textContent = matches.length
+          ? matches.length === entries.length
+            ? ''
+            : String(matches.length) +
+              (en ? ' found' : ' résultat' + (matches.length > 1 ? 's' : ''))
+          : en
+            ? 'No results. Try clearing the filters.'
+            : 'Aucun résultat. Essayez de retirer un filtre.';
+      }
+    }
+    if (form) {
+      function change() {
+        const url = new URL(location.href);
+        const params = new URLSearchParams();
+        if (input?.value) params.set(id + '-q', input.value);
+        if (select?.value) params.set(id + '-theme', select.value);
+        url.hash = params.toString();
+        url.searchParams.delete(id);
+        history.replaceState(null, '', url);
+        refresh();
+      }
+      form.addEventListener('submit', (event) => event.preventDefault());
+      form.addEventListener('input', change);
+      form.addEventListener('reset', () => setTimeout(change, 0));
+      form.hidden = false;
+    }
+    refresh();
+  }
+</script>
+<style>
+  [data-reading-index] {
+    min-width: 0;
+  }
+  form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    align-items: center;
+    margin-block: 0.95rem;
+  }
+  input,
+  select {
+    min-width: 0;
+    max-width: 100%;
+    padding: 0.55rem 0.7rem;
+    border: 1px solid var(--line);
+    border-radius: 0.3rem;
+    background: var(--sheet);
+    color: var(--ink);
+    min-height: 2.75rem;
+  }
+  input {
+    flex: 1 1 16rem;
+  }
+  select {
+    flex: 1 1 9rem;
+  }
+  output {
+    color: var(--muted);
+    font-size: 0.875rem;
+  }
+  output:empty {
+    display: none;
+  }
+</style>

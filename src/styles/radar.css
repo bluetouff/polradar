@@ -898,3 +898,34 @@
     gap: 0 0.65rem;
   }
 }
+.radar-contents {
+  border-block: 1px solid var(--line);
+  margin-block: 1rem;
+}
+.radar-contents summary {
+  font-weight: 620;
+  padding: 0.8rem 0;
+  cursor: pointer;
+}
+.radar-contents nav {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr));
+  gap: 0.3rem 1rem;
+  margin-bottom: 0.6rem;
+}
+.radar-contents nav a,
+.radar-back {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 0.92rem;
+  text-underline-offset: 0.2em;
+  color: var(--ink);
+}
+.radar-back {
+  width: fit-content;
+  margin-left: auto;
+}
+.radar-contents:target summary {
+  color: var(--carmine);
+}

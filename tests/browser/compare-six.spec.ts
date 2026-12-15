@@ -275,13 +275,13 @@ test('la recherche de candidatures accepte les accents et une faute puis appliqu
   await page.keyboard.press('Enter');
   await expect(input).toBeFocused();
   await input.fill('melenchn');
-  await expect(choices.first()).toHaveText('Jean-Luc Mélenchon');
+  await expect(choices.first()).toHaveAccessibleName('Jean-Luc Mélenchon');
   await input.fill('melenchon jean');
-  await expect(choices.first()).toHaveText('Jean-Luc Mélenchon');
+  await expect(choices.first()).toHaveAccessibleName('Jean-Luc Mélenchon');
   await input.fill('Raphael');
-  await expect(choices.first()).toHaveText('Raphaël Glucksmann');
+  await expect(choices.first()).toHaveAccessibleName('Raphaël Glucksmann');
   await input.fill('glucskmann');
-  await expect(choices.first()).toHaveText('Raphaël Glucksmann');
+  await expect(choices.first()).toHaveAccessibleName('Raphaël Glucksmann');
   await expect(people.first()).toHaveValue('');
   expect(requests).toEqual([]);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(

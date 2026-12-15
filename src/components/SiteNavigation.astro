@@ -2,7 +2,6 @@
 import SupportLink from './SupportLink.astro';
 import {
   frontNavigation,
-  frontShortcuts,
   mobileNavigation,
   primaryNavigation,
 } from '../lib/navigation';
@@ -19,7 +18,7 @@ const active = primaryNavigation.find(({ sections }) =>
 );
 const front = path === '/';
 const entries = [
-  ...(front ? frontShortcuts : mobileNavigation).map((item) => ({
+  ...mobileNavigation.map((item) => ({
     ...item,
     visibility: 'mobile-only',
   })),

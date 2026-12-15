@@ -117,4 +117,26 @@ const en = language === 'en';
   #compare-picker-results :global(button:hover) {
     background: var(--carbon-raised, #dcecea);
   }
+  #compare-picker-results :global(.picker-person) {
+    display: grid;
+    grid-template-columns: 2.6rem minmax(0, 1fr);
+    align-items: center;
+    gap: 0.8rem;
+  }
+  #compare-picker-results :global(.picker-person .picker-initials) {
+    display: grid;
+    place-items: center;
+    background: var(--light);
+    font: 600 1rem/1 var(--serif);
+    width: 2.6rem;
+    height: 2.6rem;
+    overflow: hidden;
+    border-radius: 50%;
+  }
+  #compare-picker-results :global(.picker-person small) {
+    display: block;
+    font-size: 0.81rem;
+    margin-top: 0.16rem;
+    color: var(--muted);
+  }
 </style>

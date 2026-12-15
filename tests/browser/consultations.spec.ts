@@ -149,6 +149,7 @@ test('le raccourci des questionnaires laisse le titre des mesures au-dessus de l
     .locator('.publication-header .site-navigation')
     .boundingBox();
   expect(title!.y + title!.height).toBeLessThanOrEqual(bar!.y);
+  await page.locator('.profile-sections summary').press('Enter');
   const link = page.getByRole('link', {
     name: 'Questionnaires des organisations et réponses',
   });

@@ -109,6 +109,17 @@ const previous = radarCore.archives.find(
         ))}
       </nav>
     </div>
+    <details class="radar-contents" id="sommaire-radar">
+      <summary>Dans cette édition</summary>
+      <nav aria-label="Sommaire du Radar">
+        <a href="#hypotheses">Premier tour</a>
+        <a href="#series">Suivre un candidat</a>
+        <a href="#chronologie">Dates des sondages</a>
+        <a href="#preoccupations-programmes">Priorités déclarées</a>
+        <a href="#modifications">Évolutions des programmes</a>
+        <a href="#methode">Méthode</a>
+      </nav>
+    </details>
     <RadarPairs />
     <RadarSeries />
     <RadarChronology />
@@ -143,7 +154,13 @@ const previous = radarCore.archives.find(
         <a href="#methode">Méthode et exports</a>
       </nav>
     </aside>
+    <a class="radar-back" href="#sommaire-radar">
+      ↑ Sommaire de l’édition
+    </a>
     <RadarContext />
+    <a class="radar-back" href="#sommaire-radar">
+      ↑ Sommaire de l’édition
+    </a>
     <section class="radar-section" id="methode">
       <h2>Méthode et réutilisation</h2>
       <p>

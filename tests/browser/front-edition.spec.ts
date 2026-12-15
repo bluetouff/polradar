@@ -21,6 +21,10 @@ for (const lang of ['fr', 'en']) {
       const preview = page.locator('#front-preview');
       await expect(choices).toHaveCount(4);
       await expect(page.locator('#enjeux-premier-tour')).toHaveCount(0);
+      if (!en) {
+        await expect(choices.nth(1)).toHaveAttribute('aria-pressed', 'true');
+        await choices.first().press('Enter');
+      }
       await expect(preview.locator('a:visible')).toHaveAttribute(
         'href',
         calendar,
@@ -40,7 +44,9 @@ for (const lang of ['fr', 'en']) {
       await expect(preview.locator('.cover-story h2')).toHaveText(
         await choices.nth(1).innerText(),
       );
-      await expect(preview.locator('a:visible')).toHaveAttribute('href', path!);
+      await expect(
+        preview.locator('a.cover-read:visible').last(),
+      ).toHaveAttribute('href', path!);
       await expect(preview.locator('img.feature-drawing')).toHaveAttribute(
         'src',
         (await first.locator('img').getAttribute('src'))!,
@@ -115,6 +121,8 @@ test('Le glissement est horizontal et les transitions respectent la réduction d
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
   const choices = page.locator('.home-brief h3 button');
+  await expect(choices.nth(1)).toHaveAttribute('aria-pressed', 'true');
+  await choices.first().press('Enter');
   await expect(choices.first()).toHaveAttribute('aria-pressed', 'true');
   const art = page.locator('.cover-art');
   const box = (await art.boundingBox())!;

@@ -1,3 +1,4 @@
+import { initGallery } from './compare-gallery';
 import {
   corpus,
   publicData,
@@ -165,6 +166,12 @@ function start() {
     )!,
   }));
   let count = 2;
+  const gallery = initGallery(form, themeSelect, question, selects, (ids) => {
+    count = Math.max(2, ids.length);
+    selects.forEach((select, i) => (select.value = ids[i] ?? ''));
+    selectionNote.hidden = true;
+    void render(false, 'push');
+  });
   const narrowScreen = matchMedia('screen and (max-width: 650px)');
   let activeCandidate = '';
   let resultPanels: {
@@ -328,6 +335,7 @@ function start() {
     archives.disabled = Boolean(subject);
     archives.parentElement!.hidden = Boolean(subject);
     const themeId = subject?.dataset.theme ?? theme.value;
+    gallery.refresh(active, themeId);
     const includeArchives = !subject && archives.checked;
     heading.textContent = subject?.text ?? theme.text;
     document.querySelector('#comparison-note')!.textContent = subject
@@ -427,7 +435,7 @@ function start() {
       document.querySelector('#comparison-metrics')!.replaceChildren();
       feedback.textContent = active.length
         ? 'Choisissez une deuxième candidature.'
-        : 'Choisissez deux candidatures à comparer.';
+        : '';
       if (focus)
         selects
           .slice(0, count)
@@ -571,6 +579,8 @@ function start() {
       );
       const card = el('article', undefined, 'comparison-card'),
         header = el('header');
+      const photo = gallery.photos.get(id);
+      if (photo) header.append(photo.cloneNode(true));
       header.append(el('p', candidate.party), el('h3', candidate.name));
       if (candidate.withdrawnOn)
         header.append(
@@ -822,9 +832,16 @@ function start() {
       ].join(' · '),
     };
     saveButton.disabled = false;
-    if (focus) heading.focus();
+    if (focus) {
+      heading.focus({ preventScroll: true });
+      comparison.scrollIntoView({ block: 'start' });
+    }
     feedback.textContent = `${available} candidature${available > 1 ? 's' : ''} renseignée${available > 1 ? 's' : ''} sur ${active.length} · ${relevant.length} fiche${relevant.length > 1 ? 's' : ''} · corpus du ${date(data.meta.corpusUpdated)}`;
   }
+  document.getElementById('comparison-edit')!.addEventListener('click', () => {
+    form.focus({ preventScroll: true });
+    form.scrollIntoView({ block: 'start' });
+  });
   form.addEventListener('submit', (event) => {
     event.preventDefault();
     void render(true, 'push');

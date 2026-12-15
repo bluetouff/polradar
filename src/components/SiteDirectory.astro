@@ -1,16 +1,12 @@
 ---
 import Icon from './Icon.astro';
 import { directorySections } from '../lib/directory-navigation';
-import {
-  frontShortcuts,
-  mobileNavigation,
-  primaryNavigation,
-} from '../lib/navigation';
+import { mobileNavigation, primaryNavigation } from '../lib/navigation';
 
 const path = Astro.url.pathname;
-const shortcuts = path === '/' ? frontShortcuts : mobileNavigation;
+
 const mobileSections = primaryNavigation.filter(
-  ({ url }) => !shortcuts.some((item) => item.url === url),
+  ({ url }) => !mobileNavigation.some((item) => item.url === url),
 );
 ---
 

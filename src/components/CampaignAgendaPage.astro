@@ -75,6 +75,7 @@ const dateParts = (date: string) => ({
           'Réunions publiques, déplacements et interventions annoncés.',
           'Public meetings, campaign visits and scheduled appearances.',
         )}{' '}
+        <a href="#agenda-events">{t('Liste', 'List')}</a> ·{' '}
         <a href="#carte-agenda">{t('Voir la carte', 'View the map')}</a>
       </p>
     </div>
@@ -139,6 +140,7 @@ const dateParts = (date: string) => ({
       class="agenda-journal"
       aria-labelledby="agenda-list-title"
       id="agenda-events"
+      tabindex="-1"
     >
       <div class="register-heading">
         <h2 id="agenda-list-title">{t('Les rendez-vous', 'Events')}</h2>
@@ -275,6 +277,9 @@ const dateParts = (date: string) => ({
       </PagedResults>
     </section>
     <aside class="agenda-geography" id="carte-agenda">
+      <a class="agenda-return" href="#agenda-events">
+        {t('↑ Retour aux rendez-vous', '↑ Back to events')}
+      </a>
       <figure class="campaign-map">
         <figcaption>
           <Icon name="map-pin" />
@@ -487,3 +492,16 @@ const dateParts = (date: string) => ({
     </a>
   </nav>
 </Base>
+<style>
+  .agenda-return {
+    display: none;
+  }
+  @media (max-width: 50rem) {
+    .agenda-return {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      font-size: 0.9rem;
+    }
+  }
+</style>

@@ -8,6 +8,7 @@ test('la relecture du programme Dubuisson relie le dossier, la recherche et le p
   const measurePath = `/mesures/${measureId}/`;
   await page.setViewportSize({ width: 360, height: 800 });
   await page.goto('/candidats/dubuisson/');
+  await page.locator('.profile-sections summary').press('Enter');
   await page
     .getByRole('link', { name: 'Relecture du programme', exact: true })
     .click();

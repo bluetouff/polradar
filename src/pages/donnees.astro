@@ -1,4 +1,5 @@
 ---
+import ReadingIndex from '../components/ReadingIndex.astro';
 import Base from '../layouts/Base.astro';
 import { publicExports } from '../lib/public-exports.mjs';
 import { meta, formatDate } from '../lib/data';
@@ -31,54 +32,64 @@ const archive = sourceCommit
       Index documentaire sur data.gouv.fr ↗
     </a>
   </nav>
-  <div class="datasets">
-    {publicExports.map((j) => (
-      <section id={j.id} itemscope itemtype="https://schema.org/Dataset">
-        <h2 itemprop="name">{j.title}</h2>
-        <p itemprop="description">
-          {j.description}. {j.unit}
-        </p>
-        <dl>
-          <dt>Création du jeu</dt>
-          <dd
-            itemprop="creator"
+  <ReadingIndex
+    id="jeux"
+    label="Pages des jeux de données"
+    search="Chercher un jeu de données"
+    total={publicExports.length}
+  >
+    <div class="datasets">
+      {publicExports.map((j) => (
+        <section id={j.id} itemscope itemtype="https://schema.org/Dataset">
+          <h2 itemprop="name">{j.title}</h2>
+          <p itemprop="description">
+            {j.description}. {j.unit}
+          </p>
+          <details>
+            <summary>Provenance et réutilisation</summary>
+            <dl>
+              <dt>Création du jeu</dt>
+              <dd
+                itemprop="creator"
+                itemscope
+                itemtype="https://schema.org/Organization"
+              >
+                <a itemprop="url" href={j.creator.url}>
+                  <span itemprop="name">{j.creator.name}</span>
+                </a>
+              </dd>
+              <dt>Provenance</dt>
+              <dd>{j.provenance}</dd>
+              <dt>À prendre en compte</dt>
+              <dd>{j.limits}</dd>
+              <dt>Réutilisation</dt>
+              <dd>
+                {j.rights.url ? (
+                  <a itemprop="license" href={j.rights.url}>
+                    {j.rights.label}
+                  </a>
+                ) : (
+                  <a href="/licences/#tiers">{j.rights.label}</a>
+                )}
+                . {j.rights.scope}
+              </dd>
+            </dl>
+          </details>
+          <meta itemprop="dateModified" content={meta.edition} />
+          <span
+            itemprop="distribution"
             itemscope
-            itemtype="https://schema.org/Organization"
+            itemtype="https://schema.org/DataDownload"
           >
-            <a itemprop="url" href={j.creator.url}>
-              <span itemprop="name">{j.creator.name}</span>
+            <meta itemprop="encodingFormat" content="application/json" />
+            <a itemprop="contentUrl" href={j.path} download>
+              Télécharger le JSON
             </a>
-          </dd>
-          <dt>Provenance</dt>
-          <dd>{j.provenance}</dd>
-          <dt>À prendre en compte</dt>
-          <dd>{j.limits}</dd>
-          <dt>Réutilisation</dt>
-          <dd>
-            {j.rights.url ? (
-              <a itemprop="license" href={j.rights.url}>
-                {j.rights.label}
-              </a>
-            ) : (
-              <a href="/licences/#tiers">{j.rights.label}</a>
-            )}
-            . {j.rights.scope}
-          </dd>
-        </dl>
-        <meta itemprop="dateModified" content={meta.edition} />
-        <span
-          itemprop="distribution"
-          itemscope
-          itemtype="https://schema.org/DataDownload"
-        >
-          <meta itemprop="encodingFormat" content="application/json" />
-          <a itemprop="contentUrl" href={j.path} download>
-            Télécharger le JSON
-          </a>
-        </span>
-      </section>
-    ))}
-  </div>
+          </span>
+        </section>
+      ))}
+    </div>
+  </ReadingIndex>
 </Base>
 <style>
   .downloads {
@@ -94,14 +105,22 @@ const archive = sourceCommit
   }
   .datasets {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
+    align-items: start;
     gap: 1rem;
   }
   .datasets section {
     padding: clamp(1rem, 2vw, 1.5rem);
-    background: var(--panel-gradient);
-    border: 1px solid var(--line);
-    border-radius: 0.75rem;
+    background: var(--sheet);
+    border-top: 1px solid var(--ink);
+    padding-inline: 0;
+  }
+  .datasets summary {
+    cursor: pointer;
+    min-height: 2.75rem;
+    padding-block: 0.5rem;
+    font-weight: 550;
+    font-size: 0.92rem;
   }
   .datasets h2 {
     margin: 0;

@@ -121,42 +121,48 @@ const olderEditions = editions.slice(recentEditions.length);
         <h2 id="brief-days-title" class="reading-meta">
           {t('Éditions par date', 'Daily editions')}
         </h2>
-        <ul class="brief-day-grid" role="list">
-          {recentEditions.map(({ day }, index) => {
-            const [date, ...monthAndYear] = formatDay(day).split(' ');
-            return (
-              <li class:list={{ 'brief-day-latest': index === 0 }}>
-                <a href={editionPath + day + '/'}>
-                  {index === 0 && (
-                    <span class="brief-day-label">
-                      {t('Dernière édition', 'Latest edition')}
-                    </span>
-                  )}
-                  <time datetime={day}>
-                    <strong>{date}</strong>{' '}
-                    <span>{monthAndYear.join(' ')}</span>
-                  </time>
-                  <Icon name="arrow" />
-                </a>
-              </li>
-            );
-          })}
-        </ul>
-        {olderEditions.length > 0 && (
-          <details class="brief-earlier-days">
-            <summary>{t('Éditions précédentes', 'Earlier editions')}</summary>
-            <ul class="brief-day-grid" role="list">
-              {olderEditions.map(({ day }) => (
-                <li>
+        <details data-narrow open class="brief-calendar">
+          <summary>
+            {t('Choisir une édition', 'Choose an edition')} ·{' '}
+            {formatDay(recentEditions[0].day)}
+          </summary>
+          <ul class="brief-day-grid" role="list">
+            {recentEditions.map(({ day }, index) => {
+              const [date, ...monthAndYear] = formatDay(day).split(' ');
+              return (
+                <li class:list={{ 'brief-day-latest': index === 0 }}>
                   <a href={editionPath + day + '/'}>
-                    <time datetime={day}>{formatDay(day)}</time>
+                    {index === 0 && (
+                      <span class="brief-day-label">
+                        {t('Dernière édition', 'Latest edition')}
+                      </span>
+                    )}
+                    <time datetime={day}>
+                      <strong>{date}</strong>{' '}
+                      <span>{monthAndYear.join(' ')}</span>
+                    </time>
                     <Icon name="arrow" />
                   </a>
                 </li>
-              ))}
-            </ul>
-          </details>
-        )}
+              );
+            })}
+          </ul>
+          {olderEditions.length > 0 && (
+            <details class="brief-earlier-days">
+              <summary>{t('Éditions précédentes', 'Earlier editions')}</summary>
+              <ul class="brief-day-grid" role="list">
+                {olderEditions.map(({ day }) => (
+                  <li>
+                    <a href={editionPath + day + '/'}>
+                      <time datetime={day}>{formatDay(day)}</time>
+                      <Icon name="arrow" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          )}
+        </details>
       </nav>
     )}
     <div id="resultats" tabindex="-1">
@@ -307,6 +313,28 @@ const olderEditions = editions.slice(recentEditions.length);
     }
     .brief-index-links {
       display: none;
+    }
+  }
+</style>
+<style>
+  .brief-calendar > summary {
+    min-height: 44px;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 0.65rem 0;
+  }
+  @media (min-width: 44.001rem) {
+    .brief-calendar > summary {
+      display: none;
+    }
+  }
+  @media (max-width: 44rem) {
+    .brief-days .reading-meta {
+      position: absolute;
+      clip-path: inset(50%);
+      overflow: hidden;
+      width: 1px;
+      height: 1px;
     }
   }
 </style>

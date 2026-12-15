@@ -17,7 +17,10 @@ const { article, translation } = Astro.props;
 const theme = article.data.themes[0];
 ---
 
-<article class="article-card">
+<article
+  class="article-card"
+  data-topic={theme ? themeById(theme).label : article.data.category}
+>
   <span class="article-symbol" aria-hidden="true">
     <Icon name={theme ?? 'source'} />
   </span>

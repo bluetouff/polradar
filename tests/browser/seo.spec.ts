@@ -195,6 +195,8 @@ test('les exports identifient le créateur du jeu et conservent les droits docum
         license['@id'],
       );
     else {
+      await page.goto('/donnees/#' + entry['dct:identifier']);
+      await dataset.locator('summary').click();
       await expect(dataset.locator('[itemprop="license"]')).toHaveCount(0);
       await expect(
         dataset.getByRole('link', { name: 'Conditions des producteurs' }),

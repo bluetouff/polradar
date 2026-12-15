@@ -1,4 +1,5 @@
 ---
+import PagedResults from './PagedResults.astro';
 import EnglishReference from './EnglishReference.astro';
 import Base from '../layouts/Base.astro';
 import { campaignReplaySources, debateEvidence } from '../lib/debate-evidence';
@@ -174,111 +175,121 @@ const evidenceGroups = Map.groupBy(
         {debateEvidence.length} {t('passages reliés', 'sourced passages')}
       </p>
       <a href="/api/debats.json" download="polradar-debats.json">
-        {t('Exporter en JSON', 'Download original records (JSON)')}
+        {t('Tous les passages (JSON)', 'Download original records (JSON)')}
       </a>
     </div>
-    {[...evidenceGroups.values()].map((rows) => {
-      const first = rows[0];
-      const document = sourceById(first.source.id);
-      const replay = first.event && campaignReplaySources.get(first.event.id);
-      const eventTitle =
-        english && first.event && Object.hasOwn(eventTitles, first.event.id)
-          ? eventTitles[first.event.id]
-          : undefined;
-      const originalTitle = first.event?.title ?? document.title;
-      const copy = sourceTitle(originalTitle, language);
-      const kind =
-        first.format === 'debat'
-          ? 'Debate'
-          : first.format === 'entretien'
-            ? 'Interview'
-            : 'Statement';
-      const speakers = [...new Set(rows.map(({ author }) => author))];
-      const subjects = [
-        ...new Set(
-          rows.map(({ theme }) => topicsById.get(theme)?.label).filter(Boolean),
-        ),
-      ];
-      const heading = english
-        ? (eventTitle ??
-          (copy.lang === 'en'
-            ? copy.text
-            : [kind, ...speakers, ...subjects].join(' · ')))
-        : originalTitle;
-      return (
-        <section class="debate-group" id={first.event?.id} data-debate-group>
-          <header>
-            <h2>{heading}</h2>
-            {english && (
-              <details>
-                <summary>Original source title</summary>
-                <a
-                  lang="fr"
-                  href={replay?.url ?? document.url}
-                  rel="noreferrer"
-                >
-                  {originalTitle} ↗
-                </a>
-              </details>
-            )}
-            {first.date && (
-              <p>
-                {first.dateType === 'intervention'
-                  ? t('Intervention du', 'Appearance on')
-                  : t('Publication du', 'Published on')}{' '}
-                <time datetime={first.date}>{date(first.date)}</time>
-              </p>
-            )}
-            {replay && (
-              <p>
-                <a href={replay.url} rel="noreferrer">
-                  {t('Regarder le replay intégral', 'Watch the full replay')} ↗
-                </a>
-              </p>
-            )}
-          </header>
-          <ul>
-            {rows.map((row) => {
-              const record = presentation(row);
-              return (
-                <li
-                  class="debate-row"
-                  data-author={row.author}
-                  data-theme={row.theme}
-                >
-                  <p class="muted">
-                    {row.author} ·{' '}
-                    <a href={record.topic.href}>{record.topic.label}</a> ·{' '}
-                    {row.nature === 'campagne'
-                      ? t('Proposition de campagne', 'Campaign proposal')
-                      : t('Orientation', 'Stated position')}
-                  </p>
-                  <h3 lang={record.language}>
-                    <a href={record.href}>{record.title}</a>
-                  </h3>
-                  <p lang={record.language}>{record.summary}</p>
-                  <p>
-                    <a href={row.source.url} rel="noreferrer">
-                      {t(
-                        'Ouvrir le passage dans la source',
-                        'Open the original passage',
-                      )}{' '}
-                      ↗
-                    </a>{' '}
-                    {(!english || record.locator) && (
-                      <> · {record.locator ?? row.source.passage}</>
+    <PagedResults
+      id="interventions"
+      total={evidenceGroups.size}
+      language={language}
+      label={t('Pages des interventions', 'Event pages')}
+    >
+      {[...evidenceGroups.values()].map((rows) => {
+        const first = rows[0];
+        const document = sourceById(first.source.id);
+        const replay = first.event && campaignReplaySources.get(first.event.id);
+        const eventTitle =
+          english && first.event && Object.hasOwn(eventTitles, first.event.id)
+            ? eventTitles[first.event.id]
+            : undefined;
+        const originalTitle = first.event?.title ?? document.title;
+        const copy = sourceTitle(originalTitle, language);
+        const kind =
+          first.format === 'debat'
+            ? 'Debate'
+            : first.format === 'entretien'
+              ? 'Interview'
+              : 'Statement';
+        const speakers = [...new Set(rows.map(({ author }) => author))];
+        const subjects = [
+          ...new Set(
+            rows
+              .map(({ theme }) => topicsById.get(theme)?.label)
+              .filter(Boolean),
+          ),
+        ];
+        const heading = english
+          ? (eventTitle ??
+            (copy.lang === 'en'
+              ? copy.text
+              : [kind, ...speakers, ...subjects].join(' · ')))
+          : originalTitle;
+        return (
+          <section class="debate-group" id={first.event?.id} data-debate-group>
+            <header>
+              <h2>{heading}</h2>
+              {english && (
+                <details>
+                  <summary>Original source title</summary>
+                  <a
+                    lang="fr"
+                    href={replay?.url ?? document.url}
+                    rel="noreferrer"
+                  >
+                    {originalTitle} ↗
+                  </a>
+                </details>
+              )}
+              {first.date && (
+                <p>
+                  {first.dateType === 'intervention'
+                    ? t('Intervention du', 'Appearance on')
+                    : t('Publication du', 'Published on')}{' '}
+                  <time datetime={first.date}>{date(first.date)}</time>
+                </p>
+              )}
+              {replay && (
+                <p>
+                  <a href={replay.url} rel="noreferrer">
+                    {t('Regarder le replay intégral', 'Watch the full replay')}{' '}
+                    ↗
+                  </a>
+                </p>
+              )}
+            </header>
+            <ul>
+              {rows.map((row) => {
+                const record = presentation(row);
+                return (
+                  <li
+                    class="debate-row"
+                    data-author={row.author}
+                    data-theme={row.theme}
+                  >
+                    <p class="muted">
+                      {row.author} ·{' '}
+                      <a href={record.topic.href}>{record.topic.label}</a> ·{' '}
+                      {row.nature === 'campagne'
+                        ? t('Proposition de campagne', 'Campaign proposal')
+                        : t('Orientation', 'Stated position')}
+                    </p>
+                    <h3 lang={record.language}>
+                      <a href={record.href}>{record.title}</a>
+                    </h3>
+                    <p lang={record.language}>{record.summary}</p>
+                    <p>
+                      <a href={row.source.url} rel="noreferrer">
+                        {t(
+                          'Ouvrir le passage dans la source',
+                          'Open the original passage',
+                        )}{' '}
+                        ↗
+                      </a>{' '}
+                      {(!english || record.locator) && (
+                        <> · {record.locator ?? row.source.passage}</>
+                      )}
+                    </p>
+                    {english && !record.locator && (
+                      <EnglishReference original={row.source.passage} />
                     )}
-                  </p>
-                  {english && !record.locator && (
-                    <EnglishReference original={row.source.passage} />
-                  )}
-                </li>
-              );
-            })}
-          </ul>
-        </section>
-      );
-    })}
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        );
+      })}
+    </PagedResults>
   </div>
   <p>
     <a href={t('/economie/declarations/', '/en/economy/claims/')}>
@@ -291,6 +302,7 @@ const evidenceGroups = Map.groupBy(
   </p>
 </Base>
 <script>
+  import { domPager } from '../scripts/pager';
   import { normalize } from '../lib/features.mjs';
   const form = document.querySelector<HTMLFormElement>('#debate-filter')!;
   const english = document.documentElement.lang === 'en';
@@ -306,7 +318,23 @@ const evidenceGroups = Map.groupBy(
       }),
     ),
   }));
-  function filter() {
+  const inputs = [...form.querySelectorAll('input,select')] as (
+    HTMLInputElement | HTMLSelectElement
+  )[];
+  const paginate = domPager(
+    document.querySelector<HTMLElement>('#interventions')!,
+    restore,
+    { fragment: 'interventions' },
+  );
+  function restore() {
+    const params = new URLSearchParams(location.hash.slice(1));
+    for (const input of inputs) {
+      input.value = (params.get(input.name) ?? '').slice(0, 120);
+      if (input instanceof HTMLSelectElement && input.selectedIndex < 0)
+        input.selectedIndex = 0;
+    }
+    const target = document.getElementById(location.hash.slice(1));
+    const matches: HTMLElement[] = [];
     const data = new FormData(form);
     const terms = normalize(data.get('words')).split(' ').filter(Boolean);
     let passages = 0;
@@ -321,12 +349,36 @@ const evidenceGroups = Map.groupBy(
         if (!row.hidden) matched++;
       }
       group.hidden = !matched;
+      if (matched) matches.push(group);
       passages += matched;
     }
+    paginate(matches, {
+      target: target?.closest<HTMLElement>('[data-debate-group]'),
+    });
     count.textContent = english
       ? `${passages} sourced ${passages === 1 ? 'passage' : 'passages'}`
       : `${passages} passage${passages > 1 ? 's reliés' : ' relié'}`;
+    count.textContent +=
+      ' · ' +
+      matches.length +
+      (english ? ' event' : ' intervention') +
+      (matches.length > 1 ? 's' : '');
+    if (!passages)
+      count.textContent = english
+        ? 'No passages found. Clear a filter or change your search.'
+        : 'Aucun passage. Retirez un filtre ou changez de mot-clé.';
   }
+  function filter() {
+    const url = new URL(location.href);
+    const params = new URLSearchParams();
+    for (const input of inputs)
+      if (input.value) params.set(input.name, input.value);
+    url.hash = params.toString();
+    url.searchParams.delete('page');
+    history.replaceState(null, '', url);
+    restore();
+  }
+  restore();
   form.addEventListener('input', filter);
   form.addEventListener('submit', (event) => {
     event.preventDefault();

@@ -412,6 +412,13 @@ async function start() {
     paginateMeasures?.(0);
     selectedFeeds = [];
     paginateFeeds?.(0);
+    const choices = document.getElementById('choisir-suivi');
+    const changes = document.getElementById('depuis-hier');
+    if (choices && changes && !choices.contains(document.activeElement)) {
+      if (prefs.candidates.length || prefs.themes.length)
+        choices.before(changes);
+      else choices.after(changes);
+    }
     if (!prefs.candidates.length && !prefs.themes.length) {
       result.replaceChildren(
         el(

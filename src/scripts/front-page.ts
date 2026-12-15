@@ -11,7 +11,7 @@ const cover = root.querySelector<HTMLElement>('#front-preview')!;
 const art = cover.querySelector<HTMLElement>('.cover-art')!;
 const story = cover.querySelector<HTMLElement>('.cover-story')!;
 const calendar = cover.querySelector<HTMLElement>('.cover-default')!;
-const [dates, read] = cover.querySelectorAll<HTMLAnchorElement>('.cover-read');
+const [, read] = cover.querySelectorAll<HTMLAnchorElement>('.cover-read');
 const save = cover.querySelector<HTMLButtonElement>('.cover-save')!;
 const status = cover.querySelector<HTMLElement>('.cover-status')!;
 const language = english ? 'en' : 'fr';
@@ -26,7 +26,10 @@ const items = Array.from(
     const button = row.querySelector<HTMLButtonElement>('h3 button')!;
     button.textContent = title;
     button.setAttribute('aria-controls', cover.id);
-    button.setAttribute('aria-pressed', String(index === 0));
+    button.setAttribute(
+      'aria-pressed',
+      String(row.classList.contains('is-current')),
+    );
     button.addEventListener('click', () => {
       select(index);
       if (art.getBoundingClientRect().bottom < 60) {
@@ -41,11 +44,11 @@ const items = Array.from(
     return { row, button, title, params, href: link.pathname };
   },
 );
-let active = 0;
+let active = items.findIndex(({ row }) => row.classList.contains('is-current'));
 
 function select(index: number) {
   if (active === index) return;
-  const forward = index > active;
+
   active = index;
   const { row, href, title } = items[index];
   for (const item of items) {
@@ -57,38 +60,29 @@ function select(index: number) {
   const incoming = original?.cloneNode() as HTMLImageElement | undefined;
   if (incoming) {
     incoming.className = 'feature-drawing';
-    incoming.alt = '';
+    incoming.removeAttribute('fetchpriority');
     art.append(incoming);
   }
-  calendar.hidden = dates.hidden = index !== 0;
+
   story.hidden = read.hidden = index === 0;
   if (index) {
     story.querySelector('h2')!.textContent = title;
-    story.querySelector('.cover-kicker')!.textContent =
-      row.querySelector('.home-brief-meta')!.textContent;
+    story.querySelector('.cover-kicker')!.textContent = [
+      row.querySelector('.home-brief-meta')!.textContent,
+      row.querySelector('time')?.textContent?.trim(),
+    ]
+      .filter(Boolean)
+      .join(' · ');
     story.querySelector('.cover-deck')!.textContent =
       row.querySelector('.home-brief-deck span')?.textContent ?? '';
     read.href = href;
   }
   if (motion.matches) {
-    art.animate(
-      [
-        {
-          clipPath: forward
-            ? 'polygon(0 0,0 0,-25% 100%,0 100%)'
-            : 'polygon(125% 0,100% 0,100% 100%,100% 100%)',
-        },
-        { clipPath: 'polygon(0 0,125% 0,100% 100%,0 100%)' },
-      ],
-      { duration: 480, easing: 'cubic-bezier(.22,.75,.22,1)' },
-    );
-    (index ? story : calendar).animate(
-      [
-        { opacity: 0, transform: 'translateY(6px)' },
-        { opacity: 1, transform: 'none' },
-      ],
-      { duration: 280, easing: 'ease-out' },
-    );
+    for (const node of [art, index ? story : calendar])
+      node.animate([{ opacity: 0.45 }, { opacity: 1 }], {
+        duration: 150,
+        easing: 'ease-out',
+      });
   }
   renderSave();
 }

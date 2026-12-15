@@ -1,4 +1,5 @@
 ---
+import PagedResults from '../../components/PagedResults.astro';
 import Base from '../../layouts/Base.astro';
 import { budget, candidates, formatDate, sourceById } from '../../lib/data';
 import { budgetAssessments } from '../../lib/visual-data';
@@ -244,42 +245,48 @@ const measureFormat = new Intl.NumberFormat('fr-FR', {
     <p id="budget-amount-count" role="status">
       {amounts.length} montants
     </p>
-    <ul class="balance-amounts">
-      {amounts.map((entry) => (
-        <li
-          data-budget-amount
-          data-candidate={entry.dossier}
-          data-period={entry.period}
-        >
-          <p class="muted">
-            {families[entry.kind]} ·{' '}
-            {entry.estimator ?? 'Auteur du chiffrage à préciser'}
-          </p>
-          <h3>
-            <a href={`/budget-programmes/#${entry.id}`}>{entry.label}</a>
-          </h3>
-          <p>
-            <strong>{formatBudgetAmount(entry)}</strong> · {entry.horizon}
-          </p>
-          {entry.publicScope && <p>{entry.publicScope}</p>}
-          {entry.overlaps.length > 0 && (
-            <p>
-              Chevauchement documenté avec un autre poste. Voir le détail du
-              chiffrage.
+    <PagedResults
+      id="montants"
+      total={amounts.length}
+      label="Pages des montants"
+    >
+      <ul class="balance-amounts">
+        {amounts.map((entry) => (
+          <li
+            data-budget-amount
+            data-candidate={entry.dossier}
+            data-period={entry.period}
+          >
+            <p class="muted">
+              {families[entry.kind]} ·{' '}
+              {entry.estimator ?? 'Auteur du chiffrage à préciser'}
             </p>
-          )}
-          <p>
-            {entry.grossNet
-              ? 'Base ' + (entry.grossNet === 'brut' ? 'brute' : 'nette')
-              : 'Base brute ou nette à préciser'}{' '}
-            · {entry.funding ?? 'Financement à documenter'}
-          </p>
-          <a href={sourceById(entry.source).url} rel="noreferrer">
-            {entry.locator} ↗
-          </a>
-        </li>
-      ))}
-    </ul>
+            <h3>
+              <a href={`/budget-programmes/#${entry.id}`}>{entry.label}</a>
+            </h3>
+            <p>
+              <strong>{formatBudgetAmount(entry)}</strong> · {entry.horizon}
+            </p>
+            {entry.publicScope && <p>{entry.publicScope}</p>}
+            {entry.overlaps.length > 0 && (
+              <p>
+                Chevauchement documenté avec un autre poste. Voir le détail du
+                chiffrage.
+              </p>
+            )}
+            <p>
+              {entry.grossNet
+                ? 'Base ' + (entry.grossNet === 'brut' ? 'brute' : 'nette')
+                : 'Base brute ou nette à préciser'}{' '}
+              · {entry.funding ?? 'Financement à documenter'}
+            </p>
+            <a href={sourceById(entry.source).url} rel="noreferrer">
+              {entry.locator} ↗
+            </a>
+          </li>
+        ))}
+      </ul>
+    </PagedResults>
     <p>
       <a href="/api/simulation-budgetaire.json">Contrat du calcul en JSON</a>
     </p>
@@ -432,20 +439,38 @@ const measureFormat = new Intl.NumberFormat('fr-FR', {
     ...document.querySelectorAll<HTMLElement>('[data-budget-amount]'),
   ];
   const count = document.querySelector('#budget-amount-count')!;
-  filters.addEventListener('change', () => {
-    const data = new FormData(filters);
-    let found = 0;
-    for (const entry of entries) {
-      entry.hidden = Boolean(
-        (data.get('candidate') &&
-          data.get('candidate') !== entry.dataset.candidate) ||
-        (data.get('period') && data.get('period') !== entry.dataset.period),
-      );
-      if (!entry.hidden) found++;
-    }
-    count.textContent = `${found} montant${found > 1 ? 's' : ''}`;
-  });
-  filters.hidden = false;
+  import { domPager, listFilters } from '../../scripts/pager';
+  const pageAmounts = domPager(
+    document.querySelector<HTMLElement>('#montants')!,
+    () => restoreAmounts(),
+    { fragment: 'montants' },
+  );
+  const restoreAmounts = listFilters(
+    filters,
+    [
+      [
+        filters.querySelector<HTMLSelectElement>('[name=candidate]')!,
+        'candidature',
+      ],
+      [filters.querySelector<HTMLSelectElement>('[name=period]')!, 'periode'],
+    ],
+    () => {
+      const data = new FormData(filters);
+      const matches = entries.filter((entry) => {
+        entry.hidden = Boolean(
+          (data.get('candidate') &&
+            data.get('candidate') !== entry.dataset.candidate) ||
+          (data.get('period') && data.get('period') !== entry.dataset.period),
+        );
+        return !entry.hidden;
+      });
+      count.textContent = matches.length
+        ? `${matches.length} montant${matches.length > 1 ? 's' : ''}`
+        : 'Aucun montant pour cette période et cette candidature.';
+      pageAmounts(matches);
+    },
+  );
+  restoreAmounts();
 </script>
 <style>
   .balance-layout {

@@ -1,9 +1,11 @@
 ---
+import ReadingIndex from '../../components/ReadingIndex.astro';
 import { getCollection } from 'astro:content';
 import DossierLinks from '../../components/DossierLinks.astro';
 import Base from '../../layouts/Base.astro';
 import ArticleCard from '../../components/ArticleCard.astro';
-import Icon from '../../components/Icon.astro';
+import ArticleHeading from '../../components/ArticleHeading.astro';
+import { themeById } from '../../lib/data';
 import '../../styles/explainer-index.css';
 const articles = (
   await getCollection('articles', ({ data }) => !data.draft)
@@ -12,6 +14,13 @@ const articles = (
     b.data.published.localeCompare(a.data.published) ||
     a.data.title.localeCompare(b.data.title, 'fr'),
 );
+const topics = [
+  ...new Set(
+    articles.map(({ data }) =>
+      data.themes[0] ? themeById(data.themes[0]).label : data.category,
+    ),
+  ),
+].sort((a, b) => a.localeCompare(b, 'fr'));
 ---
 
 <Base
@@ -19,25 +28,83 @@ const articles = (
   description="Électricité, successions, logement social, retraites et autres dossiers. Les propositions de la présidentielle 2027 comparées aux règles et aux données publiques."
   section="/dossiers/"
 >
-  <header class="page-title digest-heading">
-    <span class="digest-icon" aria-hidden="true">
-      <Icon name="source" />
-    </span>
-    <div>
-      <h1>Décryptages</h1>
-      <p>
-        Les règles en vigueur, les chiffres publics et les propositions de la
-        présidentielle expliqués dossier par dossier.
-      </p>
-    </div>
+  <header class="page-title">
+    <h1>Décryptages</h1>
   </header>
-  <div class="article-grid digest-grid">
-    {articles.map((article) => (
-      <ArticleCard article={article} />
-    ))}
-  </div>
+  {articles[0] && (
+    <ArticleHeading id={articles[0].id}>
+      <small>Dernier décryptage</small>
+      <h2>
+        <a href={'/dossiers/' + articles[0].id + '/'}>
+          {articles[0].data.title}
+        </a>
+      </h2>
+      <p>{articles[0].data.description}</p>
+    </ArticleHeading>
+  )}
+  <ReadingIndex
+    id="lectures"
+    label="Pages des décryptages"
+    search="Chercher un titre"
+    topics={topics}
+    total={articles.length}
+  >
+    <div class="article-grid digest-grid">
+      {articles.map((article) => (
+        <ArticleCard article={article} />
+      ))}
+    </div>
+  </ReadingIndex>
   <section class="digest-tools" aria-labelledby="digest-tools-title">
     <h2 id="digest-tools-title">Explorer les chiffres</h2>
     <DossierLinks />
   </section>
 </Base>
+<style>
+  .digest-grid.article-grid {
+    display: block;
+  }
+  .digest-grid :global(.article-card:nth-child(n)) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    padding: 1rem 0.25rem;
+    background: none;
+    border: 0;
+    border-top: 1px solid var(--line);
+    border-radius: 0;
+    gap: 1rem;
+    box-shadow: none;
+  }
+  .digest-grid :global(.article-card:hover) {
+    background: var(--light);
+  }
+  .digest-grid :global(.article-symbol) {
+    display: none;
+  }
+  .digest-grid :global(.article-card-text) {
+    display: grid;
+    grid-row: 1;
+    grid-column: 1;
+    grid-template-columns: minmax(10rem, 21%) minmax(0, 1fr);
+    align-items: baseline;
+    gap: 1rem;
+  }
+  .digest-grid :global(.article-card .article-meta) {
+    margin: 0;
+    color: var(--muted);
+  }
+  .digest-grid :global(.article-card-text h2) {
+    margin: 0;
+    font: 540 1.24rem/1.26 var(--serif);
+  }
+  .digest-grid :global(.article-card-text h2 + p) {
+    display: none;
+  }
+  @media (max-width: 44rem) {
+    .digest-grid :global(.article-card-text) {
+      grid-template-columns: 1fr;
+      gap: 0.45rem;
+    }
+  }
+</style>

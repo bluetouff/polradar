@@ -24,3 +24,26 @@ if (directory) {
     if (restore) directory.querySelector('summary')?.focus();
   });
 }
+const narrow = matchMedia('(max-width: 44rem)');
+for (const panel of document.querySelectorAll<HTMLDetailsElement>(
+  'details[data-narrow]',
+)) {
+  const update = () => {
+    panel.open = !narrow.matches || panel.contains(document.activeElement);
+  };
+  update();
+  narrow.addEventListener('change', update);
+  const count = panel.querySelector('summary span');
+  if (count) {
+    const refresh = () => {
+      const active = [...panel.querySelectorAll('select')].filter(
+        (s) => s.value,
+      ).length;
+      count.textContent = active ? ' (' + active + ')' : '';
+    };
+    panel.addEventListener('change', refresh);
+    window.addEventListener('pageshow', refresh);
+    window.addEventListener('hashchange', refresh);
+    refresh();
+  }
+}

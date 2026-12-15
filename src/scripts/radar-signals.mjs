@@ -492,7 +492,65 @@ function mount(data, feed) {
       }
     }
     box.append(table);
+    const interval = el('span');
+    const previous = el('button', '←');
+    const next = el('button', '→');
+    const steps = block('div', 'rs-steps');
+    previous.type = next.type = 'button';
+    previous.setAttribute(
+      'aria-label',
+      t('Enquêtes précédentes', 'Previous surveys'),
+    );
+    next.setAttribute('aria-label', t('Enquêtes suivantes', 'Next surveys'));
+    interval.setAttribute('aria-live', 'polite');
+    function visibleColumns() {
+      const start = head.cells[0].getBoundingClientRect().right;
+      const end = box.getBoundingClientRect().left + box.clientWidth;
+      const cells = [...head.cells].slice(1);
+      const first = cells.findIndex(
+        (cell) => cell.getBoundingClientRect().right > start + 1,
+      );
+      const last = cells.filter(
+        (cell) => cell.getBoundingClientRect().left < end - 1,
+      ).length;
+      return { first, last, cells };
+    }
+    function showRange() {
+      const { first, last, cells } = visibleColumns();
+      steps.hidden = box.scrollWidth <= box.clientWidth + 1;
+      previous.disabled = box.scrollLeft < 2;
+      next.disabled = box.scrollLeft + box.clientWidth >= box.scrollWidth - 2;
+      const label =
+        t('Enquêtes ', 'Surveys ') +
+        (first + 1) +
+        '–' +
+        last +
+        ' / ' +
+        cells.length;
+      if (interval.textContent !== label) interval.textContent = label;
+    }
+    function shift(direction) {
+      const { cells, first, last } = visibleColumns();
+      const page = Math.max(1, last - first);
+      const cell =
+        cells[
+          Math.max(0, Math.min(cells.length - 1, first + direction * page))
+        ];
+      if (cell)
+        box.scrollBy({
+          left:
+            cell.getBoundingClientRect().left -
+            head.cells[0].getBoundingClientRect().right,
+        });
+    }
+    previous.onclick = () => shift(-1);
+    next.onclick = () => shift(1);
+    steps.append(previous, interval, next);
+    steps.hidden = true;
+    box.addEventListener('scroll', showRange, { passive: true });
+    new ResizeObserver(showRange).observe(box);
     output.append(
+      steps,
       box,
       text(
         t(

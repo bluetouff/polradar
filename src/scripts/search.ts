@@ -32,6 +32,10 @@ window.addEventListener('hashchange', revealActiveFilters);
 const empty = document.querySelector<HTMLTemplateElement>('#search-empty')!;
 const discovery = document.querySelector<HTMLElement>('#search-discovery')!;
 const toolbar = document.querySelector<HTMLElement>('.search-toolbar')!;
+document.querySelector('#search-adjust')!.addEventListener('click', () => {
+  queryInput.focus();
+  queryInput.select();
+});
 const typeNav = document.querySelector<HTMLElement>('#search-types')!;
 const typeSelect = form.querySelector<HTMLSelectElement>('[name=type]')!;
 const queryInput = form.querySelector<HTMLInputElement>('#search-query')!;
@@ -328,6 +332,16 @@ const selection = catalogue<SearchEntry>({
     toolbar.hidden = state === 'discovery';
   },
   onResults(rows, types) {
+    const summary = document.querySelector<HTMLElement>('.search-context')!;
+    summary.hidden = !discovery.hidden;
+    const query = queryInput.value.trim();
+    document.querySelector('#search-context-label')!.textContent = [
+      query && '« ' + query + ' »',
+      typeSelect.value && typeSelect.selectedOptions[0]?.textContent,
+      document.querySelector('#search-count')!.textContent,
+    ]
+      .filter(Boolean)
+      .join(' · ');
     const position = pendingScroll;
     if (position) {
       pendingScroll = undefined;
@@ -360,6 +374,9 @@ const selection = catalogue<SearchEntry>({
       }
     }
     typeNav.hidden = !typeNav.childElementCount;
+    const filters = typeNav.closest('details')!;
+    filters.hidden = typeNav.hidden;
+    filters.open = false;
   },
   empty: () => {
     const state = empty.content.cloneNode(true) as DocumentFragment;

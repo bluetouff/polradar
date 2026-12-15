@@ -111,7 +111,7 @@ test('le soutien reste accessible dans le bandeau et le pied sur mobile et ordin
       if (mobile) {
         await page.keyboard.press('Tab');
         await expect(
-          navigation.getByRole('link', { name: 'Le Radar', exact: true }),
+          navigation.getByRole('link', { name: 'Recherche', exact: true }),
         ).toBeFocused();
       }
     }

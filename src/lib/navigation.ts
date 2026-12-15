@@ -180,9 +180,9 @@ export const primaryNavigation = [
 ];
 
 export const mobileNavigation = [
-  { url: '/radar/', label: 'Le Radar', icon: 'sondages' },
   { url: '/recherche/', label: 'Recherche', icon: 'search' },
   { url: '/comparer/', label: 'Comparer', icon: 'columns' },
+  { url: '/sondages/', label: 'Sondages', icon: 'bars' },
   { url: '/suivi/', label: 'Mon suivi', icon: 'bookmark' },
 ];
 
@@ -194,10 +194,4 @@ export const frontNavigation = [
   { url: '/radar/', label: 'Le Radar' },
   { url: '/votes/', label: 'Votes' },
   { url: '/territoires/', label: 'Ma commune' },
-];
-export const frontShortcuts = [
-  { url: '/rubriques/', label: 'Explorer', icon: 'sections' },
-  { url: '/comparer/', label: 'Comparer', icon: 'columns' },
-  { url: '/sondages/', label: 'Sondages', icon: 'bars' },
-  { url: '/suivi/', label: 'Mon suivi', icon: 'bookmark' },
 ];

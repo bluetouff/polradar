@@ -67,6 +67,7 @@ test('la fiche relie les d√©clarations gouvernementales et le mandat municipal √
 }) => {
   await page.setViewportSize({ width: 320, height: 640 });
   await page.goto('/candidats/philippe/');
+  await page.locator('.profile-sections summary').press('Enter');
   const navigation = page.getByRole('navigation', { name: 'Dans ce dossier' });
   await expect(
     navigation.getByRole('link', { name: 'Mandat municipal' }),
@@ -86,6 +87,7 @@ test('la fiche relie les d√©clarations gouvernementales et le mandat municipal √
     page.locator('main a[href*="hatvp.fr"]').first(),
   ).toHaveAttribute('href', /^https:\/\//);
   await page.goto('/candidats/bouamrane/');
+  await page.locator('.profile-sections summary').press('Enter');
   await page.getByRole('link', { name: 'Mandat municipal' }).press('Enter');
   const municipal = page.locator('#municipales-bouamrane');
   await expect(municipal).toContainText('Maire de Saint-Ouen-sur-Seine');

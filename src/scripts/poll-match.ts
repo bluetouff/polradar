@@ -53,6 +53,7 @@ function start(root: HTMLElement) {
       );
       box.querySelector('[data-title]')!.textContent = choice.title;
       box.querySelector('[data-count]')!.textContent = choice.countLabel;
+      box.querySelector('[data-fieldwork]')!.textContent = group.title;
       box.querySelector('[data-base]')!.textContent = choice.base;
       const link = box.querySelector('a')!;
       link.href = choice.source;

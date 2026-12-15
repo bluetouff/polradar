@@ -174,8 +174,7 @@
 }
 
 @media screen and (max-width: 760px) {
-  .site-navigation .support-link,
-  body[data-front] .site-directory .directory-index {
+  .site-navigation .support-link {
     display: none;
   }
   .site-directory nav {

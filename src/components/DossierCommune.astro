@@ -195,6 +195,9 @@ const sampleUrl = sruImageUrl(sample.svg);
               </summary>
             )}
             <ChartPanel>
+              <span class="chart-preview-label">
+                {t('Aperçu du fichier', 'File preview')}
+              </span>
               <img
                 data-chart
                 width="600"
@@ -203,6 +206,14 @@ const sampleUrl = sruImageUrl(sample.svg);
                 src={sampleUrl}
               />
               <ExportCaption>
+                <button
+                  hidden
+                  type="button"
+                  class="button small"
+                  data-expand-chart
+                >
+                  {t('Agrandir le graphique', 'Enlarge chart')}
+                </button>
                 <a
                   href={sampleUrl}
                   data-download
@@ -235,6 +246,21 @@ const sampleUrl = sruImageUrl(sample.svg);
                 {t('Copier le code', 'Copy code')}
               </button>
             </details>
+            <dialog
+              data-chart-dialog
+              aria-label={t('Aperçu du graphique', 'Chart preview')}
+            >
+              <form method="dialog">
+                <button class="button" type="submit">
+                  {t('Fermer', 'Close')}
+                </button>
+              </form>
+              <div
+                tabindex="0"
+                role="region"
+                aria-label={t('Graphique agrandi', 'Enlarged chart')}
+              ></div>
+            </dialog>
           </ExportPanel>
         )}
       </div>

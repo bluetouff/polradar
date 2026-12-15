@@ -6,8 +6,16 @@ import palace from '../assets/edition/palais-elysee.webp';
 
 interface Props {
   language?: 'fr' | 'en';
+  opening?: {
+    title: string;
+    description: string;
+    date: string;
+    category: string;
+    href: string;
+    drawing: { src: string; alt: string };
+  };
 }
-const { language = 'fr' } = Astro.props;
+const { language = 'fr', opening } = Astro.props;
 const en = language === 'en';
 const displayDate = new Intl.DateTimeFormat(en ? 'en-GB' : 'fr-FR', {
   day: 'numeric',
@@ -27,10 +35,19 @@ const displayDate = new Intl.DateTimeFormat(en ? 'en-GB' : 'fr-FR', {
         format="webp"
         quality={88}
         loading="eager"
-        fetchpriority="high"
+        fetchpriority={opening ? 'low' : 'high'}
         decoding="async"
       />
     </div>
+    {opening && (
+      <img
+        class="feature-drawing"
+        src={opening.drawing.src}
+        alt={opening.drawing.alt}
+        fetchpriority="high"
+        decoding="async"
+      />
+    )}
   </div>
   <div class="cover-calendar">
     <div class="cover-copy" aria-live="polite" aria-atomic="true">
@@ -77,10 +94,12 @@ const displayDate = new Intl.DateTimeFormat(en ? 'en-GB' : 'fr-FR', {
           </div>
         )}
       </div>
-      <div class="cover-story" hidden>
-        <p class="cover-kicker"></p>
-        <h2></h2>
-        <p class="cover-deck"></p>
+      <div class="cover-story" hidden={!opening}>
+        <p class="cover-kicker">
+          {opening && opening.category + ' · ' + opening.date}
+        </p>
+        <h2>{opening?.title}</h2>
+        <p class="cover-deck">{opening?.description}</p>
       </div>
     </div>
     <div class="cover-actions">
@@ -93,7 +112,7 @@ const displayDate = new Intl.DateTimeFormat(en ? 'en-GB' : 'fr-FR', {
       >
         {en ? 'View calendar' : 'Voir le calendrier'} <Icon name="arrow" />
       </a>
-      <a class="cover-read" hidden>
+      <a class="cover-read" href={opening?.href} hidden={!opening}>
         {en ? 'Read brief' : 'Lire la brève'} <Icon name="arrow" />
       </a>
       <button class="cover-save" type="button" aria-pressed="false" hidden>
@@ -306,6 +325,55 @@ const displayDate = new Intl.DateTimeFormat(en ? 'en-GB' : 'fr-FR', {
     }
     .cover-read {
       padding-inline: 0.75rem;
+    }
+  }
+  .cover-copy:has(.cover-story:not([hidden])) {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+  .cover-copy:has(.cover-story:not([hidden])) .cover-default {
+    order: 2;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem 1rem;
+    align-items: baseline;
+  }
+  .cover-copy:has(.cover-story:not([hidden])) .cover-default .cover-kicker,
+  .cover-copy:has(.cover-story:not([hidden])) .cover-dates > span {
+    display: none;
+  }
+  .cover-copy:has(.cover-story:not([hidden])) h1 {
+    font-size: 1.04rem;
+  }
+  .cover-copy:has(.cover-story:not([hidden])) .cover-dates {
+    margin: 0;
+    font-size: 0.84rem;
+  }
+  .cover-calendar:has(.cover-story:not([hidden])) .cover-read:first-child {
+    order: 1;
+    background: none;
+    color: var(--ink);
+    font-size: 0.84rem;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    padding: 0;
+  }
+  .cover-calendar:has(.cover-story:not([hidden])) .cover-save {
+    order: 2;
+  }
+  .cover-art:has(.feature-drawing) .cover-illustration {
+    visibility: hidden;
+  }
+  @media (max-width: 40rem) {
+    .cover-calendar:has(.cover-story:not([hidden])) .cover-read:first-child {
+      flex-basis: 100%;
+      order: 3;
+      justify-content: start;
+      min-height: 36px;
+    }
+    .cover-deck {
+      font-size: 0.93rem;
     }
   }
 </style>

@@ -66,6 +66,39 @@ export function bindPager(root: HTMLElement, onPage: (page: number) => void) {
         return el;
       });
       const container = nav.querySelector('.pager-links')!;
+      const current = links.find((el) =>
+        el.classList.contains('pager-current'),
+      );
+      if (current) current.dataset.pages = String(r.pages);
+      nav.querySelector('.pager-jump')?.remove();
+      if (r.pages > 5 && nav === navs.at(-1)) {
+        const jump = document.createElement('form');
+        jump.className = 'pager-jump';
+        const number = document.createElement('input');
+        number.type = 'number';
+        number.inputMode = 'numeric';
+        number.min = '1';
+        number.max = String(r.pages);
+        number.placeholder = String(r.page);
+        number.required = true;
+        number.setAttribute(
+          'aria-label',
+          language === 'fr' ? 'Aller à la page' : 'Go to page',
+        );
+        const submit = document.createElement('button');
+        submit.type = 'submit';
+        submit.textContent = '→';
+        submit.setAttribute(
+          'aria-label',
+          language === 'fr' ? 'Afficher cette page' : 'Show this page',
+        );
+        jump.append(number, ' / ' + r.pages + ' ', submit);
+        jump.addEventListener('submit', (event) => {
+          event.preventDefault();
+          if (number.validity.valid) onPage(number.valueAsNumber);
+        });
+        nav.append(jump);
+      }
       if (editorial) {
         const numbers = document.createElement('span');
         numbers.className = 'pager-numbers';
@@ -85,12 +118,12 @@ export function focusResults(root: HTMLElement) {
 export function domPager(
   root: HTMLElement,
   restore: () => void,
-  { size = pageSize, fragment = '' } = {},
+  { size = pageSize, fragment = '', key = 'page' } = {},
 ) {
   const href = (page: number, keepAnchor = false) => {
     const url = new URL(location.href);
-    if (page > 1) url.searchParams.set('page', String(page));
-    else url.searchParams.delete('page');
+    if (page > 1) url.searchParams.set(key, String(page));
+    else url.searchParams.delete(key);
     if (!keepAnchor && !url.hash.includes('=')) url.hash = fragment;
     return url.pathname + url.search + url.hash;
   };
@@ -111,13 +144,13 @@ export function domPager(
         ? Math.floor(pos / size) + 1
         : options.reset
           ? 1
-          : new URLSearchParams(location.search).get('page');
+          : new URLSearchParams(location.search).get(key);
     const range = pageRange(matches.length, wanted, size);
     matches.forEach(
       (row, i) => (row.hidden = i < range.start || i >= range.end),
     );
     if (
-      new URL(location.href).searchParams.get('page') !==
+      new URL(location.href).searchParams.get(key) !==
       (range.page === 1 ? null : String(range.page))
     )
       history.replaceState(null, '', href(range.page, true));

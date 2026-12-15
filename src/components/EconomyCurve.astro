@@ -1,10 +1,16 @@
 ---
-import { economyCurve, labelPeriod, printedNumber } from '../lib/economy.mjs';
+import {
+  observationFlag,
+  economyCurve,
+  labelPeriod,
+  printedNumber,
+} from '../lib/economy.mjs';
 
 interface Props {
   title: string;
   frequency: 'A' | 'Q' | 'M';
   points: [string, string | null, string][];
+  inspectUnit?: string;
   compact?: boolean;
   showScale?: boolean;
   shade?: boolean;
@@ -14,6 +20,7 @@ const {
   title,
   frequency,
   points,
+  inspectUnit,
   compact = false,
   showScale = false,
   shade = false,
@@ -27,6 +34,20 @@ const firstIndex = points.findIndex(([, value]) => value !== null);
 const lastIndex = points.findLastIndex(([, value]) => value !== null);
 const plotted = firstIndex < 0 ? [] : points.slice(firstIndex, lastIndex + 1);
 const chart = economyCurve(plotted, frequency, width, height, compact ? 5 : 10);
+const readings =
+  inspectUnit && chart
+    ? chart.segments.flat().map(({ x, y, period: date, value, flag }) => ({
+        x,
+        y,
+        label: [
+          period(date),
+          printedNumber(value, locale) + ' ' + inspectUnit,
+          flag && observationFlag(flag),
+        ]
+          .filter(Boolean)
+          .join(' · '),
+      }))
+    : [];
 const first = plotted[0];
 const last = chart?.latest;
 const label =
@@ -92,10 +113,76 @@ const label =
         cy={chart.latest.y}
         r={compact ? 4 : 5}
       />
+      {readings.length > 1 && (
+        <circle
+          data-inspector
+          cx={chart.latest.x}
+          cy={chart.latest.y}
+          r="7"
+          stroke="currentColor"
+          fill="none"
+          stroke-width="2"
+        />
+      )}
     </svg>
     <figcaption>
       <span>{period(plotted[0][0])}</span>
       <span>{period(plotted.at(-1)![0])}</span>
     </figcaption>
+    {readings.length > 1 && (
+      <div
+        class="observation-picker"
+        hidden
+        data-observations={JSON.stringify(readings)}
+      >
+        <output>{readings.at(-1)?.label}</output>
+        <input
+          aria-label="Parcourir les observations"
+          type="range"
+          min="0"
+          max={readings.length - 1}
+          value={readings.length - 1}
+        />
+      </div>
+    )}
   </figure>
 )}
+<script>
+  for (const picker of document.querySelectorAll<HTMLElement>(
+    '[data-observations]',
+  )) {
+    const observations = JSON.parse(picker.dataset.observations!) as {
+      x: number;
+      y: number;
+      label: string;
+    }[];
+    const input = picker.querySelector('input')!;
+    const out = picker.querySelector('output')!;
+    const dot = picker.parentElement!.querySelector('[data-inspector]')!;
+    function show() {
+      const point = observations[input.valueAsNumber];
+      input.setAttribute('aria-valuetext', point.label);
+      out.value = point.label;
+      dot.setAttribute('cx', String(point.x));
+      dot.setAttribute('cy', String(point.y));
+    }
+    input.addEventListener('input', show);
+    show();
+    picker.hidden = false;
+  }
+</script>
+<style>
+  .observation-picker {
+    grid-column: 2;
+    font: 540 0.88rem/1.45 var(--sans);
+    font-variant-numeric: tabular-nums;
+    margin-top: 0.7rem;
+  }
+  .observation-picker input {
+    display: block;
+    width: 100%;
+    margin: 0;
+    min-height: 2.75rem;
+    accent-color: currentColor;
+  }
+</style>

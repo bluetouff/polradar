@@ -59,7 +59,7 @@ test('les accès mobiles restent disponibles après défilement', async ({
   await page.goto('/');
   const nav = page.getByRole('navigation', { name: 'Navigation principale' });
   await expect(nav.getByRole('link')).toHaveText([
-    'Explorer',
+    'Recherche',
     'Comparer',
     'Sondages',
     'Mon suivi',
@@ -69,15 +69,19 @@ test('les accès mobiles restent disponibles après défilement', async ({
   expect(dock).not.toBeNull();
   expect(dock!.height).toBeGreaterThanOrEqual(44);
   expect(dock!.y + dock!.height).toBeCloseTo(800, 0);
-  await nav.getByRole('link', { name: 'Explorer' }).press('Enter');
-  await expect(page).toHaveURL(/\/rubriques\/$/);
-  const radar = nav.getByRole('link', { name: 'Le Radar' });
+  await nav.getByRole('link', { name: 'Recherche' }).press('Enter');
+  await expect(page).toHaveURL('/recherche/');
+  const directory = page.locator('.site-directory');
+  await directory.locator('summary').press('Enter');
+  const radar = directory.getByRole('link', { name: 'Le Radar' });
   await expect(radar).toHaveCount(1);
   await radar.focus();
   await page.keyboard.press('Enter');
   await expect(page).toHaveURL(/\/radar\/$/);
+  await directory.locator('summary').press('Enter');
   await expect(radar).toHaveCount(1);
   await expect(radar).toHaveAttribute('aria-current', 'page');
+  await page.keyboard.press('Escape');
   await page.locator('.masthead .wordmark').press('Enter');
   await expect(page.locator('main h1')).toContainText('Présidentielle');
 
@@ -302,7 +306,7 @@ test('Explorer complète les liens principaux et donne accès à l’annuaire', 
     expect(catalogue).toContain(path);
 });
 
-test('l’illustration de l’Élysée et les brèves précèdent les six accès sur mobile et desktop', async ({
+test('le dessin de la première brève et le fil précèdent les six accès sur mobile et desktop', async ({
   browser,
   baseURL,
 }) => {
@@ -313,9 +317,7 @@ test('l’illustration de l’Élysée et les brèves précèdent les six accès
   try {
     const page = await context.newPage();
     await page.goto('/');
-    const illustration = page.locator(
-      '.election-cover .cover-illustration img',
-    );
+    const illustration = page.locator('.election-cover img.feature-drawing');
     const news = page.getByRole('region', { name: 'Brèves de campagne' });
     const radar = page.getByRole('region', { name: 'Le Radar', exact: true });
     const radarLink = radar.getByRole('link');
@@ -333,7 +335,11 @@ test('l’illustration de l’Élysée et les brèves précèdent les six accès
         .poll(() =>
           illustration.evaluate((image: HTMLImageElement) => image.currentSrc),
         )
-        .toContain('palais-elysee');
+        .toBe(
+          await news
+            .locator('.home-brief-lead img')
+            .evaluate((image: HTMLImageElement) => image.src),
+        );
       await expect
         .poll(() =>
           illustration.evaluate(
@@ -341,7 +347,9 @@ test('l’illustration de l’Élysée et les brèves précèdent les six accès
           ),
         )
         .toBeGreaterThan(0);
-      const art = (await illustration.boundingBox())!;
+      const art = (await page
+        .locator('.election-cover .cover-art')
+        .boundingBox())!;
       const articles = (await news.boundingBox())!;
       const tools = (await choices.boundingBox())!;
       if (width > 760) {

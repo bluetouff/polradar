@@ -20,6 +20,9 @@ import Icon from '../components/Icon.astro';
           Retour à l’accueil
         </a>
       </div>
+      <a href="#english-missing" lang="en" class="missing-language">
+        In English ↓
+      </a>
       <nav class="missing-direct" aria-label="Rubriques de Polradar">
         <a href="/radar/">
           Le Radar <Icon name="arrow" />
@@ -58,6 +61,13 @@ import Icon from '../components/Icon.astro';
   </section>
 </Base>
 <style>
+  .missing-language {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--target-size);
+    font-size: 0.91rem;
+    text-underline-offset: 0.2em;
+  }
   .missing-page {
     max-width: 64rem;
     margin: clamp(1rem, 5vw, 4rem) auto;

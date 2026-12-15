@@ -870,3 +870,43 @@ select {
 .footer-mini small {
   color: var(--carbon-muted, #bfd1d8);
 }
+@media (max-width: 44rem) {
+  .publication-footer .footer-columns {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .footer-columns h2:has(button) {
+    margin: 0;
+    border-top: 1px solid var(--line);
+    padding: 0.35rem 0;
+    align-items: center;
+  }
+  .footer-columns h2 button {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    text-align: left;
+    justify-content: space-between;
+    gap: 0.65rem;
+    min-height: 44px;
+    cursor: pointer;
+    background: none;
+    color: inherit;
+    font: inherit;
+    border: 0;
+    padding: 0;
+  }
+  .footer-columns h2 button::after {
+    content: '+';
+    font: 500 1.15rem var(--sans);
+  }
+  .footer-columns h2 button[aria-expanded='true']::after {
+    content: '−';
+  }
+  .footer-links[hidden] {
+    display: none;
+  }
+  .footer-links:not([hidden]) {
+    padding-bottom: 1rem;
+  }
+}

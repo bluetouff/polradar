@@ -469,7 +469,7 @@ test('les décryptages partagent une illustration et publient deux cartes lisibl
       ).toBeLessThanOrEqual(width);
     }
     await page.emulateMedia({ colorScheme: 'dark' });
-    await expect(img).toHaveCSS('filter', 'none');
-    await expect(img).toHaveCSS('background-color', 'rgb(255, 241, 215)');
+    await expect(img).toHaveCSS('filter', 'brightness(0) invert(1)');
+    await expect(img).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
   }
 });

@@ -80,9 +80,12 @@ test('les nouveaux décryptages relient le graphique aux données et aux textes'
   await page.setViewportSize({ width: 320, height: 800 });
   await page.goto('/dossiers/');
   const dossiers = page.locator('.digest-grid');
+  const filter = page.locator('[data-reading-index="lectures"] input');
+  await filter.fill('sondages');
   await expect(
     dossiers.locator('a[href="/dossiers/archives-sondages-2023-2024/"]'),
   ).toBeVisible();
+  await filter.fill('électricité');
   await dossiers.locator('a[href="/dossiers/electricite-tva-accise/"]').click();
   const electricity = electricityComparison(6, 2200)!;
   const expected = [

@@ -41,7 +41,7 @@ const survey = row.preview?.priorities;
       : 'Archive Radar dont la révision et les données ont été vérifiées en ligne.'
   }
 >
-  <header class="radar-intro">
+  <header class="radar-intro archive-lead">
     <h1>{title}</h1>
     <p>
       {en ? 'Radar archive · method' : 'Archive du Radar · méthode'}{' '}
@@ -105,153 +105,171 @@ const survey = row.preview?.priorities;
       </span>
     </p>
   )}
-  {row.context && (
-    <div class="radar-result">
-      <section>
+  <div class="archive-columns">
+    {survey && (
+      <section class="archive-priorities">
         <h2>
           {en
-            ? 'Candidacies in this edition'
-            : 'Candidatures dans cette édition'}
+            ? 'Voter priorities in this edition'
+            : 'Priorités déclarées dans cette édition'}
         </h2>
-        <ul class="radar-document-list">
-          {row.context.candidacies.map(({ status, count }) => (
-            <li>
-              <span lang={copy(status).language}>{copy(status).text}</span> ·{' '}
-              {n.format(count)}
-            </li>
-          ))}
-        </ul>
-        <h2>
+        <p>
+          {survey.institute} {en ? 'for' : 'pour'}{' '}
+          {pollCommissioner(survey.commissioner, language)} ·{' '}
+          <span lang={copy(survey.base).language}>
+            {copy(survey.base).text}
+          </span>
+        </p>
+        <p>
+          <span lang={copy(survey.question).language}>
+            {copy(survey.question).text}
+          </span>{' '}
+          ·{' '}
           {en
-            ? 'Events scheduled at the time'
-            : 'Événements à venir dans cette édition'}
-        </h2>
-        {row.context.announced.length ? (
-          <ul class="radar-document-list">
-            {row.context.announced.map(({ date, source, title }) => (
+            ? `Up to ${n.format(survey.optionsAllowed)} choices.`
+            : `${n.format(survey.optionsAllowed)} choix permis.`}
+        </p>
+        <table>
+          <caption>
+            {en
+              ? 'Survey responses in the archived JSON'
+              : 'Réponses de l’enquête conservées dans le JSON figé'}
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">{en ? 'Response' : 'Réponse'}</th>
+              <th scope="col">{en ? 'Share' : 'Part'}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {survey.options.map(({ label, percentage }) => (
+              <tr>
+                <th scope="row" lang={copy(label).language}>
+                  {copy(label).text}
+                </th>
+                <td>
+                  {percentage !== null && (
+                    <meter
+                      aria-hidden="true"
+                      min="0"
+                      max="100"
+                      value={percentage}
+                    />
+                  )}
+                  <strong>
+                    {percentage === null
+                      ? en
+                        ? 'Unpublished'
+                        : 'Non publiée'
+                      : n.format(percentage) + (en ? '%' : ' %')}
+                  </strong>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <p>
+          <a href={survey.source} rel="noreferrer">
+            {en ? 'Pollster’s report' : 'Rapport de l’institut'}
+          </a>{' '}
+          ·{' '}
+          <a href={survey.notice} rel="noreferrer">
+            {en
+              ? 'French Polling Commission disclosure'
+              : 'Notice de la Commission des sondages'}
+          </a>
+        </p>
+      </section>
+    )}
+    {row.context && (
+      <div class="archive-records">
+        <section>
+          <h2>
+            {en
+              ? 'Events scheduled at the time'
+              : 'Événements à venir dans cette édition'}
+          </h2>
+          {row.context.announced.length ? (
+            <ul class="radar-document-list">
+              {row.context.announced.map(({ date, source, title }) => (
+                <li>
+                  <strong>
+                    {formatDay(date)} ·{' '}
+                    <span lang={copy(title).language}>{copy(title).text}</span>
+                  </strong>
+                  <a href={source} rel="noreferrer">
+                    {en ? 'Original announcement' : 'Annonce d’origine'}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p>
+              {en
+                ? 'This edition lists no upcoming events.'
+                : 'Aucune annonce à venir dans le registre de cette édition.'}
+            </p>
+          )}
+          <h2>
+            {en
+              ? 'Candidacies in this edition'
+              : 'Candidatures dans cette édition'}
+          </h2>
+          <ul class="radar-document-list archive-counts">
+            {row.context.candidacies.map(({ status, count }) => (
               <li>
-                <strong>
-                  {formatDay(date)} ·{' '}
-                  <span lang={copy(title).language}>{copy(title).text}</span>
-                </strong>
-                <a href={source} rel="noreferrer">
-                  {en ? 'Original announcement' : 'Annonce d’origine'}
-                </a>
+                <span lang={copy(status).language}>{copy(status).text}</span>
+                <strong>{n.format(count)}</strong>
               </li>
             ))}
           </ul>
-        ) : (
-          <p>
-            {en
-              ? 'This edition lists no upcoming events.'
-              : 'Aucune annonce à venir dans le registre de cette édition.'}
-          </p>
-        )}
-      </section>
-      <section>
-        <h2>{en ? 'Economic indicators' : 'Indicateurs économiques'}</h2>
-        {row.context.economy.length ? (
-          <ul class="radar-document-list">
-            {row.context.economy.map(
-              ({ title, period, value, unit, flag, source, updatedAt }) => (
-                <li>
-                  <strong>
-                    <span lang={copy(title).language}>{copy(title).text}</span>{' '}
-                    · {en ? value : value.replace('.', ',')}{' '}
-                    {en
-                      ? {
-                          '%': '%',
-                          '% du PIB': '% of GDP',
-                          'M€': 'million euros',
-                        }[unit]
-                      : unit}
-                  </strong>
-                  <span>
-                    {labelPeriod(period, locale)} ·{' '}
-                    {en ? 'revised' : 'révision du'}{' '}
-                    {formatTimestamp(updatedAt, language)}
-                  </span>
-                  {flag && <span>{observation(flag)}</span>}
-                  <a href={source} rel="noreferrer">
-                    {en ? 'Current Eurostat series' : 'Série Eurostat actuelle'}
-                  </a>
-                </li>
-              ),
-            )}
-          </ul>
-        ) : (
-          <p>
-            {en
-              ? 'No economic observations were available at the cutoff.'
-              : 'Aucun relevé économique disponible à la date d’arrêt.'}
-          </p>
-        )}
-      </section>
-    </div>
-  )}
-  {survey && (
-    <section>
-      <h2>
-        {en
-          ? 'Voter priorities in this edition'
-          : 'Priorités déclarées dans cette édition'}
-      </h2>
-      <p>
-        {survey.institute} {en ? 'for' : 'pour'}{' '}
-        {pollCommissioner(survey.commissioner, language)} ·{' '}
-        <span lang={copy(survey.base).language}>{copy(survey.base).text}</span>
-      </p>
-      <p>
-        <span lang={copy(survey.question).language}>
-          {copy(survey.question).text}
-        </span>{' '}
-        ·{' '}
-        {en
-          ? `Up to ${n.format(survey.optionsAllowed)} choices.`
-          : `${n.format(survey.optionsAllowed)} choix permis.`}
-      </p>
-      <table>
-        <caption>
-          {en
-            ? 'Survey responses in the archived JSON'
-            : 'Réponses de l’enquête conservées dans le JSON figé'}
-        </caption>
-        <thead>
-          <tr>
-            <th scope="col">{en ? 'Response' : 'Réponse'}</th>
-            <th scope="col">{en ? 'Share' : 'Part'}</th>
-          </tr>
-        </thead>
-        <tbody>
-          {survey.options.map(({ label, percentage }) => (
-            <tr>
-              <th scope="row" lang={copy(label).language}>
-                {copy(label).text}
-              </th>
-              <td>
-                {percentage === null
-                  ? en
-                    ? 'Unpublished'
-                    : 'Non publiée'
-                  : n.format(percentage) + (en ? '%' : ' %')}
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-      <p>
-        <a href={survey.source} rel="noreferrer">
-          {en ? 'Pollster’s report' : 'Rapport de l’institut'}
-        </a>{' '}
-        ·{' '}
-        <a href={survey.notice} rel="noreferrer">
-          {en
-            ? 'French Polling Commission disclosure'
-            : 'Notice de la Commission des sondages'}
-        </a>
-      </p>
-    </section>
-  )}
+        </section>
+        <section>
+          <h2>{en ? 'Economic indicators' : 'Indicateurs économiques'}</h2>
+          {row.context.economy.length ? (
+            <ul class="radar-document-list">
+              {row.context.economy.map(
+                ({ title, period, value, unit, flag, source, updatedAt }) => (
+                  <li>
+                    <strong>
+                      <span lang={copy(title).language}>
+                        {copy(title).text}
+                      </span>{' '}
+                      · {en ? value : value.replace('.', ',')}{' '}
+                      {en
+                        ? {
+                            '%': '%',
+                            '% du PIB': '% of GDP',
+                            'M€': 'million euros',
+                          }[unit]
+                        : unit}
+                    </strong>
+                    <span>
+                      {labelPeriod(period, locale)} ·{' '}
+                      {en ? 'revised' : 'révision du'}{' '}
+                      {formatTimestamp(updatedAt, language)}
+                    </span>
+                    {flag && <span>{observation(flag)}</span>}
+                    <a href={source} rel="noreferrer">
+                      {en
+                        ? 'Current Eurostat series'
+                        : 'Série Eurostat actuelle'}
+                    </a>
+                  </li>
+                ),
+              )}
+            </ul>
+          ) : (
+            <p>
+              {en
+                ? 'No economic observations were available at the cutoff.'
+                : 'Aucun relevé économique disponible à la date d’arrêt.'}
+            </p>
+          )}
+        </section>
+      </div>
+    )}
+  </div>
   {row.data && (
     <p>
       {en
@@ -281,3 +299,146 @@ const survey = row.preview?.priorities;
     )}
   </details>
 </Base>
+<style>
+  .radar-intro.archive-lead {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.45rem;
+    border: 0;
+    padding: 0;
+    margin: 0;
+  }
+  .archive-lead p,
+  .archive-priorities p,
+  .archive-priorities caption {
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+  .archive-lead dl {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.6rem;
+    padding: 1rem 0;
+    margin: 0.6rem 0 0;
+    border-block: 1px solid var(--ink);
+  }
+  .archive-lead dl div {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: end;
+    align-self: start;
+    gap: 0.22rem;
+  }
+  .archive-lead dt {
+    font-size: clamp(0.76rem, 1.3vw, 0.91rem);
+    line-height: 1.35;
+    color: var(--muted);
+    hyphens: auto;
+  }
+  .archive-lead dd {
+    margin: 0;
+    font: 560 clamp(1.25rem, 3vw, 1.7rem)/1.1 var(--serif);
+    font-variant-numeric: tabular-nums;
+  }
+  .archive-columns {
+    display: grid;
+    gap: clamp(1.35rem, 4vw, 3rem);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 25rem), 1fr));
+    align-items: start;
+    padding: 1.2rem 0;
+    border-block: 1px solid var(--line);
+    margin-block: 1rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .archive-columns h2 {
+    margin: 0 0 0.6rem;
+    font: 560 1.36rem/1.16 var(--serif);
+    text-wrap: balance;
+  }
+  .archive-records {
+    display: grid;
+    gap: 1.1rem;
+  }
+  .archive-records section + section {
+    padding-top: 1rem;
+    border-top: 1px solid var(--line);
+  }
+  .archive-counts li {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+  }
+  .archive-records a {
+    font-size: 0.875rem;
+  }
+  .archive-priorities table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    margin: 1rem 0;
+  }
+  .archive-priorities :is(th, td) {
+    text-align: left;
+    padding: 0.63rem 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 0.94rem;
+    line-height: 1.35;
+  }
+  .archive-priorities th {
+    font-weight: 510;
+    padding-right: 0.8rem;
+  }
+  .archive-priorities :is(caption, thead th) {
+    font-size: 0.8rem;
+    color: var(--muted);
+    text-align: left;
+  }
+  .archive-priorities thead th:last-child {
+    text-align: right;
+    padding: 0;
+  }
+  .archive-priorities td {
+    text-align: right;
+  }
+  .archive-priorities td strong {
+    display: inline-block;
+    min-inline-size: 4rem;
+    white-space: nowrap;
+  }
+  .archive-priorities meter {
+    display: inline-block;
+    vertical-align: middle;
+    width: calc(100% - 4.3rem);
+    height: 0.43rem;
+    border: 0;
+    background: var(--line);
+    appearance: none;
+  }
+  meter::-webkit-meter-bar {
+    border: 0;
+    background: var(--line);
+    border-radius: 0;
+    height: 100%;
+  }
+  meter::-webkit-meter-optimum-value {
+    background: var(--ink);
+  }
+  meter::-moz-meter-bar {
+    background: var(--ink);
+  }
+  @media (max-width: 33rem) {
+    .archive-priorities thead th:last-child {
+      width: 7.6rem;
+    }
+    .archive-priorities td strong {
+      min-inline-size: 3.2rem;
+      white-space: normal;
+    }
+    .archive-priorities meter {
+      width: calc(100% - 3.5rem);
+    }
+    .archive-priorities meter + strong {
+      white-space: nowrap;
+    }
+  }
+</style>

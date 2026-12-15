@@ -1,4 +1,5 @@
 ---
+import ReadingIndex from '../../components/ReadingIndex.astro';
 import PagedResults from '../../components/PagedResults.astro';
 import Base from '../../layouts/Base.astro';
 import MeasureCard from '../../components/MeasureCard.astro';
@@ -208,39 +209,47 @@ const lead = durif
       </dl>
     </header>
   </div>
-  <nav class="profile-jumps profile-primary-jumps" aria-label="Dans ce dossier">
-    <a href="#mesures-du-candidat" class="profile-primary-jump">
-      <span>Programme et propositions</span>
-      <Icon name="arrow" />
-    </a>
-    {consultationData.items.some((item) => item.candidate === candidate.id) && (
-      <a
-        href={'/consultations/#candidat=' + candidate.id}
-        aria-label="Questionnaires des organisations et réponses"
-      >
-        Questionnaires
+  <details open data-narrow class="profile-sections">
+    <summary>Dans cette fiche</summary>
+    <nav
+      class="profile-jumps profile-primary-jumps"
+      aria-label="Dans ce dossier"
+    >
+      <a href="#mesures-du-candidat" class="profile-primary-jump">
+        <span>Programme et propositions</span>
+        <Icon name="arrow" />
       </a>
-    )}
-    {votesLink && <a href={voteCasePath(votesLink.id)}>Votes passés</a>}
-    {evolutionLink && (
-      <a href={`/evolution/#dossier=${evolutionLink.id}`}>Évolutions</a>
-    )}
-    {biography && <a href="#parcours">Parcours</a>}
-    {patrimoineProfile && (
-      <a href={patrimoineUrl(patrimoineProfile.id)}>Patrimoine déclaré</a>
-    )}
-    {municipalPatrimoine && (
-      <a href={municipalPatrimoineUrl(candidate.id)}>Mandat municipal</a>
-    )}
-    {programmeReviews.length > 0 && (
-      <a href="#programme-lecture">Relecture du programme</a>
-    )}
-    <a href={'/documents/candidats/' + candidate.id + '/'}>Documents cités</a>
-    {financingLink && (
-      <a href={`/financements/#carte=${financingLink.id}`}>Financements</a>
-    )}
-    {archives.length > 0 && <a href="#archives-2022">Archives 2022</a>}
-  </nav>
+      {consultationData.items.some(
+        (item) => item.candidate === candidate.id,
+      ) && (
+        <a
+          href={'/consultations/#candidat=' + candidate.id}
+          aria-label="Questionnaires des organisations et réponses"
+        >
+          Questionnaires
+        </a>
+      )}
+      {votesLink && <a href={voteCasePath(votesLink.id)}>Votes passés</a>}
+      {evolutionLink && (
+        <a href={`/evolution/#dossier=${evolutionLink.id}`}>Évolutions</a>
+      )}
+      {biography && <a href="#parcours">Parcours</a>}
+      {patrimoineProfile && (
+        <a href={patrimoineUrl(patrimoineProfile.id)}>Patrimoine déclaré</a>
+      )}
+      {municipalPatrimoine && (
+        <a href={municipalPatrimoineUrl(candidate.id)}>Mandat municipal</a>
+      )}
+      {programmeReviews.length > 0 && (
+        <a href="#programme-lecture">Relecture du programme</a>
+      )}
+      <a href={'/documents/candidats/' + candidate.id + '/'}>Documents cités</a>
+      {financingLink && (
+        <a href={`/financements/#carte=${financingLink.id}`}>Financements</a>
+      )}
+      {archives.length > 0 && <a href="#archives-2022">Archives 2022</a>}
+    </nav>
+  </details>
   {internationalQuestions.length > 0 && (
     <details class="profile-topic-index">
       <summary>
@@ -359,51 +368,62 @@ const lead = durif
       {programmeReviews.length > 0 && (
         <section class="programme-reading" aria-labelledby="programme-lecture">
           <h2 id="programme-lecture">Relecture du programme</h2>
-          {programmeReviews.map((review) => (
-            <details>
-              <summary>
-                <strong>{review.perimeter}</strong>
-                <span>
-                  {review.total} sections identifiées · {review.reviewed} relues
-                  · {review.remaining} à examiner
-                </span>
-              </summary>
-              <p>
-                Relecture du{' '}
-                <time datetime={review.checked}>
-                  {formatDate(review.checked)}
-                </time>
-                .
-              </p>
-              <ol>
-                {review.units.map((unit) => (
-                  <li>
-                    <a href={unit.sourceUrl} rel="noreferrer">
-                      {unit.title} ↗
-                    </a>
-                    {unit.review === 'sans-engagement-precis' && (
-                      <small>Sans engagement précis</small>
-                    )}
-                    {unit.review === 'a-examiner' && <small>À examiner</small>}
-                    {unit.review === 'a-completer' && (
-                      <small>Relecture à compléter</small>
-                    )}
-                    {unit.measureIds.length > 0 && (
-                      <ul>
-                        {unit.measureIds.map((id) => (
-                          <li>
-                            <a href={`/mesures/${id}/`}>
-                              {measureById(id).title}
-                            </a>
-                          </li>
-                        ))}
-                      </ul>
-                    )}
-                  </li>
-                ))}
-              </ol>
-            </details>
-          ))}
+          <ReadingIndex
+            id="relectures"
+            label="Pages de la relecture"
+            search="Chercher un document ou un chapitre"
+            total={programmeReviews.length}
+          >
+            <div class="reading-chapters">
+              {programmeReviews.map((review) => (
+                <details>
+                  <summary>
+                    <strong>{review.perimeter}</strong>
+                    <span>
+                      {review.total} sections identifiées · {review.reviewed}{' '}
+                      relues · {review.remaining} à examiner
+                    </span>
+                  </summary>
+                  <p>
+                    Relecture du{' '}
+                    <time datetime={review.checked}>
+                      {formatDate(review.checked)}
+                    </time>
+                    .
+                  </p>
+                  <ol>
+                    {review.units.map((unit) => (
+                      <li>
+                        <a href={unit.sourceUrl} rel="noreferrer">
+                          {unit.title} ↗
+                        </a>
+                        {unit.review === 'sans-engagement-precis' && (
+                          <small>Sans engagement précis</small>
+                        )}
+                        {unit.review === 'a-examiner' && (
+                          <small>À examiner</small>
+                        )}
+                        {unit.review === 'a-completer' && (
+                          <small>Relecture à compléter</small>
+                        )}
+                        {unit.measureIds.length > 0 && (
+                          <ul>
+                            {unit.measureIds.map((id) => (
+                              <li>
+                                <a href={`/mesures/${id}/`}>
+                                  {measureById(id).title}
+                                </a>
+                              </li>
+                            ))}
+                          </ul>
+                        )}
+                      </li>
+                    ))}
+                  </ol>
+                </details>
+              ))}
+            </div>
+          </ReadingIndex>
         </section>
       )}
       {briefs.length > 0 && (

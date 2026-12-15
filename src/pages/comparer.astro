@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import CandidatePortrait from '../components/CandidatePortrait.astro';
 import ComparePicker from '../components/ComparePicker.astro';
 import Icon from '../components/Icon.astro';
 import { candidates, themes } from '../lib/data';
@@ -26,24 +27,13 @@ const readingsByTheme = new Map(
 >
   <header class="compare-hero editorial-heading editorial-corner">
     <div>
-      <h1>Comparer les programmes des candidats</h1>
+      <h1>
+        Comparer les programmes<span> des candidats</span>
+      </h1>
       <p>
-        Choisissez un sujet et deux à six candidats à la présidentielle 2027.
-        Comparez leurs propositions et retrouvez les textes cités.
+        Présidentielle 2027 · Choisissez un sujet, puis deux à six candidats.
       </p>
     </div>
-    <nav aria-label="Autres modes de comparaison">
-      <a href="/divergences/" class="compare-hero-link">
-        <Icon name="exchange" />
-        Carte des divergences
-        <Icon name="arrow" />
-      </a>
-      <a href={economicScenariosPath} class="compare-hero-link">
-        <Icon name="fiscalite" />
-        Scénarios économiques
-        <Icon name="arrow" />
-      </a>
-    </nav>
   </header>
   <noscript>
     <p class="notice">
@@ -71,6 +61,7 @@ const readingsByTheme = new Map(
   </aside>
   <form
     id="compare-form"
+    tabindex="-1"
     class="compare-builder"
     action="/comparer/"
     data-revision={sourceCommit}
@@ -78,11 +69,30 @@ const readingsByTheme = new Map(
   >
     <section class="compare-subject" aria-labelledby="compare-subject-title">
       <h2 id="compare-subject-title">
-        <span class="compare-panel-icon">
-          <Icon name="layers" />
-        </span>
-        Sujet de la comparaison
+        <span class="step">01</span> Le sujet
       </h2>
+      <div class="topic-index">
+        {themes.map((t) => (
+          <button
+            type="button"
+            data-quick-theme={t.id}
+            aria-pressed={t === themes[0]}
+          >
+            <Icon name={t.id} />
+            {t.label}
+          </button>
+        ))}
+      </div>
+      <select class="quick-subject" aria-label="Sujet de la comparaison">
+        {themes.map((t) => (
+          <option value={t.id}>{t.label}</option>
+        ))}
+        {questionThemes
+          .filter((t) => !themes.some((theme) => theme.id === t.id))
+          .map((t) => (
+            <option value={t.id}>{t.label}</option>
+          ))}
+      </select>
       <div class="compare-question-label">
         <label for="compare-question">Question précise</label>
         <button
@@ -93,11 +103,9 @@ const readingsByTheme = new Map(
           aria-controls="compare-picker"
           disabled
         >
-          <Icon name="search" /> Filtrer les questions
+          <Icon name="search" />
+          <span>Filtrer les questions</span>
         </button>
-        <a id="compare-question-detail" href="/questions/">
-          Parcourir les questions
-        </a>
       </div>
       <select id="compare-question" name="question">
         <option value="">Choisir une question</option>
@@ -121,19 +129,70 @@ const readingsByTheme = new Map(
           ) : null;
         })}
       </select>
-      <p id="compare-question-coverage" class="muted" hidden></p>
+      <div class="question-end">
+        <a id="compare-question-detail" href="/questions/">
+          Parcourir les questions
+        </a>
+        <p id="compare-question-coverage" class="muted" hidden></p>
+      </div>
     </section>
     <div class="compare-people">
       <fieldset class="compare-candidates">
         <legend>
-          <span class="compare-panel-icon">
-            <Icon name="people" />
-          </span>
-          Candidats à comparer
+          <span class="step">02</span> Les candidats
         </legend>
+        <div class="portrait-controls">
+          <span data-range></span>
+          <button
+            type="button"
+            data-scroll="-1"
+            aria-controls="portrait-strip"
+            aria-label="Portraits précédents"
+          >
+            <Icon name="arrow" />
+          </button>
+          <button
+            type="button"
+            data-scroll="1"
+            aria-controls="portrait-strip"
+            aria-label="Portraits suivants"
+          >
+            <Icon name="arrow" />
+          </button>
+        </div>
+        <div
+          id="portrait-strip"
+          role="group"
+          aria-label="Sélection par portrait"
+        >
+          {candidates.map((c) => (
+            <button
+              type="button"
+              data-face={c.id}
+              aria-pressed="false"
+              title={c.name + ' · ' + c.party}
+              aria-label={
+                c.name + (c.withdrawnOn ? ' · candidature retirée' : '')
+              }
+            >
+              <span class="face-photo">
+                <CandidatePortrait candidate={c} gallery />
+              </span>
+              <span class="face-name">{c.name}</span>
+              {c.withdrawnOn && <small>Retirée</small>}
+            </button>
+          ))}
+        </div>
+        <div class="selection-legend">
+          <strong data-selection-count>0 sélectionné</strong>
+          <a href="/credits-photos/">Crédits photos</a>
+        </div>
         <div class="compare-pick">
           {Array.from({ length: maxComparisonCandidates }, (_, index) => (
             <div class="compare-person" hidden={index >= 2}>
+              <span class="chosen-face" aria-hidden="true">
+                {index + 1}
+              </span>
               <div class="compare-person-label">
                 <label for={`compare-candidate-${index}`}>
                   Candidature {index + 1}
@@ -147,13 +206,13 @@ const readingsByTheme = new Map(
                   data-candidate-search
                   disabled
                 >
-                  <Icon name="search" /> Chercher
+                  <Icon name="search" />
                 </button>
               </div>
               <select id={`compare-candidate-${index}`}>
                 <option value="">Choisir un candidat</option>
                 {candidates.map((c) => (
-                  <option value={c.id} data-name={c.name}>
+                  <option value={c.id} data-name={c.name} data-party={c.party}>
                     {c.name}
                     {c.withdrawnOn ? ' · candidature retirée' : ''}
                   </option>
@@ -248,6 +307,9 @@ const readingsByTheme = new Map(
     aria-live="polite"
   ></p>
   <section id="comparaison" aria-labelledby="comparison-theme-title" hidden>
+    <button id="comparison-edit" type="button">
+      ↑ Modifier la sélection
+    </button>
     <div class="comparison-title">
       <div>
         <h2 id="comparison-theme-title" tabindex="-1">
@@ -328,6 +390,18 @@ const readingsByTheme = new Map(
   </section>
 
   <script src="../scripts/compare.ts"></script>
+  <nav class="compare-more" aria-label="Autres modes de comparaison">
+    <a href="/divergences/" class="compare-hero-link">
+      <Icon name="exchange" />
+      Carte des divergences
+      <Icon name="arrow" />
+    </a>
+    <a href={economicScenariosPath} class="compare-hero-link">
+      <Icon name="fiscalite" />
+      Scénarios économiques
+      <Icon name="arrow" />
+    </a>
+  </nav>
   <nav class="comparison-related" aria-labelledby="comparison-related-title">
     <h2 id="comparison-related-title">Comparatifs à explorer</h2>
     <a class="retirement-entry" href="/questions/">
@@ -384,11 +458,12 @@ const readingsByTheme = new Map(
   }
   .compare-builder {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.78fr);
-    border: 1px solid var(--line);
-    border-radius: var(--surface-radius);
-    background: var(--sheet);
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 2fr);
+    gap: clamp(1rem, 2.1vw, 2rem);
     overflow-wrap: anywhere;
+    align-items: start;
+    padding-bottom: 1.15rem;
+    border-bottom: 1px solid var(--ink);
   }
   .compare-builder[hidden] {
     display: none;
@@ -401,15 +476,335 @@ const readingsByTheme = new Map(
   .compare-subject,
   .compare-people {
     min-width: 0;
-    padding: clamp(0.95rem, 2vw, 1.35rem);
   }
   .compare-subject {
-    border-start-start-radius: inherit;
-    border-end-start-radius: inherit;
-    background: var(--light);
+    border-right: 1px solid var(--line);
+    padding-right: clamp(1rem, 2.1vw, 2rem);
   }
   .compare-people {
-    border-inline-start: 1px solid var(--line);
+    position: relative;
+  }
+  .compare-hero p {
+    max-width: none;
+  }
+  .compare-more {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem 1rem;
+    margin: 1rem 0;
+  }
+  .compare-more a {
+    font-size: 0.92rem;
+    border: 0;
+    padding: 0;
+  }
+  .step {
+    color: var(--carmine);
+    font: 650 0.83rem/1 var(--sans);
+    letter-spacing: 0.08em;
+    border-right: 1px solid var(--line);
+    padding-right: 0.65rem;
+  }
+  .topic-index {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 1rem;
+    margin-bottom: 0.6rem;
+  }
+  .topic-index button {
+    display: flex;
+    gap: 0.46rem;
+    align-items: center;
+    text-align: left;
+    min-height: 2.9rem;
+    background: none;
+    color: var(--ink);
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    font: 540 0.92rem/1.26 var(--sans);
+    padding: 0.45rem 0;
+    cursor: pointer;
+  }
+  .topic-index button :global(.icon) {
+    width: 1.28rem;
+    height: 1.28rem;
+    flex: none;
+    color: var(--muted);
+  }
+  .topic-index button:is([aria-pressed='true'], :hover),
+  .topic-index button:is([aria-pressed='true'], :hover) :global(.icon) {
+    color: var(--carmine);
+    border-color: currentColor;
+  }
+  .topic-index button[aria-pressed='true'] {
+    box-shadow: 0 1px currentColor;
+    font-weight: 690;
+  }
+  .quick-subject {
+    display: none;
+  }
+  .compare-question-label button {
+    border: 0;
+    color: var(--accent);
+    padding-inline: 0.25rem;
+  }
+  .question-end,
+  .selection-legend {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.81rem;
+    flex-wrap: wrap;
+    gap: 0.15rem 0.65rem;
+    color: var(--muted);
+  }
+  .selection-legend {
+    margin-block: 0.6rem 0.45rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .selection-legend a {
+    color: var(--muted);
+    text-underline-offset: 0.18em;
+    padding: 0.35rem 0;
+  }
+  .portrait-controls {
+    position: absolute;
+    inset: calc(-0.55rem) 0 auto auto;
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+  .portrait-controls [data-range] {
+    font: 520 0.85rem/1 var(--sans);
+    font-variant-numeric: tabular-nums;
+    color: var(--muted);
+    margin-right: 0.45rem;
+  }
+  .portrait-controls button {
+    display: grid;
+    place-items: center;
+    inline-size: var(--target-size);
+    block-size: var(--target-size);
+    border-radius: 50%;
+    border: 1px solid var(--line);
+    background: var(--sheet);
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .portrait-controls button[aria-disabled='true'] {
+    opacity: 0.42;
+    cursor: default;
+  }
+  .portrait-controls button[aria-disabled='false']:hover {
+    border-color: var(--ink);
+  }
+  [data-scroll='-1'] :global(svg) {
+    transform: rotate(180deg);
+  }
+  #portrait-strip {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: calc((100% - 5 * 0.5rem) / 6);
+    gap: 0.5rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--line) transparent;
+    position: relative;
+  }
+  #portrait-strip button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0 0 0.45rem;
+    color: var(--ink);
+    border: none;
+    cursor: pointer;
+    background: none;
+    scroll-snap-align: start;
+    position: relative;
+    min-width: 0;
+  }
+  #portrait-strip button:focus-visible {
+    outline-offset: -3px;
+  }
+  #portrait-strip .face-photo {
+    display: block;
+    position: relative;
+    aspect-ratio: 4/5;
+    width: 100%;
+    overflow: hidden;
+  }
+  #portrait-strip .face-photo :global(.portrait) {
+    filter: grayscale(1) contrast(1.09);
+  }
+  #portrait-strip .face-photo::after {
+    content: '+';
+    position: absolute;
+    right: 0.4rem;
+    bottom: 0.4rem;
+    width: 1.62rem;
+    height: 1.62rem;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: var(--ink);
+    background: var(--sheet);
+    font: 500 1.18rem/1 var(--sans);
+  }
+  #portrait-strip [aria-pressed='true'] .face-photo::after {
+    content: '✓';
+    color: var(--sheet);
+    background: var(--carmine);
+    font-size: 1rem;
+  }
+  #portrait-strip [aria-pressed='true'] .face-photo::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 3px solid var(--carmine);
+    z-index: 1;
+  }
+  #portrait-strip [aria-pressed='true'] .face-name {
+    color: var(--carmine);
+  }
+  #portrait-strip [aria-disabled='true'] {
+    cursor: default;
+    opacity: 0.62;
+  }
+  #portrait-strip [aria-disabled='true'] .face-photo::after {
+    display: none;
+  }
+  #portrait-strip .face-name {
+    margin-top: 0.55rem;
+    font: 600 clamp(0.93rem, 1.27vw, 1.12rem)/1.08 var(--serif);
+    text-wrap: balance;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+  #portrait-strip small {
+    position: absolute;
+    inset: 0.3rem auto auto 0.3rem;
+    padding: 0.1rem 0.25rem;
+    background: var(--sheet);
+    color: var(--ink);
+    font-size: 0.77rem;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    #portrait-strip {
+      scroll-behavior: smooth;
+    }
+    #portrait-strip .face-photo :global(.portrait) {
+      transition:
+        transform 150ms ease,
+        filter 150ms ease;
+    }
+  }
+  @media (hover: hover) {
+    #portrait-strip
+      button:not([aria-disabled='true']):hover
+      .face-photo
+      :global(.portrait) {
+      transform: scale(1.045);
+      filter: grayscale(0.4);
+    }
+  }
+  .comparison-grid :global(.comparison-card header .face-photo) {
+    float: left;
+    width: 3.75rem;
+    height: 3.75rem;
+    overflow: hidden;
+    border-radius: 50%;
+    margin: 0 0.9rem 0.35rem 0;
+  }
+  .comparison-grid :global(.comparison-card > header:has(.face-photo)) {
+    display: flow-root;
+    background: var(--sheet);
+    border-radius: 0;
+    border-top: 2px solid var(--ink);
+  }
+  @media (max-width: 70rem) {
+    #portrait-strip {
+      grid-auto-columns: calc((100% - 4 * 0.5rem) / 5);
+    }
+    .compare-builder {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.78fr);
+    }
+  }
+  @media (max-width: 58rem) {
+    .compare-builder {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .compare-subject {
+      padding: 0 0 0.4rem;
+      border: 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .topic-index {
+      display: none;
+    }
+    .quick-subject {
+      display: block;
+    }
+    .compare-subject h2,
+    .compare-candidates legend {
+      margin-block-end: 0.65rem;
+    }
+    .compare-hero {
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.6rem;
+    }
+    .compare-hero p {
+      margin-top: 0.22rem;
+      font-size: 0.94rem;
+    }
+    .compare-controls {
+      margin-top: 0.55rem;
+      padding-top: 0.45rem;
+    }
+    .compare-advanced summary {
+      padding-inline: 0;
+      font-size: 0.91rem;
+    }
+  }
+  @media (max-width: 38rem) {
+    #portrait-strip {
+      grid-auto-columns: calc((100% - 2 * 0.5rem) / 3);
+    }
+    .compare-pick {
+      grid-template-columns: 1fr;
+      gap: 0.4rem;
+    }
+    .compare-builder .compare-candidates legend {
+      font-size: 1.16rem;
+      margin-block-end: 1rem;
+    }
+    .compare-person {
+      padding: 0.06rem 0.25rem;
+    }
+    .portrait-controls [data-range] {
+      font-size: 0.77rem;
+      margin-right: 0;
+    }
+    .portrait-controls {
+      gap: 0.15rem;
+    }
+    .compare-subject .compare-question-label {
+      gap: 0 0.2rem;
+    }
+    .compare-controls .compare-advanced {
+      flex-basis: 10rem;
+    }
+    .compare-builder .compare-controls .button {
+      width: auto;
+      padding-inline: 0.85rem;
+    }
+  }
+  @media (max-width: 23rem) {
+    .portrait-controls [data-range] {
+      display: none;
+    }
   }
   .compare-subject h2,
   .compare-candidates legend {
@@ -487,23 +882,64 @@ const readingsByTheme = new Map(
   }
   .compare-person {
     display: grid;
-    gap: 0.4rem;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.32rem;
     min-width: 0;
-    padding: 0.75rem;
-    border: 1px solid var(--carbon-rule, #b6cac9);
-    border-radius: var(--surface-radius);
-    background: var(--light);
+    padding: 0.24rem;
+    border: 1px solid var(--line);
+    border-radius: 0.32rem;
+  }
+  .compare-person[hidden] {
+    display: none;
   }
   .compare-person:focus-within {
-    border-color: var(--carbon-edge, #397a7c);
-    box-shadow: inset 0.16rem 0 var(--carbon-shadow, #397a7c);
+    border-color: var(--ink);
   }
   .compare-person-label {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.45rem;
-    align-items: center;
-    justify-content: space-between;
+    grid-area: 1/3;
+  }
+  .compare-person-label label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .compare-person-label button {
+    border: 0;
+    border-left: 1px solid var(--line);
+    border-radius: 0;
+    padding: 0.42rem;
+    width: var(--target-size);
+    justify-content: center;
+  }
+  .compare-person select {
+    grid-area: 1/2;
+    border: 0;
+    background-color: transparent;
+    padding-inline: 0.18rem 1.15rem;
+    min-height: var(--target-size);
+    text-overflow: ellipsis;
+  }
+  .chosen-face {
+    width: 2.4rem;
+    height: 2.4rem;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    border-radius: 50%;
+    font: 500 1.1rem/1 var(--serif);
+    background: var(--light);
+    color: var(--muted);
+  }
+  .chosen-face :global(.face-photo) {
+    height: 100%;
+    width: 100%;
+    min-height: 0;
+  }
+  .compare-order {
+    grid-column: 1/-1;
   }
   #comparison-share-fallback input {
     inline-size: 100%;
@@ -587,7 +1023,10 @@ const readingsByTheme = new Map(
     border-color: var(--ink);
   }
   .compare-controls .primary:hover {
-    background: var(--carbon-raised, #16333e);
+    background: var(--carbon-bright, #16333e);
+    color: var(--carbon-inverse, #fff);
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
   }
   #comparison-feedback {
     margin: 0.65rem 0 1.15rem;
@@ -596,14 +1035,30 @@ const readingsByTheme = new Map(
   #comparison-feedback:empty {
     display: none;
   }
+  #comparaison,
+  #compare-form {
+    scroll-margin-block-start: 1rem;
+  }
+  #comparison-edit {
+    padding: 0;
+    min-height: var(--target-size);
+    font: 600 0.85rem/1.25 var(--sans);
+    color: var(--accent);
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+  #comparison-edit:hover {
+    text-decoration: underline;
+  }
   .comparison-title {
     align-items: center;
-    margin: 1.1rem 0;
-    padding: clamp(0.95rem, 2.2vw, 1.55rem);
-    border: 1px solid var(--carbon-rule, #b1c7ca);
-    border-inline-start: 3px solid var(--carbon-edge, #427c80);
-    border-radius: 0.3rem 0.7rem 0.7rem 0.3rem;
-    background: var(--light);
+    padding: 0.5rem 0 1rem;
+    margin: 0;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    background: var(--sheet);
+    gap: 0.6rem 1rem;
   }
   .comparison-title h2 {
     font-family: var(--serif);
@@ -774,24 +1229,7 @@ const readingsByTheme = new Map(
     display: block;
     color: var(--muted);
   }
-  @media (max-width: 860px) {
-    .compare-builder {
-      grid-template-columns: minmax(0, 1fr);
-    }
-    .compare-subject {
-      border-start-end-radius: inherit;
-      border-end-start-radius: 0;
-    }
-    .compare-people {
-      border-inline-start: 0;
-      border-block-start: 1px solid var(--line);
-    }
-  }
   @media (max-width: 560px) {
-    .compare-subject h2,
-    .compare-candidates legend {
-      margin-block-end: 0.55rem;
-    }
     .comparison-related {
       grid-template-columns: minmax(0, 1fr);
     }
@@ -800,8 +1238,88 @@ const readingsByTheme = new Map(
       margin-inline-start: 0;
     }
   }
+  @media (max-width: 38rem) {
+    .compare-builder .compare-subject {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 0.35rem;
+      align-items: center;
+    }
+    .compare-subject > :is(h2, .question-end, .quick-subject) {
+      grid-column: 1/-1;
+    }
+    .compare-subject h2 {
+      margin-bottom: 0;
+    }
+    .compare-question-label {
+      grid-area: 3/2;
+    }
+    .compare-question-label :is(label, button span) {
+      position: absolute;
+      clip-path: inset(50%);
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+    }
+    .compare-question-label button {
+      width: var(--target-size);
+      justify-content: center;
+    }
+    .compare-builder #compare-question-detail {
+      min-height: 1.9rem;
+    }
+    .compare-subject select {
+      min-height: 2.75rem;
+    }
+    .compare-hero h1 {
+      font-size: 1.52rem;
+    }
+    .selection-legend {
+      margin-block: 0 0.25rem;
+    }
+  }
+  @media (max-width: 38rem) {
+    .compare-hero h1 span,
+    .compare-hero p {
+      display: none;
+    }
+    .compare-hero {
+      margin-bottom: 0.55rem;
+      padding-bottom: 0.45rem;
+    }
+    .compare-hero h1::before {
+      display: none;
+    }
+    .compare-subject > .question-end:not(:has(p:not([hidden]))) {
+      display: none;
+    }
+    .compare-subject:has(#compare-question option:checked:not([value='']))
+      > .question-end {
+      display: flex;
+    }
+    .compare-controls {
+      align-items: center;
+    }
+    .compare-builder .compare-candidates legend {
+      height: var(--target-size);
+      margin: 0 0 0.3rem;
+    }
+    .portrait-controls {
+      inset-block-start: 0;
+    }
+    .compare-builder {
+      gap: 0.65rem;
+    }
+    #portrait-strip .face-photo {
+      aspect-ratio: 1/1.1;
+    }
+  }
+  #portrait-strip [aria-pressed='true'] .face-photo :global(.portrait) {
+    filter: grayscale(0.4);
+  }
   @media print {
     .compare-builder,
+    #comparison-edit,
     .comparison-jumps,
     #comparison-tabs,
     .comparison-related {

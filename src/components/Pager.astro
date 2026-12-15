@@ -37,6 +37,7 @@ const { range, base, language = 'fr', label } = Astro.props;
       ) : (
         <span
           class={'pager-' + link.kind}
+          data-pages={link.kind === 'current' ? range.pages : undefined}
           aria-current={link.kind === 'current' ? 'page' : undefined}
           aria-label={link.kind === 'current' ? link.label : undefined}
           aria-hidden={link.kind !== 'current' ? 'true' : undefined}

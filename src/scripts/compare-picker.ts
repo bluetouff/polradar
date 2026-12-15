@@ -96,6 +96,22 @@ export function initializeComparePicker(
       const item = el('li');
       const choice = el('button', option.label);
       choice.type = 'button';
+      // A typed name must never cause a request for the matching portrait.
+      if (!searchingQuestions && option.dataset.party) {
+        const words = (option.dataset.name ?? option.label).trim().split(/\s+/);
+        const initials = el(
+          'span',
+          words[0][0] + (words.length > 1 ? words.at(-1)![0] : ''),
+          'picker-initials',
+        );
+        initials.setAttribute('aria-hidden', 'true');
+        choice.setAttribute('aria-label', option.label);
+        const description = el('span', option.label);
+        const party = el('small', option.dataset.party ?? '');
+        description.append(party);
+        choice.classList.add('picker-person');
+        choice.replaceChildren(initials, description);
+      }
       if (option.selected) choice.setAttribute('aria-current', 'true');
       choice.addEventListener('click', () => {
         if (option.disabled) return;

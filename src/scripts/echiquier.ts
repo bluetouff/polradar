@@ -54,6 +54,36 @@ atlas?.addEventListener('click', (event) => {
   url.hash = 'parti-' + id;
   history.replaceState(null, '', url);
   focusParty(id);
+  const plane = link.closest('.party-plane');
+  const label = atlas?.querySelector('[data-party-selection]');
+  if (plane && label) {
+    // Name nearby points only where their clickable areas overlap on this plane.
+    const hit = link.querySelector<SVGCircleElement>('.hit')!;
+    const neighbors = Array.from(
+      plane.querySelectorAll<SVGCircleElement>('a .hit'),
+    )
+      .filter(
+        (point) =>
+          point !== hit &&
+          Math.hypot(
+            point.cx.baseVal.value - hit.cx.baseVal.value,
+            point.cy.baseVal.value - hit.cy.baseVal.value,
+          ) <
+            point.r.baseVal.value + hit.r.baseVal.value,
+      )
+      .map((point) =>
+        point.parentElement?.querySelector('text')?.textContent?.trim(),
+      )
+      .filter(Boolean);
+    if (neighbors.length)
+      label.append(
+        (english
+          ? ' Nearby on this chart · '
+          : ' Points voisins sur ce graphique · ') +
+          neighbors.join(', ') +
+          '.',
+      );
+  }
 });
 atlas?.querySelector('.axis-switch')?.addEventListener('change', (event) => {
   if (!(event.target instanceof HTMLInputElement)) return;

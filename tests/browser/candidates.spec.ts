@@ -161,6 +161,7 @@ test('le filtre de statut et la preuve de candidature préservent les retraits',
       .map(({ id }) => `/candidats/${id}/`),
   );
 
+  await page.locator('.registry-extra summary').press('Enter');
   const status = page.getByLabel('Statut de la candidature');
   await status.selectOption('Candidature retirée');
   await expect(page.locator('.candidate-gallery .person:visible')).toHaveCount(
@@ -336,7 +337,10 @@ test('le menu mobile ouvre les rubriques au clavier et rend le focus à la ferme
   });
   await expect(candidates).toBeFocused();
   await expect(candidates).toHaveAttribute('aria-current', 'page');
-  await expect(tools.getByRole('link', { name: 'Sondages' })).toBeVisible();
+  await expect(tools.getByRole('link', { name: 'Le Radar' })).toBeVisible();
+  await expect(
+    page.locator('.site-navigation').getByRole('link', { name: 'Sondages' }),
+  ).toBeVisible();
   await page.keyboard.press('Escape');
   await expect(tools).toBeHidden();
   await expect(summary).toBeFocused();

@@ -443,3 +443,88 @@
     display: none;
   }
 }
+@media screen {
+  main .watch-health {
+    background: var(--sheet);
+    color: var(--ink);
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    border-radius: 0;
+    padding: 0.65rem 0 1.15rem;
+  }
+  main .watch-health :is(h2, p, strong, span, small) {
+    color: inherit;
+  }
+  main .watch-source-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  main .watch-source-grid .watch-card:not([hidden]) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.28rem 1rem;
+    margin: 0;
+    padding: 0.85rem 0;
+    border: 0;
+    border-top: 1px solid var(--line);
+    border-radius: 0;
+    background: var(--sheet);
+  }
+  main .watch-card-heading {
+    margin: 0;
+  }
+  main
+    .watch-card
+    :is(
+      .watch-document-format,
+      .watch-source-host,
+      .watch-card-time,
+      .watch-card-status,
+      .watch-card-details summary
+    ) {
+    font: 520 0.82rem/1.45 var(--sans);
+    font-variant-numeric: tabular-nums;
+    margin: 0;
+  }
+  main .watch-card-footer {
+    display: grid;
+    gap: 0.32rem;
+    border: 0;
+    padding: 0;
+    margin: 0;
+    min-width: 0;
+  }
+  main .watch-card .watch-card-time {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  main .watch-document-icon {
+    width: 1.75rem;
+    height: 1.75rem;
+  }
+  @media (min-width: 49rem) {
+    main .watch-source-grid .watch-card:not([hidden]) {
+      grid-template-columns: minmax(8rem, 0.49fr) minmax(0, 1.56fr) minmax(
+          15rem,
+          1fr
+        );
+      align-content: start;
+    }
+    main .watch-card-heading {
+      grid-column: 1;
+      grid-row: 1/3;
+      align-self: start;
+      flex-wrap: wrap;
+    }
+    main .watch-card h3 {
+      grid-area: 1/2;
+      align-self: end;
+    }
+    main .watch-card .watch-source-host {
+      grid-area: 2/2;
+    }
+    main .watch-card-footer {
+      grid-area: 1/3/3/4;
+    }
+  }
+}

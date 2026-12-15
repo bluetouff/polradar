@@ -96,6 +96,11 @@ function render(reset = true, target?: HTMLElement) {
   }
   paginate(matches, { reset, target });
 }
+function chooseCity(id: string) {
+  city.value = id;
+  render();
+  if (!wide.matches) document.getElementById('agenda-events')!.focus();
+}
 for (const marker of document.querySelectorAll<SVGAElement>(
   '[data-map-cities]',
 )) {
@@ -105,8 +110,7 @@ for (const marker of document.querySelectorAll<SVGAElement>(
       .split(' ')
       .filter((id) => matches.some((n) => n.dataset.city === id));
     if (ids.length === 1) {
-      city.value = ids[0];
-      render();
+      chooseCity(ids[0]);
       return;
     }
     choices.replaceChildren();
@@ -117,8 +121,7 @@ for (const marker of document.querySelectorAll<SVGAElement>(
       button.textContent =
         [...city.options].find((o) => o.value === id)?.textContent || id;
       button.addEventListener('click', () => {
-        city.value = id;
-        render();
+        chooseCity(id);
       });
       choices.append(button);
     }

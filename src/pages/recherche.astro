@@ -278,18 +278,27 @@ const recent = current
     <input type="text" readonly />
   </label>
   <p id="search-action-status" class="results-meta" role="status"></p>
-  <nav
-    id="search-types"
-    class="search-links search-types"
-    aria-label="Types de résultats"
-    hidden
-  ></nav>
   <PagedResults
     base="/recherche/"
     total={current.length}
     page={page}
     hidden={page === 1}
   >
+    <div class="search-context" hidden>
+      <strong id="search-context-label"></strong>
+      <details>
+        <summary>Filtrer par type</summary>
+        <nav
+          id="search-types"
+          class="search-links search-types"
+          aria-label="Types de résultats"
+          hidden
+        ></nav>
+      </details>
+      <button class="button small" type="button" id="search-adjust">
+        Modifier la recherche
+      </button>
+    </div>
     <div id="search-results" class="advanced-results">
       {page > 1 && (
         <SearchResultCards entries={current.slice(range.start, range.end)} />
@@ -300,6 +309,33 @@ const recent = current
 </Base>
 
 <style>
+  .search-context:not([hidden]) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem 1rem;
+    align-items: center;
+    margin-block: 0.6rem 1rem;
+    font-size: 0.9rem;
+  }
+  .search-context strong {
+    flex: 1 1 11rem;
+    overflow-wrap: anywhere;
+    line-height: 1.4;
+  }
+  .search-context details[open] {
+    order: 1;
+    flex-basis: 100%;
+  }
+  .search-context summary {
+    padding-block: 0.6rem;
+    cursor: pointer;
+    font-weight: 600;
+  }
+  .search-toolbar button:is(#export-csv, #export-json) {
+    gap: 0.25rem;
+    padding-inline: 0.6rem;
+  }
+
   @media not (scripting: enabled) {
     .search-workbench[inert] {
       display: none;

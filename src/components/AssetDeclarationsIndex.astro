@@ -1,4 +1,5 @@
 ---
+import ReadingIndex from './ReadingIndex.astro';
 import Base from '../layouts/Base.astro';
 import Icon from './Icon.astro';
 import { candidates } from '../lib/data';
@@ -85,26 +86,34 @@ const coverage = patrimoine.elections.map((election) => {
       <h2 id="personnes">
         {t('Les déclarations par personne', 'Declarations by person')}
       </h2>
-      <ul class="patrimoine-directory">
-        {profiles.map(({ id, name, declarations, series }) => (
-          <li>
-            <a href={recordPath(id)}>
-              <span>
-                <strong>{name}</strong>
-                <small>
-                  {declarations.length}{' '}
-                  {declarations.length === 1
-                    ? t('déclaration', 'declaration')
-                    : t('déclarations', 'declarations')}
-                  {series.length > 0 &&
-                    t(' · évolution chiffrée', ' · changes over time')}
-                </small>
-              </span>
-              <Icon name={series.length > 0 ? 'sondages' : 'arrow'} />
-            </a>
-          </li>
-        ))}
-      </ul>
+      <ReadingIndex
+        language={language}
+        id="declarations"
+        label={t('Pages des déclarations', 'Declarations pages')}
+        search={t('Chercher une personne', 'Find a person')}
+        total={profiles.length}
+      >
+        <ul class="patrimoine-directory">
+          {profiles.map(({ id, name, declarations, series }) => (
+            <li>
+              <a href={recordPath(id)}>
+                <span>
+                  <strong>{name}</strong>
+                  <small>
+                    {declarations.length}{' '}
+                    {declarations.length === 1
+                      ? t('déclaration', 'declaration')
+                      : t('déclarations', 'declarations')}
+                    {series.length > 0 &&
+                      t(' · évolution chiffrée', ' · changes over time')}
+                  </small>
+                </span>
+                <Icon name={series.length > 0 ? 'sondages' : 'arrow'} />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </ReadingIndex>
     </section>
 
     <section class="patrimoine-section" aria-labelledby="presidentielles">
@@ -268,70 +277,86 @@ const coverage = patrimoine.elections.map((election) => {
           ↗
         </a>
       </p>
-      <ul class="patrimoine-municipal">
-        {patrimoine.municipal.map(
-          ({
-            id,
-            name,
-            office,
-            since,
-            election,
-            register,
-            publicationNote,
-            interests,
-          }) => {
-            const officeCopy = assetText('local', office, language);
-            const note =
-              publicationNote && assetText('local', publicationNote, language);
-            return (
-              <li id={`municipales-${id}`}>
-                {candidateIds.has(id) ? (
-                  <a href={t('/candidats/', '/en/candidates/') + id + '/'}>
-                    <strong>{name}</strong>
-                  </a>
-                ) : (
-                  <strong>{name}</strong>
-                )}
-                <span>
-                  <span lang={officeCopy.language}>{officeCopy.text}</span> ·{' '}
-                  {t('entrée en fonction le', 'took office on')}{' '}
-                  <time datetime={since}>{date(since)}</time>
-                </span>
-                <div class="patrimoine-source-links">
-                  <a href={election}>
-                    {t(
-                      'Source du mandat municipal',
-                      'Source for municipal office',
-                    )}{' '}
-                    ↗
-                  </a>
-                  {register && (
-                    <a href={register}>{t('Fiche HATVP', 'HATVP record')} ↗</a>
-                  )}
-                  {byPerson.has(id) && (
-                    <a href={recordPath(id)}>
-                      {t('Déclarations patrimoniales', 'Asset declarations')} ↗
+      <ReadingIndex
+        language={language}
+        id="municipales"
+        label={t('Pages des mandats municipaux', 'Local office pages')}
+        search={t('Chercher un mandat municipal', 'Find a local office')}
+        total={patrimoine.municipal.length}
+      >
+        <ul class="patrimoine-municipal">
+          {patrimoine.municipal.map(
+            ({
+              id,
+              name,
+              office,
+              since,
+              election,
+              register,
+              publicationNote,
+              interests,
+            }) => {
+              const officeCopy = assetText('local', office, language);
+              const note =
+                publicationNote &&
+                assetText('local', publicationNote, language);
+              return (
+                <li id={`municipales-${id}`}>
+                  {candidateIds.has(id) ? (
+                    <a href={t('/candidats/', '/en/candidates/') + id + '/'}>
+                      <strong>{name}</strong>
                     </a>
+                  ) : (
+                    <strong>{name}</strong>
                   )}
-                  {interests.map((interest) => {
-                    const label = assetText('local', interest.label, language);
-                    return (
-                      <a href={interest.url}>
-                        <span lang={label.language}>{label.text}</span> ·{' '}
-                        <time datetime={interest.date}>
-                          {date(interest.date)}
-                        </time>{' '}
+                  <span>
+                    <span lang={officeCopy.language}>{officeCopy.text}</span> ·{' '}
+                    {t('entrée en fonction le', 'took office on')}{' '}
+                    <time datetime={since}>{date(since)}</time>
+                  </span>
+                  <div class="patrimoine-source-links">
+                    <a href={election}>
+                      {t(
+                        'Source du mandat municipal',
+                        'Source for municipal office',
+                      )}{' '}
+                      ↗
+                    </a>
+                    {register && (
+                      <a href={register}>
+                        {t('Fiche HATVP', 'HATVP record')} ↗
+                      </a>
+                    )}
+                    {byPerson.has(id) && (
+                      <a href={recordPath(id)}>
+                        {t('Déclarations patrimoniales', 'Asset declarations')}{' '}
                         ↗
                       </a>
-                    );
-                  })}
-                </div>
-                {note && <span lang={note.language}>{note.text}</span>}
-              </li>
-            );
-          },
-        )}
-      </ul>
+                    )}
+                    {interests.map((interest) => {
+                      const label = assetText(
+                        'local',
+                        interest.label,
+                        language,
+                      );
+                      return (
+                        <a href={interest.url}>
+                          <span lang={label.language}>{label.text}</span> ·{' '}
+                          <time datetime={interest.date}>
+                            {date(interest.date)}
+                          </time>{' '}
+                          ↗
+                        </a>
+                      );
+                    })}
+                  </div>
+                  {note && <span lang={note.language}>{note.text}</span>}
+                </li>
+              );
+            },
+          )}
+        </ul>
+      </ReadingIndex>
     </section>
 
     <section class="patrimoine-section" aria-labelledby="methode">

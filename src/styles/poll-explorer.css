@@ -167,7 +167,7 @@
   fill: var(--carbon-raised, #edf1f3);
 }
 #poll-bars .poll-bar-fill {
-  fill: var(--series);
+  fill: var(--carbon-silver, var(--series));
 }
 .poll-scope {
   margin: 1rem 0;

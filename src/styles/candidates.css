@@ -1004,3 +1004,112 @@
     display: none;
   }
 }
+.registry-tools {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-block: 1.5rem;
+}
+.registry-tools .divergence-invite {
+  max-width: min(100%, 24rem);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.registry-controls .registry-extra {
+  grid-column: span 2;
+  min-width: 0;
+}
+.registry-extra > div {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+.registry-controls > p,
+.registry-legend,
+.registry-legend > p,
+.divergence-invite small {
+  font: 400 0.8rem/1.45 var(--sans);
+}
+.registry-extra summary,
+.profile-sections > summary {
+  cursor: pointer;
+  font-weight: 600;
+  min-height: 44px;
+  padding: 0.65rem 0.15rem;
+  color: var(--ink);
+}
+.profile-sections {
+  margin-bottom: 0.55rem;
+  border-bottom: 1px solid var(--line);
+}
+.reading-chapters {
+  display: grid;
+  gap: 0.45rem;
+}
+.candidate-gallery .person {
+  background: var(--sheet);
+  box-shadow: none;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+}
+.candidate-gallery .person-visual {
+  margin: 0;
+  border-radius: 0.28rem;
+}
+.candidate-gallery .person-party {
+  font-size: 0.84rem;
+  line-height: 1.3;
+}
+.candidate-gallery .person-link {
+  flex: 1;
+}
+@media (min-width: 44.001rem) {
+  .registry-controls:has(.registry-extra) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .registry-extra > summary,
+  .profile-sections > summary {
+    display: none;
+  }
+}
+@media (max-width: 44rem) {
+  .registry-controls:has(.registry-extra) {
+    grid-template-columns: 1fr;
+    padding: 0;
+    border: none;
+    gap: 0.3rem;
+    margin-bottom: 0.6rem;
+  }
+  .registry-controls .registry-extra {
+    grid-column: 1;
+    border-bottom: 1px solid var(--line);
+  }
+  .registry-extra > div {
+    gap: 0.65rem;
+    padding: 0 0 0.65rem;
+  }
+  .registry-extra label {
+    min-width: 0;
+    align-content: space-between;
+  }
+  .registry-legend {
+    margin-block: 0.65rem;
+  }
+  .registry-legend > p {
+    margin: 0;
+  }
+  .registry-heading:has(+ .registry-controls .registry-extra) {
+    display: block;
+    padding-bottom: 0.6rem;
+    margin-bottom: 0.75rem;
+  }
+  .registry-heading > div > p {
+    margin: 0.4rem 0 0;
+  }
+  .profile-sections {
+    border-top: 1px solid var(--line);
+  }
+}

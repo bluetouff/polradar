@@ -231,7 +231,25 @@ const legendLabels = [
               data-debt-line={index}
             />
           ))}
+          <line
+            data-year-line
+            x1="610"
+            y1="22"
+            x2="610"
+            y2="206"
+            stroke-dasharray="3 4"
+          />
         </svg>
+        <label hidden class="debt-cursor">
+          <output></output>
+          <input
+            type="range"
+            min="0"
+            max={debtHorizon}
+            value={debtHorizon}
+            aria-label={english ? 'Year' : 'Année'}
+          />
+        </label>
         <ul
           class="debt-legend"
           aria-label={
@@ -395,6 +413,46 @@ const legendLabels = [
     const lines = document.querySelectorAll('[data-debt-line]');
     const legend = document.querySelectorAll('[data-debt-ratio]');
 
+    const cursor =
+      document.querySelector<HTMLInputElement>('.debt-cursor input')!;
+    const yearLabel = document.querySelector<HTMLOutputElement>(
+      '.debt-cursor output',
+    )!;
+    const guide = document.querySelector('[data-year-line]')!;
+    const rows = document.querySelectorAll('.debt-table tbody tr');
+    function inspectYear() {
+      const i = cursor.valueAsNumber;
+      const row = rows[i];
+      const label =
+        row.querySelector('th')!.textContent +
+        ' · ' +
+        (english
+          ? i
+            ? 'Illustrative scenario'
+            : 'Observation'
+          : i
+            ? 'Simulation'
+            : 'Observation');
+      yearLabel.value = label;
+      cursor.setAttribute('aria-valuetext', label);
+      const x = String(68 + (542 * i) / debtHorizon);
+      guide.setAttribute('x1', x);
+      guide.setAttribute('x2', x);
+      legend.forEach((element, index) => {
+        element.textContent =
+          row.querySelectorAll('td')[index].textContent!.trim() +
+          (english ? '%' : ' %');
+      });
+      document
+        .querySelector('.debt-legend')!
+        .setAttribute(
+          'aria-label',
+          label + (english ? ' · % of GDP' : ' · % du PIB'),
+        );
+    }
+    cursor.addEventListener('input', inspectYear);
+    cursor.parentElement!.hidden = false;
+    inspectYear();
     form.addEventListener('submit', (event) => {
       event.preventDefault();
       const inputs = new FormData(form);
@@ -426,9 +484,6 @@ const legendLabels = [
       lines.forEach((element, index) => {
         element.setAttribute('points', chart.lines[index]);
       });
-      legend.forEach((element, index) => {
-        element.textContent = `${number.format(trajectories[index][debtHorizon]) + (english ? '%' : ' %')}`;
-      });
       trajectories.forEach((trajectory, index) => {
         trajectory.forEach((value, year) => {
           const cell = document.querySelector(
@@ -437,6 +492,8 @@ const legendLabels = [
           if (cell) cell.textContent = number.format(value);
         });
       });
+      cursor.value = String(debtHorizon);
+      inspectYear();
       if (announcement) {
         announcement.textContent = english
           ? `The debt ratio after ten years is ${ratio}% of GDP. A primary balance of ${signed.format(stabilizingBalance)}% of GDP would stabilise the starting ratio.`
@@ -502,6 +559,20 @@ const legendLabels = [
   }
   .debt-summary strong {
     font-size: 1.1rem;
+  }
+  .debt-cursor {
+    font: 600 0.85rem/1.35 var(--sans);
+    font-variant-numeric: tabular-nums;
+  }
+  .debt-cursor input {
+    display: block;
+    width: 85%;
+    margin-inline-start: 10%;
+    min-height: 2.75rem;
+    accent-color: var(--scenario-teal);
+  }
+  .debt-chart [data-year-line] {
+    stroke: currentColor;
   }
   .debt-chart {
     width: 100%;

@@ -23,3 +23,37 @@ if (nav) {
   });
   nav.replaceChildren(...groups);
 }
+const compact = matchMedia('(max-width: 44rem)');
+for (const [index, list] of document
+  .querySelectorAll<HTMLElement>('.footer-columns .footer-links')
+  .entries()) {
+  const title = list.previousElementSibling;
+  if (!title) continue;
+  const button = document.createElement('button');
+  const label = title.textContent;
+  button.type = 'button';
+  button.textContent = label;
+  list.id = 'footer-group-' + index;
+  button.setAttribute('aria-controls', list.id);
+  function toggle(open: boolean) {
+    list.hidden = !open;
+    button.setAttribute('aria-expanded', String(open));
+  }
+  function resize() {
+    if (compact.matches) title!.replaceChildren(button);
+    else title!.textContent = label;
+    toggle(
+      !compact.matches ||
+        list.contains(document.activeElement) ||
+        (!!location.hash &&
+          list.parentElement?.querySelector('.footer-anchor:target') != null),
+    );
+  }
+  button.addEventListener('click', () => toggle(Boolean(list.hidden)));
+  window.addEventListener('hashchange', () => {
+    if (list.parentElement?.querySelector('.footer-anchor:target'))
+      toggle(true);
+  });
+  compact.addEventListener('change', resize);
+  resize();
+}
