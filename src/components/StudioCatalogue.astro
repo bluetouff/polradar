@@ -1,4 +1,5 @@
 ---
+import ChartTheme from './ChartTheme.astro';
 import Base from '../layouts/Base.astro';
 import Icon from './Icon.astro';
 import {
@@ -112,6 +113,7 @@ const families = (
     </p>
   </section>
   <section class="studio-noscript">
+    <ChartTheme {language} />
     {studioPollArchives.length > 0 && (
       <p>
         <a href={t('/studio/#sondages-archives', '/en/radar/surveys/')}>
@@ -143,6 +145,7 @@ const families = (
                     ? englishStudioAssetPath(i.id)
                     : i.live
                 }
+                data-chart-asset
                 download
               >
                 <span lang={view.language}>{view.label}</span> ·{' '}

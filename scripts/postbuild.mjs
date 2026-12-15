@@ -81,6 +81,9 @@ if (process.env.POLRADAR_RECHERCHE_COMPACTE !== '0') {
     );
 }
 if (!compactSearch) await rm(compactPath, { force: true });
+execFileSync('python3', ['scripts/render-carbon-charts.py'], {
+  stdio: 'inherit',
+});
 const files = await walk(root);
 const known = new Set(files);
 known.add(path.join(root, 'build.json'));

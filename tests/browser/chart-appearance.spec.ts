@@ -1,10 +1,10 @@
 import { expect, test, type Locator } from '@playwright/test';
 import sharp from 'sharp';
+import { readFile } from 'node:fs/promises';
 
 test.use({ colorScheme: 'dark', reducedMotion: 'reduce' });
 
-// A computed filter can still point to a missing SVG definition. Check the
-// painted paper and both series, including images produced after page load.
+// Check the actual paper and both series, including images produced after page load.
 async function palette(image: Locator) {
   const rgb = await sharp(await image.screenshot())
     .removeAlpha()
@@ -28,7 +28,7 @@ async function palette(image: Locator) {
 
 const carbon = { dark: true, signal: true, silver: true };
 
-test('le Studio et son zoom adaptent les deux parts de CSG sans retoucher le fichier', async ({
+test('le Studio, le zoom et les exports partagent le thème choisi, indépendamment du site', async ({
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
@@ -47,14 +47,55 @@ test('le Studio et son zoom adaptent les deux parts de CSG sans retoucher le fic
     .toEqual(carbon);
   await page.keyboard.press('Escape');
   await expect(zoom).toBeFocused();
+  const dark = page.locator('[data-ink=carbon]');
+  await dark.press('Enter');
   await page.locator('.appearance-toggle').press('Enter');
-  await expect(chart).toHaveCSS('filter', 'none');
-  expect((await palette(chart)).dark).toBe(false);
+  await expect(dark).toHaveAttribute('aria-pressed', 'true');
   await expect(chart).toHaveAttribute('src', original!);
   await expect(code).toHaveValue(snippet);
+  expect(snippet).toContain(original);
+  const take = async (format: string) => {
+    const pending = page.waitForEvent('download');
+    await page
+      .getByRole('button', { name: format, exact: true })
+      .press('Enter');
+    const file = await pending;
+    if (format !== 'CSV')
+      expect(file.suggestedFilename()).toContain('-carbone.');
+    return readFile(await file.path());
+  };
+  const svg = (await take('SVG')).toString();
+  expect(svg).toEqual(
+    Buffer.from(original!.split(',')[1], 'base64').toString(),
+  );
+  expect(svg).toContain('#ff666b');
+  expect(
+    await page.evaluate((source) => {
+      const doc = new DOMParser().parseFromString(source, 'image/svg+xml');
+      return [...doc.querySelectorAll('text')]
+        .filter(
+          (el) =>
+            el.textContent?.includes('déductible') ||
+            el.textContent?.includes('Déductible'),
+        )
+        .map((el) => el.closest('[fill]')?.getAttribute('fill'));
+    }, svg),
+  ).toEqual(['#fafafa', '#fafafa']);
+  expect(svg).toContain('studio-data');
+  const png = await take('PNG');
+  const { channels } = await sharp(png).stats();
+  expect(channels[0].mean).toBeLessThan(128);
+  const html = (await take('HTML autonome')).toString();
+  expect(html).toContain(original);
+  expect(html).toContain("default-src 'none'");
+  const csv = await take('CSV');
+  await page.locator('[data-ink=light]').press('Enter');
+  await expect.poll(() => palette(chart)).toMatchObject({ dark: false });
+  expect(await code.inputValue()).toContain(await chart.getAttribute('src'));
+  expect(await take('CSV')).toEqual(csv);
 });
 
-test('la paie et les deux aperçus d’intégration ont des séries distinctes et retrouvent leurs couleurs à l’impression', async ({
+test('les intégrations figées et actualisées gardent la palette choisie sur un site tiers', async ({
   page,
 }) => {
   await page.goto('/questions/fiscalite-csg-salaires/');
@@ -67,9 +108,41 @@ test('la paie et les deux aperçus d’intégration ont des séries distinctes e
   await page.locator('[data-mode="figee"] > summary').press('Enter');
   const frozen = page.locator('.preview-fixed img');
   await expect.poll(() => palette(frozen)).toEqual(carbon);
-  await page.emulateMedia({ media: 'print' });
-  await expect(chart).toHaveCSS('filter', 'none');
-  await expect(frozen).toHaveCSS('filter', 'none');
+  const publisher = await page
+    .context()
+    .browser()!
+    .newPage({ javaScriptEnabled: false, colorScheme: 'light' });
+  try {
+    const images: string[] = [];
+    const code = await page
+      .locator('textarea[data-chart-snippet]')
+      .evaluateAll((nodes) =>
+        nodes.map((el) => (el as HTMLTextAreaElement).value).join(''),
+      );
+    expect(code).toContain('https://polradar.fr/carbone/graphiques/csg.svg');
+    await publisher.route('https://publisher.test/', (route) =>
+      route.fulfill({ contentType: 'text/html', body: code }),
+    );
+    await publisher.route('https://polradar.fr/**', async (route) => {
+      const path = new URL(route.request().url()).pathname;
+      images.push(path);
+      await route.fulfill({ response: await page.request.get(path) });
+    });
+    await publisher.goto('https://publisher.test/');
+    await expect.poll(() => images).toEqual(['/carbone/graphiques/csg.svg']);
+    const charts = publisher.locator('img');
+    await expect(charts).toHaveCount(2);
+    for (const image of await charts.all())
+      await expect.poll(() => palette(image)).toEqual(carbon);
+  } finally {
+    await publisher.close();
+  }
+  await page.locator('[data-ink=light]').press('Enter');
+  await expect.poll(() => palette(frozen)).toMatchObject({ dark: false });
+  await expect.poll(() => palette(chart)).toMatchObject({ dark: false });
+  await expect(page.locator('#code-actualisee')).toHaveValue(
+    /https:\/\/polradar\.fr\/graphiques\/csg\.svg/,
+  );
 });
 
 test('les cinq classes de la carte des médecins concordent avec la légende et la sélection', async ({

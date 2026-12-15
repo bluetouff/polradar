@@ -10,6 +10,7 @@ import { studioDataPath, type studioItems } from '../lib/studio';
 interface Props {
   item: (typeof studioItems)[number];
   expanded?: boolean;
+  externalTheme?: boolean;
 }
 const { item, expanded = false } = Astro.props;
 const publication = englishStudioPublication(item);
@@ -73,5 +74,6 @@ const modes = [
   language="en"
   {modes}
   {expanded}
+  externalTheme={Astro.props.externalTheme}
   intro="Copy the HTML into your article. The chart works without scripts or tracking."
 />

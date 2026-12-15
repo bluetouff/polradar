@@ -1,4 +1,5 @@
 ---
+import ChartTheme from '../../../../components/ChartTheme.astro';
 import Base from '../../../../layouts/Base.astro';
 import EnglishStudioEmbed from '../../../../components/EnglishStudioEmbed.astro';
 import { studioItems } from '../../../../lib/studio';
@@ -42,12 +43,18 @@ const filename =
     <p>{publication.graphic.dateLabel}</p>
     <a href={publication.page}>Record and sources</a>
   </header>
+  <ChartTheme language="en" />
   <div
     class="en-evidence-actions"
     data-studio-downloads
     data-filename={filename}
   >
-    <a class="en-action" href={chart} download={filename + '.svg'}>
+    <a
+      class="en-action"
+      data-chart-asset
+      href={chart}
+      download={filename + '.svg'}
+    >
       SVG
     </a>
     <a
@@ -65,7 +72,7 @@ const filename =
     </button>
     <p class="en-note" role="status"></p>
   </div>
-  <EnglishStudioEmbed {item} expanded />
+  <EnglishStudioEmbed {item} expanded externalTheme />
 </Base>
 
 <script>
@@ -79,12 +86,17 @@ const filename =
   const code = document.querySelector<HTMLTextAreaElement>('#code-figee');
   if (tools && png && html && image && code) {
     const status = tools.querySelector('[role=status]')!;
-    const filename = tools.dataset.filename!;
+    const fileName = () =>
+      tools.dataset.filename! +
+      (image.getAttribute('src')?.startsWith('/carbone/') ? '-carbone' : '');
     png.hidden = html.hidden = false;
     png.addEventListener('click', async () => {
       png.disabled = true;
       try {
+        const source = image.src;
+        image.loading = 'eager';
         await image.decode();
+        if (image.src !== source) return;
         const canvas = document.createElement('canvas');
         canvas.width = image.naturalWidth * 2;
         canvas.height = image.naturalHeight * 2;
@@ -97,10 +109,11 @@ const filename =
             'image/png',
           ),
         );
+        if (image.src !== source) return;
         const url = URL.createObjectURL(file);
         const link = document.createElement('a');
         link.href = url;
-        link.download = filename + '.png';
+        link.download = fileName() + '.png';
         link.click();
         setTimeout(() => URL.revokeObjectURL(url), 10000);
         status.textContent = 'PNG ready.';
@@ -111,20 +124,33 @@ const filename =
         png.disabled = false;
       }
     });
-    html.addEventListener('click', () => {
+    html.addEventListener('click', async () => {
+      const name = fileName();
+      const original = code.value;
       const body = code.value.replace(
         ' style="max-width:100%;height:auto"',
         '',
       );
       const style =
-        'body{font-family:system-ui,sans-serif;margin:1rem}img{max-width:100%;height:auto}figure{margin:0}figcaption{margin-block:.5rem}';
+        'body{font-family:system-ui,sans-serif;margin:1rem}img{max-width:100%;height:auto}figure{margin:0}figcaption{margin-block:.5rem}' +
+        (image.getAttribute('src')?.startsWith('/carbone/')
+          ? 'body{background:#000;color:#fafafa}a{color:#ff666b}'
+          : '');
+      const hash = await crypto.subtle.digest(
+        'SHA-256',
+        new TextEncoder().encode(style),
+      );
+      const digest = btoa(String.fromCharCode(...new Uint8Array(hash)));
+      if (code.value !== original) return;
       const file =
-        '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; img-src data:; style-src \'sha256-vt4kAGNm31b23xKPbkiTaxUkFgJ6h/5hRQwBbjIfFMQ=\'"><title>Polradar chart</title><style>' +
+        '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; img-src data:; style-src \'sha256-' +
+        digest +
+        '\'"><title>Polradar chart</title><style>' +
         style +
         '</style></head><body>' +
         body +
         '</body></html>';
-      download(file, 'text/html;charset=utf-8', filename + '.html');
+      download(file, 'text/html;charset=utf-8', name + '.html');
     });
   }
 </script>

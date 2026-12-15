@@ -1,5 +1,5 @@
 ---
-import ChartInk from './ChartInk.astro';
+import ChartTheme from './ChartTheme.astro';
 import Icon from './Icon.astro';
 interface Mode {
   id: string;
@@ -17,12 +17,14 @@ interface Props {
   intro: string;
   expanded?: boolean;
   selected?: number;
+  externalTheme?: boolean;
   language?: 'en' | 'fr';
 }
 const {
   modes,
   intro,
   expanded = false,
+  externalTheme = false,
   selected = 0,
   language = 'fr',
 } = Astro.props;
@@ -37,10 +39,11 @@ const t = (fr: string, en: string) => (language === 'en' ? en : fr);
   </summary>
   <div class="embed-workbench">
     <div class="embed-preview">
-      <ChartInk id="embed-ink" {language} />
+      {!externalTheme && <ChartTheme {language} />}
       {modes.map((mode, index) => (
         <div class={index === 0 ? 'preview-live' : 'preview-fixed'}>
           <img
+            data-chart-asset
             src={mode.preview}
             width={mode.width}
             height={mode.height}
@@ -49,7 +52,7 @@ const t = (fr: string, en: string) => (language === 'en' ? en : fr);
             alt={mode.alt}
           />
           {mode.preview.startsWith('/') && (
-            <a class="preview-enlarge" href={mode.preview}>
+            <a data-chart-asset class="preview-enlarge" href={mode.preview}>
               {t('Agrandir le graphique', 'Enlarge the chart')}
             </a>
           )}
@@ -77,6 +80,7 @@ const t = (fr: string, en: string) => (language === 'en' ? en : fr);
             {t('Code HTML', 'HTML code')} · {mode.title.toLowerCase()}
           </label>
           <textarea
+            data-chart-snippet
             id={'code-' + mode.id}
             rows="4"
             readonly
@@ -92,7 +96,11 @@ const t = (fr: string, en: string) => (language === 'en' ? en : fr);
               {t('Copier le code', 'Copy the code')}
             </button>
             {mode.download && (
-              <a href={mode.download.href} download={mode.download.filename}>
+              <a
+                data-chart-asset
+                href={mode.download.href}
+                download={mode.download.filename}
+              >
                 {t('Télécharger cette édition', 'Download this edition')}
               </a>
             )}

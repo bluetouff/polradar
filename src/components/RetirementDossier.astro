@@ -1,4 +1,5 @@
 ---
+import ChartTheme from './ChartTheme.astro';
 import DossierContents from './DossierContents.astro';
 import RetirementBoard from './RetirementBoard.astro';
 import { dataset, formatDate, sourceById } from '../lib/data';
@@ -239,6 +240,7 @@ const percent = new Intl.NumberFormat('fr-FR', { minimumFractionDigits: 1 });
             />
           </template>
         ))}
+      <ChartTheme target="pension" />
       <a
         data-cohort-download
         href={retirementPath + example.id + '.svg'}
@@ -381,6 +383,7 @@ const percent = new Intl.NumberFormat('fr-FR', { minimumFractionDigits: 1 });
   </div>
 </DossierContents>
 <script>
+  import { bindChartTheme, carbonImage } from '../scripts/chart-theme';
   const root = document.querySelector('[data-retirement-dossier]');
   if (root) {
     const select = root.querySelector<HTMLSelectElement>('[data-cohort]')!;
@@ -390,10 +393,15 @@ const percent = new Intl.NumberFormat('fr-FR', { minimumFractionDigits: 1 });
       '[data-cohort-download]',
     )!;
     const reference = select.value;
+    let carbon = false;
     const setDownload = () => {
       const option = select.selectedOptions[0];
-      link.href = 'data:image/svg+xml;base64,' + option.dataset.svg;
-      link.download = 'polradar-retraites-' + option.value + '.svg';
+      const source = 'data:image/svg+xml;base64,' + option.dataset.svg;
+      link.href = carbon ? carbonImage(source) : source;
+      link.download =
+        'polradar-retraites-' +
+        option.value +
+        (carbon ? '-carbone.svg' : '.svg');
     };
     const boards = new Map<string, Node>([
       [reference, box.firstElementChild!.cloneNode(true)],
@@ -403,7 +411,10 @@ const percent = new Intl.NumberFormat('fr-FR', { minimumFractionDigits: 1 });
     ))
       boards.set(t.dataset.cohortTemplate!, t.content);
     root.querySelector<HTMLElement>('[data-cohort-picker]')!.hidden = false;
-    setDownload();
+    bindChartTheme('pension', (dark) => {
+      carbon = dark;
+      setDownload();
+    });
     select.addEventListener('change', () => {
       const board = boards.get(select.value);
       if (!board) return;

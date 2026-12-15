@@ -1,0 +1,111 @@
+---
+interface Props {
+  language?: 'fr' | 'en';
+  target?: 'published' | 'studio' | 'commune' | 'pension';
+}
+const { language = 'fr', target = 'published' } = Astro.props;
+const en = language === 'en';
+const label = en ? 'Chart theme' : 'Thème du graphique';
+---
+
+<div
+  class="chart-theme"
+  data-chart-theme={target}
+  role="group"
+  aria-label={label}
+  hidden
+>
+  <span>{label}</span>
+  <div>
+    {['light', 'carbon'].map((value, i) => (
+      <button type="button" data-ink={value} aria-pressed={i === 0}>
+        <svg viewBox="0 0 24 20" width="24" height="20" aria-hidden="true">
+          <rect x=".5" y=".5" width="23" height="19" rx="3" />
+          <path d="M5 6h14M5 14h7" />
+          <path d="M5 10h10" />
+        </svg>
+        {i === 0 ? (en ? 'Light' : 'Clair') : en ? 'Carbon' : 'Carbone'}
+      </button>
+    ))}
+  </div>
+</div>
+<script>
+  import { bindPublishedCharts } from '../scripts/chart-theme';
+  bindPublishedCharts();
+</script>
+<style>
+  .chart-theme:not([hidden]) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.4rem 0.8rem;
+    margin-block: 0.65rem 0.85rem;
+    color: var(--ink);
+    font: 600 0.85rem/1.35 var(--sans, system-ui);
+  }
+  .chart-theme > div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.22rem;
+    padding: 0.2rem;
+    background: var(--light);
+    border: 1px solid var(--line);
+    border-radius: 0.65rem;
+  }
+  .chart-theme button[data-ink] {
+    background: transparent;
+    color: var(--muted);
+    border: 1px solid transparent;
+    border-radius: 0.45rem;
+    min-height: 44px;
+    width: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    padding: 0.45rem 0.65rem;
+    margin: 0;
+    font: inherit;
+    cursor: pointer;
+    flex: 1;
+  }
+  .chart-theme button[data-ink]:hover {
+    color: var(--ink);
+  }
+  .chart-theme button[aria-pressed='true'] {
+    color: var(--ink);
+    background: var(--paper);
+    border-color: var(--ink);
+  }
+  .chart-theme button:focus-visible {
+    outline: 2px solid var(--carmine);
+    outline-offset: 2px;
+  }
+  .chart-theme svg {
+    width: 24px;
+    height: 20px;
+    flex: none;
+    stroke: #173746;
+    fill: white;
+  }
+  .chart-theme path {
+    stroke-width: 2;
+    stroke-linecap: round;
+  }
+  .chart-theme path:last-child {
+    stroke: #287b88;
+  }
+  [data-ink='carbon'] svg {
+    fill: #101010;
+    stroke: white;
+  }
+  [data-ink='carbon'] path:last-child {
+    stroke: #ff666b;
+  }
+  @media print {
+    .chart-theme:not([hidden]) {
+      display: none;
+    }
+  }
+</style>

@@ -1,5 +1,5 @@
 ---
-import ChartInk from './ChartInk.astro';
+import ChartTheme from './ChartTheme.astro';
 import Base from '../layouts/Base.astro';
 import Icon from './Icon.astro';
 import '../styles/studio.css';
@@ -100,8 +100,10 @@ const embed =
         </section>
         <section class="studio-options">
           <h2>Downloads</h2>
+          <ChartTheme language="en" />
           <div class="en-chips" aria-label="Downloads">
             <a
+              data-chart-asset
               data-studio-svg
               class="en-action"
               download={downloadName + '.svg'}
@@ -126,7 +128,12 @@ const embed =
           <summary>Embed the live chart</summary>
           <label>
             HTML embed code
-            <textarea data-studio-embed readonly rows="4">{embed}</textarea>
+            <textarea
+              data-chart-snippet
+              data-studio-embed
+              readonly
+              rows="4"
+            >{embed}</textarea>
           </label>
           <button data-studio-copy type="button" hidden>
             Copy embed code
@@ -144,8 +151,8 @@ const embed =
           </div>
         </header>
         <figure>
-          <ChartInk id="studio-ink" language="en" />
           <img
+            data-chart-asset
             data-studio-preview
             src={chartUrl}
             width={graphic.width}
@@ -189,7 +196,9 @@ const embed =
       png.disabled = true;
       status.textContent = 'Preparing PNG…';
       try {
+        const source = image.src;
         await image.decode();
+        if (image.src !== source) return;
         const canvas = document.createElement('canvas');
         canvas.width = image.naturalWidth * 2;
         canvas.height = image.naturalHeight * 2;
@@ -202,6 +211,7 @@ const embed =
             'image/png',
           ),
         );
+        if (image.src !== source) return;
         const url = URL.createObjectURL(file);
         const link = document.createElement('a');
         link.href = url;

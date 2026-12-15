@@ -1,5 +1,5 @@
 ---
-import ChartInk from './ChartInk.astro';
+import ChartTheme from './ChartTheme.astro';
 import SalaryCalculator from './SalaryCalculator.astro';
 import { euro, payrolls, salaryGraphic, salaryLaw } from '../lib/csg-paie.mjs';
 import { studioCreditHeight } from '../lib/studio-rights';
@@ -39,16 +39,24 @@ const example = payrolls[0];
       </p>
     </div>
     <figure>
-      <ChartInk id="payroll-ink" />
+      <ChartTheme language="en" />
       <img
-        class="payroll-chart"
+        data-chart-asset
         src="/en/studio/assets/fiscalite-csg.svg"
         width={graphic.width}
         height={graphic.height + studioCreditHeight}
         alt={graphic.alt}
       />
       <figcaption>
-        The coloured part of each bar shows the two CSG deductions.{' '}
+        Each bar shows the deductible and non-deductible portions of CSG.{' '}
+        <a
+          data-chart-asset
+          href="/en/studio/assets/fiscalite-csg.svg"
+          download="polradar-fiscalite-csg-en.svg"
+        >
+          Download SVG
+        </a>{' '}
+        ·{' '}
         <a href="/en/studio/chart/fiscalite-csg/">
           Download the chart and data
         </a>

@@ -1,5 +1,4 @@
 ---
-import ChartInk from './ChartInk.astro';
 import DataGraphicEmbed from './DataGraphicEmbed.astro';
 import SalaryCalculator from './SalaryCalculator.astro';
 import {
@@ -50,16 +49,15 @@ const salaryData = {
       </p>
     </div>
     <figure>
-      <ChartInk id="payroll-ink" />
       <img
-        class="payroll-chart"
+        data-chart-asset
         src={salaryImage}
         width={graphic.width}
         height={graphic.height + studioCreditHeight}
         alt={graphic.alt}
       />
       <figcaption>
-        La part colorée de chaque barre correspond aux deux lignes de CSG.
+        Chaque barre distingue les parts déductible et non déductible de la CSG.
       </figcaption>
     </figure>
   </div>

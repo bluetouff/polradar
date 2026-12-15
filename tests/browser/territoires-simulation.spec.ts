@@ -72,7 +72,7 @@ test('le même territoire relie l’offre de soins, le logement et les résultat
   ).toBeLessThanOrEqual(366);
 });
 
-test('Carbone adapte le graphique et son zoom sans modifier le SVG exporté', async ({
+test('le choix du thème suit la commune, le zoom, le SVG et le code à intégrer', async ({
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
@@ -92,16 +92,24 @@ test('Carbone adapte le graphique et son zoom sans modifier le SVG exporté', as
     return colors.has(0x101010) &&
       colors.has(0xff666b) &&
       colors.has(0xfafafa) &&
-      !colors.has(0x102c39)
+      !colors.has(0xf4f9f9)
       ? 'carbone'
-      : colors.has(0x102c39) && colors.has(0x79decd)
+      : colors.has(0xf4f9f9) && colors.has(0x216761)
         ? 'clair'
         : 'autre';
   };
   await expect.poll(() => palette(preview)).toBe('clair');
-  await toggle.press('Enter');
+  await page.locator('[data-ink=carbon]').press('Enter');
   await expect.poll(() => palette(preview)).toBe('carbone');
-  await expect(link).toHaveAttribute('href', original!);
+  await expect(link).not.toHaveAttribute('href', original!);
+  await expect(link).toHaveAttribute(
+    'href',
+    (await preview.getAttribute('src'))!,
+  );
+  await expect(link).toHaveAttribute(
+    'download',
+    'polradar-sru-75056-carbone.svg',
+  );
   const input = page.locator('#territory-query');
   await input.fill('35238');
   await input.press('Enter');
@@ -121,8 +129,13 @@ test('Carbone adapte le graphique et son zoom sans modifier le SVG exporté', as
     'prefers-color-scheme',
   );
   await toggle.press('Enter');
+  await page.locator('[data-ink=light]').press('Enter');
   await expect.poll(() => palette(preview)).toBe('clair');
-  await expect(link).toHaveAttribute('href', url!);
+  await expect(link).not.toHaveAttribute('href', url!);
+  await expect(link).toHaveAttribute('download', 'polradar-sru-35238.svg');
+  expect(await page.locator('#territory-embed').inputValue()).toContain(
+    await preview.getAttribute('src'),
+  );
 });
 
 test('Rennes exporte son propre graphique et le lien Studio annonce une carte nationale', async ({

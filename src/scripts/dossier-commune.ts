@@ -15,6 +15,7 @@ import {
 } from '../lib/dossiers-territoriaux';
 import { renderAplResult } from './apl-result';
 import { renderSruResult } from './sru-result';
+import { bindChartTheme, carbonImage } from './chart-theme';
 import { sruPicture, sruImageUrl, sruEmbedCode } from '../lib/sru-graph';
 type Commune = { code: string; name: string; key: string };
 async function loadFile(url: string) {
@@ -46,6 +47,26 @@ function start(root: HTMLElement) {
   );
   const shareUrl = shareFallback?.querySelector('input');
   let selectedCode = '75056';
+  const figure = root.querySelector<HTMLElement>('[data-local-figure]');
+  const chart = figure?.querySelector<HTMLImageElement>('[data-chart]');
+  const download = figure?.querySelector<HTMLAnchorElement>('[data-download]');
+  const snippet = figure?.querySelector('textarea');
+  let original = download?.href;
+  let embed = snippet?.defaultValue;
+  let carbon = false;
+  function draw(code: string) {
+    if (!original || !embed || !chart || !download || !snippet) return;
+    const url = carbon ? carbonImage(original) : original;
+    chart.src = download.href = url;
+    download.download =
+      'polradar-sru-' + code + (carbon ? '-carbone.svg' : '.svg');
+    snippet.value = embed.replace(original, url);
+  }
+  if (figure)
+    bindChartTheme('commune', (dark) => {
+      carbon = dark;
+      draw(selectedCode);
+    });
   const contextArea = root.querySelector<HTMLElement>('[data-local-context]');
   const extra =
     contextArea && root.dataset.crossApl
@@ -138,24 +159,14 @@ function start(root: HTMLElement) {
         aplTerritory.hidden = value === undefined;
         aplUnavailable.hidden = value !== undefined;
       }
-      const figure = root.querySelector<HTMLElement>('[data-local-figure]');
       if (figure) {
         figure.hidden = typeof record !== 'object' || record === null;
         if (record && typeof record === 'object') {
-          const { svg, preview, alt } = sruPicture(
-            entry.name,
-            code,
-            record,
-            language,
-          );
-          const img = figure.querySelector('img')!,
-            download = figure.querySelector('a')!,
-            textarea = figure.querySelector('textarea')!;
-          img.src = sruImageUrl(preview);
-          img.alt = alt;
-          download.href = sruImageUrl(svg);
-          download.download = 'polradar-sru-' + code + '.svg';
-          textarea.value = sruEmbedCode(entry.name, code, record, language);
+          const { svg, alt } = sruPicture(entry.name, code, record, language);
+          if (chart) chart.alt = alt;
+          original = sruImageUrl(svg);
+          embed = sruEmbedCode(entry.name, code, record, language);
+          draw(code);
         }
       }
       selectedCode = code;

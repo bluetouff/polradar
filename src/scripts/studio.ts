@@ -1,3 +1,4 @@
+import { bindChartTheme, parseChart, carbonImage } from './chart-theme';
 import type { studioPublication } from '../lib/studio';
 import { studioRadarCards } from '../lib/studio-radar-card';
 import type { PollArchiveData } from '../lib/studio-poll-archive';
@@ -64,7 +65,9 @@ for (const set of sets)
 let selection: Publication | undefined;
 let pollArchiveData: PollArchiveData | undefined;
 let currentRequest: AbortController | undefined;
+let carbon = false;
 type RenderedChart = {
+  carbon: boolean;
   svg: string;
   image: string;
   width: number;
@@ -254,46 +257,8 @@ async function refresh() {
     caption: caption.checked,
     card: composition ? { index: index + 1, count } : null,
   };
-  const xml = new DOMParser().parseFromString(
-    composition?.svg ?? sourceSvg,
-    'image/svg+xml',
-  );
+  const xml = parseChart(composition?.svg ?? sourceSvg, carbon);
   const root = xml.documentElement;
-  // Serialize passive SVG primitives from the site's renderer.
-  const primitives = new Set([
-    'svg',
-    'title',
-    'desc',
-    'metadata',
-    'g',
-    'rect',
-    'path',
-    'text',
-    'tspan',
-    'defs',
-    'pattern',
-    'line',
-    'circle',
-    'polyline',
-    'polygon',
-    'linearGradient',
-    'stop',
-  ]);
-  for (const n of [root, ...root.querySelectorAll('*')]) {
-    if (
-      n.namespaceURI !== 'http://www.w3.org/2000/svg' ||
-      !primitives.has(n.localName)
-    )
-      throw Error('Image non prise en charge');
-    for (const a of n.attributes) {
-      if (
-        /^on/i.test(a.name) ||
-        ['href', 'src', 'style'].includes(a.localName) ||
-        (/url\s*\(/i.test(a.value) && !/^url\(#[a-zA-Z0-9_-]+\)$/.test(a.value))
-      )
-        throw Error('Référence SVG non autorisée');
-    }
-  }
   root.setAttribute('width', String(w));
   root.setAttribute('height', String(h));
   root.setAttribute('preserveAspectRatio', 'xMidYMid meet');
@@ -323,8 +288,9 @@ async function refresh() {
     mode.value === 'actualisee' && !data.radarComparison
       ? data.liveUrl
       : undefined;
-  const code = figure(data, layout, liveUrl ?? image, liveUrl !== undefined);
-  current = { ...layout, svg, image, code };
+  const source = liveUrl && carbon ? carbonImage(liveUrl) : liveUrl;
+  const code = figure(data, layout, source ?? image, liveUrl !== undefined);
+  current = { ...layout, svg, image, code, carbon };
   const preview = node<HTMLImageElement>('img');
   preview.src = image;
   preview.width = w;
@@ -599,19 +565,26 @@ family.addEventListener('change', () => {
 institute.addEventListener('change', chooseFamily);
 item.addEventListener('change', () => navigate(item.value));
 window.addEventListener('hashchange', openHash);
+function updateChart() {
+  if (!selection) return;
+  feedback('Mise à jour de l’aperçu…');
+  const operation = refresh();
+  const ticket = rendering;
+  void operation.catch(() => {
+    if (ticket !== rendering) return;
+    node('proof').removeAttribute('aria-busy');
+    feedback('Cette édition ne peut pas être exportée.');
+  });
+}
 for (const control of [card, shape, width, mode, caption])
   control.addEventListener('change', () => {
-    if (!selection) return;
     if (control === shape) card.value = '0';
-    feedback('Mise à jour de l’aperçu…');
-    const operation = refresh();
-    const ticket = rendering;
-    void operation.catch(() => {
-      if (ticket !== rendering) return;
-      node('proof').removeAttribute('aria-busy');
-      feedback('Cette édition ne peut pas être exportée.');
-    });
+    updateChart();
   });
+bindChartTheme('studio', (dark) => {
+  carbon = dark;
+  updateChart();
+});
 copyButton.addEventListener('click', async () => {
   const rendered = current;
   if (!rendered) return;
@@ -664,6 +637,7 @@ async function download(format: string) {
     data.id +
     '-' +
     data.edition.slice(0, 12) +
+    (rendered.carbon && format !== 'csv' ? '-carbone' : '') +
     (rendered.card && format !== 'csv'
       ? '-' + shape.value + '-carte-' + rendered.card.index
       : '');
@@ -679,7 +653,10 @@ async function download(format: string) {
   if (format === 'html') {
     const name = escapeHtml(data.graphic.title);
     const css =
-      'body{max-width:70rem;margin:1.5rem auto;padding:0 1rem;font:1rem/1.5 system-ui;color:#153746}figure{margin:0}img{max-width:100%;height:auto}figcaption{margin-top:1rem}a{color:#155a68}';
+      'body{max-width:70rem;margin:1.5rem auto;padding:0 1rem;font:1rem/1.5 system-ui;color:#153746}figure{margin:0}img{max-width:100%;height:auto}figcaption{margin-top:1rem}a{color:#155a68}' +
+      (rendered.carbon
+        ? 'body{background:#000;color:#fafafa}a{color:#ff666b}'
+        : '');
     const digest = await crypto.subtle.digest(
       'SHA-256',
       new TextEncoder().encode(css),

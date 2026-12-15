@@ -1,5 +1,5 @@
 ---
-import ChartInk from './ChartInk.astro';
+import ChartTheme from './ChartTheme.astro';
 import Base from '../layouts/Base.astro';
 import { explorer as french } from '../lib/radar/explorer-data';
 import { englishExplorer } from '../lib/radar/english-explorer';
@@ -141,7 +141,7 @@ const views = [
           'Live images follow new releases. Frozen copies include the SVG in the HTML. Use the check link to review the original data when you return.',
         )}
       </p>
-      <ChartInk id="paths-ink" {language} />
+      {graphics.length > 0 && <ChartTheme {language} />}
       {graphics.map(
         ({
           graphic: g,
@@ -157,6 +157,7 @@ const views = [
           <article class="rp-publication" data-chart={key}>
             <div>
               <img
+                data-chart-asset
                 src={livePath}
                 alt={g.alt}
                 width={g.width}
@@ -175,7 +176,7 @@ const views = [
             <div>
               <h3>{g.title}</h3>
               <div class="rs-links">
-                <a href={livePath} download>
+                <a href={livePath} data-chart-asset download>
                   {t('Télécharger le SVG', 'Download SVG')}
                 </a>
                 <a href={page}>
@@ -199,6 +200,7 @@ const views = [
                       : t('HTML actualisé', 'Live HTML')}
                   </summary>
                   <textarea
+                    data-chart-snippet
                     aria-label={
                       g.title +
                       ' · ' +

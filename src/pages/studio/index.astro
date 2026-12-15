@@ -1,5 +1,5 @@
 ---
-import ChartInk from '../../components/ChartInk.astro';
+import ChartTheme from '../../components/ChartTheme.astro';
 import Base from '../../layouts/Base.astro';
 import Icon from '../../components/Icon.astro';
 import { studioCreditHeight, studioRights } from '../../lib/studio-rights';
@@ -222,9 +222,8 @@ const institutes = [
         <select id="studio-card"></select>
       </div>
       <figure>
-        <figcaption class="reading-meta">
-          <span class="studio-file-label">Aperçu du fichier</span>
-          <ChartInk id="studio-ink" />
+        <figcaption>
+          <ChartTheme target="studio" />
         </figcaption>
         <img
           id="studio-img"
@@ -276,6 +275,12 @@ const institutes = [
         <noscript>
           <a href={first.live} download="polradar-inflation.svg">
             Télécharger le SVG de l’inflation
+          </a>
+          <a
+            href={'/carbone' + first.live}
+            download="polradar-inflation-carbone.svg"
+          >
+            Télécharger le SVG Carbone
           </a>
         </noscript>
       </div>

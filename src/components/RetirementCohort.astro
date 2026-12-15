@@ -1,4 +1,5 @@
 ---
+import ChartTheme from './ChartTheme.astro';
 import Base from '../layouts/Base.astro';
 import EverydayMissingPositions from './EverydayMissingPositions.astro';
 import { everydayCoverageById } from '../lib/everyday-data';
@@ -319,11 +320,13 @@ const retailleau = programmes.find(({ versionId }) =>
       </div>
     </section>
 
+    <ChartTheme {language} />
     <nav
       class="feature-actions"
       aria-label={t('Approfondir les retraites', 'Explore pensions')}
     >
       <a
+        data-chart-asset
         class="button retirement-download"
         href={t(
           retirementPath + cohort.id + '.svg',

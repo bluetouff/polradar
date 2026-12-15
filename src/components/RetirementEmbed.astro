@@ -61,9 +61,10 @@ const modes = [
 ---
 
 {translatedChart ? (
-  <EnglishStudioEmbed item={translatedChart} />
+  <EnglishStudioEmbed externalTheme item={translatedChart} />
 ) : (
   <GraphicWorkbench
+    externalTheme
     {language}
     intro={t(
       `Une image avec sa source, sans script ni traceur. Génération sélectionnée · ${label}.`,

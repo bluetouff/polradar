@@ -1,4 +1,5 @@
 ---
+import ChartTheme from './ChartTheme.astro';
 import AplResult from './AplResult.astro';
 import Icon from './Icon.astro';
 import SruResult from './SruResult.astro';
@@ -219,18 +220,13 @@ const sampleUrl = sruImageUrl(sample.svg);
               </summary>
             )}
             <ChartPanel>
-              <span class="chart-preview-label">
-                {t('Aperçu du graphique', 'Chart preview')}
-                <span>
-                  {t(' · Export en couleurs', ' · Full-colour export')}
-                </span>
-              </span>
+              <ChartTheme {language} target="commune" />
               <img
                 data-chart
                 width="600"
                 height="320"
                 alt={sample.alt}
-                src={sruImageUrl(sample.preview)}
+                src={sampleUrl}
               />
               <ExportCaption>
                 <button
