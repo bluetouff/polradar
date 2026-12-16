@@ -2340,7 +2340,7 @@
     "couverture": "extraits"
   },
   "ed-src-cf651445ed12afd7e2e2": {
-    "entree": "bd8ac0011e68ee1a9fbc41e8a927c398399dff8fb30177f3000fd4b0fa6a7fe0",
+    "entree": "045b2d48fc8c52492af4c6ef7f5bd533044d17eb8ca37d3f45d09f31a1d35494",
     "couverture": "extraits"
   },
   "ed-src-da1db9a8409876a7b58a": {
@@ -2597,7 +2597,7 @@
     "couverture": "extraits"
   },
   "france2-lisnard-heure-verite-20261210": {
-    "entree": "5763596ce18000a00ddb0b0973f83f1610e2c09df72ded1dd69cfe607b8bc7b5",
+    "entree": "0a853ce655d529d54fd2f6126a7c7165335b6b193c16a509a93ca7082bc26137",
     "couverture": "extraits"
   },
   "ge-etat-resilience": {
@@ -3424,9 +3424,14 @@
     "revoirLe": "2027-01-08"
   },
   "le-monde-lisnard-heure-verite-20261211": {
-    "entree": "83ae29f4ca270cddcfe145d80fbd1ebc94c2c5d1654d362a7fb5a4c43cbdb667",
+    "entree": "9c427b89fd18a5f35b08c3754ecfcfa3706ece3881eeae82c871e23920830edb",
     "couverture": "repere",
-    "revoirLe": "2027-01-16"
+    "revoirLe": "2027-01-17"
+  },
+  "le-monde-lisnard-incivisme-20261215": {
+    "entree": "540e2b4ecb8194408f8d51ee036b3fc814794549f01a8443823fe89feaedd4aa",
+    "couverture": "repere",
+    "revoirLe": "2027-01-15"
   },
   "legendre-manifeste-64": {
     "entree": "9f4d500fbe90768f31546086c7b0d3279d43dd9f06a3b65f8a3a0c490dc90910",
@@ -4306,6 +4311,21 @@
     "entree": "3b441c8488a5c7cfe92e1e31f078398c3e57b2859cc0822adc4a50be0c5c1afa",
     "couverture": "extraits"
   },
+  "lisnard-entretien-rtl-20261215-382s": {
+    "entree": "aceb5088a1f6d649a3dc9e47161d246168d93d171c86d843b40986cb47efdcc9",
+    "couverture": "repere",
+    "revoirLe": "2027-01-19"
+  },
+  "lisnard-entretien-rtl-20261215-563s": {
+    "entree": "935fa44519437a72625c101fd8a6719eb74dd3054220f6990e9b942c6d9d25b7",
+    "couverture": "repere",
+    "revoirLe": "2027-01-15"
+  },
+  "lisnard-entretien-rtl-20261215-858s": {
+    "entree": "e069b4001dc187c9c9b23a19503d032ebfd330866f063307ae273cd5701a846e",
+    "couverture": "repere",
+    "revoirLe": "2027-01-15"
+  },
   "lisnard-evaluation-debat-national-ecole-video": {
     "entree": "3b2bd549a7cadcca356509b11046c8092ef4c9d22491ebdc2b4754101c14a5e5",
     "couverture": "repere",
@@ -4547,9 +4567,9 @@
     "couverture": "extraits"
   },
   "lisnard-video-awwtguq2da-3326": {
-    "entree": "34b612e8dd69bc05d9eb314afc2203ecf0439dc4679260bed4dbe3db33d9f990",
+    "entree": "29ba9bfafb354d18ddfc60fcbc563730796f7dea72ada19e34e7e26e318a7b8f",
     "couverture": "repere",
-    "revoirLe": "2026-12-14"
+    "revoirLe": "2027-01-21"
   },
   "lisnard-video-farhpyvt18y-2642": {
     "entree": "86b3b197a89095e18f53b8ba286baa883e0c7e363e5ee21f1dbe72c000f77f92",
@@ -6562,9 +6582,9 @@
     "revoirLe": "2026-12-17"
   },
   "polony-food-2026-11-19-achats": {
-    "entree": "d92913eb661bc5f5bc394185780787210f02514d3838dbb1926d4278eb7e133b",
+    "entree": "60355ae1970a2529093f02c172cdfebf73da81441bbb3cfb5a41def0f9eae920",
     "couverture": "repere",
-    "revoirLe": "2027-01-11"
+    "revoirLe": "2027-01-20"
   },
   "polony-food-2026-11-19-cantines": {
     "entree": "1094b97d8aff7466042e8fcf2e5c5a5f69f9e6efe9c42bb6a97d1990eb5465ac",
@@ -6577,9 +6597,9 @@
     "revoirLe": "2026-12-16"
   },
   "polony-food-2026-11-19-eau": {
-    "entree": "e305b2998ad6462a99afb9c4f32062e84ae77c2e1ca0254d4a9f4427e5f9e325",
+    "entree": "806c459c5feca6f9139a2c71ff07604d72c6cb78d2f48ffdfb3903ca44334231",
     "couverture": "repere",
-    "revoirLe": "2026-12-14"
+    "revoirLe": "2027-01-17"
   },
   "polony-food-2026-11-19-guyane": {
     "entree": "07da569d028648c8bf156b6067f7deb28463126190bd44010403437fc0869143",
@@ -6612,9 +6632,9 @@
     "revoirLe": "2027-01-11"
   },
   "polony-grand-oral-20261206-1351s": {
-    "entree": "dae75c56e8f2500547cb65ad0f592db91e945413e57eaacc22f0c821f22ad457",
+    "entree": "d74cdf148550788a6e143681d4dad88a0e2acf20e29c777a36cb81844c5e703f",
     "couverture": "repere",
-    "revoirLe": "2027-01-08"
+    "revoirLe": "2027-01-20"
   },
   "polony-grand-oral-20261206-1401s": {
     "entree": "bf3894582b6225e3044c7d345d627d9980083292e36fe2d3ae0a79d7b06aac02",
@@ -6627,9 +6647,9 @@
     "revoirLe": "2027-01-12"
   },
   "polony-grand-oral-20261206-2257s": {
-    "entree": "1df2aa97acbe8f63dc4e0a2a28f1198184b80b4eecd5916dc2b50aeaf9f60b76",
+    "entree": "7d6b6d1b659c2f6715d281ea2f120340e2e749e5abf1d8d6c1619fceab44e405",
     "couverture": "repere",
-    "revoirLe": "2027-01-08"
+    "revoirLe": "2027-01-21"
   },
   "polony-grand-oral-20261206-2269s": {
     "entree": "297c38950d52857d6df93b21cb4f6cf7d6c52f1b56cf5c79676792c4511437d8",
@@ -6646,7 +6666,7 @@
     "couverture": "extraits"
   },
   "polony-inter-production-octobre": {
-    "entree": "5b334fc533ec59a5a9ee6d175134414553f910de32e13c73c75f83017fa71af7",
+    "entree": "5bce6b244f6a926961c19589ca8e8256ea1a45eef2a9dd7f1588c5687cbe777c",
     "couverture": "extraits"
   },
   "polony-programme-handicap-2027": {
@@ -6662,7 +6682,7 @@
     "couverture": "extraits"
   },
   "polony-projet-eau": {
-    "entree": "181969b92648dcc81cf7f1515454207479c11cb4a11d556dc8c1a08940583770",
+    "entree": "66c05bcf1551fd837cecd1a84e733f99befe26841d7794363155161a370ed829",
     "couverture": "extraits"
   },
   "polony-projet-enfants": {
@@ -6686,7 +6706,7 @@
     "couverture": "extraits"
   },
   "polony-projet-paysans": {
-    "entree": "951c7d8caa5ac66c2294029f7799e890edcaa8732899ceabf0621dfbe8679954",
+    "entree": "1809f41a47d29b0188e4b38a77035ad0ad84ca1b5ded99f8863d3562c286e120",
     "couverture": "extraits"
   },
   "polony-projet-train": {
@@ -6775,13 +6795,14 @@
     "revoirLe": "2026-12-16"
   },
   "polony-vision": {
-    "entree": "a5fdbce708150345f8b9300310199e1fd5aa1e6752e922554ec5c8002303f5f7",
+    "entree": "f7d0729e95674c5f2e3fa68afcda61dde464c1d854089b542bd0ebbf483db063",
     "couverture": "repere",
-    "revoirLe": "2026-12-19"
+    "revoirLe": "2026-12-25"
   },
   "polony-zinfos-reunion-2026": {
-    "entree": "038ef19272f7a73224238ee14b5b88f7cd8ec601c39633df3c35e39b79961c44",
-    "couverture": "extraits"
+    "entree": "38ea2b6b88a8d4014bde84eafff44311be284af176fbd0670e82b2f37592c7ea",
+    "couverture": "repere",
+    "revoirLe": "2026-12-23"
   },
   "pp-acte-i-integral": {
     "entree": "7c6552e8a0388d5f481cc4c0691b6d073620f7fe9b1323d537cdec0fef3f8d3b",
@@ -6887,7 +6908,7 @@
     "couverture": "extraits"
   },
   "restos-paris-debat-solidarite": {
-    "entree": "1553ffa14001c814dbe2af532c91cd1bbbd02901b0daa1fab867dc4d4518b39b",
+    "entree": "56de6730642e6089c14d25fade3b96b3553cf2428f7a27b4855ffc62d457ec47",
     "couverture": "extraits"
   },
   "retailleau-32-md-economies": {
