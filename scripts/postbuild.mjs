@@ -84,6 +84,14 @@ if (!compactSearch) await rm(compactPath, { force: true });
 execFileSync('python3', ['scripts/render-carbon-charts.py'], {
   stdio: 'inherit',
 });
+// Include the reviewed English vocabulary before computing page and release digests.
+execFileSync(
+  'python3',
+  ['scripts/build-search-passages.py', root, '--english'],
+  {
+    stdio: 'inherit',
+  },
+);
 const files = await walk(root);
 const known = new Set(files);
 known.add(path.join(root, 'build.json'));

@@ -9,6 +9,38 @@ passages = runpy.run_path(str(Path(__file__).resolve().parents[2] / 'scripts/bui
 
 
 class PublishedPassagesTest(unittest.TestCase):
+    def test_english_vocabulary_only_uses_visible_reviewed_prose(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / 'api').mkdir()
+            article = root / 'en/explainers/canals'
+            article.mkdir(parents=True)
+            edition = root / 'api/presentations-en.json'
+            record = dict(id='canals', url='/en/explainers/canals/', title='Canals')
+            edition.write_text(json.dumps(dict(explainers=[record])))
+            (article / 'index.html').write_text("""
+                <nav><p>Menu</p></nav><article class="prose"><h2>Waterways</h2>
+                <p>Lock &amp; <a href="https://example.org/">bridge</a> lock.</p>
+                <p hidden>draft</p><script>hidden</script><section class="article-sources">
+                <p>Credits</p></section></article>""")
+            index = passages['index_english_explainers']
+            index(root)
+            data = edition.read_bytes()
+            self.assertEqual(json.loads(data)['explainers'],
+                             [dict(record, searchTerms='bridge lock waterways')])
+            index(root)
+            self.assertEqual(edition.read_bytes(), data)
+            (article / 'index.html').write_text('<article class="prose"><p hidden>draft</p></article>')
+            with self.assertRaises(ValueError):
+                index(root)
+            (article / 'index.html').write_text('<article class="prose"><p>' + 'a' * 32769 + '</p></article>')
+            with self.assertRaises(ValueError):
+                index(root)
+            for bad in [dict(record, id='../canals'), dict(record, url='/en/explainers/other/')]:
+                edition.write_text(json.dumps(dict(explainers=[bad])))
+                with self.assertRaises(ValueError):
+                    index(root)
+
     def test_article_table_notes_links_and_private_controls(self):
         html = '''<article class="prose"><h2 id="secteur">Secteur nord</h2>
         <p>Les <b>chenaux</b> sont ouverts. <a href="https://example.org/registre#r">Registre</a></p>

@@ -89,6 +89,7 @@ type englishQuestionPresentation struct {
 }
 
 type englishExplainer struct {
+	SearchTerms     string `json:"searchTerms,omitempty"`
 	ID              string `json:"id"`
 	Title           string `json:"title"`
 	Description     string `json:"description"`
@@ -98,6 +99,7 @@ type englishExplainer struct {
 }
 
 type englishEdition struct {
+	terms          explainerIndex
 	explainers     map[string]englishExplainer
 	questions      map[string]englishQuestionPresentation
 	questionTitles map[string]string
@@ -155,6 +157,7 @@ func (c *snapshot) readEnglishEdition() (englishEdition, error) {
 		return englishEdition{}, invalidCorpus
 	}
 	result := englishEdition{
+		terms:          make(explainerIndex),
 		explainers:     make(map[string]englishExplainer, len(doc.Explainers)),
 		questions:      make(map[string]englishQuestionPresentation, len(doc.Questions)),
 		questionTitles: make(map[string]string, len(doc.Questions)),
@@ -205,11 +208,12 @@ func (c *snapshot) readEnglishEdition() (englishEdition, error) {
 	// The site emits an explainer only when its translation matches the
 	// original version. Catalogue hits carry an ID and URL but no version.
 	for _, e := range doc.Explainers {
-		if !documentaryNodeID.MatchString(e.ID) || strings.TrimSpace(e.Title) == "" || strings.TrimSpace(e.Description) == "" ||
+		if len(e.SearchTerms) > 32<<10 || !documentaryNodeID.MatchString(e.ID) || strings.TrimSpace(e.Title) == "" || strings.TrimSpace(e.Description) == "" ||
 			len(e.OriginalVersion) != sha256.Size*2 || strings.Trim(e.OriginalVersion, "0123456789abcdef") != "" ||
 			e.URL != "/en/explainers/"+e.ID+"/" || e.OriginalURL != "/dossiers/"+e.ID+"/" || result.explainers[e.ID].ID != "" {
 			return englishEdition{}, invalidCorpus
 		}
+		result.terms.add(e)
 		result.explainers[e.ID] = e
 	}
 	for _, q := range doc.Questions {
@@ -274,9 +278,9 @@ func (edition englishEdition) attachItems(p *englishAnswerPresentation, results 
 	}
 	for _, item := range results {
 		add(item.ID, item.Version, item.URL)
-		if id, ok := strings.CutPrefix(item.ID, "dossier-"); ok && item.Status == "dossier" && item.Version == "" {
+		if id, ok := strings.CutPrefix(item.ID, "dossier-"); ok {
 			key := [2]string{item.ID, item.Version}
-			if e, found := edition.explainers[id]; found && !seen[key] && item.URL == site+e.OriginalURL {
+			if e, found := edition.explainers[id]; found && !seen[key] && e.matches(item) {
 				p.Items = append(p.Items, englishItemPresentation{
 					ID: item.ID, Title: e.Title, Summary: e.Description, Review: "editorial", URL: site + e.URL,
 				})

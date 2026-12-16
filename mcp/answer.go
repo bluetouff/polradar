@@ -459,6 +459,7 @@ func (c *snapshot) answerContext(ctx context.Context, a answerArgs) (any, bool, 
 		}
 	}
 	resolved := a
+	var explainers []englishExplainer
 	if _, exact := c.catalogueQuestion(strings.TrimSpace(a.Question)); !exact {
 		if resolved.Language == "" && isEnglishQuestion(a.Question) {
 			resolved.Language = "en"
@@ -472,11 +473,13 @@ func (c *snapshot) answerContext(ctx context.Context, a answerArgs) (any, bool, 
 				}
 				if id := edition.questionTitles[normalize(a.Question)]; id != "" {
 					resolved.Question = "question-" + id
+				} else if !strings.Contains(a.Question, "://") {
+					explainers = edition.findExplainers(a.Question)
 				}
 			}
 		}
 	}
-	value, empty, err := c.answerQuestionContext(ctx, resolved, offset)
+	value, empty, err := c.answerQuestionContext(ctx, resolved, offset, explainers)
 	if result, ok := value.(documentaryAnswer); ok && len(a.Include) != 0 {
 		value, empty, err = c.answerIncluded(ctx, resolved, result)
 	}
@@ -487,14 +490,14 @@ func (c *snapshot) answerContext(ctx context.Context, a answerArgs) (any, bool, 
 	return c.presentAnswer(value, empty, err, resolved.Language, false)
 }
 
-func (c *snapshot) answerQuestionContext(ctx context.Context, a answerArgs, offset int) (any, bool, error) {
+func (c *snapshot) answerQuestionContext(ctx context.Context, a answerArgs, offset int, explainers []englishExplainer) (any, bool, error) {
 	subject := strings.TrimSpace(a.Question)
 	navigation := navigateToDocument.FindStringSubmatch(subject)
 	if navigation != nil {
 		subject = strings.Trim(navigation[1], " \t«»\"?!.")
 	}
 	if key, exact := c.catalogueQuestion(subject); exact || a.Mode == "recherche" || navigation != nil {
-		result, err := c.discoverFilteredDocuments(ctx, subject, key, exact, offset, a.Constraints)
+		result, err := c.discoverFilteredDocuments(ctx, subject, key, exact, offset, a.Constraints, explainers)
 		if err != nil {
 			return nil, false, err
 		}

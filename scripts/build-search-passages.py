@@ -188,6 +188,27 @@ def encoded(value):
     return (json.dumps(value, ensure_ascii=False, separators=(',', ':')) + '\n').encode()
 
 
+def index_english_explainers(site):
+    # Only the version-matched translations published by Astro are eligible.
+    # This vocabulary locates originals, never supplies a quotation.
+    path = site / 'api/presentations-en.json'
+    edition = json.loads(path.read_bytes())
+    for item in edition['explainers']:
+        slug = item['id']
+        if not re.fullmatch(r'[a-zA-Z0-9]+(?:-[a-zA-Z0-9]+)*', slug) or item['url'] != f'/en/explainers/{slug}/':
+            raise ValueError('Invalid English explainer path')
+        page = site / 'en/explainers' / slug / 'index.html'
+        words = set()
+        for heading, _, text, _ in page_passages(page.read_text(encoding='utf-8'), 'explainer'):
+            words.update(re.findall(r'[^\W_]+', (heading + ' ' + text).lower()))
+        if not words:
+            raise ValueError(f'No English explainer text for {slug}')
+        item['searchTerms'] = ' '.join(sorted(words))
+        if len(item['searchTerms'].encode()) > 32 * 1024:
+            raise ValueError(f'English vocabulary too large for {slug}')
+    path.write_bytes(encoded(edition))
+
+
 def measure_passages(corpus, sources, verified, emit):
     """Keep the original quotation separate from the fiche's editorial locator."""
     versions = {(v['measureId'], v['number']): v['id'] for v in corpus['versions']}
@@ -339,4 +360,7 @@ def build(site, data):
 
 
 if __name__ == '__main__':
-    print(build(Path(sys.argv[1]), ROOT / 'src/data'))
+    if sys.argv[2:] == ['--english']:
+        index_english_explainers(Path(sys.argv[1]))
+    else:
+        print(build(Path(sys.argv[1]), ROOT / 'src/data'))

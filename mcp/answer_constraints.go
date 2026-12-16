@@ -204,7 +204,7 @@ func (c *snapshot) answerConstrained(ctx context.Context, result *documentaryAns
 	}
 	if f.CatalogueYear != "" { // The catalogue year is not a source publication date.
 		key, exact := c.catalogueQuestion(args.Question)
-		found, err := c.discoverFilteredDocuments(ctx, args.Question, key, exact, args.Offset, &f)
+		found, err := c.discoverFilteredDocuments(ctx, args.Question, key, exact, args.Offset, &f, nil)
 		*result = found
 		return true, err
 	}

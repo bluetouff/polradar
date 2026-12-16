@@ -437,6 +437,7 @@ func TestEnglishExplainerPublication(t *testing.T) {
 		func(x *englishExplainer) { x.OriginalVersion = strings.Repeat("g", 64) },
 		func(x *englishExplainer) { x.OriginalVersion = "" },
 		func(x *englishExplainer) { x.Description = " " },
+		func(x *englishExplainer) { x.SearchTerms = strings.Repeat("x", (32<<10)+1) },
 		func(x *englishExplainer) { x.ID = ".."; x.URL = "/en/explainers/../"; x.OriginalURL = "/dossiers/../" },
 	} {
 		bad := e
