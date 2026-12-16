@@ -55,7 +55,11 @@ const frenchHref = (href: string) =>
   }
   description={copy(item.context)}
   language={language}
-  lastModified={digitalLawAsOf}
+  lastModified={
+    item.parliament?.adoptedOn && item.parliament.adoptedOn > digitalLawAsOf
+      ? item.parliament.adoptedOn
+      : digitalLawAsOf
+  }
   alternatePath={english ? item.href : englishDigitalLawPath(item.slug)}
   section="/numerique/"
 >
@@ -242,7 +246,14 @@ const frenchHref = (href: string) =>
                 )}
                 <div class="law-byline">
                   <span>{t('Projet de loi', 'Government bill')}</span>
-                  <span>{t('Première lecture', 'First reading')}</span>
+                  {item.parliament.adoptedOn ? (
+                    <time datetime={item.parliament.adoptedOn}>
+                      {t('Adoption définitive', 'Final passage')} ·{' '}
+                      {date(item.parliament.adoptedOn)}
+                    </time>
+                  ) : (
+                    <span>{t('Première lecture', 'First reading')}</span>
+                  )}
                 </div>
                 <h3>{copy(item.parliament.title)}</h3>
                 <p>{copy(item.parliament.body)}</p>
@@ -269,6 +280,25 @@ const frenchHref = (href: string) =>
                       </li>
                     ))}
                   </ol>
+                )}
+                {[
+                  'acces-communications',
+                  'cybersecurite',
+                  'signalement-cyber',
+                ].includes(item.id) && (
+                  <a
+                    class="law-vote-link"
+                    href={t(
+                      '/dossiers/nis2-vote-assemblee-senat/',
+                      '/en/explainers/nis2-vote-assemblee-senat/',
+                    )}
+                  >
+                    {t(
+                      'NIS 2 et chiffrement, les votes expliqués',
+                      'NIS 2 and encryption votes explained',
+                    )}{' '}
+                    <Icon name="arrow" />
+                  </a>
                 )}
                 {item.id === 'acces-communications' && (
                   <a

@@ -14,6 +14,9 @@ func TestLegislativeOutcomeIntent(t *testing.T) {
 		{"La proposition de loi sur l’accès gratuit aux bibliothèques a-t-elle été adoptée ?", true},
 		{"Le texte sur les médiathèques est-il passé ?", true},
 		{"Comment le Sénat a-t-il tranché sur les bibliothèques ?", true},
+		{"Les députés ont-ils supprimé l’article 8 sur les bibliothèques ?", true},
+		{"Le Sénat a-t-il rétabli l’article premier ?", true},
+		{"Les députés ont-ils retiré l’article 3 de leur programme ?", false},
 		{"Que proposent les députés pour les bibliothèques ?", false},
 		{"Quel programme a été adopté par les députés du parti ?", false},
 		{"Les députés ont-ils adopté le troisième programme national de renouvellement urbain ?", true},
@@ -23,6 +26,34 @@ func TestLegislativeOutcomeIntent(t *testing.T) {
 	} {
 		if got := answerIntent(normalize(tc.question), nil, ""); (got == "scrutin") != tc.vote {
 			t.Errorf("%s : intention %s", tc.question, got)
+		}
+	}
+}
+
+func TestNumberedBallotChamber(t *testing.T) {
+	for _, tc := range []struct{ id, institution, chamber, legislature, want string }{
+		{"senat-2025-34", "senat", "senat", "", "34"},
+		{"senat-2025-34", "senat", "", "", ""},
+		{"senat-2025-34", "senat", "senat", "17", ""},
+		{"senat-2025-34", "assemblee", "senat", "", ""},
+		{"senat-2025-34x", "senat", "senat", "", ""},
+		{"an17-34", "assemblee", "senat", "", ""},
+		{"an17-34", "assemblee", "", "", "34"},
+		{"VTANR5L17V34", "assemblee", "assemblee", "16", ""},
+		{"VTANR5L17V34", "assemblee", "assemblee", "17", "34"},
+	} {
+		got := numberedBallot(&actRow{ID: tc.id, Institution: tc.institution}, tc.chamber, tc.legislature)
+		if got != tc.want {
+			t.Errorf("%+v : numéro %q", tc, got)
+		}
+	}
+}
+
+func TestEditorialArticleSuffix(t *testing.T) {
+	const title = "amendement de suppression de l article 16 bis"
+	for _, article := range []string{"article 16", "article 16 ter", "article 16 quater"} {
+		if matchesEditorialVoteScope(article, title) {
+			t.Errorf("%s ne doit pas viser l’article 16 bis", article)
 		}
 	}
 }
@@ -79,6 +110,9 @@ func TestPublishedEditorialVoteAnswer(t *testing.T) {
 	for _, tc := range []struct {
 		id, question, forVotes, against, abstained, decision string
 	}{
+		{"senat-2026-263", "Quel résultat au scrutin 263 du Sénat sur NIS 2 ?", "342", "1", "1", "adopté"},
+		{"senat-2026-263", "Quel est le résultat du scrutin public n° 263 au Sénat le 15 décembre 2026 ?", "342", "1", "1", "adopté"},
+		{"an17-9794", "Les députés ont-ils supprimé l’article 16 bis sur le chiffrement des messageries ?", "69", "37", "1", "adopté"},
 		{"senat-2026-254", "Au Sénat, combien de voix contre en seconde lecture sur la nationalisation d’ArcelorMittal ?", "114", "230", "0", "rejeté"},
 		{"senat-2026-260", "Quel décompte au Sénat pour les amendements de suppression de l’article sur les peines minimales pour les policiers ?", "326", "18", "0", "adopté"},
 		{"senat-2026-252", "Le 9 décembre 2026, quel décompte au Sénat sur la défiscalisation des pensions alimentaires ?", "343", "0", "0", "adopté"},

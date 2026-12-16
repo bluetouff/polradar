@@ -125,6 +125,13 @@ func actCoverage(x *actIndex, a dataArgs) string {
 				return "session-examinee"
 			}
 		}
+		// An individual published vote can precede the archive for a full session.
+		for i := range x.Actes {
+			row := &x.Actes[i]
+			if row.Institution == "senat" && row.Nature == "vote" && row.Date == a.Debut {
+				return "couverture-partielle"
+			}
+		}
 		return "periode-hors-registre"
 	}
 	return "couverture-partielle"

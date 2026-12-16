@@ -99,6 +99,26 @@ test('pagination, élections distinctes et période des séances recensées', as
   );
 });
 
+test('un scrutin du Sénat est consultable avant la publication de la session complète', async ({
+  page,
+}) => {
+  const url =
+    '/votes/recherche/?institution=senat&nature=vote&debut=2026-12-15&fin=2026-12-15&theme=numerique';
+  await page.goto(url);
+  await expect(
+    page
+      .locator(
+        '[data-act-list] a[href="https://www.senat.fr/scrutin-public/2026/scr2026-263.html"]',
+      )
+      .first(),
+  ).toBeVisible();
+  await page.goto(url + '&query=inexistant');
+  await expect(page.getByRole('status')).toContainText('Aucun résultat.');
+  await expect(page.getByRole('status')).not.toContainText(
+    'hors des séances examinées',
+  );
+});
+
 test('le thème Numérique filtre les actes et reste sélectionné au rechargement', async ({
   page,
   request,
@@ -117,6 +137,7 @@ test('le thème Numérique filtre les actes et reste sélectionné au rechargeme
   });
   await search.press('Enter');
   await expect(page).toHaveURL(/theme=numerique/u);
+  await expect(page.locator('[data-act-list] article')).toHaveCount(1);
   const cyber = page
     .locator('[data-act-list] article')
     .filter({ hasText: 'renforcement de la cybersécurité' });
@@ -127,7 +148,12 @@ test('le thème Numérique filtre les actes et reste sélectionné au rechargeme
   );
   await page.reload();
   await expect(theme).toHaveValue('numerique');
+  await expect(page.locator('[data-act-list] article')).toHaveCount(1);
   await expect(official).toBeVisible();
+  await expect(official).toHaveAttribute(
+    'href',
+    'https://www.assemblee-nationale.fr/dyn/17/scrutins/9916',
+  );
   expect(
     await page.evaluate(() => document.documentElement.scrollWidth),
   ).toBeLessThanOrEqual(390);
@@ -138,10 +164,15 @@ test('le thème Numérique filtre les actes et reste sélectionné au rechargeme
   expect(themes.numerique).toBe('Numérique');
   for (const id of [
     'VTANR5L17V9916',
+    'an17-9794',
+    'an17-10427',
+    'senat-2026-263',
     'sen2017-98-donnees',
     'MTG-PL-2024-03-13-DEC-166051',
   ]) {
-    expect(actes.find((act) => act.id === id)?.themes).toContain('numerique');
+    expect(
+      actes.find((act) => act.id === id || act.scrutinEditorial === id)?.themes,
+    ).toContain('numerique');
   }
   const elan = actes.find((act) => act.id === 'VTANR5L15V928');
   expect(elan).toBeDefined();

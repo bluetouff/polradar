@@ -1364,7 +1364,7 @@
     "kind": "institution",
     "published": null,
     "watch": false,
-    "checked": "2026-11-19"
+    "checked": "2026-12-16"
   },
   {
     "id": "assemblee-resilience-amendement-358",
@@ -1373,7 +1373,7 @@
     "kind": "institution",
     "published": null,
     "watch": false,
-    "checked": "2026-11-19"
+    "checked": "2026-12-16"
   },
   {
     "id": "assemblee-resilience-seance-chiffrement",
@@ -1382,7 +1382,7 @@
     "kind": "institution",
     "published": null,
     "watch": false,
-    "checked": "2026-11-19"
+    "checked": "2026-12-16"
   },
   {
     "id": "assemblee-narcotrafic-debat-chiffrement",
@@ -1391,7 +1391,7 @@
     "kind": "institution",
     "published": null,
     "watch": false,
-    "checked": "2026-11-19"
+    "checked": "2026-12-16"
   },
   {
     "id": "legifrance-lcen-article-30",
@@ -1426,7 +1426,7 @@
     "url": "https://www.senat.fr/leg/tas24-078.html",
     "kind": "institution",
     "published": "2025-03-12",
-    "checked": "2026-11-19",
+    "checked": "2026-12-16",
     "watch": false
   },
   {
@@ -1594,7 +1594,7 @@
     "url": "https://www.senat.fr/dossier-legislatif/pjl24-033.html",
     "kind": "institution",
     "published": null,
-    "checked": "2026-11-19",
+    "checked": "2026-12-16",
     "watch": false
   },
   {
@@ -28726,7 +28726,7 @@
     "publisher": "Assemblée nationale",
     "kind": "institution",
     "published": null,
-    "checked": "2026-12-15",
+    "checked": "2026-12-16",
     "watch": false
   },
   {
@@ -29063,5 +29063,67 @@
     "published": "2026-12-15",
     "checked": "2026-12-16",
     "watch": false
+  },
+  {
+    "id": "senat-cmp-resilience-20261210",
+    "title": "Sénat · Accord de la commission mixte paritaire et suppression de l’article 16 bis",
+    "url": "https://www.senat.fr/salle-de-presse/communiques-de-presse/presse/10-12-2026/resilience-et-cybersecurite-accord-de-cmp.html",
+    "publisher": "Sénat",
+    "kind": "institution",
+    "published": "2026-12-10",
+    "checked": "2026-12-16",
+    "watch": false
+  },
+  {
+    "id": "senat-cyber-texte-45-20261215",
+    "title": "Sénat · Résilience et cybersécurité, texte définitif n° 45, édition provisoire",
+    "url": "https://www.senat.fr/petite-loi-ameli/2026-2027/267.html",
+    "publisher": "Sénat",
+    "kind": "institution",
+    "published": "2026-12-15",
+    "checked": "2026-12-16",
+    "watch": false
+  },
+  {
+    "id": "senat-cyber-seance-20261215",
+    "title": "Sénat · Débat et adoption définitive du projet de loi sur la cybersécurité",
+    "url": "https://www.senat.fr/cra/s20261215/s20261215_4.html",
+    "publisher": "Sénat",
+    "kind": "institution",
+    "published": "2026-12-15",
+    "checked": "2026-12-16",
+    "watch": false
+  },
+  {
+    "id": "senat-cyber-scrutin-263-20261215",
+    "title": "Sénat · Scrutin public n° 263 du 15 décembre 2026 sur la cybersécurité",
+    "url": "https://www.senat.fr/scrutin-public/2026/scr2026-263.html",
+    "publisher": "Sénat",
+    "kind": "institution",
+    "published": "2026-12-15",
+    "checked": "2026-12-16",
+    "watch": false
+  },
+  {
+    "id": "lecornu-nis2-20261215",
+    "title": "Sébastien Lecornu · Annonce de l’adoption du projet de loi sur la cybersécurité",
+    "url": "https://x.com/SebLecornu/status/2132929299506495893",
+    "publisher": "Sébastien Lecornu",
+    "kind": "presse",
+    "published": "2026-12-15",
+    "checked": "2026-12-16",
+    "watch": false,
+    "originalFormat": "declaration"
+  },
+  {
+    "id": "bluetouff-nis2-chiffrement-20261216",
+    "title": "Bluetouff · Réaction à la suppression de l’article 16 bis et au délai de transposition de NIS 2",
+    "url": "https://x.com/bluetouff/status/2133137041055506879",
+    "publisher": "Bluetouff",
+    "kind": "presse",
+    "published": "2026-12-16",
+    "checked": "2026-12-16",
+    "watch": false,
+    "originalFormat": "declaration"
   }
 ]

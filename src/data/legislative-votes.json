@@ -2957,6 +2957,103 @@
           "context": "La campagne de Marine Le Pen évoque la reconstruction et les indemnisations à Mayotte après Chido. L’article 2 bis A traite des autorisations d’urbanisme après un sinistre majeur, sans limiter le dispositif à Mayotte."
         }
       ]
+    },
+    {
+      "id": "an17-9794",
+      "chamber": "assemblee",
+      "term": "17e législature",
+      "number": 9794,
+      "contextOnly": true,
+      "date": "2026-11-10",
+      "dateKind": "seance",
+      "title": "Amendement n° 358 du Gouvernement et amendements identiques de suppression de l’article 16 bis du projet de loi relatif à la résilience des infrastructures critiques et au renforcement de la cybersécurité, première lecture",
+      "shortTitle": "Chiffrement des messageries, suppression de l’article 16 bis",
+      "kind": "amendement",
+      "decision": "adopte",
+      "context": "Un vote pour retire la disposition qui aurait interdit de contraindre les fournisseurs de chiffrement à affaiblir la sécurité des communications ou à permettre un accès sans consentement. La suppression ne crée aucune obligation d’installer une porte dérobée.",
+      "tally": {
+        "voters": 107,
+        "expressed": 106,
+        "for": 69,
+        "against": 37,
+        "abstained": 1,
+        "majority": 54,
+        "nonVoters": null
+      },
+      "source": {
+        "title": "Assemblée nationale · scrutin public n° 9794 du 10 novembre 2026",
+        "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/9794",
+        "sha256": "e7e47a99ab788658412a40b8c21d784688d4193266e189c71d390a3da38c86fc",
+        "checkedAt": "2026-12-16T10:54:15+01:00",
+        "locator": "Objet du scrutin, synthèse du vote et résultat des amendements identiques."
+      },
+      "documents": [
+        {
+          "title": "Assemblée nationale · amendement du Gouvernement",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/amendements/1779/AN/358"
+        },
+        {
+          "title": "Assemblée nationale · débat en séance",
+          "url": "https://questions.assemblee-nationale.fr/dyn/17/comptes-rendus/seance/session-ordinaire-de-2026-2027/premiere-seance-du-mardi-10-novembre-2026"
+        }
+      ],
+      "positions": [],
+      "rectification": null
+    },
+    {
+      "id": "senat-2026-263",
+      "chamber": "senat",
+      "term": "Session ordinaire 2026-2027",
+      "number": 263,
+      "contextOnly": true,
+      "date": "2026-12-15",
+      "dateKind": "seance",
+      "title": "Ensemble du texte élaboré par la commission mixte paritaire sur le projet de loi relatif à la résilience des infrastructures critiques et au renforcement de la cybersécurité",
+      "shortTitle": "NIS 2 et infrastructures critiques, vote définitif au Sénat",
+      "kind": "ensemble",
+      "decision": "adopte",
+      "context": "Le Sénat adopte le projet de loi qui transpose notamment la directive NIS 2. Le scrutin porte sur l’ensemble du compromis. La commission mixte paritaire a maintenu le retrait de l’article 16 bis sur le chiffrement. Ce vote ne permet donc pas de déduire une position individuelle sur cet article.",
+      "tally": {
+        "voters": 344,
+        "expressed": 343,
+        "for": 342,
+        "against": 1,
+        "abstained": 1,
+        "majority": null,
+        "nonVoters": 4
+      },
+      "source": {
+        "title": "Sénat · scrutin public n° 263 du 15 décembre 2026",
+        "url": "https://www.senat.fr/scrutin-public/2026/scr2026-263.html",
+        "sha256": "e76d92521480360c6940c10cd11fb5ec4e21cf0f58030daeebefec4f6f868c73",
+        "checkedAt": "2026-12-16T10:54:15+01:00",
+        "locator": "Résultat du scrutin et analyse par groupes politiques. Bruno Retailleau figure parmi les votes pour du groupe Les Républicains."
+      },
+      "documents": [
+        {
+          "title": "Sénat · texte définitif n° 45, édition provisoire",
+          "url": "https://www.senat.fr/petite-loi-ameli/2026-2027/267.html"
+        },
+        {
+          "title": "Sénat · compte rendu de la séance",
+          "url": "https://www.senat.fr/cra/s20261215/s20261215_4.html"
+        },
+        {
+          "title": "Sénat · accord de la commission mixte paritaire",
+          "url": "https://www.senat.fr/salle-de-presse/communiques-de-presse/presse/10-12-2026/resilience-et-cybersecurite-accord-de-cmp.html"
+        }
+      ],
+      "positions": [
+        {
+          "candidate": "retailleau",
+          "officialName": "Bruno Retailleau",
+          "officialId": "retailleau_bruno04033b",
+          "profileUrl": "https://www.senat.fr/senateur/retailleau_bruno04033b.html",
+          "choice": "pour",
+          "groupAtTime": "Les Républicains"
+        }
+      ],
+      "rectification": null
     }
   ],
   "cases": [

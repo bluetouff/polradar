@@ -87,6 +87,24 @@ const scale = (count: number) => (count / vote.voters) * 100;
       </a>
     </div>
   </figure>
+  <p>
+    {t(
+      'Le 10 décembre, la commission mixte paritaire a maintenu la suppression. Le Sénat a voté le texte définitif le 15 décembre, sans cet article.',
+      'On 10 December the joint committee upheld the removal. The Senate passed the final bill without this article on 15 December.',
+    )}{' '}
+    <a href={sourceById('senat-cmp-resilience-20261210').url}>
+      {t('Accord des deux chambres', 'Joint committee agreement')} ↗
+    </a>
+    {' · '}
+    <a
+      href={t(
+        '/dossiers/nis2-vote-assemblee-senat/',
+        '/en/explainers/nis2-vote-assemblee-senat/',
+      )}
+    >
+      {t('Comprendre les votes sur NIS 2', 'Understanding the NIS 2 votes')}
+    </a>
+  </p>
   <div class="encryption-statements">
     {statements.map((statement) => (
       <article>
@@ -106,7 +124,7 @@ const scale = (count: number) => (count / vote.voters) * 100;
     {t('Compte rendu de la séance', 'Official debate transcript')} ↗
   </a>
   <details class="encryption-earlier">
-    <summary>
+    <summary id="narcotrafic-article-8-ter">
       {t('Débat du', 'Debate on')} {date(earlier.date)} ·{' '}
       {t(
         'Article 8 ter sur le narcotrafic',

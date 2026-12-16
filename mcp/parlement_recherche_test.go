@@ -12,6 +12,22 @@ import (
 	"unicode/utf8"
 )
 
+func TestSenateVoteCoverageBeforeFullSession(t *testing.T) {
+	index := &actIndex{Actes: []actRow{
+		{Institution: "senat", Nature: "vote", Date: "2026-12-15"},
+		{Institution: "senat", Nature: "depot", Date: "2026-12-16"},
+		{Institution: "assemblee", Nature: "vote", Date: "2026-12-16"},
+	}, SessionsSenat: []string{"2022"}}
+	for day, want := range map[string]string{
+		"2026-12-15": "couverture-partielle", "2026-12-16": "periode-hors-registre", "2023-04-06": "session-examinee",
+	} {
+		got := actCoverage(index, dataArgs{Debut: day, Fin: day, Institution: "senat", Nature: "vote"})
+		if got != want {
+			t.Errorf("%s : %s, attendu %s", day, got, want)
+		}
+	}
+}
+
 func TestPublishedActSearchRESTAndMCP(t *testing.T) {
 	data := publishedStore(t)
 	root := data.root

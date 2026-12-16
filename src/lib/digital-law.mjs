@@ -72,6 +72,7 @@ export const digitalLawSchema = z.strictObject({
               relatedMeasures: z.array(idSchema).max(5).optional(),
               parliament: rule
                 .extend({
+                  adoptedOn: dateSchema.optional(),
                   stages: z
                     .array(z.strictObject({ date: dateSchema, label: text }))
                     .min(2)
@@ -119,15 +120,22 @@ export function validateDigitalLaw(config, dataset, now = new Date()) {
         errors.push(
           `${item.id} : proposition ou texte parlementaire manquant.`,
         );
-      for (const { refs } of [
+      // Adoption and verification of existing law are distinct dates.
+      const adopted = item.parliament?.adoptedOn;
+      if (adopted && adopted > civilDateInParis(now))
+        errors.push(`${item.id} : date d’adoption future.`);
+      const parliamentaryDate = adopted ?? config.asOf;
+      for (const rule of [
         ...item.rules,
         ...(item.parliament ? [item.parliament] : []),
       ]) {
-        for (const { sourceId } of refs) {
+        const limit =
+          rule === item.parliament ? parliamentaryDate : config.asOf;
+        for (const { sourceId } of rule.refs) {
           const source = sources.get(sourceId);
           if (
             source?.kind !== 'institution' ||
-            (source.published && source.published > config.asOf)
+            (source.published && source.published > limit)
           )
             errors.push(
               `${item.id} : référence juridique invalide (${sourceId}).`,
@@ -136,9 +144,11 @@ export function validateDigitalLaw(config, dataset, now = new Date()) {
       }
       const stages = item.parliament?.stages ?? [];
       if (
+        (adopted && stages.length > 0 && stages.at(-1).date !== adopted) ||
         stages.some(
           ({ date }, index) =>
-            date > config.asOf || (index > 0 && date <= stages[index - 1].date),
+            date > parliamentaryDate ||
+            (index > 0 && date <= stages[index - 1].date),
         )
       )
         errors.push(`${item.id} : étapes parlementaires non chronologiques.`);

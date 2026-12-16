@@ -141,6 +141,23 @@ const expressionCandidates = isExpression
       )}
     </div>
   </header>
+  {(!selection || selection.id === 'protection') && (
+    <p>
+      <a
+        class="inline-action"
+        href={t(
+          '/dossiers/nis2-vote-assemblee-senat/',
+          '/en/explainers/nis2-vote-assemblee-senat/',
+        )}
+      >
+        {t(
+          'NIS 2 · Pourquoi le Parlement a écarté une garantie sur le chiffrement',
+          'NIS 2 · Why Parliament dropped the encryption safeguard',
+        )}{' '}
+        ↗
+      </a>
+    </p>
+  )}
   {isExpression ? (
     <div class="expression-overview">
       <form class="expression-filter" data-expression-filter hidden>

@@ -171,7 +171,7 @@ export function findAct(
   );
 }
 export function coverage(
-  index: Pick<ActIndex, 'seancesEurope' | 'sessionsSenat'>,
+  index: Pick<ActIndex, 'seancesEurope' | 'sessionsSenat' | 'actes'>,
   f: ActFilters,
 ) {
   if (f.debut && f.debut === f.fin && f.institution === 'parlement-europeen') {
@@ -187,8 +187,14 @@ export function coverage(
   ) {
     const year =
       Number(f.debut.slice(0, 4)) - (f.debut.slice(5, 10) < '10-01' ? 1 : 0);
-    return index.sessionsSenat.includes(String(year))
-      ? 'session-examinee'
+    if (index.sessionsSenat.includes(String(year))) return 'session-examinee';
+    return index.actes.some(
+      (row) =>
+        row.institution === 'senat' &&
+        row.nature === 'vote' &&
+        row.date === f.debut,
+    )
+      ? 'couverture-partielle'
       : 'periode-hors-registre';
   }
   return 'couverture-partielle';

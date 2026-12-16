@@ -12,11 +12,28 @@ import (
 	"unicode/utf8"
 )
 
-func assemblyBallotIdentity(id string) []string {
-	if canonical := ballotPattern.FindStringSubmatch(id); canonical != nil {
-		return canonical
+// Assembly numbers are scoped to a legislature and Senate numbers to a
+// session. An unqualified number keeps the Assembly default.
+func numberedBallot(row *actRow, chamber, legislature string) string {
+	if chamber == "senat" {
+		if row.Institution == "senat" && legislature == "" {
+			if ref := senateID.FindStringSubmatch(row.ID); ref != nil {
+				return ref[2]
+			}
+		}
+		return ""
 	}
-	return editorialBallotID.FindStringSubmatch(id)
+	if row.Institution != "assemblee" || chamber != "" && chamber != "assemblee" {
+		return ""
+	}
+	ref := ballotPattern.FindStringSubmatch(row.ID)
+	if ref == nil {
+		ref = editorialBallotID.FindStringSubmatch(row.ID)
+	}
+	if ref == nil || legislature != "" && ref[1] != legislature {
+		return ""
+	}
+	return ref[2]
 }
 
 func isCensureMotion(act *actRow) bool {
@@ -61,6 +78,9 @@ func asksLegislativeOutcome(text string) bool {
 	context = strings.ReplaceAll(context, "programme de renouvellement urbain", "renouvellement urbain")
 	if (!chamber && !bill) || answerHas(context, "programme", "programmes", "intention de vote", "intentions de vote") {
 		return false
+	}
+	if chamber && specifiedArticle.MatchString(text) && answerHas(text, "supprime", "retire", "maintenu", "retabli") {
+		return true
 	}
 	return answerHas(text, "adopte", "adoptee", "rejete", "rejetee", "approuve", "approuvee",
 		"vote", "votee", "scrutin", "est il passe", "est elle passee", "quel sort", "ont tranche", "a tranche", "a t il tranche", "a t elle tranche", "ont ils tranche",
@@ -127,12 +147,15 @@ func matchingEditorialBallots(index *actIndex, scope dataArgs, text, dayMonth st
 	return selected
 }
 
-var specifiedArticle = regexp.MustCompile(`\barticle (?:[0-9]+|premier|unique|liminaire)\b`)
+var specifiedArticle = regexp.MustCompile(`\barticle (?:[0-9]+(?: bis| ter| quater)?|premier|unique|liminaire)\b`)
 
 func matchesEditorialVoteScope(text, title string) bool {
-	for _, article := range specifiedArticle.FindAllString(text, -1) {
-		if !answerHas(title, article) {
-			return false
+	if articles := specifiedArticle.FindAllString(text, -1); len(articles) > 0 {
+		listed := specifiedArticle.FindAllString(title, -1)
+		for _, article := range articles {
+			if !slices.Contains(listed, article) {
+				return false
+			}
 		}
 	}
 	for _, terms := range [][]string{

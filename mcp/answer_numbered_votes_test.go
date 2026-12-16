@@ -90,6 +90,8 @@ func TestPublishedNumberedVoteAnswers(t *testing.T) {
 	for _, tc := range []struct{ name, question, state, reason, id string }{
 		{"absent", "Combien de voix contre au scrutin 999999 ?", "sans-resultat", "aucune_correspondance", ""},
 		{"ambigu", "Combien de voix pour au scrutin numéro 1 ?", "ambigu", "numero_reutilise", ""},
+		{"même numéro du Sénat dans deux sessions", "Quel résultat au scrutin 263 du Sénat ?", "ambigu", "numero_reutilise", ""},
+		{"Sénat avec un objet incompatible", "Quel résultat au scrutin 263 du Sénat sur la pêche à pied ?", "sans-resultat", "aucune_correspondance", ""},
 		{"deux numéros", "Combien de voix contre au scrutin 9202 ou au scrutin 9203 ?", "ambigu", "scrutin_a_preciser", ""},
 		{"législature", "Combien de voix pour au scrutin numéro 1 de la 17e législature ?", "documente", "", "VTANR5L17V1"},
 		{"date complète", "Combien de voix pour au scrutin numéro 1 du 4 juillet 2017 ?", "documente", "", "VTANR5L15V1"},

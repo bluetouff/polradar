@@ -17,7 +17,7 @@ const dataset = {
   versions: load('versions'),
   measures: load('measures'),
 };
-const now = new Date(config.asOf + 'T12:00:00Z');
+const now = new Date('2026-12-16T12:00:00Z');
 const cases = config.sections.flatMap((section) => section.cases);
 
 test('les situations ont des liens propres et des références officielles versionnées', () => {
@@ -81,6 +81,26 @@ test('une date future, une adresse en double ou un chemin externe sont invalides
     changed.sections[0].cases[0].slug = slug;
     assert.equal(digitalLawSchema.safeParse(changed).success, false);
   }
+});
+
+test('le vote définitif garde sa propre date sans antidater le droit en vigueur', () => {
+  const cyber = cases.find(({ id }) => id === 'cybersecurite').parliament;
+  assert.equal(cyber.adoptedOn, '2026-12-15');
+  assert.equal(cyber.stages.at(-1).date, cyber.adoptedOn);
+  assert.ok(
+    validateDigitalLaw(config, dataset, new Date('2026-12-14T12:00:00Z')).some(
+      (e) => e.includes('adoption future'),
+    ),
+  );
+  const changed = structuredClone(config);
+  const item = changed.sections
+    .flatMap((s) => s.cases)
+    .find((c) => c.id === 'cybersecurite');
+  item.parliament.stages.at(-1).date = '2026-12-16';
+  item.rules[0].refs[0] = item.parliament.refs.at(-1);
+  const errors = validateDigitalLaw(changed, dataset, now);
+  assert.ok(errors.some((e) => e.includes('non chronologiques')));
+  assert.ok(errors.some((e) => e.includes('référence juridique invalide')));
 });
 
 test('les trois précisions juridiques gardent leur type, leurs conditions et leur référence', () => {

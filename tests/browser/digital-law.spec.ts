@@ -114,11 +114,45 @@ test('le comparatif expose les six situations ajoutées et le calendrier de tran
     ).toBeLessThanOrEqual(320);
   }
   await page.goto(root + 'cybersecurite/');
-  await expect(page.locator('.law-stages time')).toHaveCount(2);
+  await expect(page.locator('.law-stages time')).toHaveCount(5);
+  await expect(page.locator('.law-stages time').last()).toHaveAttribute(
+    'datetime',
+    '2026-12-15',
+  );
   await expect(page.locator('.law-lane-current')).not.toContainText('NIS 2');
   await expect(page.locator('.law-parliament')).toContainText(
-    'transposition en cours',
+    '17 octobre 2024',
   );
+});
+
+test('le statut des votes et les liens vers le dossier restent accessibles sans script dans les deux langues', async ({
+  page,
+}) => {
+  for (const en of [false, true]) {
+    const route = en ? '/en/digital/law/' : '/numerique/ce-qui-changerait/';
+    const article =
+      (en ? '/en/explainers/' : '/dossiers/') + 'nis2-vote-assemblee-senat/';
+    for (const slug of [
+      'acces-communications/',
+      'cybersecurite/',
+      'cybersecurite/signalement/',
+    ]) {
+      await page.goto(route + slug);
+      const block = page.locator('.law-parliament');
+      await expect(block.locator('.law-byline time')).toHaveAttribute(
+        'datetime',
+        '2026-12-15',
+      );
+      await expect(block.locator('a[href="' + article + '"]')).toBeVisible();
+      if (slug === 'acces-communications/')
+        await expect(block).toContainText(
+          en ? '69 votes to 37' : '69 voix contre 37',
+        );
+      expect(
+        await page.evaluate(() => document.documentElement.scrollWidth),
+      ).toBeLessThanOrEqual(320);
+    }
+  }
 });
 
 test('une mesure mène au texte en vigueur et à la version comparée au clavier', async ({

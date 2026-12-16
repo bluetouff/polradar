@@ -101,8 +101,8 @@
             }
           ],
           "parliament": {
-            "title": "L’Assemblée a retiré l’article 16 bis",
-            "body": "Le Sénat voulait interdire d’imposer aux fournisseurs de chiffrement des dispositifs affaiblissant la sécurité ou permettant un accès sans consentement aux données protégées. L’Assemblée a supprimé cet article le 10 novembre 2026. Elle a adopté le projet de loi en première lecture le 17 novembre.",
+            "title": "Le Parlement a écarté la protection du chiffrement proposée au Sénat",
+            "body": "L’article 16 bis aurait interdit d’imposer aux fournisseurs de chiffrement un dispositif qui affaiblit volontairement la sécurité des communications ou donne accès aux données sans consentement. Le 10 novembre, les députés ont voté sa suppression par 69 voix contre 37, avec une abstention. La commission mixte paritaire a maintenu ce retrait. Le texte définitif ne crée donc ni cette garantie ni une obligation d’installer une porte dérobée.",
             "refs": [
               {
                 "sourceId": "senat-resilience-texte-adopte",
@@ -113,10 +113,15 @@
                 "label": "Scrutin n° 9794"
               },
               {
-                "sourceId": "assemblee-resilience-texte-adopte",
-                "label": "Texte de l’Assemblée"
+                "sourceId": "senat-cmp-resilience-20261210",
+                "label": "Accord du 10 décembre, art. 16 bis"
+              },
+              {
+                "sourceId": "senat-cyber-texte-45-20261215",
+                "label": "Texte définitif, art. 16 bis supprimé"
               }
-            ]
+            ],
+            "adoptedOn": "2026-12-15"
           },
           "relatedMeasures": ["melenchon-droit-constitutionnel-chiffrement-v1"]
         },
@@ -602,20 +607,24 @@
             }
           ],
           "parliament": {
-            "title": "NIS 2 · transposition en cours",
-            "body": "La directive prévoit des obligations de gestion des risques pour des entités essentielles et importantes dans les secteurs qu’elle définit. En France, le projet de loi de transposition a été adopté en première lecture à l’Assemblée nationale le 17 novembre 2026. Le dossier législatif reste ouvert.",
+            "title": "NIS 2, le Parlement a adopté le texte de transposition",
+            "body": "La directive imposait aux États de publier leurs mesures de transposition au plus tard le 17 octobre 2024. Le vote définitif en France intervient plus de deux ans après cette échéance. Le texte étend les obligations de gestion des risques aux entités essentielles et importantes des secteurs visés. Le vote précède la promulgation et les mesures d’application.",
             "refs": [
               {
                 "sourceId": "eurlex-nis2",
-                "label": "Directive NIS 2, art. 2, 3 et 21"
+                "label": "Directive NIS 2, art. 2, 3, 21 et 41"
               },
               {
                 "sourceId": "senat-resilience-dossier",
                 "label": "Dossier législatif"
               },
               {
-                "sourceId": "assemblee-resilience-texte-adopte",
-                "label": "Texte de l’Assemblée"
+                "sourceId": "assemblee-scrutin-10427-cybersecurite",
+                "label": "Assemblée, scrutin n° 10427"
+              },
+              {
+                "sourceId": "senat-cyber-scrutin-263-20261215",
+                "label": "Sénat, scrutin n° 263"
               }
             ],
             "stages": [
@@ -626,8 +635,21 @@
               {
                 "date": "2026-11-17",
                 "label": "Assemblée, première lecture"
+              },
+              {
+                "date": "2026-12-10",
+                "label": "Accord en commission mixte paritaire"
+              },
+              {
+                "date": "2026-12-14",
+                "label": "Assemblée, vote du compromis"
+              },
+              {
+                "date": "2026-12-15",
+                "label": "Sénat, adoption définitive"
               }
-            ]
+            ],
+            "adoptedOn": "2026-12-15"
           }
         },
         {
@@ -678,18 +700,23 @@
           ],
           "changes": [],
           "parliament": {
-            "title": "Les délais prévus par NIS 2",
-            "body": "Pour les incidents importants des entités couvertes, la directive prévoit une alerte précoce sous 24 heures, une notification sous 72 heures en principe et un rapport final en principe dans le mois qui suit la notification. Ces délais figurent dans le cadre dont la transposition française est en cours.",
+            "title": "Incident important, les délais du texte adopté",
+            "body": "Le texte prévoit une première alerte à l’ANSSI dans les 24 heures suivant la découverte de l’incident. La notification intermédiaire est due sous 72 heures à compter de cette même découverte, ou sous 24 heures pour certains prestataires de services de confiance touchés. Un mois après cette notification au plus tard, il faut un rapport final ou, si le traitement continue, un rapport d’avancement. Les usagers directement touchés doivent être prévenus sans retard injustifié, sous réserve des intérêts de la défense et de la sécurité nationale.",
             "refs": [
               {
                 "sourceId": "eurlex-nis2",
                 "label": "Directive NIS 2, art. 23"
               },
               {
-                "sourceId": "senat-resilience-dossier",
-                "label": "Dossier législatif"
+                "sourceId": "senat-cyber-texte-45-20261215",
+                "label": "Texte définitif provisoire, notifications et information des usagers"
+              },
+              {
+                "sourceId": "senat-cyber-seance-20261215",
+                "label": "Sénat, séance du 15 décembre"
               }
-            ]
+            ],
+            "adoptedOn": "2026-12-15"
           },
           "relatedMeasures": ["renaissance-guichet-signalement-cyber-v1"]
         },

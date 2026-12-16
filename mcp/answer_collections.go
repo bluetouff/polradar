@@ -283,12 +283,8 @@ func (c *snapshot) answerScrutinies(result *documentaryAnswer, question, topic s
 		}
 		var number string
 		if num != "" {
-			ref := assemblyBallotIdentity(r.ID)
-			if r.Institution != "assemblee" || ref == nil || legislature != "" && ref[1] != legislature {
-				continue
-			}
-			number = ref[2]
-			if number != num && number != secondNum {
+			number = numberedBallot(r, a.Institution, legislature)
+			if number == "" || number != num && number != secondNum {
 				continue
 			}
 		}
@@ -333,6 +329,14 @@ func (c *snapshot) answerScrutinies(result *documentaryAnswer, question, topic s
 		if len(selected) < answerLimit {
 			selected = append(selected, r)
 		}
+	}
+
+	if a.Institution == "senat" && (firstMatches > 1 || secondMatches > 1) {
+		result.describe("ambigu", "numero_reutilise", "Ce numéro revient dans plusieurs sessions du Sénat. Précisez la date ou l’objet du vote.")
+		for _, row := range selected {
+			result.Links = append(result.Links, answerLink{row.Date + " · " + row.Titre, row.Source})
+		}
+		return nil
 	}
 
 	// An unambiguous numbered reference can establish its own tally even when

@@ -13,7 +13,7 @@ const (
 	parliamentaryArchiveIndex = site + "/api/parlement/archives/index.json"
 )
 
-var senateID = regexp.MustCompile(`^senat-([0-9]{4})-[1-9][0-9]{0,5}$`)
+var senateID = regexp.MustCompile(`^senat-([0-9]{4})-([1-9][0-9]{0,5})$`)
 var euroID = regexp.MustCompile(`^MTG-PL-([0-9]{4}-[0-9]{2}-[0-9]{2})-DEC-[1-9][0-9]{0,7}$`)
 var senateYear = regexp.MustCompile(`^[0-9]{4}$`)
 
