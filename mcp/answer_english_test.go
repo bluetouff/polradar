@@ -1,7 +1,9 @@
 package main
 
 import (
+	"crypto/sha256"
 	"encoding/json"
+	"fmt"
 	"net/http"
 	"path/filepath"
 	"reflect"
@@ -12,6 +14,9 @@ import (
 
 func TestEnglishAliasesPreserveDocumentaryKeys(t *testing.T) {
 	for question, want := range map[string]string{
+		`cyber security and backdoors`:                                     `cybersécurité et porte dérobée`,
+		`NIS 2 encryption and cybersecurity`:                               `NIS 2 chiffrement et cybersécurité`,
+		`encryption-key "encryption" «cybersecurity»`:                      `encryption-key "encryption" «cybersecurity»`,
 		`Compare documents source-one and source-two on "public services"`: `compare les documents source-one et source-two sur "public services"`,
 		`What changed as of April 1st, 2026?`:                              `qu’est-ce qui a changé au 1 avril 2026?`,
 		`What changed as of 1 April 2026?`:                                 `qu’est-ce qui a changé au 1 avril 2026?`,
@@ -402,6 +407,103 @@ func TestPublishedEnglishPolicyQuestionDiscovery(t *testing.T) {
 	expectComparisonFields(t, compare.Data, map[string]any{
 		"/presentation/dossier/url": site + "/en/questions/retraites-conditions-depart/",
 	})
+}
+
+func TestEnglishExplainerPublication(t *testing.T) {
+	c := &snapshot{root: fixture(t), commit: strings.Repeat("a", 40)}
+	read := func(entries ...englishExplainer) (englishEdition, error) {
+		t.Helper()
+		rows, err := json.Marshal(entries)
+		if err != nil {
+			t.Fatal(err)
+		}
+		payload := []byte(fmt.Sprintf(`{"version":1,"language":"en","sourceCommit":%q,"explainers":%s,
+    "policies":[{"id":"policy","versionId":"policy-v1","title":"Title","summary":"Summary","review":"editorial"}],
+    "retirement":[{"id":"age","versionId":"age-v1","url":"/en/","conditions":[{}],"method":{"url":"/en/method/#pension-criteria"}}]}`, c.commit, rows))
+		writeCorpusFixtureFile(t, c.root, englishEditionPath, payload)
+		c.englishDigest = fmt.Sprintf("%x", sha256.Sum256(payload))
+		return c.readEnglishEdition()
+	}
+	e := englishExplainer{ID: "test", Title: "Test", Description: "Explainer", URL: "/en/explainers/test/", OriginalURL: "/dossiers/test/", OriginalVersion: strings.Repeat("a", 64)}
+	if edition, err := read(e); err != nil || edition.explainers[e.ID] != e {
+		t.Fatal("valid explainer missing", err)
+	}
+	if _, err := read(e, e); err != invalidCorpus {
+		t.Fatal("duplicate explainer accepted")
+	}
+	for _, change := range []func(*englishExplainer){
+		func(x *englishExplainer) { x.URL = "https://example.org/en/explainers/test/" },
+		func(x *englishExplainer) { x.OriginalURL = "/dossiers/other/" },
+		func(x *englishExplainer) { x.OriginalVersion = strings.Repeat("g", 64) },
+		func(x *englishExplainer) { x.OriginalVersion = "" },
+		func(x *englishExplainer) { x.Description = " " },
+		func(x *englishExplainer) { x.ID = ".."; x.URL = "/en/explainers/../"; x.OriginalURL = "/dossiers/../" },
+	} {
+		bad := e
+		change(&bad)
+		if _, err := read(bad); err != invalidCorpus {
+			t.Errorf("accepted invalid explainer: %+v", bad)
+		}
+	}
+}
+
+func TestEnglishExplainerRequiresCanonicalIdentity(t *testing.T) {
+	e := englishExplainer{ID: "test", Title: "Test", Description: "Explainer", URL: "/en/explainers/test/", OriginalURL: "/dossiers/test/"}
+	edition := englishEdition{explainers: map[string]englishExplainer{"test": e}}
+	p := englishPresentation("recherche", "documente", "")
+	url := site + e.OriginalURL
+	edition.attachItems(p, []answerItem{
+		{ID: "dossier-test", Status: "dossier", URL: site + "/dossiers/other/"},
+		{ID: "dossier-test", Status: "dossier", Version: "v1", URL: url},
+		{ID: "dossier-test", Status: "source", URL: url},
+		{ID: "source-test", Status: "dossier", URL: url},
+	})
+	if len(p.Items) != 0 {
+		t.Fatal("wrong record was translated")
+	}
+	item := answerItem{ID: "dossier-test", Status: "dossier", URL: url}
+	edition.attachItems(p, []answerItem{item, item})
+	if len(p.Items) != 1 || p.Items[0].URL != site+e.URL || p.Items[0].Summary != e.Description {
+		t.Fatal(p.Items)
+	}
+}
+
+func TestPublishedEnglishExplainerLinksPreserveEvidence(t *testing.T) {
+	c, err := publishedStore(t).load()
+	if err != nil {
+		t.Fatal(err)
+	}
+	edition, err := c.englishEdition()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(edition.explainers) == 0 {
+		t.Skip("edition predates the English explainer directory")
+	}
+	for slug, copy := range edition.explainers {
+		id := "dossier-" + slug
+		args := answerArgs{Question: id, Mode: "recherche", Language: "fr", ExpectedRevision: c.commit}
+		original, empty, err := c.answer(args)
+		if err != nil || empty {
+			t.Fatalf("missing original for %s: %v", id, err)
+		}
+		args.Language = "en"
+		translated, empty, err := c.answer(args)
+		if err != nil || empty {
+			t.Fatalf("missing English record for %s: %v", id, err)
+		}
+		fr, en := original.(documentaryAnswer), translated.(documentaryAnswer)
+		if !reflect.DeepEqual(fr.Results, en.Results) || len(en.Results) == 0 || en.Results[0].URL != site+copy.OriginalURL {
+			t.Fatalf("original evidence changed for %s", id)
+		}
+		if en.Presentation == nil || len(en.Presentation.Items) != 1 {
+			t.Fatalf("expected one translation for %s", id)
+		}
+		item := en.Presentation.Items[0]
+		if item.ID != id || item.URL != site+copy.URL || item.Title != copy.Title || item.Summary != copy.Description || item.Review != "editorial" {
+			t.Fatalf("wrong translation for %s", id)
+		}
+	}
 }
 
 func TestEnglishDossierCopyRequiresCanonicalIdentity(t *testing.T) {
