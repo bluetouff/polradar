@@ -111,8 +111,7 @@ const barre = Math.max(
                   duel.changement?.temoin &&
                   duel.changement.avant === 'verifie' &&
                   duel.changement.apres === 'contredit'
-                    ? 'Première exception depuis le ' +
-                      formatDate(dates[0].arret)
+                    ? 'Première exception de la séquence'
                     : verdicts[l.verdict as keyof typeof verdicts]}
                 </div>
                 <p class="fd-score">
@@ -122,13 +121,15 @@ const barre = Math.max(
                   listes avec Mélenchon devant Lisnard, dans{' '}
                   {l.effectifs.enquetes} enquêtes.
                   {Boolean(l.effectifs.inverses) &&
-                    ' Lisnard devant dans ' +
-                      l.effectifs.inverses +
-                      (l.effectifs.inverses === 1 ? ' liste.' : ' listes.')}
+                    (l.effectifs.inverses === 1
+                      ? ' Lisnard est devant dans une liste.'
+                      : ' Lisnard est devant dans ' +
+                        l.effectifs.inverses +
+                        ' listes.')}
                   {Boolean(l.effectifs.egalites) &&
-                    ' ' +
-                      l.effectifs.egalites +
-                      (l.effectifs.egalites === 1 ? ' égalité.' : ' égalités.')}
+                    (l.effectifs.egalites === 1
+                      ? ' Une égalité.'
+                      : ' ' + l.effectifs.egalites + ' égalités.')}
                   {Boolean(l.effectifs.indetermines) &&
                     ' Cas indéterminés · ' + l.effectifs.indetermines + '.'}
                 </p>
@@ -144,7 +145,7 @@ const barre = Math.max(
                       {exception ? 'Une exception' : 'Exemple de liste'} ·{' '}
                       {piece.institut}
                     </strong>
-                    <p>{piece.description}</p>
+                    <p>{piece.description.replaceAll(' %', '\u00a0%')}</p>
                     <a href={piece.source} rel="noreferrer">
                       Ouvrir {page ? 'la page ' + page : 'le document'} ↗
                     </a>

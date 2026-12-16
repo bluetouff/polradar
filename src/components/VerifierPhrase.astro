@@ -37,7 +37,10 @@ const texte = [
     {sujet.domaine === 'radar'
       ? 'Calcul au '
       : 'Dernier repère documentaire du '}
-    {formatDate(sujet.date)} · {sujet.methode}
+    {formatDate(sujet.date)} ·{' '}
+    {sujet.domaine === 'radar'
+      ? sujet.methode.split(' · ').slice(1).join(' · ')
+      : 'Textes et scrutins rapprochés par version. La date de consultation peut différer de la publication.'}
   </p>
   <p>
     <b>{sujet.reponse}</b>

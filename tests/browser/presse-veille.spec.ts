@@ -15,10 +15,38 @@ test('La semaine de campagne reste lisible et son flux pointe sur une édition d
     const path = '/presse/semaine/2026-12-15/';
     const feed = await context.request.get('/presse/semaine/rss.xml');
     expect(feed.status()).toBe(200);
-    expect(feed.headers()['content-type']).toContain('application/rss+xml');
-    expect(await feed.text()).toContain(
-      'https://polradar.fr' + path + '</guid>',
+    // La prévisualisation statique choisit le type XML d’après l’extension.
+    expect(feed.headers()['content-type']).toMatch(
+      /^(?:application\/(?:rss\+xml|xml)|text\/xml)(?:;|$)/i,
     );
+    await expect(
+      page.locator(
+        'head link[rel="alternate"][href="/presse/semaine/rss.xml"]',
+      ),
+    ).toHaveAttribute('type', 'application/rss+xml');
+    const contenu = await page.evaluate(
+      (xml) => {
+        const doc = new DOMParser().parseFromString(xml, 'application/xml');
+        return {
+          valide: !doc.querySelector('parsererror'),
+          version: doc.documentElement.getAttribute('version'),
+          type: doc
+            .getElementsByTagNameNS('http://www.w3.org/2005/Atom', 'link')[0]
+            ?.getAttribute('type'),
+          liens: Array.from(
+            doc.querySelectorAll('rss > channel > item > guid'),
+            (el) => el.textContent,
+          ),
+        };
+      },
+      await feed.text(),
+    );
+    expect(contenu).toEqual({
+      valide: true,
+      version: '2.0',
+      type: 'application/rss+xml',
+      liens: expect.arrayContaining(['https://polradar.fr' + path]),
+    });
     await page.locator('article.qs a[href="' + path + '"]').click();
     await expect(page.locator('.revue h1')).toContainText(
       'Mélenchon et Lisnard',

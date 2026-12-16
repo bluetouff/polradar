@@ -17,6 +17,8 @@ export interface Evenement {
   date: string;
   nature: 'reconstitution' | 'document' | 'edition';
   edition?: string;
+  methode?: string;
+  limites?: string[];
   causes: Cause[];
   niveau: Niveau;
   etat: Etat;

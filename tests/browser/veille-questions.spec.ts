@@ -30,7 +30,8 @@ test('La veille filtre localement les changements et conserve les repères ancie
   await expect(lignes).toHaveCount(4);
   await expect(statut).toContainText('3 à relire');
   await filtre.focus();
-  await filtre.press('ArrowDown');
+  // La première lettre sélectionne aussi l’option sur les systèmes où la flèche ouvre le menu.
+  await filtre.press('a');
   await expect(filtre).toHaveValue('verifier');
   await expect(lignes).toHaveCount(1);
   await expect(lignes).toContainText('La conclusion du Radar change');

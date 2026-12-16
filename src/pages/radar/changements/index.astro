@@ -130,6 +130,11 @@ const court = (d: string) =>
                           {formatDate(s.date)}. {s.methode}.
                         </p>
                       )}
+                      {e.nature === 'edition' && (
+                        <p>
+                          {e.methode}. {e.limites?.join(' ')}
+                        </p>
+                      )}
                       <ul>
                         {e.pieces.map((p) => (
                           <li>
@@ -213,7 +218,8 @@ const court = (d: string) =>
   }
   form.hidden = false;
   form.addEventListener('input', filtrer);
-  form.addEventListener('reset', () => queueMicrotask(filtrer));
+  // La remise à zéro native se termine après la propagation de l’événement.
+  form.addEventListener('reset', () => setTimeout(filtrer, 0));
   form.addEventListener('submit', (e) => e.preventDefault());
   window.addEventListener('hashchange', ancrer);
   filtrer();

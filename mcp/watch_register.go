@@ -39,6 +39,8 @@ type watchSubject struct {
 }
 
 type watchEvent struct {
+	Methode                                                    string
+	Limites                                                    []string
 	ID, Ref, Date, Nature, Edition, Niveau, Etat, Apres, Motif string
 	Avant                                                      *string
 	Causes                                                     []string
@@ -61,7 +63,7 @@ func watchText(s string) bool {
 }
 
 func watchPieces(pieces []watchPiece) bool {
-	if pieces == nil || len(pieces) > 32 {
+	if len(pieces) == 0 || len(pieces) > 32 {
 		return false
 	}
 	for i := range pieces {
@@ -104,9 +106,20 @@ func (s *watchSubject) valid(asOf string) bool {
 }
 
 func (e *watchEvent) valid(asOf string) bool {
+	if e.Nature == "edition" {
+		if !commitID.MatchString(e.Edition) || !watchText(e.Methode) || len(e.Limites) == 0 || len(e.Limites) > 12 {
+			return false
+		}
+		for _, v := range e.Limites {
+			if !watchText(v) {
+				return false
+			}
+		}
+	} else if e.Edition != "" || e.Methode != "" || len(e.Limites) != 0 {
+		return false
+	}
 	if !watchValidID(e.ID) || !dayOK(e.Date) || e.Date > asOf ||
 		!slices.Contains([]string{"edition", "document", "reconstitution"}, e.Nature) ||
-		e.Edition != "" && (e.Nature != "edition" || !commitID.MatchString(e.Edition)) ||
 		!slices.Contains(watchLevels, e.Niveau) || !slices.Contains(watchStates, e.Etat) ||
 		len(e.Causes) == 0 || len(e.Causes) > len(watchCauses) || !watchText(e.Apres) || !watchText(e.Motif) ||
 		e.Avant != nil && !watchText(*e.Avant) || !watchPieces(e.Pieces) {
@@ -149,7 +162,7 @@ func (c *snapshot) watchRegister() (*watchRegister, error) {
 	for i := range r.Evenements {
 		e := &r.Evenements[i]
 		s := r.subjects[e.Ref]
-		if seen[e.ID] || s == nil || !e.valid(r.AsOf) {
+		if seen[e.ID] || s == nil || !e.valid(r.AsOf) || (s.Domaine == "radar") != (e.Nature != "document") {
 			return nil, invalidCorpus
 		}
 		seen[e.ID] = true

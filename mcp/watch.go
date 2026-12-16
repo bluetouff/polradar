@@ -115,7 +115,10 @@ func (s *watchSubject) entry(e *watchEvent, format string) watchEntry {
 		case "document":
 			row.Limites = []string{"Date de la pièce. Elle ne date pas la réponse de Polradar à cette question."}
 		case "reconstitution":
-			row.Limites = []string{"Reconstitution avec les données et corrections de cette édition."}
+			row.Limites = append([]string{"Reconstitution avec les données et corrections de cette édition."}, s.Limites...)
+		case "edition":
+			row.Methode = e.Methode
+			row.Limites = slices.Clone(e.Limites)
 		}
 	}
 	row.TotalPieces = len(row.Pieces)

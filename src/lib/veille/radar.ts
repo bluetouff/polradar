@@ -114,6 +114,12 @@ for (const c of citations) {
     date: origine.arret,
     nature: 'edition',
     edition: c.edition,
+    methode:
+      origine.methode +
+      ' · premier tour, ' +
+      selection.jours +
+      ' jours glissants',
+    limites: origine.limites,
     causes: ['document'],
     niveau: 'stable',
     etat: statut(origine.verdict),
