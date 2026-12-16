@@ -409,36 +409,41 @@ func TestPublishedEnglishPolicyQuestionDiscovery(t *testing.T) {
 	})
 }
 
-func TestEnglishExplainerPublication(t *testing.T) {
+func TestEnglishStoryPublication(t *testing.T) {
+	var briefs []englishStory
 	c := &snapshot{root: fixture(t), commit: strings.Repeat("a", 40)}
-	read := func(entries ...englishExplainer) (englishEdition, error) {
+	read := func(entries ...englishStory) (englishEdition, error) {
 		t.Helper()
 		rows, err := json.Marshal(entries)
 		if err != nil {
 			t.Fatal(err)
 		}
-		payload := []byte(fmt.Sprintf(`{"version":1,"language":"en","sourceCommit":%q,"explainers":%s,
+		news, err := json.Marshal(briefs)
+		if err != nil {
+			t.Fatal(err)
+		}
+		payload := []byte(fmt.Sprintf(`{"version":1,"language":"en","sourceCommit":%q,"explainers":%s,"briefs":%s,
     "policies":[{"id":"policy","versionId":"policy-v1","title":"Title","summary":"Summary","review":"editorial"}],
-    "retirement":[{"id":"age","versionId":"age-v1","url":"/en/","conditions":[{}],"method":{"url":"/en/method/#pension-criteria"}}]}`, c.commit, rows))
+    "retirement":[{"id":"age","versionId":"age-v1","url":"/en/","conditions":[{}],"method":{"url":"/en/method/#pension-criteria"}}]}`, c.commit, rows, news))
 		writeCorpusFixtureFile(t, c.root, englishEditionPath, payload)
 		c.englishDigest = fmt.Sprintf("%x", sha256.Sum256(payload))
 		return c.readEnglishEdition()
 	}
-	e := englishExplainer{ID: "test", Title: "Test", Description: "Explainer", URL: "/en/explainers/test/", OriginalURL: "/dossiers/test/", OriginalVersion: strings.Repeat("a", 64)}
-	if edition, err := read(e); err != nil || edition.explainers[e.ID] != e {
+	e := englishStory{ID: "test", Title: "Test", Description: "Explainer", URL: "/en/explainers/test/", OriginalURL: "/dossiers/test/", OriginalVersion: strings.Repeat("a", 64)}
+	if edition, err := read(e); err != nil || edition.stories[e.publicID()] != e {
 		t.Fatal("valid explainer missing", err)
 	}
 	if _, err := read(e, e); err != invalidCorpus {
 		t.Fatal("duplicate explainer accepted")
 	}
-	for _, change := range []func(*englishExplainer){
-		func(x *englishExplainer) { x.URL = "https://example.org/en/explainers/test/" },
-		func(x *englishExplainer) { x.OriginalURL = "/dossiers/other/" },
-		func(x *englishExplainer) { x.OriginalVersion = strings.Repeat("g", 64) },
-		func(x *englishExplainer) { x.OriginalVersion = "" },
-		func(x *englishExplainer) { x.Description = " " },
-		func(x *englishExplainer) { x.SearchTerms = strings.Repeat("x", (32<<10)+1) },
-		func(x *englishExplainer) { x.ID = ".."; x.URL = "/en/explainers/../"; x.OriginalURL = "/dossiers/../" },
+	for _, change := range []func(*englishStory){
+		func(x *englishStory) { x.URL = "https://example.org/en/explainers/test/" },
+		func(x *englishStory) { x.OriginalURL = "/dossiers/other/" },
+		func(x *englishStory) { x.OriginalVersion = strings.Repeat("g", 64) },
+		func(x *englishStory) { x.OriginalVersion = "" },
+		func(x *englishStory) { x.Description = " " },
+		func(x *englishStory) { x.SearchTerms = strings.Repeat("x", (32<<10)+1) },
+		func(x *englishStory) { x.ID = ".."; x.URL = "/en/explainers/../"; x.OriginalURL = "/dossiers/../" },
 	} {
 		bad := e
 		change(&bad)
@@ -446,11 +451,42 @@ func TestEnglishExplainerPublication(t *testing.T) {
 			t.Errorf("accepted invalid explainer: %+v", bad)
 		}
 	}
+	// Two different publications can share a slug.
+	news := englishStory{ID: e.ID, Title: "Canal works", Description: "Repair schedule", URL: "/en/briefs/test/", OriginalURL: "/breves/test/", Coverage: "full"}
+	partial := news
+	partial.Coverage = "summary"
+	briefs = []englishStory{partial}
+	if ed, err := read(e); err != nil || len(ed.stories) != 1 || ed.stories[e.publicID()] != e {
+		t.Fatal("partial brief indexed", err)
+	}
+	briefs = []englishStory{news}
+	ed, err := read(e)
+	if err != nil || len(ed.stories) != 2 || ed.stories[news.publicID()] != news || ed.stories[e.publicID()] != e {
+		t.Fatal("translation collision", err)
+	}
+	briefs = append(briefs, news)
+	if _, err := read(e); err != invalidCorpus {
+		t.Fatal("duplicate brief accepted")
+	}
+	for _, change := range []func(*englishStory){
+		func(x *englishStory) { x.URL = "/en/explainers/test/" },
+		func(x *englishStory) { x.OriginalURL = "/breves/other/" },
+		func(x *englishStory) { x.Coverage = "unknown" },
+		func(x *englishStory) { x.Title = " " },
+	} {
+		bad := news
+		change(&bad)
+		briefs = []englishStory{bad}
+		if _, err := read(e); err != invalidCorpus {
+			t.Errorf("accepted invalid brief: %+v", bad)
+		}
+	}
+
 }
 
 func TestEnglishExplainerRequiresCanonicalIdentity(t *testing.T) {
-	e := englishExplainer{ID: "test", Title: "Test", Description: "Explainer", URL: "/en/explainers/test/", OriginalURL: "/dossiers/test/"}
-	edition := englishEdition{explainers: map[string]englishExplainer{"test": e}}
+	e := englishStory{ID: "test", Title: "Test", Description: "Explainer", URL: "/en/explainers/test/", OriginalURL: "/dossiers/test/"}
+	edition := englishEdition{stories: map[string]englishStory{e.publicID(): e}}
 	p := englishPresentation("recherche", "documente", "")
 	url := site + e.OriginalURL
 	edition.attachItems(p, []answerItem{
@@ -469,7 +505,7 @@ func TestEnglishExplainerRequiresCanonicalIdentity(t *testing.T) {
 	}
 }
 
-func TestPublishedEnglishExplainerLinksPreserveEvidence(t *testing.T) {
+func TestPublishedEnglishStoryLinksPreserveEvidence(t *testing.T) {
 	c, err := publishedStore(t).load()
 	if err != nil {
 		t.Fatal(err)
@@ -478,11 +514,10 @@ func TestPublishedEnglishExplainerLinksPreserveEvidence(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(edition.explainers) == 0 {
-		t.Skip("edition predates the English explainer directory")
+	if len(edition.stories) == 0 {
+		t.Skip("edition predates the English editorial directory")
 	}
-	for slug, copy := range edition.explainers {
-		id := "dossier-" + slug
+	for id, copy := range edition.stories {
 		args := answerArgs{Question: id, Mode: "recherche", Language: "fr", ExpectedRevision: c.commit}
 		original, empty, err := c.answer(args)
 		if err != nil || empty {
@@ -501,7 +536,7 @@ func TestPublishedEnglishExplainerLinksPreserveEvidence(t *testing.T) {
 			t.Fatalf("expected one translation for %s", id)
 		}
 		item := en.Presentation.Items[0]
-		if item.ID != id || item.URL != site+copy.URL || item.Title != copy.Title || item.Summary != copy.Description || item.Review != "editorial" {
+		if item.ID != en.Results[0].ID || !copy.matches(en.Results[0]) || item.URL != site+copy.URL || item.Title != copy.Title || item.Summary != copy.Description || item.Review != "editorial" {
 			t.Fatalf("wrong translation for %s", id)
 		}
 	}

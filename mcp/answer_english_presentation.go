@@ -88,7 +88,8 @@ type englishQuestionPresentation struct {
 	Review      string `json:"review"`
 }
 
-type englishExplainer struct {
+type englishStory struct {
+	Coverage        string `json:"coverage"`
 	SearchTerms     string `json:"searchTerms,omitempty"`
 	ID              string `json:"id"`
 	Title           string `json:"title"`
@@ -99,8 +100,8 @@ type englishExplainer struct {
 }
 
 type englishEdition struct {
-	terms          explainerIndex
-	explainers     map[string]englishExplainer
+	terms          storyIndex
+	stories        map[string]englishStory
 	questions      map[string]englishQuestionPresentation
 	questionTitles map[string]string
 	policies       map[string]englishItemPresentation
@@ -133,7 +134,8 @@ func (c *snapshot) readEnglishEdition() (englishEdition, error) {
 		Policies      []englishItemPresentation     `json:"policies"`
 		Questions     []englishQuestionPresentation `json:"questions"`
 		Indicators    []englishIndicator            `json:"retirement"`
-		Explainers    []englishExplainer            `json:"explainers"`
+		Briefs        []englishStory                `json:"briefs"`
+		Explainers    []englishStory                `json:"explainers"`
 		RetirementLaw struct {
 			Record englishLawPresentation `json:"record"`
 		} `json:"retirementLaw"`
@@ -157,8 +159,8 @@ func (c *snapshot) readEnglishEdition() (englishEdition, error) {
 		return englishEdition{}, invalidCorpus
 	}
 	result := englishEdition{
-		terms:          make(explainerIndex),
-		explainers:     make(map[string]englishExplainer, len(doc.Explainers)),
+		terms:          make(storyIndex),
+		stories:        make(map[string]englishStory, len(doc.Explainers)+len(doc.Briefs)),
 		questions:      make(map[string]englishQuestionPresentation, len(doc.Questions)),
 		questionTitles: make(map[string]string, len(doc.Questions)),
 		policies:       make(map[string]englishItemPresentation, len(doc.Policies)),
@@ -205,16 +207,21 @@ func (c *snapshot) readEnglishEdition() (englishEdition, error) {
 		indicator.Method.URL = site + indicator.Method.URL
 		result.indicators[indicator.Version] = indicator
 	}
-	// The site emits an explainer only when its translation matches the
-	// original version. Catalogue hits carry an ID and URL but no version.
+	// The signed edition binds each translation to its original. Astro
+	// checks explainer versions and marks incomplete brief translations.
 	for _, e := range doc.Explainers {
-		if len(e.SearchTerms) > 32<<10 || !documentaryNodeID.MatchString(e.ID) || strings.TrimSpace(e.Title) == "" || strings.TrimSpace(e.Description) == "" ||
-			len(e.OriginalVersion) != sha256.Size*2 || strings.Trim(e.OriginalVersion, "0123456789abcdef") != "" ||
-			e.URL != "/en/explainers/"+e.ID+"/" || e.OriginalURL != "/dossiers/"+e.ID+"/" || result.explainers[e.ID].ID != "" {
+		if len(e.OriginalVersion) != sha256.Size*2 || strings.Trim(e.OriginalVersion, "0123456789abcdef") != "" ||
+			e.URL != "/en/explainers/"+e.ID+"/" || e.OriginalURL != "/dossiers/"+e.ID+"/" || !result.addStory(e) {
 			return englishEdition{}, invalidCorpus
 		}
-		result.terms.add(e)
-		result.explainers[e.ID] = e
+	}
+	for _, e := range doc.Briefs {
+		if e.Coverage == "summary" {
+			continue
+		}
+		if e.Coverage != "full" || e.URL != "/en/briefs/"+e.ID+"/" || e.OriginalURL != "/breves/"+e.ID+"/" || !result.addStory(e) {
+			return englishEdition{}, invalidCorpus
+		}
 	}
 	for _, q := range doc.Questions {
 		key := normalize(q.Title)
@@ -234,6 +241,17 @@ func (c *snapshot) readEnglishEdition() (englishEdition, error) {
 		result.questions[q.ID] = q
 	}
 	return result, nil
+}
+
+func (edition englishEdition) addStory(e englishStory) bool {
+	id := e.publicID()
+	if len(e.SearchTerms) > 32<<10 || !documentaryNodeID.MatchString(e.ID) || strings.TrimSpace(e.Title) == "" ||
+		strings.TrimSpace(e.Description) == "" || edition.stories[id].ID != "" {
+		return false
+	}
+	edition.terms.add(e)
+	edition.stories[id] = e
+	return true
 }
 
 func (p *englishAnswerPresentation) retainItems(results []answerItem) {
@@ -278,14 +296,17 @@ func (edition englishEdition) attachItems(p *englishAnswerPresentation, results 
 	}
 	for _, item := range results {
 		add(item.ID, item.Version, item.URL)
-		if id, ok := strings.CutPrefix(item.ID, "dossier-"); ok {
-			key := [2]string{item.ID, item.Version}
-			if e, found := edition.explainers[id]; found && !seen[key] && e.matches(item) {
-				p.Items = append(p.Items, englishItemPresentation{
-					ID: item.ID, Title: e.Title, Summary: e.Description, Review: "editorial", URL: site + e.URL,
-				})
-				seen[key] = true
-			}
+		// A native brief uses its slug, a passage uses the catalogue ID.
+		id := item.ID
+		if item.Kind == "publication" && item.URL == site+"/breves/"+item.ID+"/" {
+			id = "breve-" + item.ID
+		}
+		key := [2]string{item.ID, item.Version}
+		if e, found := edition.stories[id]; found && !seen[key] && e.matches(item) {
+			p.Items = append(p.Items, englishItemPresentation{
+				ID: item.ID, Title: e.Title, Summary: e.Description, Review: "editorial", URL: site + e.URL,
+			})
+			seen[key] = true
 		}
 		if id, ok := strings.CutPrefix(item.ID, "question:"); ok && item.Version == "" {
 			if q := edition.questions[id]; q.ID != "" && item.URL == q.OriginalURL {

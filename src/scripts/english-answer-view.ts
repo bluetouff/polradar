@@ -256,7 +256,9 @@ export function evidenceCard(
       ? 'Open the English proposal'
       : entry.statut === 'droit-en-vigueur'
         ? 'Open the English reference table'
-        : 'Open the English policy dossier';
+        : text(copy?.url).startsWith(canonical + '/en/briefs/')
+          ? 'Open the English brief'
+          : 'Open the English policy dossier';
   const exactEnglishRecord =
     !calculator && edition && translated?.review === 'editorial'
       ? safeAnswerLink(englishLabel, translated.detailUrl)

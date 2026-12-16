@@ -188,24 +188,27 @@ def encoded(value):
     return (json.dumps(value, ensure_ascii=False, separators=(',', ':')) + '\n').encode()
 
 
-def index_english_explainers(site):
+def index_english_stories(site):
     # Only the version-matched translations published by Astro are eligible.
     # This vocabulary locates originals, never supplies a quotation.
     path = site / 'api/presentations-en.json'
     edition = json.loads(path.read_bytes())
-    for item in edition['explainers']:
-        slug = item['id']
-        if not re.fullmatch(r'[a-zA-Z0-9]+(?:-[a-zA-Z0-9]+)*', slug) or item['url'] != f'/en/explainers/{slug}/':
-            raise ValueError('Invalid English explainer path')
-        page = site / 'en/explainers' / slug / 'index.html'
-        words = set()
-        for heading, _, text, _ in page_passages(page.read_text(encoding='utf-8'), 'explainer'):
-            words.update(re.findall(r'[^\W_]+', (heading + ' ' + text).lower()))
-        if not words:
-            raise ValueError(f'No English explainer text for {slug}')
-        item['searchTerms'] = ' '.join(sorted(words))
-        if len(item['searchTerms'].encode()) > 32 * 1024:
-            raise ValueError(f'English vocabulary too large for {slug}')
+    for section, kind in [('explainers', 'explainer'), ('briefs', 'breve')]:
+        for item in edition.get(section, []):
+            if section == 'briefs' and item.get('coverage') != 'full':
+                continue
+            slug = item['id']
+            if not re.fullmatch(r'[a-zA-Z0-9]+(?:-[a-zA-Z0-9]+)*', slug) or item['url'] != f'/en/{section}/{slug}/':
+                raise ValueError(f'Invalid path in English {section}')
+            page = site / 'en' / section / slug / 'index.html'
+            words = set()
+            for heading, _, text, _ in page_passages(page.read_text(encoding='utf-8'), kind):
+                words.update(re.findall(r'[^\W_]+', (heading + ' ' + text).lower()))
+            if not words:
+                raise ValueError(f'No English text for {section}/{slug}')
+            item['searchTerms'] = ' '.join(sorted(words))
+            if len(item['searchTerms'].encode()) > 32 * 1024:
+                raise ValueError(f'English vocabulary too large for {section}/{slug}')
     path.write_bytes(encoded(edition))
 
 
@@ -361,6 +364,6 @@ def build(site, data):
 
 if __name__ == '__main__':
     if sys.argv[2:] == ['--english']:
-        index_english_explainers(Path(sys.argv[1]))
+        index_english_stories(Path(sys.argv[1]))
     else:
         print(build(Path(sys.argv[1]), ROOT / 'src/data'))

@@ -459,7 +459,7 @@ func (c *snapshot) answerContext(ctx context.Context, a answerArgs) (any, bool, 
 		}
 	}
 	resolved := a
-	var explainers []englishExplainer
+	var stories []englishStory
 	if _, exact := c.catalogueQuestion(strings.TrimSpace(a.Question)); !exact {
 		if resolved.Language == "" && isEnglishQuestion(a.Question) {
 			resolved.Language = "en"
@@ -474,12 +474,12 @@ func (c *snapshot) answerContext(ctx context.Context, a answerArgs) (any, bool, 
 				if id := edition.questionTitles[normalize(a.Question)]; id != "" {
 					resolved.Question = "question-" + id
 				} else if !strings.Contains(a.Question, "://") {
-					explainers = edition.findExplainers(a.Question)
+					stories = edition.findStories(a.Question)
 				}
 			}
 		}
 	}
-	value, empty, err := c.answerQuestionContext(ctx, resolved, offset, explainers)
+	value, empty, err := c.answerQuestionContext(ctx, resolved, offset, stories)
 	if result, ok := value.(documentaryAnswer); ok && len(a.Include) != 0 {
 		value, empty, err = c.answerIncluded(ctx, resolved, result)
 	}
@@ -490,14 +490,14 @@ func (c *snapshot) answerContext(ctx context.Context, a answerArgs) (any, bool, 
 	return c.presentAnswer(value, empty, err, resolved.Language, false)
 }
 
-func (c *snapshot) answerQuestionContext(ctx context.Context, a answerArgs, offset int, explainers []englishExplainer) (any, bool, error) {
+func (c *snapshot) answerQuestionContext(ctx context.Context, a answerArgs, offset int, stories []englishStory) (any, bool, error) {
 	subject := strings.TrimSpace(a.Question)
 	navigation := navigateToDocument.FindStringSubmatch(subject)
 	if navigation != nil {
 		subject = strings.Trim(navigation[1], " \t«»\"?!.")
 	}
 	if key, exact := c.catalogueQuestion(subject); exact || a.Mode == "recherche" || navigation != nil {
-		result, err := c.discoverFilteredDocuments(ctx, subject, key, exact, offset, a.Constraints, explainers)
+		result, err := c.discoverFilteredDocuments(ctx, subject, key, exact, offset, a.Constraints, stories)
 		if err != nil {
 			return nil, false, err
 		}

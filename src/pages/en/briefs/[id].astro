@@ -43,7 +43,7 @@ const Content = brief.body ? (await render(brief.body)).Content : undefined;
     {brief.milestones && (
       <section class="en-stack">
         <h2>Key details</h2>
-        <ol class="en-list" role="list">
+        <ol class="en-list" role="list" data-search-body>
           {brief.milestones.map(({ period, fact }) => (
             <li>
               <strong>{period}</strong>
@@ -54,7 +54,7 @@ const Content = brief.body ? (await render(brief.body)).Content : undefined;
       </section>
     )}
     {(Content || brief.documentDate || brief.eventDate) && (
-      <div class="en-brief-body">
+      <div class="en-brief-body" data-search-body>
         {brief.illustration && (
           <img
             class="en-brief-illustration"

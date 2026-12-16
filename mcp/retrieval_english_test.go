@@ -6,8 +6,8 @@ import (
 )
 
 func TestEnglishExplainerRanking(t *testing.T) {
-	ed := englishEdition{explainers: map[string]englishExplainer{}, terms: explainerIndex{}}
-	for _, doc := range []englishExplainer{
+	ed := englishEdition{stories: map[string]englishStory{}, terms: storyIndex{}}
+	for _, doc := range []englishStory{
 		{ID: "ports", Title: "Rules for ports", Description: "Shipping lanes", SearchTerms: "dredging estuaries tidal"},
 		{ID: "water", Title: "Water supply", Description: "Water pipes", SearchTerms: "ports rules ports"},
 		{ID: "bridges", Title: "Bridge repairs", Description: "Budget of 125,000 euros"},
@@ -15,7 +15,7 @@ func TestEnglishExplainerRanking(t *testing.T) {
 		{ID: "seeds", Title: "Plant varieties", Description: "Plant breeding"},
 		{ID: "cycling", Title: "Bicycle lanes", Description: "Cycle traffic"},
 	} {
-		ed.explainers[doc.ID] = doc
+		ed.stories[doc.publicID()] = doc
 		ed.terms.add(doc)
 	}
 	for q, id := range map[string]string{
@@ -27,7 +27,7 @@ func TestEnglishExplainerRanking(t *testing.T) {
 		"dredging bananas":       "",
 		"Cycle traffic":          "cycling",
 	} {
-		hits := ed.findExplainers(q)
+		hits := ed.findStories(q)
 		if (len(hits) == 0) != (id == "") || len(hits) > 0 && hits[0].ID != id {
 			t.Errorf("%q: got %v, want %s", q, hits, id)
 		}
@@ -35,7 +35,7 @@ func TestEnglishExplainerRanking(t *testing.T) {
 }
 
 func TestEnglishExplainerMergePreservesEvidenceAndScope(t *testing.T) {
-	e := englishExplainer{ID: "ports", OriginalURL: "/dossiers/ports/"}
+	e := englishStory{ID: "ports", OriginalURL: "/dossiers/ports/"}
 	doc := answerItem{ID: "dossier-ports", Status: "dossier", URL: site + e.OriginalURL}
 	idx := retrievalIndex{publicIDs: map[string]int{doc.ID: 0}, passages: map[string][]int{doc.ID: {1, 2}}}
 	for _, text := range []string{"", "Ouverture", "Extrait précis"} {
@@ -48,7 +48,7 @@ func TestEnglishExplainerMergePreservesEvidenceAndScope(t *testing.T) {
 	idx.items = append(idx.items, retrievalItem{item: answerItem{ID: "other"}})
 	check := func(rows, want []int, filters *answerConstraints) {
 		t.Helper()
-		got := idx.mergeExplainers(rows, []englishExplainer{e}, retrievalQuery{}, filters)
+		got := idx.mergeStories(rows, []englishStory{e}, retrievalQuery{}, filters)
 		if !slices.Equal(got, want) {
 			t.Errorf("got %v, want %v", got, want)
 		}
@@ -64,16 +64,95 @@ func TestEnglishExplainerMergePreservesEvidenceAndScope(t *testing.T) {
 }
 
 func TestEnglishExplainerTieIsStable(t *testing.T) {
-	ed := englishEdition{explainers: map[string]englishExplainer{}, terms: explainerIndex{}}
+	ed := englishEdition{stories: map[string]englishStory{}, terms: storyIndex{}}
 	for _, slug := range []string{"west", "north", "east"} {
-		doc := englishExplainer{ID: slug, Title: "Coastal transport"}
+		doc := englishStory{ID: slug, Title: "Coastal transport"}
 		ed.terms.add(doc)
-		ed.explainers[slug] = doc
+		ed.stories[doc.publicID()] = doc
 	}
 	for range 20 {
-		docs := ed.findExplainers("Coastal transport")
+		docs := ed.findStories("Coastal transport")
 		if len(docs) != 2 || docs[0].ID != "east" || docs[1].ID != "north" {
 			t.Fatalf("unstable order or unbounded results: %v", docs)
 		}
+	}
+}
+
+func TestEnglishBriefNativeRecordAndPassage(t *testing.T) {
+	e := englishStory{ID: "port", Title: "Port expansion", Description: "New ferry terminal", URL: "/en/briefs/port/", OriginalURL: "/breves/port/", Coverage: "full"}
+	ed := englishEdition{stories: map[string]englishStory{e.publicID(): e}}
+	native := answerItem{ID: e.ID, Kind: "publication", URL: site + e.OriginalURL}
+	passage := native
+	passage.ID = e.publicID()
+	passage.Passage = &documentPassage{Text: "Travaux sur le quai"}
+	idx := retrievalIndex{publicIDs: map[string]int{e.publicID(): 0}, passages: map[string][]int{e.publicID(): {1}},
+		items: []retrievalItem{{item: native, collection: "breves", facets: &catalogueFacets{Type: "breve", Candidates: []string{"alpha", "beta"}}}, {item: passage, collection: "passages"}}}
+	q := retrievalQuery{people: []candidate{{ID: "beta", Name: "Bob Beta"}}}
+	if got := idx.mergeStories(nil, []englishStory{e}, q, &answerConstraints{Type: "breve"}); !slices.Equal(got, []int{1}) {
+		t.Fatalf("lost passage: %v", got)
+	}
+	if got := idx.mergeStories(nil, []englishStory{e}, q, &answerConstraints{Type: "dossier"}); len(got) != 0 {
+		t.Fatal("ignored filter")
+	}
+	q.people = []candidate{{ID: "other", Name: "Another Person"}}
+	if got := idx.mergeStories(nil, []englishStory{e}, q, nil); len(got) != 0 {
+		t.Fatal("unrelated candidate")
+	}
+	for _, row := range []answerItem{native, passage} {
+		p := englishPresentation("recherche", "documente", "")
+		ed.attachItems(p, []answerItem{row, row})
+		if len(p.Items) != 1 || p.Items[0].ID != row.ID || p.Items[0].URL != site+e.URL {
+			t.Fatalf("missing translation: %v", p.Items)
+		}
+		bad := row
+		bad.Status = "archive"
+		if e.matches(bad) {
+			t.Fatal("archive translated")
+		}
+		bad = row
+		bad.URL = site + "/breves/other/"
+		if e.matches(bad) {
+			t.Fatal("wrong original")
+		}
+	}
+}
+
+func TestEnglishStoryDiscoveryAcrossFormats(t *testing.T) {
+	ed := englishEdition{stories: map[string]englishStory{}, terms: storyIndex{}}
+	for _, e := range []englishStory{
+		{ID: "harbour", OriginalURL: "/breves/harbour/", Title: "Rail contracts for ports", Description: "New tenders"},
+		{ID: "freight", OriginalURL: "/breves/freight/", Title: "Rail contracts for ports", Description: "Local jobs"},
+		{ID: "harbour", OriginalURL: "/dossiers/harbour/", Title: "Coastal transport", Description: "Rail contracts for ports"},
+		{ID: "schools", Title: "Literacy programmes", Description: "Teachers"},
+		{ID: "water", Title: "Water supply", Description: "Canals"},
+		{ID: "air", Title: "Air quality", Description: "Emissions"},
+		{ID: "trees", Title: "Forest fires", Description: "Risk"},
+		{ID: "crops", Title: "Annual harvest", Description: "Farming"},
+	} {
+		if !ed.addStory(e) {
+			t.Fatal(e.ID)
+		}
+	}
+	hits := ed.findStories("Railway procurement at the port")
+	if len(hits) != 3 || hits[0].publicID() != "breve-freight" || hits[1].publicID() != "breve-harbour" || hits[2].publicID() != "dossier-harbour" {
+		t.Fatalf("missing complementary result: %v", hits)
+	}
+	if exact := ed.findStories("Rail contracts for ports"); len(exact) != 2 {
+		t.Fatalf("expanded exact title: %v", exact)
+	}
+	if hits := ed.findStories("How do ports work?"); len(hits) != 0 {
+		t.Fatalf("one matched concept: %v", hits)
+	}
+}
+
+func TestEnglishTopicAloneKeepsCatalogueOrder(t *testing.T) {
+	ed := englishEdition{stories: map[string]englishStory{}, terms: storyIndex{}}
+	ed.addStory(englishStory{ID: "earnings", Title: "Minimum wage in the textile sector", Description: "An earnings proposal", OriginalURL: "/breves/earnings/"})
+	ed.addStory(englishStory{ID: "water", Title: "Clean water", Description: "New permits"})
+	if hits := ed.findStories("  Minimum    wage? "); len(hits) != 0 {
+		t.Fatal(hits)
+	}
+	if hits := ed.findStories("Textile sector minimum wage"); len(hits) != 1 || hits[0].ID != "earnings" {
+		t.Fatal(hits)
 	}
 }

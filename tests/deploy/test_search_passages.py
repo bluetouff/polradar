@@ -23,7 +23,7 @@ class PublishedPassagesTest(unittest.TestCase):
                 <p>Lock &amp; <a href="https://example.org/">bridge</a> lock.</p>
                 <p hidden>draft</p><script>hidden</script><section class="article-sources">
                 <p>Credits</p></section></article>""")
-            index = passages['index_english_explainers']
+            index = passages['index_english_stories']
             index(root)
             data = edition.read_bytes()
             self.assertEqual(json.loads(data)['explainers'],
@@ -40,6 +40,28 @@ class PublishedPassagesTest(unittest.TestCase):
                 edition.write_text(json.dumps(dict(explainers=[bad])))
                 with self.assertRaises(ValueError):
                     index(root)
+
+    def test_english_brief_indexes_body_and_milestones_only_for_complete_copy(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / 'api').mkdir()
+            article = root / 'en/briefs/canals'
+            article.mkdir(parents=True)
+            edition = root / 'api/presentations-en.json'
+            record = dict(id='canals', url='/en/briefs/canals/', coverage='full')
+            draft = dict(id='draft', url='/en/briefs/draft/', coverage='summary')
+            edition.write_text(json.dumps(dict(explainers=[], briefs=[record, draft])))
+            (article / 'index.html').write_text("""
+                <article><ol data-search-body><li><strong>July</strong><p>Works</p></li></ol>
+                <div data-search-body><p>Locks repaired</p><p hidden>draft</p></div>
+                <p>Original brief</p></article>""")
+            index = passages['index_english_stories']
+            index(root)
+            self.assertEqual(json.loads(edition.read_bytes())['briefs'],
+                             [dict(record, searchTerms='july locks repaired works'), draft])
+            edition.write_text(json.dumps(dict(explainers=[], briefs=[dict(record, url='/en/explainers/canals/')])))
+            with self.assertRaises(ValueError):
+                index(root)
 
     def test_article_table_notes_links_and_private_controls(self):
         html = '''<article class="prose"><h2 id="secteur">Secteur nord</h2>

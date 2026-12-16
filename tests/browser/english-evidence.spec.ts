@@ -365,6 +365,55 @@ test('an English response opens the individual record of the cited version', asy
   );
 });
 
+test('an English brief links to the translation and its French original', async ({
+  page,
+  request,
+}) => {
+  const catalogue = await (
+    await request.get('/api/presentations-en.json')
+  ).json();
+  const brief = catalogue.briefs.find(
+    (entry: { coverage: string }) => entry.coverage === 'full',
+  );
+  const id = 'breve-' + brief.id;
+  await page.route('**/api/v1/reponse', (route) =>
+    route.fulfill({
+      json: {
+        revisionDuSite: catalogue.sourceCommit,
+        donnees: {
+          etat: 'documente',
+          presentation: {
+            language: 'en',
+            title: 'Document search',
+            items: [
+              {
+                id,
+                title: brief.title,
+                summary: brief.description,
+                url: 'https://polradar.fr' + brief.url,
+                review: 'editorial',
+              },
+            ],
+          },
+          resultats: [{ id, url: brief.originalUrl }],
+        },
+      },
+    }),
+  );
+  await page.goto('/en/search/#q-local=Campaign+news&mode=recherche');
+  const card = page.locator('article.en-answer-document');
+  await expect(card.locator('h3')).toHaveText(brief.title);
+  await expect(
+    card.getByRole('link', { name: 'Open record (French)' }),
+  ).toHaveAttribute('href', brief.originalUrl);
+  const link = card.getByRole('link', { name: 'Open the English brief' });
+  await expect(link).toHaveAttribute('href', brief.url);
+  await link.focus();
+  await expect(link).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('h1')).toHaveText(brief.title);
+});
+
 test('the English Studio aligns revision, time window, evidence and links', async ({
   request,
 }) => {
