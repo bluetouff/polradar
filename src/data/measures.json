@@ -6448,11 +6448,11 @@
     "parentId": "dupont-aignan-retraites",
     "candidate": "dupont-aignan",
     "theme": "retraites",
-    "revision": 2,
+    "revision": 3,
     "title": "Un capital retraite de 10 000 € à la naissance",
-    "description": "Doter chaque nouveau-né français d’un capital bloqué jusqu’à la retraite, géré par un fonds public français en complément de la répartition.",
-    "beneficiaries": "Nouveau-né français ; capital bloqué jusqu’à la retraite.",
-    "timing": null,
+    "description": "Le projet de Debout la France réserve le capital de 10 000 € aux nouveau-nés français. Le 15 décembre, Nicolas Dupont-Aignan précise que la somme resterait bloquée jusqu’à 60 ans dans un fonds public. Elle compléterait la retraite par répartition.",
+    "beneficiaries": "Chaque nouveau-né français selon le projet économique de Debout la France.",
+    "timing": "À la naissance, avec des fonds bloqués jusqu’à 60 ans selon l’entretien du 15 décembre.",
     "financing": null,
     "metrics": [],
     "amounts": [
@@ -6473,12 +6473,22 @@
       },
       {
         "sourceId": "dlf-economie-2026",
-        "locator": "Mesures de pouvoir d’achat : capital du nouveau-né"
+        "locator": "Mesures de pouvoir d’achat : capital du nouveau-né",
+        "fields": ["beneficiaries"]
+      },
+      {
+        "sourceId": "nda-objectif-elysee-20261215-2086s",
+        "locator": "34:46 à 35:35 · Le capital retraite à la naissance et son déblocage à 60 ans",
+        "fields": ["timing"]
+      },
+      {
+        "sourceId": "cnews-nda-capital-1512",
+        "locator": "Extrait de l’entretien du 15 décembre 2026."
       }
     ],
     "scope": "parti",
     "edition": "Projet économique de Debout la France, version consultée le 17 novembre 2026",
-    "checked": "2026-11-29"
+    "checked": "2026-12-16"
   },
   {
     "id": "dupont-aignan-travail-smic",
@@ -75615,25 +75625,35 @@
     "parentId": "dupont-aignan-climat-mesures-complementaires-parti",
     "candidate": "dupont-aignan",
     "theme": "climat",
-    "revision": 1,
+    "revision": 2,
     "title": "Reprendre la gestion publique des autoroutes et supprimer les péages à l’horizon 2030",
-    "description": "Le parti prévoit une reprise sans indemnité et l’arrêt des hausses de péage avant leur suppression. L’entretien serait financé par une taxe sur les camions étrangers empruntant le réseau.",
+    "description": "Debout la France prévoit une reprise sans indemnité et un gel des péages avant leur suppression à l’horizon 2030. Le 15 décembre, Nicolas Dupont-Aignan confirme la suppression des péages et la taxe sur les camions étrangers pour entretenir les autoroutes. L’échéance de 2030 figure dans le programme du parti.",
     "beneficiaries": null,
     "timing": null,
-    "financing": null,
+    "financing": "Taxe sur les camions étrangers pour financer l’entretien du réseau autoroutier.",
     "metrics": [],
     "amounts": [],
     "sourceRefs": [
       {
         "sourceId": "dlf-transport-automobilistes",
         "locator": "METTRE FIN AU MATRAQUAGE FISCAL, point 2",
-        "fragment": ":~:text=Renationaliser%20les%20autoroutes%20%28qui%20r%C3%A9alisent%20des%20b%C3%A9n%C3%A9fices"
+        "fragment": ":~:text=Renationaliser%20les%20autoroutes%20%28qui%20r%C3%A9alisent%20des%20b%C3%A9n%C3%A9fices",
+        "fields": ["financing"]
+      },
+      {
+        "sourceId": "nda-objectif-elysee-20261215-1060s",
+        "locator": "17:40 à 18:07 · La suppression des péages et le financement de l’entretien",
+        "fields": ["financing"]
+      },
+      {
+        "sourceId": "cnews-nda-peages-1512",
+        "locator": "Extrait de l’entretien du 15 décembre 2026."
       }
     ],
     "scope": "parti",
     "partyAuthor": "Debout la France",
     "edition": "Projet 2027 de Debout la France · Automobilistes et Motards",
-    "checked": "2026-11-25"
+    "checked": "2026-12-16"
   },
   {
     "id": "dlf-suppression-permis-points",
@@ -311164,6 +311184,60 @@
     ],
     "scope": "orientation",
     "edition": "Programme présidentiel 2027 de Philippe Agnelli et de Réussir Ensemble !",
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "nda-cooperations-entre-nations-apres-ue",
+    "parentId": "dupont-aignan-document-europe-campagne",
+    "candidate": "dupont-aignan",
+    "theme": "europe",
+    "revision": 1,
+    "title": "Remplacer l’Union européenne par des coopérations entre États",
+    "description": "Nicolas Dupont-Aignan souhaite que la France prenne l’initiative de dissoudre l’Union européenne. Il cite Airbus comme exemple de coopération entre pays qui garderaient la maîtrise de leurs lois et de leur budget. Il ne détaille pas la procédure dans cet échange.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "nda-objectif-elysee-20261215-544s",
+        "locator": "9:04 à 10:06 · Les coopérations entre nations après l’Union européenne"
+      },
+      {
+        "sourceId": "cnews-nda-union-1512",
+        "locator": "Extrait de l’entretien du 15 décembre 2026."
+      }
+    ],
+    "scope": "orientation",
+    "edition": "l’entretien de Nicolas Dupont-Aignan sur CNEWS et Europe 1 du 15 décembre 2026",
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "nda-interdiction-syndicats-politises-magistrature",
+    "parentId": "dupont-aignan-securite-presidentielle",
+    "candidate": "dupont-aignan",
+    "theme": "securite",
+    "revision": 1,
+    "title": "Interdire les syndicats de magistrats que le candidat juge politisés",
+    "description": "Interrogé sur le Syndicat de la magistrature, Nicolas Dupont-Aignan confirme qu’il le vise. Il souhaite permettre les organisations professionnelles. Il ne précise pas les critères qui permettraient de qualifier un syndicat de politisé.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "nda-objectif-elysee-20261215-1714s",
+        "locator": "28:34 à 28:55 · Les syndicats et les organisations professionnelles de magistrats"
+      },
+      {
+        "sourceId": "cnews-nda-magistrature-1512",
+        "locator": "Extrait de l’entretien du 15 décembre 2026."
+      }
+    ],
+    "scope": "campagne",
+    "edition": "l’entretien de Nicolas Dupont-Aignan sur CNEWS et Europe 1 du 15 décembre 2026",
     "checked": "2026-12-16"
   }
 ]

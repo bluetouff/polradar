@@ -384,7 +384,7 @@ func (c *snapshot) answerScrutinies(result *documentaryAnswer, question, topic s
 		}
 		if len(people) == 0 && censure && (num != "" || ballot != "" || datedCensure || len(editorialMatches) == 1) {
 			if r.sessionURL != "" {
-				item.addSource(answerSource{ID: r.ID + "-seance", Document: "Assemblée nationale · compte rendu de séance", URL: r.sessionURL, Passage: "Majorité requise pour l’adoption de la motion de censure"})
+				item.addSource(r.thresholdReference())
 			}
 			fields = appendRequiredVoteFields(totals, voteAnswerField{key: "pour", label: "Voix pour"}, voteAnswerField{key: "majorite", label: "Seuil requis"})
 			decision = true
@@ -400,12 +400,15 @@ func (c *snapshot) answerScrutinies(result *documentaryAnswer, question, topic s
 				return err
 			}
 			for _, field := range fields {
-				label := field.label
+				label, sourceID := field.label, summary.sourceID
 				if field.key == "majorite" && censure {
 					label = "Seuil requis"
+					if r.sessionURL == assemblyVoteData {
+						sourceID = r.thresholdReference().ID
+					}
 				}
 				if count := summary.counts[field.key]; count != nil && *count >= 0 {
-					item.Facts = append(item.Facts, answerFact{Label: label, Value: strconv.Itoa(*count), Period: r.Date, SourceID: summary.sourceID, Condition: condition})
+					item.Facts = append(item.Facts, answerFact{Label: label, Value: strconv.Itoa(*count), Period: r.Date, SourceID: sourceID, Condition: condition})
 				} else {
 					summaryMissing = true
 				}

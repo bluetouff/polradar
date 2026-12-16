@@ -5413,6 +5413,7 @@ const additionalAnswers: Record<string, string[]> = {
     'place-publique-droit-initiative-referendum-v1',
   ],
   'europe-participation-union': [
+    'nda-cooperations-entre-nations-apres-ue-v1',
     'platret-ecarter-frexit-et-debattre-poids-france-v1',
     'lassalle-travailler-europe-des-nations-v1',
     'mourguy-udg-harmoniser-fiscalite-dans-union-europeenne-v1',
@@ -5819,6 +5820,7 @@ const additionalAnswers: Record<string, string[]> = {
     'pic-socle-solidarite-nationale-v1',
   ],
   'retraites-financement-regimes': [
+    'dupont-aignan-retraites-capital-naissance-v3',
     'agnelli-pr-6020c0-v1',
     'agnelli-pr-260101-v1',
     'agnelli-pr-7d3107-v1',
@@ -8557,6 +8559,7 @@ const additionalAnswers: Record<string, string[]> = {
     'retailleau-non-remplacement-400000-departs-v1',
   ],
   'securite-organisation-justice': [
+    'nda-interdiction-syndicats-politises-magistrature-v1',
     'lisnard-lyon-effectifs-juridictions-correctionnelles-v1',
     'mourguy-udg-augmenter-budget-fonctionnement-justice-v1',
     'zemmour-ia-traitement-dossiers-justice-v1',
@@ -11364,6 +11367,7 @@ const additionalAnswers: Record<string, string[]> = {
     'villepin-referendum-citoyen-v1',
   ],
   'institutions-nationalisations-secteurs-strategiques': [
+    'dlf-renationalisation-autoroutes-peages-v2',
     'agnelli-pr-7c6b3c-v1',
     'agnelli-pr-7c578f-v1',
     'agnelli-pr-d533e0-v1',

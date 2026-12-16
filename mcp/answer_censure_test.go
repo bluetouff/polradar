@@ -99,3 +99,31 @@ func TestPublishedCensureAnswers(t *testing.T) {
 		})
 	}
 }
+
+func TestAssemblyThresholdRequiresMatchingRecord(t *testing.T) {
+	const title = "Assemblée nationale · VTANR5L17V123 · syntheseVote.nbrSuffragesRequis"
+	doc := actDocument{Title: title, URL: assemblyVoteData}
+	row := actRow{ID: "an17-123", EditorialID: "an17-123", Titre: "Motion de censure", Institution: "assemblee", Source: "https://www.assemblee-nationale.fr/dyn/17/scrutins/123", Documents: []actDocument{doc}}
+	for _, change := range []func(*actRow){
+		func(r *actRow) { r.EditorialID = "an17-124" },
+		func(r *actRow) { r.Institution = "senat" },
+		func(r *actRow) { r.Titre = "Amendement" },
+		func(r *actRow) { r.Source += "0" },
+		func(r *actRow) { r.Documents = []actDocument{{Title: title, URL: assemblyVoteData + "?redirect=1"}} },
+		func(r *actRow) {
+			r.Documents = []actDocument{{Title: strings.Replace(title, "123", "124", 1), URL: assemblyVoteData}}
+		},
+	} {
+		bad := row
+		change(&bad)
+		bad.attachSessionSource()
+		if bad.sessionURL != "" {
+			t.Fatal("unrelated source accepted")
+		}
+	}
+	row.attachSessionSource()
+	ref := row.thresholdReference()
+	if ref.URL != assemblyVoteData || ref.Passage != "VTANR5L17V123 · syntheseVote.nbrSuffragesRequis" {
+		t.Fatal("missing record locator")
+	}
+}

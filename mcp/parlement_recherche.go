@@ -12,7 +12,43 @@ import (
 
 // Reading the immutable search index once avoids opening hundreds of monthly
 // files for each request. Only the first fifteen matching rows are retained.
-type actDocument struct{ URL string }
+type actDocument struct{ Title, URL string }
+
+const assemblyVoteData = "https://data.assemblee-nationale.fr/travaux-parlementaires/votes"
+
+// The Assembly also publishes the majority in the roll-call dataset,
+// sometimes before the written report of the sitting is available.
+func (r *actRow) thresholdLocator() string {
+	n := numberedBallot(r, "assemblee", "17")
+	if n == "" || r.EditorialID != "an17-"+n || r.Source != "https://www.assemblee-nationale.fr/dyn/17/scrutins/"+n {
+		return ""
+	}
+	return "VTANR5L17V" + n + " · syntheseVote.nbrSuffragesRequis"
+}
+
+func (r *actRow) thresholdReference() answerSource {
+	if r.sessionURL == assemblyVoteData {
+		return answerSource{ID: r.ID + "-majorite", Document: "Assemblée nationale · votes au format JSON", URL: r.sessionURL, Passage: r.thresholdLocator()}
+	}
+	return answerSource{ID: r.ID + "-seance", Document: "Assemblée nationale · compte rendu de séance", URL: r.sessionURL, Passage: "Majorité requise pour l’adoption de la motion de censure"}
+}
+
+func (r *actRow) attachSessionSource() {
+	if !isCensureMotion(r) {
+		return
+	}
+	for _, doc := range r.Documents {
+		if strings.HasPrefix(doc.URL, "https://www.assemblee-nationale.fr/dyn/") && strings.Contains(doc.URL, "/comptes-rendus/seance/") && answerDocumentURL(doc.URL) != "" {
+			r.sessionURL = doc.URL
+			return
+		}
+		if doc.URL == assemblyVoteData {
+			if where := r.thresholdLocator(); where != "" && doc.Title == "Assemblée nationale · "+where {
+				r.sessionURL = doc.URL
+			}
+		}
+	}
+}
 
 type actRow struct {
 	Releve         json.RawMessage `json:"releve,omitempty"`
@@ -84,13 +120,8 @@ func (c *snapshot) actIndex() (*actIndex, error) {
 			}
 			editorialIDs[b.EditorialID] = true
 		}
-		if len(b.Documents) > 0 && isCensureMotion(b) {
-			for _, doc := range b.Documents {
-				if strings.HasPrefix(doc.URL, "https://www.assemblee-nationale.fr/dyn/") && strings.Contains(doc.URL, "/comptes-rendus/seance/") && answerDocumentURL(doc.URL) != "" {
-					b.sessionURL = doc.URL
-					break
-				}
-			}
+		if len(b.Documents) > 0 {
+			b.attachSessionSource()
 		}
 		b.Documents = nil
 		ids[b.ID] = true
@@ -221,7 +252,9 @@ func (c *snapshot) indexedActDetail(id string) (any, bool, error) {
 					out["typeLecture"] = "synthese-editoriale"
 					out["decision"] = summary.decision
 					out["totaux"] = summary.counts
-					if row.sessionURL != "" {
+					if row.sessionURL == assemblyVoteData {
+						out["sourceSeuil"] = row.thresholdReference()
+					} else if row.sessionURL != "" {
 						out["compteRendu"] = row.sessionURL
 					}
 				}

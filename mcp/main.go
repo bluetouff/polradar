@@ -459,7 +459,13 @@ func serveUntilStopped(ctx context.Context, ln net.Listener, service http.Handle
 func servingStore(ctx context.Context, root string, key *cursorSigningKey) *store {
 	data := &store{root: root, answerCursorSecret: key}
 	data.onLoad = func(c *snapshot) {
-		err := c.retrieval.withIndex(ctx, c, func(*retrievalIndex) {})
+		err := c.retrieval.withIndex(ctx, c, func(*retrievalIndex) {
+			// Share the per-edition cache with the first English reader.
+			// Keep the snapshot alive until both indexes are ready.
+			if _, err := c.englishEdition(); err != nil && ctx.Err() == nil {
+				log.Print("Préchargement de la recherche anglaise indisponible.")
+			}
+		})
 		if err != nil && ctx.Err() == nil && !errors.Is(err, errRevision) {
 			log.Print("Préchargement des preuves indisponible.")
 		}

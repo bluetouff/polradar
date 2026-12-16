@@ -1,8 +1,10 @@
 ---
-from: 48cfc486d8c96c196c16475f2bfbb59c0ee6c2f59c3aacf01eb29680f63a4fb0
+from: 4aa930f8596193f8a3b6bdfaf92b73d2f347f28ed4ea872542493fc7514f0eaf
 title: 'France’s 2027 state and social security budgets in Parliament'
-description: 'All four motions on revenue failed on 14 December. The government invoked Article 49.3 again on each budget bill.'
+description: 'All four no-confidence motions failed on 16 December. Both bills passed a further reading in the Assembly. The Senate then rejected the social security budget.'
 ---
+
+On **16 December**, MPs rejected four no-confidence motions. The [social security budget](https://www.assemblee-nationale.fr/dyn/actualites-accueil-hub/adoption-en-nouvelle-lecture-du-projet-de-loi-de-financement-de-la-securite-sociale-pour-2027-apres-engagements-de-la-responsabilite-du-gouverneme) and [state budget](https://www.assemblee-nationale.fr/dyn/actualites-accueil-hub/adoption-en-nouvelle-lecture-du-projet-de-loi-de-finances-pour-2027-apres-engagements-de-la-responsabilite-du-gouvernement-et-rejets-des-motions-d) for 2027 were therefore deemed adopted at a further reading in the National Assembly. MPs voted on whether to bring down the government, without voting directly on the bills.
 
 On **14 December**, the Assembly rejected [four no-confidence motions](/en/briefs/budgets-2027-motions-14-decembre/) on revenue. The government then invoked Article 49.3 on [part three and the entire social security financing bill](https://www.assemblee-nationale.fr/dyn/actualites-accueil-hub/engagement-de-la-responsabilite-du-gouvernement-49-al.3-sur-la-3eme-partie-et-l-ensemble-du-projet-de-loi-financement-de-la-securite-sociale-pour) and on [part two of the state budget bill](https://www.assemblee-nationale.fr/dyn/actualites-accueil-hub/rejet-de-deux-motions-de-censure-suite-a-l-engagement-de-la-responsabilite-du-gouvernement-49-al.3-sur-la-premiere-partie-du-projet-de-loi-de-fin).
 
@@ -39,6 +41,16 @@ On **state revenue**, the motion led by Mathilde Panot, Cyrielle Chatelain and S
 Each motion needs **288 votes** in its own right. MPs can back several motions, as [François Ruffin’s four votes](/en/briefs/budgets-2027-motions-14-decembre/) illustrate. Adding up the totals would count some MPs more than once.
 
 **The National Rally criticised the budget but declined to back the motions.** [Jean-Philippe Tanguy set out his group’s position](https://www.youtube.com/watch?v=MBqn94mdZ0Y&t=425s). Only votes to bring down the government are recorded. An MP’s absence from [the roll call on Boris Vallaud’s motion](https://www.assemblee-nationale.fr/dyn/17/scrutins/10424) therefore cannot be counted as a vote for the budget.
+
+## Four motions on spending and both bills as a whole on 16 December
+
+On **social security**, [Édouard Bénard](https://www.youtube.com/watch?v=QCiMX0WjIRk) spoke for the motion tabled by Stéphane Peu, Mathilde Panot and Cyrielle Chatelain. It received [145 votes](https://www.assemblee-nationale.fr/dyn/17/scrutins/10460). [Christine Pirès Beaune](https://www.youtube.com/watch?v=UXtGf5pD1OE) spoke for Boris Vallaud’s motion, which received [169 votes](https://www.assemblee-nationale.fr/dyn/17/scrutins/10461). The government had invoked Article 49.3 on [part three and the bill as a whole](https://www.assemblee-nationale.fr/dyn/actualites-accueil-hub/adoption-en-nouvelle-lecture-du-projet-de-loi-de-financement-de-la-securite-sociale-pour-2027-apres-engagements-de-la-responsabilite-du-gouverneme).
+
+On the **state budget**, the motion led by Cyrielle Chatelain, Mathilde Panot and Stéphane Peu received [134 votes](https://www.assemblee-nationale.fr/dyn/17/scrutins/10462) and Boris Vallaud’s received [167](https://www.assemblee-nationale.fr/dyn/17/scrutins/10463). Article 49.3 covered [part two and the full bill](https://www.assemblee-nationale.fr/dyn/actualites-accueil-hub/adoption-en-nouvelle-lecture-du-projet-de-loi-de-finances-pour-2027-apres-engagements-de-la-responsabilite-du-gouvernement-et-rejets-des-motions-d).
+
+[Each motion needed 288 votes](https://lcp.fr/actualites/budget-2027-quatre-motions-de-censure-rejetees-deux-nouveaux-493-attendus-ce-soir-a-l). The [Assembly’s voting records](https://data.assemblee-nationale.fr/travaux-parlementaires/votes) give the threshold for each motion in the `nbrSuffragesRequis` field of the JSON file. [François Ruffin backed all four](/en/votes/#an17-10463). Only votes in favour of no confidence are recorded. Adding the totals would count some MPs more than once.
+
+The Senate then [rejected the social security budget](https://www.senat.fr/leg/tas26-047.html) by passing a procedural motion that ended debate before senators considered individual articles. The [state budget](https://www.senat.fr/dossier-legislatif/pjlf2027.html) follows a separate parliamentary process.
 
 ## Deficit figures by set of accounts and version of the bill
 

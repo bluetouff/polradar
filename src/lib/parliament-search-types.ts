@@ -31,7 +31,10 @@ const officialHosts = new Set([
   'www.europarl.europa.eu',
   'redmapl3.europarl.europa.eu',
 ]);
+export const assemblyVoteData =
+  'https://data.assemblee-nationale.fr/travaux-parlementaires/votes';
 export function officialParliamentURL(value: string) {
+  if (value === assemblyVoteData) return value;
   const url = new URL(value);
   if (
     url.protocol !== 'https:' ||

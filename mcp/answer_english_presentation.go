@@ -101,6 +101,7 @@ type englishStory struct {
 
 type englishEdition struct {
 	terms          storyIndex
+	policyTerms    storyIndex
 	stories        map[string]englishStory
 	questions      map[string]englishQuestionPresentation
 	questionTitles map[string]string
@@ -160,6 +161,7 @@ func (c *snapshot) readEnglishEdition() (englishEdition, error) {
 	}
 	result := englishEdition{
 		terms:          make(storyIndex),
+		policyTerms:    make(storyIndex),
 		stories:        make(map[string]englishStory, len(doc.Explainers)+len(doc.Briefs)),
 		questions:      make(map[string]englishQuestionPresentation, len(doc.Questions)),
 		questionTitles: make(map[string]string, len(doc.Questions)),
@@ -194,6 +196,9 @@ func (c *snapshot) readEnglishEdition() (englishEdition, error) {
 					return englishEdition{}, invalidCorpus
 				}
 				policy.DetailURL = site + policy.DetailURL
+				// The detail link above binds reviewed text to the current
+				// version. Historical translations are for display only.
+				result.policyTerms.addText(policy.Version, policy.Title, policy.Summary, "")
 			}
 		}
 		result.policies[policy.Version] = policy

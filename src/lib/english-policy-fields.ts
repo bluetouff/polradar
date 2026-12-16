@@ -37,6 +37,8 @@ export const englishPolicyFieldLabels: Record<Key, string> = {
 };
 
 const older: Record<string, string> = {
+  'Nouveau-né français ; capital bloqué jusqu’à la retraite.':
+    'Each French newborn. The money would be locked away until retirement.',
   'Binationaux récemment naturalisés auteurs de délits graves et répétés, selon le périmètre énoncé dans l’entretien.':
     'Recently naturalised dual nationals who commit serious and repeated offences, as described in the interview.',
   'Épargne des ménages. Modalités de collecte et montant non précisés.':

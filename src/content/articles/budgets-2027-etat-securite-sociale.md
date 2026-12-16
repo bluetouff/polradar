@@ -1,11 +1,21 @@
 ---
 title: Budgets 2027 de l’État et de la Sécurité sociale au Parlement
-description: 'Les quatre motions sur les recettes ont été rejetées le 14 décembre. Le gouvernement a de nouveau utilisé le 49.3 sur chacun des deux budgets.'
+description: 'Le 16 décembre, les quatre motions de censure ont échoué. Les deux budgets ont franchi la nouvelle lecture à l’Assemblée. Le Sénat a ensuite rejeté le budget de la Sécurité sociale.'
 category: Économie
 published: '2026-12-09'
-updated: '2026-12-14'
+updated: '2026-12-16'
 sources:
   [
+    assemblee-scrutin-10460-censure-plfss-2027,
+    assemblee-scrutin-10461-censure-plfss-2027,
+    assemblee-scrutin-10462-censure-plf-2027,
+    assemblee-scrutin-10463-censure-plf-2027,
+    assemblee-plfss-adoption-nouvelle-lecture-1612,
+    assemblee-plf-adoption-nouvelle-lecture-1612,
+    lcp-budgets-censure-1612,
+    senat-plfss-question-prealable-1612,
+    lcp-benard-plfss-1612,
+    lcp-pires-beaune-plfss-1612,
     tanguy-plf-20261214,
     tanguy-plf-20261214-425s,
     assemblee-scrutin-10421-censure-plfss-2027,
@@ -58,6 +68,8 @@ sources:
 themes: [fiscalite, institutions, sante, retraites]
 ---
 
+Le **16 décembre**, les députés ont rejeté quatre motions de censure. Le [budget de la Sécurité sociale](https://www.assemblee-nationale.fr/dyn/actualites-accueil-hub/adoption-en-nouvelle-lecture-du-projet-de-loi-de-financement-de-la-securite-sociale-pour-2027-apres-engagements-de-la-responsabilite-du-gouverneme) et le [budget de l’État](https://www.assemblee-nationale.fr/dyn/actualites-accueil-hub/adoption-en-nouvelle-lecture-du-projet-de-loi-de-finances-pour-2027-apres-engagements-de-la-responsabilite-du-gouvernement-et-rejets-des-motions-d) pour 2027 sont donc considérés comme adoptés à l’Assemblée en nouvelle lecture. Les députés se sont prononcés sur la censure du gouvernement, sans voter directement sur les budgets.
+
 Le **14 décembre**, l’Assemblée a rejeté [quatre motions de censure](/breves/budgets-2027-motions-14-decembre/) sur les recettes des deux budgets. Le gouvernement a aussitôt engagé sa responsabilité sur [la troisième partie et l’ensemble du budget de la Sécurité sociale](https://www.assemblee-nationale.fr/dyn/actualites-accueil-hub/engagement-de-la-responsabilite-du-gouvernement-49-al.3-sur-la-3eme-partie-et-l-ensemble-du-projet-de-loi-financement-de-la-securite-sociale-pour) et sur [la seconde partie du budget de l’État](https://www.assemblee-nationale.fr/dyn/actualites-accueil-hub/rejet-de-deux-motions-de-censure-suite-a-l-engagement-de-la-responsabilite-du-gouvernement-49-al.3-sur-la-premiere-partie-du-projet-de-loi-de-fin).
 
 Le **11 décembre**, l’Assemblée nationale a rejeté les deux motions de censure sur les comptes sociaux de 2026. Sébastien Lecornu a ensuite utilisé de nouveau le 49.3 sur les recettes et l’équilibre de la Sécurité sociale pour 2027. Dans l’après-midi, le Premier ministre a engagé la responsabilité du gouvernement sur les recettes du **budget de l’État**, lors de sa nouvelle lecture. Le Sénat avait adopté ce projet de loi le 9 décembre par **188 voix contre 123**, avec **32 abstentions**, avant un désaccord entre les deux chambres en commission mixte paritaire. [Déroulement de la séance du matin](https://www.assemblee-nationale.fr/dyn/actualites-accueil-hub/depot-d-une-motion-de-censure-suite-a-l-engagement-de-la-responsabilite-du-gouvernement-49-al.3-sur-la-2eme-partie-et-l-article-liminaire-coordi) · [Ordre du jour de l’Assemblée](https://www.assemblee-nationale.fr/dyn/seance-publique) · [Scrutin n° 251 du Sénat](https://www.senat.fr/scrutin-public/2026/scr2026-251.html) · [Résultat de la commission mixte paritaire](https://www.senat.fr/leg/pjl26-263.html).
@@ -93,6 +105,16 @@ Sur les **recettes de l’État**, la motion de Mathilde Panot, Cyrielle Chatela
 Le seuil de **288 voix** s’applique à chaque motion séparément. Un député peut en soutenir plusieurs, comme le montrent [les quatre votes de François Ruffin](/breves/budgets-2027-motions-14-decembre/). Additionner les voix compterait donc plusieurs fois les mêmes députés.
 
 **Le RN critique le budget et refuse la censure.** À la tribune, [Jean-Philippe Tanguy explique la position de son groupe](https://www.youtube.com/watch?v=MBqn94mdZ0Y&t=425s). Seules les voix favorables à la censure sont recensées. L’absence d’un nom dans le [scrutin sur la motion de Boris Vallaud](https://www.assemblee-nationale.fr/dyn/17/scrutins/10424) ne permet donc pas de compter un vote en faveur du budget.
+
+## Le 16 décembre, quatre motions sur les dépenses et les deux projets dans leur ensemble
+
+Pour la **Sécurité sociale**, [Édouard Bénard](https://www.youtube.com/watch?v=QCiMX0WjIRk) a défendu la motion de Stéphane Peu, Mathilde Panot et Cyrielle Chatelain. Elle a obtenu [145 voix](https://www.assemblee-nationale.fr/dyn/17/scrutins/10460). La motion de Boris Vallaud, défendue par [Christine Pirès Beaune](https://www.youtube.com/watch?v=UXtGf5pD1OE), a réuni [169 voix](https://www.assemblee-nationale.fr/dyn/17/scrutins/10461). Le 49.3 portait sur [la troisième partie et l’ensemble du projet](https://www.assemblee-nationale.fr/dyn/actualites-accueil-hub/adoption-en-nouvelle-lecture-du-projet-de-loi-de-financement-de-la-securite-sociale-pour-2027-apres-engagements-de-la-responsabilite-du-gouverneme).
+
+Pour le **budget de l’État**, la motion de Cyrielle Chatelain, Mathilde Panot et Stéphane Peu a recueilli [134 voix](https://www.assemblee-nationale.fr/dyn/17/scrutins/10462) et celle de Boris Vallaud [167 voix](https://www.assemblee-nationale.fr/dyn/17/scrutins/10463). Le gouvernement avait engagé sa responsabilité sur [la seconde partie et l’ensemble du texte](https://www.assemblee-nationale.fr/dyn/actualites-accueil-hub/adoption-en-nouvelle-lecture-du-projet-de-loi-de-finances-pour-2027-apres-engagements-de-la-responsabilite-du-gouvernement-et-rejets-des-motions-d).
+
+[Chaque motion devait réunir 288 voix](https://lcp.fr/actualites/budget-2027-quatre-motions-de-censure-rejetees-deux-nouveaux-493-attendus-ce-soir-a-l). Le seuil figure dans les [données de l’Assemblée](https://data.assemblee-nationale.fr/travaux-parlementaires/votes), à la rubrique « Votes au format JSON », dans le champ `nbrSuffragesRequis` de chaque scrutin. [François Ruffin a soutenu les quatre](/votes/#scrutin-an17-10463). Seuls les votes pour la censure sont recensés. Additionner les quatre résultats compterait donc plusieurs fois les mêmes députés.
+
+Le Sénat a ensuite [rejeté le budget de la Sécurité sociale](https://www.senat.fr/leg/tas26-047.html) en adoptant une question préalable. Cette procédure met fin à l’examen du texte avant la discussion de ses articles. Le [budget de l’État](https://www.senat.fr/dossier-legislatif/pjlf2027.html) suit une procédure distincte.
 
 ## Les chiffres du déficit selon le périmètre et la version du texte
 

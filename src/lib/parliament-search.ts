@@ -14,7 +14,11 @@ import {
 import { englishBallot } from './english-votes';
 import { senateDocumentTitle } from './senate-document-titles';
 import { englishIndividualAct } from './english-parliament';
-import { foldAct, officialParliamentURL } from './parliament-search-types';
+import {
+  assemblyVoteData,
+  foldAct,
+  officialParliamentURL,
+} from './parliament-search-types';
 import type {
   ActIndex,
   Mention,
@@ -140,6 +144,14 @@ const censureSessions = new Map([
   ['an17-10423', session14],
   ['an17-10424', session14],
 ]);
+// These motions are also documented in the Assembly's roll-call dataset.
+// Use the exact record and field, not a pending sitting report.
+const recordedThresholds = new Set([
+  'an17-10460',
+  'an17-10461',
+  'an17-10462',
+  'an17-10463',
+]);
 const speakers: Record<string, [string, string]> = {
   'Loïc Prud’homme': ['PA719578', '1184463'],
   'Rémy Rebeyrotte': ['PA722398', '1184575'],
@@ -197,6 +209,12 @@ for (const b of legislativeVotes.ballots) {
       title: 'Compte rendu de séance · majorité requise pour la censure',
       url: officialParliamentURL(session),
     });
+  if (!session && b.kind === 'motion-censure' && recordedThresholds.has(b.id)) {
+    documents.push({
+      title: `Assemblée nationale · VTANR5L17V${b.number} · syntheseVote.nbrSuffragesRequis`,
+      url: assemblyVoteData,
+    });
+  }
   if (documents.length) {
     row.documents = [
       ...new Map(

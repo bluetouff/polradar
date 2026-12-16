@@ -105,21 +105,24 @@ type storyIndex map[string][]storyPosting
 // One posting per term and document. Repetition in a long article must not
 // outweigh a match in the headline or standfirst.
 func (idx storyIndex) add(e englishStory) {
+	idx.addText(e.publicID(), e.Title, e.Description, e.SearchTerms)
+}
+
+func (idx storyIndex) addText(id, title, summary, body string) {
 	fields := map[string]float64{}
 	for _, f := range []struct {
 		terms  []string
 		weight float64
 	}{
 		// The body vocabulary is sorted and has no word order.
-		{englishSearchTerms(e.SearchTerms), 1},
-		{englishProseTerms(e.Description), 2},
-		{englishProseTerms(e.Title), 3},
+		{englishSearchTerms(body), 1},
+		{englishProseTerms(summary), 2},
+		{englishProseTerms(title), 3},
 	} {
 		for _, term := range f.terms {
 			fields[term] = f.weight
 		}
 	}
-	id := e.publicID()
 	for term, weight := range fields {
 		idx[term] = append(idx[term], storyPosting{id: id, weight: weight, vocabulary: len(fields)})
 	}
@@ -149,18 +152,25 @@ func (m storyMatch) moreFocusedThan(top storyMatch, rarest int) bool {
 	return m.score/math.Sqrt(float64(m.vocabulary)) > top.score/math.Sqrt(float64(top.vocabulary))
 }
 
-func (edition englishEdition) findStories(question string) []englishStory {
+func englishTopicOnly(question string) bool {
 	// An entire query that names a mapped topic must keep the same
 	// catalogue ranking as its French equivalent. Additional words may
 	// identify a particular publication on that topic.
 	subject := strings.Trim(strings.Join(strings.Fields(question), " "), " ?!.,")
 	if subject == "" {
-		return nil
+		return true
 	}
 	for _, topic := range englishTopicPhrases {
 		if topic.pattern.FindString(subject) == subject {
-			return nil
+			return true
 		}
+	}
+	return false
+}
+
+func (edition englishEdition) findStories(question string) []englishStory {
+	if englishTopicOnly(question) {
+		return nil
 	}
 	scores := map[string]storyMatch{}
 	var total float64

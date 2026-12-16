@@ -178,7 +178,7 @@ func (c *snapshot) catalogueQuestion(question string) (string, bool) {
 func (c *snapshot) discoverDocumentPage(ctx context.Context, question, key string, exact bool, offset int) (documentaryAnswer, error) {
 	return c.discoverFilteredDocuments(ctx, question, key, exact, offset, nil, nil)
 }
-func (c *snapshot) discoverFilteredDocuments(ctx context.Context, question, key string, exact bool, offset int, filters *answerConstraints, stories []englishStory) (documentaryAnswer, error) {
+func (c *snapshot) discoverFilteredDocuments(ctx context.Context, question, key string, exact bool, offset int, filters *answerConstraints, discovery *englishDiscovery) (documentaryAnswer, error) {
 	result := newDocumentaryAnswer("recherche")
 	result.Constraints = filters
 	people, topic := c.answerCandidates(normalize(question))
@@ -234,9 +234,14 @@ func (c *snapshot) discoverFilteredDocuments(ctx context.Context, question, key 
 			ranked = slices.DeleteFunc(slices.Clone(ranked), func(id int) bool { return !index.inScope(id, *filters) })
 		}
 		ranked = index.distinctPassages(ranked)
+		var stories []englishStory
 		if !exact && openingParent < 0 {
-			if len(stories) != 0 && (len(ranked) == 0 || normalize(index.items[ranked[0]].item.Title) != normalize(question)) {
-				ranked = index.mergeStories(ranked, stories, query, filters)
+			if discovery != nil && (len(ranked) == 0 || normalize(index.items[ranked[0]].item.Title) != normalize(question)) {
+				stories = discovery.stories
+				ranked = discovery.mergePolicies(index, ranked, query, filters)
+				if len(stories) != 0 {
+					ranked = index.mergeStories(ranked, stories, query, filters)
+				}
 			}
 			index.preferEditorialKind(ranked, question)
 			index.spreadDocuments(ranked)

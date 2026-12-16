@@ -993,19 +993,22 @@
     }
   },
   "dupont-aignan-retraites-capital-naissance": {
-    "from": "8e8d50504403b154ee2d531eb0a14708a7a6fae1ac81a071eaf4ea1242ef256b",
+    "from": "fe35276c807696b2f5325cb048a44c80370b5ca71a14e7e251fca4e702da20ee",
     "edition": "Debout la France economic programme · version accessed on 17 November 2026",
-    "beneficiaries": "Each French newborn. The money would be locked away until retirement.",
+    "beneficiaries": "Each French newborn under Debout la France’s economic programme.",
     "locators": [
       "Social justice proposals, point 4. The candidate reaffirmed this pledge.",
-      "Measures to boost purchasing power · A lump sum for each newborn"
+      "Measures to boost purchasing power · A lump sum for each newborn",
+      "34:46 to 35:35 · Retirement savings at birth and access at age 60",
+      "Excerpt from the interview on 15 December 2026."
     ],
     "amounts": [
       {
         "label": "Initial capital per French newborn",
         "unit": "euros"
       }
-    ]
+    ],
+    "timing": "At birth, with funds locked away until age 60 according to the 15 December interview."
   },
   "dupont-aignan-service-civique-trois-mois": {
     "from": "261644f255e7cc9355d38f7d257758d768c7734963a6ec23d1a55e96931f620c",
@@ -13053,5 +13056,31 @@
       "Europe and international affairs · proposal 7 · pr-8c0920 · v1",
       "Data from Réussir Ensemble ! · CC BY 4.0 · pr-8c0920 · v1 · 16 December 2026"
     ]
+  },
+  "nda-cooperations-entre-nations-apres-ue": {
+    "from": "2d6369c46736567c8442a12bd72de9d7ce9d67a0504662380cab70a3d2a03a4f",
+    "edition": "Nicolas Dupont-Aignan’s 15 December 2026 interview on CNEWS and Europe 1",
+    "locators": [
+      "9:04 to 10:06 · Cooperation between nations after the European Union",
+      "Excerpt from the interview on 15 December 2026."
+    ]
+  },
+  "nda-interdiction-syndicats-politises-magistrature": {
+    "from": "19c7bfcbe948de40e1db1950e956fa1ee1e3054a686684406383247ee5ddccc7",
+    "edition": "Nicolas Dupont-Aignan’s 15 December 2026 interview on CNEWS and Europe 1",
+    "locators": [
+      "28:34 to 28:55 · Judicial unions and professional associations",
+      "Excerpt from the interview on 15 December 2026."
+    ]
+  },
+  "dlf-renationalisation-autoroutes-peages": {
+    "locators": [
+      "End excessive taxation, point 2",
+      "17:40 to 18:07 · Abolishing tolls and paying for motorway maintenance",
+      "Excerpt from the interview on 15 December 2026."
+    ],
+    "financing": "A tax on foreign lorries would fund motorway maintenance.",
+    "edition": "Debout la France’s 2027 platform · Drivers and motorcyclists",
+    "from": "43a31ce4bbcaaeb57da90daa1fbfb116f9ed52f562e9887afa5429c432bf6676"
   }
 }
