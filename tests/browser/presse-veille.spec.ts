@@ -61,7 +61,27 @@ test('La semaine de campagne reste lisible et son flux pointe sur une édition d
       await page.evaluate(() => document.documentElement.scrollWidth),
     ).toBeLessThanOrEqual(320);
     await page.goto('/presse/citations/');
-    const row = page.locator('section[id^="cite-"]').first();
+    const { citations } = await (
+      await context.request.get('/api/radar/citations.json')
+    ).json();
+    expect(citations.length).toBeGreaterThan(0);
+    const available = citations.filter(
+      (c: { rectification: boolean }) => !c.rectification,
+    );
+    const rows = page.locator('section[id^="cite-"]');
+    await expect(rows).toHaveCount(available.length);
+    if (!available.length) {
+      await expect(
+        page.getByText('Aucune citation disponible pour la reprise.'),
+      ).toBeVisible();
+      await expect(page.locator('main [data-version] textarea')).toHaveCount(0);
+      await page.locator('#semaine summary').press('Enter');
+      await expect(
+        page.locator('#semaine p').filter({ hasText: 'Reprise suspendue.' }),
+      ).toHaveCount(citations.length);
+      return;
+    }
+    const row = rows.first();
     await expect(row.locator('[data-version="figee"] textarea')).toHaveCount(1);
     await row
       .getByText('Intégrer la figure actualisée', { exact: true })

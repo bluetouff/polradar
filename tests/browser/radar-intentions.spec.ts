@@ -1,5 +1,7 @@
 import { test, expect } from '@playwright/test';
 
+import { instituteGroups, scope } from '../../src/lib/radar/analysis.mjs';
+
 const analyses = '/radar/analyses/#vue=';
 
 test('Un changement de liste, de vague ou de période conserve une comparaison partageable', async ({
@@ -27,9 +29,31 @@ test('Un changement de liste, de vague ou de période conserve une comparaison p
   await page.locator('#ra-liste').selectOption({
     index: (await page.locator('#ra-liste option').count()) - 1,
   });
+  const { rows, asOf } = await (
+    await page.request.get('/api/radar/explorer.json')
+  ).json();
+  const groups = instituteGroups(scope(rows, asOf, 7));
+  const checkWeek = async () => {
+    await expect(page.locator('#ra-jours')).toHaveValue('7');
+    if (groups.length) return check();
+    await expect(page.locator('#ra-error')).toBeHidden();
+    await expect(page.locator('#ra-body')).toContainText(
+      '0 listes de candidatures identiques testées par plusieurs instituts',
+    );
+    await expect(
+      page.locator('#ra-body table, #ra-liste, #ra-gauche, #ra-droite'),
+    ).toHaveCount(0);
+    expect(
+      Object.fromEntries(
+        new URLSearchParams(new URL(page.url()).hash.slice(1)),
+      ),
+    ).toEqual({ vue: 'instituts', jours: '7' });
+  };
   await page.locator('#ra-jours').selectOption('7');
-  await check();
+  await checkWeek();
   await page.reload();
+  await checkWeek();
+  await page.locator('#ra-jours').selectOption('0');
   await check();
   await page.goto(analyses + 'instituts&jours=0&gauche=inconnue');
   await expect(page.locator('#ra-error')).toContainText(

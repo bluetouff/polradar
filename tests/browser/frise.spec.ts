@@ -71,10 +71,23 @@ test('La vérification permet de reprendre une formulation réservée, jamais un
 }) => {
   await page.goto('/radar/citations/' + ref + '/#verification');
   await expect(page.locator('#verification')).toHaveAttribute('open', '');
-  const phrase = await page.locator('#texte-verifie').inputValue();
-  expect(phrase).toContain('premier tour');
-  expect(phrase).toContain('30 jours');
-  expect(phrase).toContain('probabilité');
+  const { citations } = await (
+    await page.request.get('/api/radar/citations.json')
+  ).json();
+  const duel = citations.find((c: { ref: string }) => c.ref === ref);
+  const bloc = page.locator('#verification');
+  await expect(bloc).toContainText(duel.actuel.conclusion);
+  if (duel.rectification || duel.actuel.verdict === 'indetermine') {
+    await expect(bloc).toContainText('Impossible de trancher');
+    if (duel.rectification)
+      await expect(bloc).toContainText('Reprise suspendue');
+    await expect(bloc.locator('textarea, [data-copier-phrase]')).toHaveCount(0);
+  } else {
+    const phrase = await page.locator('#texte-verifie').inputValue();
+    expect(phrase).toContain('premier tour');
+    expect(phrase).toContain('30 jours');
+    expect(phrase).toContain('probabilité');
+  }
   await page.goto('/questions-suivies/melenchon-autonomie/#verification');
   await expect(page.locator('#verification')).toContainText(
     'Impossible de trancher',

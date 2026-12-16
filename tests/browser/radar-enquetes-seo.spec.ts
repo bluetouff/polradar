@@ -38,7 +38,13 @@ test('les enquêtes du Radar ont des pages canoniques partageables sans JavaScri
       mainLinks.filter({ hasText: /16 noms.*Gabriel Attal/ }),
     ).toBeVisible();
     await expect(
-      mainLinks.filter({ hasText: /David Lisnard face à Marine Le Pen/ }),
+      mainLinks
+        .and(
+          page.locator(
+            'a[href="/radar/enquetes/opinionway-cnews-2026-11-25/#duels"]',
+          ),
+        )
+        .filter({ hasText: /David Lisnard face à Marine Le Pen/ }),
     ).toBeVisible();
     await mainLinks.first().focus();
     await expect(mainLinks.first()).toBeFocused();
