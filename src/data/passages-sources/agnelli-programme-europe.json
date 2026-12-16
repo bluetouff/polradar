@@ -1,0 +1,47 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://www.parti-reussirensemble.fr/programme/europe/",
+  "sha256Original": "b19f9d282a1376b6a65bbc1fdd0650fb615b05f1dcde97ecf8982c6f2f20a482",
+  "passages": [
+    {
+      "texte": "Des députés européens choisis pour leur compétence",
+      "repere": "Europe et international · proposition 1 · pr-f3129a · v1",
+      "fragment": "europe-1"
+    },
+    {
+      "texte": "Des commissaires européens reconnus dans leur domaine, pour que la France pèse là où se préparent les textes.",
+      "repere": "Europe et international · proposition 2 · pr-9c010e · v1",
+      "fragment": "europe-2"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "agnelli-pr-f3129a",
+      "version": 1,
+      "repere": "Europe et international · proposition 1 · pr-f3129a · v1",
+      "ancreFiche": "europe-1",
+      "fragment": "europe-1",
+      "empreinte": "786484abcbfa1e9266d67fbdd146abd63cf26021cfc69daa186e1bb4ea9bedc5",
+      "termes": ["choisis", "compétence", "députés", "européens"]
+    },
+    {
+      "fiche": "agnelli-pr-9c010e",
+      "version": 1,
+      "repere": "Europe et international · proposition 2 · pr-9c010e · v1",
+      "ancreFiche": "europe-2",
+      "fragment": "europe-2",
+      "empreinte": "a237c5009b7f1fb9cf80686d6cd267cec3cf86ff433971d8c29b9d933437ae39",
+      "termes": [
+        "commissaires",
+        "domaine",
+        "européens",
+        "france",
+        "préparent",
+        "pèse",
+        "reconnus",
+        "textes"
+      ]
+    }
+  ]
+}

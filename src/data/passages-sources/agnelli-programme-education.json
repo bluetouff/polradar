@@ -1,0 +1,80 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://www.parti-reussirensemble.fr/programme/education/",
+  "sha256Original": "d5788f531cdf7e571c6aa7950357e1a810c250fee2ec4b63ef0d3ce3bd1b8b50",
+  "passages": [
+    {
+      "texte": "1Une loi de programmation décennale de l’école",
+      "repere": "Éducation · proposition 1 · pr-bcca5f · v1",
+      "fragment": "education-1"
+    },
+    {
+      "texte": "2Évaluer l’école, passer de 30 à 18 académies",
+      "repere": "Éducation · proposition 2 · pr-3822d4 · v1",
+      "fragment": "education-2"
+    },
+    {
+      "texte": "14Une réserve d’enseignants et le soutien scolaire",
+      "repere": "Éducation · proposition 14 · pr-ef2e8c · v1",
+      "fragment": "education-14"
+    },
+    {
+      "texte": "16Une journée et une année mieux organisées",
+      "repere": "Éducation · proposition 16 · pr-cca299 · v1",
+      "fragment": "education-16"
+    },
+    {
+      "texte": "22Le privé sous contrat, avec des contreparties",
+      "repere": "Éducation · proposition 22 · pr-6030fe · v1",
+      "fragment": "education-22"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "agnelli-pr-bcca5f",
+      "version": 1,
+      "repere": "Éducation · proposition 1 · pr-bcca5f · v1",
+      "ancreFiche": "education-1",
+      "fragment": "education-1",
+      "empreinte": "9928630d645ce2f9c468ec1255490c588c9dd5e3e39413cd16b78400440645a3",
+      "termes": ["1une", "décennale", "loi", "programmation", "école"]
+    },
+    {
+      "fiche": "agnelli-pr-3822d4",
+      "version": 1,
+      "repere": "Éducation · proposition 2 · pr-3822d4 · v1",
+      "ancreFiche": "education-2",
+      "fragment": "education-2",
+      "empreinte": "48284f7a2038f1fa812ebcf76b0fff76077ee44ebacdfbbbcd5f67d955a4f01c",
+      "termes": ["2évaluer", "académies", "passer", "école"]
+    },
+    {
+      "fiche": "agnelli-pr-ef2e8c",
+      "version": 1,
+      "repere": "Éducation · proposition 14 · pr-ef2e8c · v1",
+      "ancreFiche": "education-14",
+      "fragment": "education-14",
+      "empreinte": "4cfe8628c0cbf4a725d0c114ca7fe10d7219658bfdbefc08700109ff770f59bd",
+      "termes": ["14une", "enseignants", "réserve", "scolaire", "soutien"]
+    },
+    {
+      "fiche": "agnelli-pr-cca299",
+      "version": 1,
+      "repere": "Éducation · proposition 16 · pr-cca299 · v1",
+      "ancreFiche": "education-16",
+      "fragment": "education-16",
+      "empreinte": "7f48b0c5eb3e1fdcb5e3408bb4770aa59458ea75fae25bdacbcbc827a61f44e7",
+      "termes": ["16une", "année", "journée", "mieux", "organisées"]
+    },
+    {
+      "fiche": "agnelli-pr-6030fe",
+      "version": 1,
+      "repere": "Éducation · proposition 22 · pr-6030fe · v1",
+      "ancreFiche": "education-22",
+      "fragment": "education-22",
+      "empreinte": "979da2641875071b7d4483eb6f412bf932e528971f2e76237b39167c676b935a",
+      "termes": ["22le", "contrat", "contreparties", "privé", "sous"]
+    }
+  ]
+}
