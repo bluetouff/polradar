@@ -47,7 +47,15 @@ func (d *explorerData) summaryFilters(a *radarArgs) bool {
 			return false
 		}
 	}
-	if a.Depuis != "" && (a.Vue != "variations" && evolutionSection(a.Vue) == "" || a.Date != "" && a.Depuis > a.Date) {
+	if a.Depuis != "" && a.Vue == "affirmation" {
+		end := a.Date
+		if end == "" {
+			end = d.AsOf
+		}
+		if a.Ref != "" || a.Depuis >= end || a.Depuis < windowStart(end, 91) {
+			return false
+		}
+	} else if a.Depuis != "" && (a.Vue != "variations" && evolutionSection(a.Vue) == "" || a.Date != "" && a.Depuis > a.Date) {
 		return false
 	}
 	if a.Vue == "variations" || evolutionSection(a.Vue) != "" || strings.HasPrefix(a.Ref, "evo-") {
@@ -75,6 +83,8 @@ func (d *explorerData) summaryFilters(a *radarArgs) bool {
 	}
 	if a.Vue == "" {
 		switch {
+		case strings.HasPrefix(a.Ref, "cite-"):
+			a.Vue = "citations"
 		case strings.HasPrefix(a.Ref, "mem-"):
 			a.Vue = "memoire"
 		case strings.HasPrefix(a.Ref, "progression-"), strings.HasPrefix(a.Ref, "deuxieme-"):
@@ -91,6 +101,8 @@ func (d *explorerData) summaryFilters(a *radarArgs) bool {
 		return false
 	}
 	switch a.Vue {
+	case "citations":
+		return a.Candidat == "" && a.Adversaire == "" && a.Date == "" && a.Jours == nil && (a.Ref == "" || citationKey.MatchString(a.Ref))
 	case "registre":
 		return a.Adversaire == "" && a.Date == "" && a.Jours == nil && (a.Ref == "" || summaryView(a.Ref) != "")
 	case "indicateurs":
@@ -146,6 +158,8 @@ func (c *snapshot) radarSummary(d *explorerData, a radarArgs) (any, bool, error)
 		return c.evolutionSummary(d, a)
 	}
 	switch a.Vue {
+	case "citations":
+		return c.citationSummary(d, a.Ref)
 	case "variations":
 		return c.variationSummary(d, a)
 	case "registre":
@@ -190,6 +204,14 @@ func (c *snapshot) radarSummary(d *explorerData, a radarArgs) (any, bool, error)
 				bounds[side] = explorerFields{"id": witness["id"], "points": witness["points"]}
 			}
 		}
+	}
+	if a.Depuis != "" && a.Vue == "affirmation" {
+		comparison, err := scope.compareAssertions(a, doc)
+		if err != nil {
+			return nil, false, err
+		}
+		summary["comparaison"] = comparison
+		page["limites"] = page["limites"].(string) + " La comparaison est reconstituée à méthode constante. Distinguer une publication d’une sortie de période."
 	}
 	if scope.AsOf != d.AsOf {
 		summary["reconstitution"] = true
@@ -318,6 +340,8 @@ func (d *explorerData) summaryRoute(text string) explorerFields {
 		options = append(options, item)
 	}
 	switch {
+	case has("citations du radar", "citation du radar", "citation permanente", "citation tient elle encore", "citations datees"):
+		add(radarWatch, "synthese", "citations", "reprendre ensuite la ref seule pour relire la citation et ses sources")
 	case has("variation", "variations", "entre deux dates", "depuis hier", "calendrier", "sortie de periode", "echeance", "expire", "expiration", "pourquoi le radar", "pourquoi ca change", "pourquoi ca bouge"):
 		add(radarWatch, "synthese", "variations", "candidat requis, depuis et date facultatifs pour les fenêtres de 30 jours et leurs échéances sans nouvelle publication")
 	case has("duree de vie", "duree", "devenir des signaux", "signaux confirmes", "signal confirme", "vague suivante"):

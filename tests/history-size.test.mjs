@@ -30,6 +30,8 @@ test('l’historique Git de plus de 1 Mio préserve les états et les archives p
   await writeFile(sourceTitles, labels);
   await writeFile(join(directory, 'english-source-labels.json'), '{}');
   await writeFile(join(directory, 'english-programme-editions.json'), '{}');
+  const citation = join(directory, 'radar-citations-20261215.json');
+  await writeFile(citation, '[{"ref":"cite-test"}]');
   const archives = join(cwd, 'public', 'graphiques', 'editions');
   await mkdir(archives, { recursive: true });
   const svg = '<svg xmlns="http://www.w3.org/2000/svg"/>';
@@ -67,6 +69,11 @@ test('l’historique Git de plus de 1 Mio préserve les états et les archives p
   );
   const added = check();
   assert.equal(added.status, 0, added.stderr);
+  await writeFile(citation, '[]');
+  const replaced = check();
+  assert.equal(replaced.status, 1);
+  assert.match(replaced.stderr, /Citation du Radar réécrite/);
+  await writeFile(citation, '[{"ref":"cite-test"}]');
   await writeFile(sourceTitles, '{}');
   const removed = check();
   assert.equal(removed.status, 1);

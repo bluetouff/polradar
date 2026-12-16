@@ -27,7 +27,7 @@ var radarDescriptions = map[string]string{
 	radarFind:          "Quelles listes ou quels duels ont été testés ? Filtrer par avec et sans. Si proches=true, lire manquants et enTrop avant de citer.",
 	radarSensitivity:   "Que change une candidature dans la même enquête ? Choisir type, puis lire les écarts B moins A en points. Aucun transfert déduit.",
 	radarQualification: "Où le candidat figure-t-il parmi les deux premiers ? Rangs observés, duels et écarts. topTwo nul reste indéterminé. Aucune probabilité.",
-	radarWatch:         "Sondages, mode=synthese. Vues par candidat : variations (deux dates et calendrier conditionnel), indicateurs, memoire, affirmation (classement ou avance), convergence (instituts). Registre : vue=registre. Fiches, candidat facultatif : tendance à périmètre constant, genealogie des scénarios, questionnaires, duree des signaux, historique des affirmations. Détail : ref seule. resume.complet porte sur les décomptes. Si exemplesExhaustifs=false, lire la chronologie ou demander une ref pour un cas précis. Citer url, source et questionnaire de aCiter. Journal : mode=signaux. Scores : mode=analyses, vue=origine. Duels et reports : mode=parcours.",
+	radarWatch:         "Sondages, mode=synthese. Vues par candidat : variations (deux dates et calendrier conditionnel), indicateurs, memoire, affirmation (classement ou avance), convergence (instituts). Citations datées : vue=citations puis ref seule pour comparer à la réponse actuelle. Registre : vue=registre. Fiches, candidat facultatif : tendance à périmètre constant, genealogie des scénarios, questionnaires, duree des signaux, historique des affirmations. Détail : ref seule. resume.complet porte sur les décomptes. Si exemplesExhaustifs=false, lire la chronologie ou demander une ref pour un cas précis. Citer url, source et questionnaire de aCiter. Journal : mode=signaux. Scores : mode=analyses, vue=origine. Duels et reports : mode=parcours.",
 	radarReplay:        "Qu’avait-on publié à cette date ? Distinguer la reconstitution de l’archive alors disponible (edition). Aucune causalité déduite.",
 	radarCompare:       "Lire les deux listes et leurs pages sources. Passer paire.id de radar_candidate_sensitivity dans paire.",
 }
@@ -46,7 +46,7 @@ type radarArgs struct {
 	Paire            string   `json:"paire,omitempty" jsonschema:"Identifiant exact de la paire."`
 	Mode             string   `json:"mode,omitempty" jsonschema:"synthese en priorité, sans format ni pagination. Détail en affirmation avec candidat et frequence. comprendre, analyses et parcours exigent vue. signaux attend depuis ou repere. scenarios, candidat, liste, variation exigent depuis."`
 	Vue              string   `json:"vue,omitempty" jsonschema:"synthese : voir les vues dans la description de l’outil. comprendre : comparaisons, mouvements, configurations. parcours : chemins, ecarts (2e et 3e), verifier, suivi, reports, retrait, integrer. analyses : face, ecarts (A et B), robustesse, origine, instituts, lecture, solidite, questions, alertes."`
-	Ref              string   `json:"ref,omitempty" jsonschema:"En synthese, envoyer ref seule. Préfixes evo- (fiche), reg-, mvt-, cfg-, mem-, ou progression-<candidat>-<jours> (7, 21, 30, 90), deuxieme-<jours> (7, 30, 90). Sinon identifiant de comprendre, liste, duel ou signal."`
+	Ref              string   `json:"ref,omitempty" jsonschema:"En synthese, envoyer ref seule. Préfixes cite- (citation), evo- (fiche), reg-, mvt-, cfg-, mem-, ou progression-<candidat>-<jours> (7, 21, 30, 90), deuxieme-<jours> (7, 30, 90). Sinon identifiant de comprendre, liste, duel ou signal."`
 	Frequence        string   `json:"frequence,omitempty" jsonschema:"toujours, parfois (au moins une fois) ou jamais, notamment en vue historique. Pour affirmation sans quantificateur : constat. Présence parmi les deux premiers ou avance stricte sur adversaire."`
 	Empreinte        string   `json:"empreinte,omitempty" jsonschema:"Vue integrer. Empreinte stamp avec ref pour vérifier la version citée."`
 	Jours            *int     `json:"jours,omitempty" jsonschema:"Fenêtre de terrain. 30 par défaut. variations et historique acceptent uniquement 30. affirmation, questions et alertes exigent 7, 30 ou 90."`
@@ -106,7 +106,7 @@ func radarSchema(name string, s *jsonschema.Schema) {
 		case "mode":
 			p.Enum = []any{"scenarios", "candidat", "liste", "variation", "signaux", "parcours", "analyses", "affirmation", "comprendre", "synthese"}
 		case "vue":
-			p.Enum = []any{"chemins", "ecarts", "verifier", "suivi", "reports", "retrait", "integrer", "face", "robustesse", "origine", "instituts", "lecture", "solidite", "questions", "alertes", "comparaisons", "mouvements", "configurations", "registre", "affirmation", "convergence", "indicateurs", "memoire", "variations", "tendance", "genealogie", "questionnaires", "duree", "historique"}
+			p.Enum = []any{"chemins", "ecarts", "verifier", "suivi", "reports", "retrait", "integrer", "face", "robustesse", "origine", "instituts", "lecture", "solidite", "questions", "alertes", "comparaisons", "mouvements", "configurations", "registre", "affirmation", "convergence", "indicateurs", "memoire", "variations", "tendance", "genealogie", "questionnaires", "duree", "historique", "citations"}
 		case "scores":
 			p.Type = "array"
 			p.Types = nil
@@ -140,7 +140,7 @@ func radarSchema(name string, s *jsonschema.Schema) {
 				if k == "date" {
 					p.Description += " En synthese pour affirmation, convergence, memoire, variations. En historique, date du constat. Pour tendance, genealogie et questionnaires, dernière publication de chaque fiche."
 				} else {
-					p.Description += " En synthese, variations compare au relevé initial (7 jours avant date par défaut). historique, tendance, genealogie et questionnaires utilisent le même critère que date."
+					p.Description += " En synthese vue affirmation avec candidat, comparez depuis à date (par défaut aujourd’hui dans le corpus) sur 1 à 90 jours, à fenêtre identique. En synthese, variations compare au relevé initial (7 jours avant date par défaut). historique, tendance, genealogie et questionnaires utilisent le même critère que date."
 				}
 			} else if name == radarQualification {
 				p.Description += " Avec base=terrain, utiliser la fin du terrain."

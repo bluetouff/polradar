@@ -1,3 +1,10 @@
+import {
+  relire,
+  ecartsLecture,
+  expliquer,
+  premiereBascule,
+} from '../lib/radar/citations.mjs';
+import { shiftDay } from '../lib/radar/time.mjs';
 import { el, anchor, publicData, svg } from './ui';
 import {
   analyserPhrase,
@@ -554,7 +561,12 @@ function reading(data, methods, name, q, navigate) {
   });
   addShare(head, exportData);
   const target = $('resultat');
-  target.append(head, rule, ...limites.map((t) => el('p', t, 'rv-hint')));
+  target.append(
+    head,
+    timeline(data, methods, q),
+    rule,
+    ...limites.map((t) => el('p', t, 'rv-hint')),
+  );
   if (trend && observations.length)
     target.append(
       pieces(
@@ -580,6 +592,133 @@ function reading(data, methods, name, q, navigate) {
     ),
   );
 }
+function permanent(q) {
+  const { edition, ...selection } = q;
+  return JSON.parse(root.dataset.citations).find(
+    (c) =>
+      c.verification === lienAffirmation(selection) &&
+      (!edition || c.edition === edition),
+  );
+}
+function timeline(data, methods, q) {
+  const d = el('details', undefined, 'rv-time');
+  d.append(el('summary', 'Comparer deux dates'));
+  const saved = permanent(q);
+  const form = el('form');
+  const field = (title, value) => {
+    const input = el('input');
+    input.type = 'date';
+    input.required = true;
+    input.min = shiftDay(data.asOf, -90);
+    input.max = data.asOf;
+    input.value = value;
+    const label = el('label', title);
+    label.append(input);
+    form.append(label);
+    return input;
+  };
+  const start = field('Du', shiftDay(data.asOf, -15)),
+    end = field('Au', data.asOf);
+  const go = el('button', 'Comparer');
+  go.type = 'submit';
+  form.append(go);
+  const output = el('div');
+  output.setAttribute('aria-live', 'polite');
+  const hint = el(
+    'p',
+    'Reconstitution avec les corrections de l’édition du ' +
+      date(data.asOf) +
+      '. À chaque date, la même fenêtre de ' +
+      q.jours +
+      ' jours est appliquée.',
+    'rv-hint',
+  );
+  d.append(hint, form, output);
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    if (!form.reportValidity()) return;
+    output.replaceChildren();
+    if (start.value >= end.value) {
+      output.append(
+        el('p', 'Choisissez une date de début antérieure à la date de fin.'),
+      );
+      start.focus();
+      return;
+    }
+    const a = relire(data, methods, q, start.value),
+      b = relire(data, methods, q, end.value);
+    const mark = (p) =>
+      block(
+        'div',
+        'rv-period-result',
+        el('strong', date(p.arret) + ' · ' + verdicts[p.verdict]),
+        el('p', p.conclusion),
+      );
+    output.append(
+      block('div', 'rv-two', mark(a), mark(b)),
+      el('p', expliquer(ecartsLecture(a, b))),
+    );
+    const flip = premiereBascule(data, methods, q, start.value, end.value);
+    if (!flip) {
+      output.append(
+        el('p', 'La conclusion est restée la même sur tout l’intervalle.'),
+      );
+      return;
+    }
+    const { delta, avant, apres } = flip;
+    output.append(
+      el(
+        'strong',
+        'Premier changement le ' +
+          date(flip.date) +
+          ' · ' +
+          verdicts[avant.verdict] +
+          ' → ' +
+          verdicts[apres.verdict],
+      ),
+      el('p', expliquer(delta)),
+    );
+    for (const [ids, rows, title] of [
+      [delta.entrees, apres.observations, 'Nouvelles publications'],
+      [delta.sorties, avant.observations, 'Sorties de la période'],
+      [
+        delta.autres,
+        [...avant.observations, ...apres.observations],
+        'Autres changements de sélection',
+      ],
+    ]) {
+      if (!ids.length) continue;
+      const entries = block(
+        'details',
+        'rv-time-pieces',
+        el('summary', title + ' (' + ids.length + ')'),
+      );
+      for (const id of ids) {
+        const r = rows.find((p) => p.id === id);
+        entries.append(
+          block(
+            'p',
+            'rv-time-piece',
+            reference(
+              r.institut + ' · ' + r.titre + ' · ' + r.description + ' ↗',
+              r.source,
+            ),
+          ),
+        );
+      }
+      output.append(entries);
+    }
+  });
+  return saved
+    ? block(
+        'div',
+        'rv-time-links',
+        anchor('Citation permanente et graphique →', saved.url),
+        d,
+      )
+    : d;
+}
+
 function start(data, doc) {
   if (
     data.sourceCommit !== root.dataset.edition ||
@@ -662,6 +801,9 @@ function start(data, doc) {
       dest.append(
         el('h2', titre),
         el('p', 'Édition demandée · ' + edition),
+        ...(permanent(q)
+          ? [anchor('Retrouver la citation conservée', permanent(q).url)]
+          : []),
         anchor(
           'Relancer sur les données du ' + date(data.asOf),
           lienAffirmation(same),
@@ -807,6 +949,7 @@ function start(data, doc) {
     if (!total) {
       dest.append(
         head,
+        timeline(data, methods, q),
         el(
           'p',
           'Essayez une autre période ou vérifiez si ces candidatures ont été testées ensemble.',
@@ -890,6 +1033,7 @@ function start(data, doc) {
       addShare(head, exportData);
       dest.append(
         head,
+        timeline(data, methods, q),
         tabs,
         block('section', 'rv-observations', heading, list, more),
         exportData,

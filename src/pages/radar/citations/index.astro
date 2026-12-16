@@ -1,0 +1,47 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { citations } from '../../../lib/radar/citations-data';
+import { formatDate } from '../../../lib/data';
+import { verdicts } from '../../../lib/radar/affirmations.mjs';
+import '../../../styles/radar-citations.css';
+---
+
+<Base
+  title="Citations du Radar"
+  section="/radar/"
+  description="Retrouvez la réponse donnée à une date précise, les listes qui la justifient et les changements depuis cette édition."
+>
+  <article class="rc">
+    <nav class="rc-nav" aria-label="Le Radar">
+      <a href="/radar/">← Le Radar</a>
+      <a href="/radar/verifier/">Vérifier une autre affirmation</a>
+    </nav>
+    <h1>Citations du Radar</h1>
+    <p>
+      Chaque lien conserve la réponse d’origine et ses sources. Ouvrez une
+      question pour la comparer aux derniers sondages et remonter aux listes qui
+      changent la conclusion.
+    </p>
+    {citations.map((c) => (
+      <section class="rc-entry">
+        <span>
+          Premier tour · {c.selection.jours} jours · Citation du{' '}
+          {formatDate(c.origine.arret)}
+        </span>
+        <h2>
+          <a href={c.url}>{c.question}</a>
+        </h2>
+        <p>
+          <strong>
+            {verdicts[c.actuel.verdict as keyof typeof verdicts]} au{' '}
+            {formatDate(c.actuel.arret)}.{' '}
+          </strong>
+          {c.actuel.conclusion}
+        </p>
+      </section>
+    ))}
+    <a href="/api/radar/citations.json">
+      Consulter les citations et leurs sources en JSON
+    </a>
+  </article>
+</Base>

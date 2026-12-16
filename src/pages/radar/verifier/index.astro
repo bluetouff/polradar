@@ -1,5 +1,6 @@
 ---
 import Base from '../../../layouts/Base.astro';
+import { citations } from '../../../lib/radar/citations-data';
 import { explorer } from '../../../lib/radar/explorer-data';
 import { analysisIndex } from '../../../lib/radar/analyses';
 import { digest } from '../../../lib/radar/polls.mjs';
@@ -53,10 +54,18 @@ const exceptions = apercu.resultats.filter(
     data-methodes={digest(analysisIndex)}
     data-edition={explorer.sourceCommit}
     data-pages={JSON.stringify(pages)}
+    data-citations={JSON.stringify(
+      citations.map(({ url, edition, verification }) => ({
+        url,
+        edition,
+        verification,
+      })),
+    )}
   >
     <header>
       <div class="rv-line">
         <a href="/radar/">← Le Radar</a>
+        <a href="/radar/citations/">Citations et évolutions</a>
         <span>
           Premier tour · Au{' '}
           <time datetime={explorer.asOf}>{formatDate(explorer.asOf)}</time>

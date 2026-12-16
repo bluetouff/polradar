@@ -1,0 +1,2224 @@
+[
+  {
+    "ref": "cite-duel-20261215",
+    "question": "Jean-Luc Mélenchon est-il toujours devant David Lisnard ?",
+    "selection": {
+      "candidat": "melenchon",
+      "adversaire": "lisnard",
+      "frequence": "toujours",
+      "jours": 30
+    },
+    "edition": "ec3e72d16825a7a4b9e8912adeeb2819d4d588b3",
+    "lecture": {
+      "arret": "2026-12-15",
+      "debut": "2026-11-16",
+      "methode": "affirmation-v1",
+      "verdict": "contredit",
+      "conclusion": "Jean-Luc Mélenchon devance David Lisnard dans 38 des 44 listes (13 enquêtes). David Lisnard est devant dans 4 listes. Les deux scores sont identiques dans 2 listes.",
+      "limites": [
+        "Une enquête peut tester plusieurs listes auprès des mêmes personnes. La fréquence observée ne mesure ni une probabilité de qualification ni une tendance de l’opinion.",
+        "Seul un score strictement supérieur constitue une avance. Une égalité suffit à contredire « toujours devant »."
+      ],
+      "effectifs": {
+        "listes": 44,
+        "enquetes": 13,
+        "oui": 38,
+        "non": 6,
+        "indetermines": 0,
+        "egalites": 2,
+        "inverses": 4
+      },
+      "observations": [
+        {
+          "id": "elabe-2026-12-10-p11",
+          "institut": "Elabe",
+          "enquete": "elabe-2026-12-10",
+          "debut": "2026-12-10",
+          "fin": "2026-12-11",
+          "publication": "2026-12-12",
+          "titre": "Premier tour · Glucksmann, Philippe et Lisnard",
+          "source": "https://elabe.fr/fichier-pdf/13479-20261212_elabe_bfmtv_la-tribune-dimanche_les-francais-et-lelection-presidentielle-2027/#page=11",
+          "notice": "https://elabe.fr/fichier-pdf/13479-20261212_elabe_bfmtv_la-tribune-dimanche_les-francais-et-lelection-presidentielle-2027/#page=11",
+          "stamp": "1c7753605ddd28d94fb5",
+          "etat": "oui",
+          "description": "Jean-Luc Mélenchon 18,5 % · David Lisnard 18 %"
+        },
+        {
+          "id": "elabe-2026-12-10-p13",
+          "institut": "Elabe",
+          "enquete": "elabe-2026-12-10",
+          "debut": "2026-12-10",
+          "fin": "2026-12-11",
+          "publication": "2026-12-12",
+          "titre": "Premier tour · Hollande, Philippe et Lisnard",
+          "source": "https://elabe.fr/fichier-pdf/13479-20261212_elabe_bfmtv_la-tribune-dimanche_les-francais-et-lelection-presidentielle-2027/#page=13",
+          "notice": "https://elabe.fr/fichier-pdf/13479-20261212_elabe_bfmtv_la-tribune-dimanche_les-francais-et-lelection-presidentielle-2027/#page=13",
+          "stamp": "4681e103c44451188081",
+          "etat": "oui",
+          "description": "Jean-Luc Mélenchon 20 % · David Lisnard 19,5 %"
+        },
+        {
+          "id": "elabe-2026-12-10-p15",
+          "institut": "Elabe",
+          "enquete": "elabe-2026-12-10",
+          "debut": "2026-12-10",
+          "fin": "2026-12-11",
+          "publication": "2026-12-12",
+          "titre": "Premier tour · Glucksmann et Lisnard sans Philippe",
+          "source": "https://elabe.fr/fichier-pdf/13479-20261212_elabe_bfmtv_la-tribune-dimanche_les-francais-et-lelection-presidentielle-2027/#page=15",
+          "notice": "https://elabe.fr/fichier-pdf/13479-20261212_elabe_bfmtv_la-tribune-dimanche_les-francais-et-lelection-presidentielle-2027/#page=15",
+          "stamp": "bd85a3bb058ed25005b3",
+          "etat": "non",
+          "description": "Jean-Luc Mélenchon 19 % · David Lisnard 21 %"
+        },
+        {
+          "id": "elabe-2026-12-10-p8",
+          "institut": "Elabe",
+          "enquete": "elabe-2026-12-10",
+          "debut": "2026-12-10",
+          "fin": "2026-12-11",
+          "publication": "2026-12-12",
+          "titre": "Premier tour · 15 noms avec Attal, Philippe, Retailleau et Lisnard",
+          "source": "https://elabe.fr/fichier-pdf/13479-20261212_elabe_bfmtv_la-tribune-dimanche_les-francais-et-lelection-presidentielle-2027/#page=8",
+          "notice": "https://elabe.fr/fichier-pdf/13479-20261212_elabe_bfmtv_la-tribune-dimanche_les-francais-et-lelection-presidentielle-2027/#page=8",
+          "stamp": "a2aa8550da14336bcbc2",
+          "etat": "oui",
+          "description": "Jean-Luc Mélenchon 17 % · David Lisnard 14,5 %"
+        },
+        {
+          "id": "ifop-2026-12-10-10423-p2",
+          "institut": "Ifop",
+          "enquete": "ifop-2026-12-07",
+          "debut": "2026-12-07",
+          "fin": "2026-12-09",
+          "publication": "2026-12-10",
+          "titre": "Premier tour · offre élargie",
+          "source": "https://www.ifopgroup.com/wp-content/uploads/2026/12/123014-resultats-ensemble.pdf#page=9",
+          "notice": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10423-pres-iv-ifop-lci-10-decembre.pdf#page=2",
+          "stamp": "cc3de0263b39f82b5b31",
+          "etat": "oui",
+          "description": "Jean-Luc Mélenchon 18 % · David Lisnard 17 %"
+        },
+        {
+          "id": "ifop-2026-12-10-10423-p3",
+          "institut": "Ifop",
+          "enquete": "ifop-2026-12-07",
+          "debut": "2026-12-07",
+          "fin": "2026-12-09",
+          "publication": "2026-12-10",
+          "titre": "Premier tour · quatre candidats de la droite et du centre",
+          "source": "https://www.ifopgroup.com/wp-content/uploads/2026/12/123014-resultats-ensemble.pdf#page=10",
+          "notice": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10423-pres-iv-ifop-lci-10-decembre.pdf#page=3",
+          "stamp": "23e95b14f41534bc1abd",
+          "etat": "oui",
+          "description": "Jean-Luc Mélenchon 18,5 % · David Lisnard 18 %"
+        },
+        {
+          "id": "ifop-2026-12-10-10423-p4-philippe-lisnard",
+          "institut": "Ifop",
+          "enquete": "ifop-2026-12-07",
+          "debut": "2026-12-07",
+          "fin": "2026-12-09",
+          "publication": "2026-12-10",
+          "titre": "Premier tour · Édouard Philippe et David Lisnard",
+          "source": "https://www.ifopgroup.com/wp-content/uploads/2026/12/123014-resultats-ensemble.pdf#page=12",
+          "notice": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10423-pres-iv-ifop-lci-10-decembre.pdf#page=4",
+          "stamp": "77b868a906ed022a74e0",
+          "etat": "non",
+          "description": "Jean-Luc Mélenchon 18,5 % · David Lisnard 19 %"
+        },
+        {
+          "id": "ifop-2026-12-10-10423-p5-lisnard",
+          "institut": "Ifop",
+          "enquete": "ifop-2026-12-07",
+          "debut": "2026-12-07",
+          "fin": "2026-12-09",
+          "publication": "2026-12-10",
+          "titre": "Premier tour · David Lisnard seul candidat de la droite et du centre",
+          "source": "https://www.ifopgroup.com/wp-content/uploads/2026/12/123014-resultats-ensemble.pdf#page=14",
+          "notice": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10423-pres-iv-ifop-lci-10-decembre.pdf#page=5",
+          "stamp": "0b0cd06208ac112abcc2",
+          "etat": "non",
+          "description": "Jean-Luc Mélenchon 21 % · David Lisnard 23 %"
+        },
+        {
+          "id": "opinionway-2026-12-10-10424-p13",
+          "institut": "OpinionWay",
+          "enquete": "opinionway-presitrack-2026-12-08",
+          "debut": "2026-12-08",
+          "fin": "2026-12-09",
+          "publication": "2026-12-10",
+          "titre": "Premier tour · Gabriel Attal et Édouard Philippe candidats",
+          "source": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10424-pres-presitrack-vague-5-opinionway-10-decembre.pdf#page=13",
+          "notice": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10424-pres-presitrack-vague-5-opinionway-10-decembre.pdf#page=13",
+          "stamp": "f676aa94123f2d4cd371",
+          "etat": "oui",
+          "description": "Jean-Luc Mélenchon 18 % · David Lisnard 16 %"
+        },
+        {
+          "id": "opinionway-2026-12-10-10424-p14",
+          "institut": "OpinionWay",
+          "enquete": "opinionway-presitrack-2026-12-08",
+          "debut": "2026-12-08",
+          "fin": "2026-12-09",
+          "publication": "2026-12-10",
+          "titre": "Premier tour · Édouard Philippe candidat du centre",
+          "source": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10424-pres-presitrack-vague-5-opinionway-10-decembre.pdf#page=14",
+          "notice": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10424-pres-presitrack-vague-5-opinionway-10-decembre.pdf#page=14",
+          "stamp": "4a887322d0344031152d",
+          "etat": "oui",
+          "description": "Jean-Luc Mélenchon 17 % · David Lisnard 16 %"
+        },
+        {
+          "id": "opinionway-2026-12-10-10424-p15",
+          "institut": "OpinionWay",
+          "enquete": "opinionway-presitrack-2026-12-08",
+          "debut": "2026-12-08",
+          "fin": "2026-12-09",
+          "publication": "2026-12-10",
+          "titre": "Premier tour · Édouard Philippe et David Lisnard, sans Gabriel Attal ni Bruno Retailleau",
+          "source": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10424-pres-presitrack-vague-5-opinionway-10-decembre.pdf#page=15",
+          "notice": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10424-pres-presitrack-vague-5-opinionway-10-decembre.pdf#page=15",
+          "stamp": "17e0459cb4919c2f63c4",
+          "etat": "egalite",
+          "description": "Jean-Luc Mélenchon 18 % · David Lisnard 18 %"
+        },
+        {
+          "id": "odoxa-2026-12-02-lisnard",
+          "institut": "Odoxa",
+          "enquete": "odoxa-2026-12-02",
+          "debut": "2026-12-02",
+          "fin": "2026-12-03",
+          "publication": "2026-12-08",
+          "titre": "Premier tour · Lisnard sans Philippe",
+          "source": "https://www.odoxa.fr/wp-content/uploads/2026/12/Odoxa-pour-la-Presse-Regionale-Public-Senat-et-le-Nouvel-Obs-Intentions-de-vote-a-lelection-presidentielle-de-2027.pdf#page=18",
+          "notice": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10419-pres-iv-odoxa-8-decembre.pdf#page=1",
+          "stamp": "f614db20e733ee5d7517",
+          "etat": "oui",
+          "description": "Jean-Luc Mélenchon 21 % · David Lisnard 20 %"
+        },
+        {
+          "id": "odoxa-2026-12-02-philippe-lisnard",
+          "institut": "Odoxa",
+          "enquete": "odoxa-2026-12-02",
+          "debut": "2026-12-02",
+          "fin": "2026-12-03",
+          "publication": "2026-12-08",
+          "titre": "Premier tour · Philippe et Lisnard",
+          "source": "https://www.odoxa.fr/wp-content/uploads/2026/12/Odoxa-pour-la-Presse-Regionale-Public-Senat-et-le-Nouvel-Obs-Intentions-de-vote-a-lelection-presidentielle-de-2027.pdf#page=12",
+          "notice": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10419-pres-iv-odoxa-8-decembre.pdf#page=1",
+          "stamp": "bec0137a68e1649de947",
+          "etat": "oui",
+          "description": "Jean-Luc Mélenchon 19,5 % · David Lisnard 17,5 %"
+        },
+        {
+          "id": "harris-2026-12-06-10414-p41",
+          "institut": "Toluna Harris Interactive",
+          "enquete": "harris-2026-12-02",
+          "debut": "2026-12-02",
+          "fin": "2026-12-03",
+          "publication": "2026-12-06",
+          "titre": "Premier tour · Gabriel Attal, Édouard Philippe et Marine Tondelier",
+          "source": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10414-pres-iv-toluna-harris-interactive-rtl-6-decembre.pdf#page=41",
+          "notice": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10414-pres-iv-toluna-harris-interactive-rtl-6-decembre.pdf#page=41",
+          "stamp": "995f046d9ab4c54ad748",
+          "etat": "oui",
+          "description": "Jean-Luc Mélenchon 17 % · David Lisnard 16 %"
+        },
+        {
+          "id": "harris-2026-12-06-10414-p44",
+          "institut": "Toluna Harris Interactive",
+          "enquete": "harris-2026-12-02",
+          "debut": "2026-12-02",
+          "fin": "2026-12-03",
+          "publication": "2026-12-06",
+          "titre": "Premier tour · Gabriel Attal et Édouard Philippe sans Marine Tondelier",
+          "source": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10414-pres-iv-toluna-harris-interactive-rtl-6-decembre.pdf#page=44",
+          "notice": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10414-pres-iv-toluna-harris-interactive-rtl-6-decembre.pdf#page=44",
+          "stamp": "585f27262a0568b103d5",
+          "etat": "oui",
+          "description": "Jean-Luc Mélenchon 17 % · David Lisnard 16 %"
+        },
+        {
+          "id": "harris-2026-12-06-10414-p46",
+          "institut": "Toluna Harris Interactive",
+          "enquete": "harris-2026-12-02",
+          "debut": "2026-12-02",
+          "fin": "2026-12-03",
+          "publication": "2026-12-06",
+          "titre": "Premier tour · Édouard Philippe et Marine Tondelier sans Gabriel Attal",
+          "source": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10414-pres-iv-toluna-harris-interactive-rtl-6-decembre.pdf#page=46",
+          "notice": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10414-pres-iv-toluna-harris-interactive-rtl-6-decembre.pdf#page=46",
+          "stamp": "20f5564ab4080ff577f6",
+          "etat": "egalite",
+          "description": "Jean-Luc Mélenchon 18 % · David Lisnard 18 %"
+        },
+        {
+          "id": "harris-2026-12-06-10414-p49",
+          "institut": "Toluna Harris Interactive",
+          "enquete": "harris-2026-12-02",
+          "debut": "2026-12-02",
+          "fin": "2026-12-03",
+          "publication": "2026-12-06",
+          "titre": "Premier tour · Édouard Philippe sans Gabriel Attal ni Marine Tondelier",
+          "source": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10414-pres-iv-toluna-harris-interactive-rtl-6-decembre.pdf#page=49",
+          "notice": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10414-pres-iv-toluna-harris-interactive-rtl-6-decembre.pdf#page=49",
+          "stamp": "eef799c0894d301b10c2",
+          "etat": "oui",
+          "description": "Jean-Luc Mélenchon 18 % · David Lisnard 17 %"
+        },
+        {
+          "id": "harris-2026-12-06-10414-p51",
+          "institut": "Toluna Harris Interactive",
+          "enquete": "harris-2026-12-02",
+          "debut": "2026-12-02",
+          "fin": "2026-12-03",
+          "publication": "2026-12-06",
+          "titre": "Premier tour · Gabriel Attal et Marine Tondelier sans Édouard Philippe",
+          "source": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10414-pres-iv-toluna-harris-interactive-rtl-6-decembre.pdf#page=51",
+          "notice": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10414-pres-iv-toluna-harris-interactive-rtl-6-decembre.pdf#page=51",
+          "stamp": "913c5fb77a19be886d18",
+          "etat": "oui",
+          "description": "Jean-Luc Mélenchon 17 % · David Lisnard 16 %"
+        },
+        {
+          "id": "harris-2026-12-06-10414-p54",
+          "institut": "Toluna Harris Interactive",
+          "enquete": "harris-2026-12-02",
+          "debut": "2026-12-02",
+          "fin": "2026-12-03",
+          "publication": "2026-12-06",
+          "titre": "Premier tour · Gabriel Attal sans Édouard Philippe ni Marine Tondelier",
+          "source": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10414-pres-iv-toluna-harris-interactive-rtl-6-decembre.pdf#page=54",
+          "notice": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10414-pres-iv-toluna-harris-interactive-rtl-6-decembre.pdf#page=54",
+          "stamp": "52ecf16e98c7d247c1c0",
+          "etat": "oui",
+          "description": "Jean-Luc Mélenchon 18 % · David Lisnard 17 %"
+        },
+        {
+          "id": "ipsos-enef-2026-12-06-p28",
+          "institut": "Ipsos BVA",
+          "enquete": "ipsos-bva-enef-2026-11-26",
+          "debut": "2026-11-26",
+          "fin": "2026-12-03",
+          "publication": "2026-12-06",
+          "titre": "Premier tour · Gabriel Attal, Édouard Philippe, Bruno Retailleau et David Lisnard",
+          "source": "https://www.sciencespo.fr/cevipof/sites/sciencespo.fr.cevipof/files/ENEF2026vague4_CEVIPOF_FJJ_LeMonde_IM_IpsosBvaCESI_dec26.pdf#page=28",
+          "notice": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10415-pres-enquete-electorale-v4-ipsos-bva-6-decembre.pdf#page=32",
+          "stamp": "cdf24c12ab4aebf862fe",
+          "etat": "oui",
+          "description": "Jean-Luc Mélenchon 17,5 % · David Lisnard 13,5 %"
+        },
+        {
+          "id": "ipsos-enef-2026-12-06-p32",
+          "institut": "Ipsos BVA",
+          "enquete": "ipsos-bva-enef-2026-11-26",
+          "debut": "2026-11-26",
+          "fin": "2026-12-03",
+          "publication": "2026-12-06",
+          "titre": "Premier tour · Édouard Philippe et David Lisnard",
+          "source": "https://www.sciencespo.fr/cevipof/sites/sciencespo.fr.cevipof/files/ENEF2026vague4_CEVIPOF_FJJ_LeMonde_IM_IpsosBvaCESI_dec26.pdf#page=32",
+          "notice": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10415-pres-enquete-electorale-v4-ipsos-bva-6-decembre.pdf#page=36",
+          "stamp": "82d0a8ffefc4f1a383ce",
+          "etat": "oui",
+          "description": "Jean-Luc Mélenchon 17,5 % · David Lisnard 15,5 %"
+        },
+        {
+          "id": "ipsos-enef-2026-12-06-p36",
+          "institut": "Ipsos BVA",
+          "enquete": "ipsos-bva-enef-2026-11-26",
+          "debut": "2026-11-26",
+          "fin": "2026-12-03",
+          "publication": "2026-12-06",
+          "titre": "Premier tour · Gabriel Attal et David Lisnard",
+          "source": "https://www.sciencespo.fr/cevipof/sites/sciencespo.fr.cevipof/files/ENEF2026vague4_CEVIPOF_FJJ_LeMonde_IM_IpsosBvaCESI_dec26.pdf#page=36",
+          "notice": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10415-pres-enquete-electorale-v4-ipsos-bva-6-decembre.pdf#page=40",
+          "stamp": "81aeb4ea992b6684ba4b",
+          "etat": "oui",
+          "description": "Jean-Luc Mélenchon 17,5 % · David Lisnard 17 %"
+        },
+        {
+          "id": "ifop-2026-12-01-10405-p10",
+          "institut": "Ifop",
+          "enquete": "ifop-2026-11-27",
+          "debut": "2026-11-27",
+          "fin": "2026-11-30",
+          "publication": "2026-12-01",
+          "titre": "Premier tour · quatre candidats de la droite et du centre",
+          "source": "https://www.ifopgroup.com/wp-content/uploads/2026/12/122961-resultats-ensemble.pdf#page=10",
+          "notice": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10405-pres-iv-ifop-1er-decembre.pdf#page=10",
+          "stamp": "a0d7f0b267f2425049f6",
+          "etat": "oui",
+          "description": "Jean-Luc Mélenchon 17,5 % · David Lisnard 15 %"
+        },
+        {
+          "id": "ifop-2026-12-01-10405-p12",
+          "institut": "Ifop",
+          "enquete": "ifop-2026-11-27",
+          "debut": "2026-11-27",
+          "fin": "2026-11-30",
+          "publication": "2026-12-01",
+          "titre": "Premier tour · Édouard Philippe et David Lisnard",
+          "source": "https://www.ifopgroup.com/wp-content/uploads/2026/12/122961-resultats-ensemble.pdf#page=12",
+          "notice": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10405-pres-iv-ifop-1er-decembre.pdf#page=12",
+          "stamp": "c9115997138023d2d191",
+          "etat": "oui",
+          "description": "Jean-Luc Mélenchon 17,5 % · David Lisnard 16,5 %"
+        },
+        {
+          "id": "ifop-2026-12-01-10405-p16",
+          "institut": "Ifop",
+          "enquete": "ifop-2026-11-27",
+          "debut": "2026-11-27",
+          "fin": "2026-11-30",
+          "publication": "2026-12-01",
+          "titre": "Premier tour · David Lisnard seul candidat de la droite et du centre",
+          "source": "https://www.ifopgroup.com/wp-content/uploads/2026/12/122961-resultats-ensemble.pdf#page=16",
+          "notice": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10405-pres-iv-ifop-1er-decembre.pdf#page=16",
+          "stamp": "a89f1f59c24f077e1294",
+          "etat": "non",
+          "description": "Jean-Luc Mélenchon 20 % · David Lisnard 22 %"
+        },
+        {
+          "id": "ifop-2026-12-01-10405-p9",
+          "institut": "Ifop",
+          "enquete": "ifop-2026-11-27",
+          "debut": "2026-11-27",
+          "fin": "2026-11-30",
+          "publication": "2026-12-01",
+          "titre": "Premier tour · offre élargie",
+          "source": "https://www.ifopgroup.com/wp-content/uploads/2026/12/122961-resultats-ensemble.pdf#page=9",
+          "notice": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10405-pres-iv-ifop-1er-decembre.pdf#page=9",
+          "stamp": "4aa485bc5959b21f7e6b",
+          "etat": "oui",
+          "description": "Jean-Luc Mélenchon 17 % · David Lisnard 15 %"
+        },
+        {
+          "id": "opinionway-2026-12-02-10406-p10",
+          "institut": "OpinionWay",
+          "enquete": "opinionway-rcf-la-vie-2026-11-25",
+          "debut": "2026-11-25",
+          "fin": "2026-11-26",
+          "publication": "2026-12-02",
+          "titre": "Premier tour · avec Dominique de Villepin et Teddy Riner",
+          "source": "https://www.opinion-way.com/wp-content/uploads/2026/12/OpinionWay-pour-RCF-Notre-Dame-et-La-Vie-Barometre-election-presidentielle-Novembre-2026.pdf#page=9",
+          "notice": "https://www.commission-des-sondages.fr/notices/files/notices/2026/decembre/10406-pres-barometre-de-l-election-vague-1-opinionway-2-decembre.pdf#page=10",
+          "stamp": "088cf389c6ed9566af9f",
+          "etat": "oui",
+          "description": "Jean-Luc Mélenchon 16 % · David Lisnard 11 %"
+        },
+        {
+          "id": "cluster17-2026-11-30-10404-p15",
+          "institut": "Cluster17",
+          "enquete": "cluster17-2026-11-24",
+          "debut": "2026-11-24",
+          "fin": "2026-11-26",
+          "publication": "2026-11-30",
+          "titre": "Premier tour · Scénario élargi à 16 candidats",
+          "source": "https://cluster17.com/wp-content/uploads/2026/11/Sondage_Cluster17_ITV_P2027-_Politico_Novembre.pdf#page=6",
+          "notice": "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10404-pres-iv-cluster17-politico-30-novembre.pdf#page=15",
+          "stamp": "aa0ee6287a9b0ac34225",
+          "etat": "oui",
+          "description": "Jean-Luc Mélenchon 20 % · David Lisnard 10 %"
+        },
+        {
+          "id": "cluster17-2026-11-30-10404-p16",
+          "institut": "Cluster17",
+          "enquete": "cluster17-2026-11-24",
+          "debut": "2026-11-24",
+          "fin": "2026-11-26",
+          "publication": "2026-11-30",
+          "titre": "Premier tour · Scénario classique à 13 candidats",
+          "source": "https://cluster17.com/wp-content/uploads/2026/11/Sondage_Cluster17_ITV_P2027-_Politico_Novembre.pdf#page=6",
+          "notice": "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10404-pres-iv-cluster17-politico-30-novembre.pdf#page=16",
+          "stamp": "2137a0b9acf64a7578aa",
+          "etat": "oui",
+          "description": "Jean-Luc Mélenchon 21 % · David Lisnard 11 %"
+        },
+        {
+          "id": "cluster17-2026-11-30-10404-p17",
+          "institut": "Cluster17",
+          "enquete": "cluster17-2026-11-24",
+          "debut": "2026-11-24",
+          "fin": "2026-11-26",
+          "publication": "2026-11-30",
+          "titre": "Premier tour · Édouard Philippe et David Lisnard",
+          "source": "https://cluster17.com/wp-content/uploads/2026/11/Sondage_Cluster17_ITV_P2027-_Politico_Novembre.pdf#page=6",
+          "notice": "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10404-pres-iv-cluster17-politico-30-novembre.pdf#page=17",
+          "stamp": "247badbbbb1819606344",
+          "etat": "oui",
+          "description": "Jean-Luc Mélenchon 21 % · David Lisnard 14 %"
+        },
+        {
+          "id": "cluster17-2026-11-30-10404-p19",
+          "institut": "Cluster17",
+          "enquete": "cluster17-2026-11-24",
+          "debut": "2026-11-24",
+          "fin": "2026-11-26",
+          "publication": "2026-11-30",
+          "titre": "Premier tour · David Lisnard seul dans le bloc droite-centre",
+          "source": "https://cluster17.com/wp-content/uploads/2026/11/Sondage_Cluster17_ITV_P2027-_Politico_Novembre.pdf#page=6",
+          "notice": "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10404-pres-iv-cluster17-politico-30-novembre.pdf#page=19",
+          "stamp": "b067e0bdbcfa8583e721",
+          "etat": "oui",
+          "description": "Jean-Luc Mélenchon 22 % · David Lisnard 18 %"
+        },
+        {
+          "id": "opinionway-2026-11-26-10400-p12",
+          "institut": "OpinionWay",
+          "enquete": "opinionway-cnews-2026-11-25",
+          "debut": "2026-11-25",
+          "fin": "2026-11-26",
+          "publication": "2026-11-26",
+          "titre": "Premier tour · avec Dominique de Villepin et Teddy Riner",
+          "source": "https://www.opinion-way.com/wp-content/uploads/2026/11/OpinionWay-pour-CNEWS-Les-intentions-de-vote-a-lelection-presidentielle-2027-26-novembre-2026.pdf#page=8",
+          "notice": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10400-pres-iv-vague-5-opinionway-26-novembre.pdf#page=12",
+          "stamp": "e80d2e29b7e57cb26e4f",
+          "etat": "oui",
+          "description": "Jean-Luc Mélenchon 16 % · David Lisnard 12 %"
+        },
+        {
+          "id": "harris-2026-11-23-attal",
+          "institut": "Toluna Harris Interactive",
+          "enquete": "harris-2026-11-18",
+          "debut": "2026-11-18",
+          "fin": "2026-11-19",
+          "publication": "2026-11-23",
+          "titre": "Premier tour · Gabriel Attal sans Édouard Philippe",
+          "source": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10393-pres-iv-vague-10-toluna-harris-interactive-23-novembre.pdf#page=44",
+          "notice": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10393-pres-iv-vague-10-toluna-harris-interactive-23-novembre.pdf#page=44",
+          "stamp": "6c30b33c417d00cf6e2f",
+          "etat": "oui",
+          "description": "Jean-Luc Mélenchon 19 % · David Lisnard 12 %"
+        },
+        {
+          "id": "harris-2026-11-23-attal-philippe",
+          "institut": "Toluna Harris Interactive",
+          "enquete": "harris-2026-11-18",
+          "debut": "2026-11-18",
+          "fin": "2026-11-19",
+          "publication": "2026-11-23",
+          "titre": "Premier tour · Gabriel Attal et Édouard Philippe",
+          "source": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10393-pres-iv-vague-10-toluna-harris-interactive-23-novembre.pdf#page=38",
+          "notice": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10393-pres-iv-vague-10-toluna-harris-interactive-23-novembre.pdf#page=38",
+          "stamp": "16374f19c6301b609352",
+          "etat": "oui",
+          "description": "Jean-Luc Mélenchon 18 % · David Lisnard 11 %"
+        },
+        {
+          "id": "harris-2026-11-23-philippe",
+          "institut": "Toluna Harris Interactive",
+          "enquete": "harris-2026-11-18",
+          "debut": "2026-11-18",
+          "fin": "2026-11-19",
+          "publication": "2026-11-23",
+          "titre": "Premier tour · Édouard Philippe sans Gabriel Attal",
+          "source": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10393-pres-iv-vague-10-toluna-harris-interactive-23-novembre.pdf#page=41",
+          "notice": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10393-pres-iv-vague-10-toluna-harris-interactive-23-novembre.pdf#page=41",
+          "stamp": "60250b27b55ee7353b5a",
+          "etat": "oui",
+          "description": "Jean-Luc Mélenchon 19 % · David Lisnard 11 %"
+        },
+        {
+          "id": "yougov-2026-11-19-10382-premier-1",
+          "institut": "YouGov",
+          "enquete": "yougov-2026-11-12",
+          "debut": "2026-11-12",
+          "fin": "2026-11-17",
+          "publication": "2026-11-19",
+          "titre": "Premier tour · Hypothèse 1",
+          "source": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10382-pres-iv-yougov-le-huffpost-19-novembre.pdf#page=20",
+          "notice": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10382-pres-iv-yougov-le-huffpost-19-novembre.pdf#page=20",
+          "stamp": "9f80d1699946be10fd54",
+          "etat": "oui",
+          "description": "Jean-Luc Mélenchon 19 % · David Lisnard 9 %"
+        },
+        {
+          "id": "yougov-2026-11-19-10382-premier-2",
+          "institut": "YouGov",
+          "enquete": "yougov-2026-11-12",
+          "debut": "2026-11-12",
+          "fin": "2026-11-17",
+          "publication": "2026-11-19",
+          "titre": "Premier tour · Hypothèse 2",
+          "source": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10382-pres-iv-yougov-le-huffpost-19-novembre.pdf#page=21",
+          "notice": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10382-pres-iv-yougov-le-huffpost-19-novembre.pdf#page=21",
+          "stamp": "9e1e1107859630fef6a2",
+          "etat": "oui",
+          "description": "Jean-Luc Mélenchon 19 % · David Lisnard 10 %"
+        },
+        {
+          "id": "yougov-2026-11-19-10382-premier-3",
+          "institut": "YouGov",
+          "enquete": "yougov-2026-11-12",
+          "debut": "2026-11-12",
+          "fin": "2026-11-17",
+          "publication": "2026-11-19",
+          "titre": "Premier tour · Hypothèse 3",
+          "source": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10382-pres-iv-yougov-le-huffpost-19-novembre.pdf#page=22",
+          "notice": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10382-pres-iv-yougov-le-huffpost-19-novembre.pdf#page=22",
+          "stamp": "b936ec0c939c0195b807",
+          "etat": "oui",
+          "description": "Jean-Luc Mélenchon 19 % · David Lisnard 10 %"
+        },
+        {
+          "id": "yougov-2026-11-19-10382-premier-5",
+          "institut": "YouGov",
+          "enquete": "yougov-2026-11-12",
+          "debut": "2026-11-12",
+          "fin": "2026-11-17",
+          "publication": "2026-11-19",
+          "titre": "Premier tour · Hypothèse 5",
+          "source": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10382-pres-iv-yougov-le-huffpost-19-novembre.pdf#page=24",
+          "notice": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10382-pres-iv-yougov-le-huffpost-19-novembre.pdf#page=24",
+          "stamp": "31bee9e9aabaa1383ca4",
+          "etat": "oui",
+          "description": "Jean-Luc Mélenchon 17 % · David Lisnard 9 %"
+        },
+        {
+          "id": "ifop-2026-11-18-10384-p10",
+          "institut": "Ifop",
+          "enquete": "ifop-2026-11-13",
+          "debut": "2026-11-13",
+          "fin": "2026-11-16",
+          "publication": "2026-11-18",
+          "titre": "Premier tour · Hypothèse avec quatre candidats de la droite et/ou du centre",
+          "source": "https://www.commission-des-sondages.fr/notices/medias/fichiers/add/2406#page=10",
+          "notice": "https://www.commission-des-sondages.fr/notices/medias/fichiers/add/2406#page=10",
+          "stamp": "0ae4e83de1c69dac82a5",
+          "etat": "oui",
+          "description": "Jean-Luc Mélenchon 19 % · David Lisnard 9 %"
+        },
+        {
+          "id": "ifop-2026-11-18-10384-p12",
+          "institut": "Ifop",
+          "enquete": "ifop-2026-11-13",
+          "debut": "2026-11-13",
+          "fin": "2026-11-16",
+          "publication": "2026-11-18",
+          "titre": "Premier tour · Hypothèse E. Philippe, B. Retailleau et D. Lisnard",
+          "source": "https://www.commission-des-sondages.fr/notices/medias/fichiers/add/2406#page=12",
+          "notice": "https://www.commission-des-sondages.fr/notices/medias/fichiers/add/2406#page=12",
+          "stamp": "845498c07451c1c17718",
+          "etat": "oui",
+          "description": "Jean-Luc Mélenchon 19,5 % · David Lisnard 10 %"
+        },
+        {
+          "id": "ifop-2026-11-18-10384-p13",
+          "institut": "Ifop",
+          "enquete": "ifop-2026-11-13",
+          "debut": "2026-11-13",
+          "fin": "2026-11-16",
+          "publication": "2026-11-18",
+          "titre": "Premier tour · Hypothèse G. Attal, B. Retailleau et D. Lisnard",
+          "source": "https://www.commission-des-sondages.fr/notices/medias/fichiers/add/2406#page=13",
+          "notice": "https://www.commission-des-sondages.fr/notices/medias/fichiers/add/2406#page=13",
+          "stamp": "eed24fdc2e1d3273b830",
+          "etat": "oui",
+          "description": "Jean-Luc Mélenchon 19 % · David Lisnard 11 %"
+        },
+        {
+          "id": "ifop-2026-11-18-10384-p14",
+          "institut": "Ifop",
+          "enquete": "ifop-2026-11-13",
+          "debut": "2026-11-13",
+          "fin": "2026-11-16",
+          "publication": "2026-11-18",
+          "titre": "Premier tour · Hypothèse E. Philippe et D. Lisnard",
+          "source": "https://www.commission-des-sondages.fr/notices/medias/fichiers/add/2406#page=14",
+          "notice": "https://www.commission-des-sondages.fr/notices/medias/fichiers/add/2406#page=14",
+          "stamp": "39812e58923720bda5eb",
+          "etat": "oui",
+          "description": "Jean-Luc Mélenchon 19,5 % · David Lisnard 12 %"
+        },
+        {
+          "id": "ifop-2026-11-18-10384-p9",
+          "institut": "Ifop",
+          "enquete": "ifop-2026-11-13",
+          "debut": "2026-11-13",
+          "fin": "2026-11-16",
+          "publication": "2026-11-18",
+          "titre": "Premier tour · Hypothèse élargie avec T. Riner",
+          "source": "https://www.commission-des-sondages.fr/notices/medias/fichiers/add/2406#page=9",
+          "notice": "https://www.commission-des-sondages.fr/notices/medias/fichiers/add/2406#page=9",
+          "stamp": "572d056097f9eea1de7b",
+          "etat": "oui",
+          "description": "Jean-Luc Mélenchon 17 % · David Lisnard 8 %"
+        }
+      ],
+      "paires": [],
+      "groupes": []
+    }
+  },
+  {
+    "ref": "cite-progression-20261215",
+    "question": "Le score de David Lisnard progresse-t-il entre les vagues comparables ?",
+    "selection": {
+      "lecture": "progression",
+      "candidat": "lisnard",
+      "jours": 90
+    },
+    "edition": "ec3e72d16825a7a4b9e8912adeeb2819d4d588b3",
+    "lecture": {
+      "arret": "2026-12-15",
+      "debut": "2026-09-17",
+      "methode": "progression-v1",
+      "verdict": "verifie",
+      "conclusion": "6 hausses, 0 score stable et 0 baisse sur 6 comparaisons. 11 mesures sur 78 entrent dans ces comparaisons. Dernière vague comparable le 13/11/2026.",
+      "limites": [
+        "Le calcul conserve les vagues du même institut, avec les mêmes candidatures et un périmètre comparable. Les deux terrains doivent se terminer dans la période et ne pas se chevaucher.",
+        "Chaque écart décrit deux scores publiés. Une hausse ne démontre ni sa significativité statistique ni sa poursuite depuis la dernière vague."
+      ],
+      "effectifs": {
+        "hausses": 6,
+        "stables": 0,
+        "baisses": 0,
+        "mesures": 78,
+        "horsSerie": 67,
+        "paires": 6
+      },
+      "observations": [
+        {
+          "id": "elabe-2026-10-17-q6",
+          "institut": "Elabe",
+          "enquete": "elabe-2026-10-14",
+          "debut": "2026-10-14",
+          "fin": "2026-10-16",
+          "publication": "2026-10-17",
+          "titre": "Premier tour · François Ruffin et David Lisnard",
+          "source": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10324-pres-iv-elabe-17-octobre.pdf#page=8",
+          "notice": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10324-pres-iv-elabe-17-octobre.pdf#page=8",
+          "stamp": "5a8f34db804cb2e3dfd1",
+          "etat": "mesure",
+          "description": "David Lisnard · 6,5 %"
+        },
+        {
+          "id": "elabe-2026-11-14-attal-ruffin-lisnard",
+          "institut": "Elabe",
+          "enquete": "elabe-2026-11-12",
+          "debut": "2026-11-12",
+          "fin": "2026-11-13",
+          "publication": "2026-11-14",
+          "titre": "Premier tour · Attal, Ruffin et Lisnard, sans Tondelier",
+          "source": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10375-pres-iv-elabe-14-novembre.pdf#page=8",
+          "notice": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10375-pres-iv-elabe-14-novembre.pdf#page=8",
+          "stamp": "10945eda25bf429255a3",
+          "etat": "mesure",
+          "description": "David Lisnard · 10,5 %"
+        },
+        {
+          "id": "opinionway-commission-10333-p12",
+          "institut": "OpinionWay",
+          "enquete": "opinionway-commission-10333",
+          "debut": "2026-10-21",
+          "fin": "2026-10-22",
+          "publication": "2026-10-22",
+          "titre": "Premier tour · Candidatures testées",
+          "source": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10333-pres-iv-opinionway-cnews-22-octobre.pdf#page=12",
+          "notice": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10333-pres-iv-opinionway-cnews-22-octobre.pdf#page=12",
+          "stamp": "ec07740a5f1671e3bf8c",
+          "etat": "mesure",
+          "description": "David Lisnard · 6 %"
+        },
+        {
+          "id": "opinionway-2026-11-12-10371-p14",
+          "institut": "OpinionWay",
+          "enquete": "opinionway-cnews-2026-11-10",
+          "debut": "2026-11-10",
+          "fin": "2026-11-12",
+          "publication": "2026-11-12",
+          "titre": "Premier tour · sans Teddy Riner",
+          "source": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10371-pres-iv-opinionway-cnews-12-novembre.pdf#page=14",
+          "notice": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10371-pres-iv-opinionway-cnews-12-novembre.pdf#page=14",
+          "stamp": "dad015b2ef1eda9eb516",
+          "etat": "mesure",
+          "description": "David Lisnard · 10 %"
+        },
+        {
+          "id": "harris-commission-10332-p35",
+          "institut": "Toluna Harris Interactive",
+          "enquete": "harris-commission-10332",
+          "debut": "2026-10-19",
+          "fin": "2026-10-21",
+          "publication": "2026-10-23",
+          "titre": "Premier tour · Édouard Philippe, Dominique de Villepin et David Lisnard",
+          "source": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10332-pres-iv-toluna-harris-interactive-23-octobre.pdf#page=35",
+          "notice": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10332-pres-iv-toluna-harris-interactive-23-octobre.pdf#page=35",
+          "stamp": "e6f0133afb345555d4f2",
+          "etat": "mesure",
+          "description": "David Lisnard · 7 %"
+        },
+        {
+          "id": "harris-2026-11-09-p37",
+          "institut": "Toluna Harris Interactive",
+          "enquete": "harris-2026-11-03",
+          "debut": "2026-11-03",
+          "fin": "2026-11-05",
+          "publication": "2026-11-09",
+          "titre": "Premier tour · Édouard Philippe, Dominique de Villepin et David Lisnard",
+          "source": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10362-pres-iv-toluna-harris-interactive-9-novembre.pdf#page=37",
+          "notice": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10362-pres-iv-toluna-harris-interactive-9-novembre.pdf#page=37",
+          "stamp": "ee57aa0f422bac605e32",
+          "etat": "mesure",
+          "description": "David Lisnard · 9 %"
+        },
+        {
+          "id": "harris-commission-10332-p37",
+          "institut": "Toluna Harris Interactive",
+          "enquete": "harris-commission-10332",
+          "debut": "2026-10-19",
+          "fin": "2026-10-21",
+          "publication": "2026-10-23",
+          "titre": "Premier tour · Gabriel Attal, Dominique de Villepin et David Lisnard",
+          "source": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10332-pres-iv-toluna-harris-interactive-23-octobre.pdf#page=37",
+          "notice": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10332-pres-iv-toluna-harris-interactive-23-octobre.pdf#page=37",
+          "stamp": "3f057f32c78535c24583",
+          "etat": "mesure",
+          "description": "David Lisnard · 8 %"
+        },
+        {
+          "id": "harris-2026-11-09-p39",
+          "institut": "Toluna Harris Interactive",
+          "enquete": "harris-2026-11-03",
+          "debut": "2026-11-03",
+          "fin": "2026-11-05",
+          "publication": "2026-11-09",
+          "titre": "Premier tour · Gabriel Attal, Dominique de Villepin et David Lisnard",
+          "source": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10362-pres-iv-toluna-harris-interactive-9-novembre.pdf#page=39",
+          "notice": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10362-pres-iv-toluna-harris-interactive-9-novembre.pdf#page=39",
+          "stamp": "081b9df49fbd3da5e499",
+          "etat": "mesure",
+          "description": "David Lisnard · 9 %"
+        },
+        {
+          "id": "opinionway-commission-10319-p12",
+          "institut": "OpinionWay",
+          "enquete": "opinionway-commission-10319",
+          "debut": "2026-10-13",
+          "fin": "2026-10-14",
+          "publication": "2026-10-15",
+          "titre": "Premier tour · Candidatures testées",
+          "source": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10319-pres-iv-opinionway-cnews-15-octobre.pdf#page=12",
+          "notice": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10319-pres-iv-opinionway-cnews-15-octobre.pdf#page=12",
+          "stamp": "d6e5d658bbcb97af0e8e",
+          "etat": "mesure",
+          "description": "David Lisnard · 4 %"
+        },
+        {
+          "id": "ifop-commission-10284-p18",
+          "institut": "Ifop",
+          "enquete": "ifop-fiducial-2026-09-25",
+          "debut": "2026-09-25",
+          "fin": "2026-09-29",
+          "publication": "2026-09-30",
+          "titre": "Premier tour · Ruffin, Villepin et Lisnard",
+          "source": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10284-pres-barometre-election-v6-ifop-30-septembre.pdf#page=18",
+          "notice": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10284-pres-barometre-election-v6-ifop-30-septembre.pdf#page=18",
+          "stamp": "f396ef315e1a64f93e25",
+          "etat": "mesure",
+          "description": "David Lisnard · 3,5 %"
+        },
+        {
+          "id": "ifop-commission-10314-p12",
+          "institut": "Ifop",
+          "enquete": "ifop-commission-10314",
+          "debut": "2026-10-12",
+          "fin": "2026-10-14",
+          "publication": "2026-10-14",
+          "titre": "Premier tour · François Ruffin, Dominique de Villepin et David Lisnard candidats",
+          "source": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10314-pres-climat-politique-post-primaire-ps-pp-ifop-lci-14-octobre.pdf#page=12",
+          "notice": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10314-pres-climat-politique-post-primaire-ps-pp-ifop-lci-14-octobre.pdf#page=12",
+          "stamp": "e2e8e200f66a54acf37d",
+          "etat": "mesure",
+          "description": "David Lisnard · 6 %"
+        }
+      ],
+      "paires": [
+        {
+          "avant": "elabe-2026-10-17-q6",
+          "apres": "elabe-2026-11-14-attal-ruffin-lisnard",
+          "ecart": 4
+        },
+        {
+          "avant": "opinionway-commission-10333-p12",
+          "apres": "opinionway-2026-11-12-10371-p14",
+          "ecart": 4
+        },
+        {
+          "avant": "harris-commission-10332-p35",
+          "apres": "harris-2026-11-09-p37",
+          "ecart": 2
+        },
+        {
+          "avant": "harris-commission-10332-p37",
+          "apres": "harris-2026-11-09-p39",
+          "ecart": 1
+        },
+        {
+          "avant": "opinionway-commission-10319-p12",
+          "apres": "opinionway-commission-10333-p12",
+          "ecart": 2
+        },
+        {
+          "avant": "ifop-commission-10284-p18",
+          "apres": "ifop-commission-10314-p12",
+          "ecart": 2.5
+        }
+      ],
+      "groupes": []
+    }
+  },
+  {
+    "ref": "cite-deuxieme-20261215",
+    "question": "Les instituts placent-ils la même personne en deuxième position ?",
+    "selection": {
+      "lecture": "deuxieme",
+      "jours": 30
+    },
+    "edition": "ec3e72d16825a7a4b9e8912adeeb2819d4d588b3",
+    "lecture": {
+      "arret": "2026-12-15",
+      "debut": "2026-11-16",
+      "methode": "deuxieme-v1",
+      "verdict": "indetermine",
+      "conclusion": "Aucun périmètre comparable ne réunit deux instituts. Impossible de conclure à l’unanimité.",
+      "limites": [
+        "Même liste et même périmètre documenté. La dernière fin de terrain de chaque institut est retenue, y compris les résultats simultanés.",
+        "Une deuxième place ambiguë, une liste isolée ou un périmètre non documenté empêche de confirmer la phrase. Un désaccord établi suffit à la contredire."
+      ],
+      "effectifs": {
+        "accords": 0,
+        "desaccords": 0,
+        "incertains": 0,
+        "isoles": 55,
+        "mesures": 55,
+        "ecartes": 0
+      },
+      "observations": [
+        {
+          "id": "elabe-2026-12-10-p11",
+          "institut": "Elabe",
+          "enquete": "elabe-2026-12-10",
+          "debut": "2026-12-10",
+          "fin": "2026-12-11",
+          "publication": "2026-12-12",
+          "titre": "Premier tour · Glucksmann, Philippe et Lisnard",
+          "source": "https://elabe.fr/fichier-pdf/13479-20261212_elabe_bfmtv_la-tribune-dimanche_les-francais-et-lelection-presidentielle-2027/#page=11",
+          "notice": "https://elabe.fr/fichier-pdf/13479-20261212_elabe_bfmtv_la-tribune-dimanche_les-francais-et-lelection-presidentielle-2027/#page=11",
+          "stamp": "1c7753605ddd28d94fb5",
+          "etat": "deuxieme",
+          "description": "Jean-Luc Mélenchon · 18,5 %"
+        },
+        {
+          "id": "elabe-2026-12-10-p13",
+          "institut": "Elabe",
+          "enquete": "elabe-2026-12-10",
+          "debut": "2026-12-10",
+          "fin": "2026-12-11",
+          "publication": "2026-12-12",
+          "titre": "Premier tour · Hollande, Philippe et Lisnard",
+          "source": "https://elabe.fr/fichier-pdf/13479-20261212_elabe_bfmtv_la-tribune-dimanche_les-francais-et-lelection-presidentielle-2027/#page=13",
+          "notice": "https://elabe.fr/fichier-pdf/13479-20261212_elabe_bfmtv_la-tribune-dimanche_les-francais-et-lelection-presidentielle-2027/#page=13",
+          "stamp": "4681e103c44451188081",
+          "etat": "deuxieme",
+          "description": "Jean-Luc Mélenchon · 20 %"
+        },
+        {
+          "id": "elabe-2026-12-10-p15",
+          "institut": "Elabe",
+          "enquete": "elabe-2026-12-10",
+          "debut": "2026-12-10",
+          "fin": "2026-12-11",
+          "publication": "2026-12-12",
+          "titre": "Premier tour · Glucksmann et Lisnard sans Philippe",
+          "source": "https://elabe.fr/fichier-pdf/13479-20261212_elabe_bfmtv_la-tribune-dimanche_les-francais-et-lelection-presidentielle-2027/#page=15",
+          "notice": "https://elabe.fr/fichier-pdf/13479-20261212_elabe_bfmtv_la-tribune-dimanche_les-francais-et-lelection-presidentielle-2027/#page=15",
+          "stamp": "bd85a3bb058ed25005b3",
+          "etat": "deuxieme",
+          "description": "David Lisnard · 21 %"
+        },
+        {
+          "id": "elabe-2026-12-10-p17",
+          "institut": "Elabe",
+          "enquete": "elabe-2026-12-10",
+          "debut": "2026-12-10",
+          "fin": "2026-12-11",
+          "publication": "2026-12-12",
+          "titre": "Premier tour · Glucksmann et Philippe sans Lisnard",
+          "source": "https://elabe.fr/fichier-pdf/13479-20261212_elabe_bfmtv_la-tribune-dimanche_les-francais-et-lelection-presidentielle-2027/#page=17",
+          "notice": "https://elabe.fr/fichier-pdf/13479-20261212_elabe_bfmtv_la-tribune-dimanche_les-francais-et-lelection-presidentielle-2027/#page=17",
+          "stamp": "01e76cde03e010005edb",
+          "etat": "deuxieme",
+          "description": "Jean-Luc Mélenchon · 19 %"
+        },
+        {
+          "id": "elabe-2026-12-10-p8",
+          "institut": "Elabe",
+          "enquete": "elabe-2026-12-10",
+          "debut": "2026-12-10",
+          "fin": "2026-12-11",
+          "publication": "2026-12-12",
+          "titre": "Premier tour · 15 noms avec Attal, Philippe, Retailleau et Lisnard",
+          "source": "https://elabe.fr/fichier-pdf/13479-20261212_elabe_bfmtv_la-tribune-dimanche_les-francais-et-lelection-presidentielle-2027/#page=8",
+          "notice": "https://elabe.fr/fichier-pdf/13479-20261212_elabe_bfmtv_la-tribune-dimanche_les-francais-et-lelection-presidentielle-2027/#page=8",
+          "stamp": "a2aa8550da14336bcbc2",
+          "etat": "deuxieme",
+          "description": "Jean-Luc Mélenchon · 17 %"
+        },
+        {
+          "id": "ifop-2026-12-10-10423-p2",
+          "institut": "Ifop",
+          "enquete": "ifop-2026-12-07",
+          "debut": "2026-12-07",
+          "fin": "2026-12-09",
+          "publication": "2026-12-10",
+          "titre": "Premier tour · offre élargie",
+          "source": "https://www.ifopgroup.com/wp-content/uploads/2026/12/123014-resultats-ensemble.pdf#page=9",
+          "notice": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10423-pres-iv-ifop-lci-10-decembre.pdf#page=2",
+          "stamp": "cc3de0263b39f82b5b31",
+          "etat": "indetermine",
+          "description": "Deuxième place indéterminée"
+        },
+        {
+          "id": "ifop-2026-12-10-10423-p3",
+          "institut": "Ifop",
+          "enquete": "ifop-2026-12-07",
+          "debut": "2026-12-07",
+          "fin": "2026-12-09",
+          "publication": "2026-12-10",
+          "titre": "Premier tour · quatre candidats de la droite et du centre",
+          "source": "https://www.ifopgroup.com/wp-content/uploads/2026/12/123014-resultats-ensemble.pdf#page=10",
+          "notice": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10423-pres-iv-ifop-lci-10-decembre.pdf#page=3",
+          "stamp": "23e95b14f41534bc1abd",
+          "etat": "deuxieme",
+          "description": "Jean-Luc Mélenchon · 18,5 %"
+        },
+        {
+          "id": "ifop-2026-12-10-10423-p4-philippe",
+          "institut": "Ifop",
+          "enquete": "ifop-2026-12-07",
+          "debut": "2026-12-07",
+          "fin": "2026-12-09",
+          "publication": "2026-12-10",
+          "titre": "Premier tour · Édouard Philippe seul candidat de la droite et du centre",
+          "source": "https://www.ifopgroup.com/wp-content/uploads/2026/12/123014-resultats-ensemble.pdf#page=13",
+          "notice": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10423-pres-iv-ifop-lci-10-decembre.pdf#page=4",
+          "stamp": "da2f28d4411bf118d797",
+          "etat": "deuxieme",
+          "description": "Jean-Luc Mélenchon · 20 %"
+        },
+        {
+          "id": "ifop-2026-12-10-10423-p4-philippe-lisnard",
+          "institut": "Ifop",
+          "enquete": "ifop-2026-12-07",
+          "debut": "2026-12-07",
+          "fin": "2026-12-09",
+          "publication": "2026-12-10",
+          "titre": "Premier tour · Édouard Philippe et David Lisnard",
+          "source": "https://www.ifopgroup.com/wp-content/uploads/2026/12/123014-resultats-ensemble.pdf#page=12",
+          "notice": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10423-pres-iv-ifop-lci-10-decembre.pdf#page=4",
+          "stamp": "77b868a906ed022a74e0",
+          "etat": "deuxieme",
+          "description": "David Lisnard · 19 %"
+        },
+        {
+          "id": "ifop-2026-12-10-10423-p5-lisnard",
+          "institut": "Ifop",
+          "enquete": "ifop-2026-12-07",
+          "debut": "2026-12-07",
+          "fin": "2026-12-09",
+          "publication": "2026-12-10",
+          "titre": "Premier tour · David Lisnard seul candidat de la droite et du centre",
+          "source": "https://www.ifopgroup.com/wp-content/uploads/2026/12/123014-resultats-ensemble.pdf#page=14",
+          "notice": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10423-pres-iv-ifop-lci-10-decembre.pdf#page=5",
+          "stamp": "0b0cd06208ac112abcc2",
+          "etat": "deuxieme",
+          "description": "David Lisnard · 23 %"
+        },
+        {
+          "id": "opinionway-2026-12-10-10424-p13",
+          "institut": "OpinionWay",
+          "enquete": "opinionway-presitrack-2026-12-08",
+          "debut": "2026-12-08",
+          "fin": "2026-12-09",
+          "publication": "2026-12-10",
+          "titre": "Premier tour · Gabriel Attal et Édouard Philippe candidats",
+          "source": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10424-pres-presitrack-vague-5-opinionway-10-decembre.pdf#page=13",
+          "notice": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10424-pres-presitrack-vague-5-opinionway-10-decembre.pdf#page=13",
+          "stamp": "f676aa94123f2d4cd371",
+          "etat": "deuxieme",
+          "description": "Jean-Luc Mélenchon · 18 %"
+        },
+        {
+          "id": "opinionway-2026-12-10-10424-p14",
+          "institut": "OpinionWay",
+          "enquete": "opinionway-presitrack-2026-12-08",
+          "debut": "2026-12-08",
+          "fin": "2026-12-09",
+          "publication": "2026-12-10",
+          "titre": "Premier tour · Édouard Philippe candidat du centre",
+          "source": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10424-pres-presitrack-vague-5-opinionway-10-decembre.pdf#page=14",
+          "notice": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10424-pres-presitrack-vague-5-opinionway-10-decembre.pdf#page=14",
+          "stamp": "4a887322d0344031152d",
+          "etat": "deuxieme",
+          "description": "Jean-Luc Mélenchon · 17 %"
+        },
+        {
+          "id": "opinionway-2026-12-10-10424-p15",
+          "institut": "OpinionWay",
+          "enquete": "opinionway-presitrack-2026-12-08",
+          "debut": "2026-12-08",
+          "fin": "2026-12-09",
+          "publication": "2026-12-10",
+          "titre": "Premier tour · Édouard Philippe et David Lisnard, sans Gabriel Attal ni Bruno Retailleau",
+          "source": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10424-pres-presitrack-vague-5-opinionway-10-decembre.pdf#page=15",
+          "notice": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10424-pres-presitrack-vague-5-opinionway-10-decembre.pdf#page=15",
+          "stamp": "17e0459cb4919c2f63c4",
+          "etat": "indetermine",
+          "description": "Deuxième place indéterminée"
+        },
+        {
+          "id": "odoxa-2026-12-02-lisnard",
+          "institut": "Odoxa",
+          "enquete": "odoxa-2026-12-02",
+          "debut": "2026-12-02",
+          "fin": "2026-12-03",
+          "publication": "2026-12-08",
+          "titre": "Premier tour · Lisnard sans Philippe",
+          "source": "https://www.odoxa.fr/wp-content/uploads/2026/12/Odoxa-pour-la-Presse-Regionale-Public-Senat-et-le-Nouvel-Obs-Intentions-de-vote-a-lelection-presidentielle-de-2027.pdf#page=18",
+          "notice": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10419-pres-iv-odoxa-8-decembre.pdf#page=1",
+          "stamp": "f614db20e733ee5d7517",
+          "etat": "deuxieme",
+          "description": "Jean-Luc Mélenchon · 21 %"
+        },
+        {
+          "id": "odoxa-2026-12-02-philippe",
+          "institut": "Odoxa",
+          "enquete": "odoxa-2026-12-02",
+          "debut": "2026-12-02",
+          "fin": "2026-12-03",
+          "publication": "2026-12-08",
+          "titre": "Premier tour · Philippe sans Lisnard",
+          "source": "https://www.odoxa.fr/wp-content/uploads/2026/12/Odoxa-pour-la-Presse-Regionale-Public-Senat-et-le-Nouvel-Obs-Intentions-de-vote-a-lelection-presidentielle-de-2027.pdf#page=16",
+          "notice": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10419-pres-iv-odoxa-8-decembre.pdf#page=1",
+          "stamp": "39530ce9e3d3ebeac71a",
+          "etat": "deuxieme",
+          "description": "Jean-Luc Mélenchon · 21 %"
+        },
+        {
+          "id": "odoxa-2026-12-02-philippe-lisnard",
+          "institut": "Odoxa",
+          "enquete": "odoxa-2026-12-02",
+          "debut": "2026-12-02",
+          "fin": "2026-12-03",
+          "publication": "2026-12-08",
+          "titre": "Premier tour · Philippe et Lisnard",
+          "source": "https://www.odoxa.fr/wp-content/uploads/2026/12/Odoxa-pour-la-Presse-Regionale-Public-Senat-et-le-Nouvel-Obs-Intentions-de-vote-a-lelection-presidentielle-de-2027.pdf#page=12",
+          "notice": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10419-pres-iv-odoxa-8-decembre.pdf#page=1",
+          "stamp": "bec0137a68e1649de947",
+          "etat": "deuxieme",
+          "description": "Jean-Luc Mélenchon · 19,5 %"
+        },
+        {
+          "id": "harris-2026-12-06-10414-p41",
+          "institut": "Toluna Harris Interactive",
+          "enquete": "harris-2026-12-02",
+          "debut": "2026-12-02",
+          "fin": "2026-12-03",
+          "publication": "2026-12-06",
+          "titre": "Premier tour · Gabriel Attal, Édouard Philippe et Marine Tondelier",
+          "source": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10414-pres-iv-toluna-harris-interactive-rtl-6-decembre.pdf#page=41",
+          "notice": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10414-pres-iv-toluna-harris-interactive-rtl-6-decembre.pdf#page=41",
+          "stamp": "995f046d9ab4c54ad748",
+          "etat": "deuxieme",
+          "description": "Jean-Luc Mélenchon · 17 %"
+        },
+        {
+          "id": "harris-2026-12-06-10414-p44",
+          "institut": "Toluna Harris Interactive",
+          "enquete": "harris-2026-12-02",
+          "debut": "2026-12-02",
+          "fin": "2026-12-03",
+          "publication": "2026-12-06",
+          "titre": "Premier tour · Gabriel Attal et Édouard Philippe sans Marine Tondelier",
+          "source": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10414-pres-iv-toluna-harris-interactive-rtl-6-decembre.pdf#page=44",
+          "notice": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10414-pres-iv-toluna-harris-interactive-rtl-6-decembre.pdf#page=44",
+          "stamp": "585f27262a0568b103d5",
+          "etat": "deuxieme",
+          "description": "Jean-Luc Mélenchon · 17 %"
+        },
+        {
+          "id": "harris-2026-12-06-10414-p46",
+          "institut": "Toluna Harris Interactive",
+          "enquete": "harris-2026-12-02",
+          "debut": "2026-12-02",
+          "fin": "2026-12-03",
+          "publication": "2026-12-06",
+          "titre": "Premier tour · Édouard Philippe et Marine Tondelier sans Gabriel Attal",
+          "source": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10414-pres-iv-toluna-harris-interactive-rtl-6-decembre.pdf#page=46",
+          "notice": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10414-pres-iv-toluna-harris-interactive-rtl-6-decembre.pdf#page=46",
+          "stamp": "20f5564ab4080ff577f6",
+          "etat": "indetermine",
+          "description": "Deuxième place indéterminée"
+        },
+        {
+          "id": "harris-2026-12-06-10414-p49",
+          "institut": "Toluna Harris Interactive",
+          "enquete": "harris-2026-12-02",
+          "debut": "2026-12-02",
+          "fin": "2026-12-03",
+          "publication": "2026-12-06",
+          "titre": "Premier tour · Édouard Philippe sans Gabriel Attal ni Marine Tondelier",
+          "source": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10414-pres-iv-toluna-harris-interactive-rtl-6-decembre.pdf#page=49",
+          "notice": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10414-pres-iv-toluna-harris-interactive-rtl-6-decembre.pdf#page=49",
+          "stamp": "eef799c0894d301b10c2",
+          "etat": "deuxieme",
+          "description": "Jean-Luc Mélenchon · 18 %"
+        },
+        {
+          "id": "harris-2026-12-06-10414-p51",
+          "institut": "Toluna Harris Interactive",
+          "enquete": "harris-2026-12-02",
+          "debut": "2026-12-02",
+          "fin": "2026-12-03",
+          "publication": "2026-12-06",
+          "titre": "Premier tour · Gabriel Attal et Marine Tondelier sans Édouard Philippe",
+          "source": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10414-pres-iv-toluna-harris-interactive-rtl-6-decembre.pdf#page=51",
+          "notice": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10414-pres-iv-toluna-harris-interactive-rtl-6-decembre.pdf#page=51",
+          "stamp": "913c5fb77a19be886d18",
+          "etat": "deuxieme",
+          "description": "Jean-Luc Mélenchon · 17 %"
+        },
+        {
+          "id": "harris-2026-12-06-10414-p54",
+          "institut": "Toluna Harris Interactive",
+          "enquete": "harris-2026-12-02",
+          "debut": "2026-12-02",
+          "fin": "2026-12-03",
+          "publication": "2026-12-06",
+          "titre": "Premier tour · Gabriel Attal sans Édouard Philippe ni Marine Tondelier",
+          "source": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10414-pres-iv-toluna-harris-interactive-rtl-6-decembre.pdf#page=54",
+          "notice": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10414-pres-iv-toluna-harris-interactive-rtl-6-decembre.pdf#page=54",
+          "stamp": "52ecf16e98c7d247c1c0",
+          "etat": "deuxieme",
+          "description": "Jean-Luc Mélenchon · 18 %"
+        },
+        {
+          "id": "ipsos-enef-2026-12-06-p28",
+          "institut": "Ipsos BVA",
+          "enquete": "ipsos-bva-enef-2026-11-26",
+          "debut": "2026-11-26",
+          "fin": "2026-12-03",
+          "publication": "2026-12-06",
+          "titre": "Premier tour · Gabriel Attal, Édouard Philippe, Bruno Retailleau et David Lisnard",
+          "source": "https://www.sciencespo.fr/cevipof/sites/sciencespo.fr.cevipof/files/ENEF2026vague4_CEVIPOF_FJJ_LeMonde_IM_IpsosBvaCESI_dec26.pdf#page=28",
+          "notice": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10415-pres-enquete-electorale-v4-ipsos-bva-6-decembre.pdf#page=32",
+          "stamp": "cdf24c12ab4aebf862fe",
+          "etat": "deuxieme",
+          "description": "Jean-Luc Mélenchon · 17,5 %"
+        },
+        {
+          "id": "ipsos-enef-2026-12-06-p32",
+          "institut": "Ipsos BVA",
+          "enquete": "ipsos-bva-enef-2026-11-26",
+          "debut": "2026-11-26",
+          "fin": "2026-12-03",
+          "publication": "2026-12-06",
+          "titre": "Premier tour · Édouard Philippe et David Lisnard",
+          "source": "https://www.sciencespo.fr/cevipof/sites/sciencespo.fr.cevipof/files/ENEF2026vague4_CEVIPOF_FJJ_LeMonde_IM_IpsosBvaCESI_dec26.pdf#page=32",
+          "notice": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10415-pres-enquete-electorale-v4-ipsos-bva-6-decembre.pdf#page=36",
+          "stamp": "82d0a8ffefc4f1a383ce",
+          "etat": "deuxieme",
+          "description": "Jean-Luc Mélenchon · 17,5 %"
+        },
+        {
+          "id": "ipsos-enef-2026-12-06-p36",
+          "institut": "Ipsos BVA",
+          "enquete": "ipsos-bva-enef-2026-11-26",
+          "debut": "2026-11-26",
+          "fin": "2026-12-03",
+          "publication": "2026-12-06",
+          "titre": "Premier tour · Gabriel Attal et David Lisnard",
+          "source": "https://www.sciencespo.fr/cevipof/sites/sciencespo.fr.cevipof/files/ENEF2026vague4_CEVIPOF_FJJ_LeMonde_IM_IpsosBvaCESI_dec26.pdf#page=36",
+          "notice": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10415-pres-enquete-electorale-v4-ipsos-bva-6-decembre.pdf#page=40",
+          "stamp": "81aeb4ea992b6684ba4b",
+          "etat": "deuxieme",
+          "description": "Jean-Luc Mélenchon · 17,5 %"
+        },
+        {
+          "id": "ipsos-enef-2026-12-06-p40",
+          "institut": "Ipsos BVA",
+          "enquete": "ipsos-bva-enef-2026-11-26",
+          "debut": "2026-11-26",
+          "fin": "2026-12-03",
+          "publication": "2026-12-06",
+          "titre": "Premier tour · Édouard Philippe et Bruno Retailleau",
+          "source": "https://www.sciencespo.fr/cevipof/sites/sciencespo.fr.cevipof/files/ENEF2026vague4_CEVIPOF_FJJ_LeMonde_IM_IpsosBvaCESI_dec26.pdf#page=40",
+          "notice": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10415-pres-enquete-electorale-v4-ipsos-bva-6-decembre.pdf#page=44",
+          "stamp": "ee3bdd08590d93e2eeb5",
+          "etat": "deuxieme",
+          "description": "Jean-Luc Mélenchon · 17,5 %"
+        },
+        {
+          "id": "ipsos-enef-2026-12-06-p44",
+          "institut": "Ipsos BVA",
+          "enquete": "ipsos-bva-enef-2026-11-26",
+          "debut": "2026-11-26",
+          "fin": "2026-12-03",
+          "publication": "2026-12-06",
+          "titre": "Premier tour · Gabriel Attal et Bruno Retailleau",
+          "source": "https://www.sciencespo.fr/cevipof/sites/sciencespo.fr.cevipof/files/ENEF2026vague4_CEVIPOF_FJJ_LeMonde_IM_IpsosBvaCESI_dec26.pdf#page=44",
+          "notice": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10415-pres-enquete-electorale-v4-ipsos-bva-6-decembre.pdf#page=48",
+          "stamp": "55df13e803b77c811c88",
+          "etat": "deuxieme",
+          "description": "Jean-Luc Mélenchon · 17,5 %"
+        },
+        {
+          "id": "ifop-2026-12-01-10405-p10",
+          "institut": "Ifop",
+          "enquete": "ifop-2026-11-27",
+          "debut": "2026-11-27",
+          "fin": "2026-11-30",
+          "publication": "2026-12-01",
+          "titre": "Premier tour · quatre candidats de la droite et du centre",
+          "source": "https://www.ifopgroup.com/wp-content/uploads/2026/12/122961-resultats-ensemble.pdf#page=10",
+          "notice": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10405-pres-iv-ifop-1er-decembre.pdf#page=10",
+          "stamp": "a0d7f0b267f2425049f6",
+          "etat": "deuxieme",
+          "description": "Jean-Luc Mélenchon · 17,5 %"
+        },
+        {
+          "id": "ifop-2026-12-01-10405-p12",
+          "institut": "Ifop",
+          "enquete": "ifop-2026-11-27",
+          "debut": "2026-11-27",
+          "fin": "2026-11-30",
+          "publication": "2026-12-01",
+          "titre": "Premier tour · Édouard Philippe et David Lisnard",
+          "source": "https://www.ifopgroup.com/wp-content/uploads/2026/12/122961-resultats-ensemble.pdf#page=12",
+          "notice": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10405-pres-iv-ifop-1er-decembre.pdf#page=12",
+          "stamp": "c9115997138023d2d191",
+          "etat": "deuxieme",
+          "description": "Jean-Luc Mélenchon · 17,5 %"
+        },
+        {
+          "id": "ifop-2026-12-01-10405-p13",
+          "institut": "Ifop",
+          "enquete": "ifop-2026-11-27",
+          "debut": "2026-11-27",
+          "fin": "2026-11-30",
+          "publication": "2026-12-01",
+          "titre": "Premier tour · Gabriel Attal seul candidat de la droite et du centre",
+          "source": "https://www.ifopgroup.com/wp-content/uploads/2026/12/122961-resultats-ensemble.pdf#page=13",
+          "notice": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10405-pres-iv-ifop-1er-decembre.pdf#page=13",
+          "stamp": "4812530c2b5de336f37c",
+          "etat": "deuxieme",
+          "description": "Jean-Luc Mélenchon · 20 %"
+        },
+        {
+          "id": "ifop-2026-12-01-10405-p14",
+          "institut": "Ifop",
+          "enquete": "ifop-2026-11-27",
+          "debut": "2026-11-27",
+          "fin": "2026-11-30",
+          "publication": "2026-12-01",
+          "titre": "Premier tour · Édouard Philippe seul candidat de la droite et du centre",
+          "source": "https://www.ifopgroup.com/wp-content/uploads/2026/12/122961-resultats-ensemble.pdf#page=14",
+          "notice": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10405-pres-iv-ifop-1er-decembre.pdf#page=14",
+          "stamp": "3496dbb273191d399885",
+          "etat": "deuxieme",
+          "description": "Jean-Luc Mélenchon · 20 %"
+        },
+        {
+          "id": "ifop-2026-12-01-10405-p15",
+          "institut": "Ifop",
+          "enquete": "ifop-2026-11-27",
+          "debut": "2026-11-27",
+          "fin": "2026-11-30",
+          "publication": "2026-12-01",
+          "titre": "Premier tour · Bruno Retailleau seul candidat de la droite et du centre",
+          "source": "https://www.ifopgroup.com/wp-content/uploads/2026/12/122961-resultats-ensemble.pdf#page=15",
+          "notice": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10405-pres-iv-ifop-1er-decembre.pdf#page=15",
+          "stamp": "5d99bb9d721fb8561f69",
+          "etat": "deuxieme",
+          "description": "Jean-Luc Mélenchon · 21 %"
+        },
+        {
+          "id": "ifop-2026-12-01-10405-p16",
+          "institut": "Ifop",
+          "enquete": "ifop-2026-11-27",
+          "debut": "2026-11-27",
+          "fin": "2026-11-30",
+          "publication": "2026-12-01",
+          "titre": "Premier tour · David Lisnard seul candidat de la droite et du centre",
+          "source": "https://www.ifopgroup.com/wp-content/uploads/2026/12/122961-resultats-ensemble.pdf#page=16",
+          "notice": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10405-pres-iv-ifop-1er-decembre.pdf#page=16",
+          "stamp": "a89f1f59c24f077e1294",
+          "etat": "deuxieme",
+          "description": "David Lisnard · 22 %"
+        },
+        {
+          "id": "ifop-2026-12-01-10405-p9",
+          "institut": "Ifop",
+          "enquete": "ifop-2026-11-27",
+          "debut": "2026-11-27",
+          "fin": "2026-11-30",
+          "publication": "2026-12-01",
+          "titre": "Premier tour · offre élargie",
+          "source": "https://www.ifopgroup.com/wp-content/uploads/2026/12/122961-resultats-ensemble.pdf#page=9",
+          "notice": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10405-pres-iv-ifop-1er-decembre.pdf#page=9",
+          "stamp": "4aa485bc5959b21f7e6b",
+          "etat": "indetermine",
+          "description": "Deuxième place indéterminée"
+        },
+        {
+          "id": "opinionway-2026-12-02-10406-p10",
+          "institut": "OpinionWay",
+          "enquete": "opinionway-rcf-la-vie-2026-11-25",
+          "debut": "2026-11-25",
+          "fin": "2026-11-26",
+          "publication": "2026-12-02",
+          "titre": "Premier tour · avec Dominique de Villepin et Teddy Riner",
+          "source": "https://www.opinion-way.com/wp-content/uploads/2026/12/OpinionWay-pour-RCF-Notre-Dame-et-La-Vie-Barometre-election-presidentielle-Novembre-2026.pdf#page=9",
+          "notice": "https://www.commission-des-sondages.fr/notices/files/notices/2026/decembre/10406-pres-barometre-de-l-election-vague-1-opinionway-2-decembre.pdf#page=10",
+          "stamp": "088cf389c6ed9566af9f",
+          "etat": "deuxieme",
+          "description": "Jean-Luc Mélenchon · 16 %"
+        },
+        {
+          "id": "cluster17-2026-11-30-10404-p15",
+          "institut": "Cluster17",
+          "enquete": "cluster17-2026-11-24",
+          "debut": "2026-11-24",
+          "fin": "2026-11-26",
+          "publication": "2026-11-30",
+          "titre": "Premier tour · Scénario élargi à 16 candidats",
+          "source": "https://cluster17.com/wp-content/uploads/2026/11/Sondage_Cluster17_ITV_P2027-_Politico_Novembre.pdf#page=6",
+          "notice": "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10404-pres-iv-cluster17-politico-30-novembre.pdf#page=15",
+          "stamp": "aa0ee6287a9b0ac34225",
+          "etat": "deuxieme",
+          "description": "Jean-Luc Mélenchon · 20 %"
+        },
+        {
+          "id": "cluster17-2026-11-30-10404-p16",
+          "institut": "Cluster17",
+          "enquete": "cluster17-2026-11-24",
+          "debut": "2026-11-24",
+          "fin": "2026-11-26",
+          "publication": "2026-11-30",
+          "titre": "Premier tour · Scénario classique à 13 candidats",
+          "source": "https://cluster17.com/wp-content/uploads/2026/11/Sondage_Cluster17_ITV_P2027-_Politico_Novembre.pdf#page=6",
+          "notice": "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10404-pres-iv-cluster17-politico-30-novembre.pdf#page=16",
+          "stamp": "2137a0b9acf64a7578aa",
+          "etat": "deuxieme",
+          "description": "Jean-Luc Mélenchon · 21 %"
+        },
+        {
+          "id": "cluster17-2026-11-30-10404-p17",
+          "institut": "Cluster17",
+          "enquete": "cluster17-2026-11-24",
+          "debut": "2026-11-24",
+          "fin": "2026-11-26",
+          "publication": "2026-11-30",
+          "titre": "Premier tour · Édouard Philippe et David Lisnard",
+          "source": "https://cluster17.com/wp-content/uploads/2026/11/Sondage_Cluster17_ITV_P2027-_Politico_Novembre.pdf#page=6",
+          "notice": "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10404-pres-iv-cluster17-politico-30-novembre.pdf#page=17",
+          "stamp": "247badbbbb1819606344",
+          "etat": "deuxieme",
+          "description": "Jean-Luc Mélenchon · 21 %"
+        },
+        {
+          "id": "cluster17-2026-11-30-10404-p18",
+          "institut": "Cluster17",
+          "enquete": "cluster17-2026-11-24",
+          "debut": "2026-11-24",
+          "fin": "2026-11-26",
+          "publication": "2026-11-30",
+          "titre": "Premier tour · Édouard Philippe seul dans le bloc droite-centre",
+          "source": "https://cluster17.com/wp-content/uploads/2026/11/Sondage_Cluster17_ITV_P2027-_Politico_Novembre.pdf#page=6",
+          "notice": "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10404-pres-iv-cluster17-politico-30-novembre.pdf#page=18",
+          "stamp": "eb09f5b4f4a065a2dae0",
+          "etat": "deuxieme",
+          "description": "Jean-Luc Mélenchon · 22 %"
+        },
+        {
+          "id": "cluster17-2026-11-30-10404-p19",
+          "institut": "Cluster17",
+          "enquete": "cluster17-2026-11-24",
+          "debut": "2026-11-24",
+          "fin": "2026-11-26",
+          "publication": "2026-11-30",
+          "titre": "Premier tour · David Lisnard seul dans le bloc droite-centre",
+          "source": "https://cluster17.com/wp-content/uploads/2026/11/Sondage_Cluster17_ITV_P2027-_Politico_Novembre.pdf#page=6",
+          "notice": "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10404-pres-iv-cluster17-politico-30-novembre.pdf#page=19",
+          "stamp": "b067e0bdbcfa8583e721",
+          "etat": "deuxieme",
+          "description": "Jean-Luc Mélenchon · 22 %"
+        },
+        {
+          "id": "opinionway-2026-11-26-10400-p12",
+          "institut": "OpinionWay",
+          "enquete": "opinionway-cnews-2026-11-25",
+          "debut": "2026-11-25",
+          "fin": "2026-11-26",
+          "publication": "2026-11-26",
+          "titre": "Premier tour · avec Dominique de Villepin et Teddy Riner",
+          "source": "https://www.opinion-way.com/wp-content/uploads/2026/11/OpinionWay-pour-CNEWS-Les-intentions-de-vote-a-lelection-presidentielle-2027-26-novembre-2026.pdf#page=8",
+          "notice": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10400-pres-iv-vague-5-opinionway-26-novembre.pdf#page=12",
+          "stamp": "e80d2e29b7e57cb26e4f",
+          "etat": "deuxieme",
+          "description": "Jean-Luc Mélenchon · 16 %"
+        },
+        {
+          "id": "harris-2026-11-23-attal",
+          "institut": "Toluna Harris Interactive",
+          "enquete": "harris-2026-11-18",
+          "debut": "2026-11-18",
+          "fin": "2026-11-19",
+          "publication": "2026-11-23",
+          "titre": "Premier tour · Gabriel Attal sans Édouard Philippe",
+          "source": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10393-pres-iv-vague-10-toluna-harris-interactive-23-novembre.pdf#page=44",
+          "notice": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10393-pres-iv-vague-10-toluna-harris-interactive-23-novembre.pdf#page=44",
+          "stamp": "6c30b33c417d00cf6e2f",
+          "etat": "deuxieme",
+          "description": "Jean-Luc Mélenchon · 19 %"
+        },
+        {
+          "id": "harris-2026-11-23-attal-philippe",
+          "institut": "Toluna Harris Interactive",
+          "enquete": "harris-2026-11-18",
+          "debut": "2026-11-18",
+          "fin": "2026-11-19",
+          "publication": "2026-11-23",
+          "titre": "Premier tour · Gabriel Attal et Édouard Philippe",
+          "source": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10393-pres-iv-vague-10-toluna-harris-interactive-23-novembre.pdf#page=38",
+          "notice": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10393-pres-iv-vague-10-toluna-harris-interactive-23-novembre.pdf#page=38",
+          "stamp": "16374f19c6301b609352",
+          "etat": "deuxieme",
+          "description": "Jean-Luc Mélenchon · 18 %"
+        },
+        {
+          "id": "harris-2026-11-23-philippe",
+          "institut": "Toluna Harris Interactive",
+          "enquete": "harris-2026-11-18",
+          "debut": "2026-11-18",
+          "fin": "2026-11-19",
+          "publication": "2026-11-23",
+          "titre": "Premier tour · Édouard Philippe sans Gabriel Attal",
+          "source": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10393-pres-iv-vague-10-toluna-harris-interactive-23-novembre.pdf#page=41",
+          "notice": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10393-pres-iv-vague-10-toluna-harris-interactive-23-novembre.pdf#page=41",
+          "stamp": "60250b27b55ee7353b5a",
+          "etat": "deuxieme",
+          "description": "Jean-Luc Mélenchon · 19 %"
+        },
+        {
+          "id": "yougov-2026-11-19-10382-premier-1",
+          "institut": "YouGov",
+          "enquete": "yougov-2026-11-12",
+          "debut": "2026-11-12",
+          "fin": "2026-11-17",
+          "publication": "2026-11-19",
+          "titre": "Premier tour · Hypothèse 1",
+          "source": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10382-pres-iv-yougov-le-huffpost-19-novembre.pdf#page=20",
+          "notice": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10382-pres-iv-yougov-le-huffpost-19-novembre.pdf#page=20",
+          "stamp": "9f80d1699946be10fd54",
+          "etat": "deuxieme",
+          "description": "Jean-Luc Mélenchon · 19 %"
+        },
+        {
+          "id": "yougov-2026-11-19-10382-premier-2",
+          "institut": "YouGov",
+          "enquete": "yougov-2026-11-12",
+          "debut": "2026-11-12",
+          "fin": "2026-11-17",
+          "publication": "2026-11-19",
+          "titre": "Premier tour · Hypothèse 2",
+          "source": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10382-pres-iv-yougov-le-huffpost-19-novembre.pdf#page=21",
+          "notice": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10382-pres-iv-yougov-le-huffpost-19-novembre.pdf#page=21",
+          "stamp": "9e1e1107859630fef6a2",
+          "etat": "deuxieme",
+          "description": "Jean-Luc Mélenchon · 19 %"
+        },
+        {
+          "id": "yougov-2026-11-19-10382-premier-3",
+          "institut": "YouGov",
+          "enquete": "yougov-2026-11-12",
+          "debut": "2026-11-12",
+          "fin": "2026-11-17",
+          "publication": "2026-11-19",
+          "titre": "Premier tour · Hypothèse 3",
+          "source": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10382-pres-iv-yougov-le-huffpost-19-novembre.pdf#page=22",
+          "notice": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10382-pres-iv-yougov-le-huffpost-19-novembre.pdf#page=22",
+          "stamp": "b936ec0c939c0195b807",
+          "etat": "deuxieme",
+          "description": "Jean-Luc Mélenchon · 19 %"
+        },
+        {
+          "id": "yougov-2026-11-19-10382-premier-4",
+          "institut": "YouGov",
+          "enquete": "yougov-2026-11-12",
+          "debut": "2026-11-12",
+          "fin": "2026-11-17",
+          "publication": "2026-11-19",
+          "titre": "Premier tour · Hypothèse 4",
+          "source": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10382-pres-iv-yougov-le-huffpost-19-novembre.pdf#page=23",
+          "notice": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10382-pres-iv-yougov-le-huffpost-19-novembre.pdf#page=23",
+          "stamp": "179e8ba7c15ae65676a4",
+          "etat": "deuxieme",
+          "description": "Jean-Luc Mélenchon · 22 %"
+        },
+        {
+          "id": "yougov-2026-11-19-10382-premier-5",
+          "institut": "YouGov",
+          "enquete": "yougov-2026-11-12",
+          "debut": "2026-11-12",
+          "fin": "2026-11-17",
+          "publication": "2026-11-19",
+          "titre": "Premier tour · Hypothèse 5",
+          "source": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10382-pres-iv-yougov-le-huffpost-19-novembre.pdf#page=24",
+          "notice": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10382-pres-iv-yougov-le-huffpost-19-novembre.pdf#page=24",
+          "stamp": "31bee9e9aabaa1383ca4",
+          "etat": "deuxieme",
+          "description": "Jean-Luc Mélenchon · 17 %"
+        },
+        {
+          "id": "ifop-2026-11-18-10384-p10",
+          "institut": "Ifop",
+          "enquete": "ifop-2026-11-13",
+          "debut": "2026-11-13",
+          "fin": "2026-11-16",
+          "publication": "2026-11-18",
+          "titre": "Premier tour · Hypothèse avec quatre candidats de la droite et/ou du centre",
+          "source": "https://www.commission-des-sondages.fr/notices/medias/fichiers/add/2406#page=10",
+          "notice": "https://www.commission-des-sondages.fr/notices/medias/fichiers/add/2406#page=10",
+          "stamp": "0ae4e83de1c69dac82a5",
+          "etat": "deuxieme",
+          "description": "Jean-Luc Mélenchon · 19 %"
+        },
+        {
+          "id": "ifop-2026-11-18-10384-p12",
+          "institut": "Ifop",
+          "enquete": "ifop-2026-11-13",
+          "debut": "2026-11-13",
+          "fin": "2026-11-16",
+          "publication": "2026-11-18",
+          "titre": "Premier tour · Hypothèse E. Philippe, B. Retailleau et D. Lisnard",
+          "source": "https://www.commission-des-sondages.fr/notices/medias/fichiers/add/2406#page=12",
+          "notice": "https://www.commission-des-sondages.fr/notices/medias/fichiers/add/2406#page=12",
+          "stamp": "845498c07451c1c17718",
+          "etat": "indetermine",
+          "description": "Deuxième place indéterminée"
+        },
+        {
+          "id": "ifop-2026-11-18-10384-p13",
+          "institut": "Ifop",
+          "enquete": "ifop-2026-11-13",
+          "debut": "2026-11-13",
+          "fin": "2026-11-16",
+          "publication": "2026-11-18",
+          "titre": "Premier tour · Hypothèse G. Attal, B. Retailleau et D. Lisnard",
+          "source": "https://www.commission-des-sondages.fr/notices/medias/fichiers/add/2406#page=13",
+          "notice": "https://www.commission-des-sondages.fr/notices/medias/fichiers/add/2406#page=13",
+          "stamp": "eed24fdc2e1d3273b830",
+          "etat": "deuxieme",
+          "description": "Jean-Luc Mélenchon · 19 %"
+        },
+        {
+          "id": "ifop-2026-11-18-10384-p14",
+          "institut": "Ifop",
+          "enquete": "ifop-2026-11-13",
+          "debut": "2026-11-13",
+          "fin": "2026-11-16",
+          "publication": "2026-11-18",
+          "titre": "Premier tour · Hypothèse E. Philippe et D. Lisnard",
+          "source": "https://www.commission-des-sondages.fr/notices/medias/fichiers/add/2406#page=14",
+          "notice": "https://www.commission-des-sondages.fr/notices/medias/fichiers/add/2406#page=14",
+          "stamp": "39812e58923720bda5eb",
+          "etat": "deuxieme",
+          "description": "Jean-Luc Mélenchon · 19,5 %"
+        },
+        {
+          "id": "ifop-2026-11-18-10384-p9",
+          "institut": "Ifop",
+          "enquete": "ifop-2026-11-13",
+          "debut": "2026-11-13",
+          "fin": "2026-11-16",
+          "publication": "2026-11-18",
+          "titre": "Premier tour · Hypothèse élargie avec T. Riner",
+          "source": "https://www.commission-des-sondages.fr/notices/medias/fichiers/add/2406#page=9",
+          "notice": "https://www.commission-des-sondages.fr/notices/medias/fichiers/add/2406#page=9",
+          "stamp": "572d056097f9eea1de7b",
+          "etat": "indetermine",
+          "description": "Deuxième place indéterminée"
+        },
+        {
+          "id": "ifop-2026-11-18-rapport-p10",
+          "institut": "Ifop",
+          "enquete": "ifop-2026-11-13",
+          "debut": "2026-11-13",
+          "fin": "2026-11-16",
+          "publication": "2026-11-18",
+          "titre": "Premier tour · Édouard Philippe et Bruno Retailleau",
+          "source": "https://www.ifopgroup.com/wp-content/uploads/2026/11/122919-petit-dejeuner-electoral-intentions-de-vote-et-determinants-du-vote.pdf#page=10",
+          "notice": "https://www.commission-des-sondages.fr/notices/medias/fichiers/add/2406#page=2",
+          "stamp": "6b65ddc120631714202d",
+          "etat": "deuxieme",
+          "description": "Jean-Luc Mélenchon · 19 %"
+        }
+      ],
+      "paires": [],
+      "groupes": [
+        {
+          "statut": "isole",
+          "instituts": [
+            {
+              "institut": "Elabe",
+              "deuxieme": "melenchon",
+              "preuves": ["elabe-2026-12-10-p11"]
+            }
+          ]
+        },
+        {
+          "statut": "isole",
+          "instituts": [
+            {
+              "institut": "Elabe",
+              "deuxieme": "melenchon",
+              "preuves": ["elabe-2026-12-10-p13"]
+            }
+          ]
+        },
+        {
+          "statut": "isole",
+          "instituts": [
+            {
+              "institut": "Elabe",
+              "deuxieme": "lisnard",
+              "preuves": ["elabe-2026-12-10-p15"]
+            }
+          ]
+        },
+        {
+          "statut": "isole",
+          "instituts": [
+            {
+              "institut": "Elabe",
+              "deuxieme": "melenchon",
+              "preuves": ["elabe-2026-12-10-p17"]
+            }
+          ]
+        },
+        {
+          "statut": "isole",
+          "instituts": [
+            {
+              "institut": "Elabe",
+              "deuxieme": "melenchon",
+              "preuves": ["elabe-2026-12-10-p8"]
+            }
+          ]
+        },
+        {
+          "statut": "isole",
+          "instituts": [
+            {
+              "institut": "Ifop",
+              "deuxieme": null,
+              "preuves": ["ifop-2026-12-10-10423-p2"]
+            }
+          ]
+        },
+        {
+          "statut": "isole",
+          "instituts": [
+            {
+              "institut": "Ifop",
+              "deuxieme": "melenchon",
+              "preuves": ["ifop-2026-12-10-10423-p3"]
+            }
+          ]
+        },
+        {
+          "statut": "isole",
+          "instituts": [
+            {
+              "institut": "Ifop",
+              "deuxieme": "melenchon",
+              "preuves": ["ifop-2026-12-10-10423-p4-philippe"]
+            }
+          ]
+        },
+        {
+          "statut": "isole",
+          "instituts": [
+            {
+              "institut": "Ifop",
+              "deuxieme": "lisnard",
+              "preuves": ["ifop-2026-12-10-10423-p4-philippe-lisnard"]
+            }
+          ]
+        },
+        {
+          "statut": "isole",
+          "instituts": [
+            {
+              "institut": "Ifop",
+              "deuxieme": "lisnard",
+              "preuves": ["ifop-2026-12-10-10423-p5-lisnard"]
+            }
+          ]
+        },
+        {
+          "statut": "isole",
+          "instituts": [
+            {
+              "institut": "OpinionWay",
+              "deuxieme": "melenchon",
+              "preuves": ["opinionway-2026-12-10-10424-p13"]
+            }
+          ]
+        },
+        {
+          "statut": "isole",
+          "instituts": [
+            {
+              "institut": "OpinionWay",
+              "deuxieme": "melenchon",
+              "preuves": ["opinionway-2026-12-10-10424-p14"]
+            }
+          ]
+        },
+        {
+          "statut": "isole",
+          "instituts": [
+            {
+              "institut": "OpinionWay",
+              "deuxieme": null,
+              "preuves": ["opinionway-2026-12-10-10424-p15"]
+            }
+          ]
+        },
+        {
+          "statut": "isole",
+          "instituts": [
+            {
+              "institut": "Odoxa",
+              "deuxieme": "melenchon",
+              "preuves": ["odoxa-2026-12-02-lisnard"]
+            }
+          ]
+        },
+        {
+          "statut": "isole",
+          "instituts": [
+            {
+              "institut": "Odoxa",
+              "deuxieme": "melenchon",
+              "preuves": ["odoxa-2026-12-02-philippe"]
+            }
+          ]
+        },
+        {
+          "statut": "isole",
+          "instituts": [
+            {
+              "institut": "Odoxa",
+              "deuxieme": "melenchon",
+              "preuves": ["odoxa-2026-12-02-philippe-lisnard"]
+            }
+          ]
+        },
+        {
+          "statut": "isole",
+          "instituts": [
+            {
+              "institut": "Toluna Harris Interactive",
+              "deuxieme": "melenchon",
+              "preuves": ["harris-2026-12-06-10414-p41"]
+            }
+          ]
+        },
+        {
+          "statut": "isole",
+          "instituts": [
+            {
+              "institut": "Toluna Harris Interactive",
+              "deuxieme": "melenchon",
+              "preuves": ["harris-2026-12-06-10414-p44"]
+            }
+          ]
+        },
+        {
+          "statut": "isole",
+          "instituts": [
+            {
+              "institut": "Toluna Harris Interactive",
+              "deuxieme": null,
+              "preuves": ["harris-2026-12-06-10414-p46"]
+            }
+          ]
+        },
+        {
+          "statut": "isole",
+          "instituts": [
+            {
+              "institut": "Toluna Harris Interactive",
+              "deuxieme": "melenchon",
+              "preuves": ["harris-2026-12-06-10414-p49"]
+            }
+          ]
+        },
+        {
+          "statut": "isole",
+          "instituts": [
+            {
+              "institut": "Toluna Harris Interactive",
+              "deuxieme": "melenchon",
+              "preuves": ["harris-2026-12-06-10414-p51"]
+            }
+          ]
+        },
+        {
+          "statut": "isole",
+          "instituts": [
+            {
+              "institut": "Toluna Harris Interactive",
+              "deuxieme": "melenchon",
+              "preuves": ["harris-2026-12-06-10414-p54"]
+            }
+          ]
+        },
+        {
+          "statut": "isole",
+          "instituts": [
+            {
+              "institut": "Ipsos BVA",
+              "deuxieme": "melenchon",
+              "preuves": ["ipsos-enef-2026-12-06-p28"]
+            }
+          ]
+        },
+        {
+          "statut": "isole",
+          "instituts": [
+            {
+              "institut": "Ipsos BVA",
+              "deuxieme": "melenchon",
+              "preuves": ["ipsos-enef-2026-12-06-p32"]
+            }
+          ]
+        },
+        {
+          "statut": "isole",
+          "instituts": [
+            {
+              "institut": "Ipsos BVA",
+              "deuxieme": "melenchon",
+              "preuves": ["ipsos-enef-2026-12-06-p36"]
+            }
+          ]
+        },
+        {
+          "statut": "isole",
+          "instituts": [
+            {
+              "institut": "Ipsos BVA",
+              "deuxieme": "melenchon",
+              "preuves": ["ipsos-enef-2026-12-06-p40"]
+            }
+          ]
+        },
+        {
+          "statut": "isole",
+          "instituts": [
+            {
+              "institut": "Ipsos BVA",
+              "deuxieme": "melenchon",
+              "preuves": ["ipsos-enef-2026-12-06-p44"]
+            }
+          ]
+        },
+        {
+          "statut": "isole",
+          "instituts": [
+            {
+              "institut": "Ifop",
+              "deuxieme": "melenchon",
+              "preuves": ["ifop-2026-12-01-10405-p10"]
+            }
+          ]
+        },
+        {
+          "statut": "isole",
+          "instituts": [
+            {
+              "institut": "Ifop",
+              "deuxieme": "melenchon",
+              "preuves": ["ifop-2026-12-01-10405-p12"]
+            }
+          ]
+        },
+        {
+          "statut": "isole",
+          "instituts": [
+            {
+              "institut": "Ifop",
+              "deuxieme": "melenchon",
+              "preuves": ["ifop-2026-12-01-10405-p13"]
+            }
+          ]
+        },
+        {
+          "statut": "isole",
+          "instituts": [
+            {
+              "institut": "Ifop",
+              "deuxieme": "melenchon",
+              "preuves": ["ifop-2026-12-01-10405-p14"]
+            }
+          ]
+        },
+        {
+          "statut": "isole",
+          "instituts": [
+            {
+              "institut": "Ifop",
+              "deuxieme": "melenchon",
+              "preuves": ["ifop-2026-12-01-10405-p15"]
+            }
+          ]
+        },
+        {
+          "statut": "isole",
+          "instituts": [
+            {
+              "institut": "Ifop",
+              "deuxieme": "lisnard",
+              "preuves": ["ifop-2026-12-01-10405-p16"]
+            }
+          ]
+        },
+        {
+          "statut": "isole",
+          "instituts": [
+            {
+              "institut": "Ifop",
+              "deuxieme": null,
+              "preuves": ["ifop-2026-12-01-10405-p9"]
+            }
+          ]
+        },
+        {
+          "statut": "isole",
+          "instituts": [
+            {
+              "institut": "OpinionWay",
+              "deuxieme": "melenchon",
+              "preuves": ["opinionway-2026-12-02-10406-p10"]
+            }
+          ]
+        },
+        {
+          "statut": "isole",
+          "instituts": [
+            {
+              "institut": "Cluster17",
+              "deuxieme": "melenchon",
+              "preuves": ["cluster17-2026-11-30-10404-p15"]
+            }
+          ]
+        },
+        {
+          "statut": "isole",
+          "instituts": [
+            {
+              "institut": "Cluster17",
+              "deuxieme": "melenchon",
+              "preuves": ["cluster17-2026-11-30-10404-p16"]
+            }
+          ]
+        },
+        {
+          "statut": "isole",
+          "instituts": [
+            {
+              "institut": "Cluster17",
+              "deuxieme": "melenchon",
+              "preuves": ["cluster17-2026-11-30-10404-p17"]
+            }
+          ]
+        },
+        {
+          "statut": "isole",
+          "instituts": [
+            {
+              "institut": "Cluster17",
+              "deuxieme": "melenchon",
+              "preuves": ["cluster17-2026-11-30-10404-p18"]
+            }
+          ]
+        },
+        {
+          "statut": "isole",
+          "instituts": [
+            {
+              "institut": "Cluster17",
+              "deuxieme": "melenchon",
+              "preuves": ["cluster17-2026-11-30-10404-p19"]
+            }
+          ]
+        },
+        {
+          "statut": "isole",
+          "instituts": [
+            {
+              "institut": "OpinionWay",
+              "deuxieme": "melenchon",
+              "preuves": ["opinionway-2026-11-26-10400-p12"]
+            }
+          ]
+        },
+        {
+          "statut": "isole",
+          "instituts": [
+            {
+              "institut": "Toluna Harris Interactive",
+              "deuxieme": "melenchon",
+              "preuves": ["harris-2026-11-23-attal"]
+            }
+          ]
+        },
+        {
+          "statut": "isole",
+          "instituts": [
+            {
+              "institut": "Toluna Harris Interactive",
+              "deuxieme": "melenchon",
+              "preuves": ["harris-2026-11-23-attal-philippe"]
+            }
+          ]
+        },
+        {
+          "statut": "isole",
+          "instituts": [
+            {
+              "institut": "Toluna Harris Interactive",
+              "deuxieme": "melenchon",
+              "preuves": ["harris-2026-11-23-philippe"]
+            }
+          ]
+        },
+        {
+          "statut": "isole",
+          "instituts": [
+            {
+              "institut": "YouGov",
+              "deuxieme": "melenchon",
+              "preuves": ["yougov-2026-11-19-10382-premier-1"]
+            }
+          ]
+        },
+        {
+          "statut": "isole",
+          "instituts": [
+            {
+              "institut": "YouGov",
+              "deuxieme": "melenchon",
+              "preuves": ["yougov-2026-11-19-10382-premier-2"]
+            }
+          ]
+        },
+        {
+          "statut": "isole",
+          "instituts": [
+            {
+              "institut": "YouGov",
+              "deuxieme": "melenchon",
+              "preuves": ["yougov-2026-11-19-10382-premier-3"]
+            }
+          ]
+        },
+        {
+          "statut": "isole",
+          "instituts": [
+            {
+              "institut": "YouGov",
+              "deuxieme": "melenchon",
+              "preuves": ["yougov-2026-11-19-10382-premier-4"]
+            }
+          ]
+        },
+        {
+          "statut": "isole",
+          "instituts": [
+            {
+              "institut": "YouGov",
+              "deuxieme": "melenchon",
+              "preuves": ["yougov-2026-11-19-10382-premier-5"]
+            }
+          ]
+        },
+        {
+          "statut": "isole",
+          "instituts": [
+            {
+              "institut": "Ifop",
+              "deuxieme": "melenchon",
+              "preuves": ["ifop-2026-11-18-10384-p10"]
+            }
+          ]
+        },
+        {
+          "statut": "isole",
+          "instituts": [
+            {
+              "institut": "Ifop",
+              "deuxieme": null,
+              "preuves": ["ifop-2026-11-18-10384-p12"]
+            }
+          ]
+        },
+        {
+          "statut": "isole",
+          "instituts": [
+            {
+              "institut": "Ifop",
+              "deuxieme": "melenchon",
+              "preuves": ["ifop-2026-11-18-10384-p13"]
+            }
+          ]
+        },
+        {
+          "statut": "isole",
+          "instituts": [
+            {
+              "institut": "Ifop",
+              "deuxieme": "melenchon",
+              "preuves": ["ifop-2026-11-18-10384-p14"]
+            }
+          ]
+        },
+        {
+          "statut": "isole",
+          "instituts": [
+            {
+              "institut": "Ifop",
+              "deuxieme": null,
+              "preuves": ["ifop-2026-11-18-10384-p9"]
+            }
+          ]
+        },
+        {
+          "statut": "isole",
+          "instituts": [
+            {
+              "institut": "Ifop",
+              "deuxieme": "melenchon",
+              "preuves": ["ifop-2026-11-18-rapport-p10"]
+            }
+          ]
+        }
+      ]
+    }
+  }
+]

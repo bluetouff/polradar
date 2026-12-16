@@ -139,7 +139,7 @@ func gapBounds(rows []*explorerRow, a radarArgs) explorerFields {
 	return explorerFields{"connus": known, "egalites": ties, "minimum": cite(low, minGap), "maximum": cite(high, maxGap)}
 }
 
-func (d *explorerData) affirmation(a radarArgs, doc *analysisDocument) (any, bool, error) {
+func (d *explorerData) assertionRows(a radarArgs) ([]*explorerRow, int) {
 	start := windowStart(d.AsOf, *a.Jours)
 	rows := []*explorerRow{}
 	uncertain := 0
@@ -161,6 +161,11 @@ func (d *explorerData) affirmation(a radarArgs, doc *analysisDocument) (any, boo
 	slices.SortFunc(rows, func(x, y *explorerRow) int {
 		return cmp.Or(strings.Compare(y.End, x.End), strings.Compare(y.Published, x.Published), strings.Compare(x.ID, y.ID))
 	})
+	return rows, uncertain
+}
+func (d *explorerData) affirmation(a radarArgs, doc *analysisDocument) (any, bool, error) {
+	start := windowStart(d.AsOf, *a.Jours)
+	rows, uncertain := d.assertionRows(a)
 	counts := map[string]int{}
 	names := map[string]string{a.Candidat: d.names[a.Candidat]}
 	link := site + "/radar/verifier/#candidat=" + url.QueryEscape(a.Candidat)

@@ -570,3 +570,46 @@
     gap: 0.15rem 0.6rem;
   }
 }
+.rv .rv-time,
+.rv .rv-time-links {
+  margin: 0.75rem 0;
+}
+.rv .rv-time summary {
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0.6rem 0;
+}
+.rv .rv-time form,
+.rv-two {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin: 0.75rem 0;
+  align-items: end;
+}
+.rv .rv-time label,
+.rv-period-result {
+  flex: 1 1 11rem;
+  min-width: 0;
+}
+.rv .rv-time input {
+  display: block;
+  width: 100%;
+  margin-top: 0.3rem;
+  min-height: 44px;
+}
+.rv .rv-time form button {
+  min-height: 44px;
+  padding: 0.6rem 1rem;
+}
+.rv .rv-two {
+  align-items: stretch;
+}
+.rv-period-result {
+  padding: 0.8rem;
+  border-inline-start: 3px solid var(--green);
+  background: var(--light);
+}
+.rv .rv-time-links > a {
+  font-weight: 600;
+}

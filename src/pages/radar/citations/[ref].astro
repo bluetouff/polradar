@@ -1,0 +1,210 @@
+---
+import Base from '../../../layouts/Base.astro';
+import RadarCitationReading from '../../../components/RadarCitationReading.astro';
+import { citations, indexCitations } from '../../../lib/radar/citations-data';
+import { ecartsLecture, expliquer } from '../../../lib/radar/citations.mjs';
+import { verdicts } from '../../../lib/radar/affirmations.mjs';
+import { formatDate } from '../../../lib/data';
+import '../../../styles/radar-citations.css';
+export const getStaticPaths = () =>
+  citations.map((c) => ({ params: { ref: c.ref }, props: { c } }));
+interface Props {
+  c: (typeof citations)[number];
+}
+const { c } = Astro.props;
+const { origine, actuel, jalons } = c;
+const short = (day: string) =>
+  new Date(day + 'T12:00Z').toLocaleDateString('fr-FR', {
+    day: 'numeric',
+    month: 'short',
+    timeZone: 'Europe/Paris',
+  });
+const { changement } = c;
+const changed = c.comparaison.verdictModifie;
+const cite =
+  'Au ' +
+  formatDate(origine.arret) +
+  ' · Premier tour sur ' +
+  c.selection.jours +
+  ' jours. ' +
+  c.question +
+  ' ' +
+  verdicts[origine.verdict as keyof typeof verdicts] +
+  '. ' +
+  origine.conclusion +
+  ' ' +
+  origine.limites.join(' ') +
+  ' Source Polradar · https://polradar.fr' +
+  c.url;
+const request = {
+  name: 'radar_watch',
+  arguments: {
+    mode: 'synthese',
+    ref: c.ref,
+    expectedRevision: indexCitations.sourceCommit,
+  },
+};
+---
+
+<Base
+  title={c.question}
+  section="/radar/"
+  description={
+    'Premier tour sur ' + c.selection.jours + ' jours. ' + origine.conclusion
+  }
+>
+  <article class="rc">
+    <nav class="rc-nav" aria-label="Autres lectures">
+      <a href="/radar/">← Le Radar</a>
+      <a href="/radar/citations/">Citations</a>
+      <a href={c.verification}>Vérifier</a>
+    </nav>
+    <h1>{c.question}</h1>
+    {origine.arret === actuel.arret && !c.rectification ? (
+      <p class="rc-lead">
+        <b>{verdicts[origine.verdict as keyof typeof verdicts]}</b> · Premier
+        tour sur {c.selection.jours} jours ·{' '}
+        <a href="#citation">Citer le relevé du {formatDate(origine.arret)}</a>
+      </p>
+    ) : (
+      <div class="rc-compare">
+        <div>
+          <span>Citation du {formatDate(origine.arret)}</span>
+          <strong>{verdicts[origine.verdict as keyof typeof verdicts]}</strong>
+          <p>{origine.conclusion}</p>
+        </div>
+        <div>
+          <span>
+            Au {formatDate(actuel.arret)} · {c.selection.jours} jours
+          </span>
+          <strong>
+            {changed ? 'Conclusion différente' : 'Dernière vérification'}
+          </strong>
+          {changed && (
+            <b>{verdicts[actuel.verdict as keyof typeof verdicts]}</b>
+          )}
+          {origine.conclusion !== actuel.conclusion && (
+            <p>{actuel.conclusion}</p>
+          )}
+          <p>{c.explication}</p>
+        </div>
+      </div>
+    )}
+    {changement?.temoin && (
+      <p class="rc-flip">
+        <strong>
+          Dans le recalcul du {formatDate(changement.date)}, une liste suffit à
+          contredire « toujours ».
+        </strong>{' '}
+        {changement.temoin.description}.{' '}
+        <a href={changement.temoin.source} rel="noreferrer">
+          {changement.temoin.institut} ·{' '}
+          {changement.temoin.titre.replace('Premier tour · ', '')} ↗
+        </a>
+      </p>
+    )}
+    {c.rectification && (
+      <p class="rc-warning">
+        Le recalcul au {formatDate(origine.arret)} diffère de la citation
+        conservée. Les données ou la méthode ont été révisées depuis cette
+        édition.
+      </p>
+    )}
+    <fieldset class="rc-time">
+      <legend>La réponse à chaque date</legend>
+      {jalons.map((lecture, i) => {
+        const previous = jalons[i - 1];
+        const delta = previous ? ecartsLecture(previous, lecture) : null;
+        return (
+          <>
+            <input
+              type="radio"
+              name="date"
+              id={'jour-' + i}
+              checked={i === jalons.length - 1}
+              aria-controls={'lecture-' + i}
+            />
+            <label for={'jour-' + i}>
+              <time datetime={lecture.arret}>{short(lecture.arret)}</time>
+            </label>
+            <section
+              class="rc-day"
+              id={'lecture-' + i}
+              aria-label={'Relecture au ' + formatDate(lecture.arret)}
+            >
+              <RadarCitationReading
+                lecture={lecture}
+                changement={
+                  delta
+                    ? 'Depuis le ' +
+                      short(previous.arret) +
+                      ' · ' +
+                      expliquer(delta)
+                    : undefined
+                }
+              />
+            </section>
+          </>
+        );
+      })}
+    </fieldset>
+    <p class="rc-note">
+      Les lectures passées sont reconstituées avec les données et corrections de
+      l’édition du {formatDate(actuel.arret)}. Seule la citation conservée
+      reproduit le calcul d’origine.
+    </p>
+    {actuel.limites.map((note) => (
+      <p class="rc-note">{note}</p>
+    ))}
+    <section id="citation">
+      <h2>Citer l’édition du {formatDate(origine.arret)}</h2>
+      <label for="citation-texte">Texte et lien permanent</label>
+      <textarea readonly id="citation-texte" rows="7">{cite}</textarea>
+      <button type="button" id="copier-citation" hidden>
+        Copier la citation
+      </button>
+      <span role="status" id="etat-copie"></span>
+      <details>
+        <summary>Retrouver les pièces conservées avec la citation</summary>
+        <RadarCitationReading lecture={origine} />
+        {origine.limites.map((note) => (
+          <p class="rc-note">{note}</p>
+        ))}
+      </details>
+      <details>
+        <summary>Données et utilisation par un agent</summary>
+        <p>
+          La référence <code>{c.ref}</code> identifie la citation. La révision
+          de la requête fixe l’édition utilisée pour la comparaison. Pour relire
+          la citation à la dernière date disponible, omettre{' '}
+          <code>expectedRevision</code>.
+        </p>
+        <pre>{JSON.stringify(request,null,2)}</pre>
+        <p>
+          Édition d’origine · <code>{c.edition}</code>
+        </p>
+        <p>
+          Empreinte SHA-256 de la citation · <code>{c.empreinte}</code>
+        </p>
+        <a href="/api/radar/citations.json">Citations et preuves en JSON</a> ·{' '}
+        <a href="/mcp/documentation/">Guide MCP</a>
+      </details>
+    </section>
+  </article>
+</Base>
+<script>
+  const area = document.querySelector<HTMLTextAreaElement>('#citation-texte')!;
+  const copy = document.querySelector<HTMLButtonElement>('#copier-citation')!;
+  const status = document.getElementById('etat-copie')!;
+  copy.hidden = false;
+  copy.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(area.value);
+      status.textContent = 'Citation copiée.';
+    } catch {
+      area.focus();
+      area.select();
+      status.textContent = 'Texte sélectionné. Utilisez la commande Copier.';
+    }
+  });
+</script>

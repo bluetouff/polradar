@@ -1,0 +1,207 @@
+---
+import type { Lecture, Piece } from '../lib/radar/citations-data';
+import { verdicts } from '../lib/radar/affirmations.mjs';
+import { formatDate } from '../lib/data';
+interface Props {
+  lecture: Lecture;
+  changement?: string;
+}
+const { lecture: l, changement } = Astro.props;
+const duel = l.methode === 'affirmation-v1';
+const series = l.methode === 'progression-v1';
+const byId = new Map<string, Piece>(l.observations.map((p) => [p.id, p]));
+const pairs = l.paires.map((p) => ({
+  ...p,
+  first: byId.get(p.avant)!,
+  last: byId.get(p.apres)!,
+}));
+const labels: Record<string, string> = duel
+  ? {
+      oui: 'Mélenchon devant',
+      non: 'Lisnard devant',
+      egalite: 'Égalité',
+      indetermine: 'Indéterminé',
+    }
+  : {
+      accord: 'Accord',
+      desaccord: 'Désaccord',
+      incertain: 'Incertain',
+      isole: 'Un seul institut',
+    };
+const groups = new Map<string, string[]>();
+if (duel) {
+  for (const p of l.observations) {
+    if (!groups.has(p.institut)) groups.set(p.institut, []);
+    groups.get(p.institut)!.push(p.etat);
+  }
+} else if (!series)
+  groups.set(
+    'Périmètres',
+    l.groupes.map((g) => g.statut),
+  );
+const order = Object.keys(labels);
+const lines = [...groups].sort((a, b) => b[1].length - a[1].length);
+const all = lines.flatMap(([, marks]) => marks);
+const counts = (marks: string[], k: string) =>
+  marks.filter((m) => m === k).length;
+const exceptions = l.observations.filter((p) => p.etat !== 'oui');
+const linkText = (url: string) => {
+  const page = new URL(url).hash.match(/^#page=(\d+)$/);
+  return page ? 'Page ' + page[1] + ' ↗' : 'Source ↗';
+};
+const plural: Record<string, string> = {
+  egalite: 'Égalités',
+  indetermine: 'Indéterminés',
+  accord: 'Accords',
+  desaccord: 'Désaccords',
+  incertain: 'Incertains',
+};
+const cases = duel
+  ? [
+      { label: 'Exceptions et cas indéterminés', items: exceptions },
+      {
+        label: 'Listes avec Mélenchon devant',
+        items: l.observations.filter((p) => p.etat === 'oui'),
+      },
+    ]
+  : [
+      {
+        label:
+          series && !pairs.length
+            ? 'Mesures sans paire comparable'
+            : 'Listes retenues et sources',
+        items: l.observations,
+      },
+    ];
+---
+
+<div class="rc-reading">
+  <div class="rc-plate">
+    <div>
+      <span class="rc-kicker">
+        {verdicts[l.verdict as keyof typeof verdicts]} · {formatDate(l.arret)}
+      </span>
+      <p class="rc-conclusion">{l.conclusion}</p>
+      {changement && <p class="rc-delta">{changement}</p>}
+      <p class="rc-caption">
+        Fin du terrain du {formatDate(l.debut)} au {formatDate(l.arret)} inclus.
+        Seules les enquêtes publiées au plus tard à la date d’arrêt sont
+        retenues.
+      </p>
+    </div>
+    {all.length > 0 && (
+      <div>
+        {lines.map(([name, marks]) => (
+          <div class="rc-line">
+            <span>{name}</span>
+            <span
+              class="rc-marks"
+              role="img"
+              aria-label={order
+                .filter((k) => counts(marks, k))
+                .map((k) => labels[k] + ' ' + counts(marks, k))
+                .join(', ')}
+            >
+              {order.flatMap((k) =>
+                marks.filter((m) => m === k).map(() => <i data-etat={k}></i>),
+              )}
+            </span>
+            <b>{marks.length}</b>
+          </div>
+        ))}
+        <div class="rc-key">
+          {order
+            .filter((k) => counts(all, k))
+            .map((k) => (
+              <span>
+                <i data-etat={k}></i>
+                <b>{counts(all, k)}</b>{' '}
+                {counts(all, k) > 1 ? (plural[k] ?? labels[k]) : labels[k]}
+              </span>
+            ))}
+        </div>
+        <p class="rc-caption">
+          {duel
+            ? 'Un signe par liste testée. Plusieurs listes peuvent appartenir à la même enquête.'
+            : 'Un signe par périmètre documenté. Une comparaison exige au moins deux instituts.'}
+        </p>
+      </div>
+    )}
+    {series && (
+      <div class="rc-waves">
+        {pairs.map((p) => (
+          <div>
+            <b>{p.last.institut}</b>
+            <a
+              href={p.first.source}
+              rel="noreferrer"
+              aria-label={
+                p.first.titre +
+                ' · ' +
+                formatDate(p.first.fin) +
+                ' · ' +
+                p.first.description
+              }
+            >
+              {p.first.description.split(' · ').at(-1)}
+            </a>
+            <span>→</span>
+            <a
+              href={p.last.source}
+              rel="noreferrer"
+              aria-label={
+                p.last.titre +
+                ' · ' +
+                formatDate(p.last.fin) +
+                ' · ' +
+                p.last.description
+              }
+            >
+              {p.last.description.split(' · ').at(-1)}
+            </a>
+            <strong>
+              {p.ecart.toLocaleString('fr-FR', { signDisplay: 'exceptZero' })}{' '}
+              pt
+            </strong>
+          </div>
+        ))}
+        <p class="rc-caption">
+          {pairs.length
+            ? 'Chaque ligne compare deux vagues. Ouvrir un score pour consulter sa source.'
+            : 'Les deux vagues doivent avoir des terrains distincts et comparables dans la période.'}
+        </p>
+      </div>
+    )}
+  </div>
+  {cases
+    .filter((g) => g.items.length)
+    .map((g) => (
+      <details>
+        <summary>
+          {g.label} ({g.items.length})
+        </summary>
+        {g.items.map((p) => (
+          <div class="rc-source">
+            <div>
+              <strong>
+                {p.institut} · {formatDate(p.publication)}
+              </strong>
+              <br />
+              {p.titre}
+            </div>
+            <span>{p.description}</span>
+            <span>
+              <a href={p.source} rel="noreferrer">
+                {linkText(p.source)}
+              </a>
+              {p.notice !== p.source && (
+                <a href={p.notice} rel="noreferrer">
+                  Notice ↗
+                </a>
+              )}
+            </span>
+          </div>
+        ))}
+      </details>
+    ))}
+</div>

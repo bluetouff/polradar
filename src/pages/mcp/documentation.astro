@@ -475,6 +475,19 @@ const steps = [
           conserve l’historique localement. Le serveur ne crée aucun abonnement.
         </li>
         <li>
+          Pour retrouver une <a href="/radar/citations/">citation du Radar</a>,
+          appelez
+          <code>radar_watch</code> avec{' '}
+          <code>{JSON.stringify({ mode: 'synthese', vue: 'citations' })}</code>.
+          Reprenez la <code>ref</code> d’un résultat avec
+          <code>mode=synthese</code> et sa révision dans{' '}
+          <code>expectedRevision</code>. La réponse distingue la citation
+          conservée, le dernier calcul et les jalons reconstitués. Citez la date
+          et la source de chaque lecture. Une liste qui sort de la période ne
+          traduit pas un changement d’opinion. Pour un contrôle ultérieur,
+          reprenez la référence seule avec le même mode en omettant la révision.
+        </li>
+        <li>
           Pour <a href="/radar/verifier/">vérifier une affirmation</a> au
           premier tour (MCP 1.13), envoyez par exemple à{' '}
           <code>radar_watch</code>{' '}
