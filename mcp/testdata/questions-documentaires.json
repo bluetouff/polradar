@@ -5945,6 +5945,65 @@
       "identifiants": ["inflation"],
       "vide": false,
       "erreur": false
+    },
+    {
+      "famille": "veille-datee",
+      "question": "Quelle liste contredit une avance systématique de Mélenchon sur Lisnard au 1er décembre 2026 ?",
+      "outil": "polradar_verify",
+      "arguments": {
+        "ref": "cite-duel-20261215",
+        "date": "2026-12-01"
+      },
+      "attendus": {
+        "/resultats/0/nature": "reconstitution",
+        "/resultats/0/etat": "contredite",
+        "/resultats/0/pieces/0/url": "https://www.ifopgroup.com/wp-content/uploads/2026/12/122961-resultats-ensemble.pdf#page=16"
+      },
+      "sources": [
+        "https://www.ifopgroup.com/wp-content/uploads/2026/12/122961-resultats-ensemble.pdf#page=16"
+      ],
+      "identifiants": ["cite-duel-20261215"],
+      "vide": false,
+      "erreur": false
+    },
+    {
+      "famille": "veille-datee",
+      "question": "Dans le dossier sur la retraite de Fabien Roussel, quel scrutin est relevé le 20 mars 2023 ?",
+      "outil": "polradar_changes",
+      "arguments": {
+        "ref": "roussel-retraites",
+        "depuis": "2023-03-19",
+        "date": "2023-03-20"
+      },
+      "attendus": {
+        "/resultats/0/nature": "document",
+        "/resultats/0/causes/0": "vote",
+        "/resultats/0/pieces/0/url": "https://www.assemblee-nationale.fr/dyn/16/scrutins/1240"
+      },
+      "sources": ["https://www.assemblee-nationale.fr/dyn/16/scrutins/1240"],
+      "identifiants": ["roussel-retraites"],
+      "vide": false,
+      "erreur": false
+    },
+    {
+      "famille": "veille-datee",
+      "question": "Quelle lecture du duel Mélenchon et Lisnard revoir en priorité du 1er au 15 décembre 2026 ?",
+      "outil": "polradar_briefing",
+      "arguments": {
+        "ref": "cite-duel-20261215",
+        "depuis": "2026-11-30",
+        "date": "2026-12-15",
+        "niveau": "verifier"
+      },
+      "attendus": {
+        "/resultats/0/date": "2026-12-01",
+        "/resultats/0/niveau": "verifier",
+        "/resultats/0/url": "https://polradar.fr/radar/citations/cite-duel-20261215/"
+      },
+      "sources": ["https://polradar.fr/radar/citations/cite-duel-20261215/"],
+      "identifiants": ["cite-duel-20261215"],
+      "vide": false,
+      "erreur": false
     }
   ]
 }

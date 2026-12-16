@@ -79,7 +79,7 @@ for (const key of previousLabels)
   if (!currentLabels.has(key)) throw Error('Libellé de source perdu : ' + key);
 console.log(previousLabels.size + ' libellés de sources conservés.');
 
-// Keep the bytes of every previously published citation, including all sources.
+// Keep the bytes of every published citation and weekly edition.
 // A correction goes in a later edition, alongside the retained original.
 const changedCitations = execFileSync(
   'git',
@@ -91,11 +91,18 @@ const changedCitations = execFileSync(
     base,
     '--',
     'src/data/radar-citations-*.json',
+    'src/data/semaines-presse/*.json',
   ],
   { encoding: 'utf8' },
 ).trim();
 if (changedCitations)
-  throw Error('Citation du Radar réécrite ou supprimée : ' + changedCitations);
+  throw Error(
+    (changedCitations.includes('src/data/semaines-presse/')
+      ? 'Revue de presse'
+      : 'Citation du Radar') +
+      ' réécrite ou supprimée : ' +
+      changedCitations,
+  );
 
 // Published images and their provenance remain immutable after a redesign.
 const archivePaths = execFileSync(

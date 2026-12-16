@@ -12,7 +12,7 @@ import (
 // Advertise the bounds the tools already enforce, so clients can build valid arguments.
 func toolInput[I any](name string) *jsonschema.Schema {
 	switch name {
-	case radarFind, radarSensitivity, radarQualification, radarWatch, radarReplay, radarCompare, answerTool, scenarioTool, "polradar_search", "polradar_measure", "polradar_donnees",
+	case radarFind, radarSensitivity, radarQualification, radarWatch, radarReplay, radarCompare, answerTool, scenarioTool, changesTool, briefingTool, verifyTool, "polradar_search", "polradar_measure", "polradar_donnees",
 		"polradar_question", "polradar_comparer", "polradar_votes", "polradar_changements", "polradar_territoires":
 	default:
 		return nil
@@ -35,6 +35,28 @@ func toolInput[I any](name string) *jsonschema.Schema {
 		}
 	}
 	switch name {
+	case changesTool, briefingTool, verifyTool:
+		setEnum("format", "", "court", "dossier")
+		props["ref"].Pattern = watchID.String()
+		props["ref"].MaxLength = jsonschema.Ptr(watchIDLimit)
+		props["date"].Format = "date"
+		if name == verifyTool {
+			schema.OneOf = []*jsonschema.Schema{{Required: []string{"ref"}}, {Required: []string{"question"}}}
+			props["question"].MinLength = jsonschema.Ptr(1)
+			props["question"].MaxLength = jsonschema.Ptr(watchQuestionLimit)
+		} else {
+			setEnum("niveau", watchLevels...)
+			setEnum("domaine", "radar", "programme")
+			props["candidat"].Pattern = watchID.String()
+			props["candidat"].MaxLength = jsonschema.Ptr(watchIDLimit)
+			props["depuis"].Format = "date"
+			props["depuisEdition"].Pattern = commitID.String()
+			schema.Not = &jsonschema.Schema{Required: []string{"depuis", "depuisEdition"}}
+			schema.If = &jsonschema.Schema{Required: []string{"offset"}, Properties: map[string]*jsonschema.Schema{"offset": {Minimum: jsonschema.Ptr(1.0)}}}
+			schema.Then = &jsonschema.Schema{Required: []string{"expectedRevision"}, Properties: map[string]*jsonschema.Schema{"expectedRevision": {Pattern: commitID.String()}}}
+			props["limit"].Minimum = jsonschema.Ptr(1.0)
+			props["limit"].Maximum = jsonschema.Ptr(float64(watchLimit))
+		}
 	case radarFind, radarSensitivity, radarQualification, radarWatch, radarReplay, radarCompare:
 		radarSchema(name, schema)
 	case answerTool:
@@ -268,6 +290,24 @@ func sharedAnswerTypes(s *jsonschema.Schema) map[string]*jsonschema.Schema {
 	return defs
 }
 
+// economicScenario constructs simulation rows, never the full-text search,
+// translation, or history branches of polradar_answer. Advertise the actual
+// subset, keeping the same mandatory fields, sources and fact constraints.
+func scenarioOutput(s *jsonschema.Schema) {
+	props := s.Properties
+	props["intention"].Enum = []any{"simulation"}
+	props["resultats"].MaxItems = jsonschema.Ptr(retirementScenarioResultLimit)
+	for _, k := range []string{"historiqueDate", "historiqueVersions", "presentation", "absence", "clarifications", "indicateurs", "pistes", "volets", "contraintes"} {
+		delete(props, k)
+	}
+	for _, k := range []string{"suivant", "curseurSuivant", "candidaturesSansResultatAttribue", "comparaison"} {
+		delete(props["couverture"].Properties, k)
+	}
+	for _, k := range []string{"passageIndexe", "passagesComplementaires", "passagesTronques", "contenuDisponible", "biographie", "relation", "comparaison"} {
+		delete(props["resultats"].Items.Properties, k)
+	}
+}
+
 func toolOutput(name string) map[string]any {
 	paged := map[string]string{"total": "integer", "offset": "integer", "resultats": "array", "suivant": "integer|null", "aucunResultat": "boolean", "finDeListe": "boolean"}
 	var data any
@@ -275,6 +315,14 @@ func toolOutput(name string) map[string]any {
 	absent := func(key string) map[string]any { return fields(map[string]string{key: "null"}) }
 	alternatives := func(items ...map[string]any) map[string]any { return map[string]any{"type": "object", "oneOf": items} }
 	switch name {
+	case changesTool, briefingTool, verifyTool:
+		schema, err := jsonschema.For[watchResult](nil)
+		if err != nil {
+			panic(err)
+		}
+		schema.Properties["etat"].Enum = []any{"ok", "sans-resultat", "a-preciser", "lecture-indisponible"}
+		schema.Properties["resultats"].MaxItems = jsonschema.Ptr(watchLimit)
+		data = schema
 	case answerTool, scenarioTool:
 		schema, err := jsonschema.For[documentaryAnswer](nil)
 		if err != nil {
@@ -321,8 +369,9 @@ func toolOutput(name string) map[string]any {
 		comparison["etat"].Enum = []any{"position", "complement-seul", "non-documente"}
 		comparison["supplementaires"].MaxItems = jsonschema.Ptr(answerComparisonSupplementLimit)
 		if name == scenarioTool {
-			props["resultats"].MaxItems = jsonschema.Ptr(retirementScenarioResultLimit)
+			scenarioOutput(schema)
 		} else {
+			defs = sharedAnswerTypes(schema)
 			schema.If = &jsonschema.Schema{Properties: map[string]*jsonschema.Schema{"intention": {Enum: []any{"dossier"}}}}
 			schema.Else = &jsonschema.Schema{
 				If:   &jsonschema.Schema{Properties: map[string]*jsonschema.Schema{"intention": {Enum: []any{"comparaison", "historique"}}}},
@@ -330,7 +379,6 @@ func toolOutput(name string) map[string]any {
 				Else: &jsonschema.Schema{Properties: map[string]*jsonschema.Schema{"resultats": {MaxItems: jsonschema.Ptr(answerLimit)}}},
 			}
 		}
-		defs = sharedAnswerTypes(schema)
 		data = schema
 	case radarFind, radarSensitivity, radarQualification, radarWatch, radarReplay, radarCompare:
 		data = fields(map[string]string{"arret": "string", "methode": "string", "total": "integer", "offset": "integer", "suivant": "integer|null", "personnes": "object", "resume": "object", "proches": "boolean", "url": "string", "limites": "string", "resultats": "array"})

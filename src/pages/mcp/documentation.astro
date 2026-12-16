@@ -66,6 +66,71 @@ const steps = [
         ))}
       </ol>
     </section>
+    <section class="dev-note" aria-labelledby="veille">
+      <h2 id="veille">Suivre une question avec le MCP 1.17</h2>
+      <p>
+        Consultez <code>tools/list</code> pour connaître les outils actifs. Le{' '}
+        <a href="/radar/changements/">journal des changements</a> et son{' '}
+        <a href="/api/changements.json">export JSON</a> donnent les références
+        publiques et leurs dates.
+      </p>
+      <ol>
+        <li>
+          <code>polradar_changes</code> parcourt les événements du plus récent
+          au plus ancien. Essayez{' '}
+          <code>
+            {JSON.stringify({
+              domaine: 'radar',
+              depuis: '2026-11-30',
+              date: '2026-12-01',
+            })}
+          </code>
+          . La première date est exclue, la seconde incluse. Le paramètre{' '}
+          <code>depuisEdition</code> remplace <code>depuis</code> par la date
+          d’un relevé figé du Radar, indiquée par son champ <code>edition</code>
+          . Les variations au cours de cette journée sont exclues.
+        </li>
+        <li>
+          <code>polradar_verify</code> vérifie une référence ou le libellé d’une
+          question suivie. Essayez{' '}
+          <code>
+            {JSON.stringify({
+              ref: 'cite-duel-20261215',
+              date: '2026-12-01',
+              format: 'dossier',
+            })}
+          </code>
+          . Omettez la date pour la réponse actuelle. Une date sans lecture
+          disponible reste sans réponse. Distinguez le calcul reconstitué du
+          relevé conservé et de la date d’un document.
+        </li>
+        <li>
+          <code>polradar_briefing</code> regroupe les événements par question,
+          par priorité puis par date. Par exemple{' '}
+          <code>{JSON.stringify({ niveau: 'verifier', limit: 3 })}</code>. Les
+          mêmes filtres de période, question, domaine, candidature et niveau
+          s’appliquent au journal. La présence d’un candidat dans une
+          comparaison ne lui attribue pas une déclaration.
+        </li>
+      </ol>
+      <p>
+        Lisez <code>donnees.etat</code> avant de citer. Pour{' '}
+        <code>a-preciser</code>, proposez les choix de <code>suggestions</code>.
+        Pour <code>lecture-indisponible</code> ou <code>sans-resultat</code>,
+        signalez la limite sans remplacer la date. Dans chaque résultat,
+        conservez la méthode, les réserves, les dénominateurs et le lien vers
+        les pièces. Le format court affiche au plus deux pièces. Demandez{' '}
+        <code>format: "dossier"</code> pour voir les autres.
+      </p>
+      <p>
+        Pour la suite de la liste, envoyez <code>suivant</code> dans{' '}
+        <code>offset</code> avec la même sélection et{' '}
+        <code>revisionDuSite</code> dans <code>expectedRevision</code>. Si
+        l’édition change, reprenez depuis la première page et annoncez la
+        nouvelle révision. <code>polradar_changements</code> conserve son rôle
+        distinct de suivi des versions de fiches.
+      </p>
+    </section>
     <section class="dev-note" aria-labelledby="reponse">
       <h2 id="reponse">Poser une question documentaire</h2>
       <p>

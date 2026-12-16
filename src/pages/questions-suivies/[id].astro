@@ -1,7 +1,9 @@
 ---
 import Base from '../../layouts/Base.astro';
 import QuestionWatch from '../../components/QuestionWatch.astro';
+import VerifierPhrase from '../../components/VerifierPhrase.astro';
 import { dossiers, steps } from '../../lib/questions-suivies/dossiers';
+import { rapprochements } from '../../lib/questions-suivies/evolutions';
 import { formatDate } from '../../lib/data';
 import '../../styles/questions-suivies.css';
 export const getStaticPaths = () =>
@@ -10,6 +12,7 @@ interface Props {
   d: (typeof dossiers)[number];
 }
 const { d } = Astro.props;
+const paire = rapprochements.get(d.id);
 const scopes = {
   archive: 'Archive',
   parti: 'Parti ou groupe',
@@ -49,8 +52,9 @@ const changes = {
       {d.missing && <p>{d.missing}</p>}
       <QuestionWatch id={d.id} />
     </header>
-    {d.interventions.map((r) => (
-      <aside class="qs-speech">
+    <VerifierPhrase reference={d.id} />
+    {d.interventions.map((r, i) => (
+      <aside class="qs-speech" id={i === 0 ? 'parole' : undefined}>
         <strong>{r.author}</strong>
         {r.date && (
           <>
@@ -72,19 +76,51 @@ const changes = {
       </aside>
     ))}
     <section id="textes">
-      <h2>Les textes dans l’ordre</h2>
-      {d.qualification && (
-        <p class="qs-note">
-          <strong>
-            {d.qualification.label} · {d.qualification.facet}
-          </strong>
-          <br />
-          {d.qualification.note}
-        </p>
+      <h2>{paire?.objet ?? 'Les textes dans l’ordre'}</h2>
+      {paire && (
+        <div class="qs-compare">
+          <div class="qs-pair">
+            {paire.lectures.map((s, i) => (
+              <div>
+                <h3>
+                  <span>{i === 0 ? 'Avant' : 'Après'}</span>
+                  {s.dateLabel}
+                </h3>
+                <p class="qs-origin">
+                  {s.edition} · {scopes[s.scope]}
+                </p>
+                <p class="qs-passage">
+                  {s.extrait[0]}
+                  <mark>{s.extrait[1]}</mark>
+                  {s.extrait[2]}
+                </p>
+                <a href={'#texte-' + s.id}>
+                  {i === 0 ? 'Premier passage' : 'Second passage'}
+                </a>
+              </div>
+            ))}
+          </div>
+          <p>
+            {d.qualification && <strong>{d.qualification.label} · </strong>}
+            {paire.note}
+          </p>
+          <details>
+            <summary>
+              {paire.politique ?? 'Interprétation politique ouverte'}
+            </summary>
+            <p>
+              Les passages surlignés viennent des synthèses de Polradar. Les
+              extraits originaux figurent ci-dessous. La comparaison porte sur
+              les deux textes indiqués. Une qualification politique exige deux
+              relectures indépendantes et concordantes des mêmes pièces.
+            </p>
+          </details>
+          <h3>Textes et sources</h3>
+        </div>
       )}
       <ol class="qs-time">
         {d.states.map((s) => (
-          <li>
+          <li id={'texte-' + s.id} tabindex="-1">
             <div>
               <strong>{s.dateLabel}</strong>
               <small>{scopes[s.scope]}</small>
@@ -141,7 +177,7 @@ const changes = {
         ))}
       </section>
     )}
-    <section>
+    <section id="historique">
       <h2>Historique de la fiche</h2>
       <p>
         Les dates indiquent quand Polradar a relevé les informations. Une

@@ -143,7 +143,7 @@ def read_marker():
     return marker
 
 
-def wait_for_marker(revision, *, attempts=15, pause=30):
+def wait_for_marker(revision, *, attempts=21, pause=30):
     end = now() + timedelta(seconds=attempts * 7 + (attempts - 1) * pause)
     for attempt in range(1, attempts + 1):
         values = {'revisionAttendue': revision, 'essai': attempt,
@@ -247,6 +247,12 @@ def service_probes(version):
         tools["radar_watch"] = {"mode": "analyses", "vue": "lecture", "limit": 1}
     if revision >= (1, 13, 0):
         tools["radar_watch"] = {"mode": "comprendre", "vue": "comparaisons", "format": "dossier", "limit": 1}
+    if revision >= (1, 17, 0):
+        tools.update({
+            "polradar_changes": {"limit": 1},
+            "polradar_verify": {"ref": "philippe-retraites"},
+            "polradar_briefing": {"limit": 1},
+        })
     return tools
 
 
@@ -347,7 +353,12 @@ def extended_probe(corpus, expected, *, citations=False, summaries=False):
     results = {}
     for name, args in expected.items():
         try:
-            data = verify_call(name, args, corpus)
+            watch = name in ("polradar_changes", "polradar_verify", "polradar_briefing")
+            data = verify_call(name, {**args, "expectedRevision": corpus["revisionDuSite"]} if watch else args, corpus)
+            if watch and (data["etat"] != "ok" or not data["resultats"]
+                          or not data["resultats"][0]["pieces"]
+                          or (name == "polradar_verify" and data["resultats"][0]["ref"] != args["ref"])):
+                raise ValueError("Réponse de veille sans pièces ou référence incohérente")
             if name == "radar_watch" and args.get("mode") == "comprendre":
                 if (data["methode"] != "lecture-premier-tour-v1" or not data["resultats"]
                         or not data["resume"]["preuves"]):

@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import { citations } from '../../lib/radar/citations-data';
 import {
   pressKit,
+  actualisation,
   week,
   weekStart,
   weekEnd,
@@ -11,7 +12,29 @@ import { formatDate } from '../../lib/data';
 import '../../styles/questions-suivies.css';
 const articles = citations.flatMap((c) => {
   const kit = pressKit(c);
-  return kit ? [{ c, ...kit }] : [];
+  if (!kit) return [];
+  const current = actualisation(c);
+  const versions = [
+    {
+      mode: 'figee',
+      name: 'Édition figée',
+      path: kit.livePath,
+      graphic: kit.graphic,
+      code: kit.code,
+    },
+    ...(current?.code
+      ? [
+          {
+            mode: 'actualisee',
+            name: 'Édition actualisée',
+            path: current.path,
+            graphic: current.graphic,
+            code: current.code,
+          },
+        ]
+      : []),
+  ];
+  return [{ c, ...kit, versions }];
 });
 const changed = week.filter((c) => c.bascule).length;
 ---
@@ -24,23 +47,24 @@ const changed = week.filter((c) => c.bascule).length;
   <article class="qs">
     <nav class="qs-row" aria-label="Presse">
       <a href="/presse/">← Espace presse</a>
+      <a href="/presse/semaine/">La semaine de campagne</a>
       <a href="/studio/">Studio graphique</a>
       <a href="/radar/citations/">Toutes les citations</a>
     </nav>
     <h1>Le Radar pour la radio et le web</h1>
     <p>
-      Ces textes et graphiques conservent les chiffres de leur édition. Avant de
-      les reprendre, vérifiez si la réponse a changé.
+      Pour une archive, gardez les chiffres et les sources de la date choisie.
+      Pour un suivi, intégrez la figure qui évolue avec le Radar.
     </p>
     {week.length > 0 && (
       <details class="qs-note" id="semaine">
         <summary>
           Sur sept jours ·{' '}
           {changed === 0
-            ? 'aucune conclusion n’a changé'
+            ? 'aucun verdict n’a changé'
             : changed === 1
-              ? 'une conclusion a changé'
-              : changed + ' conclusions ont changé'}
+              ? 'un verdict a changé'
+              : changed + ' verdicts ont changé'}
         </summary>
         <p>
           Recalcul quotidien du {formatDate(weekStart)} au {formatDate(weekEnd)}{' '}
@@ -68,13 +92,30 @@ const changed = week.filter((c) => c.bascule).length;
       </details>
     )}
     {!articles.length && <p>Aucune citation disponible pour la reprise.</p>}
-    {articles.map(({ c, graphic, code, livePath, radio }) => (
+    {articles.map(({ c, graphic, livePath, radio, versions }) => (
       <section id={c.ref}>
         <h2>{c.question}</h2>
         <p>
           <strong>Relecture du {formatDate(c.actuel.arret)} · </strong>
-          {c.explication} <a href={c.url}>Vérifier cette phrase</a>
+          {c.explication}{' '}
+          <a href={c.url + '#verification'}>Vérifier cette phrase</a>
         </p>
+        {versions.length > 1 && (
+          <fieldset class="kit-choice" hidden>
+            <legend>Version du graphique</legend>
+            {versions.map(({ mode, name }) => (
+              <label>
+                <input
+                  type="radio"
+                  name={'version-' + c.ref}
+                  value={mode}
+                  checked={mode === 'figee'}
+                />
+                {name}
+              </label>
+            ))}
+          </fieldset>
+        )}
         <div class="qs-media">
           <div>
             <figure>
@@ -87,47 +128,96 @@ const changed = week.filter((c) => c.bascule).length;
                 decoding="async"
               />
               <figcaption>
-                <a href={livePath} download={c.ref + '.svg'}>
-                  Télécharger le SVG daté
+                {versions.map(({ mode, name, path, graphic: g }) => (
+                  <span
+                    class="kit-version"
+                    data-version={mode}
+                    data-path={path}
+                    data-alt={g.alt}
+                  >
+                    {name} · {g.dateLabel}.{' '}
+                    <a
+                      href={path}
+                      download={
+                        mode === 'figee'
+                          ? c.ref + '.svg'
+                          : c.ref + '-actualise.svg'
+                      }
+                    >
+                      {mode === 'figee'
+                        ? 'Télécharger le SVG daté'
+                        : 'Télécharger le relevé actuel'}
+                    </a>
+                  </span>
+                ))}
+                <a href={c.url + '#verification'}>
+                  Cette phrase tient-elle encore ?
                 </a>{' '}
                 · <a href="/licences/">Crédits</a>
               </figcaption>
             </figure>
           </div>
           <div>
-            <h3>À l’antenne</h3>
-            <p data-radio>{radio}</p>
-            <button type="button" class="button small" data-copy="radio" hidden>
-              Copier la phrase
-            </button>
-            <details>
-              <summary>Intégrer la figure datée</summary>
-              <label>
-                HTML autonome avec sources et lien de vérification
-                <textarea readonly rows="4">{code}</textarea>
-              </label>
-              <button
-                type="button"
-                class="button small"
-                data-copy="html"
-                hidden
-              >
-                Copier le code HTML
-              </button>
-            </details>
-            <span role="status"></span>
-            <details>
-              <summary>Rapports des instituts</summary>
-              <ul>
-                {graphic.sources.map((s) => (
-                  <li>
-                    <a href={s.url} rel="noreferrer">
-                      {s.label} ↗
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </details>
+            {versions.map(({ mode, graphic: g, code, path }) => (
+              <div data-version={mode}>
+                {mode === 'figee' ? (
+                  <>
+                    <h3>À l’antenne · {g.dateLabel}</h3>
+                    <p data-radio>{radio}</p>
+                    <button
+                      type="button"
+                      class="button small"
+                      data-copy="radio"
+                      hidden
+                    >
+                      Copier la phrase
+                    </button>
+                  </>
+                ) : (
+                  <>
+                    <h3>Dernière lecture · {g.dateLabel}</h3>
+                    <p>{g.alt}</p>
+                    <a href={path}>Voir la figure actualisée</a>
+                  </>
+                )}
+                <details>
+                  <summary>
+                    {mode === 'figee'
+                      ? 'Intégrer la figure datée'
+                      : 'Intégrer la figure actualisée'}
+                  </summary>
+                  <label>
+                    {mode === 'figee'
+                      ? 'HTML autonome avec sources et lien de vérification'
+                      : 'HTML avec image hébergée par Polradar. Les chiffres et la date évoluent avec le Radar.'}
+                    <textarea readonly rows="4">{code}</textarea>
+                  </label>
+                  <button
+                    type="button"
+                    class="button small"
+                    data-copy={mode === 'figee' ? 'html' : 'actualise'}
+                    hidden
+                  >
+                    Copier le code HTML
+                  </button>
+                </details>
+                <span role="status"></span>
+                {g.sources.length > 0 && (
+                  <details>
+                    <summary>Rapports des instituts</summary>
+                    <ul>
+                      {g.sources.map((s) => (
+                        <li>
+                          <a href={s.url} rel="noreferrer">
+                            {s.label} ↗
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </details>
+                )}
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -135,12 +225,32 @@ const changed = week.filter((c) => c.bascule).length;
   </article>
 </Base>
 <script>
+  for (const choice of document.querySelectorAll<HTMLFieldSetElement>(
+    '.kit-choice',
+  )) {
+    const row = choice.closest('section')!;
+    const image = row.querySelector('img')!;
+    const select = () => {
+      const mode =
+        choice.querySelector<HTMLInputElement>(':checked')?.value ?? 'figee';
+      for (const part of row.querySelectorAll<HTMLElement>('[data-version]')) {
+        part.hidden = part.dataset.version !== mode;
+        if (!part.hidden && part.dataset.path) {
+          image.alt = part.dataset.alt!;
+          image.src = part.dataset.path;
+        }
+      }
+    };
+    select();
+    choice.addEventListener('change', select);
+    choice.hidden = false;
+  }
   for (const button of document.querySelectorAll<HTMLButtonElement>(
     '[data-copy]',
   )) {
     button.hidden = false;
     button.addEventListener('click', async () => {
-      const section = button.closest('section')!;
+      const section = button.closest('[data-version]')!;
       const radio = section.querySelector<HTMLElement>('[data-radio]')!;
       const area = section.querySelector('textarea')!;
       const text =
@@ -164,3 +274,64 @@ const changed = week.filter((c) => c.bascule).length;
     });
   }
 </script>
+
+<style>
+  .kit-choice:not([hidden]) {
+    display: flex;
+    flex-wrap: wrap;
+    width: fit-content;
+    min-inline-size: 0;
+    margin: 0.9rem 0 0;
+    border: 0;
+    padding: 0;
+    gap: 0.4rem;
+  }
+  .kit-choice legend {
+    color: var(--muted);
+    font-size: 0.875rem;
+    padding: 0 0 0.35rem;
+  }
+  .kit-choice label {
+    display: flex;
+    min-height: 44px;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.4rem 0.85rem;
+    border: 1px solid var(--line);
+    border-radius: 0.35rem;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+  .kit-choice label:has(:checked) {
+    background: var(--light);
+    border-color: var(--blue);
+    color: var(--blue);
+  }
+  .kit-choice input {
+    accent-color: var(--blue);
+    margin: 0;
+    width: 1rem;
+    height: 1rem;
+  }
+  .kit-choice label:has(:focus-visible) {
+    outline: 3px solid var(--blue);
+    outline-offset: 3px;
+  }
+  .kit-version:not([hidden]) {
+    display: block;
+    margin-bottom: 0.35rem;
+  }
+  .qs-media figcaption {
+    min-width: 0;
+    max-width: 100%;
+    font-size: 0.92rem;
+    overflow-wrap: anywhere;
+  }
+  .qs-media [data-version][hidden] {
+    display: none;
+  }
+  .qs-media h3 {
+    margin-top: 0;
+  }
+</style>

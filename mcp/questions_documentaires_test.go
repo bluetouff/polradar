@@ -249,6 +249,12 @@ func TestPublishedBancDocumentaire(t *testing.T) {
 		}
 		if c.commit == answerLegacyCommit {
 			keepLegacyDocumentaryNotice(&q)
+			// That immutable edition predates the watch register. The tools
+			// must still answer explicitly without fetching a newer edition.
+			if slices.Contains(watchNames, q.Outil) {
+				q.Vide = true
+				q.Attendus = map[string]any{"/etat": "lecture-indisponible", "/resultats": []any{}}
+			}
 		}
 		bindDocumentaryPollPage(c, &q)
 		args, e := json.Marshal(q.Arguments)

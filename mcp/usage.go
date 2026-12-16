@@ -15,10 +15,13 @@ var legacyToolNames = []string{"polradar_search", "polradar_measure", "polradar_
 
 const scenarioTool = "polradar_scenario"
 
-var toolNames = slices.Concat([]string{answerTool, scenarioTool}, legacyToolNames, radarNames)
+var toolNames = slices.Concat([]string{answerTool, scenarioTool}, legacyToolNames, radarNames, watchNames)
 var separateUsageFiles = map[string]string{
 	answerTool:         "usage-answer.json",
 	scenarioTool:       "usage-scenario.json",
+	changesTool:        "usage-changes.json",
+	briefingTool:       "usage-briefing.json",
+	verifyTool:         "usage-verify.json",
 	radarFind:          "usage-radar-find-scenarios.json",
 	radarSensitivity:   "usage-radar-candidate-sensitivity.json",
 	radarQualification: "usage-radar-qualification.json",

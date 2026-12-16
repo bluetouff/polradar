@@ -1,0 +1,102 @@
+import { test, expect } from '@playwright/test';
+const fil = '/radar/changements/';
+const ref = 'cite-duel-20261215';
+const exception = ref + '-jour-2026-12-01';
+
+test('La frise se lit au clavier et sans script sur petit écran', async ({
+  browser,
+  baseURL,
+}) => {
+  const context = await browser.newContext({
+    javaScriptEnabled: false,
+    baseURL,
+    viewport: { width: 320, height: 900 },
+  });
+  try {
+    const p = await context.newPage();
+    await p.goto(fil);
+    await expect(p.locator('.fd-plot label')).toHaveCount(5);
+    const lecture = p.locator('.fd-bilan:visible');
+    await expect(lecture).toContainText('35 sur 36');
+    await expect(lecture.locator('a')).toHaveAttribute('href', /#page=16$/);
+    await p.locator('.fd-plot input:checked').focus();
+    await p.keyboard.press('ArrowLeft');
+    await expect(lecture).toContainText('32 sur 32');
+    await p.keyboard.press('ArrowRight');
+    await p.keyboard.press('ArrowRight');
+    await expect(lecture).toContainText('43 sur 45');
+    await p.locator('#' + exception + ' summary').press('Enter');
+    await expect(p.locator('#' + exception + ' .fil-contenu')).toContainText(
+      'Ifop',
+    );
+    expect(
+      await p.evaluate(() => document.documentElement.scrollWidth),
+    ).toBeLessThanOrEqual(320);
+  } finally {
+    await context.close();
+  }
+});
+test('Chaque repère conserve sa date, son lien et ses pièces. Les filtres restent locaux', async ({
+  page,
+}) => {
+  await page.goto(fil + '#' + exception);
+  const data = await (await page.request.get('/api/changements.json')).json();
+  const row = page.locator('#' + exception);
+  await expect(row).toHaveAttribute('open', '');
+  const ids = await page
+    .locator('.fil-date details')
+    .evaluateAll((xs) => xs.map((x) => x.id));
+  expect(data.sujets.length).toBeGreaterThanOrEqual(12);
+  expect(ids).toEqual(data.evenements.map((e: { id: string }) => e.id));
+  const api = data.evenements.find((e: { id: string }) => e.id === exception);
+  expect(api.pieces[0].url).toMatch(/#page=16$/);
+  expect(api.niveau).toBe('verifier');
+  const reads: string[] = [];
+  page.on('request', (r) => reads.push(r.url()));
+  await page.locator('select[name=ref]').selectOption(ref);
+  await page.locator('input[name=priorite]').check();
+  await expect(row).toBeVisible();
+  await page.locator('select[name=cause]').selectOption('vote');
+  await expect(page.locator('.fil output')).toContainText('Aucun');
+  await page.getByRole('button', { name: 'Tout afficher' }).click();
+  await expect(page.locator('.fil-date details:visible')).toHaveCount(
+    ids.length,
+  );
+  expect(
+    reads.filter((r) => r.includes('ref=') || r.includes('cause=')),
+  ).toEqual([]);
+});
+test('La vérification permet de reprendre une formulation réservée, jamais une formule indécidable', async ({
+  page,
+}) => {
+  await page.goto('/radar/citations/' + ref + '/#verification');
+  await expect(page.locator('#verification')).toHaveAttribute('open', '');
+  const phrase = await page.locator('#texte-verifie').inputValue();
+  expect(phrase).toContain('premier tour');
+  expect(phrase).toContain('30 jours');
+  expect(phrase).toContain('probabilité');
+  await page.goto('/questions-suivies/melenchon-autonomie/#verification');
+  await expect(page.locator('#verification')).toContainText(
+    'Impossible de trancher',
+  );
+  await expect(page.locator('#verification textarea')).toHaveCount(0);
+});
+test('Aucune perte de texte à 320, 390, 768 ou 1280 pixels', async ({
+  page,
+}) => {
+  await page.goto(fil + '#' + exception);
+  for (const width of [320, 390, 768, 1280]) {
+    await page.setViewportSize({ width, height: 900 });
+    const debordements = await page.evaluate(() =>
+      [
+        document.documentElement,
+        ...document.querySelectorAll(
+          '.fd-plot label,.fd-bilan,.fil-date summary,.fil-ecart>div,.fil form',
+        ),
+      ]
+        .filter((el) => el.clientWidth && el.scrollWidth > el.clientWidth + 1)
+        .map((el) => el.className),
+    );
+    expect(debordements).toEqual([]);
+  }
+});

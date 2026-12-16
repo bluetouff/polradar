@@ -1,0 +1,220 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { semaines } from '../../../lib/questions-suivies/semaines';
+import { rubriques } from '../../../lib/questions-suivies/semaine.mjs';
+import { citations } from '../../../lib/radar/citations-data';
+import { pressKit } from '../../../lib/questions-suivies/presse';
+import { digest } from '../../../lib/radar/polls.mjs';
+import { parRef, registre } from '../../../lib/veille/registre';
+import { formatDate } from '../../../lib/data';
+import '../../../styles/questions-suivies.css';
+
+export const getStaticPaths = () =>
+  semaines.map((semaine) => ({
+    params: { jour: semaine.fin },
+    props: { semaine },
+  }));
+interface Props {
+  semaine: (typeof semaines)[number];
+}
+const { semaine } = Astro.props;
+const figures = new Set(
+  citations
+    .filter((c) => c.origine.arret === semaine.fin && pressKit(c))
+    .map((c) => c.ref),
+);
+const actuels = new Map(registre.evenements.map((e) => [e.id, e]));
+const rubriquesPresentes = Object.entries(rubriques).flatMap(([id, titre]) => {
+  const questions = semaine.questions.filter((q) => q.rubrique === id);
+  return questions.length ? [{ id, titre, questions }] : [];
+});
+const suivi = (repere: { id: string; empreinte: string }) => {
+  const actuel = actuels.get(repere.id);
+  if (!actuel) return null;
+  return {
+    href: '/radar/changements/#' + actuel.id,
+    identique: digest(actuel) === repere.empreinte,
+  };
+};
+---
+
+<Base title={semaine.titre} description={semaine.resume} section="/presse/">
+  <link
+    slot="head"
+    rel="alternate"
+    type="application/rss+xml"
+    title="Polradar · La semaine de campagne"
+    href="/presse/semaine/rss.xml"
+  />
+  <article class="qs revue">
+    <nav class="qs-row" aria-label="Semaines">
+      <a href="/presse/semaine/">← Toutes les semaines</a>
+      <a href="/presse/semaine/rss.xml">Flux RSS</a>
+      <a href="/presse/citations/">Graphiques et radio</a>
+    </nav>
+    <header>
+      <p class="qs-meta">
+        Semaine du{' '}
+        <time datetime={semaine.debut}>{formatDate(semaine.debut)}</time> au{' '}
+        <time datetime={semaine.fin}>{formatDate(semaine.fin)}</time>
+      </p>
+      <h1>{semaine.titre}</h1>
+      <p class="qs-answer">{semaine.resume}</p>
+      <nav class="qs-row qs-tabs" aria-label="Rubriques">
+        {rubriquesPresentes.map(({ id, titre }) => (
+          <a href={'#' + id}>{titre}</a>
+        ))}
+      </nav>
+    </header>
+    <p class="repere">
+      Les réponses sont celles de la semaine. Pour les sondages, Polradar
+      reconstitue chaque journée avec les données disponibles à la clôture. Un
+      changement de liste peut modifier le décompte sans indiquer un mouvement
+      de l’opinion.
+    </p>
+    {rubriquesPresentes.map(({ id, titre, questions }) => (
+      <section id={id} class="rubrique">
+        <h2>{titre}</h2>
+        <div>
+          {questions.map((q) => {
+            const sujet = parRef.get(q.ref);
+            const liens = q.reperes.map(suivi);
+            const alerte = liens.some((l) => !l?.identique);
+            return (
+              <article id={q.ref}>
+                <h3>{q.question}</h3>
+                {alerte && (
+                  <p class="reserve">
+                    Un repère a changé ou n’est plus disponible. Vérifiez la
+                    réponse actuelle avant de reprendre cette archive.
+                  </p>
+                )}
+                {q.domaine === 'radar' && (
+                  <p class="qs-meta">{q.methode.split(' · ').at(-1)}</p>
+                )}
+                <p>{q.reponse}</p>
+                {q.reserve && <p class="reserve">{q.reserve}</p>}
+                <details>
+                  <summary>
+                    {q.reperes.length === 1
+                      ? 'Retrouver le document du ' +
+                        formatDate(q.reperes[0].date)
+                      : 'Voir les ' + q.reperes.length + ' changements'}
+                  </summary>
+                  <ol>
+                    {q.reperes.map((e, i) => (
+                      <li>
+                        <time datetime={e.date}>{formatDate(e.date)}</time>
+                        <p>{e.motif}</p>
+                        {e.avant && e.avant !== e.apres ? (
+                          <>
+                            <p>
+                              <strong>Avant</strong> · {e.avant}
+                            </p>
+                            <p>
+                              <strong>Après</strong> · {e.apres}
+                            </p>
+                          </>
+                        ) : (
+                          e.apres !== q.reponse && <p>{e.apres}</p>
+                        )}
+                        {liens[i] ? (
+                          <a href={liens[i]!.href}>
+                            {liens[i]!.identique
+                              ? 'Voir les pièces dans la frise'
+                              : 'Consulter le repère révisé'}
+                          </a>
+                        ) : (
+                          <span>Repère indisponible</span>
+                        )}
+                      </li>
+                    ))}
+                  </ol>
+                </details>
+                <div class="qs-row">
+                  {sujet && (
+                    <a href={sujet.url + '#verification'}>
+                      Vérifier la réponse aujourd’hui
+                    </a>
+                  )}
+                  {!alerte && figures.has(q.ref) && (
+                    <a href={'/presse/citations/#' + q.ref}>
+                      Graphique daté et phrase radio
+                    </a>
+                  )}
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      </section>
+    ))}
+    <footer class="qs-row">
+      <a href="/questions-suivies/">Toutes les questions suivies</a>
+      <a href="/radar/changements/">Derniers changements</a>
+    </footer>
+  </article>
+</Base>
+<style>
+  .revue header {
+    max-width: 77ch;
+  }
+  .repere {
+    color: var(--muted);
+    font-size: 0.975rem;
+    max-width: 80ch;
+  }
+  .rubrique {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+    gap: 1.1rem;
+    align-items: start;
+  }
+  .rubrique h2 {
+    margin-top: 0;
+    color: var(--blue);
+    line-height: 1.25;
+  }
+  .rubrique h3 {
+    margin: 0;
+    font:
+      bold 1.22rem/1.35 Georgia,
+      serif;
+  }
+  .rubrique article + article {
+    border-top: 1px solid var(--line);
+    margin-top: 1.4rem;
+    padding-top: 1.25rem;
+  }
+  .reserve {
+    border-inline-start: 3px solid var(--accent);
+    padding-inline-start: 0.9rem;
+    font-size: 0.97rem;
+  }
+  .rubrique ol {
+    list-style: none;
+    margin: 0 0 1rem;
+    padding: 0;
+  }
+  .rubrique li {
+    padding: 0.85rem 1rem;
+    background: var(--light);
+  }
+  .rubrique li + li {
+    margin-top: 0.5rem;
+  }
+  .rubrique time {
+    font-weight: 600;
+    color: var(--blue);
+  }
+  @media (max-width: 45rem) {
+    .rubrique {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.5rem;
+    }
+    .revue .qs-tabs {
+      display: flex;
+      gap: 0 1rem;
+    }
+  }
+</style>

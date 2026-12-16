@@ -1,0 +1,146 @@
+---
+import { parRef, registre } from '../lib/veille/registre';
+import { avis } from '../lib/veille/libelles';
+import { formatDate } from '../lib/data';
+interface Props {
+  reference: string;
+}
+const { reference } = Astro.props;
+const sujet = parRef.get(reference);
+if (!sujet) throw Error('Question inconnue ' + reference);
+const premiere = registre.evenements.find(
+  (e) => e.ref === reference && e.nature !== 'edition',
+);
+const copie = sujet.etat !== 'indeterminee';
+const texte = [
+  sujet.question,
+  ...(sujet.domaine === 'radar'
+    ? [sujet.methode.split(' · ').slice(1).join(' · ') + '.']
+    : []),
+  sujet.reponse,
+  ...sujet.limites,
+  'Polradar · ' +
+    (sujet.domaine === 'radar' ? 'au ' : 'dernier repère documentaire du ') +
+    formatDate(sujet.date) +
+    ' · https://polradar.fr' +
+    sujet.url +
+    '#verification',
+].join(' ');
+---
+
+<details class="verifier-phrase" id="verification">
+  <summary>
+    Puis-je encore citer cette phrase ?{' '}
+    <strong data-etat={sujet.etat}>{avis[sujet.etat]}</strong>
+  </summary>
+  <p>
+    {sujet.domaine === 'radar'
+      ? 'Calcul au '
+      : 'Dernier repère documentaire du '}
+    {formatDate(sujet.date)} · {sujet.methode}
+  </p>
+  <p>
+    <b>{sujet.reponse}</b>
+  </p>
+  {sujet.limites.map((l) => (
+    <p>{l}</p>
+  ))}
+  {copie && (
+    <>
+      <label for="texte-verifie">
+        Formulation avec les réserves et la source
+      </label>
+      <textarea id="texte-verifie" rows="4" readonly>{texte}</textarea>
+      <button type="button" class="button small" data-copier-phrase hidden>
+        Copier la formulation
+      </button>
+      <span role="status"></span>
+    </>
+  )}
+  {sujet.pieces.map((p) => (
+    <p>
+      {p.passage}{' '}
+      <a href={p.url} rel="noreferrer">
+        {p.titre} ↗
+      </a>
+    </p>
+  ))}
+  {premiere && (
+    <p>
+      <a href={'/radar/changements/#' + premiere.id}>
+        Dernier changement documenté
+      </a>
+    </p>
+  )}
+  <a href="/mcp/documentation/#veille">Vérification par un agent</a> ·{' '}
+  <code>{reference}</code>
+</details>
+<script>
+  const bloc = document.querySelector<HTMLDetailsElement>('.verifier-phrase');
+  if (bloc) {
+    const ouvrir = () => {
+      if (location.hash === '#verification') bloc.open = true;
+    };
+    ouvrir();
+    window.addEventListener('hashchange', ouvrir);
+    const button = bloc.querySelector<HTMLButtonElement>(
+      '[data-copier-phrase]',
+    );
+    const area = bloc.querySelector('textarea');
+    const message = bloc.querySelector('[role=status]');
+    if (button && area && message) {
+      button.hidden = false;
+      button.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(area.value);
+          message.textContent = ' Formulation copiée.';
+        } catch {
+          area.focus();
+          area.select();
+          message.textContent =
+            ' Texte sélectionné. Utilisez la commande Copier.';
+        }
+      });
+    }
+  }
+</script>
+<style>
+  .verifier-phrase {
+    margin: 1rem 0;
+    border-block: 1px solid var(--line);
+    padding: 0.35rem 0;
+    overflow-wrap: anywhere;
+    line-height: 1.55;
+  }
+  .verifier-phrase summary {
+    padding: 0.65rem 0.15rem;
+    font-weight: 650;
+    cursor: pointer;
+  }
+  .verifier-phrase strong {
+    display: inline-block;
+    margin-inline-start: 0.5rem;
+    font-size: 0.88rem;
+    color: var(--carbon-silver, #155953);
+  }
+  .verifier-phrase strong[data-etat='contredite'] {
+    color: var(--carbon-silver, #a03726);
+  }
+  .verifier-phrase p {
+    font-size: 0.96rem;
+    margin: 0.5rem 0;
+  }
+  .verifier-phrase textarea {
+    display: block;
+    width: 100%;
+    font: inherit;
+    color: inherit;
+    background: var(--paper);
+    padding: 0.45rem;
+    margin: 0.5rem 0;
+  }
+  .verifier-phrase :focus-visible {
+    outline: 3px solid #d67429;
+    outline-offset: 3px;
+  }
+</style>

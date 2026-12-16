@@ -25,6 +25,12 @@ func taskCall[I any](args []byte, fn func(I) (any, bool, error)) (any, bool, err
 
 func taskEngine(c *snapshot, name string, args []byte) (any, bool, error) {
 	switch name {
+	case changesTool:
+		return taskCall(args, c.watchChanges)
+	case briefingTool:
+		return taskCall(args, c.watchBriefing)
+	case verifyTool:
+		return taskCall(args, c.watchVerify)
 	case "polradar_measure":
 		return taskCall(args, c.detail)
 	case "polradar_comparer":

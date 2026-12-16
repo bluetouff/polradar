@@ -4,6 +4,7 @@ import { escapeXml } from '../escape-html.mjs';
 import { formatDate } from '../data';
 import { citations } from '../radar/citations-data';
 import { shiftDay } from '../radar/time.mjs';
+import { lecturePresse } from './lecture-presse.mjs';
 import { analyseSemaine } from './semaine.mjs';
 import { explorer } from '../radar/explorer-data';
 import { analysisIndex } from '../radar/analyses';
@@ -92,11 +93,78 @@ export function pressKit(c: (typeof citations)[number]) {
       throw Error('Effectif de citation absent ' + c.ref);
     return [label, value];
   });
-  const dateLabel = formatDate(origine.arret);
+  if (rows.reduce((n, [, v]) => n + v, 0) !== (counts.listes ?? counts.mesures))
+    throw Error('Dénominateur de citation incompatible ' + c.ref);
+  const graphic = tracer(c, title, radio, rows, note, true);
   const livePath = c.url.slice(0, -1) + '.svg';
+  const code = publicationCode(
+    {
+      ...graphic,
+      sources: [
+        ...graphic.sources,
+        {
+          url: '/api/radar/citations.json',
+          label: 'Citations et relevés (JSON)',
+        },
+      ],
+    },
+    livePath,
+    c.url,
+    radio,
+    true,
+    {
+      href: c.url + '#verification',
+      label: 'Vérifier cette phrase',
+    },
+  );
+  return { graphic, code, livePath, radio };
+}
+
+type Citation = (typeof citations)[number];
+export function actualisation(c: Citation) {
+  const format = formats.get(c.ref);
+  if (!format) return null;
+  const path = '/presse/citations/' + c.ref + '/actualise.svg';
+  const suspendu = c.rectification || c.actuel.methode !== c.origine.methode;
+  const { rows, note } = suspendu
+    ? {
+        rows: [],
+        note: ['Reprise suspendue.', 'Consulter la vérification de Polradar.'],
+      }
+    : lecturePresse(c.actuel);
+  const alt = suspendu ? note.join(' ') : c.actuel.conclusion;
+  const graphic = tracer(c, format.title, alt, rows, note, false);
+  // Le texte de remplacement copié reste exact après le prochain calcul.
+  const code = suspendu
+    ? null
+    : publicationCode(
+        graphic,
+        path,
+        c.url,
+        c.question +
+          ' Dernière lecture disponible dans le lien de vérification.',
+        false,
+        {
+          href: c.url + '#verification',
+          label: 'Figure actualisée · vérifier cette phrase',
+        },
+      );
+  return { graphic, path, code };
+}
+
+function tracer(
+  c: Citation,
+  title: string,
+  alt: string,
+  rows: [string, number][],
+  note: string[],
+  frozen: boolean,
+) {
+  const lecture = frozen ? c.origine : c.actuel;
+  const dateLabel = formatDate(lecture.arret);
   const sources = [
     ...new Map(
-      origine.observations.map((p) => [
+      lecture.observations.map((p) => [
         p.source,
         {
           label: p.institut + ' · ' + formatDate(p.publication),
@@ -114,13 +182,11 @@ export function pressKit(c: (typeof citations)[number]) {
   ) =>
     `<text x="${x}" y="${y}" font-size="${size}" font-weight="${bold ? 650 : 400}">${escapeXml(value)}</text>`;
   const total = rows.reduce((n, [, v]) => n + v, 0);
-  if (!total || total !== (counts.listes ?? counts.mesures))
-    throw Error('Dénominateur de citation incompatible ' + c.ref);
-  const graphic = creditStudioGraphic(
+  return creditStudioGraphic(
     {
       width: 440,
       height: 345,
-      alt: radio,
+      alt,
       title,
       page: c.url,
       dateLabel,
@@ -141,24 +207,28 @@ export function pressKit(c: (typeof citations)[number]) {
         text(20, 71, title, 25, true) +
         rows
           .map(([label, count], i) => {
-            const y = 108 + i * 52;
+            const y = frozen ? 108 + i * 52 : 100 + i * 41;
             return (
               text(20, y, label, 18) +
-              text(382, y, String(count), 21, true) +
-              `<rect x="20" y="${y + 10}" width="396" height="9" fill="#dee5e4"/><rect x="20" y="${y + 10}" width="${(396 * count) / total}" height="9" fill="${['#14685f', '#b4432c', '#495e7d'][i]}"/>`
+              (frozen
+                ? text(382, y, String(count), 21, true)
+                : `<text x="416" y="${y}" text-anchor="end" font-size="20" font-weight="650">${count}</text>`) +
+              `<rect x="20" y="${y + 10}" width="396" height="9" fill="#dee5e4"/><rect x="20" y="${y + 10}" width="${total ? (396 * count) / total : 0}" height="9" fill="${['#14685f', '#b4432c', '#495e7d', '#86735c'][i]}"/>`
             );
           })
           .join('') +
         text(20, 271, note[0], 17, true) +
         text(20, 299, note[1], 16) +
-        text(20, 327, 'Polradar   /   ' + c.ref, 13) +
+        text(
+          20,
+          327,
+          frozen
+            ? 'Polradar   /   ' + c.ref
+            : 'Polradar   /   Lecture actualisée',
+          13,
+        ) +
         '</g>',
     },
     'radar',
   );
-  const code = publicationCode(graphic, livePath, c.url, radio, true, {
-    href: '/api/radar/citations.json',
-    label: 'Citations et relevés (JSON)',
-  });
-  return { graphic, code, livePath, radio };
 }

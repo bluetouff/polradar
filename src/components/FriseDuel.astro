@@ -1,0 +1,179 @@
+---
+import { citations } from '../lib/radar/citations-data';
+import { formatDate } from '../lib/data';
+import { verdicts } from '../lib/radar/affirmations.mjs';
+import { ecartsLecture, expliquer } from '../lib/radar/citations.mjs';
+const duel = citations.find((c) => c.ref === 'cite-duel-20261215');
+// Cinq relevés de la séquence historique. Le dossier garde le relevé courant.
+const dates = duel?.jalons.filter((l) => l.arret <= duel.origine.arret) ?? [];
+const premiere = dates.findIndex((l) => l.arret === duel?.changement?.date);
+const ordre = ['oui', 'egalite', 'indetermine', 'non'];
+const signes = ['Mélenchon devant', 'Égalité', 'Indéterminé', 'Lisnard devant'];
+const mois = new Intl.DateTimeFormat('fr-FR', {
+  month: 'short',
+  timeZone: 'UTC',
+});
+const barre = Math.max(
+  1,
+  ...dates.map((d) => Math.ceil(d.observations.length / 4)),
+);
+---
+
+{duel && (
+  <section class="frise-duel" aria-labelledby="titre-frise">
+    <h2 id="titre-frise">{duel.question}</h2>
+    <fieldset>
+      <legend>Premier tour · 30 jours glissants · Choisir une date</legend>
+      <div class="fd-plot">
+        {dates.map((l, i) => {
+          const n = l.observations.length;
+          const day = new Date(l.arret + 'T12:00Z');
+          const sorted = [...l.observations].sort(
+            (a, b) => ordre.indexOf(a.etat) - ordre.indexOf(b.etat),
+          );
+          const exception = l.observations.find(
+            (o) => o.etat === 'non' || o.etat === 'egalite',
+          );
+          const piece =
+            i === premiere
+              ? (duel.changement?.temoin ?? exception)
+              : (exception ?? l.observations[0]);
+          const page =
+            piece && new URL(piece.source).hash.match(/^#page=(\d+)$/)?.[1];
+          return (
+            <>
+              <input
+                type="radio"
+                name="jour-du-duel"
+                id={'duel-' + i}
+                checked={i === (premiere === -1 ? dates.length - 1 : premiere)}
+                aria-controls={'bilan-' + i}
+                aria-describedby={'bilan-' + i}
+              />
+              <label for={'duel-' + i} title={formatDate(l.arret)}>
+                <span class="fd-count" aria-hidden="true">
+                  {n}
+                </span>
+                <svg
+                  aria-hidden="true"
+                  viewBox={'0 0 40 ' + barre * 10}
+                  preserveAspectRatio="xMidYMax meet"
+                >
+                  {sorted.map((o, k) => {
+                    const x = 5 + 10 * (k % 4),
+                      y = barre * 10 - 5 - 10 * Math.floor(k / 4);
+                    return o.etat === 'oui' ? (
+                      <circle cx={x} cy={y} r="3.35" fill="#6bdacc" />
+                    ) : o.etat === 'non' ? (
+                      <path
+                        d={
+                          'M' +
+                          x +
+                          ' ' +
+                          (y - 4.7) +
+                          'l4.7 4.7 -4.7 4.7 -4.7 -4.7Z'
+                        }
+                        fill="#ffac74"
+                      />
+                    ) : o.etat === 'egalite' ? (
+                      <circle
+                        cx={x}
+                        cy={y}
+                        r="3.3"
+                        stroke="#fff"
+                        fill="none"
+                        stroke-width="1.7"
+                      />
+                    ) : (
+                      <path
+                        d={'M' + (x - 3.5) + ' ' + y + 'h7'}
+                        stroke="#e1cf9e"
+                        stroke-width="2"
+                      />
+                    );
+                  })}
+                </svg>
+                <span class="fd-tick" aria-hidden="true"></span>
+                <time datetime={l.arret}>
+                  {day.getUTCDate()} <span>{mois.format(day)}</span>
+                </time>
+              </label>
+              <div
+                class="fd-bilan"
+                id={'bilan-' + i}
+                role="region"
+                aria-live="polite"
+                aria-label={'Lecture du ' + formatDate(l.arret)}
+              >
+                <div class="fd-top">
+                  {formatDate(l.arret)} ·{' '}
+                  {i === premiere &&
+                  duel.changement?.temoin &&
+                  duel.changement.avant === 'verifie' &&
+                  duel.changement.apres === 'contredit'
+                    ? 'Première exception depuis le ' +
+                      formatDate(dates[0].arret)
+                    : verdicts[l.verdict as keyof typeof verdicts]}
+                </div>
+                <p class="fd-score">
+                  <b>{l.effectifs.oui}</b> <span>sur</span> {n}
+                </p>
+                <p>
+                  listes avec Mélenchon devant Lisnard, dans{' '}
+                  {l.effectifs.enquetes} enquêtes.
+                  {Boolean(l.effectifs.inverses) &&
+                    ' Lisnard devant dans ' +
+                      l.effectifs.inverses +
+                      (l.effectifs.inverses === 1 ? ' liste.' : ' listes.')}
+                  {Boolean(l.effectifs.egalites) &&
+                    ' ' +
+                      l.effectifs.egalites +
+                      (l.effectifs.egalites === 1 ? ' égalité.' : ' égalités.')}
+                  {Boolean(l.effectifs.indetermines) &&
+                    ' Cas indéterminés · ' + l.effectifs.indetermines + '.'}
+                </p>
+                {i > 0 && (
+                  <p class="fd-note">
+                    Depuis le {formatDate(dates[i - 1].arret)} ·{' '}
+                    {expliquer(ecartsLecture(dates[i - 1], l))}
+                  </p>
+                )}
+                {piece && (
+                  <div class="fd-piece">
+                    <strong>
+                      {exception ? 'Une exception' : 'Exemple de liste'} ·{' '}
+                      {piece.institut}
+                    </strong>
+                    <p>{piece.description}</p>
+                    <a href={piece.source} rel="noreferrer">
+                      Ouvrir {page ? 'la page ' + page : 'le document'} ↗
+                    </a>
+                  </div>
+                )}
+              </div>
+            </>
+          );
+        })}
+        <div class="fd-legend">
+          {ordre.map(
+            (s, k) =>
+              dates.some((l) => l.observations.some((p) => p.etat === s)) && (
+                <span>
+                  <b data-mark={s} aria-hidden="true">
+                    {['●', '○', '–', '◆'][k]}
+                  </b>{' '}
+                  {signes[k]}
+                </span>
+              ),
+          )}
+        </div>
+      </div>
+    </fieldset>
+    <p class="fd-caption">
+      Un signe représente une liste testée. Une enquête peut en tester
+      plusieurs. Reconstitution avec les données du{' '}
+      {formatDate(duel.actuel.arret)}.{' '}
+      <a href={duel.url}>Voir le relevé et ses limites →</a>
+    </p>
+  </section>
+)}

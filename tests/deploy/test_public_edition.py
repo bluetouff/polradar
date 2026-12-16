@@ -144,6 +144,23 @@ class PublicEditionTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             probes('version inconnue')
 
+    def test_watch_probes_keep_legacy_tools_and_require_sources_and_revision(self):
+        probes = public['service_probes']
+        self.assertEqual(set(probes('1.17.0')) - set(probes('1.16.0')),
+                         {'polradar_verify', 'polradar_changes', 'polradar_briefing'})
+        probe = public['extended_probe']
+        corpus = {'donnees': {'contratsCollections': {}}, 'revisionDuSite': REVISION}
+        for name in ('polradar_verify', 'polradar_changes', 'polradar_briefing'):
+            args = probes('1.17.0')[name]
+            for proof, valid in (([], False), ([{'titre': 'Document'}], True)):
+                result = {'etat': 'ok', 'resultats': [{'ref': 'philippe-retraites', 'pieces': proof}]}
+                call = unittest.mock.Mock(return_value=result)
+                with patch.dict(probe.__globals__, {'verify_call': call}):
+                    state = probe(corpus, {name: args})['outils'][name]['etat']
+                self.assertEqual(state == 'ok', valid)
+                matched = [c.args for c in call.call_args_list if c.args[0] == name]
+                self.assertEqual(matched, [(name, {**args, 'expectedRevision': REVISION}, corpus)])
+
     def test_radar_probe_checks_pieces_and_the_complete_denominator(self):
         probe = public['extended_probe']
         expected = {'radar_watch': public['service_probes']('1.13.0')['radar_watch']}

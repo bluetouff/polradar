@@ -149,9 +149,10 @@ func registerContext[I any](server *mcp.Server, data *store, name, description s
 
 func protocol(data *store, activity *usage) http.Handler {
 	quiet := slog.New(slog.NewTextHandler(io.Discard, nil))
-	server := mcp.NewServer(&mcp.Implementation{Name: "polradar", Title: "Polradar", Version: "1.16.0", WebsiteURL: site + "/mcp/"}, &mcp.ServerOptions{
+	server := mcp.NewServer(&mcp.Implementation{Name: "polradar", Title: "Polradar", Version: "1.17.0", WebsiteURL: site + "/mcp/"}, &mcp.ServerOptions{
 		Logger: quiet,
 		Instructions: "Les outils consultent le corpus public de la présidentielle française. Pour un programme, commencez par polradar_answer. Pour un bilan des sondages, commencez par radar_watch en mode synthese. Si resume.complet est vrai, les décomptes portent sur toute la sélection. Citez les deux pages de chaque pièce de aCiter et le lien url, sans parcourir le détail. Pour renvoyer vers la fiche Polradar, utilisez urlVersion si renseignée, sinon url. " +
+			"Pour les questions suivies, partez de polradar_briefing, ouvrez le fil avec polradar_changes puis vérifiez la formulation avec polradar_verify et sa ref. Distinguez document, édition conservée et reconstitution. Citez les pièces, la date et les limites. Ne présentez jamais une suggestion comme une réponse. " +
 			"Attribuez le texte au champ auteur et précisez son statut. candidatureAssociee désigne le dossier où la fiche est classée. " +
 			"Pour chaque fait demandé, utilisez ensemble valeurCitable et urlSource quand ils sont présents. Dans un champ de valeur courte, copiez valeurCitable telle quelle et citez urlSource. Les conditions, horaires, périodes et exceptions figurent dans les champs associés. Mentionnez-les séparément dans une réponse rédigée. Sans urlSource, reliez le sourceId à l’entrée dans sources. Gardez l’URL complète telle qu’elle est fournie, y compris fragments et numéros de page. " +
 			"La date de publication d’une brève sur Polradar se cite avec la page de la brève. La date d’un événement se cite avec la pièce qui annonce ou rapporte cet événement. " +
@@ -176,6 +177,9 @@ func protocol(data *store, activity *usage) http.Handler {
 	register(server, data, "polradar_comparer", "Comparer deux à six candidatures sur la même question. Reprendre son identifiant dans polradar_question.", (*snapshot).compare)
 	register(server, data, "polradar_votes", "Lire les positions individuelles déjà rapprochées des propositions de campagne. Pour trouver un scrutin de séance, son résultat ou ses totaux, utiliser polradar_donnees avec collection=parlement et recherche=true.", (*snapshot).votes)
 	register(server, data, "polradar_changements", "Distinguer trajectoires (kind=programme) et corrections (kind=correction). Choisir dateBasis pour dater la pièce ou son observation.", (*snapshot).changes)
+	register(server, data, changesTool, "Parcourir les événements des questions suivies du Radar et des programmes par date décroissante. Pour les versions de toutes les fiches, utilisez polradar_changements.", (*snapshot).watchChanges)
+	register(server, data, briefingTool, "Préparer une revue des questions suivies. Un événement par sujet, le plus récent au niveau prioritaire. Choisir niveau=verifier pour les points à vérifier et polradar_changes pour la chronologie.", (*snapshot).watchBriefing)
+	register(server, data, verifyTool, "Relire une question suivie par ref ou libellé complet. Une demande partielle propose des références à préciser. Sans date, réponse courante. Avec date, uniquement une édition conservée ou une reconstitution à cette date.", (*snapshot).watchVerify)
 	register(server, data, "polradar_territoires", "Lire par code Insee le niveau de vie médian, la pauvreté, le chômage, les prix immobiliers, les comptes communaux, le logement social et l’accès aux généralistes. Pour une commune par nom, utiliser polradar_answer.", (*snapshot).territory)
 	register(server, data, "polradar_methodologie", "Lire les règles d’attribution, de fraîcheur et de couverture.", (*snapshot).methodology)
 	registerPublicResources(server, data)

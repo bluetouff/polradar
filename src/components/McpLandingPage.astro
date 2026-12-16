@@ -10,6 +10,28 @@ const english = language === 'en';
 const t = (fr: string, en: string) => (english ? en : fr);
 const title = t('Serveur MCP de Polradar', 'Polradar MCP server');
 const tools = [
+  ...(english
+    ? []
+    : [
+        [
+          'polradar_verify',
+          'Vérifier une formulation',
+          'Retrouvez une question suivie, sa réponse datée et les pièces qui permettent de la citer.',
+          'source',
+        ],
+        [
+          'polradar_changes',
+          'Parcourir les changements',
+          'Retrouvez les enquêtes, textes, votes et corrections sur une période.',
+          'donnees',
+        ],
+        [
+          'polradar_briefing',
+          'Préparer une revue',
+          'Regroupez les changements par question et repérez les vérifications prioritaires.',
+          'mesures',
+        ],
+      ]),
   [
     'polradar_search',
     t('Rechercher des propositions', 'Search proposals'),

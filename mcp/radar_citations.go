@@ -132,29 +132,50 @@ func (r *citationReading) evidence(kind string) []explorerFields {
 	return out
 }
 
-func (c *snapshot) citationSummary(d *explorerData, ref string) (any, bool, error) {
+func (c *snapshot) validatedCitations(d *explorerData) ([]radarCitation, error) {
 	var doc struct {
 		Version            int
 		SourceCommit, AsOf string
 		Citations          []radarCitation
 	}
 	if readData(filepath.Join(c.root, "api", "radar", "citations.json"), 2<<20, &doc) != nil || doc.Version != 1 || doc.SourceCommit != d.SourceCommit || doc.AsOf != d.AsOf || doc.Citations == nil || len(doc.Citations) > 12 {
-		return nil, false, invalidCorpus
+		return nil, invalidCorpus
+	}
+	seen := map[string]bool{}
+	for i := range doc.Citations {
+		x := &doc.Citations[i]
+		days := x.Selection.Jours
+		if seen[x.Ref] || !citationKey.MatchString(x.Ref) || len(x.Ref) > 100 || !commitID.MatchString(x.Edition) || !radarText(x.Question) || !radarText(x.Explication) || !slices.Contains([]int{30, 90}, days) || !x.Origine.valid(d, days, true) || x.Actuel.Arret != d.AsOf || !x.Actuel.valid(d, days, false) || len(x.Jalons) < 2 || len(x.Jalons) > 12 || x.Comparaison.VerdictModifie != (x.Origine.Verdict != x.Actuel.Verdict) {
+			return nil, invalidCorpus
+		}
+		seen[x.Ref] = true
+		for j := range x.Jalons {
+			step := &x.Jalons[j]
+			if !step.valid(d, days, false) || j > 0 && step.Arret <= x.Jalons[j-1].Arret {
+				return nil, invalidCorpus
+			}
+		}
+		if x.Jalons[len(x.Jalons)-1].Arret != d.AsOf {
+			return nil, invalidCorpus
+		}
+	}
+	return doc.Citations, nil
+}
+
+func (c *snapshot) citationSummary(d *explorerData, ref string) (any, bool, error) {
+	citations, err := c.validatedCitations(d)
+	if err != nil {
+		return nil, false, err
 	}
 	summaries := []explorerFields{}
 	evidence := []explorerFields{}
 	base := site + "/radar/citations/"
 	link := base
-	seen := map[string]bool{}
 	info := explorerFields{"vue": "citations", "complet": true, "donnees": site + "/api/radar/citations.json"}
 	limit := "Chaque référence conserve une réponse datée. Les jalons sont recalculés avec les corrections de l’édition courante."
-	for i := range doc.Citations {
-		x := &doc.Citations[i]
+	for i := range citations {
+		x := &citations[i]
 		days := x.Selection.Jours
-		if seen[x.Ref] || !citationKey.MatchString(x.Ref) || len(x.Ref) > 100 || !commitID.MatchString(x.Edition) || !radarText(x.Question) || !radarText(x.Explication) || !slices.Contains([]int{30, 90}, days) || !x.Origine.valid(d, days, true) || x.Actuel.Arret != d.AsOf || !x.Actuel.valid(d, days, false) || len(x.Jalons) < 2 || len(x.Jalons) > 12 || x.Comparaison.VerdictModifie != (x.Origine.Verdict != x.Actuel.Verdict) {
-			return nil, false, invalidCorpus
-		}
-		seen[x.Ref] = true
 		if ref != "" && ref != x.Ref {
 			continue
 		}
@@ -173,17 +194,11 @@ func (c *snapshot) citationSummary(d *explorerData, ref string) (any, bool, erro
 		milestones := []explorerFields{}
 		for j := range x.Jalons {
 			step := &x.Jalons[j]
-			if !step.valid(d, days, false) || j > 0 && step.Arret <= x.Jalons[j-1].Arret {
-				return nil, false, invalidCorpus
-			}
 			milestones = append(milestones, explorerFields{"arret": step.Arret, "verdict": step.Verdict, "effectifs": step.Effectifs})
 			if j > 0 && step.Verdict != x.Jalons[j-1].Verdict && info["premierChangementObserve"] == nil {
 				info["premierChangementObserve"] = explorerFields{"apres": x.Jalons[j-1].Arret, "au": step.Arret}
 				evidence = append(evidence, step.evidence("reconstitution")...)
 			}
-		}
-		if x.Jalons[len(x.Jalons)-1].Arret != d.AsOf {
-			return nil, false, invalidCorpus
 		}
 		info["jalonsReconstitues"] = milestones
 		info["exemplesExhaustifs"] = false

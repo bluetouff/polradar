@@ -111,6 +111,9 @@ const t = (fr: string, en: string) => (language === 'en' ? en : fr);
     ['responseTooLarge', t('Réponse trop volumineuse', 'Response too large')],
   ] as const;
   const optionalTools = new Set([
+    'polradar_changes',
+    'polradar_verify',
+    'polradar_briefing',
     'polradar_answer',
     'polradar_scenario',
     'radar_find_scenarios',
@@ -121,6 +124,9 @@ const t = (fr: string, en: string) => (language === 'en' ? en : fr);
     'radar_compare',
   ]);
   const names = new Map([
+    ['polradar_changes', t('Journal des changements', 'polradar_changes')],
+    ['polradar_verify', t('Vérification des formulations', 'polradar_verify')],
+    ['polradar_briefing', t('Revue des changements', 'polradar_briefing')],
     ['radar_find_scenarios', t('Listes testées', 'Tested lineups')],
     [
       'radar_candidate_sensitivity',

@@ -318,7 +318,7 @@ def activate(directory, kind, key_id=None):
             if smoke('/api/mcp')[0]!=405: raise ValueError('Route MCP non activée')
             code,body=smoke('/api/mcp',{'jsonrpc':'2.0','id':1,'method':'tools/list','params':{}})
             tools = json.loads(body)['result']['tools'] if code == 200 else []
-            expected = ('polradar_answer', 'polradar_candidates', 'polradar_changements', 'polradar_comparer', 'polradar_corpus', 'polradar_donnees', 'polradar_measure', 'polradar_methodologie', 'polradar_question', 'polradar_scenario', 'polradar_search', 'polradar_territoires', 'polradar_votes', 'radar_candidate_sensitivity', 'radar_compare', 'radar_find_scenarios', 'radar_qualification', 'radar_replay', 'radar_watch')
+            expected = ('polradar_answer', 'polradar_briefing', 'polradar_candidates', 'polradar_changements', 'polradar_changes', 'polradar_comparer', 'polradar_corpus', 'polradar_donnees', 'polradar_measure', 'polradar_methodologie', 'polradar_question', 'polradar_scenario', 'polradar_search', 'polradar_territoires', 'polradar_verify', 'polradar_votes', 'radar_candidate_sensitivity', 'radar_compare', 'radar_find_scenarios', 'radar_qualification', 'radar_replay', 'radar_watch')
             if (sorted(tool['name'] for tool in tools) != list(expected)
                     or any(tool.get('annotations', {}).get('readOnlyHint') is not True
                            or tool.get('annotations', {}).get('destructiveHint') is not False for tool in tools)):
@@ -336,6 +336,22 @@ def activate(directory, kind, key_id=None):
             answer=json.loads(body) if code==200 else {}
             if answer.get('revisionDuService') != manifest['sourceCommit'] or answer.get('donnees',{}).get('etat') != 'hors-perimetre':
                 raise ValueError('Moteur de réponse non confirmé')
+            # Test the installed worker against the edition currently served by Apache.
+            for request_id, (name, args) in enumerate((
+                    ('polradar_changes', {'limit': 1}),
+                    ('polradar_briefing', {'limit': 1}),
+                    ('polradar_verify', {'ref': 'philippe-retraites'})), 3):
+                args['expectedRevision'] = api['revisionDuSite']
+                code, body = smoke('/api/mcp', {'jsonrpc': '2.0', 'id': request_id, 'method': 'tools/call',
+                                                'params': {'name': name, 'arguments': args}})
+                result = json.loads(body).get('result', {}) if code == 200 else {}
+                value = result.get('structuredContent', {})
+                detail = value.get('donnees', {})
+                if (result.get('isError') or value.get('revisionDuSite') != api['revisionDuSite']
+                        or value.get('revisionDuService') != manifest['sourceCommit']
+                        or detail.get('etat') != 'ok' or not detail.get('resultats')
+                        or not detail['resultats'][0].get('pieces')):
+                    raise ValueError('Accès au journal des changements non confirmé')
             if STATS.exists(): require_private('/stats/')
     except BaseException as exc:
         if not keep_socket:

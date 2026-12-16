@@ -1,0 +1,51 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { semaines } from '../../../lib/questions-suivies/semaines';
+import { formatDate } from '../../../lib/data';
+import '../../../styles/questions-suivies.css';
+---
+
+<Base
+  title="La semaine de campagne"
+  section="/presse/"
+  description="Retrouvez les évolutions de la semaine dans les sondages, les programmes et les déclarations, avec les documents qui les expliquent."
+>
+  <link
+    slot="head"
+    rel="alternate"
+    type="application/rss+xml"
+    title="Polradar · La semaine de campagne"
+    href="/presse/semaine/rss.xml"
+  />
+  <article class="qs">
+    <nav class="qs-row" aria-label="Presse">
+      <a href="/presse/">← Espace presse</a>
+      <a href="/presse/citations/">Graphiques et radio</a>
+      <a href="/radar/changements/">Fil des changements</a>
+    </nav>
+    <h1>La semaine de campagne</h1>
+    <p class="qs-answer">
+      Chaque édition regroupe les questions suivies dont la réponse ou les
+      sources ont évolué pendant sept jours.
+    </p>
+    <p>
+      <a href="/presse/semaine/rss.xml">Suivre la revue par RSS</a>
+    </p>
+    <section class="qs-list">
+      <h2>Éditions</h2>
+      <ul>
+        {semaines.map((s) => (
+          <li>
+            <a href={s.url}>
+              <small>
+                Du {formatDate(s.debut)} au {formatDate(s.fin)}
+              </small>
+              <strong>{s.titre}</strong>
+              {s.resume}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </article>
+</Base>

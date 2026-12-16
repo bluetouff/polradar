@@ -1,0 +1,221 @@
+---
+import Base from '../../../layouts/Base.astro';
+import FriseDuel from '../../../components/FriseDuel.astro';
+import { registre, parRef } from '../../../lib/veille/registre';
+import { priorites, origines } from '../../../lib/veille/libelles';
+import { formatDate } from '../../../lib/data';
+import '../../../styles/frise.css';
+const { sujets, evenements } = registre;
+const libelles = {
+  document: 'Document daté',
+  reconstitution: 'Reconstitution',
+  edition: 'Citation conservée',
+};
+const periodes = Map.groupBy(evenements, (e) => e.date);
+const court = (d: string) =>
+  new Date(d + 'T12:00Z').toLocaleDateString('fr-FR', {
+    month: 'short',
+    day: 'numeric',
+    timeZone: 'UTC',
+  });
+---
+
+<Base
+  title="Frise des changements"
+  section="/radar/"
+  description="Retrouvez les enquêtes, textes et votes qui ont modifié une réponse de Polradar. Comparez les dates et ouvrez les pièces d’origine."
+>
+  <article class="fil">
+    <nav aria-label="Autour de la frise">
+      <a href="/radar/">← Le Radar</a>
+      <a href="#journal">Journal</a>
+      <a href="/questions-suivies/">Questions suivies</a>
+      <a href="/presse/semaine/">La semaine</a>
+    </nav>
+    <h1>Frise des changements</h1>
+    <FriseDuel />
+    <section id="journal" aria-labelledby="titre-journal">
+      <h2 id="titre-journal">Journal des changements</h2>
+      <p>
+        {sujets.length} questions · Dernier relevé le{' '}
+        {formatDate(registre.asOf)}. Ouvrez une ligne pour comparer les pièces.
+      </p>
+      <form hidden data-filtres>
+        <label>
+          Question
+          <select name="ref">
+            <option value="">Toutes les questions</option>
+            {sujets.map((s) => (
+              <option value={s.ref}>{s.question}</option>
+            ))}
+          </select>
+        </label>
+        <label>
+          Motif
+          <select name="cause">
+            <option value="">Tous les motifs</option>
+            {Object.entries(origines).map(([v, k]) => (
+              <option value={v}>{k}</option>
+            ))}
+          </select>
+        </label>
+        <label>
+          À partir du <input type="date" name="date" max={registre.asOf} />
+        </label>
+        <label class="fil-check">
+          <input type="checkbox" name="priorite" /> À vérifier seulement
+        </label>
+        <button type="reset">Tout afficher</button>
+        <output aria-live="polite"></output>
+      </form>
+      <div data-jours>
+        {[...periodes].map(([date, items]) => (
+          <section class="fil-date">
+            <h3>
+              <time datetime={date}>
+                {court(date)} <span>{date.slice(0, 4)}</span>
+              </time>
+            </h3>
+            <div>
+              {items.map((e) => {
+                const s = parRef.get(e.ref)!;
+                return (
+                  <details
+                    id={e.id}
+                    data-cause={e.causes.join(' ')}
+                    data-ref={e.ref}
+                    data-date={date}
+                    data-niveau={e.niveau}
+                  >
+                    <summary>
+                      <span class="fil-type">
+                        {e.causes.map((c) => origines[c]).join(' · ')}
+                      </span>
+                      <span>{s.question}</span>
+                      <span class="fil-niveau">{priorites[e.niveau]}</span>
+                    </summary>
+                    <div class="fil-contenu">
+                      <p>
+                        <b>
+                          {libelles[e.nature]} · {formatDate(date)}.
+                        </b>{' '}
+                        {e.motif}
+                      </p>
+                      <div
+                        class:list={[
+                          'fil-ecart',
+                          { 'fil-double': e.avant && e.avant !== e.apres },
+                        ]}
+                      >
+                        {e.avant && e.avant !== e.apres && (
+                          <div>
+                            <strong>Avant</strong>
+                            <p>{e.avant}</p>
+                          </div>
+                        )}
+                        <div>
+                          <strong>
+                            {e.avant
+                              ? e.avant === e.apres
+                                ? 'Conclusion inchangée'
+                                : 'Après'
+                              : libelles[e.nature]}
+                          </strong>
+                          <p>{e.apres}</p>
+                        </div>
+                      </div>
+                      {e.nature === 'reconstitution' && (
+                        <p>
+                          Calcul reconstitué avec les données du{' '}
+                          {formatDate(s.date)}. {s.methode}.
+                        </p>
+                      )}
+                      <ul>
+                        {e.pieces.map((p) => (
+                          <li>
+                            <a href={p.url} rel="noreferrer">
+                              {p.titre}
+                            </a>{' '}
+                            · {p.passage}
+                          </li>
+                        ))}
+                      </ul>
+                      <div class="fil-liens">
+                        <a href={s.url + '#verification'}>
+                          Vérifier la formulation actuelle →
+                        </a>
+                        <a href={'#' + e.id}>Lien vers ce changement</a>
+                      </div>
+                    </div>
+                  </details>
+                );
+              })}
+            </div>
+          </section>
+        ))}
+      </div>
+    </section>
+    <footer>
+      <p>
+        Les dates de consultation, de publication et de scrutin sont distinguées
+        dans les dossiers. Une correction documentaire ne suffit pas à établir
+        un changement de position.
+      </p>
+      <a href="/api/changements.json">Télécharger le journal (JSON)</a> ·{' '}
+      <a href="/mcp/documentation/#veille">Consulter avec un agent</a>
+    </footer>
+  </article>
+</Base>
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-filtres]')!;
+  const jours = Array.from(document.querySelectorAll<HTMLElement>('.fil-date'));
+  const sortie = form.querySelector('output')!;
+  function filtrer() {
+    const data = new FormData(form);
+    const debut = String(data.get('date') || '');
+    let n = 0;
+    for (const jour of jours) {
+      let nb = 0;
+      for (const ligne of jour.querySelectorAll<HTMLDetailsElement>(
+        'details',
+      )) {
+        const { cause, ref, niveau, date } = ligne.dataset;
+        ligne.hidden = Boolean(
+          (data.get('ref') && data.get('ref') !== ref) ||
+          (data.get('cause') &&
+            !cause?.split(' ').includes(String(data.get('cause')))) ||
+          (data.has('priorite') && niveau !== 'verifier') ||
+          date! < debut,
+        );
+        if (!ligne.hidden) nb++;
+      }
+      jour.hidden = !nb;
+      n += nb;
+    }
+    sortie.textContent = n
+      ? n + (n === 1 ? ' changement' : ' changements')
+      : 'Aucun changement pour cette sélection.';
+  }
+  function ancrer() {
+    const cible = document.getElementById(location.hash.slice(1));
+    if (
+      !(cible instanceof HTMLDetailsElement) ||
+      !cible.closest('[data-jours]')
+    )
+      return;
+    if (cible.hidden) {
+      form.reset();
+      filtrer();
+    }
+    cible.open = true;
+    cible.querySelector('summary')?.focus({ preventScroll: true });
+    cible.scrollIntoView({ block: 'start' });
+  }
+  form.hidden = false;
+  form.addEventListener('input', filtrer);
+  form.addEventListener('reset', () => queueMicrotask(filtrer));
+  form.addEventListener('submit', (e) => e.preventDefault());
+  window.addEventListener('hashchange', ancrer);
+  filtrer();
+  ancrer();
+</script>

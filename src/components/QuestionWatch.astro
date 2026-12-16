@@ -11,24 +11,49 @@ const rows = id ? watchList.filter((q) => q.id === id) : watchList;
 
 <section data-watch-root class="qs-watch" aria-label="Veille des questions">
   {list && <h2>Mes questions</h2>}
+  {list && (
+    <div class="qs-watch-head">
+      <span data-watch-status role="status" tabindex="-1"></span>
+      <label data-watch-options hidden>
+        Afficher
+        <select data-watch-filter>
+          <option value="toutes">Toutes les questions</option>
+          <option value="verifier">À vérifier maintenant</option>
+          <option value="connaitre">À connaître</option>
+          <option value="stable">Sans incidence</option>
+        </select>
+      </label>
+    </div>
+  )}
   <div data-watch-list={list || undefined}>
     {rows.map((q) => (
       <div
         hidden={list}
         data-watch-question={q.id}
+        data-watch-kind={q.radar ? 'radar' : 'programme'}
+        data-sections={q.sections.join(' ')}
         data-state={q.state}
         class="qs-row"
       >
         {list ? (
-          <a data-watch-title href={q.url}>
-            {q.question}
-          </a>
+          <div class="qs-watch-body">
+            <span data-watch-note></span>
+            <a data-watch-title href={q.url}>
+              {q.question}
+            </a>
+            <p data-watch-answer hidden>
+              {q.reponse}
+            </p>
+            <a data-watch-more href={q.url} hidden></a>
+          </div>
         ) : (
-          <span hidden data-watch-title>
-            {q.question}
-          </span>
+          <>
+            <span hidden data-watch-title>
+              {q.question}
+            </span>
+            <span data-watch-note role="status"></span>
+          </>
         )}
-        <span data-watch-note role="status"></span>
         <button type="button" class="button small" data-watch-read hidden>
           Marquer comme lu
         </button>
@@ -52,12 +77,13 @@ const rows = id ? watchList.filter((q) => q.id === id) : watchList;
     ) : (
       <a href="/suivi/#mes-questions">Mon suivi</a>
     )}
-    <span data-watch-status role="status" tabindex="-1"></span>
+    {!list && <span data-watch-status role="status" tabindex="-1"></span>}
   </div>
   {list && (
     <p>
-      La sélection et les repères de lecture restent dans ce navigateur. Ce
-      suivi est séparé de celui des candidats et des thèmes.
+      Les changements sont comparés à votre dernière lecture marquée dans ce
+      navigateur. La sélection reste sur cet appareil, séparée des candidats et
+      des thèmes suivis.
     </p>
   )}
   <noscript>
