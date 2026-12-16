@@ -1,0 +1,71 @@
+---
+import { watchList } from '../lib/questions-suivies/veille';
+import '../styles/questions-suivies.css';
+interface Props {
+  id?: string;
+  list?: boolean;
+}
+const { id, list = false } = Astro.props;
+const rows = id ? watchList.filter((q) => q.id === id) : watchList;
+---
+
+<section data-watch-root class="qs-watch" aria-label="Veille des questions">
+  {list && <h2>Mes questions</h2>}
+  <div data-watch-list={list || undefined}>
+    {rows.map((q) => (
+      <div
+        hidden={list}
+        data-watch-question={q.id}
+        data-state={q.state}
+        class="qs-row"
+      >
+        {list ? (
+          <a data-watch-title href={q.url}>
+            {q.question}
+          </a>
+        ) : (
+          <span hidden data-watch-title>
+            {q.question}
+          </span>
+        )}
+        <span data-watch-note role="status"></span>
+        <button type="button" class="button small" data-watch-read hidden>
+          Marquer comme lu
+        </button>
+        <button type="button" class="button small" data-watch-action hidden>
+          Suivre
+        </button>
+      </div>
+    ))}
+  </div>
+  <div class="qs-row">
+    {list ? (
+      <>
+        <a href="/questions-suivies/">Choisir mes questions</a>
+        <button type="button" class="button small" data-watch-all hidden>
+          Tout marquer comme lu
+        </button>
+        <button type="button" class="button small" data-watch-reset hidden>
+          Effacer mes questions
+        </button>
+      </>
+    ) : (
+      <a href="/suivi/#mes-questions">Mon suivi</a>
+    )}
+    <span data-watch-status role="status" tabindex="-1"></span>
+  </div>
+  {list && (
+    <p>
+      La sélection et les repères de lecture restent dans ce navigateur. Ce
+      suivi est séparé de celui des candidats et des thèmes.
+    </p>
+  )}
+  <noscript>
+    Activez JavaScript pour enregistrer vos questions sur cet appareil.
+  </noscript>
+</section>
+<script>
+  import { watchQuestions } from '../scripts/veille-questions.mjs';
+  for (const root of document.querySelectorAll('[data-watch-root]'))
+    watchQuestions(root, window);
+</script>

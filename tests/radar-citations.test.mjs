@@ -7,6 +7,7 @@ import {
   figer,
 } from '../src/lib/radar/citations.mjs';
 import { rankedResults } from '../src/lib/radar/exploration.mjs';
+import { analyseSemaine } from '../src/lib/questions-suivies/semaine.mjs';
 import citations from '../src/data/radar-citations-20261215.json' with { type: 'json' };
 
 const q = { candidat: 'a', adversaire: 'b', jours: 7, frequence: 'toujours' };
@@ -48,6 +49,17 @@ const base = {
   ],
 };
 const methods = new Map();
+test('Le bilan de sept jours retrouve une exception même si la conclusion finale reste identique', () => {
+  const semaine = analyseSemaine(base, methods, q, '2026-03-09', '2026-03-16');
+  assert.equal(semaine.conclusion, 'Vérifié');
+  assert.deepEqual(semaine.bascule, {
+    date: '2026-03-10',
+    avant: 'Vérifié',
+    apres: 'Contredit',
+  });
+  const memeJour = analyseSemaine(base, methods, q, '2026-03-16', '2026-03-16');
+  assert.equal(memeJour.bascule, null);
+});
 test('Lecture datée, publication différée, égalité, sortie de fenêtre et double changement', () => {
   const before = relire(base, methods, q, '2026-03-09');
   const after = relire(base, methods, q, '2026-03-10');

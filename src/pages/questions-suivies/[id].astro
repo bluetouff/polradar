@@ -1,0 +1,239 @@
+---
+import Base from '../../layouts/Base.astro';
+import QuestionWatch from '../../components/QuestionWatch.astro';
+import { dossiers, steps } from '../../lib/questions-suivies/dossiers';
+import { formatDate } from '../../lib/data';
+import '../../styles/questions-suivies.css';
+export const getStaticPaths = () =>
+  dossiers.map((d) => ({ params: { id: d.id }, props: { d } }));
+interface Props {
+  d: (typeof dossiers)[number];
+}
+const { d } = Astro.props;
+const scopes = {
+  archive: 'Archive',
+  parti: 'Parti ou groupe',
+  campagne: 'Campagne',
+  orientation: 'Orientation',
+};
+const changes = {
+  import: 'Ajout',
+  enrichissement: 'Complément',
+  correction: 'Correction',
+  programme: 'Programme',
+};
+---
+
+<Base
+  title={d.question}
+  description={d.answer ?? 'Fiche en cours de relecture.'}
+  section="/questions/"
+>
+  <article class="qs">
+    <nav class="qs-row" aria-label="Dans le dossier">
+      <a href="/questions-suivies/">← Questions suivies</a>
+      <a href="#textes">Textes</a>
+      {d.votes.length > 0 && <a href="#vote">Vote</a>}
+      <a href="#mandat">Suivi du mandat</a>
+    </nav>
+    <header>
+      <p class="qs-meta">
+        {d.theme} · {d.author}
+        {d.author !== 'Document de parti' && ' · ' + scopes[d.scope]}
+      </p>
+      <h1>{d.question}</h1>
+      <p class="qs-answer">
+        {d.answer ??
+          'Une pièce ou une version a changé. La réponse doit être relue.'}
+      </p>
+      {d.missing && <p>{d.missing}</p>}
+      <QuestionWatch id={d.id} />
+    </header>
+    {d.interventions.map((r) => (
+      <aside class="qs-speech">
+        <strong>{r.author}</strong>
+        {r.date && (
+          <>
+            {' '}
+            · {r.dateType === 'intervention'
+              ? 'Intervention'
+              : 'Publication'}{' '}
+            du {formatDate(r.date)}
+          </>
+        )}
+        <p>{r.source.passage}</p>
+        <div class="qs-row">
+          <a href={r.source.url} rel="noreferrer">
+            Ouvrir le passage ↗
+          </a>
+          <a href={r.url}>Fiche associée</a>
+          <a href={'/debats/#' + r.id}>Contexte</a>
+        </div>
+      </aside>
+    ))}
+    <section id="textes">
+      <h2>Les textes dans l’ordre</h2>
+      {d.qualification && (
+        <p class="qs-note">
+          <strong>
+            {d.qualification.label} · {d.qualification.facet}
+          </strong>
+          <br />
+          {d.qualification.note}
+        </p>
+      )}
+      <ol class="qs-time">
+        {d.states.map((s) => (
+          <li>
+            <div>
+              <strong>{s.dateLabel}</strong>
+              <small>{scopes[s.scope]}</small>
+            </div>
+            <div>
+              <h3>{s.edition}</h3>
+              <p>{s.text}</p>
+              <details>
+                <summary>Extrait et repère</summary>
+                <blockquote>« {s.source.quote} »</blockquote>
+                <p>{s.source.locator}</p>
+              </details>
+              <a href={s.source.url} rel="noreferrer">
+                {s.source.title} ↗
+              </a>
+            </div>
+          </li>
+        ))}
+      </ol>
+      <a href={'/evolution/#dossier=' + d.id}>
+        Comparer les versions dans Évolution
+      </a>
+    </section>
+    {d.votes.length > 0 && (
+      <section id="vote">
+        <h2>Sur quoi portait le vote ?</h2>
+        {d.votes.map((v) => (
+          <div class="qs-ballot">
+            <p class="qs-meta">
+              {formatDate(v.date)} · {v.kind}
+            </p>
+            <h3>{v.title}</h3>
+            <dl>
+              <div>
+                <dt>{v.actor}</dt>
+                <dd>{v.position}</dd>
+                {v.group && <dd>{v.group}</dd>}
+              </div>
+              <div>
+                <dt>Résultat du scrutin</dt>
+                <dd>{v.decision}</dd>
+              </div>
+            </dl>
+            <p>{v.scope}</p>
+            <div class="qs-row">
+              <a href={v.source.url} rel="noreferrer">
+                Scrutin nominatif ↗
+              </a>
+              <a href={v.url}>
+                Dossier du vote · fiche v{v.version.split('-v').at(-1)}
+              </a>
+            </div>
+          </div>
+        ))}
+      </section>
+    )}
+    <section>
+      <h2>Historique de la fiche</h2>
+      <p>
+        Les dates indiquent quand Polradar a relevé les informations. Une
+        correction de la fiche ne signifie pas un changement de position.
+      </p>
+      <details>
+        <summary>
+          {d.changes.length} version{d.changes.length > 1 ? 's' : ''}{' '}
+          enregistrée{d.changes.length > 1 ? 's' : ''}
+        </summary>
+        {d.changes.map((v) => (
+          <p>
+            <a href={v.url}>
+              {formatDate(v.observedOn)} · {changes[v.kind]}
+            </a>
+            <br />
+            {v.summary}
+          </p>
+        ))}
+      </details>
+      <a href={d.measureUrl}>
+        Lire la fiche de référence · v{d.version.split('-v').at(-1)}
+      </a>
+      {d.sources.map((s) => (
+        <p>
+          <a href={s.url} rel="noreferrer">
+            {s.title} ↗
+          </a>
+          <br />
+          {s.passage}
+        </p>
+      ))}
+    </section>
+    <section id="mandat">
+      <h2>Comment vérifier la mise en œuvre ?</h2>
+      <p>
+        <strong>Avant le scrutin · aucune évaluation.</strong> Le suivi dépendra
+        du programme définitif et du résultat de l’élection.
+      </p>
+      {d.mandate.criterion && (
+        <dl class="qs-criteria">
+          <div>
+            <dt>Critère à contrôler</dt>
+            <dd>{d.mandate.criterion}</dd>
+          </div>
+          <div>
+            <dt>Effet à observer</dt>
+            <dd>{d.mandate.effect}</dd>
+          </div>
+        </dl>
+      )}
+      <details>
+        <summary>Étapes et pièces à rechercher</summary>
+        <p>
+          Parcours possible pour une loi. Pour une mesure réglementaire, le
+          décret ou l’arrêté peut suffire. Les étapes sans objet seront
+          écartées.
+        </p>
+        <ol class="qs-time">
+          {steps.map((s) => (
+            <li>
+              <strong>{s.stage}</strong>
+              <div>
+                <h3>{s.actor}</h3>
+                <p>{s.evidence}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </details>
+    </section>
+    <footer>
+      {d.calls.length > 0 && (
+        <details>
+          <summary>Relire les pièces avec un agent MCP</summary>
+          <p>
+            Chaque appel désigne la révision du site et la version de la fiche
+            ou le scrutin. Si la révision a changé, rechargez le dossier avant
+            de poursuivre.
+          </p>
+          <pre>{JSON.stringify(d.calls,null,2)}</pre>
+          <a href="/mcp/documentation/#dossiers-mcp">Guide MCP</a>
+        </details>
+      )}
+      {d.comparisons.map((q) => (
+        <p>
+          <a href={q.url}>{q.title}</a>
+        </p>
+      ))}
+      <a href="/api/questions-suivies.json">
+        Tous les dossiers et leurs pièces (JSON)
+      </a>
+    </footer>
+  </article>
+</Base>

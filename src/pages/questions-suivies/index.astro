@@ -1,0 +1,76 @@
+---
+import Base from '../../layouts/Base.astro';
+import { dossiers } from '../../lib/questions-suivies/dossiers';
+import { citations } from '../../lib/radar/citations-data';
+import { formatDate } from '../../lib/data';
+import '../../styles/questions-suivies.css';
+const themes = Map.groupBy(dossiers, (d) => d.themeId);
+---
+
+<Base
+  title="Questions suivies"
+  section="/questions/"
+  description="Retraites, logement, fiscalité et sondages. Retrouvez les textes, les votes et les points qui restent à éclaircir."
+>
+  <article class="qs">
+    <nav class="qs-row" aria-label="Autour des questions">
+      <a href="/questions/">Comparer les programmes</a>
+      <a href="/debats/">Prises de parole</a>
+      <a href="/suivi/#mes-questions">Mon suivi</a>
+    </nav>
+    <h1>Questions suivies</h1>
+    <p>
+      Ouvrez une question pour retrouver le passage d’origine, les réserves et
+      les documents à surveiller. Vous pouvez la suivre sur cet appareil.
+    </p>
+    <nav class="qs-row qs-tabs" aria-label="Aller au thème">
+      {[...themes].map(([id, rows]) => (
+        <a href={'#theme-' + id}>{rows[0].theme}</a>
+      ))}
+      {citations.length > 0 && <a href="#sondages">Sondages</a>}
+    </nav>
+    {[...themes].map(([id, rows]) => (
+      <section id={'theme-' + id} class="qs-list">
+        <h2>{rows[0].theme}</h2>
+        <ul>
+          {rows.map((d) => (
+            <li>
+              <a href={d.url}>
+                <strong>{d.question}</strong>
+                <small>
+                  {d.states.length} textes
+                  {d.votes.length > 0 ? ' · vote nominatif' : ''}
+                  {d.interventions.length > 0 ? ' · intervention' : ''}
+                  {d.qualification ? ' · ' + d.qualification.label : ''}
+                  {d.status === 'a-relire' ? ' · Réponse à relire' : ''}
+                </small>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+    {citations.length > 0 && (
+      <section id="sondages" class="qs-list">
+        <h2>Sondages</h2>
+        <ul>
+          {citations.map((c) => (
+            <li>
+              <a href={c.url}>
+                <strong>{c.question}</strong>
+                <small>
+                  Relevé du {formatDate(c.origine.arret)} · {c.selection.jours}{' '}
+                  jours
+                </small>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+    <footer class="qs-row">
+      <a href="/api/questions-suivies.json">Dossiers de programme (JSON)</a>
+      <a href="/api/radar/citations.json">Citations du Radar (JSON)</a>
+    </footer>
+  </article>
+</Base>

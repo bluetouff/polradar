@@ -1,6 +1,8 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import RadarCitationReading from '../../../components/RadarCitationReading.astro';
+import QuestionWatch from '../../../components/QuestionWatch.astro';
+import { pressKit } from '../../../lib/questions-suivies/presse';
 import { citations, indexCitations } from '../../../lib/radar/citations-data';
 import { ecartsLecture, expliquer } from '../../../lib/radar/citations.mjs';
 import { verdicts } from '../../../lib/radar/affirmations.mjs';
@@ -90,6 +92,7 @@ const request = {
         </div>
       </div>
     )}
+    <QuestionWatch id={c.ref} />
     {changement?.temoin && (
       <p class="rc-flip">
         <strong>
@@ -158,6 +161,13 @@ const request = {
     ))}
     <section id="citation">
       <h2>Citer l’édition du {formatDate(origine.arret)}</h2>
+      {pressKit(c) && (
+        <p>
+          <a href={'/presse/citations/#' + c.ref}>
+            Phrase pour la radio et graphique à intégrer
+          </a>
+        </p>
+      )}
       <label for="citation-texte">Texte et lien permanent</label>
       <textarea readonly id="citation-texte" rows="7">{cite}</textarea>
       <button type="button" id="copier-citation" hidden>

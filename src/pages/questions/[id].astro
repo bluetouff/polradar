@@ -9,6 +9,7 @@ import QuestionSources from '../../components/QuestionSources.astro';
 import EvidenceLinks from '../../components/EvidenceLinks.astro';
 import { relationsFor } from '../../lib/documentary-relations';
 import { questionFollowups } from '../../lib/question-followups';
+import { dossiers } from '../../lib/questions-suivies/dossiers';
 import { healthMeasures } from '../../lib/dossiers-territoriaux';
 import '../../styles/dossiers-terrain.css';
 import {
@@ -265,6 +266,13 @@ const checkLabels = {
                 <h3>
                   <a href={relation.target.url}>{version.snapshot.title}</a>
                 </h3>
+                {dossiers
+                  .filter((d) => d.version === version.id)
+                  .map((d) => (
+                    <p>
+                      Question suivie · <a href={d.url}>{d.question}</a>
+                    </p>
+                  ))}
                 {relation.statut === 'version-depassee' && (
                   <p class="q-stale">
                     <strong>Version à relire</strong> · Passage cité dans la

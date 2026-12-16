@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import QuestionWatch from './QuestionWatch.astro';
 import Icon from './Icon.astro';
 import FollowButton from './FollowButton.astro';
 import FollowChanges from './FollowChanges.astro';
@@ -59,6 +60,11 @@ const themeLabel = (theme: (typeof themes)[number]) =>
       'Candidates, run-offs and changes to candidate lists saved on this device.',
     )}
   </p>
+  {!en && (
+    <div id="mes-questions">
+      <QuestionWatch list />
+    </div>
+  )}
   <div id="follow-app" data-revision={sourceCommit}>
     <div class="follow-workspace-bar">
       <nav aria-label={t('Dans Mon suivi', 'My watchlist sections')}>

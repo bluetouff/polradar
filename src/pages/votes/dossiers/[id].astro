@@ -14,6 +14,7 @@ import {
 } from '../../../lib/legislative-votes.mjs';
 import { sameSentence } from '../../../lib/measure-text';
 import { voteCases, cetaArchive } from '../../../lib/votes-data';
+import { dossiers } from '../../../lib/questions-suivies/dossiers';
 import { archivesByEditorialBallot } from '../../../lib/parliamentary-archives';
 import '../../../styles/votes.css';
 
@@ -47,6 +48,19 @@ const { record } = Astro.props;
         id={`vote-title-${record.id}`}
       />
       <p class="vote-case-note">{record.note}</p>
+      {dossiers
+        .filter((d) =>
+          d.votes.some(
+            (v) =>
+              v.version === record.versionId &&
+              record.ballots.some((b) => b.id === v.id),
+          ),
+        )
+        .map((d) => (
+          <p>
+            Question suivie · <a href={d.url + '#vote'}>{d.question}</a>
+          </p>
+        ))}
       <h2 class="vote-steps-heading">
         {record.ballots.length}{' '}
         {record.ballots.length === 1 ? 'scrutin' : 'scrutins'} et une

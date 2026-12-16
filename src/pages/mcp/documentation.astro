@@ -158,6 +158,19 @@ const steps = [
     <section class="dev-note" aria-labelledby="dossiers-mcp">
       <h2 id="dossiers-mcp">Croiser des preuves dans une réponse</h2>
       <p>
+        Les <a href="/questions-suivies/">questions suivies</a> publient
+        <a href="/api/questions-suivies.json">
+          les textes et les scrutins associés
+        </a>
+        . Pour chaque dossier, exécutez les appels de <code>calls</code> avec
+        <code>expectedRevision</code>. Vérifiez <code>versionDemandee</code>{' '}
+        dans la fiche et
+        <code>versionId</code> dans le vote. Le vote peut renvoyer à une version
+        antérieure. Si <code>status</code> vaut <code>a-relire</code>, la
+        réponse éditoriale est suspendue. Les étapes du futur mandat restent
+        distinctes des scrutins passés.
+      </p>
+      <p>
         À partir du service 1.7, essayez « Compare Marine Le Pen et Gabriel
         Attal sur l’aide à mourir, et comment ont-ils voté au scrutin du 15
         juillet 2026 ? Quel est le droit en vigueur ? ». Dans un dossier,

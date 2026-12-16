@@ -3,6 +3,7 @@ import PagedResults from './PagedResults.astro';
 import EnglishReference from './EnglishReference.astro';
 import Base from '../layouts/Base.astro';
 import { campaignReplaySources, debateEvidence } from '../lib/debate-evidence';
+import { interventionLinks } from '../lib/questions-suivies/interventions';
 import { sourceTitle } from '../lib/english-source-titles';
 import {
   formatDate,
@@ -126,6 +127,14 @@ const evidenceGroups = Map.groupBy(
       )}
     </p>
   </header>
+  {!english && (
+    <p>
+      <a href="/questions-suivies/">Questions suivies</a> ·{' '}
+      <a href="/api/interventions.json">
+        Passages avec documents associés (JSON)
+      </a>
+    </p>
+  )}
   <p>
     <a href={t('/consultations/', '/en/consultations/')}>
       {t(
@@ -165,6 +174,19 @@ const evidenceGroups = Map.groupBy(
         ))}
       </select>
     </label>
+    {!english && (
+      <label>
+        Documents associés
+        <select name="document">
+          <option value="">Tous les passages</option>
+          <option value="programme">Texte de campagne</option>
+          <option value="comparisons">Comparaison de programmes</option>
+          <option value="votes">Vote documenté</option>
+          <option value="figures">Chiffre vérifié dans la même source</option>
+          <option value="follow">Question suivie</option>
+        </select>
+      </label>
+    )}
     <button class="button small" type="reset">
       {t('Effacer les filtres', 'Clear filters')}
     </button>
@@ -250,9 +272,12 @@ const evidenceGroups = Map.groupBy(
             <ul>
               {rows.map((row) => {
                 const record = presentation(row);
+                const links = english ? null : interventionLinks.get(row.id);
                 return (
                   <li
                     class="debate-row"
+                    id={english ? undefined : row.id}
+                    data-documents={links?.types.join(' ')}
                     data-author={row.author}
                     data-theme={row.theme}
                   >
@@ -281,6 +306,57 @@ const evidenceGroups = Map.groupBy(
                     </p>
                     {english && !record.locator && (
                       <EnglishReference original={row.source.passage} />
+                    )}
+                    {links && links.types.length > 0 && (
+                      <details class="debate-documents">
+                        <summary>Retrouver les documents associés</summary>
+                        {links.follow.map((l) => (
+                          <p>
+                            Question suivie · <a href={l.url}>{l.title}</a>
+                          </p>
+                        ))}
+                        {links.programme.map((l) => (
+                          <p>
+                            Texte de campagne ·{' '}
+                            <a href={l.url} rel="noreferrer">
+                              {l.title} ↗
+                            </a>
+                            <br />
+                            {l.passage}
+                          </p>
+                        ))}
+                        {links.comparisons.map((l) => (
+                          <p>
+                            Comparer · <a href={l.url}>{l.title}</a>
+                          </p>
+                        ))}
+                        {links.votes.map((l) => (
+                          <p>
+                            Vote · <a href={l.url}>{l.title}</a>
+                            <br />
+                            {l.scope}
+                          </p>
+                        ))}
+                        {links.figures.map((l) => (
+                          <div>
+                            <p>
+                              Dans le même entretien, {l.speaker} évoque «{' '}
+                              {l.quote} ».
+                            </p>
+                            <p>
+                              <strong>
+                                {l.label} · {l.period}
+                              </strong>
+                              <br />
+                              {l.context}
+                            </p>
+                            <a href={l.url}>{l.title}</a> ·{' '}
+                            <a href={l.reference.url} rel="noreferrer">
+                              {l.reference.title} ↗
+                            </a>
+                          </div>
+                        ))}
+                      </details>
                     )}
                   </li>
                 );
@@ -344,6 +420,10 @@ const evidenceGroups = Map.groupBy(
         row.hidden = Boolean(
           (data.get('author') && data.get('author') !== row.dataset.author) ||
           (data.get('theme') && data.get('theme') !== row.dataset.theme) ||
+          (data.get('document') &&
+            !row.dataset.documents
+              ?.split(' ')
+              .includes(String(data.get('document')))) ||
           !terms.every((word) => text.includes(word)),
         );
         if (!row.hidden) matched++;
@@ -388,6 +468,24 @@ const evidenceGroups = Map.groupBy(
   form.hidden = false;
 </script>
 <style>
+  .debate-documents {
+    margin-top: 0.55rem;
+    border-inline-start: 3px solid var(--blue);
+    padding-inline-start: 0.85rem;
+    overflow-wrap: anywhere;
+  }
+  .debate-documents summary {
+    cursor: pointer;
+    color: var(--blue);
+    font-weight: 600;
+  }
+  .debate-documents p {
+    margin-block: 0.6rem;
+  }
+  .debate-row:target {
+    outline: 2px solid var(--blue);
+    outline-offset: 3px;
+  }
   .debate-filter,
   .debate-count {
     display: flex;

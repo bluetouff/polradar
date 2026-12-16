@@ -1,0 +1,166 @@
+---
+import Base from '../../layouts/Base.astro';
+import { citations } from '../../lib/radar/citations-data';
+import {
+  pressKit,
+  week,
+  weekStart,
+  weekEnd,
+} from '../../lib/questions-suivies/presse';
+import { formatDate } from '../../lib/data';
+import '../../styles/questions-suivies.css';
+const articles = citations.flatMap((c) => {
+  const kit = pressKit(c);
+  return kit ? [{ c, ...kit }] : [];
+});
+const changed = week.filter((c) => c.bascule).length;
+---
+
+<Base
+  title="Citations du Radar pour la presse"
+  section="/presse/"
+  description="Phrases pour la radio et graphiques datés du premier tour, avec sources et lien permanent de vérification."
+>
+  <article class="qs">
+    <nav class="qs-row" aria-label="Presse">
+      <a href="/presse/">← Espace presse</a>
+      <a href="/studio/">Studio graphique</a>
+      <a href="/radar/citations/">Toutes les citations</a>
+    </nav>
+    <h1>Le Radar pour la radio et le web</h1>
+    <p>
+      Ces textes et graphiques conservent les chiffres de leur édition. Avant de
+      les reprendre, vérifiez si la réponse a changé.
+    </p>
+    {week.length > 0 && (
+      <details class="qs-note" id="semaine">
+        <summary>
+          Sur sept jours ·{' '}
+          {changed === 0
+            ? 'aucune conclusion n’a changé'
+            : changed === 1
+              ? 'une conclusion a changé'
+              : changed + ' conclusions ont changé'}
+        </summary>
+        <p>
+          Recalcul quotidien du {formatDate(weekStart)} au {formatDate(weekEnd)}{' '}
+          avec les pièces de la dernière édition. Les entrées et sorties
+          comparent les deux dates.
+        </p>
+        {week.map((c) => (
+          <p>
+            <a href={c.url}>{c.question}</a>
+            <br />
+            {c.bascule && (
+              <>
+                Premier changement le {formatDate(c.bascule.date)} ·{' '}
+                {c.bascule.avant} → {c.bascule.apres}.{' '}
+              </>
+            )}
+            <strong>
+              {c.conclusion} au {formatDate(weekEnd)}.
+            </strong>{' '}
+            {c.evolution}
+            {c.rectification &&
+              ' Le recalcul de la date d’origine diffère de la citation conservée. Reprise suspendue.'}
+          </p>
+        ))}
+      </details>
+    )}
+    {!articles.length && <p>Aucune citation disponible pour la reprise.</p>}
+    {articles.map(({ c, graphic, code, livePath, radio }) => (
+      <section id={c.ref}>
+        <h2>{c.question}</h2>
+        <p>
+          <strong>Relecture du {formatDate(c.actuel.arret)} · </strong>
+          {c.explication} <a href={c.url}>Vérifier cette phrase</a>
+        </p>
+        <div class="qs-media">
+          <div>
+            <figure>
+              <img
+                src={livePath}
+                width={graphic.width}
+                height={graphic.height}
+                alt={graphic.alt}
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption>
+                <a href={livePath} download={c.ref + '.svg'}>
+                  Télécharger le SVG daté
+                </a>{' '}
+                · <a href="/licences/">Crédits</a>
+              </figcaption>
+            </figure>
+          </div>
+          <div>
+            <h3>À l’antenne</h3>
+            <p data-radio>{radio}</p>
+            <button type="button" class="button small" data-copy="radio" hidden>
+              Copier la phrase
+            </button>
+            <details>
+              <summary>Intégrer la figure datée</summary>
+              <label>
+                HTML autonome avec sources et lien de vérification
+                <textarea readonly rows="4">{code}</textarea>
+              </label>
+              <button
+                type="button"
+                class="button small"
+                data-copy="html"
+                hidden
+              >
+                Copier le code HTML
+              </button>
+            </details>
+            <span role="status"></span>
+            <details>
+              <summary>Rapports des instituts</summary>
+              <ul>
+                {graphic.sources.map((s) => (
+                  <li>
+                    <a href={s.url} rel="noreferrer">
+                      {s.label} ↗
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          </div>
+        </div>
+      </section>
+    ))}
+  </article>
+</Base>
+<script>
+  for (const button of document.querySelectorAll<HTMLButtonElement>(
+    '[data-copy]',
+  )) {
+    button.hidden = false;
+    button.addEventListener('click', async () => {
+      const section = button.closest('section')!;
+      const radio = section.querySelector<HTMLElement>('[data-radio]')!;
+      const area = section.querySelector('textarea')!;
+      const text =
+        button.dataset.copy === 'radio' ? radio.textContent : area.value;
+      const status = section.querySelector('[role=status]')!;
+      try {
+        await navigator.clipboard.writeText(text ?? '');
+        status.textContent = 'Copié.';
+      } catch {
+        if (button.dataset.copy === 'radio') {
+          const range = document.createRange();
+          range.selectNodeContents(radio);
+          window.getSelection()?.removeAllRanges();
+          window.getSelection()?.addRange(range);
+        } else {
+          area.focus();
+          area.select();
+        }
+        status.textContent = 'Texte sélectionné. Utilisez la commande Copier.';
+      }
+    });
+  }
+</script>
