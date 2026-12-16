@@ -168,6 +168,12 @@ func TestEnglishDiscoveryAliases(t *testing.T) {
 		"TV coverage":                "Television coverage",
 		"Starting dates":             "Start dates",
 		"Years out of work":          "Years of unemployment",
+		"Funded by grants":           "Grant funding",
+		"Eligible for training":      "Qualifies for training",
+		"Kept pace with prices":      "Track prices",
+		"Backing the contender":      "Endorse candidate",
+		"Back office":                "Administrative",
+		"Send it back":               "Return",
 	} {
 		if !slices.Equal(englishProseTerms(a), englishProseTerms(b)) {
 			t.Errorf("%q vs %q", a, b)
@@ -175,6 +181,68 @@ func TestEnglishDiscoveryAliases(t *testing.T) {
 	}
 	if slices.Contains(englishProseTerms("called officials"), "cancel") {
 		t.Fatal("partial phrase expanded")
+	}
+}
+
+func TestEnglishDiscoveryQuantities(t *testing.T) {
+	for literal, digits := range map[string]string{
+		"Three hundred tickets": "300 tickets",
+		"TWENTY-SIX per cent":   "26%",
+		"thirteen percent":      "13 %",
+		"7,5 per cent":          "7.5%",
+		".5%":                   "0.5%",
+		"1,200 percent":         "1200%",
+	} {
+		got, want := englishProseTerms(literal), englishProseTerms(digits)
+		if len(want) == 0 || !slices.Equal(got, want) {
+			t.Errorf("%q %v vs %q %v", literal, got, digits, want)
+		}
+	}
+	rate := englishProseTerms("five percent")
+	for _, other := range []string{"5.5%", ".5%", "15%", "50%", "five cents", "five hundred"} {
+		if slices.Equal(rate, englishProseTerms(other)) {
+			t.Errorf("confused five percent with %q", other)
+		}
+	}
+	idx := storyIndex{}
+	idx.addText("test", "Back roads", "Steady pace", "three hundred")
+	if len(idx["300"]) != 0 || len(idx["track"]) != 0 || len(idx["signature"]) != 0 {
+		t.Fatal("inferred phrase from unrelated or unordered words")
+	}
+}
+
+func TestEnglishStoryBudgetScope(t *testing.T) {
+	docs := []englishStory{
+		{ID: "single", Title: "Senate reviews energy budget", Description: "Wind farms"},
+		{ID: "both", Title: "Senate reviews energy policy", Description: "Transport and energy budgets"},
+		{ID: "art", Title: "Museum exhibits", Description: "New artists"},
+		{ID: "crops", Title: "Farm harvest", Description: "Wheat prices"},
+		{ID: "school", Title: "School meals", Description: "Teachers"},
+		{ID: "water", Title: "Water supply", Description: "Canals"},
+	}
+	for brief := range 2 {
+		docs[0].OriginalURL, docs[1].OriginalURL = "", ""
+		docs[brief].OriginalURL = "/breves/" + docs[brief].ID + "/"
+		for range 2 {
+			ed := englishEdition{stories: map[string]englishStory{}, terms: storyIndex{}}
+			for _, d := range docs {
+				if !ed.addStory(d) {
+					t.Fatal(d.ID)
+				}
+			}
+			for query, want := range map[string]string{
+				"Energy budgets under Senate review": "both",
+				"Energy budget under Senate review":  "single",
+				"Energy budgets Senate reviews wind": "single",
+				"Senate reviews energy budget":       "single",
+			} {
+				got := ed.findStories(query)
+				if len(got) == 0 || got[0].ID != want {
+					t.Errorf("%q: got %v, want %s", query, got, want)
+				}
+			}
+			slices.Reverse(docs)
+		}
 	}
 }
 
@@ -231,6 +299,10 @@ func TestEnglishFocusProtectsDistinctiveTitle(t *testing.T) {
 	other.titleFrequency = 5
 	if !other.moreFocusedThan(top, 1) {
 		t.Fatal("ignored distinctive headline")
+	}
+	top.weight, other.weight = 11, 5
+	if other.moreFocusedThan(top, 1) {
+		t.Fatal("short headline displaced a much more complete match")
 	}
 }
 

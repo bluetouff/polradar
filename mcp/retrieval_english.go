@@ -24,7 +24,7 @@ var englishSearchConcept = func() map[string]string {
 		"pension retirement retire retiree", "child children kid minor", "wage salary pay",
 		"citizen citizenship nationality", "doctor physician gp", "poll survey polling",
 		"election electoral", "president presidential", "commitment promise pledge",
-		"change revision revise revised", "fund financing funding finance", "signature endorsement endorse endorsed sponsorship",
+		"change revision revise revised", "fund financing funding funded finance", "signature endorsement endorse endorsed sponsorship",
 		"encrypt encrypted encryption", "vote voting voted voter", "family household",
 		"responsibility responsible duty", "region regional", "municipality municipal city town",
 		"tax taxes", "cost costing costed", "birth born", "budget budgeting",
@@ -39,6 +39,7 @@ var englishSearchConcept = func() map[string]string {
 		"work working worked employment", "training retraining", "alliance coalition",
 		"protection protect safeguard", "insoumise lfi", "assembly mp mps deputies",
 		"invite invited invitation", "candidate contender hopeful", "visit visiting visited",
+		"qualify qualifies eligible eligibility qualifying qualified",
 		"filed lodged", "cancel cancelled canceled cancellation", "television tv", "start started starting",
 	} {
 		terms := strings.Fields(group)
@@ -65,17 +66,69 @@ var englishDiscoveryPhrases = []englishAlias{
 	alias("front line", "frontline"),
 	alias("(?:dropped|drops?) out", "withdraw"),
 	alias("nis 2", "nis2"),
+	alias("(?:keep|keeps|keeping|kept) pace with", "track"),
+	alias("(?:backs?|backed|backing) (?:a |the )?(?:presidential )?(?:hopeful|candidate|contender)s?", "endorse candidate"),
+}
+
+// Bind the unit to its value before tokenization. A single digit would be
+// dropped, and a decimal rate could otherwise match a different whole rate.
+// Only use adjacent words in prose, never the sorted body vocabulary.
+const englishUnitWord = `one|two|three|four|five|six|seven|eight|nine`
+const englishTensWord = `twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety`
+
+var englishHundreds = regexp.MustCompile(`\b(?:` + englishUnitWord + `)[ -]hundred\b`)
+var englishRate = regexp.MustCompile(`(?:\.[0-9]+|\b(?:[0-9]+(?:[.,][0-9]+)?|zero|` + englishUnitWord +
+	`|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|(?:` + englishTensWord + `)(?:[ -](?:` + englishUnitWord + `))?))[ -]*(?:%|per[ -]?cent\b)`)
+var englishNumbers = map[string]string{
+	"zero": "0", "one": "1", "two": "2", "three": "3", "four": "4", "five": "5",
+	"six": "6", "seven": "7", "eight": "8", "nine": "9", "ten": "10",
+	"eleven": "11", "twelve": "12", "thirteen": "13", "fourteen": "14", "fifteen": "15",
+	"sixteen": "16", "seventeen": "17", "eighteen": "18", "nineteen": "19",
+	"twenty": "20", "thirty": "30", "forty": "40", "fifty": "50", "sixty": "60",
+	"seventy": "70", "eighty": "80", "ninety": "90",
+}
+
+func englishQuantityTerms(text string) string {
+	text = strings.ToLower(text)
+	if strings.Contains(text, "hundred") {
+		text = englishHundreds.ReplaceAllStringFunc(text, func(s string) string {
+			return englishNumbers[s[:strings.IndexAny(s, " -")]] + "00"
+		})
+	}
+	if !strings.Contains(text, "%") && !strings.Contains(text, "cent") {
+		return text
+	}
+	return englishRate.ReplaceAllStringFunc(text, func(s string) string {
+		value := strings.TrimRight(s[:strings.IndexAny(s, "%p")], " -")
+		if number, ok := englishNumbers[value]; ok {
+			return number + "pct"
+		}
+		if pos := strings.IndexAny(value, " -"); pos >= 0 {
+			return strings.TrimSuffix(englishNumbers[value[:pos]], "0") + englishNumbers[value[pos+1:]] + "pct"
+		}
+		if strings.HasPrefix(value, ".") {
+			value = "0" + value
+		}
+		return strings.ReplaceAll(strings.ReplaceAll(value, ".", "d"), ",", "d") + "pct"
+	})
 }
 
 func englishProseTerms(text string) []string {
+	text = englishQuantityTerms(englishNumericGroups(text))
 	for _, a := range englishDiscoveryPhrases {
 		text = a.pattern.ReplaceAllString(text, a.text)
 	}
 	return englishSearchTerms(text)
 }
 
+func englishNumericGroups(text string) string {
+	if !strings.Contains(text, ",") {
+		return text
+	}
+	return englishThousands.ReplaceAllStringFunc(text, func(n string) string { return strings.ReplaceAll(n, ",", "") })
+}
+
 func englishSearchTerms(text string) []string {
-	text = englishThousands.ReplaceAllStringFunc(text, func(n string) string { return strings.ReplaceAll(n, ",", "") })
 	var terms []string
 	for _, word := range strings.Fields(normalize(text)) {
 		if len(word) < 2 || englishSearchNoise[word] {
@@ -115,7 +168,7 @@ func (idx storyIndex) addText(id, title, summary, body string) {
 		weight float64
 	}{
 		// The body vocabulary is sorted and has no word order.
-		{englishSearchTerms(body), 1},
+		{englishSearchTerms(englishNumericGroups(body)), 1},
 		{englishProseTerms(summary), 2},
 		{englishProseTerms(title), 3},
 	} {
@@ -141,6 +194,11 @@ type storyMatch struct {
 // or summary also gives stronger evidence. Keep a rare identifying term
 // (for example the polling firm) when it already occurs in the title.
 func (m storyMatch) moreFocusedThan(top storyMatch, rarest int) bool {
+	// A shorter headline does not compensate for losing over half of
+	// the information matched by the leading story.
+	if 2*m.weight < top.weight {
+		return false
+	}
 	if top.titleFrequency == rarest && m.titleFrequency != rarest {
 		return false
 	}
@@ -166,6 +224,14 @@ func englishTopicOnly(question string) bool {
 		}
 	}
 	return false
+}
+
+// Stemming folds a pair of bills into a single bill. Preserve the plural
+// for budget comparisons, using only the reviewed headline and summary.
+var pluralBudgets = regexp.MustCompile(`(?i)\b(?:budgets|(?:finance|social security|welfare|appropriations?) bills)\b`)
+
+func (e englishStory) coversMultipleBudgets() bool {
+	return pluralBudgets.MatchString(e.Title) || pluralBudgets.MatchString(e.Description)
 }
 
 func (edition englishEdition) findStories(question string) []englishStory {
@@ -263,6 +329,16 @@ func (edition englishEdition) findStories(question string) []englishStory {
 			first, best = len(out), m
 		}
 		out = append(out, e)
+	}
+	// Resolve scope among admitted stories only. Keep an exact title or a
+	// stronger match even when a broader account of the vote is available.
+	if len(out) > 1 && !math.IsInf(best.score, 1) && pluralBudgets.MatchString(question) && !out[first].coversMultipleBudgets() {
+		for i, e := range out {
+			if scores[e.publicID()].weight >= best.weight && e.coversMultipleBudgets() {
+				first = i
+				break
+			}
+		}
 	}
 	if first > 0 {
 		winner := out[first]
