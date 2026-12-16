@@ -356,7 +356,22 @@ test('sur petit écran, les attributions comparées s’ouvrent directement en o
       .locator('[data-simulator-position]')
       .nth(5)
       .evaluate((proposal) => proposal.scrollIntoView());
-    await expect(tabs).toBeInViewport({ ratio: 1 });
+    // Chromium arrondit différemment la position sticky dans IntersectionObserver.
+    await expect
+      .poll(() =>
+        tabs.evaluate((element) => {
+          const { top, bottom, left, right } = element.getBoundingClientRect();
+          return (
+            top >= 0 &&
+            bottom <= window.innerHeight &&
+            left >= 0 &&
+            right <= window.innerWidth
+          );
+        }),
+      )
+      .toBe(true);
+    for (const tab of candidateTabs)
+      await expect(tab).toBeInViewport({ ratio: 1 });
     await candidateTabs[1].tap();
     await expectSelection(1);
     await expect(measureLinks[1]).toBeInViewport();

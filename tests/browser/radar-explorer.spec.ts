@@ -173,6 +173,7 @@ test('les tableaux paginés restent accessibles sans JavaScript', async ({
 
 test('English Radar supports keyboard searches, survey links and all five views at narrow widths', async ({
   page,
+  request,
 }) => {
   const requests: string[] = [];
   page.on('request', (req) => requests.push(req.url()));
@@ -208,10 +209,25 @@ test('English Radar supports keyboard searches, survey links and all five views 
   const slider = page.locator('#rx-slider');
   await slider.press('ArrowRight');
   await expect(slider).toHaveAttribute('aria-valuetext', '8 Dec 2026');
-  await expect(page.locator('.rx-frozen a')).toHaveAttribute(
-    'href',
-    /^\/en\/radar\/editions\//,
+  const response = await request.get('/api/radar/explorer.json');
+  expect(response.ok()).toBe(true);
+  const { archives } = (await response.json()) as {
+    archives: { id: string; available: string; asOf: string }[];
+  };
+  const edition = archives.find(
+    (row) => row.available <= '2026-12-08' && row.asOf <= '2026-12-08',
   );
+  const frozen = page.locator('.rx-frozen');
+  if (edition) {
+    const href = '/en/radar/editions/' + edition.id + '/';
+    await expect(frozen.getByRole('link')).toHaveAttribute('href', href);
+    expect((await request.get(href)).ok()).toBe(true);
+  } else {
+    await expect(frozen.locator('a')).toHaveCount(0);
+    await expect(frozen).toHaveText(
+      'There is no verified archive for this date. Only the reconstructed view is available.',
+    );
+  }
   for (const view of [
     'scenarios',
     'sensibilite',
