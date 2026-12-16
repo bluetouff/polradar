@@ -376,7 +376,7 @@ func handler(data *store, activity *usage) http.Handler {
 			w.WriteHeader(http.StatusNotAcceptable)
 			return
 		}
-		transport.ServeHTTP(w, r)
+		transport.ServeHTTP(&mcpResponseWriter{ResponseWriter: w, accept: r.Header.Values("Accept-Encoding")}, r)
 	})
 }
 

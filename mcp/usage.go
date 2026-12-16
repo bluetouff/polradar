@@ -82,12 +82,13 @@ type report struct {
 	Tools   []perTool `json:"tools"`
 }
 type usage struct {
-	mu          sync.Mutex
-	path        string
-	records     usageFile
-	unavailable bool
-	dirty       bool
-	saveFailed  bool
+	checkpointMu sync.Mutex
+	mu           sync.Mutex
+	path         string
+	records      usageFile
+	unavailable  bool
+	dirty        bool
+	saveFailed   bool
 }
 
 func dateKey(t time.Time) string { return t.UTC().Format(time.DateOnly) }
@@ -186,7 +187,9 @@ func writeUsageFile(path string, records usageFile) error {
 	return dir.Sync()
 }
 
-func (u *usage) save() error {
+// splitLocked copies values into independent maps. No writer may access the
+// live counters after we release mu.
+func (u *usage) splitLocked() (usageFile, map[string]usageFile) {
 	legacy := usageFile{First: u.records.First, Days: map[string]map[string]counts{}}
 	extra := map[string]usageFile{}
 	for name := range separateUsageFiles {
@@ -204,18 +207,9 @@ func (u *usage) save() error {
 			selected[day][name] = count
 		}
 	}
-	if err := writeUsageFile(u.path, legacy); err != nil {
-		return err
-	}
-	for name, checkpoint := range extra {
-		if len(checkpoint.Days) != 0 {
-			if err := writeUsageFile(filepath.Join(filepath.Dir(u.path), separateUsageFiles[name]), checkpoint); err != nil {
-				return err
-			}
-		}
-	}
-	return nil
+	return legacy, extra
 }
+
 func (u *usage) record(name string, outcome counts, now time.Time) {
 	if !slices.Contains(toolNames, name) {
 		return
@@ -248,20 +242,47 @@ func (u *usage) record(name string, outcome counts, now time.Time) {
 	u.records.Days[key][name] = n
 	u.dirty = true
 }
+
 func (u *usage) checkpoint() error {
+	return u.checkpointWith(writeUsageFile)
+}
+
+func (u *usage) checkpointWith(write func(string, usageFile) error) error {
+	// Serialize snapshots through rename, including the final shutdown flush.
+	// A slow fsync must not hold up an MCP reply or a statistics read.
+	u.checkpointMu.Lock()
+	defer u.checkpointMu.Unlock()
 	u.mu.Lock()
-	defer u.mu.Unlock()
 	if u.unavailable {
+		u.mu.Unlock()
 		return errors.New("Compteurs indisponibles.")
 	}
 	if !u.dirty {
+		u.mu.Unlock()
 		return nil
 	}
-	err := u.save()
+	legacy, extra := u.splitLocked()
+	path := u.path
+	u.dirty = false
+	u.mu.Unlock()
+
+	err := write(path, legacy)
+	for name, checkpoint := range extra {
+		if err != nil {
+			break
+		}
+		if len(checkpoint.Days) != 0 {
+			err = write(filepath.Join(filepath.Dir(path), separateUsageFiles[name]), checkpoint)
+		}
+	}
+	u.mu.Lock()
 	u.saveFailed = err != nil
-	u.dirty = u.saveFailed
+	// A record arriving during the write belongs to the next checkpoint.
+	u.dirty = u.dirty || u.saveFailed
+	u.mu.Unlock()
 	return err
 }
+
 func (u *usage) public(now time.Time) (report, error) {
 	u.mu.Lock()
 	defer u.mu.Unlock()

@@ -49,3 +49,60 @@ func TestSharedQuotaAndMinuteBoundary(t *testing.T) {
 		t.Fatal("nouvelle fenêtre")
 	}
 }
+
+// Stop the writer after the snapshot, before any file reaches disk. A record
+// and a read must both complete while the write is still blocked.
+func TestCheckpointDoesNotBlockCounters(t *testing.T) {
+	dir := t.TempDir()
+	now := time.Date(2026, 1, 1, 12, 0, 0, 0, time.UTC)
+	u := openUsage(dir, now)
+	u.record(answerTool, counts{Success: 1}, now)
+	entered, release := make(chan struct{}), make(chan struct{})
+	done := make(chan error, 1)
+	go func() {
+		done <- u.checkpointWith(func(path string, file usageFile) error {
+			if path == u.path {
+				close(entered)
+				<-release
+			}
+			return writeUsageFile(path, file)
+		})
+	}()
+	select {
+	case <-entered:
+	case <-time.After(5 * time.Second):
+		close(release)
+		t.Fatal("writer did not start")
+	}
+	read := make(chan bool, 1)
+	go func() {
+		u.record(answerTool, counts{Empty: 1}, now)
+		u.record("polradar_search", counts{Success: 1}, now)
+		r, err := u.public(now)
+		read <- err == nil && len(r.Days) == 1 && r.Days[0].counts == (counts{Success: 2, Empty: 1})
+	}()
+	select {
+	case ok := <-read:
+		if !ok {
+			t.Error("wrong totals during checkpoint")
+		}
+	case <-time.After(3 * time.Second):
+		t.Error("disk write blocked counters")
+	}
+	close(release)
+	if err := <-done; err != nil {
+		t.Fatal(err)
+	}
+	check := func(want counts) {
+		t.Helper()
+		r, err := openUsage(dir, now).public(now)
+		if err != nil || len(r.Days) != 1 || r.Days[0].counts != want {
+			t.Fatalf("restored %v, %v; want %v", r.Days, err, want)
+		}
+	}
+	check(counts{Success: 1})
+	if err := u.checkpoint(); err != nil {
+		t.Fatal(err)
+	}
+	check(counts{Success: 2, Empty: 1})
+}
