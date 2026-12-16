@@ -171,6 +171,7 @@
 }
 .poll-scope {
   margin: 1rem 0;
+  overflow-wrap: anywhere;
   padding: 0.8rem 1rem;
   background: var(--carbon-raised, #f0f6f5);
   font-size: 0.86rem;
