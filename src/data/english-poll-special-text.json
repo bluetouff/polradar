@@ -55,7 +55,8 @@
     "Échantillon représentatif de 1 039 personnes âgées de 18 ans et plus dans la population française.": "A representative sample of 1,039 people aged 18 and over from the French population.",
     "Échantillon représentatif de 2 000 personnes âgées de 18 ans et plus, en France.": "A representative sample of 2,000 people aged 18 and over in France.",
     "1 884 adultes représentatifs de la population française.": "1,884 adults representative of the French population.",
-    "1 205 personnes de 18 ans et plus résidant en Occitanie.": "1,205 adults living in Occitanie."
+    "1 205 personnes de 18 ans et plus résidant en Occitanie.": "1,205 adults living in Occitanie.",
+    "1 005 Français âgés de 18 ans et plus.": "1,005 French adults aged 18 or over."
   },
   "method": {
     "En ligne, quotas et redressement sur le sexe, l’âge, la catégorie socioprofessionnelle et la région. La notice annonce une marge d’erreur de ±1,4 à ±3,1 points pour les résultats d’ensemble.": "Online survey with quotas and weighting by sex, age, occupational group and region. The notice reports margins of error of ±1.4 to ±3.1 percentage points for the overall results.",
@@ -100,7 +101,9 @@
     "Questionnaire en ligne. Quotas selon le sexe, l’âge, la profession, la région et la catégorie d’agglomération.": "Online questionnaire with quotas by sex, age, occupation, region and type of urban area.",
     "Questionnaire sur panel en ligne, méthode des quotas, stratification et redressements sociodémographique et électoral.": "Online panel questionnaire with quotas, stratification, and sociodemographic and electoral weighting.",
     "Questionnaire en ligne, échantillon par quotas, redressements sociodémographique et politique. La marge indicative publiée va de ±1,0 à ±2,3 points pour l’échantillon total (95 %).": "Online quota survey with demographic and political weighting. The published indicative margin for the full sample ranges from ±1.0 to ±2.3 percentage points (95%).",
-    "Questionnaire en ligne par quotas de sexe, d’âge et de profession après stratification par département et taille d’agglomération. Les départements surreprésentés retrouvent leur poids régional après pondération. Redressements sociodémographique et politique.": "Online survey with quotas for sex, age and occupation, stratified by department and urban area size. Oversampled departments were weighted back to their share of the regional population. The results also reflect demographic and political adjustments."
+    "Questionnaire en ligne par quotas de sexe, d’âge et de profession après stratification par département et taille d’agglomération. Les départements surreprésentés retrouvent leur poids régional après pondération. Redressements sociodémographique et politique.": "Online survey with quotas for sex, age and occupation, stratified by department and urban area size. Oversampled departments were weighted back to their share of the regional population. The results also reflect demographic and political adjustments.",
+    "Questionnaire en ligne par quotas de sexe, âge et profession après stratification par région et taille d’agglomération. Redressements sociodémographique et politique (premiers tours de 2022 et 2024).": "Online quota survey by sex, age and occupation, stratified by region and town size. Sociodemographic and political weighting using first-round votes in 2022 and 2024.",
+    "Enquête en ligne par quotas de sexe, âge, diplôme et profession après stratification par région et catégorie d’agglomération.": "Online survey using quotas for sex, age, education and occupation after stratification by region and town size."
   },
   "publication": {
     "Baromètre publié par Linternaute.com": "Tracker published by Linternaute.com",
@@ -351,7 +354,11 @@
     "Capacité perçue à rassembler au-delà de son camp politique": "Perceived ability to build support beyond one’s own political camp",
     "Soutien à cinq initiatives régionales": "Support for five regional initiatives",
     "Application de la laïcité en Occitanie": "Application of secularism rules in Occitanie",
-    "Application de la laïcité en France": "Application of secularism rules in France"
+    "Application de la laïcité en France": "Application of secularism rules in France",
+    "Traits jugés applicables à David Lisnard": "Attributes seen as describing David Lisnard",
+    "Intérêt pour la présidentielle de 2027": "Interest in the 2027 presidential election",
+    "Priorités pour le vote présidentiel": "Priorities for the presidential vote",
+    "Thèmes perçus comme les plus présents dans la campagne": "Topics seen as most prominent in the campaign"
   },
   "question": {
     "Approuveriez-vous la tenue de cette primaire ?": "Would you support holding this primary?",
@@ -518,7 +525,11 @@
     "Qui, de Raphaël Glucksmann ou de François Hollande, paraît le plus en mesure de rassembler au-delà de son camp en 2027 ?": "Which figure, Raphaël Glucksmann or François Hollande, do respondents see as more likely to build support beyond their own political camp in 2027?",
     "Quelle proportion des personnes interrogées est plutôt favorable à chaque action de la Région ?": "What share of respondents would support each proposed regional initiative?",
     "Comment les habitants d’Occitanie jugent-ils l’application de la laïcité par les autorités publiques en Occitanie ?": "How do Occitanie residents rate the way public authorities apply secularism rules in Occitanie?",
-    "Comment les habitants d’Occitanie jugent-ils l’application de la laïcité par les autorités publiques en France ?": "How do Occitanie residents rate the way public authorities apply secularism rules in France?"
+    "Comment les habitants d’Occitanie jugent-ils l’application de la laïcité par les autorités publiques en France ?": "How do Occitanie residents rate the way public authorities apply secularism rules in France?",
+    "Quels traits décrivent bien David Lisnard selon les personnes interrogées ?": "Which attributes do respondents think describe David Lisnard well?",
+    "Dans quelle mesure la présidentielle de 2027 intéresse-t-elle les personnes interrogées ?": "How interested are respondents in the 2027 presidential election?",
+    "Quels thèmes compteront le plus dans le choix de vote ?": "Which issues will matter most when deciding how to vote?",
+    "De quels thèmes les candidats parlent-ils le plus selon les personnes interrogées ?": "Which issues do respondents think candidates discuss most often?"
   },
   "base": {
     "1 030 répondants à cette question, sur les 1 033 de l’enquête. Pourcentages redressés.": "1,030 of the 1,033 survey participants answered this question. Percentages are weighted.",
@@ -599,7 +610,8 @@
     "Sympathisants de Renaissance, du MoDem, d’Horizons, de l’UDI, de LR et de Nouvelle Énergie.": "Supporters of Renaissance, MoDem, Horizons, UDI, Les Républicains and Nouvelle Énergie.",
     "Votes exprimés parmi les personnes inscrites. L’effectif exprimé par scénario est indisponible.": "Stated voting choices among registered voters. The number of responses by scenario is unavailable.",
     "Ensemble national, sur les réponses valides à cette question. Échantillon total de 1 884 adultes. Résultats redressés publiés.": "National sample, valid responses to this question. The full sample comprises 1,884 adults. Published weighted results.",
-    "Les 1 205 adultes de l’échantillon régional. Résultats redressés.": "All 1,205 adults in the regional sample. Weighted results."
+    "Les 1 205 adultes de l’échantillon régional. Résultats redressés.": "All 1,205 adults in the regional sample. Weighted results.",
+    "1 000 adultes. Part des réponses « s’applique bien » à chaque affirmation.": "1,000 adults. Share saying each statement describes him well."
   },
   "note": {
     "21 % ne se prononcent pas.": "21% gave no opinion.",
@@ -664,7 +676,10 @@
     "Les totaux publiés sont de 29 % de oui et 68 % de non.": "The published totals are 29% yes and 68% no.",
     "Les totaux publiés sont de 18 % de oui et 80 % de non. Les personnalités sont testées séparément.": "The published totals are 18% yes and 80% no. The figures were tested separately.",
     "Les deux noms ont été proposés dans une même question.": "The two names appeared in the same question.",
-    "Chaque action est évaluée séparément. La Région a demandé que seules deux réponses soient proposées, plutôt favorable ou plutôt défavorable.": "Respondents rated each action separately. At the regional council’s request, the only options were broadly in favour or broadly opposed."
+    "Chaque action est évaluée séparément. La Région a demandé que seules deux réponses soient proposées, plutôt favorable ou plutôt défavorable.": "Respondents rated each action separately. At the regional council’s request, the only options were broadly in favour or broadly opposed.",
+    "Au total, 81 % se disent intéressés et 19 % peu ou pas intéressés.": "In total, 81% express interest and 19% express little or no interest.",
+    "Deux réponses possibles par personne.": "Up to two answers per person.",
+    "Deux réponses possibles. Il s’agit du ressenti des personnes interrogées, sans mesure du temps de parole.": "Up to two answers. Respondents gave their impressions. Airtime was not measured."
   },
   "label": {
     "A raison de refuser": "Is right to refuse",
@@ -1131,6 +1146,20 @@
     "Ressources pour les associations": "Resources for community organisations",
     "Globalement bien appliquée": "Generally applied well",
     "Application variable selon les autorités": "Varies by public authority",
-    "Globalement mal appliquée": "Generally applied poorly"
+    "Globalement mal appliquée": "Generally applied poorly",
+    "Courageux": "Courageous",
+    "Sympathique": "Likeable",
+    "Ouvert au dialogue": "Open to dialogue",
+    "Compétent": "Competent",
+    "Comprend la vie des Français": "Understands daily life in France",
+    "A la stature présidentielle": "Has presidential stature",
+    "Sincère": "Sincere",
+    "Proche de vos préoccupations": "Shares your concerns",
+    "Capable de redresser le pays": "Able to turn the country around",
+    "Un peu": "Somewhat interested",
+    "Pouvoir d’achat et coût de la vie": "Purchasing power and cost of living",
+    "Santé et accès aux soins": "Health and access to care",
+    "Réduction de la dette et des déficits": "Reducing debt and deficits",
+    "Chômage": "Unemployment"
   }
 }

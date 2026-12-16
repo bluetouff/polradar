@@ -5555,6 +5555,7 @@ const additionalAnswers: Record<string, string[]> = {
     'lisnard-supprimer-article-55-de-la-loi-sru-v1',
   ],
   'logement-offre-bati': [
+    'lepen-reunion-terrains-publics-logement-industrie-v1',
     'attal-ref-renforcer-incitations-maires-construction-logements-v1',
     'roussel-programme-remettre-un-million-logements-inoccupes-v1',
     'philippe-ffb-bailleurs-hlm-construire-marche-libre-v1',
@@ -7872,6 +7873,9 @@ const additionalAnswers: Record<string, string[]> = {
     'retailleau-supprimer-amenagements-automatiques-prison-v1',
   ],
   'institutions-services-outre-mer': [
+    'lepen-octroi-mer-importations-concurrentes-v1',
+    'lepen-reunion-terrains-publics-logement-industrie-v1',
+    'lepen-adapter-normes-europeennes-regions-ultraperipheriques-v1',
     'melenchon-outre-mer-plan-investissement-v1',
     'melenchon-martinique-octroi-de-mer-v1',
     'melenchon-outre-mer-distribution-plafond-v1',

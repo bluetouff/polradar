@@ -16,6 +16,9 @@ func TestLegislativeOutcomeIntent(t *testing.T) {
 		{"Comment le Sénat a-t-il tranché sur les bibliothèques ?", true},
 		{"Que proposent les députés pour les bibliothèques ?", false},
 		{"Quel programme a été adopté par les députés du parti ?", false},
+		{"Les députés ont-ils adopté le troisième programme national de renouvellement urbain ?", true},
+		{"Le programme de renouvellement urbain a-t-il été adopté par les députés ?", true},
+		{"Les députés du parti ont-ils adopté leur programme de campagne sur le renouvellement urbain ?", false},
 		{"Quelles intentions de vote mesure ce sondage pour les députés ?", false},
 	} {
 		if got := answerIntent(normalize(tc.question), nil, ""); (got == "scrutin") != tc.vote {
@@ -83,6 +86,9 @@ func TestPublishedEditorialVoteAnswer(t *testing.T) {
 		{"an17-10382", "Quel décompte à l’Assemblée pour le compromis sur l’aide sociale à l’enfance ?", "321", "5", "138", "adopté"},
 		{"an17-10382", "Le compromis sur la protection de l’enfance a-t-il été adopté par les députés ?", "321", "5", "138", "adopté"},
 		{"senat-2026-254", "Comment le Sénat a-t-il voté sur la nationalisation d’ArcelorMittal ?", "114", "230", "0", "rejeté"},
+		{"an17-10439", "Les députés ont-ils adopté le troisième programme national de renouvellement urbain ?", "98", "42", "25", "adopté"},
+		{"an17-10451", "Les députés ont-ils adopté les dérogations au PLU pour les opérations d’intérêt local ?", "89", "27", "35", "adopté"},
+		{"an17-10452", "Les députés ont-ils adopté la reconstruction après un sinistre de grande ampleur ?", "122", "0", "18", "adopté"},
 		{"an17-10425", "Les députés ont-ils approuvé l’information des victimes en cas de sortie de détention ?", "312", "0", "0", "adopté"},
 		{"an17-10425", "Quel est le résultat du scrutin sur l’alerte des victimes en cas de remise en liberté ?", "312", "0", "0", "adopté"},
 		{"an17-10425", "Vote du 14 décembre sur l’information des victimes avant une libération", "312", "0", "0", "adopté"},

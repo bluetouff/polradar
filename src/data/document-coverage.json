@@ -55861,5 +55861,47 @@
         "measureIds": ["lisnard-nov29-decaler-second-tour-apres-premier-mai"]
       }
     ]
+  },
+  {
+    "sourceId": "lepen-reunion-journal-20261215",
+    "perimeter": "Extraits du journal sur les importations taxées et la compensation aux collectivités",
+    "unit": "passage",
+    "checked": "2026-12-16",
+    "units": [
+      {
+        "id": "lepen-reunion-journal-20261215-124s",
+        "title": "2:04 à 3:51 · Importations concurrentes, chiffrage et compensation par l’État",
+        "sourceId": "lepen-reunion-journal-20261215-124s",
+        "measureIds": ["lepen-octroi-mer-importations-concurrentes"]
+      }
+    ]
+  },
+  {
+    "sourceId": "lepen-reunion-meeting-20261215",
+    "perimeter": "Passages du meeting sur l’octroi de mer, les terrains publics et les règles européennes à La Réunion",
+    "unit": "passage",
+    "checked": "2026-12-16",
+    "units": [
+      {
+        "id": "lepen-reunion-meeting-20261215-24s",
+        "title": "0:24 à 1:43 · Maintien de la taxe en cas de concurrence avec la production locale",
+        "sourceId": "lepen-reunion-meeting-20261215-24s",
+        "measureIds": ["lepen-octroi-mer-importations-concurrentes"]
+      },
+      {
+        "id": "lepen-reunion-meeting-20261215-167s",
+        "title": "2:47 à 3:32 · Logement social et terrains de l’État et du département",
+        "sourceId": "lepen-reunion-meeting-20261215-167s",
+        "measureIds": ["lepen-reunion-terrains-publics-logement-industrie"]
+      },
+      {
+        "id": "lepen-reunion-meeting-20261215-274s",
+        "title": "4:34 à 5:51 · Règles européennes dans les régions ultrapériphériques",
+        "sourceId": "lepen-reunion-meeting-20261215-274s",
+        "measureIds": [
+          "lepen-adapter-normes-europeennes-regions-ultraperipheriques"
+        ]
+      }
+    ]
   }
 ]

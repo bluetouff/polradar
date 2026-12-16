@@ -56,7 +56,10 @@ func asksRollCallTally(text string) bool {
 func asksLegislativeOutcome(text string) bool {
 	chamber := answerHas(text, "assemblee", "deputes", "senat", "senateurs", "parlement")
 	bill := answerHas(text, "loi", "texte", "ppl", "commission mixte paritaire", "cmp")
-	if (!chamber && !bill) || answerHas(text, "programme", "programmes", "intention de vote", "intentions de vote") {
+	// An urban renewal programme is itself the subject of legislation.
+	context := strings.ReplaceAll(text, "programme national de renouvellement urbain", "renouvellement urbain")
+	context = strings.ReplaceAll(context, "programme de renouvellement urbain", "renouvellement urbain")
+	if (!chamber && !bill) || answerHas(context, "programme", "programmes", "intention de vote", "intentions de vote") {
 		return false
 	}
 	return answerHas(text, "adopte", "adoptee", "rejete", "rejetee", "approuve", "approuvee",

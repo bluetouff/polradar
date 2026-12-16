@@ -1509,5 +1509,32 @@
         "scope": "223d18d3dedc3e1a3f41c25660b274781a8eac1c66e51b27554e23cf7ec3946b"
       }
     ]
+  },
+  {
+    "checked": "2026-12-16",
+    "population": "france-18-ans-inscrits",
+    "method": "opinionway-cawi-quotas-presidentielle-2022-t1-legislatives-2024-t1",
+    "base": "inscrits-certains-notes-9-10-suffrages-exprimes-colonne-publie",
+    "evidence": [
+      "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10400-pres-iv-vague-5-opinionway-26-novembre.pdf#page=3",
+      "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10433-pres-iv-opinionway-cnews-15-decembre.pdf#page=3"
+    ],
+    "observations": [
+      {
+        "id": "opinionway-2026-12-15-10433-p13",
+        "configuration": "lepen-melenchon",
+        "scope": "2fd960478728b5933627b15fb5ac990fa73958bc472ac024a6cf07d080a6c49c"
+      },
+      {
+        "id": "opinionway-2026-12-15-10433-p14",
+        "configuration": "lepen-glucksmann",
+        "scope": "1d4b16b5c206e255ee12ea7a815e823c8493545cd774253fc1ef707eb6d8fec2"
+      },
+      {
+        "id": "opinionway-2026-12-15-10433-p15",
+        "configuration": "lepen-lisnard",
+        "scope": "64f94e2628782f3c633e3efc0ec732bad1b38e86c9285ff0325f3a5ee7ee9e47"
+      }
+    ]
   }
 ]

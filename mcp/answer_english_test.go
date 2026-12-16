@@ -262,6 +262,11 @@ func TestEnglishNaturalPolicyPhrases(t *testing.T) {
 		"retirement reforms in France":       "réforme des retraites",
 		"reforms to France’s pension system": "réforme des retraites",
 		"cost of living":                     "pouvoir d’achat",
+		"dock dues on imports":               "octroi de mer sur importations",
+		"public land":                        "terrains publics",
+		"EU standards":                       "normes européennes",
+		"European rules":                     "normes européennes",
+		"outermost regions":                  "régions ultrapériphériques",
 		"minimum wage":                       "SMIC",
 		"inheritance tax":                    "droits de succession",
 		"health care reform":                 "réforme de la santé",
@@ -276,7 +281,7 @@ func TestEnglishNaturalPolicyPhrases(t *testing.T) {
 	}
 	for _, query := range []string{
 		"réforme des retraites", "Retrouve « pension reform »", "Contexte https://example.org/pension-reform",
-		"Retrouve « loss of citizenship »", "antisocial behaviours",
+		"Retrouve « loss of citizenship »", "antisocial behaviours", "Retrouve « dock dues on imports »", "« public land »",
 	} {
 		if isEnglishQuestion(query) || englishQuestion(query) != query {
 			t.Errorf("changed an original or literal term: %q", query)

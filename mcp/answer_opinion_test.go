@@ -127,6 +127,33 @@ func TestOpinionStudyNamedQuantitativeQuestion(t *testing.T) {
 	}
 }
 
+func TestOpinionCampaignTopicsWithNamedInstitute(t *testing.T) {
+	c := opinionFixture()
+	study := &c.pollNotices.studies[0]
+	study.Tables[0].Title = "Priorités pour le vote présidentiel"
+	study.Tables[0].Question = "Quels sujets comptent pour votre vote ?"
+	study.Tables[1].Title = "Thèmes abordés dans la campagne"
+	study.Tables[1].Question = "De quels thèmes les candidats parlent-ils dans la campagne ?"
+	for i, question := range []string{
+		"Selon CSA, quelles priorités pour le vote présidentiel ?",
+		"Selon CSA, quels thèmes les candidats abordent-ils dans la campagne ?",
+	} {
+		got, handled := c.answerOpinion(question)
+		if !handled || len(got.Results) != 1 || got.Results[0].Facts[0].URLSource != study.Tables[i].SourceURL {
+			t.Errorf("%s : mauvais tableau (%s)", question, got.State)
+		}
+	}
+	for _, question := range []string{
+		"Quels thèmes les candidats abordent-ils dans la campagne ?",
+		"Selon CSA, quelles intentions de vote au premier tour pour les candidats de la campagne ?",
+		"Selon CSA, les députés ont-ils adopté les priorités pour le vote présidentiel au scrutin 361 ?",
+	} {
+		if _, handled := c.answerOpinion(question); handled {
+			t.Errorf("hors périmètre : %s", question)
+		}
+	}
+}
+
 func TestPublishedOpinionBudgetWithoutSurveyCue(t *testing.T) {
 	data := publishedStore(t)
 	c, err := data.load()

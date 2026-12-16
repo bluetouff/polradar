@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "checked": "2026-12-15",
+  "checked": "2026-12-16",
   "readingSources": [
     {
       "ballotId": "pe8-20170215-ceta",
@@ -2811,6 +2811,150 @@
         {
           "versionId": "roussel-ess-epargne-salariale-reprises-v1",
           "context": "Fabien Roussel propose de financer des reprises en coopérative. Le scrutin porte sur l’ensemble du compromis sur l’épargne salariale."
+        }
+      ]
+    },
+    {
+      "id": "an17-10439",
+      "chamber": "assemblee",
+      "term": "17e législature",
+      "number": 10439,
+      "contextOnly": true,
+      "date": "2026-12-15",
+      "dateKind": "seance",
+      "title": "Article premier du projet de loi visant la relance et la décentralisation du logement (nouvelle lecture)",
+      "shortTitle": "Logement, troisième programme national de renouvellement urbain",
+      "kind": "article",
+      "decision": "adopte",
+      "context": "L’article 1er prévoit un troisième programme national de renouvellement urbain. Le texte de la commission couvre la période 2026 à 2040 et vise en priorité les quartiers les plus fragiles. Le vote porte sur cet article en nouvelle lecture.",
+      "tally": {
+        "voters": 165,
+        "expressed": 140,
+        "majority": 71,
+        "for": 98,
+        "against": 42,
+        "abstained": 25,
+        "nonVoters": null
+      },
+      "source": {
+        "title": "Assemblée nationale · scrutin public n° 10439 du 15 décembre 2026",
+        "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10439",
+        "sha256": "6e2b330d799442ededc3a24f2f7a1f1d8d0edd9f1350e8d8c06abde25f75f5ac",
+        "checkedAt": "2026-12-16T08:17:35+01:00",
+        "locator": "Synthèse du vote et mises au point."
+      },
+      "documents": [
+        {
+          "title": "Assemblée nationale · texte de la commission n° 3604, articles 1er, 2 et 2 bis A",
+          "url": "https://www.assemblee-nationale.fr/dyn/opendata/PRJLANR5L17BTC3604.html"
+        },
+        {
+          "title": "Assemblée nationale · dossier législatif",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/dossiers/DLR5L17N54608"
+        }
+      ],
+      "positions": [],
+      "rectification": null,
+      "relatedProposals": [
+        {
+          "versionId": "retailleau-lr-logement-arreter-renouvellement-anru-2030-v1",
+          "context": "Les Républicains proposent de respecter les engagements en cours et de ne pas lancer de troisième programme. L’article en prévoit un. Ce rapprochement ne vaut pas vote personnel de Bruno Retailleau."
+        }
+      ]
+    },
+    {
+      "id": "an17-10451",
+      "chamber": "assemblee",
+      "term": "17e législature",
+      "number": 10451,
+      "contextOnly": true,
+      "date": "2026-12-15",
+      "dateKind": "seance",
+      "title": "Article 2 du projet de loi visant la relance et la décentralisation du logement (nouvelle lecture)",
+      "shortTitle": "Logement, dérogations au plan local d’urbanisme dans les opérations d’intérêt local",
+      "kind": "article",
+      "decision": "adopte",
+      "context": "L’article 2 permettrait de déroger au plan local d’urbanisme dans un périmètre défini pour répondre à une pénurie de logements ou d’hébergements, ou la prévenir. Le texte de la commission prévoit une demande motivée de l’autorité compétente et un arrêté du préfet.",
+      "tally": {
+        "voters": 151,
+        "expressed": 116,
+        "majority": 59,
+        "for": 89,
+        "against": 27,
+        "abstained": 35,
+        "nonVoters": null
+      },
+      "source": {
+        "title": "Assemblée nationale · scrutin public n° 10451 du 15 décembre 2026",
+        "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10451",
+        "sha256": "56a28ca0a97f87bcb5e41a28227a28fb38b73a83fe8a2d543921e7fb9f4099dc",
+        "checkedAt": "2026-12-16T08:17:17+01:00",
+        "locator": "Synthèse du vote et mises au point."
+      },
+      "documents": [
+        {
+          "title": "Assemblée nationale · texte de la commission n° 3604, articles 1er, 2 et 2 bis A",
+          "url": "https://www.assemblee-nationale.fr/dyn/opendata/PRJLANR5L17BTC3604.html"
+        },
+        {
+          "title": "Assemblée nationale · dossier législatif",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/dossiers/DLR5L17N54608"
+        }
+      ],
+      "positions": [],
+      "rectification": "Emmanuel Riotte a indiqué avoir voulu voter pour. Le décompte publié reste inchangé.",
+      "relatedProposals": [
+        {
+          "versionId": "roussel-reserver-dans-les-plans-locaux-durbanisme-du-foncier-pour-le-logement-social-v1",
+          "context": "Fabien Roussel propose de réserver des terrains au logement social dans les plans locaux d’urbanisme. Le scrutin concerne les possibilités de déroger au plan pour accroître l’offre de logements."
+        }
+      ]
+    },
+    {
+      "id": "an17-10452",
+      "chamber": "assemblee",
+      "term": "17e législature",
+      "number": 10452,
+      "contextOnly": true,
+      "date": "2026-12-15",
+      "dateKind": "seance",
+      "title": "Article 2 bis A du projet de loi visant la relance et la décentralisation du logement (nouvelle lecture)",
+      "shortTitle": "Logement, reconstruction après un sinistre de grande ampleur",
+      "kind": "article",
+      "decision": "adopte",
+      "context": "L’article 2 bis A prévoit de permettre la reconstruction ou la réfection de bâtiments régulièrement édifiés après un sinistre de grande ampleur, même si les règles locales d’urbanisme y font obstacle. Le texte de la commission prévoit un décret qui désigne les communes concernées.",
+      "tally": {
+        "voters": 140,
+        "expressed": 122,
+        "majority": 62,
+        "for": 122,
+        "against": 0,
+        "abstained": 18,
+        "nonVoters": null
+      },
+      "source": {
+        "title": "Assemblée nationale · scrutin public n° 10452 du 15 décembre 2026",
+        "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10452",
+        "sha256": "67edcf84a771fc5e39a6f674d592e64d653a90d3214ea90591b04dbf9e72ef7e",
+        "checkedAt": "2026-12-16T08:17:15+01:00",
+        "locator": "Synthèse du vote et mises au point."
+      },
+      "documents": [
+        {
+          "title": "Assemblée nationale · texte de la commission n° 3604, articles 1er, 2 et 2 bis A",
+          "url": "https://www.assemblee-nationale.fr/dyn/opendata/PRJLANR5L17BTC3604.html"
+        },
+        {
+          "title": "Assemblée nationale · dossier législatif",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/dossiers/DLR5L17N54608"
+        }
+      ],
+      "positions": [],
+      "rectification": null,
+      "relatedProposals": [
+        {
+          "versionId": "lepen-mayotte-reconstruction-indemnisation-chido-v1",
+          "context": "La campagne de Marine Le Pen évoque la reconstruction et les indemnisations à Mayotte après Chido. L’article 2 bis A traite des autorisations d’urbanisme après un sinistre majeur, sans limiter le dispositif à Mayotte."
         }
       ]
     }

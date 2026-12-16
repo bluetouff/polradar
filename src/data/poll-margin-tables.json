@@ -151,6 +151,33 @@
           "margins": [1.4, 1.8, 2.3]
         }
       ]
+    },
+    {
+      "notice": "10433",
+      "institute": "OpinionWay",
+      "url": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10433-pres-iv-opinionway-cnews-15-decembre.pdf",
+      "page": 4,
+      "sha256": "77f02484326751fbc11281f87b8c6f9d1315013d4c46e2291eb83fbb2479d85d",
+      "confidence": 95,
+      "description": "Repères à 95 % pour 500 et 600 personnes, les 757 inscrits certains de voter et les 1 001 inscrits. Les bases exprimées vont de 517 à 703 personnes.",
+      "rows": [
+        {
+          "people": 500,
+          "margins": [2.6, 3.5, 4.4]
+        },
+        {
+          "people": 600,
+          "margins": [2.4, 3.2, 4]
+        },
+        {
+          "people": 757,
+          "margins": [2.1, 2.8, 3.6]
+        },
+        {
+          "people": 1001,
+          "margins": [1.9, 2.5, 3.1]
+        }
+      ]
     }
   ]
 }

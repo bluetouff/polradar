@@ -1,5 +1,224 @@
 [
   {
+    "downloadId": "2461",
+    "number": "10431",
+    "category": "opinion",
+    "title": "Présidentielle 2027, priorités de vote et thèmes perçus de la campagne",
+    "institute": "Odoxa",
+    "pdfUrl": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10431-pres-barometre-politique-odoxa-15-decembre.pdf",
+    "scope": "Les personnes interrogées distinguent les sujets qui compteront pour leur vote de ceux dont les candidats parlent le plus à leurs yeux. Cette seconde réponse mesure une perception du débat.",
+    "commissioner": "Mascaret, Public Sénat, Presse régionale et Le Nouvel Obs",
+    "fieldworkStart": "2026-12-09",
+    "fieldworkEnd": "2026-12-10",
+    "population": "1 005 Français âgés de 18 ans et plus.",
+    "method": "Enquête en ligne par quotas de sexe, âge, diplôme et profession après stratification par région et catégorie d’agglomération.",
+    "methodPage": 1,
+    "publication": {
+      "label": "Publication et résultats Odoxa",
+      "url": "https://www.odoxa.fr/sondage/lisnard-toujours-plus-haut-et-philippe-toujours-plus-bas/",
+      "date": "2026-12-15",
+      "pdfUrl": "https://www.odoxa.fr/wp-content/uploads/2026/12/Barometre-Politique-Odoxa-Decembre-2026.pdf"
+    },
+    "tables": [
+      {
+        "title": "Intérêt pour la présidentielle de 2027",
+        "page": 3,
+        "resultPage": 19,
+        "question": "Dans quelle mesure la présidentielle de 2027 intéresse-t-elle les personnes interrogées ?",
+        "base": "Ensemble des 1 005 Français interrogés, 18 ans et plus. Résultats redressés.",
+        "results": [
+          {
+            "label": "Beaucoup",
+            "percentage": 47
+          },
+          {
+            "label": "Un peu",
+            "percentage": 34
+          },
+          {
+            "label": "Pas vraiment",
+            "percentage": 12
+          },
+          {
+            "label": "Pas du tout",
+            "percentage": 7
+          }
+        ],
+        "note": "Au total, 81 % se disent intéressés et 19 % peu ou pas intéressés."
+      },
+      {
+        "title": "Priorités pour le vote présidentiel",
+        "page": 3,
+        "resultPage": 21,
+        "question": "Quels thèmes compteront le plus dans le choix de vote ?",
+        "base": "Ensemble des 1 005 Français interrogés, 18 ans et plus. Résultats redressés.",
+        "results": [
+          {
+            "label": "Pouvoir d’achat et coût de la vie",
+            "percentage": 56
+          },
+          {
+            "label": "Sécurité",
+            "percentage": 26
+          },
+          {
+            "label": "Santé et accès aux soins",
+            "percentage": 26
+          },
+          {
+            "label": "Réduction de la dette et des déficits",
+            "percentage": 24
+          },
+          {
+            "label": "Immigration",
+            "percentage": 22
+          },
+          {
+            "label": "Éducation",
+            "percentage": 14
+          },
+          {
+            "label": "Environnement",
+            "percentage": 12
+          },
+          {
+            "label": "Fiscalité",
+            "percentage": 7
+          },
+          {
+            "label": "Chômage",
+            "percentage": 6
+          },
+          {
+            "label": "Sans réponse",
+            "percentage": 1
+          }
+        ],
+        "note": "Deux réponses possibles par personne."
+      },
+      {
+        "title": "Thèmes perçus comme les plus présents dans la campagne",
+        "page": 3,
+        "resultPage": 22,
+        "question": "De quels thèmes les candidats parlent-ils le plus selon les personnes interrogées ?",
+        "base": "Ensemble des 1 005 Français interrogés, 18 ans et plus. Résultats redressés.",
+        "results": [
+          {
+            "label": "Immigration",
+            "percentage": 43
+          },
+          {
+            "label": "Pouvoir d’achat et coût de la vie",
+            "percentage": 42
+          },
+          {
+            "label": "Réduction de la dette et des déficits",
+            "percentage": 33
+          },
+          {
+            "label": "Sécurité",
+            "percentage": 25
+          },
+          {
+            "label": "Fiscalité",
+            "percentage": 16
+          },
+          {
+            "label": "Éducation",
+            "percentage": 9
+          },
+          {
+            "label": "Santé et accès aux soins",
+            "percentage": 7
+          },
+          {
+            "label": "Environnement",
+            "percentage": 7
+          },
+          {
+            "label": "Chômage",
+            "percentage": 5
+          },
+          {
+            "label": "Sans réponse",
+            "percentage": 1
+          }
+        ],
+        "note": "Deux réponses possibles. Il s’agit du ressenti des personnes interrogées, sans mesure du temps de parole."
+      }
+    ]
+  },
+  {
+    "downloadId": "2460",
+    "number": "10432",
+    "category": "opinion",
+    "title": "Les traits d’image associés à David Lisnard",
+    "institute": "Ifop",
+    "pdfUrl": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10432-pres-le-regard-des-francais-sur-david-lisnard-ifop-15-decembre.pdf",
+    "scope": "Les personnes interrogées choisissent pour chaque trait entre « s’applique bien » et « s’applique mal ». Paris Match n’a pas proposé de réponse sans opinion. Les neuf traits sont évalués séparément.",
+    "commissioner": "Paris Match",
+    "fieldworkStart": "2026-12-10",
+    "fieldworkEnd": "2026-12-11",
+    "population": "1 000 adultes représentatifs de la population française.",
+    "method": "Questionnaire en ligne par quotas de sexe, âge et profession après stratification par région et taille d’agglomération. Redressements sociodémographique et politique (premiers tours de 2022 et 2024).",
+    "methodPage": 3,
+    "tables": [
+      {
+        "title": "Traits jugés applicables à David Lisnard",
+        "page": 7,
+        "question": "Quels traits décrivent bien David Lisnard selon les personnes interrogées ?",
+        "base": "1 000 adultes. Part des réponses « s’applique bien » à chaque affirmation.",
+        "results": [
+          {
+            "label": "Courageux",
+            "percentage": 50.7,
+            "rawPercentage": 53.7
+          },
+          {
+            "label": "Sympathique",
+            "percentage": 47.6,
+            "rawPercentage": 48.2
+          },
+          {
+            "label": "Ouvert au dialogue",
+            "percentage": 46.4,
+            "rawPercentage": 47.3
+          },
+          {
+            "label": "Compétent",
+            "percentage": 45.4,
+            "rawPercentage": 47.6
+          },
+          {
+            "label": "Comprend la vie des Français",
+            "percentage": 42.5,
+            "rawPercentage": 43
+          },
+          {
+            "label": "A la stature présidentielle",
+            "percentage": 40.4,
+            "rawPercentage": 42.9
+          },
+          {
+            "label": "Sincère",
+            "percentage": 39.7,
+            "rawPercentage": 40.7
+          },
+          {
+            "label": "Proche de vos préoccupations",
+            "percentage": 33.2,
+            "rawPercentage": 34.8
+          },
+          {
+            "label": "Capable de redresser le pays",
+            "percentage": 33,
+            "rawPercentage": 36.1
+          }
+        ]
+      }
+    ]
+  },
+  {
     "downloadId": "2458",
     "number": "10428",
     "category": "opinion",

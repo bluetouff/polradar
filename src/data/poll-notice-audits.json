@@ -4427,5 +4427,51 @@
     "reason": "L’Ifop interroge des adultes résidant en Occitanie sur l’application de la laïcité et les actions que la Région pourrait mener. Ces questions ne mesurent aucune intention de vote.",
     "evidencePages": [3, 16, 17, 18],
     "outsideSeries": true
+  },
+  "2460": {
+    "number": "10432",
+    "checked": "2026-12-16",
+    "sha256": "c608474287d50091de6a05a6d6d99b6eb86ab9a9f2f9392ce2ff66adb2920d98",
+    "pages": [],
+    "scenarios": [],
+    "reason": "Les personnes interrogées jugent neuf traits d’image de David Lisnard. La notice ne mesure aucune intention de vote.",
+    "evidencePages": [3, 7],
+    "outsideSeries": true
+  },
+  "2461": {
+    "number": "10431",
+    "checked": "2026-12-16",
+    "sha256": "17d5e75f619b8c25f20c66f0f9f0247bb4b35f4087f2101bc71af0a96f46cef5",
+    "pages": [],
+    "scenarios": [],
+    "reason": "Les questions 4 à 6 portent sur l’intérêt pour la présidentielle, les priorités de vote et les sujets perçus de la campagne. Les résultats figurent aux pages 19, 21 et 22 du rapport Odoxa.",
+    "evidencePages": [1, 3],
+    "outsideSeries": true
+  },
+  "2462": {
+    "number": "10433",
+    "checked": "2026-12-16",
+    "sha256": "77f02484326751fbc11281f87b8c6f9d1315013d4c46e2291eb83fbb2479d85d",
+    "pages": [12, 13, 14, 15],
+    "scenarios": [
+      {
+        "id": "opinionway-2026-12-15-10433-p12",
+        "page": 12
+      },
+      {
+        "id": "opinionway-2026-12-15-10433-p13",
+        "page": 13
+      },
+      {
+        "id": "opinionway-2026-12-15-10433-p14",
+        "page": 14
+      },
+      {
+        "id": "opinionway-2026-12-15-10433-p15",
+        "page": 15
+      }
+    ],
+    "reason": "La colonne « Publié » distingue un premier tour et trois duels. Les scores reposent sur les choix exprimés des inscrits certains de voter. La non-expression est calculée séparément sur l’ensemble des répondants.",
+    "evidencePages": [1, 2, 3, 4, 12, 13, 14, 15]
   }
 }

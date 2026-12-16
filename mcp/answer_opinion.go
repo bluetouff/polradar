@@ -71,13 +71,21 @@ func (c *snapshot) answerOpinion(question string) (documentaryAnswer, bool) {
 		return documentaryAnswer{}, false
 	}
 	hasOpinionCue := answerHas(text, "etude", "enquete", "sondage", "barometre", "pourcentage", "proportion", "quelle part", "quel part", "combien de personnes")
+	hasInstitute := slices.ContainsFunc(studies, func(study opinionStudy) bool {
+		return namedPollField(text, study.Institute)
+	})
+	// A named pollster can introduce campaign issues without the word
+	// “survey”. Distinguish voting priorities from a parliamentary vote.
+	if hasInstitute && answerHas(text, "priorites", "themes", "sujets", "enjeux") &&
+		answerHas(text, "campagne", "candidats", "vote presidentiel", "priorites de vote", "presidentielle") &&
+		!answerHas(text, "deputes", "assemblee", "senat", "senateurs", "parlement", "scrutin", "scrutins", "amendement") &&
+		!answerBallot.MatchString(question) {
+		hasOpinionCue = true
+	}
 	if !explicit && (asksPollScenario(text) || (!hasOpinionCue && !answerHas(text, "combien")) ||
 		answerHas(text, "intentions de vote", "intention de vote", "premier tour", "second tour", "deuxieme tour", "1er tour", "2e tour")) {
 		return documentaryAnswer{}, false
 	}
-	hasInstitute := slices.ContainsFunc(studies, func(study opinionStudy) bool {
-		return namedPollField(text, study.Institute)
-	})
 	// A named institute lets a count request reach the table matcher.
 	// Explicit ballot questions still use the parliamentary route.
 	if !explicit && !hasOpinionCue &&

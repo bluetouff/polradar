@@ -43601,5 +43601,253 @@
         "percentage": 49.5
       }
     ]
+  },
+  {
+    "id": "opinionway-2026-12-15-10433-p12",
+    "institute": "OpinionWay",
+    "commissioner": "CNews",
+    "published": "2026-12-15",
+    "fieldworkStart": "2026-12-14",
+    "fieldworkEnd": "2026-12-15",
+    "sampleSize": 1032,
+    "registeredSample": 1001,
+    "usefulSample": 703,
+    "round": "premier",
+    "questionKey": "intention-vote-presidentielle-2027",
+    "population": "Inscrits certains d’aller voter et ayant exprimé une intention de vote.",
+    "method": "Questionnaire auto-administré en ligne, quotas et redressement sociodémographique et électoral (notice, p. 3).",
+    "noticePage": 12,
+    "noIntention": 14,
+    "noIntentionNote": "Part publiée sur la base de l’ensemble des répondants après redressement sociodémographique (notice, p. 3).",
+    "margin": {
+      "min": 1.6,
+      "max": 4,
+      "confidence": 95
+    },
+    "scenario": "Premier tour · 13 candidatures",
+    "noticeSource": "notice-commission-10433",
+    "rounding": "unite",
+    "results": [
+      {
+        "id": "arthaud",
+        "name": "Nathalie Arthaud",
+        "percentage": null,
+        "below": 1
+      },
+      {
+        "id": "melenchon",
+        "name": "Jean-Luc Mélenchon",
+        "percentage": 19
+      },
+      {
+        "id": "roussel",
+        "name": "Fabien Roussel",
+        "percentage": 1
+      },
+      {
+        "id": "glucksmann",
+        "name": "Raphaël Glucksmann",
+        "percentage": 12
+      },
+      {
+        "id": "villepin",
+        "name": "Dominique de Villepin",
+        "percentage": 2
+      },
+      {
+        "id": "attal",
+        "name": "Gabriel Attal",
+        "percentage": 2
+      },
+      {
+        "id": "philippe",
+        "name": "Édouard Philippe",
+        "percentage": 7
+      },
+      {
+        "id": "riner",
+        "name": "Teddy Riner",
+        "percentage": 1
+      },
+      {
+        "id": "retailleau",
+        "name": "Bruno Retailleau",
+        "percentage": 3
+      },
+      {
+        "id": "lisnard",
+        "name": "David Lisnard",
+        "percentage": 18
+      },
+      {
+        "id": "dupont-aignan",
+        "name": "Nicolas Dupont-Aignan",
+        "percentage": 1
+      },
+      {
+        "id": "zemmour",
+        "name": "Éric Zemmour",
+        "percentage": 2
+      },
+      {
+        "id": "lepen",
+        "name": "Marine Le Pen",
+        "percentage": 32
+      }
+    ],
+    "uncertainty": "Colonne « Publié ». Parmi les 757 inscrits certains de voter, 703 expriment un choix. La page 4 donne des repères à 95 % pour 600 et 757 personnes. Nathalie Arthaud est sous le seuil de 1 %.",
+    "surveyId": "opinionway-cnews-2026-12-14",
+    "question": {
+      "status": "verifiee",
+      "wording": "Si le premier tour de l’élection présidentielle avait lieu dimanche prochain, pour lequel des candidats suivants y aurait-il le plus de chances que vous votiez ?",
+      "sourceId": "notice-commission-10433",
+      "page": 12,
+      "checked": "2026-12-16",
+      "base": "Inscrits ayant donné une note de 9 ou 10 sur 10 à la probabilité d’aller voter et exprimant une intention."
+    }
+  },
+  {
+    "id": "opinionway-2026-12-15-10433-p13",
+    "institute": "OpinionWay",
+    "commissioner": "CNews",
+    "published": "2026-12-15",
+    "fieldworkStart": "2026-12-14",
+    "fieldworkEnd": "2026-12-15",
+    "sampleSize": 1032,
+    "registeredSample": 1001,
+    "usefulSample": 520,
+    "round": "second",
+    "questionKey": "intention-vote-presidentielle-2027",
+    "population": "Inscrits certains d’aller voter et ayant exprimé une intention de vote.",
+    "method": "Questionnaire auto-administré en ligne, quotas et redressement sociodémographique et électoral (notice, p. 3).",
+    "noticePage": 13,
+    "noIntention": 36,
+    "noIntentionNote": "Part publiée sur la base de l’ensemble des répondants après redressement sociodémographique (notice, p. 3).",
+    "margin": {
+      "min": 1.7,
+      "max": 4.4,
+      "confidence": 95
+    },
+    "scenario": "Second tour · Jean-Luc Mélenchon contre Marine Le Pen",
+    "noticeSource": "notice-commission-10433",
+    "rounding": "unite",
+    "results": [
+      {
+        "id": "melenchon",
+        "name": "Jean-Luc Mélenchon",
+        "percentage": 32
+      },
+      {
+        "id": "lepen",
+        "name": "Marine Le Pen",
+        "percentage": 68
+      }
+    ],
+    "uncertainty": "Colonne « Publié ». Parmi les 757 inscrits certains de voter, 520 expriment un choix. La page 4 donne des repères à 95 % pour 500 et 600 personnes, sans marge propre à ce duel.",
+    "surveyId": "opinionway-cnews-2026-12-14",
+    "question": {
+      "status": "verifiee",
+      "wording": "Si le second tour de l’élection présidentielle avait lieu dimanche prochain, pour lequel des candidats suivants y aurait-il le plus de chances que vous votiez ?",
+      "sourceId": "notice-commission-10433",
+      "page": 13,
+      "checked": "2026-12-16",
+      "base": "Inscrits ayant donné une note de 9 ou 10 sur 10 à la probabilité d’aller voter et exprimant une intention."
+    }
+  },
+  {
+    "id": "opinionway-2026-12-15-10433-p14",
+    "institute": "OpinionWay",
+    "commissioner": "CNews",
+    "published": "2026-12-15",
+    "fieldworkStart": "2026-12-14",
+    "fieldworkEnd": "2026-12-15",
+    "sampleSize": 1032,
+    "registeredSample": 1001,
+    "usefulSample": 587,
+    "round": "second",
+    "questionKey": "intention-vote-presidentielle-2027",
+    "population": "Inscrits certains d’aller voter et ayant exprimé une intention de vote.",
+    "method": "Questionnaire auto-administré en ligne, quotas et redressement sociodémographique et électoral (notice, p. 3).",
+    "noticePage": 14,
+    "noIntention": 29,
+    "noIntentionNote": "Part publiée sur la base de l’ensemble des répondants après redressement sociodémographique (notice, p. 3).",
+    "margin": {
+      "min": 1.7,
+      "max": 4.4,
+      "confidence": 95
+    },
+    "scenario": "Second tour · Raphaël Glucksmann contre Marine Le Pen",
+    "noticeSource": "notice-commission-10433",
+    "rounding": "unite",
+    "results": [
+      {
+        "id": "glucksmann",
+        "name": "Raphaël Glucksmann",
+        "percentage": 45
+      },
+      {
+        "id": "lepen",
+        "name": "Marine Le Pen",
+        "percentage": 55
+      }
+    ],
+    "uncertainty": "Colonne « Publié ». Parmi les 757 inscrits certains de voter, 587 expriment un choix. La page 4 donne des repères à 95 % pour 500 et 600 personnes, sans marge propre à ce duel.",
+    "surveyId": "opinionway-cnews-2026-12-14",
+    "question": {
+      "status": "verifiee",
+      "wording": "Si le second tour de l’élection présidentielle avait lieu dimanche prochain, pour lequel des candidats suivants y aurait-il le plus de chances que vous votiez ?",
+      "sourceId": "notice-commission-10433",
+      "page": 14,
+      "checked": "2026-12-16",
+      "base": "Inscrits ayant donné une note de 9 ou 10 sur 10 à la probabilité d’aller voter et exprimant une intention."
+    }
+  },
+  {
+    "id": "opinionway-2026-12-15-10433-p15",
+    "institute": "OpinionWay",
+    "commissioner": "CNews",
+    "published": "2026-12-15",
+    "fieldworkStart": "2026-12-14",
+    "fieldworkEnd": "2026-12-15",
+    "sampleSize": 1032,
+    "registeredSample": 1001,
+    "usefulSample": 517,
+    "round": "second",
+    "questionKey": "intention-vote-presidentielle-2027",
+    "population": "Inscrits certains d’aller voter et ayant exprimé une intention de vote.",
+    "method": "Questionnaire auto-administré en ligne, quotas et redressement sociodémographique et électoral (notice, p. 3).",
+    "noticePage": 15,
+    "noIntention": 36,
+    "noIntentionNote": "Part publiée sur la base de l’ensemble des répondants après redressement sociodémographique (notice, p. 3).",
+    "margin": {
+      "min": 1.7,
+      "max": 4.4,
+      "confidence": 95
+    },
+    "scenario": "Second tour · David Lisnard contre Marine Le Pen",
+    "noticeSource": "notice-commission-10433",
+    "rounding": "unite",
+    "results": [
+      {
+        "id": "lisnard",
+        "name": "David Lisnard",
+        "percentage": 51
+      },
+      {
+        "id": "lepen",
+        "name": "Marine Le Pen",
+        "percentage": 49
+      }
+    ],
+    "uncertainty": "Colonne « Publié ». Parmi les 757 inscrits certains de voter, 517 expriment un choix. La page 4 donne des repères à 95 % pour 500 et 600 personnes, sans marge propre à ce duel.",
+    "surveyId": "opinionway-cnews-2026-12-14",
+    "question": {
+      "status": "verifiee",
+      "wording": "Si le second tour de l’élection présidentielle avait lieu dimanche prochain, pour lequel des candidats suivants y aurait-il le plus de chances que vous votiez ?",
+      "sourceId": "notice-commission-10433",
+      "page": 15,
+      "checked": "2026-12-16",
+      "base": "Inscrits ayant donné une note de 9 ou 10 sur 10 à la probabilité d’aller voter et exprimant une intention."
+    }
   }
 ]
