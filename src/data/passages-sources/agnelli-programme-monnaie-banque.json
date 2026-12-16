@@ -1,0 +1,96 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://www.parti-reussirensemble.fr/programme/monnaie-banque/",
+  "sha256Original": "e9d31016c7b264794cb1b556a342bd69808f5ff4fa4f11cb4820b342ebb6cf23",
+  "passages": [
+    {
+      "texte": "1Renégocier le mandat de la BCE pour y inscrire l’emploi",
+      "repere": "Monnaie, banque et marchés · proposition 1 · pr-199b23 · v1",
+      "fragment": "monnaie-banque-1"
+    },
+    {
+      "texte": "3Que la BCE cesse de se délester de notre dette",
+      "repere": "Monnaie, banque et marchés · proposition 3 · pr-c89d58 · v1",
+      "fragment": "monnaie-banque-3"
+    },
+    {
+      "texte": "5Cibler plutôt qu’arroser les aides face aux chocs de prix",
+      "repere": "Monnaie, banque et marchés · proposition 5 · pr-f673c4 · v1",
+      "fragment": "monnaie-banque-5"
+    },
+    {
+      "texte": "6Revoir les conventions de mesure de l’inflation et du PIB",
+      "repere": "Monnaie, banque et marchés · proposition 6 · pr-1fd817 · v1",
+      "fragment": "monnaie-banque-6"
+    },
+    {
+      "texte": "7Quatre questions à poser au futur gouverneur de la Banque de France",
+      "repere": "Monnaie, banque et marchés · proposition 7 · pr-142123 · v1",
+      "fragment": "monnaie-banque-7"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "agnelli-pr-199b23",
+      "version": 1,
+      "repere": "Monnaie, banque et marchés · proposition 1 · pr-199b23 · v1",
+      "ancreFiche": "monnaie-banque-1",
+      "fragment": "monnaie-banque-1",
+      "empreinte": "182870e50682451acd2d47745808d6cf7231250ceb5526ab6f02422a0d3d0084",
+      "termes": ["1renégocier", "bce", "emploi", "inscrire", "mandat"]
+    },
+    {
+      "fiche": "agnelli-pr-c89d58",
+      "version": 1,
+      "repere": "Monnaie, banque et marchés · proposition 3 · pr-c89d58 · v1",
+      "ancreFiche": "monnaie-banque-3",
+      "fragment": "monnaie-banque-3",
+      "empreinte": "697c9b2689c5110efedf5bd1786aeb87125ed65f390b1ee688c5ee5f87ce75c3",
+      "termes": ["3que", "bce", "cesse", "dette", "délester"]
+    },
+    {
+      "fiche": "agnelli-pr-f673c4",
+      "version": 1,
+      "repere": "Monnaie, banque et marchés · proposition 5 · pr-f673c4 · v1",
+      "ancreFiche": "monnaie-banque-5",
+      "fragment": "monnaie-banque-5",
+      "empreinte": "ef0cadac063bdf22eed7f2f1fcde806461050680f371b28a7ca168d1fab11cac",
+      "termes": [
+        "5cibler",
+        "aides",
+        "arroser",
+        "chocs",
+        "face",
+        "plutôt",
+        "prix"
+      ]
+    },
+    {
+      "fiche": "agnelli-pr-1fd817",
+      "version": 1,
+      "repere": "Monnaie, banque et marchés · proposition 6 · pr-1fd817 · v1",
+      "ancreFiche": "monnaie-banque-6",
+      "fragment": "monnaie-banque-6",
+      "empreinte": "05bb308906b815889b4238f55ad304a0ceef6191c686883c48a8f6bde4f977f0",
+      "termes": ["6revoir", "conventions", "inflation", "mesure", "pib"]
+    },
+    {
+      "fiche": "agnelli-pr-142123",
+      "version": 1,
+      "repere": "Monnaie, banque et marchés · proposition 7 · pr-142123 · v1",
+      "ancreFiche": "monnaie-banque-7",
+      "fragment": "monnaie-banque-7",
+      "empreinte": "f91fa327206352d25dc73ada5e3d64c0cff62e460b01197c819ba96164fc8025",
+      "termes": [
+        "7quatre",
+        "banque",
+        "france",
+        "futur",
+        "gouverneur",
+        "poser",
+        "questions"
+      ]
+    }
+  ]
+}
