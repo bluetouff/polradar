@@ -329,6 +329,15 @@ const registry = [...groups].sort(([a], [b]) => a.localeCompare(b, 'fr'));
           option.disabled =
             option.value !== '' && option.value === filter.value;
         }
+        // L’ordre du DOM détermine aussi le parcours au clavier.
+        const list = groups[0]?.element.parentElement;
+        if (comparison.value) {
+          const first = groups.find(({ value }) => value === filter.value);
+          if (first?.element.previousElementSibling)
+            list?.prepend(first.element);
+        } else if (section.hasAttribute('data-comparing')) {
+          list?.append(...groups.map(({ element }) => element));
+        }
         section.toggleAttribute('data-comparing', comparison.value !== '');
       }
 

@@ -252,6 +252,36 @@ test('la comparaison de deux attributions masque les autres propositions', async
   }
 });
 
+test('les colonnes des retraites suivent l’ordre des sélecteurs puis retrouvent l’ordre initial', async ({
+  page,
+}) => {
+  await page.goto('/comparer/retraites/#autres-propositions-retraites');
+  const proposals = page.getByRole('region', {
+    name: 'Propositions par attribution',
+  });
+  const first = proposals.getByLabel('Première attribution');
+  const second = proposals.getByLabel('Deuxième attribution');
+  const summaries = proposals.locator('summary:visible');
+  await expect(first).toBeVisible();
+  const original = await summaries.allTextContents();
+  await first.selectOption({ label: 'Philippe Agnelli' });
+  await second.selectOption({ label: 'Gabriel Attal' });
+  await expect(summaries).toContainText(['Philippe Agnelli', 'Gabriel Attal']);
+
+  await first.selectOption({ label: 'Marine Le Pen' });
+  await expect(summaries).toContainText(['Marine Le Pen', 'Gabriel Attal']);
+  await first.selectOption({ label: 'Gabriel Attal' });
+  await expect(second).toHaveValue('');
+  await second.selectOption({ label: 'Philippe Agnelli' });
+  await expect(summaries).toContainText(['Gabriel Attal', 'Philippe Agnelli']);
+
+  await proposals
+    .getByRole('button', { name: 'Afficher toutes les attributions' })
+    .click();
+  await expect(summaries).toHaveText(original);
+  await expect(first).toBeFocused();
+});
+
 test('sur petit écran, les attributions comparées s’ouvrent directement en onglets au toucher et au clavier', async ({
   browser,
   baseURL,
@@ -356,6 +386,7 @@ test('sur petit écran, les attributions comparées s’ouvrent directement en o
     await expect(first).toBeFocused();
     await expect(first).toBeInViewport();
     await expect(allGroups).toHaveCount(2);
+    await expect(allGroups.locator('summary')).toContainText(names);
     for (const measure of measureLinks) await expect(measure).toBeVisible();
     const [left, right] = await allGroups.evaluateAll((groups) =>
       groups.map((group) => {
