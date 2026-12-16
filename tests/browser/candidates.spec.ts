@@ -279,6 +279,7 @@ test('les nouveaux parcours restent lisibles à 320 pixels et ne chargent aucun 
     for (const path of [
       '/candidats/',
       '/candidats/kazib/',
+      '/candidats/agnelli/',
       '/divergences/',
       '/credits-photos/',
     ]) {
@@ -298,6 +299,8 @@ test('les nouveaux parcours restent lisibles à 320 pixels et ne chargent aucun 
       'travail-smic-mensuel-net',
       'fiscalite-seuil-exoneration-heritage',
       'climat-nouveaux-epr2',
+      'climat-reacteurs-duree-exploitation-maximale',
+      'travail-duree-hebdomadaire',
     ]) {
       await selection.selectOption(axis);
       await page.evaluate(() => document.fonts.ready);

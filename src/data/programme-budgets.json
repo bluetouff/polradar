@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "checked": "2026-12-12",
+  "checked": "2026-12-16",
   "profiles": [
     {
       "candidate": "asselineau",
@@ -2586,6 +2586,300 @@
               {
                 "versionId": "polony-hauts-patrimoines-heritages-v1",
                 "locator": "Page 19, deuxième poste, fiscalité du patrimoine et des héritages."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "candidate": "agnelli",
+      "scope": "campagne",
+      "note": "Sélection des estimations de Réussir Ensemble ! pour le solde public. Ces fourchettes annuelles en 2032 reposent sur les hypothèses du parti. Les recettes affectées et les dépenses qu’elles financent se recoupent.",
+      "entries": [
+        {
+          "id": "agnelli-budget-pr-f3f5d9",
+          "label": "Recherche de solutions de remplacement aux pesticides",
+          "euros": 50000000,
+          "eurosMax": 100000000,
+          "kind": "depense",
+          "period": "annuel",
+          "horizon": "Effet annuel en 2032",
+          "approximate": true,
+          "funding": null,
+          "source": "agnelli-chiffrage-agriculture",
+          "additionalSources": ["agnelli-programme-agriculture"],
+          "locator": "C-RE-a589a · p. 5 · ligne 16",
+          "allocationUnit": null,
+          "allocation": [],
+          "review": {
+            "status": "reliee",
+            "checked": "2026-12-16",
+            "estimator": "Réussir Ensemble !",
+            "origin": "annonce",
+            "publicScope": "Solde des finances publiques",
+            "grossNet": "net",
+            "assumptions": "Le parti propose de ramener les crédits du plan PARSADA vers leur niveau de 2024. Le tableau agricole donne une estimation annuelle en 2032.",
+            "targets": [
+              {
+                "versionId": "agnelli-pr-f3f5d9-v1",
+                "locator": "Agriculture et souveraineté alimentaire · proposition 16 · pr-f3f5d9 · v1"
+              }
+            ]
+          }
+        },
+        {
+          "id": "agnelli-budget-pr-bcc8f4",
+          "label": "Garantie des loyers Visale+",
+          "euros": 400000000,
+          "eurosMax": 1100000000,
+          "kind": "depense",
+          "period": "annuel",
+          "horizon": "Effet annuel en 2032",
+          "approximate": true,
+          "funding": null,
+          "source": "agnelli-chiffrage-logement",
+          "additionalSources": ["agnelli-programme-logement"],
+          "locator": "C-RE-47dfd · p. 9 · ligne 6",
+          "allocationUnit": null,
+          "allocation": [],
+          "review": {
+            "status": "reliee",
+            "checked": "2026-12-16",
+            "estimator": "Réussir Ensemble !",
+            "origin": "annonce",
+            "publicScope": "Solde des finances publiques",
+            "grossNet": "net",
+            "assumptions": "Le parti ne compte en dépense nette que la part des loyers avancés qui ne serait jamais récupérée.",
+            "targets": [
+              {
+                "versionId": "agnelli-pr-bcc8f4-v1",
+                "locator": "Logement · proposition 6 · pr-bcc8f4 · v1"
+              }
+            ]
+          }
+        },
+        {
+          "id": "agnelli-budget-pr-da9e27",
+          "label": "Organisation des transports de patients",
+          "euros": 500000000,
+          "eurosMax": 900000000,
+          "kind": "economie",
+          "period": "annuel",
+          "horizon": "Effet annuel en 2032",
+          "approximate": true,
+          "funding": null,
+          "source": "agnelli-chiffrage-sante",
+          "additionalSources": ["agnelli-programme-sante"],
+          "locator": "C-RE-bc83e · p. 6 · ligne 17",
+          "allocationUnit": null,
+          "allocation": [],
+          "review": {
+            "status": "reliee",
+            "checked": "2026-12-16",
+            "estimator": "Réussir Ensemble !",
+            "origin": "annonce",
+            "publicScope": "Solde des finances publiques",
+            "grossNet": "net",
+            "assumptions": "Le parti inclut la révision des motifs de prise en charge et des exonérations, ainsi que l’organisation des transports par les hôpitaux. Estimation indicative.",
+            "targets": [
+              {
+                "versionId": "agnelli-pr-da9e27-v1",
+                "locator": "Santé · proposition 17 · pr-da9e27 · v1"
+              }
+            ]
+          }
+        },
+        {
+          "id": "agnelli-budget-pr-b5e77b",
+          "label": "Crédit d’impôt pour la conversion électrique des véhicules",
+          "euros": 40000000,
+          "eurosMax": 300000000,
+          "kind": "baisse-recette",
+          "period": "annuel",
+          "horizon": "Effet annuel en 2032",
+          "approximate": true,
+          "funding": null,
+          "source": "agnelli-chiffrage-energie",
+          "additionalSources": ["agnelli-programme-energie"],
+          "locator": "C-RE-0e54d · p. 6 · ligne 9",
+          "allocationUnit": null,
+          "allocation": [],
+          "review": {
+            "status": "reliee",
+            "checked": "2026-12-16",
+            "estimator": "Réussir Ensemble !",
+            "origin": "annonce",
+            "publicScope": "Solde des finances publiques",
+            "grossNet": "net",
+            "assumptions": "Le parti retient 10 000 à 50 000 conversions par an et un crédit remboursable de 30 %, plafonné à 4 000 € ou à 6 000 € pour les ménages modestes.",
+            "targets": [
+              {
+                "versionId": "agnelli-pr-b5e77b-v1",
+                "locator": "Énergie · proposition 9 · pr-b5e77b · v1"
+              }
+            ]
+          }
+        },
+        {
+          "id": "agnelli-budget-pr-e91c06",
+          "label": "Études sur les réacteurs de quatrième génération",
+          "euros": 100000000,
+          "eurosMax": 200000000,
+          "kind": "depense",
+          "period": "annuel",
+          "horizon": "Effet annuel en 2032",
+          "approximate": true,
+          "funding": null,
+          "source": "agnelli-chiffrage-energie",
+          "additionalSources": ["agnelli-programme-energie"],
+          "locator": "C-RE-0e54d · p. 8 · ligne 48",
+          "allocationUnit": null,
+          "allocation": [],
+          "review": {
+            "status": "reliee",
+            "checked": "2026-12-16",
+            "estimator": "Réussir Ensemble !",
+            "origin": "annonce",
+            "publicScope": "Solde des finances publiques",
+            "grossNet": "net",
+            "assumptions": "Le chiffrage des études prend le projet Astrid comme référence. Le coût et le calendrier du prototype restent ouverts.",
+            "targets": [
+              {
+                "versionId": "agnelli-pr-e91c06-v1",
+                "locator": "Énergie · proposition 48 · pr-e91c06 · v1"
+              }
+            ]
+          }
+        },
+        {
+          "id": "agnelli-budget-pr-53fc41",
+          "label": "Rémunération des enseignants et des AESH",
+          "euros": 1900000000,
+          "eurosMax": 4100000000,
+          "kind": "depense",
+          "period": "annuel",
+          "horizon": "Effet annuel en 2032",
+          "approximate": true,
+          "funding": null,
+          "source": "agnelli-chiffrage-education",
+          "additionalSources": ["agnelli-programme-education"],
+          "locator": "C-RE-1db5f · ligne 12",
+          "allocationUnit": null,
+          "allocation": [],
+          "review": {
+            "status": "reliee",
+            "checked": "2026-12-16",
+            "estimator": "Réussir Ensemble !",
+            "origin": "annonce",
+            "publicScope": "Solde des finances publiques",
+            "grossNet": "net",
+            "assumptions": "Le parti vise la moyenne européenne en fin de mandat, accompagnants des élèves en situation de handicap compris. Il mobilise aussi une partie des économies attendues de la baisse des effectifs scolaires.",
+            "targets": [
+              {
+                "versionId": "agnelli-pr-53fc41-v1",
+                "locator": "Éducation · proposition 12 · pr-53fc41 · v1"
+              }
+            ]
+          }
+        },
+        {
+          "id": "agnelli-budget-pr-3536b6",
+          "label": "Accueil des élèves en situation de handicap",
+          "euros": 400000000,
+          "eurosMax": 1100000000,
+          "kind": "depense",
+          "period": "annuel",
+          "horizon": "Effet annuel en 2032",
+          "approximate": true,
+          "funding": null,
+          "source": "agnelli-chiffrage-education",
+          "additionalSources": ["agnelli-programme-education"],
+          "locator": "C-RE-1db5f · ligne 20",
+          "allocationUnit": null,
+          "allocation": [],
+          "review": {
+            "status": "reliee",
+            "checked": "2026-12-16",
+            "estimator": "Réussir Ensemble !",
+            "origin": "annonce",
+            "publicScope": "Solde des finances publiques",
+            "grossNet": "net",
+            "assumptions": "Environ 80 % du montant relèverait de l’Assurance maladie. Le parti prévoit de rediriger progressivement une partie des sommes versées pour l’accueil en Belgique.",
+            "targets": [
+              {
+                "versionId": "agnelli-pr-3536b6-v1",
+                "locator": "Éducation · proposition 20 · pr-3536b6 · v1"
+              }
+            ]
+          }
+        },
+        {
+          "id": "agnelli-budget-pr-0f6b04",
+          "label": "Pension minimale de 1 000 € nets pour une carrière complète",
+          "euros": 1500000000,
+          "eurosMax": 4000000000,
+          "kind": "depense",
+          "period": "annuel",
+          "horizon": "Effet annuel en 2032",
+          "approximate": true,
+          "funding": null,
+          "source": "agnelli-chiffrage-retraites",
+          "additionalSources": ["agnelli-programme-retraites"],
+          "locator": "C-RE-9d4a1 · p. 6 · ligne 24",
+          "allocationUnit": null,
+          "allocation": [],
+          "review": {
+            "status": "reliee",
+            "checked": "2026-12-16",
+            "estimator": "Réussir Ensemble !",
+            "origin": "annonce",
+            "publicScope": "Solde des finances publiques",
+            "grossNet": "net",
+            "assumptions": "La fourchette couvre la première étape pour 1,5 à 2 millions de personnes selon le parti. La cible de 85 % du SMIC net coûterait, selon lui, 4 à 10 milliards d’euros de plus par an. Le seuil de points reste à négocier.",
+            "targets": [
+              {
+                "versionId": "agnelli-pr-0f6b04-v1",
+                "locator": "Retraites · proposition 24 · pr-0f6b04 · v1"
+              }
+            ]
+          }
+        },
+        {
+          "id": "agnelli-budget-pr-d14c87",
+          "label": "Suppression de l’abattement de 10 % sur les pensions",
+          "euros": 4500000000,
+          "eurosMax": 5400000000,
+          "kind": "recette",
+          "period": "annuel",
+          "horizon": "Effet annuel en 2032",
+          "approximate": true,
+          "funding": null,
+          "source": "agnelli-chiffrage-retraites",
+          "additionalSources": [
+            "agnelli-programme-retraites",
+            "agnelli-chiffrage-education",
+            "agnelli-programme-education"
+          ],
+          "locator": "C-RE-9d4a1 · p. 6 · ligne 29",
+          "allocationUnit": null,
+          "allocation": [],
+          "review": {
+            "status": "reliee",
+            "checked": "2026-12-16",
+            "estimator": "Réussir Ensemble !",
+            "origin": "annonce",
+            "publicScope": "Solde des finances publiques",
+            "grossNet": "net",
+            "assumptions": "Le parti affecte cette recette à l’école et l’exclut du solde des retraites. Le chapitre sur l’éducation reprend la même recette. Le plafond de 3 000 € prévu pour 2027 constitue une première étape.",
+            "targets": [
+              {
+                "versionId": "agnelli-pr-d14c87-v1",
+                "locator": "Retraites · proposition 29 · pr-d14c87 · v1"
+              },
+              {
+                "versionId": "agnelli-pr-2743d5-v1",
+                "locator": "Éducation · proposition 3 · pr-2743d5 · v1"
               }
             ]
           }

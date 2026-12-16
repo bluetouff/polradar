@@ -1361,5 +1361,47 @@
         "mourguy-declaration-candidature-2027"
       ]
     }
+  },
+  {
+    "id": "agnelli",
+    "name": "Philippe Agnelli",
+    "party": "Réussir Ensemble !",
+    "color": "#8fa7b8",
+    "status": "Déclarée",
+    "note": "Philippe Agnelli a annoncé sa candidature le 14 décembre 2026 avec Réussir Ensemble !, le parti qu’il préside. Il propose de tester les mesures avant de les généraliser. Les chiffrages et les appréciations de fiabilité sont ceux du parti.",
+    "statusSource": "agnelli-declaration-2027",
+    "biography": [
+      {
+        "text": "Selon sa biographie de campagne, il a travaillé à l’Inria puis chez Sun Microsystems aux États-Unis. Il a créé sa première entreprise en 1999.",
+        "reference": {
+          "sourceId": "agnelli-parcours",
+          "locator": "Parcours de Philippe Agnelli, recherche et création d’entreprise"
+        }
+      },
+      {
+        "text": "Il a rejoint l’intercommunalité Nice Côte d’Azur en 2007 comme ingénieur territorial, selon le parti.",
+        "reference": {
+          "sourceId": "agnelli-parcours",
+          "locator": "Parcours de Philippe Agnelli, concours d’ingénieur territorial"
+        }
+      },
+      {
+        "text": "Réussir Ensemble ! indique qu’il a été conseiller municipal d’Isola de 2008 à 2020.",
+        "reference": {
+          "sourceId": "agnelli-parcours",
+          "locator": "Parcours de Philippe Agnelli, mandat municipal à Isola"
+        }
+      }
+    ],
+    "programmeReview": {
+      "checked": "2026-12-16",
+      "sources": [
+        "agnelli-programme-2027",
+        "agnelli-donnees-2027",
+        "agnelli-rapports-2027",
+        "agnelli-references-2027",
+        "agnelli-parcours"
+      ]
+    }
   }
 ]

@@ -79,6 +79,11 @@ export const householdSimulators = [
         detail: '39 heures par semaine',
         value: 39,
       },
+      {
+        measure: 'agnelli-pr-3531f4',
+        detail: '35 heures par semaine en l’absence d’accord de branche',
+        value: 35,
+      },
     ],
     method:
       'Durée hebdomadaire multipliée par les semaines travaillées que vous choisissez. La durée légale de 35 heures sert de référence pour un salarié majeur à temps plein dans le privé. Les accords collectifs, heures supplémentaires et congés demandent un calcul distinct.',

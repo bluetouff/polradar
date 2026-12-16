@@ -66,7 +66,7 @@ export const sourceRefSchema = z.strictObject({
     .string()
     .max(500)
     .regex(
-      /^(?:(?:page=|proposition-)[1-9]\d{0,3}|:~:text=(?:[A-Za-z0-9._~]|%[0-9A-F]{2})+)$/,
+      /^(?:(?:page=|[a-z]{2,20}(?:-[a-z]{2,20}){0,2}-)[1-9]\d{0,3}|:~:text=(?:[A-Za-z0-9._~]|%[0-9A-F]{2})+)$/,
     )
     .optional(),
   fact: z

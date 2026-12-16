@@ -29,6 +29,7 @@ test('les axes reprennent les chiffres et leurs fiches, sans archives ni mélang
       'travail-duree-hebdomadaire',
       'fiscalite-seuil-exoneration-heritage',
       'climat-nouveaux-epr2',
+      'climat-reacteurs-duree-exploitation-maximale',
       'climat-plafond-prix-litre',
       'securite-places-prison-supplementaires',
     ]),
@@ -40,6 +41,7 @@ test('les axes reprennent les chiffres et leurs fiches, sans archives ni mélang
     hours.values.map((row) => [row.measureId, row.value]),
     [
       ['kazib-travail-temps', 28],
+      ['agnelli-pr-3531f4', 35],
       ['herlin-semaine-40-heures', 40],
     ],
   );

@@ -1,4 +1,5 @@
 import type { ImageMetadata } from 'astro';
+import agnelli from '../assets/portraits/agnelli.jpg';
 import portrait0 from '../assets/portraits/arthaud.jpg';
 import portrait1 from '../assets/portraits/asselineau.jpg';
 import portrait2 from '../assets/portraits/attal.jpg';
@@ -53,6 +54,7 @@ import hatchikian from '../assets/portraits/hatchikian.jpg';
 import fauvergue from '../assets/portraits/fauvergue.jpg';
 import tonin from '../assets/portraits/tonin.jpg';
 export const portraitAssets: Record<string, ImageMetadata> = {
+  'agnelli.jpg': agnelli,
   'arthaud.jpg': portrait0,
   'asselineau.jpg': portrait1,
   'attal.jpg': portrait2,

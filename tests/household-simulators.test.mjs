@@ -139,7 +139,7 @@ test('un plafond laisse le prix inchangé lorsque le litre coûte moins', () => 
 test('le minimum salarial et les durées varient avec la période choisie', () => {
   assert.deepEqual(
     evaluateHousehold('temps-de-travail', { weeks: '2' }).amounts,
-    [70, 78, 80, 56, 78],
+    [70, 78, 80, 56, 78, 70],
   );
   assert.deepEqual(
     evaluateHousehold('smic', { months: '2' }).amounts,

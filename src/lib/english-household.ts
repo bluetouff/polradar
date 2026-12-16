@@ -32,6 +32,7 @@ export const englishHousehold: Record<string, HouseholdCopy> = {
       'herlin-semaine-40-heures': '40 hours a week.',
       'kazib-travail-temps': '28 hours a week with no reduction in pay.',
       'platret-retour-39-heures': '39 hours a week.',
+      'agnelli-pr-3531f4': '35 hours a week without an industry agreement.',
     },
     method:
       'Weekly hours are multiplied by the number of weeks worked. The statutory 35-hour week is used as the reference for an adult in full-time private sector employment. Collective agreements, overtime and holidays require a separate calculation.',

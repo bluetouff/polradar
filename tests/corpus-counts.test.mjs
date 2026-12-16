@@ -48,6 +48,8 @@ test('les renvois vers une page de PDF ou une proposition numérotée restent de
     undefined,
     'page=1',
     'proposition-255',
+    'energie-76',
+    'institutions-territoires-43',
     ':~:text=Chapitre%20consacr%C3%A9',
   ]) {
     assert.ok(sourceRefSchema.safeParse({ ...ref, fragment }).success);
@@ -60,6 +62,11 @@ test('les renvois vers une page de PDF ou une proposition numérotée restent de
     'page=10000',
     'https://example.com',
     'proposition-2&search=x',
+    'energie-0',
+    'energie-01',
+    'energie-10#suite',
+    'numerique-ia-1/../',
+    'retraites-2%0A',
   ]) {
     assert.equal(
       sourceRefSchema.safeParse({ ...ref, fragment }).success,
