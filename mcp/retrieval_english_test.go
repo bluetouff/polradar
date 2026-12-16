@@ -11,7 +11,7 @@ func TestEnglishExplainerRanking(t *testing.T) {
 		{ID: "ports", Title: "Rules for ports", Description: "Shipping lanes", SearchTerms: "dredging estuaries tidal"},
 		{ID: "water", Title: "Water supply", Description: "Water pipes", SearchTerms: "ports rules ports"},
 		{ID: "bridges", Title: "Bridge repairs", Description: "Budget of 125,000 euros"},
-		{ID: "fares", Title: "Train fares", Description: "Ticket prices"},
+		{ID: "fares", Title: "Train fares", Description: "Ticket prices", SearchTerms: "refund"},
 		{ID: "seeds", Title: "Plant varieties", Description: "Plant breeding"},
 		{ID: "cycling", Title: "Bicycle lanes", Description: "Cycle traffic"},
 	} {
@@ -26,6 +26,9 @@ func TestEnglishExplainerRanking(t *testing.T) {
 		"What should one do?":    "",
 		"dredging bananas":       "",
 		"Cycle traffic":          "cycling",
+
+		"fares refund":                           "fares",
+		"fares refund opera hall weekend season": "",
 	} {
 		hits := ed.findStories(q)
 		if (len(hits) == 0) != (id == "") || len(hits) > 0 && hits[0].ID != id {
@@ -154,5 +157,112 @@ func TestEnglishTopicAloneKeepsCatalogueOrder(t *testing.T) {
 	}
 	if hits := ed.findStories("Textile sector minimum wage"); len(hits) != 1 || hits[0].ID != "earnings" {
 		t.Fatal(hits)
+	}
+}
+
+func TestEnglishDiscoveryAliases(t *testing.T) {
+	for a, b := range map[string]string{
+		"The hearing was called off": "Hearing cancelled",
+		"A petition was lodged":      "Petition filed",
+		"Visiting the port":          "Visited ports",
+		"TV coverage":                "Television coverage",
+		"Starting dates":             "Start dates",
+		"Years out of work":          "Years of unemployment",
+	} {
+		if !slices.Equal(englishProseTerms(a), englishProseTerms(b)) {
+			t.Errorf("%q vs %q", a, b)
+		}
+	}
+	if slices.Contains(englishProseTerms("called officials"), "cancel") {
+		t.Fatal("partial phrase expanded")
+	}
+}
+
+// Both documents cover the same terms. The overview contains one of
+// them only in its body. Neither the format nor insertion order decides.
+func TestEnglishStoryFocusAcrossFormats(t *testing.T) {
+	for brief := range 2 {
+		docs := []englishStory{
+			{ID: "broad", Title: "Coastal rail", Description: "Harbour investment", SearchTerms: "tunnel ferry port lighthouse access weather road dredging tidal cranes shipping"},
+			{ID: "focused", Title: "Coastal works", Description: "Rail tunnel under the harbour"},
+			{ID: "grain", Title: "Grain harvest", Description: "Wheat"},
+			{ID: "dairy", Title: "Dairy markets", Description: "Prices"},
+			{ID: "trees", Title: "Forest fires", Description: "Risk"},
+			{ID: "health", Title: "Health policy", Description: "Care"},
+		}
+		docs[brief].OriginalURL = "/breves/" + docs[brief].ID + "/"
+		for range 2 {
+			ed := englishEdition{stories: map[string]englishStory{}, terms: storyIndex{}}
+			for _, d := range docs {
+				if !ed.addStory(d) {
+					t.Fatal(d.ID)
+				}
+			}
+			hits := ed.findStories("Rail tunnel at the coastal harbour")
+			if len(hits) != 2 || hits[0].ID != "focused" || hits[1].ID != "broad" {
+				t.Fatalf("topic coverage: %v", hits)
+			}
+			if exact := ed.findStories("Coastal rail"); len(exact) != 1 || exact[0].ID != "broad" {
+				t.Fatalf("exact title: %v", exact)
+			}
+			slices.Reverse(docs)
+		}
+	}
+}
+
+func TestEnglishFocusProtectsDistinctiveTitle(t *testing.T) {
+	top := storyMatch{vocabulary: 100, score: 12, lead: 2, titleFrequency: 2}
+	other := storyMatch{vocabulary: 25, score: 11, lead: 3, titleFrequency: 8}
+	if other.moreFocusedThan(top, 2) {
+		t.Fatal("lost the most distinctive title match")
+	}
+	other.titleFrequency = 2
+	if !other.moreFocusedThan(top, 2) {
+		t.Fatal("ignored better lead coverage")
+	}
+	other.lead = 2
+	if other.moreFocusedThan(top, 2) {
+		t.Fatal("shortness alone changed the order")
+	}
+	top.titleFrequency, other.titleFrequency = 12, 6
+	if other.moreFocusedThan(top, 1) {
+		t.Fatal("weak title advantage changed the order")
+	}
+	other.titleFrequency = 5
+	if !other.moreFocusedThan(top, 1) {
+		t.Fatal("ignored distinctive headline")
+	}
+}
+
+func TestEnglishSharedStoryNeedsAllCandidates(t *testing.T) {
+	e := englishStory{ID: "rail", OriginalURL: "/breves/rail/"}
+	people := []candidate{{ID: "a", Name: "Anne Alpha"}, {ID: "b", Name: "Bill Beta"}}
+	item := answerItem{ID: e.ID, Kind: "publication", URL: site + e.OriginalURL}
+	passage := item
+	passage.ID = e.publicID()
+	passage.Passage = &documentPassage{Text: "Projet régional"}
+	idx := retrievalIndex{publicIDs: map[string]int{e.publicID(): 0}, items: []retrievalItem{
+		{item: item, facets: &catalogueFacets{Candidates: []string{"a", "b"}}},
+		{item: passage, collection: "passages"},
+		{item: answerItem{Person: "a"}},
+	}}
+	shared := func() bool { return idx.sharedStoryFirst([]int{1, 2}, []englishStory{e}, people) }
+	if !shared() {
+		t.Fatal("joint record lost behind an individual result")
+	}
+	idx.items[0].facets.Candidates = []string{"a"}
+	if shared() {
+		t.Fatal("partial coverage")
+	}
+	idx.items[0].text = "anne alpha et bill beta"
+	if !shared() {
+		t.Fatal("full names on original record ignored")
+	}
+	if idx.sharedStoryFirst([]int{2, 1}, []englishStory{e}, people) || idx.sharedStoryFirst([]int{1}, nil, people) {
+		t.Fatal("unrelated result promoted")
+	}
+	idx.items[0].item.Status = "archive"
+	if shared() {
+		t.Fatal("unverified parent")
 	}
 }

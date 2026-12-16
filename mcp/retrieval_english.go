@@ -38,7 +38,8 @@ var englishSearchConcept = func() map[string]string {
 		"association organisation organization", "grant subsidy", "contribute contributing contribution",
 		"work working worked employment", "training retraining", "alliance coalition",
 		"protection protect safeguard", "insoumise lfi", "assembly mp mps deputies",
-		"invite invited invitation", "candidate contender hopeful",
+		"invite invited invitation", "candidate contender hopeful", "visit visiting visited",
+		"filed lodged", "cancel cancelled canceled cancellation", "television tv", "start started starting",
 	} {
 		terms := strings.Fields(group)
 		for _, w := range terms {
@@ -54,6 +55,8 @@ var englishThousands = regexp.MustCompile(`\b[0-9]{1,3}(?:,[0-9]{3})+\b`)
 // Normalize phrases before splitting words. Keep the full spans bounded
 // so e.g. a reference to a house alone is not a parliamentary query.
 var englishDiscoveryPhrases = []englishAlias{
+	alias("(?:call|called|calls|calling) off", "cancel"),
+	alias("out of work", "unemployment"),
 	alias("artificial intelligence", "ai"),
 	alias("upper house", "senate"),
 	alias("lower house", "assembly"),
@@ -93,8 +96,9 @@ func englishSearchTerms(text string) []string {
 }
 
 type storyPosting struct {
-	id     string
-	weight float64
+	id         string
+	weight     float64
+	vocabulary int
 }
 type storyIndex map[string][]storyPosting
 
@@ -115,9 +119,34 @@ func (idx storyIndex) add(e englishStory) {
 			fields[term] = f.weight
 		}
 	}
+	id := e.publicID()
 	for term, weight := range fields {
-		idx[term] = append(idx[term], storyPosting{e.publicID(), weight})
+		idx[term] = append(idx[term], storyPosting{id: id, weight: weight, vocabulary: len(fields)})
 	}
+}
+
+type storyMatch struct {
+	id                            string
+	hits, lead                    int
+	leadFrequency, titleFrequency int
+	vocabulary                    int
+	weight, score                 float64
+}
+
+// A broad article can collect incidental matches from many sections. Among
+// the shortlisted stories, prefer denser coverage only when the headline
+// or summary also gives stronger evidence. Keep a rare identifying term
+// (for example the polling firm) when it already occurs in the title.
+func (m storyMatch) moreFocusedThan(top storyMatch, rarest int) bool {
+	if top.titleFrequency == rarest && m.titleFrequency != rarest {
+		return false
+	}
+	// A title match must be more than twice as specific to override a tie in coverage.
+	strongerTitle := m.titleFrequency > 0 && (top.titleFrequency == 0 || 2*m.titleFrequency < top.titleFrequency)
+	if m.lead <= top.lead && !strongerTitle {
+		return false
+	}
+	return m.score/math.Sqrt(float64(m.vocabulary)) > top.score/math.Sqrt(float64(top.vocabulary))
 }
 
 func (edition englishEdition) findStories(question string) []englishStory {
@@ -133,15 +162,9 @@ func (edition englishEdition) findStories(question string) []englishStory {
 			return nil
 		}
 	}
-	type match struct {
-		id            string
-		hits          int
-		lead          int
-		leadFrequency int
-		weight, score float64
-	}
-	scores := map[string]match{}
+	scores := map[string]storyMatch{}
 	var total float64
+	rarest := len(edition.stories) + 1
 	for _, term := range englishProseTerms(question) {
 		rows := edition.terms[term]
 		if len(rows) == 0 {
@@ -150,9 +173,14 @@ func (edition englishEdition) findStories(question string) []englishStory {
 		}
 		idf := math.Log(float64(len(edition.stories)+1) / float64(len(rows)+1))
 		total += idf
+		rarest = min(rarest, len(rows))
 		for _, row := range rows {
 			m := scores[row.id]
 			m.id = row.id
+			m.vocabulary = row.vocabulary
+			if row.weight == 3 && (m.titleFrequency == 0 || len(rows) < m.titleFrequency) {
+				m.titleFrequency = len(rows)
+			}
 			m.hits++
 			// A pair of generic or incidental words is not a subject match.
 			if row.weight > 1 {
@@ -170,7 +198,7 @@ func (edition englishEdition) findStories(question string) []englishStory {
 	// absolute score floor at the weight of two unique terms in a small edition.
 	minimum := min(4, 2*math.Log(float64(len(edition.stories)+1)/2))
 	title := normalize(question)
-	var ranked []match
+	var ranked []storyMatch
 	for _, m := range scores {
 		if normalize(edition.stories[m.id].Title) == title {
 			m.score = math.Inf(1)
@@ -183,6 +211,9 @@ func (edition englishEdition) findStories(question string) []englishStory {
 			if m.hits == 2 {
 				limit := len(edition.stories) / 6
 				if m.lead == 1 {
+					if m.weight < total*.5 {
+						continue
+					}
 					limit /= 2
 				}
 				if m.lead == 0 || m.leadFrequency > max(1, limit) {
@@ -192,12 +223,14 @@ func (edition englishEdition) findStories(question string) []englishStory {
 		}
 		ranked = append(ranked, m)
 	}
-	slices.SortFunc(ranked, func(a, b match) int { return cmp.Or(cmp.Compare(b.score, a.score), strings.Compare(a.id, b.id)) })
+	slices.SortFunc(ranked, func(a, b storyMatch) int { return cmp.Or(cmp.Compare(b.score, a.score), strings.Compare(a.id, b.id)) })
 	// Keep up to two close hits. When a cluster of short headlines
 	// outranks a longer analysis (or vice versa), also retain the best
 	// complementary format if it covers half the query and at least three
 	// concepts. Never expand an exact title match to unrelated titles.
 	var out []englishStory
+	var best storyMatch
+	first := 0
 	var brief, explainer bool
 	for _, m := range ranked {
 		if len(out) == answerLimit || m.score < ranked[0].score*.5 {
@@ -214,9 +247,55 @@ func (edition englishEdition) findStories(question string) []englishStory {
 		} else {
 			explainer = true
 		}
+		// Keep selection thresholds relative to the raw score. Only change
+		// the order of admitted stories, and leave exact title matches intact.
+		if len(out) == 0 || !math.IsInf(best.score, 1) && m.moreFocusedThan(best, rarest) {
+			first, best = len(out), m
+		}
 		out = append(out, e)
 	}
+	if first > 0 {
+		winner := out[first]
+		copy(out[1:first+1], out[:first])
+		out[0] = winner
+	}
 	return out
+}
+
+// A verified shared story already represents the named candidates. Resolve
+// passages through their original catalogue record, never the translated
+// wording alone. Keep individual results for partial or missing coverage.
+func (index *retrievalIndex) sharedStoryFirst(ranked []int, stories []englishStory, people []candidate) bool {
+	if len(ranked) == 0 {
+		return false
+	}
+	for _, story := range stories {
+		if !story.matches(index.items[ranked[0]].item) {
+			continue
+		}
+		id, ok := index.publicIDs[story.publicID()]
+		if !ok {
+			return false
+		}
+		parent := index.items[id]
+		if !story.matches(parent.item) {
+			return false
+		}
+		for _, person := range people {
+			if !parent.coversStoryCandidate(person) {
+				return false
+			}
+		}
+		return true
+	}
+	return false
+}
+
+// A multi-candidate headline often gives surnames only. The catalogue's
+// explicit candidate links disambiguate these cases.
+func (parent retrievalItem) coversStoryCandidate(person candidate) bool {
+	return parent.facets != nil && slices.Contains(parent.facets.Candidates, person.ID) ||
+		parent.matchesPeople([]candidate{person})
 }
 
 // Resolve the English hits against this snapshot's original evidence before
@@ -229,12 +308,8 @@ func (index *retrievalIndex) mergeStories(rows []int, matches []englishStory, qu
 			continue
 		}
 		parent := index.items[id]
-		// A multi-candidate headline often gives surnames only. The
-		// catalogue's explicit candidate links disambiguate these cases.
-		linked := slices.ContainsFunc(query.people, func(p candidate) bool {
-			return parent.facets != nil && slices.Contains(parent.facets.Candidates, p.ID)
-		})
-		if !e.matches(parent.item) || filters != nil && !index.inScope(id, *filters) || !linked && !parent.matchesPeople(query.people) {
+		if !e.matches(parent.item) || filters != nil && !index.inScope(id, *filters) ||
+			len(query.people) > 0 && !slices.ContainsFunc(query.people, parent.coversStoryCandidate) {
 			continue
 		}
 		// A passage chosen by the existing ranker is more precise than

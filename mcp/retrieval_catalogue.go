@@ -241,7 +241,7 @@ func (c *snapshot) discoverFilteredDocuments(ctx context.Context, question, key 
 			index.preferEditorialKind(ranked, question)
 			index.spreadDocuments(ranked)
 		}
-		if len(people) > 1 {
+		if len(people) > 1 && !index.sharedStoryFirst(ranked, stories, people) {
 			first := make([]int, 0, len(people))
 			for _, person := range people {
 				pos := slices.IndexFunc(ranked, func(i int) bool { return index.items[i].item.Person == person.ID })
