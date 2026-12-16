@@ -100,3 +100,42 @@ test('Aucune perte de texte à 320, 390, 768 ou 1280 pixels', async ({
     expect(debordements).toEqual([]);
   }
 });
+
+test('Une paire vérifiable et les deux seuils restent lisibles sans script', async ({
+  browser,
+  baseURL,
+}) => {
+  const contexte = await browser.newContext({
+    baseURL,
+    javaScriptEnabled: false,
+    viewport: { width: 320, height: 900 },
+  });
+  try {
+    const p = await contexte.newPage();
+    await p.goto('/radar/citations/cite-progression-20261215/');
+    const bloc = p.locator('#verification');
+    await bloc.locator(':scope > summary').press('Enter');
+    await expect(
+      bloc.getByText(/Paire 1 sur 6 .*Mêmes candidatures/),
+    ).toBeVisible();
+    const suite = bloc.locator('details');
+    await suite.locator('summary').press('Enter');
+    await expect(suite.getByText(/Paire 6 sur 6/)).toHaveCount(2);
+    await expect(suite.getByText(/Paire 6 sur 6/).last()).toBeVisible();
+    expect(
+      await p.evaluate(() => document.documentElement.scrollWidth),
+    ).toBeLessThanOrEqual(320);
+    await p.goto('/questions-suivies/melenchon-autonomie/');
+    await bloc.locator(':scope > summary').press('Enter');
+    await expect(bloc.getByText(/1 063 euros/)).toBeVisible();
+    await expect(
+      bloc.getByText(/1 337 euros par mois pour une personne seule/),
+    ).toBeVisible();
+    await expect(bloc.locator('textarea')).toHaveCount(0);
+    expect(
+      await p.evaluate(() => document.documentElement.scrollWidth),
+    ).toBeLessThanOrEqual(320);
+  } finally {
+    await contexte.close();
+  }
+});

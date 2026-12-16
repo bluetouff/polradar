@@ -60,7 +60,7 @@ const texte = [
       <span role="status"></span>
     </>
   )}
-  {sujet.pieces.map((p) => (
+  {sujet.pieces.slice(0, 2).map((p) => (
     <p>
       {p.passage}{' '}
       <a href={p.url} rel="noreferrer">
@@ -68,6 +68,22 @@ const texte = [
       </a>
     </p>
   ))}
+  {sujet.pieces.length > 2 && (
+    <details>
+      <summary>
+        Voir les autres pièces et le détail des sources (
+        {sujet.pieces.length - 2})
+      </summary>
+      {sujet.pieces.slice(2).map((p) => (
+        <p>
+          {p.passage}{' '}
+          <a href={p.url} rel="noreferrer">
+            {p.titre} ↗
+          </a>
+        </p>
+      ))}
+    </details>
+  )}
   {premiere && (
     <p>
       <a href={'/radar/changements/#' + premiere.id}>

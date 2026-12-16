@@ -188,6 +188,9 @@ func (c *snapshot) watchList(a watchArgs, briefing bool) (any, bool, error) {
 		a.Limit = 5
 	}
 	out.Suivant = nextPageOffset(a.Offset, a.Limit, out.Total)
+	if out.Suivant != nil && !briefing {
+		out.Limites = append(out.Limites, "Extrait du plus récent au plus ancien. À date égale, aucun ordre horaire n’est établi. Pour continuer, utilisez suivant comme offset avec la même révision.")
+	}
 	for _, e := range rows[min(a.Offset, out.Total):min(a.Offset+a.Limit, out.Total)] {
 		row := r.subjects[e.Ref].entry(e, a.Format)
 		if briefing {

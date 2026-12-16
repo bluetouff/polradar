@@ -128,7 +128,7 @@ func TestWatchContract(t *testing.T) {
 		run(verifyTool, a, "parametre_invalide")
 	}
 	first := run(changesTool, watchParams{"limit": 1}, "ok")
-	if first.Total != 4 || first.Suivant == nil || *first.Suivant != 1 || first.Resultats[0].ID != "sortie" {
+	if len(first.Limites) == 0 || !strings.Contains(first.Limites[0], "aucun ordre horaire") || first.Total != 4 || first.Suivant == nil || *first.Suivant != 1 || first.Resultats[0].ID != "sortie" {
 		t.Fatal(first)
 	}
 	second := run(changesTool, watchParams{"limit": 1, "offset": *first.Suivant, "expectedRevision": r.SourceCommit}, "ok")

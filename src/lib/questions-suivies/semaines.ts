@@ -7,7 +7,7 @@ const catalogue = [
   {
     edition: premiere,
     empreinte:
-      'b5907d1ae51c2facd469dc4230a1788396499c7954d23811c9d18a2b34953e65',
+      'd84225252cdd2875930c1fdf10392ca81ecc0a715183273063ede591fc8aa577',
   },
 ];
 export const semaines = catalogue

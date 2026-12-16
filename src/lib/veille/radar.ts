@@ -11,21 +11,64 @@ const preuve = (o: Piece): PieceVeille => ({
   url: o.source,
   passage: o.description + ' · publication du ' + o.publication,
 });
+const lignes = new Map(explorer.rows.map((r) => [r.id, r]));
+const noms = new Map(explorer.people.map((p) => [p.id, p.name]));
+function candidatures(piece: Piece): string[] | null {
+  const ligne = lignes.get(piece.id);
+  // Une liste corrigée depuis la citation n’explicite pas la liste d’origine.
+  if (!ligne || ligne.stamp !== piece.stamp) return null;
+  return ligne.results.map(({ id }: { id: string }) => id).sort();
+}
+
 function temoins(l: Lecture, avant?: Lecture) {
-  const precedents = new Set(avant?.observations.map((p) => p.id));
-  const ordre = (o: Piece) =>
-    (precedents.has(o.id) ? 2 : 0) +
-    (o.etat === 'non' || o.etat === 'egalite' ? 0 : 1);
   if (l.paires.length) {
-    const pair = l.paires[0];
-    return [pair.avant, pair.apres].map((id) =>
-      preuve(l.observations.find((o) => o.id === id)!),
-    );
+    // Le journal explique la variation du jour. Le dossier détaille jusqu’à douze paires.
+    const parId = new Map(l.observations.map((o) => [o.id, o]));
+    return l.paires.slice(0, avant ? 1 : 12).flatMap((paire, i) => {
+      const a = parId.get(paire.avant)!;
+      const b = parId.get(paire.apres)!;
+      if (avant) return [preuve(a), preuve(b)];
+      const ids = candidatures(a);
+      const autres = candidatures(b);
+      const commun =
+        ids?.length &&
+        autres &&
+        ids.length === autres.length &&
+        ids.every((id, j) => id === autres[j])
+          ? ' · Mêmes candidatures dans les deux vagues (' +
+            ids.map((id) => noms.get(id) ?? id).join(', ') +
+            ').'
+          : '';
+      return [a, b].map((o, j) => ({
+        ...preuve(o),
+        passage:
+          'Paire ' +
+          (i + 1) +
+          ' sur ' +
+          l.paires.length +
+          ' · terrain du ' +
+          o.debut +
+          ' au ' +
+          o.fin +
+          ' · ' +
+          preuve(o).passage +
+          (j ? '' : commun),
+      }));
+    });
   }
-  return [...l.observations]
-    .sort((a, b) => ordre(a) - ordre(b))
-    .slice(0, 2)
-    .map(preuve);
+  const precedents = new Set(avant?.observations.map((p) => p.id));
+  const recentes = [...l.observations].sort(
+    (a, b) => Number(precedents.has(a.id)) - Number(precedents.has(b.id)),
+  );
+  // Une liste nouvellement publiée ne doit pas masquer l’exception qui motive le verdict.
+  const decisives = ['non', 'egalite'].flatMap((etat) =>
+    recentes.filter((o) => o.etat === etat).slice(0, 1),
+  );
+  const exemples = [...new Set([...decisives, ...recentes])].slice(0, 2);
+  const entrees = avant
+    ? recentes.filter((o) => !precedents.has(o.id)).slice(0, 2)
+    : [];
+  return [...new Set([...exemples, ...entrees])].map(preuve);
 }
 
 export const sujetsRadar: Sujet[] = [];

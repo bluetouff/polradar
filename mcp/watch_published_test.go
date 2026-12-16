@@ -71,6 +71,26 @@ func TestPublishedWatchQuestions(t *testing.T) {
 			}
 		}
 	}
+	// A tally on its own does not show why the answer is no.
+	exception := run(verifyTool, watchParams{"ref": duel, "date": "2026-12-08", "format": "court"}, "ok").Resultats[0]
+	if len(exception.Pieces) != 2 || !strings.Contains(exception.Pieces[0].Passage, "Mélenchon 20 % · David Lisnard 22 %") || !strings.Contains(exception.Pieces[1].Passage, "Mélenchon 18 % · David Lisnard 18 %") {
+		t.Fatal("L’exception et l’égalité doivent rester visibles dans la réponse courte du 8 décembre")
+	}
+	paires := run(verifyTool, watchParams{"ref": scores, "date": "2026-12-15", "format": "dossier"}, "ok").Resultats[0]
+	if len(paires.Pieces) != 13 {
+		t.Fatal("Six paires attendues avec le lien de vérification")
+	}
+	for i := range 6 {
+		nom := fmt.Sprintf("Paire %d sur 6", i+1)
+		debut, fin := paires.Pieces[2*i], paires.Pieces[2*i+1]
+		if !strings.Contains(debut.Passage, nom) || !strings.Contains(fin.Passage, nom) || !strings.Contains(debut.Passage, "Mêmes candidatures") || !strings.Contains(debut.Passage, "David Lisnard") || debut.URL == fin.URL {
+			t.Fatal("Deux terrains vérifiables et la liste commune sont nécessaires", nom)
+		}
+	}
+	garantie := run(verifyTool, watchParams{"ref": "melenchon-autonomie", "format": "court"}, "ok").Resultats[0]
+	if garantie.Etat != "indeterminee" || len(garantie.Pieces) != 2 || !strings.Contains(garantie.Pieces[0].Passage, "1 063 euros") || !strings.Contains(garantie.Pieces[1].Passage, "1 337 euros par mois pour une personne seule") {
+		t.Fatal("Les deux montants et la réserve de comparabilité sont nécessaires")
+	}
 	// Thirteen dated cases. A frozen edition and a fresh calculation may share a day.
 	for _, tc := range []struct{ tool, ref, date, nature, contains string }{
 		{verifyTool, duel, "2026-11-30", "reconstitution", "32 des 32"},

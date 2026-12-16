@@ -133,7 +133,16 @@ function lecture(d: Dossier) {
       : 'nuancer';
   const evenements: Evenement[] = [];
   const ref = d.id;
-  const preuves = new Map(d.states.map((s) => [s.id, pieceTexte(s)]));
+  const preuves = new Map(
+    d.states.map((s) => {
+      const piece = pieceTexte(s);
+      // Garder le verbatim distinct du montant et du périmètre résumés dans la fiche.
+      if (paire?.lectures.some((l) => l.id === s.id)) {
+        piece.passage += ' · Synthèse Polradar (' + s.edition + ') · ' + s.text;
+      }
+      return [s.id, piece] as const;
+    }),
+  );
   if (paire) {
     const [avant, apres] = paire.lectures;
     // Un millésime d'édition ne correspond pas au 1er janvier.
