@@ -39,7 +39,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version-file: .node-version
+          node-version-file: .github/node-version
       - name: Vérifier la fenêtre sur toute la durée du job
         id: poll-gate
         run: node scripts/check-poll-publication.mjs 12
@@ -98,7 +98,7 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         if: env.POLRADAR_MARKETS_ONLY != 'true' || steps.market-plan.outputs.needed == 'true'
         with:
-          node-version-file: .node-version
+          node-version-file: .github/node-version
           cache: npm
       - name: Vérifier la fenêtre sur toute la durée du job
         id: poll-gate
@@ -294,7 +294,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version-file: .node-version
+          node-version-file: .github/node-version
       - name: Vérifier la fenêtre sur toute la durée du job
         id: poll-gate
         run: node scripts/check-poll-publication.mjs 5
