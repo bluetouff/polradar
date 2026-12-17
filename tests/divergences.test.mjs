@@ -42,6 +42,7 @@ test('les axes reprennent les chiffres et leurs fiches, sans archives ni mélang
     [
       ['kazib-travail-temps', 28],
       ['agnelli-pr-3531f4', 35],
+      ['franck-mesure-73', 39],
       ['herlin-semaine-40-heures', 40],
     ],
   );
@@ -64,6 +65,7 @@ test('les axes reprennent les chiffres et leurs fiches, sans archives ni mélang
       ['David Lisnard', 20000],
       ['Groupe Rassemblement national', 30000],
       ['Nicolas Dupont-Aignan', 40000],
+      ['Franck', 50000],
     ],
   );
   const years = groups.find((group) => group.id === 'retraites-annuites');

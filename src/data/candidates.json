@@ -1403,5 +1403,34 @@
         "agnelli-parcours"
       ]
     }
+  },
+  {
+    "id": "franck",
+    "name": "Franck",
+    "party": "La Force Citoyenne",
+    "color": "#8fa7b8",
+    "status": "Déclarée",
+    "note": "Franck présente le projet présidentiel La Force Citoyenne et sollicite le parrainage des maires. Il signe ses textes de son seul prénom. Les 500 entrées du sommaire comprennent des renvois à des fiches communes et des synthèses financières. Les estimations sont celles de l’auteur.",
+    "statusSource": "franck-candidature",
+    "biography": [
+      {
+        "text": "Dans sa présentation, Franck dit avoir travaillé comme ouvrier agricole, maçon, électricien et carreleur.",
+        "reference": {
+          "sourceId": "franck-presentation",
+          "locator": "Présentation de Franck, métiers exercés"
+        }
+      }
+    ],
+    "programmeReview": {
+      "checked": "2026-12-17",
+      "sources": [
+        "franck-programme",
+        "franck-candidature",
+        "franck-presentation",
+        "franck-mentions",
+        "franck-synthese",
+        "franck-bilan"
+      ]
+    }
   }
 ]

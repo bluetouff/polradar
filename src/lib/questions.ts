@@ -4987,6 +4987,7 @@ const additionalAnswers: Record<string, string[]> = {
     'mourguy-udg-concerter-omc-fmi-banque-mondiale-ong-v1',
   ],
   'retraites-conditions-depart': [
+    'franck-mesure-240-v1',
     'agnelli-pr-210820-v1',
     'agnelli-pr-a79916-v1',
     'agnelli-pr-29a9af-v1',
@@ -5159,6 +5160,9 @@ const additionalAnswers: Record<string, string[]> = {
     'melenchon-fusionner-les-cotisations-sociales-et-la-csg-v1',
   ],
   'fiscalite-transmission-patrimoine': [
+    'franck-mesure-180-v1',
+    'franck-mesure-181-v1',
+    'franck-mesure-315-v1',
     'agnelli-pr-435ece-v1',
     'agnelli-pr-70f893-v1',
     'mikolajczak-impot-unique-patrimoine-v1',
@@ -5240,6 +5244,7 @@ const additionalAnswers: Record<string, string[]> = {
     'groupe-rn-creer-une-taxe-a-lembauche-dun-salarie-extra-europeen-v2',
   ],
   'soins-de-proximite': [
+    'franck-mesure-43-v1',
     'agnelli-pr-80b28f-v1',
     'agnelli-pr-ffcd6e-v1',
     'agnelli-pr-7cd0b6-v1',
@@ -5322,6 +5327,8 @@ const additionalAnswers: Record<string, string[]> = {
     'lisnard-sante-prelevements-cabinets-sous-denses-v1',
   ],
   'sante-remboursement-soins': [
+    'franck-mesure-72-v1',
+    'franck-mesure-227-v1',
     'agnelli-pr-4ffed5-v1',
     'agnelli-pr-adc028-v1',
     'lisnard-guichet-unique-assurance-maladie-v2',
@@ -5369,6 +5376,8 @@ const additionalAnswers: Record<string, string[]> = {
     'dupont-aignan-retablir-le-remboursement-de-lhomeopathie-v1',
   ],
   'institutions-declenchement-referendum': [
+    'franck-mesure-91-v1',
+    'franck-mesure-270-v1',
     'agnelli-pr-c7ecea-v1',
     'agnelli-pr-6e2ff5-v1',
     'agnelli-pr-edba37-v1',
@@ -5494,6 +5503,8 @@ const additionalAnswers: Record<string, string[]> = {
     'dlf-logiciels-administrations-licences-gratuites-v1',
   ],
   'agriculture-remuneration-contrats': [
+    'franck-mesure-176-v1',
+    'franck-mesure-162-v1',
     'agnelli-pr-58af80-v1',
     'agnelli-pr-c49be2-v1',
     'agnelli-pr-ac17eb-v1',
@@ -5561,6 +5572,7 @@ const additionalAnswers: Record<string, string[]> = {
     'dlf-reformer-safer-v1',
   ],
   'agriculture-cantines': [
+    'franck-mesure-163-v1',
     'agnelli-pr-fec9b1-v1',
     'agnelli-pr-ee6014-v1',
     'mourguy-udg-cantine-accessible-malgre-impayes-v1',
@@ -5597,6 +5609,8 @@ const additionalAnswers: Record<string, string[]> = {
     'lisnard-supprimer-article-55-de-la-loi-sru-v1',
   ],
   'logement-offre-bati': [
+    'franck-mesure-49-v1',
+    'franck-mesure-51-v1',
     'agnelli-pr-25957c-v1',
     'agnelli-pr-d91ca8-v1',
     'agnelli-pr-675a42-v1',
@@ -5656,6 +5670,7 @@ const additionalAnswers: Record<string, string[]> = {
     'philippe-construire-quatre-millions-de-logements-en-dix-ans-v2',
   ],
   'salaires-enseignants': [
+    'franck-mesure-364-v1',
     'agnelli-pr-2743d5-v1',
     'agnelli-pr-53fc41-v1',
     'lisnard-enseignants-contrat-public-hausse-salaire-v1',
@@ -5682,6 +5697,7 @@ const additionalAnswers: Record<string, string[]> = {
     'branco-salaires-enseignants-debut-carriere-v1',
   ],
   'education-acces-etudes': [
+    'franck-mesure-345-v1',
     'agnelli-pr-bf5af5-v1',
     'labib-npar-supprimer-parcoursup-et-mon-master-v1',
     'attal-parcoursup-mieux-motiver-refus-admission-v1',
@@ -5778,6 +5794,7 @@ const additionalAnswers: Record<string, string[]> = {
     'cheve-deposer-soutenir-avis-v1',
   ],
   'retraites-protection-revenus': [
+    'franck-mesure-239-v1',
     'agnelli-pr-832f82-v1',
     'agnelli-pr-838553-v1',
     'agnelli-pr-bb9615-v1',
@@ -5820,6 +5837,8 @@ const additionalAnswers: Record<string, string[]> = {
     'pic-socle-solidarite-nationale-v1',
   ],
   'retraites-financement-regimes': [
+    'franck-mesure-298-v1',
+    'franck-mesure-3000-v1',
     'dupont-aignan-retraites-capital-naissance-v3',
     'agnelli-pr-6020c0-v1',
     'agnelli-pr-260101-v1',
@@ -5939,6 +5958,7 @@ const additionalAnswers: Record<string, string[]> = {
     'asselineau-faire-dependre-depart-retraite-duree-cotisation-v1',
   ],
   'climat-avenir-eolien': [
+    'franck-mesure-273-v1',
     'agnelli-pr-245e52-v1',
     'batho-implantation-parcs-eoliens-v1',
     'asselineau-moratoire-immediat-eoliennes-v1',
@@ -6071,6 +6091,7 @@ const additionalAnswers: Record<string, string[]> = {
     'ecologistes-garantir-un-accueil-physique-de-service-public-a-quinze-minutes-v1',
   ],
   'immigration-droit-sol': [
+    'franck-mesure-309-v1',
     'attal-verdun-maintenir-droit-du-sol-v1',
     'dupont-aignan-limoges-fin-droit-sol-v1',
     'hatchikian-nationalite-automatique-filiation-demande-majorite-v1',
@@ -6084,6 +6105,7 @@ const additionalAnswers: Record<string, string[]> = {
     'zemmour-supprimer-droit-du-sol-v1',
   ],
   'immigration-aide-medicale-etat': [
+    'franck-mesure-223-v1',
     'melenchon-mayotte-aide-medicale-etat-v1',
     'renaissance-regalien-ame-recommandations-evin-stefanini-v1',
     'collovati-aide-medicale-etat-v1',
@@ -6109,6 +6131,10 @@ const additionalAnswers: Record<string, string[]> = {
     'polony-privilegier-acteurs-souverains-donnees-sante-v1',
   ],
   'agriculture-elevages': [
+    'franck-mesure-167-v1',
+    'franck-mesure-173-v1',
+    'franck-mesure-168-v1',
+    'franck-mesure-36-v1',
     'agnelli-pr-645c02-v1',
     'agnelli-pr-9f95f5-v1',
     'agnelli-pr-bbdcd3-v1',
@@ -6149,6 +6175,8 @@ const additionalAnswers: Record<string, string[]> = {
     'place-publique-moderniser-abattoirs-et-experimenter-unites-mobiles-v1',
   ],
   'travail-demarches-entreprises': [
+    'franck-mesure-301-v1',
+    'franck-mesure-335-v1',
     'agnelli-pr-e600cf-v1',
     'agnelli-pr-96a9fc-v1',
     'agnelli-pr-323d65-v1',
@@ -6275,6 +6303,7 @@ const additionalAnswers: Record<string, string[]> = {
     'ps-rendre-les-pollueurs-legalement-redevables-des-couts-de-depollution-de-leau-v1',
   ],
   'institutions-revocation-elus': [
+    'franck-mesure-94-v1',
     'agnelli-pr-598520-v1',
     'bascunana-revocation-conseil-v1',
     'arthaud-revocation-elus-v1',
@@ -6607,6 +6636,8 @@ const additionalAnswers: Record<string, string[]> = {
     'rohou-retablir-septennat-v1',
   ],
   'social-revenus-et-prestations': [
+    'franck-mesure-291-v1',
+    'franck-projet-d3cce16598-v1',
     'agnelli-pr-cb1992-v1',
     'agnelli-pr-707b7f-v1',
     'agnelli-pr-672afd-v1',
@@ -6660,6 +6691,9 @@ const additionalAnswers: Record<string, string[]> = {
     'tinland-revenu-universel-v1',
   ],
   'sante-organisation-hospitaliere': [
+    'franck-mesure-232-v1',
+    'franck-mesure-234-v1',
+    'franck-mesure-235-v1',
     'agnelli-pr-873587-v1',
     'agnelli-pr-58057e-v1',
     'melenchon-outre-mer-coefficient-hopitaux-v1',
@@ -6801,6 +6835,8 @@ const additionalAnswers: Record<string, string[]> = {
     'lisnard-plafonner-contentieux-urbanisme-deux-ans-v1',
   ],
   'logement-performance-energetique': [
+    'franck-mesure-247-v1',
+    'franck-mesure-249-v1',
     'agnelli-pr-71c63c-v1',
     'agnelli-pr-63066d-v1',
     'agnelli-pr-22f2e0-v1',
@@ -7478,6 +7514,8 @@ const additionalAnswers: Record<string, string[]> = {
     'zemmour-knafo-supprimer-ademe-v1',
   ],
   'climat-risques-naturels': [
+    'franck-projet-59997d8044-v1',
+    'franck-mesure-220-v1',
     'agnelli-pr-11a8f0-v1',
     'agnelli-pr-6996fc-v1',
     'agnelli-pr-c042fc-v1',
@@ -7590,6 +7628,8 @@ const additionalAnswers: Record<string, string[]> = {
     'place-publique-repartir-quotas-peche-artisanale-v1',
   ],
   'climat-protection-biodiversite': [
+    'franck-mesure-213-v1',
+    'franck-projet-f5a972b8a3-v1',
     'agnelli-pr-a52ae7-v1',
     'agnelli-pr-3f767b-v1',
     'agnelli-pr-ed5662-v1',
@@ -7618,6 +7658,7 @@ const additionalAnswers: Record<string, string[]> = {
     'place-publique-encadrer-achats-forets-financiers-v1',
   ],
   'travail-cotisations-salaires': [
+    'franck-mesure-15-v1',
     'agnelli-pr-ad1068-v1',
     'agnelli-pr-9b5dd1-v1',
     'agnelli-pr-766b08-v1',
@@ -7738,6 +7779,8 @@ const additionalAnswers: Record<string, string[]> = {
     'zemmour-knafo-retirer-mission-placement-france-travail-v2',
   ],
   'institutions-competences-territoires': [
+    'franck-mesure-56-v1',
+    'franck-mesure-243-v1',
     'agnelli-pr-9bf126-v1',
     'agnelli-pr-55b953-v1',
     'agnelli-pr-be0835-v1',
@@ -7888,6 +7931,7 @@ const additionalAnswers: Record<string, string[]> = {
     'groupe-rn-conge-proche-aidant-v1',
   ],
   'social-droits-familles-enfants': [
+    'franck-mesure-8-v1',
     'agnelli-pr-11db9e-v1',
     'agnelli-pr-6ee94d-v1',
     'agnelli-pr-c390bd-v1',
@@ -7973,6 +8017,9 @@ const additionalAnswers: Record<string, string[]> = {
     'lepen-reduire-changements-enfants-places-v1',
   ],
   'securite-police-et-controle': [
+    'franck-mesure-152-v1',
+    'franck-mesure-156-v1',
+    'franck-mesure-157-v1',
     'lisnard-reserves-zones-defense-v1',
     'mourguy-udg-proteger-hopitaux-publics-moyens-etat-v1',
     'villepin-backseat-confier-les-inspections-police-au-conseil-etat-v1',
@@ -8066,6 +8113,9 @@ const additionalAnswers: Record<string, string[]> = {
     'tinland-cannabis-therapeutique-v1',
   ],
   'securite-detention-et-peines': [
+    'franck-mesure-29-v1',
+    'franck-mesure-280-v1',
+    'franck-mesure-281-v1',
     'lisnard-lyon-peines-planchers-agressions-v1',
     'polony-prison-ferme-premiere-condamnation-v1',
     'mourguy-udg-revoir-bareme-prison-ferme-sursis-v1',
@@ -8297,6 +8347,9 @@ const additionalAnswers: Record<string, string[]> = {
     'villepin-rattacher-la-coordination-de-laccueil-et-de-lintegration-au-premier-ministre-v1',
   ],
   'immigration-entree-sejour': [
+    'franck-mesure-311-v1',
+    'franck-mesure-308-v1',
+    'franck-mesure-314-v1',
     'polony-immigration-etudiante-besoins-economiques-v1',
     'polony-retablir-delit-sejour-irregulier-v1',
     'polony-regroupement-familial-residence-revenus-v1',
@@ -8433,6 +8486,8 @@ const additionalAnswers: Record<string, string[]> = {
     'zemmour-knafo-fin-subventions-associations-politisees-v1',
   ],
   'education-enseignements': [
+    'franck-mesure-343-v1',
+    'franck-mesure-324-v1',
     'agnelli-pr-12e81e-v1',
     'agnelli-pr-dc9af9-v1',
     'agnelli-pr-01afe0-v1',
@@ -8512,6 +8567,8 @@ const additionalAnswers: Record<string, string[]> = {
     'zemmour-lecture-methode-syllabique-v1',
   ],
   'travail-agents-publics': [
+    'franck-mesure-55-v1',
+    'franck-mesure-376-v1',
     'agnelli-pr-2026aa-v1',
     'agnelli-pr-f1e866-v1',
     'agnelli-pr-e9f9ad-v1',
@@ -8559,6 +8616,9 @@ const additionalAnswers: Record<string, string[]> = {
     'retailleau-non-remplacement-400000-departs-v1',
   ],
   'securite-organisation-justice': [
+    'franck-mesure-25-v1',
+    'franck-mesure-287-v1',
+    'franck-mesure-26-v1',
     'nda-interdiction-syndicats-politises-magistrature-v1',
     'lisnard-lyon-effectifs-juridictions-correctionnelles-v1',
     'mourguy-udg-augmenter-budget-fonctionnement-justice-v1',
@@ -8656,6 +8716,9 @@ const additionalAnswers: Record<string, string[]> = {
     'lepen-aggraver-peines-recel-secret-enquete-v1',
   ],
   'securite-condition-animale': [
+    'franck-mesure-347-v1',
+    'franck-mesure-348-v1',
+    'franck-mesure-355-v1',
     'mourguy-udg-renforcer-sanctions-cruaute-animaux-v1',
     'dupont-aignan-prevoir-une-interdiction-a-vie-de-detenir-un-animal-apres-un-abandon-v1',
     'ps-recruter-des-agents-pour-controler-les-transports-danimaux-delevage-v1',
@@ -8663,6 +8726,7 @@ const additionalAnswers: Record<string, string[]> = {
     'attal-nov28-supprimer-salons-du-chiot-v1',
   ],
   'education-rythmes-scolaires': [
+    'franck-mesure-343-v1',
     'agnelli-pr-cca299-v1',
     'lisnard-nov29-fondamentaux-matin-culture-sport-apres-midi-v1',
     'villepin-chronique-plan-urgence-fonctionnement-lycees-v1',
@@ -8779,6 +8843,8 @@ const additionalAnswers: Record<string, string[]> = {
     'bonnal-priorite-nationale-prestations-logement-social-v1',
   ],
   'securite-surveillance-et-urgence': [
+    'franck-mesure-321-v1',
+    'franck-mesure-323-v1',
     'lisnard-analyse-video-ia-maintien-ordre-v1',
     'philippe-le-point-pointage-et-interdictions-administratives-avant-manifestations-v1',
     'melenchon-bourget-urgence-sociale-bilan-assemblee-v1',
@@ -8847,6 +8913,8 @@ const additionalAnswers: Record<string, string[]> = {
     'dlf-label-egalite-salariale-v1',
   ],
   'fiscalite-entreprises': [
+    'franck-mesure-16-v1',
+    'franck-mesure-303-v1',
     'agnelli-pr-57e7e7-v1',
     'agnelli-pr-b38aa4-v1',
     'agnelli-pr-4efe32-v1',
@@ -8895,6 +8963,8 @@ const additionalAnswers: Record<string, string[]> = {
     'retailleau-exonerer-cfe-part-industrielle-v1',
   ],
   'fiscalite-patrimoine-et-revenus': [
+    'franck-mesure-100-v1',
+    'franck-mesure-369-v1',
     'agnelli-pr-d14c87-v1',
     'agnelli-pr-b57179-v1',
     'agnelli-pr-a8b23c-v1',
@@ -9294,6 +9364,8 @@ const additionalAnswers: Record<string, string[]> = {
     'renaissance-climat-experimenter-fiscalite-carbone-menages-v1',
   ],
   'fiscalite-depenses-publiques': [
+    'franck-mesure-2000-v1',
+    'franck-mesure-58-v1',
     'agnelli-pr-4c1dd2-v1',
     'agnelli-pr-ab1487-v1',
     'agnelli-pr-a4a12c-v1',
@@ -9378,6 +9450,7 @@ const additionalAnswers: Record<string, string[]> = {
     'renaissance-regalien-arcom-analyse-biais-plateformes-v1',
   ],
   'climat-mobilite-electrique': [
+    'franck-mesure-306-v1',
     'agnelli-pr-8c4575-v1',
     'agnelli-pr-a258fa-v1',
     'agnelli-pr-7110a2-v1',
@@ -9720,6 +9793,8 @@ const additionalAnswers: Record<string, string[]> = {
     'delmur-lieux-culturels-spectacle-vivant-v1',
   ],
   'climat-politique-agricole': [
+    'franck-mesure-164-v1',
+    'franck-mesure-161-v1',
     'agnelli-pr-dcbf7a-v1',
     'agnelli-pr-ad1068-v1',
     'agnelli-pr-22a4b2-v1',
@@ -9775,6 +9850,7 @@ const additionalAnswers: Record<string, string[]> = {
     'delmur-delais-paiement-aides-agricoles-v1',
   ],
   'sante-urgences': [
+    'franck-mesure-233-v1',
     'agnelli-pr-58057e-v1',
     'zemmour-systematiser-orientation-arrivee-urgences-v1',
     'melenchon-plan-recruter-revaloriser-assistants-samu-v1',
@@ -9914,6 +9990,8 @@ const additionalAnswers: Record<string, string[]> = {
     'retailleau-attribuer-tva-logements-neufs-communes-v1',
   ],
   'securite-polices-territoriales': [
+    'franck-mesure-319-v1',
+    'franck-mesure-320-v1',
     'agnelli-pr-773f06-v1',
     'glucksmann-ne-pas-desarmer-policiers-municipaux-v1',
     'ps-securites-dotation-police-municipale-gardes-champetres-v1',
@@ -9970,6 +10048,8 @@ const additionalAnswers: Record<string, string[]> = {
     'branco-voie-restreindre-publicite-espace-public-v1',
   ],
   'institutions-mandat-et-remuneration': [
+    'franck-mesure-272-v1',
+    'franck-mesure-96-v1',
     'agnelli-pr-60bff4-v1',
     'agnelli-pr-56c8a8-v1',
     'agnelli-pr-040b0e-v1',
@@ -10109,6 +10189,8 @@ const additionalAnswers: Record<string, string[]> = {
     'villepin-programme-proposition-192-v1',
   ],
   'climat-ressource-en-eau': [
+    'franck-mesure-39-v1',
+    'franck-mesure-177-v1',
     'agnelli-pr-e294b5-v1',
     'melenchon-mayotte-reboisement-eau-v1',
     'batho-centres-donnees-ressources-v1',
@@ -10143,6 +10225,8 @@ const additionalAnswers: Record<string, string[]> = {
     'melenchon-livre-cooperation-internationale-trafic-bois-v1',
   ],
   'securite-justice-mineurs': [
+    'franck-mesure-283-v1',
+    'franck-projet-f477c09902-v1',
     'lisnard-lyon-majorite-penale-seize-ans-v1',
     'lisnard-nov29-parents-mineurs-paiement-prejudice-v1',
     'ps-securites-abroger-loi-attal-justice-mineurs-2025-v1',
@@ -10316,6 +10400,7 @@ const additionalAnswers: Record<string, string[]> = {
     'melenchon-formation-maladies-environnementales-v1',
   ],
   'travail-sante-au-travail': [
+    'franck-mesure-141-v1',
     'agnelli-pr-6040d3-v1',
     'agnelli-pr-d9c0b1-v1',
     'melenchon-livre-conditions-travail-forestiers-v1',
@@ -10453,6 +10538,9 @@ const additionalAnswers: Record<string, string[]> = {
     'tondelier-renforcer-anssi-collectivites-entreprises-v1',
   ],
   'europe-traite-souverainete': [
+    'franck-mesure-133-v1',
+    'franck-mesure-126-v1',
+    'franck-mesure-125-v1',
     'zemmour-article-55-loi-posterieure-traite-v1',
     'tondelier-traites-europe-limites-droits-sociaux-v1',
   ],
@@ -10495,6 +10583,7 @@ const additionalAnswers: Record<string, string[]> = {
     'dupont-aignan-simplifier-et-dematerialiser-les-demarches-des-medecins-v1',
   ],
   'education-outils-numeriques-scolaires': [
+    'franck-mesure-294-v1',
     'agnelli-pr-1d66ae-v1',
     'ps-outils-numeriques-scolaires-accessibles-v1',
     'tondelier-referents-numeriques-educatifs-v1',
@@ -10548,10 +10637,13 @@ const additionalAnswers: Record<string, string[]> = {
     'hatchikian-auditer-ase-creer-corps-enqueteurs-independants-v1',
   ],
   'travail-obligations-effectif-entreprise': [
+    'franck-mesure-299-v1',
     'agnelli-pr-e600cf-v1',
     'melenchon-programme-plafonner-contrats-precaires-dix-et-cinq-pourcent-v2',
   ],
   'climat-foncier-agricole-transmission': [
+    'franck-mesure-172-v1',
+    'franck-mesure-178-v1',
     'agnelli-pr-0e10db-v1',
     'agnelli-pr-84a7c0-v1',
     'agnelli-pr-b16313-v1',
@@ -10599,6 +10691,9 @@ const additionalAnswers: Record<string, string[]> = {
     'melenchon-fusionner-les-cotisations-sociales-et-la-csg-v1',
   ],
   'numerique-droits-et-plateformes': [
+    'franck-projet-8094ade9d8-v1',
+    'franck-projet-ccd1ab5d1f-v1',
+    'franck-projet-96f524f718-v1',
     'agnelli-pr-cb0bb0-v1',
     'agnelli-pr-c26712-v1',
     'attal-nov28-reseaux-sociaux-moins-de-quinze-ans-v1',
@@ -10621,6 +10716,8 @@ const additionalAnswers: Record<string, string[]> = {
     'tondelier-institutions-signalement-contenus-ia-v1',
   ],
   'fiscalite-tva-consommation': [
+    'franck-projet-0c7b566b07-v1',
+    'franck-mesure-11-v1',
     'agnelli-pr-db1c30-v1',
     'agnelli-pr-78d092-v1',
     'agnelli-pr-8e94f8-v1',
@@ -10738,6 +10835,8 @@ const additionalAnswers: Record<string, string[]> = {
     'branco-voie-taxer-transactions-financieres-v1',
   ],
   'numerique-vie-privee-donnees': [
+    'franck-mesure-205-v1',
+    'franck-mesure-325-v1',
     'agnelli-pr-ab0f58-v1',
     'agnelli-pr-e76a4b-v1',
     'agnelli-pr-c2eafe-v1',
@@ -10776,6 +10875,8 @@ const additionalAnswers: Record<string, string[]> = {
     'hatchikian-parrainage-presidentielle-100000-electeurs-v1',
   ],
   'numerique-identite-numerique': [
+    'franck-mesure-204-v1',
+    'franck-mesure-70-v1',
     'agnelli-pr-d5099a-v1',
     'hatchikian-interdire-identifiant-numerique-central-v1',
   ],
@@ -10817,6 +10918,8 @@ const additionalAnswers: Record<string, string[]> = {
     'attal-video-union-marches-capitaux-v1',
   ],
   'fiscalite-objectifs-dette-publique': [
+    'franck-mesure-293-v1',
+    'franck-mesure-2000-v1',
     'agnelli-pr-a652d4-v1',
     'agnelli-pr-e6d0f3-v1',
     'agnelli-pr-e685bc-v1',
@@ -10838,6 +10941,8 @@ const additionalAnswers: Record<string, string[]> = {
     'attal-lci-privilegier-le-travail-dans-les-services-essentiels-pour-lattribution-de-no-v1',
   ],
   'logement-urbanisme-et-permis': [
+    'franck-mesure-254-v1',
+    'franck-mesure-251-v1',
     'agnelli-pr-25957c-v1',
     'philippot-permis-construire-communes-v1',
     'attal-ffb-recrire-regles-construction-v1',
@@ -10900,6 +11005,8 @@ const additionalAnswers: Record<string, string[]> = {
     'roussel-congres-fin-financement-ecoles-privees-sous-contrat-v1',
   ],
   'sante-indemnites-arrets-travail': [
+    'franck-mesure-224-v1',
+    'franck-mesure-231-v1',
     'agnelli-pr-d10591-v1',
     'melenchon-livre-cesser-pressions-prescription-arrets-justifies-v1',
     'philippe-controler-arrets-maladie-sur-signalement-v1',
@@ -11019,6 +11126,7 @@ const additionalAnswers: Record<string, string[]> = {
     'dupont-aignan-refuser-taxe-assurances-degats-emeutes-v1',
   ],
   'sante-gouvernance-sanitaire': [
+    'franck-mesure-225-v1',
     'agnelli-pr-bf01bd-v1',
     'agnelli-pr-207969-v1',
     'agnelli-pr-c780a4-v1',
@@ -11037,6 +11145,8 @@ const additionalAnswers: Record<string, string[]> = {
     'lisnard-ne-sante-vaccination-depistage-proximite-v1',
   ],
   'institutions-pouvoir-legislatif': [
+    'franck-mesure-90-v1',
+    'franck-mesure-98-v1',
     'agnelli-pr-0cf0f3-v1',
     'agnelli-pr-56c8a8-v1',
     'agnelli-pr-576034-v1',
@@ -11062,6 +11172,8 @@ const additionalAnswers: Record<string, string[]> = {
     'place-publique-investir-reseau-stockage-electrique-v1',
   ],
   'logement-impayes-et-expulsions': [
+    'franck-mesure-262-v1',
+    'franck-mesure-82-v1',
     'agnelli-pr-bcc8f4-v1',
     'agnelli-pr-0a0c85-v1',
     'agnelli-pr-796517-v1',
@@ -11120,6 +11232,7 @@ const additionalAnswers: Record<string, string[]> = {
     'lepen-jeunes-exclure-auteurs-agressions-scolaires-apres-16-v1',
   ],
   'immigration-procedure-asile': [
+    'franck-mesure-313-v1',
     'retailleau-procedure-acceleree-asile-apres-quinze-jours-v1',
     'lisnard-figaro-examiner-asile-dans-des-poles-hors-de-france-v1',
     'becht-recevoir-a-letranger-les-demandes-dasile-et-les-recours-v2',
@@ -11210,6 +11323,7 @@ const additionalAnswers: Record<string, string[]> = {
     'tinland-mix-renouvelable-v1',
   ],
   'climat-urbanisation-sols': [
+    'franck-mesure-244-v1',
     'agnelli-pr-0e10db-v1',
     'agnelli-pr-342b6e-v1',
     'philippot-abandonner-zan-v1',
@@ -11263,6 +11377,7 @@ const additionalAnswers: Record<string, string[]> = {
     'saforcada-recenser-habitat-indigne-et-accelerer-travaux-office-v1',
   ],
   'logement-logement-etudiant': [
+    'franck-mesure-46-v1',
     'agnelli-pr-5aa6f8-v1',
     'philippot-casernes-logements-etudiants-v1',
     'attal-garantie-loyers-residences-universitaires-v1',
@@ -11303,6 +11418,10 @@ const additionalAnswers: Record<string, string[]> = {
     'melenchon-placer-antiterrorisme-autorite-premier-ministre-v1',
   ],
   'securite-violences-intrafamiliales': [
+    'franck-mesure-329-v1',
+    'franck-mesure-201-v1',
+    'franck-mesure-330-v1',
+    'franck-mesure-331-v1',
     'lisnard-hebergement-violences-conjugales-trois-jours-v1',
     'villepin-chronique-formation-violences-intrafamiliales-a-l-ecole-v1',
     'melenchon-feminisme-pole-violences-intrafamiliales-cour-appel-v1',
@@ -11337,6 +11456,8 @@ const additionalAnswers: Record<string, string[]> = {
     'lisnard-nov29-decaler-second-tour-apres-premier-mai-v2',
   ],
   'logement-regles-parc-locatif-prive': [
+    'franck-mesure-290-v1',
+    'franck-mesure-256-v1',
     'agnelli-pr-bcc8f4-v1',
     'agnelli-pr-0a0c85-v1',
     'agnelli-pr-b74b91-v1',
@@ -11357,6 +11478,7 @@ const additionalAnswers: Record<string, string[]> = {
     'villepin-informer-le-juge-aux-affaires-familiales-en-cas-de-violences-dun-parent-sur-son-v1',
   ],
   'institutions-modes-de-scrutin-citoyen': [
+    'franck-mesure-99-v1',
     'agnelli-pr-3070a7-v1',
     'agnelli-pr-9f516c-v1',
     'agnelli-pr-33f6e8-v1',
@@ -11405,6 +11527,7 @@ const additionalAnswers: Record<string, string[]> = {
     'ps-international-remplacer-accords-tutelle-afrique-francophone-v1',
   ],
   'logement-aides-et-attribution': [
+    'franck-mesure-76-v1',
     'agnelli-pr-aee274-v1',
     'ps-logement-loyers-v1',
     'retailleau-modifier-les-priorites-dattribution-du-logement-social-v1',
@@ -11446,6 +11569,7 @@ const additionalAnswers: Record<string, string[]> = {
     'dupont-aignan-programme-constitutionnaliser-argent-liquide-v1',
   ],
   'agriculture-controles-exploitations': [
+    'franck-mesure-171-v1',
     'agnelli-pr-9f95f5-v1',
     'agnelli-pr-434979-v1',
   ],
@@ -11470,7 +11594,11 @@ const additionalAnswers: Record<string, string[]> = {
     'agnelli-pr-b8216c-v1',
     'agnelli-pr-d46f55-v1',
   ],
-  'climat-prix-electricite-menages': ['agnelli-pr-c76439-v1'],
+  'climat-prix-electricite-menages': [
+    'franck-mesure-139-v1',
+    'franck-mesure-307-v1',
+    'agnelli-pr-c76439-v1',
+  ],
   'climat-transition-carburants': [
     'agnelli-pr-0cbf5d-v1',
     'agnelli-pr-298ecb-v1',
@@ -11487,7 +11615,10 @@ const additionalAnswers: Record<string, string[]> = {
     'agnelli-pr-b86555-v1',
     'agnelli-pr-9ff662-v1',
   ],
-  'fiscalite-financer-dette-aupres-francais': ['agnelli-pr-6b1448-v1'],
+  'fiscalite-financer-dette-aupres-francais': [
+    'franck-mesure-374-v1',
+    'agnelli-pr-6b1448-v1',
+  ],
   'fiscalite-recettes-affectees-evaluation': [
     'agnelli-pr-fd9c8d-v1',
     'agnelli-pr-d22b94-v1',

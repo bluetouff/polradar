@@ -32,6 +32,7 @@ export const englishHousehold: Record<string, HouseholdCopy> = {
       'herlin-semaine-40-heures': '40 hours a week.',
       'kazib-travail-temps': '28 hours a week with no reduction in pay.',
       'platret-retour-39-heures': '39 hours a week.',
+      'franck-mesure-73': '39 hours a week.',
       'agnelli-pr-3531f4': '35 hours a week without an industry agreement.',
     },
     method:
@@ -52,6 +53,7 @@ export const englishHousehold: Record<string, HouseholdCopy> = {
       'kazib-travail-smic': '€2,000 a month after deductions.',
       'melenchon-travail-1': '€1,700 a month after deductions.',
       'ps-travail-smic': '€1,690 a month after deductions.',
+      'franck-mesure-14': '€2,000 a month after deductions for a 39-hour week.',
       'roussel-smic-1700-net': '€1,700 a month after deductions.',
     },
     method:

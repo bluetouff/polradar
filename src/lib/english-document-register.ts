@@ -135,6 +135,8 @@ const types: Record<string, string> = {
 };
 
 const reuse: Record<string, string> = {
+  'La Force Citoyenne autorise la citation et le partage des textes, chiffrages et fiches sans en modifier le sens et avec mention de france-2027.fr.':
+    'La Force Citoyenne allows readers to quote and share its texts, cost estimates and proposals provided they preserve the meaning and credit france-2027.fr.',
   'Équinoxe réserve les droits sur les contenus de son site.':
     'Équinoxe reserves the rights to the content on its website.',
   'Le site de campagne réserve les droits sur son contenu.':
