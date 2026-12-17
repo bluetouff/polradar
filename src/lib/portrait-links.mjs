@@ -24,6 +24,10 @@ export const portraitLinks = {
     label: 'Présentation illustrée du candidat',
     url: 'https://www.xn--lepeuplefranais2027-hyb.fr/',
   },
+  franck: {
+    label: 'Portrait de Franck publié par La Force Citoyenne',
+    url: 'https://france-2027.fr/presentation',
+  },
   herlin: {
     label: 'Portrait publié sur le site de campagne de Philippe Herlin',
     url: 'https://www.herlin27.fr/',

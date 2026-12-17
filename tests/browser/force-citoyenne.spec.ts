@@ -19,6 +19,34 @@ test('La Force Citoyenne reste consultable en français et en anglais, avec les 
       await expect(page.locator('main')).toContainText(
         en ? 'first name only' : 'seul prénom',
       );
+      const portrait = page.locator('.profile-portrait .portrait-franck img');
+      await expect(portrait).toBeVisible();
+      await expect
+        .poll(() =>
+          portrait.evaluate((img: HTMLImageElement) => img.naturalWidth),
+        )
+        .toBeGreaterThan(0);
+      const credits = en
+        ? '/en/photo-credits/#franck'
+        : '/credits-photos/#franck';
+      await expect(
+        page.locator('figure figcaption a[href="' + credits + '"]'),
+      ).toBeVisible();
+      await page.goto(credits);
+      const entry = page.locator('#franck');
+      await expect(entry).toContainText(
+        en
+          ? 'Portrait of Franck published by La Force Citoyenne'
+          : 'Portrait de Franck publié par La Force Citoyenne',
+      );
+      await expect(entry).toContainText(
+        en
+          ? 'Permission to reproduce not documented'
+          : 'Autorisation de reproduction non documentée',
+      );
+      await expect(
+        entry.locator('a[href="https://france-2027.fr/presentation"]'),
+      ).toHaveCount(1);
       for (const [id, wording] of [
         ['14', en ? '39-hour' : '39 heures'],
         ['240', en ? 'solidarity supplement at 65' : 'solidarité à 65 ans'],
