@@ -440,34 +440,44 @@ test('Suivre affiche les dates et les pages sources sur mobile, y compris pour u
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   const data = await (await request.get('/api/radar/v1.json')).json();
+  await page.goto('/radar/#series');
   const comparable = data.series.find(
-    (row: {
-      candidateId: string;
-      observations: { end: string }[];
-      variation: { count: number };
-    }) =>
-      row.candidateId === 'glucksmann' &&
+    (row: { observations: { end: string }[]; variation: { count: number } }) =>
       row.variation.count > 0 &&
       new Set(row.observations.map(({ end }) => end)).size > 1,
   );
-  test.skip(
-    !comparable,
-    'Aucune série attestée pour ce candidat dans cette édition',
-  );
-  await page.goto('/radar/#series');
+  const first =
+    comparable ??
+    data.series.find(
+      (row: { observations: unknown[] }) => row.observations.length > 0,
+    );
+  if (!first) {
+    await expect(page.locator('#series')).toContainText(
+      data.series.length
+        ? 'Aucun score précis publié'
+        : 'Aucune mesure documentée',
+    );
+    return;
+  }
   const person = page.getByLabel('Candidat', { exact: true });
   const configuration = page.getByLabel('Hypothèse testée', { exact: true });
   await person.focus();
   await page.keyboard.press('Tab');
   await expect(configuration).toBeFocused();
-  await person.selectOption(comparable.candidateId);
+  await person.selectOption(first.candidateId);
   const chosen = data.series.find(
     (row: { id: string }) => row.id === new URL(page.url()).hash.slice(1),
   );
-  expect(chosen.variation.count).toBeGreaterThan(0);
+  expect(chosen.candidateId).toBe(first.candidateId);
+  if (comparable) expect(chosen.variation.count).toBeGreaterThan(0);
   const panel = page.locator('#' + chosen.id);
   const plot = panel.locator('.radar-follow-plot');
-  await expect(plot).toBeVisible();
+  const multiple = chosen.observations.length > 1;
+  if (multiple) await expect(plot).toBeVisible();
+  else {
+    await expect(plot).toHaveCount(0);
+    await expect(panel).toContainText('Une seule mesure sur la période');
+  }
   const readings = panel.locator('[data-radar-follow-reading]');
   const expected = chosen.observations.toReversed();
   await expect(readings).toHaveCount(expected.length);
@@ -499,7 +509,7 @@ test('Suivre affiche les dates et les pages sources sur mobile, y compris pour u
     (row: { candidateId: string; observations: unknown[] }) =>
       row.candidateId === chosen.candidateId && row.observations.length === 1,
   );
-  if (isolated) {
+  if (isolated && isolated.id !== chosen.id) {
     await configuration.selectOption(isolated.id);
     const single = page.locator('#' + isolated.id);
     await expect(single).toContainText('Une seule mesure sur la période');
@@ -509,7 +519,9 @@ test('Suivre affiche les dates et les pages sources sur mobile, y compris pour u
   }
   await expect(configuration).toHaveValue(chosen.id);
   await page.reload();
-  await expect(plot).toBeVisible();
+  await expect(configuration).toHaveValue(chosen.id);
+  if (multiple) await expect(plot).toBeVisible();
+  else await expect(readings).toBeVisible();
 });
 
 test('Suivre ouvre les séries historiques d’un candidat et cite chaque terrain', async ({
