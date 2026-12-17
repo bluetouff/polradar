@@ -894,3 +894,46 @@ test('le Studio et l’édition SVG figée reprennent exactement la paire publiq
     new URL(published.fige).pathname,
   );
 });
+
+test('La chronologie conserve les liens et ne charge les titres vérifiés qu’au choix d’un événement', async ({
+  page,
+  request,
+}) => {
+  type Event = { id: string; sources: { title: string; url: string }[] };
+  const { chronology } = await (await request.get('/api/radar/v1.json')).json();
+  const events: Event[] = chronology.events;
+  test.skip(
+    !events.length || !chronology.terrains.length,
+    'Chronologie sans événement ou sondage',
+  );
+  const path = '/data/radar-sources.json';
+  const titles = events.map((e) => e.sources.map((ref) => ref.title));
+  const links = page.locator('[data-chron-group="event"] .radar-actions a');
+  const choice = page.locator('#chron-evenement');
+  let requests = 0;
+  page.on('request', (r) => {
+    if (new URL(r.url()).pathname === path) requests++;
+  });
+  await page.goto('/radar/#chronologie');
+  await expect(choice).toBeEnabled();
+  expect(requests).toBe(0);
+  const urls = () =>
+    links.evaluateAll((items) => items.map((a) => a.getAttribute('href')));
+  const expected = events.flatMap((e) => e.sources.map((ref) => ref.url));
+  expect(await urls()).toEqual(expected);
+  const initial = await links.allTextContents();
+  expect(initial.every((label) => label.trim())).toBe(true);
+  await choice.selectOption('evenement-' + events[0].id);
+  await expect(links).toHaveText(titles.flat());
+  expect(await urls()).toEqual(expected);
+  expect(requests).toBe(1);
+
+  await page.route('**' + path, (r) =>
+    r.fulfill({ json: titles.map((row) => row.map(() => 'Autre édition')) }),
+  );
+  await page.reload();
+  await expect(choice).toBeEnabled();
+  await expect.poll(() => requests).toBe(2);
+  await expect(links).toHaveText(initial);
+  expect(await urls()).toEqual(expected);
+});

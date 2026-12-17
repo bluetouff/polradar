@@ -62,6 +62,7 @@ export async function publicData<T>(
     | '/en/proposals/references.json'
     | '/data/choix-suivi.json'
     | '/data/enquetes.json'
+    | '/data/radar-sources.json'
     | '/api/corpus.json'
     | '/api/recherche.json'
     | '/api/radar/explorer.json'

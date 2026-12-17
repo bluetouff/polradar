@@ -639,6 +639,11 @@ export const radarCore = {
     indicators: economicIndicators,
   },
 };
+// Same order as the event catalogue and its source links.
+export const chronologySourceTitles = radarCore.chronology.events.map((event) =>
+  event.sources.map((ref) => ref.title),
+);
+
 export {
   observations,
   series,

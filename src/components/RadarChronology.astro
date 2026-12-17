@@ -1,12 +1,17 @@
 ---
 import Icon from './Icon.astro';
-import { radarCore } from '../lib/radar/data';
+import { radarCore, chronologySourceTitles } from '../lib/radar/data';
+import { digest } from '../lib/radar/polls.mjs';
 import {
   chronologyDateLabel,
   chronologyFrame,
   shortTimelineDate,
 } from '../lib/radar/graphics.mjs';
-import { documentedPolls, formatDate as frenchDate } from '../lib/data';
+import {
+  documentedPolls,
+  formatDate as frenchDate,
+  sources,
+} from '../lib/data';
 import { englishDate } from '../lib/english';
 import { englishPollRecordPath } from '../lib/english-polls';
 import { englishPollScenario } from '../lib/english-poll-labels';
@@ -29,6 +34,23 @@ const short = (day: string) =>
   english ? shorter.format(new Date(day)) : shortTimelineDate(day);
 const { terrains, events } = radarCore.chronology;
 const first = terrains[0];
+const publishers = new Map(sources.map((s) => [s.id, s.publisher]));
+// A link remains usable and distinguishable before enhancement or offline.
+function sourceLabels(event: (typeof events)[number]) {
+  const labels = event.sources.map((ref) => {
+    if (english) return sourceTitle(ref.title, language);
+    const publisher = publishers.get(ref.id) ?? new URL(ref.url).hostname;
+    const vote = ref.title.match(/scrutin(?: public)? n°\s*\d+/iu);
+    return { text: vote ? publisher + ' · ' + vote[0] : publisher, lang: 'fr' };
+  });
+  return labels.map(({ text, lang }, i) => ({
+    lang,
+    text: labels.some((other, j) => i !== j && text === other.text)
+      ? text + ' · document ' + (i + 1)
+      : text,
+    url: event.sources[i].url,
+  }));
+}
 const initialFrame = first && chronologyFrame(first);
 const polls = new Map(documentedPolls.map((poll) => [poll.id, poll]));
 const terrainTitle = (terrain: (typeof terrains)[number]) => {
@@ -69,7 +91,10 @@ const status = {
       .
     </p>
   ) : (
-    <div data-radar-chronology>
+    <div
+      data-radar-chronology
+      data-source-titles={english ? undefined : digest(chronologySourceTitles)}
+    >
       <div class="radar-selector radar-selector-pair" data-chron-controls>
         <div>
           <label for="chron-enquete">{t('Sondage', 'Poll')}</label>
@@ -336,13 +361,9 @@ const status = {
                       </p>
                     )}
                     <p class="radar-actions">
-                      {event.sources.map((ref) => (
-                        <a
-                          href={ref.url}
-                          lang={sourceTitle(ref.title, language).lang}
-                          rel="noreferrer"
-                        >
-                          {sourceTitle(ref.title, language).text}
+                      {sourceLabels(event).map(({ url, lang, text }) => (
+                        <a href={url} lang={lang} rel="noreferrer">
+                          {text}
                         </a>
                       ))}
                     </p>
@@ -490,6 +511,30 @@ const status = {
       );
       eventSelect.value = current;
     }
+    const titlesDigest = chronology.dataset.sourceTitles;
+    let loadingTitles = false;
+    async function addSourceTitles(hash: string) {
+      loadingTitles = true;
+      try {
+        const { publicData } = await import('../scripts/ui');
+        const titles = await publicData<string[][]>(
+          '/data/radar-sources.json',
+          hash,
+        );
+        if (titles.length !== articles.length) return;
+        articles.forEach((article, i) => {
+          const links = article.querySelectorAll('.radar-actions a');
+          const labels = titles[i];
+          if (links.length !== labels.length) return;
+          links.forEach((link, j) => {
+            link.textContent = labels[j];
+          });
+        });
+      } catch {
+        // Keep the original links and short labels on a network or edition mismatch.
+        loadingTitles = false;
+      }
+    }
     function render() {
       const chosen = panels.map((panel, index) => {
         panel.dataset.enhanced = '';
@@ -502,6 +547,8 @@ const status = {
         return panel.querySelector<HTMLElement>('[data-selected]');
       });
       const [survey, event] = chosen;
+      if (event && titlesDigest && !loadingTitles)
+        void addSourceTitles(titlesDigest);
       const { start, end, published } = survey?.dataset ?? {};
       if (
         !start ||
