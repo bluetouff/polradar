@@ -6267,6 +6267,7 @@ const additionalAnswers: Record<string, string[]> = {
     'tondelier-education-sobriete-ecrans-v1',
   ],
   'climat-eau-potable': [
+    'melenchon-guadeloupe-emprunt-reseau-eau-v1',
     'lepen-mayotte-dotation-eau-v1',
     'lepen-mayotte-entretien-canalisations-v1',
     'lepen-mayotte-dessalement-usine-supplementaire-v1',
@@ -7212,6 +7213,7 @@ const additionalAnswers: Record<string, string[]> = {
     'villepin-prevention-depenses-v1',
   ],
   'securite-enquetes-et-trafics': [
+    'melenchon-guadeloupe-trafic-armes-haute-mer-v1',
     'fauvergue-poursuivre-operations-place-nette-v2',
     'philippe-securite-mobiliser-dgsi-contre-narcotrafic-v1',
     'philippe-securite-liste-europeenne-etats-refusant-cooperation-narcotrafic-v1',
@@ -10785,6 +10787,7 @@ const additionalAnswers: Record<string, string[]> = {
     'villepin-chronique-accord-anticrise-entre-candidats-v1',
   ],
   'institutions-laicite-et-neutralite': [
+    'lepen-referendum-voile-universites-administrations-sport-v1',
     'mourguy-udg-secretariat-etat-laicite-v1',
     'mourguy-udg-observatoire-independant-laicite-v1',
     'zemmour-interdire-voile-espace-public-sorties-sport-v1',

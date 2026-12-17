@@ -323308,5 +323308,87 @@
     "scope": "campagne",
     "edition": "La Force Citoyenne, projet présidentiel 2027 de Franck",
     "checked": "2026-12-17"
+  },
+  {
+    "id": "melenchon-guadeloupe-emprunt-reseau-eau",
+    "parentId": "melenchon-climat",
+    "candidate": "melenchon",
+    "theme": "climat",
+    "revision": 1,
+    "title": "Financer la rénovation du réseau d’eau en Guadeloupe par un emprunt auprès des épargnants",
+    "description": "Jean-Luc Mélenchon veut faire de la rénovation du réseau d’eau de Guadeloupe un projet d’intérêt national. Une société créée pour ces travaux emprunterait auprès des épargnants. Il cite le Livret A et l’assurance-vie comme exemples de placements à mobiliser.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": "La société compterait sur les contributions des usagers et, si nécessaire, sur des subventions complémentaires de l’État.",
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "melenchon-jt-guadeloupe-20261216-147s",
+        "locator": "2:27 à 3:39 · Le projet d’intérêt national et l’emprunt pour le réseau d’eau",
+        "fields": ["financing"]
+      },
+      {
+        "sourceId": "guadeloupe-premiere-propositions-melenchon-20261217",
+        "locator": "Eau : financer la rénovation du réseau grâce à l’épargne des Français"
+      }
+    ],
+    "scope": "campagne",
+    "edition": "le journal de Guadeloupe La 1ère du 16 décembre 2026",
+    "checked": "2026-12-17"
+  },
+  {
+    "id": "melenchon-guadeloupe-trafic-armes-haute-mer",
+    "parentId": "melenchon-justice-enfants",
+    "candidate": "melenchon",
+    "theme": "securite",
+    "revision": 1,
+    "title": "Mobiliser la Marine nationale contre le trafic d’armes vers la Guadeloupe",
+    "description": "Jean-Luc Mélenchon veut intercepter les cargaisons en haute mer et coopérer avec les autres pays pour remonter jusqu’aux organisateurs du trafic. Il se dit favorable à des moyens supplémentaires pour les douanes, sans en préciser le montant.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "melenchon-jt-guadeloupe-20261216-427s",
+        "locator": "7:07 à 9:43 · Les interceptions en haute mer et les moyens des douanes"
+      },
+      {
+        "sourceId": "guadeloupe-premiere-propositions-melenchon-20261217",
+        "locator": "Trafic d’armes : s’attaquer aux réseaux internationaux"
+      }
+    ],
+    "scope": "campagne",
+    "edition": "le journal de Guadeloupe La 1ère du 16 décembre 2026",
+    "checked": "2026-12-17"
+  },
+  {
+    "id": "lepen-referendum-voile-universites-administrations-sport",
+    "parentId": "lepen-campagne-2027-institutions",
+    "candidate": "lepen",
+    "theme": "institutions",
+    "revision": 1,
+    "title": "Soumettre à référendum l’interdiction du voile à l’université, dans les administrations et les ligues sportives",
+    "description": "Marine Le Pen veut inscrire cette interdiction dans une loi de lutte contre le fondamentalisme islamiste soumise à référendum. Elle présente ces trois secteurs comme une première étape. Interrogée sur Mayotte, elle distingue le foulard coutumier du voile islamique sans détailler les critères juridiques de cette distinction.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "lepen-bfmtv-reunion-20261216-135s",
+        "locator": "2:15 à 3:57 · Le référendum, les trois secteurs visés et le foulard coutumier à Mayotte"
+      },
+      {
+        "sourceId": "bfmtv-lepen-voile-referendum-20261216",
+        "locator": "Extrait sur le périmètre initial de l’interdiction."
+      }
+    ],
+    "scope": "campagne",
+    "edition": "l’entretien de Marine Le Pen sur BFMTV du 16 décembre 2026",
+    "checked": "2026-12-17"
   }
 ]
