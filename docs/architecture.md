@@ -29,6 +29,23 @@ par thème et par type de publication restent indépendants.
 - Pour une correction, conserver les versions publiées et ajouter la nouvelle version. Relier la preuve au millésime documenté. Voir [qualité et fraîcheur des données](../DATA_QUALITY.md).
 - Pour une rubrique ou un contrat, vérifier les routes, les usages existants, les champs des exports et les clients avant d’ajouter ou de retirer un accès. Un lien historique nécessite un test de migration. Mettre à jour la documentation et les fixtures avec les sorties attendues.
 
+## Compilation incrémentale
+
+Lors de `npm run build`, les fiches de mesures sont réutilisées par paire
+français et anglais. Une modification de portrait, de brève ou de ses
+illustrations laisse les fiches indépendantes disponibles. Une modification de
+mesure, de version ou de sa traduction invalide la paire correspondante. Le
+gabarit, les ressources communes et la réécriture d’une source existante
+peuvent imposer un rendu complet. Une fiche témoin par langue permet de mettre
+à jour les dates. La révision, les liens, les cartes et la sécurité de toutes les
+pages restent contrôlés à chaque édition.
+
+Après génération des cartes avec `npm run og:render`, la commande
+`node scripts/build-pages.mjs --full` force le rendu de toutes les fiches.
+Le service conserve ses index par édition avec un budget partagé de 6 Mio de
+données JSON. Si ce budget est épuisé, la lecture se poursuit sans index en
+conservant les limites propres à chaque outil.
+
 ## Choisir une recette
 
 - En cours de modification, exécuter `npm run check`, les tests pertinents sous `tests/` et `go test ./...` dans `mcp/` si le service change.

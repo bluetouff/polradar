@@ -92,7 +92,7 @@ func TestPublishedCollectionCachePreservesRevisionAndView(t *testing.T) {
 func TestPublishedCollectionCacheRejectsBadEditionsAndBoundsRetention(t *testing.T) {
 	root := fixture(t)
 	commit := strings.Repeat("a", 40)
-	putCollectionFixture(t, root, "contrat-donnees.json", []byte(`{"version":1,"collections":{"corpus":1,"economie":1,"debats":1}}`))
+	putCollectionFixture(t, root, "contrat-donnees.json", []byte(`{"version":1,"collections":{"corpus":1,"economie":1,"debats":1,"graphiques":1}}`))
 	c, err := (&store{root: root}).load()
 	if err != nil {
 		t.Fatal(err)
@@ -106,6 +106,10 @@ func TestPublishedCollectionCacheRejectsBadEditionsAndBoundsRetention(t *testing
 	if _, empty, err := c.publicData(request); err != nil || empty || c.publications.items["debats"] == nil {
 		t.Fatalf("une collection conforme doit pouvoir être chargée après un échec : %v", err)
 	}
+	putCollectionFixture(t, root, collections["graphiques"].file, []byte(`{"items":[{"id":"graph","title":"Évolution"}]}`))
+	if _, empty, err := c.publicData(dataArgs{Collection: "graphiques", ID: "graph"}); err != nil || empty || c.publications.items["graphiques"] == nil {
+		t.Fatalf("Un graphique doit être accessible par son identifiant : %v", err)
+	}
 	oversized := `{"series":[{"id":"serie","title":"Série","description":"` + strings.Repeat("x", cachedCollectionPayloadLimit) + `"}]}`
 	putCollectionFixture(t, root, "economie.json", []byte(oversized))
 	if _, empty, err := c.publicData(dataArgs{Collection: "economie", ID: "serie"}); err != nil || empty || c.publications.items["economie"] != nil {
@@ -118,5 +122,45 @@ func TestPublishedCollectionCacheRejectsBadEditionsAndBoundsRetention(t *testing
 	}
 	if _, err := c.answerRecords("economie"); !errors.Is(err, invalidCorpus) {
 		t.Fatalf("la limite propre aux réponses libres doit rester appliquée : %v", err)
+	}
+}
+
+func TestPublicationCacheSharesBoundedSpaceWithinEdition(t *testing.T) {
+	for _, name := range []string{"sources", "radar"} {
+		t.Run(name, func(t *testing.T) {
+			root := fixture(t)
+			commit := strings.Repeat("a", 40)
+			putCollectionFixture(t, root, "contrat-donnees.json", []byte(`{"version":1,"collections":{"corpus":1,"sources":1,"radar":1}}`))
+			c, err := (&store{root: root}).load()
+			if err != nil {
+				t.Fatal(err)
+			}
+			def := collections[name]
+			payload := []byte(`{"sourceCommit":"` + commit + `","items":[{"id":"test","title":"Texte","description":"` + strings.Repeat("x", cachedCollectionPayloadLimit) + `"}]}`)
+			putCollectionFixture(t, root, def.file, payload)
+			first, err := c.publishedCollection(name, def, publicCollectionLimit)
+			if err != nil || first.byID == nil || first.publication("test") == nil {
+				t.Fatalf("Index absent : %v", err)
+			}
+			used := c.publications.retained
+			again, err := c.publishedCollection(name, def, answerCollectionLimit)
+			if err != nil || again != first || used <= cachedCollectionPayloadLimit || used > answerCollectionLimit || c.publications.retained != used {
+				t.Fatalf("Réutilisation du cache incorrecte : %v", err)
+			}
+			limited, err := (&store{root: root}).load()
+			if err != nil {
+				t.Fatal(err)
+			}
+			limited.publications.retained = cachedPublicationBudget - used + 1
+			uncached, err := limited.publishedCollection(name, def, publicCollectionLimit)
+			if err != nil || uncached.byID != nil || uncached.publication("test") == nil || limited.publications.items[name] != nil {
+				t.Fatalf("Lecture hors cache incorrecte : %v", err)
+			}
+			padded := append(bytes.Repeat([]byte(" "), answerCollectionLimit), payload...)
+			putCollectionFixture(t, root, def.file, padded)
+			if _, err := limited.answerRecords(name); !errors.Is(err, invalidCorpus) {
+				t.Fatalf("Limite de lecture dépassée : %v", err)
+			}
+		})
 	}
 }

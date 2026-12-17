@@ -1,4 +1,5 @@
 ---
+import { recordsToRender } from '../../../../scripts/measure-cache.mjs';
 import { englishDocumentAuthor } from '../../../lib/english-document-author.mjs';
 import EvidenceLinks from '../../../components/EvidenceLinks.astro';
 import MeasureLegalPath from '../../../components/MeasureLegalPath.astro';
@@ -26,7 +27,9 @@ import { englishPolicyDossierPath } from '../../../lib/english-policy-dossiers';
 import '../../../styles/english.css';
 
 export function getStaticPaths() {
+  const ids = import.meta.env.PROD ? recordsToRender() : null;
   return measures.flatMap((measure) => {
+    if (ids && !ids.has(measure.id)) return [];
     const policy = englishPolicy(measure);
     return policy.recordHref
       ? [

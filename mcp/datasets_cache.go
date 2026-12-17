@@ -13,13 +13,16 @@ const (
 	answerCollectionLimit        = 2 << 20
 	cachedCollectionPayloadLimit = 1 << 20
 	cachedCollectionRowLimit     = 4096
+	// Share the original six collection allowances within a single release.
+	cachedPublicationBudget = 6 * cachedCollectionPayloadLimit
 )
 
 // Each immutable release has a fixed list of indexed collections. Neither queries
 // nor requested identifiers become cache keys.
 type publicationCache struct {
-	mu    sync.Mutex
-	items map[string]*publishedCollection
+	mu       sync.Mutex
+	items    map[string]*publishedCollection
+	retained int
 }
 
 type publishedCollection struct {
@@ -29,11 +32,12 @@ type publishedCollection struct {
 	collected, checked string
 	byID               map[string]int
 	searchable         []string
+	retained           int
 }
 
 func indexedCollection(name string) bool {
 	switch name {
-	case "sources", "debats", "consultations", "economie", "radar", "indicateurs-documentaires":
+	case "sources", "graphiques", "debats", "consultations", "economie", "radar", "indicateurs-documentaires":
 		return true
 	default:
 		return false
@@ -42,7 +46,7 @@ func indexedCollection(name string) bool {
 
 func (c *snapshot) publishedCollection(name string, def collection, limit int64) (*publishedCollection, error) {
 	if !indexedCollection(name) {
-		return c.readPublishedCollection(name, def, limit, false)
+		return c.readPublishedCollection(name, def, limit, 0)
 	}
 	cache := &c.publications
 	cache.mu.Lock()
@@ -51,10 +55,15 @@ func (c *snapshot) publishedCollection(name string, def collection, limit int64)
 		return data, nil
 	}
 	// Shared entries must satisfy the stricter bound of answerRecords as well.
-	data, err := c.readPublishedCollection(name, def, answerCollectionLimit, true)
+	budget := cachedCollectionPayloadLimit
+	if name == "sources" || name == "radar" {
+		budget = answerCollectionLimit
+	}
+	budget = min(budget, cachedPublicationBudget-cache.retained)
+	data, err := c.readPublishedCollection(name, def, answerCollectionLimit, budget)
 	if err != nil {
 		if limit > answerCollectionLimit {
-			return c.readPublishedCollection(name, def, limit, false)
+			return c.readPublishedCollection(name, def, limit, 0)
 		}
 		return nil, err
 	}
@@ -63,11 +72,12 @@ func (c *snapshot) publishedCollection(name string, def collection, limit int64)
 			cache.items = make(map[string]*publishedCollection)
 		}
 		cache.items[name] = data
+		cache.retained += data.retained
 	}
 	return data, nil
 }
 
-func (c *snapshot) readPublishedCollection(name string, def collection, limit int64, index bool) (*publishedCollection, error) {
+func (c *snapshot) readPublishedCollection(name string, def collection, limit int64, budget int) (*publishedCollection, error) {
 	data := &publishedCollection{refs: c.bySource}
 	if def.file == "" {
 		data.rows = c.Polls
@@ -116,14 +126,15 @@ func (c *snapshot) readPublishedCollection(name string, def collection, limit in
 		}
 		sourceCount = len(refs)
 	}
-	if !index || len(data.rows) > cachedCollectionRowLimit || sourceCount > cachedCollectionRowLimit {
+	if budget <= 0 || len(data.rows) > cachedCollectionRowLimit || sourceCount > cachedCollectionRowLimit {
 		return data, nil
 	}
 	var payload int
 	for key, value := range doc {
 		payload += len(key) + len(value)
 	}
-	if payload <= cachedCollectionPayloadLimit {
+	if payload <= budget {
+		data.retained = payload
 		data.index(collectionSearchFields[name])
 	}
 	return data, nil

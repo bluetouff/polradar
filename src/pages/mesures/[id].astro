@@ -1,5 +1,5 @@
 ---
-import { readFileSync } from 'node:fs';
+import { recordsToRender } from '../../../scripts/measure-cache.mjs';
 import {
   collectiveLabel,
   unspecifiedCollective,
@@ -39,12 +39,7 @@ import {
   scopes,
 } from '../../lib/data';
 export function getStaticPaths() {
-  const ids: Set<string> | null =
-    import.meta.env.PROD && process.env.POLRADAR_FILTER_MEASURES === '1'
-      ? new Set(
-          JSON.parse(readFileSync('.cache/polradar-pages/render.json', 'utf8')),
-        )
-      : null;
+  const ids = import.meta.env.PROD ? recordsToRender() : null;
   return measures
     .filter((m) => !ids || ids.has(m.id))
     .map((measure) => ({

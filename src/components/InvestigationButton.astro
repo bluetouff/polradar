@@ -8,7 +8,8 @@ interface Props {
 const { title, path, language = 'fr' } = Astro.props;
 // Le postbuild actualise déjà l’édition de ces fiches, y compris après reprise du cache.
 const stampedMeasure =
-  import.meta.env.PROD && /^\/mesures\/(?!page\/)[a-z0-9-]+\/$/.test(path);
+  import.meta.env.PROD &&
+  /^\/(?:mesures|en\/records)\/(?!page\/)[a-z0-9-]+\/$/.test(path);
 const t = (fr: string, en: string) => (language === 'en' ? en : fr);
 ---
 

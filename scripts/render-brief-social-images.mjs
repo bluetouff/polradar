@@ -1,9 +1,10 @@
-import { randomUUID } from 'node:crypto';
+import { createHash, randomUUID } from 'node:crypto';
 import { constants } from 'node:fs';
 import {
   lstat,
   mkdir,
   open,
+  readdir,
   readFile,
   rename,
   rm,
@@ -186,7 +187,26 @@ async function replaceCard(target, bytes) {
   }
 }
 
-async function renderCards(root, pending) {
+const digest = (bytes) => createHash('sha256').update(bytes).digest('hex');
+
+async function checkCard(png, id) {
+  const output = await checkedPng(png, width, height, false);
+  const corner = await output
+    .extract({ left: 0, top: 0, width: 1, height: 1 })
+    .raw()
+    .toBuffer();
+  if (corner.length !== 3 || corner.some((channel) => channel > 4))
+    throw Error(`Fond OG non noir : ${id}`);
+}
+
+async function renderCards(root, pending, group) {
+  const cache = await directoryChain(root, ['.cache', 'polradar-og', group]);
+  const available = (await readdir(cache)).filter((name) =>
+    /^[a-f0-9]{64}-[a-f0-9]{64}\.png$/.test(name),
+  );
+  const prior = new Map(available.map((name) => [name.slice(0, 64), name]));
+  const used = new Set();
+  let restored = 0;
   const { chromium } = await import('@playwright/test');
   const browser = await chromium.launch({ headless: true });
   try {
@@ -233,6 +253,17 @@ async function renderCards(root, pending) {
         ],
       ],
     ]);
+    const renderer = digest(
+      JSON.stringify([
+        process.platform,
+        process.arch,
+        process.versions.node,
+        browser.version(),
+        digest(await readFile(new URL(import.meta.url))),
+        digest(await readFile(path.join(root, 'package-lock.json'))),
+        ...[...pages].map(([url, [type, bytes]]) => [url, type, digest(bytes)]),
+      ]),
+    );
     const headers = {
       'Content-Security-Policy':
         "default-src 'none'; script-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
@@ -252,11 +283,22 @@ async function renderCards(root, pending) {
     });
     const page = await context.newPage();
     for (const { id, title, image, target, language, kind } of pending) {
-      pages.set(origin + '/card', [
-        'text/html; charset=utf-8',
-        cardHtml(title, language, kind),
-      ]);
-      pages.set(origin + '/art.png', ['image/png', await cropArtwork(image)]);
+      const html = cardHtml(title, language, kind);
+      const art = await cropArtwork(image);
+      const key = digest(renderer + digest(html) + digest(art));
+      const hit = prior.get(key);
+      if (hit) {
+        const bytes = await pngBytes(path.join(cache, hit)).catch(() => null);
+        if (bytes && hit === key + '-' + digest(bytes) + '.png') {
+          await checkCard(bytes, id);
+          await replaceCard(target, bytes);
+          used.add(hit);
+          restored++;
+          continue;
+        }
+      }
+      pages.set(origin + '/card', ['text/html; charset=utf-8', html]);
+      pages.set(origin + '/art.png', ['image/png', art]);
       const response = await page.goto(origin + '/card');
       const fit = await page.evaluate(async () => {
         await document.fonts.ready;
@@ -313,15 +355,18 @@ async function renderCards(root, pending) {
           compressionLevel: 9,
         })
         .toBuffer();
-      const output = await checkedPng(png, width, height, false);
-      const corner = await output
-        .extract({ left: 0, top: 0, width: 1, height: 1 })
-        .raw()
-        .toBuffer();
-      if (corner.length !== 3 || corner.some((channel) => channel > 4))
-        throw Error(`Fond OG non noir : ${id}`);
+      await checkCard(png, id);
+      const name = key + '-' + digest(png) + '.png';
+      await replaceCard(path.join(cache, name), png);
+      used.add(name);
       await replaceCard(target, png);
     }
+    for (const name of available) {
+      if (!used.has(name)) await rm(path.join(cache, name));
+    }
+    console.log(
+      `${restored} cartes illustrées reprises après vérification sur ${pending.length}.`,
+    );
   } finally {
     await browser.close();
   }
@@ -424,7 +469,7 @@ export async function renderBriefSocialImages(root = projectRoot) {
       });
     }
   }
-  if (pending.length) await renderCards(root, pending);
+  if (pending.length) await renderCards(root, pending, 'editorial');
   return pending.length;
 }
 
@@ -444,7 +489,7 @@ export async function renderIllustratedSections(cards) {
       kind: 'section',
     });
   }
-  await renderCards(projectRoot, pending);
+  await renderCards(projectRoot, pending, 'sections');
   console.log(cards.length + ' cartes de rubrique générées.');
 }
 

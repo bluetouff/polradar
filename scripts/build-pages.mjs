@@ -14,6 +14,12 @@ import {
 } from 'node:fs';
 import path from 'node:path';
 import { radarCutoff } from '../src/lib/radar/time.mjs';
+import {
+  portraitInput,
+  portraitAsset,
+  reusablePair,
+  matchesRecord,
+} from './measure-cache.mjs';
 import { measureAliases } from '../src/lib/measure-aliases.mjs';
 
 const cache = '.cache/polradar-pages',
@@ -47,6 +53,13 @@ const sortEntries = (object) =>
 const fastInputs = new Set(
   [
     'measures',
+    'english-policy-translations',
+    'english-policy-details',
+    'indexation-sources',
+    'article-illustrations',
+    'brief-illustrations',
+    'brief-og-baseline',
+    'english-briefs',
     'sources',
     'versions',
     'meta',
@@ -98,7 +111,12 @@ function sharedSignature() {
   for (const file of tracked) {
     if (
       fastInputs.has(file) ||
+      portraitInput(file) ||
       file.startsWith('public/og/') ||
+      file.startsWith('public/illustrations/') ||
+      file.startsWith('src/data/passages-sources/') ||
+      file.startsWith('src/content/articles-en/') ||
+      file.startsWith('src/content/briefs-en/') ||
       file.startsWith('src/content/articles/') ||
       file.startsWith('src/content/breves/')
     )
@@ -111,6 +129,8 @@ function sharedSignature() {
 }
 function catalogue() {
   const measures = data('measures'),
+    translations = data('english-policy-translations'),
+    details = data('english-policy-details'),
     versions = data('versions'),
     sources = data('sources');
   const sourceById = new Map(sources.map((s) => [s.id, s]));
@@ -138,6 +158,8 @@ function catalogue() {
     signatures[m.id] = hash(
       JSON.stringify([
         m,
+        translations[m.id],
+        details[m.id],
         history.get(m.id),
         statementsByMeasure.get(m.id),
         m.sourceRefs.map((ref) => sourceById.get(ref.sourceId)),
@@ -166,6 +188,7 @@ function stamps(html) {
   }
   return items;
 }
+const candidates = new Set(data('candidates').map(({ id }) => id));
 function assets() {
   const d = 'dist/_astro';
   function walk(relative) {
@@ -174,6 +197,7 @@ function assets() {
         const name = path.join(relative, e.name);
         if (e.isDirectory()) return walk(name);
         if (!e.isFile()) throw Error('Ressource compilée non ordinaire');
+        if (portraitAsset(name, candidates)) return [];
         return [[name, hash(readFileSync(path.join(d, name)))]];
       },
     );
@@ -199,16 +223,22 @@ function build(subset) {
     { env, stdio: 'inherit' },
   );
 }
-const targetFor = (id) => path.join('dist', 'mesures', id, 'index.html');
+const folders = ['mesures', 'en/records'];
+const targetFor = (id, folder = 'mesures') =>
+  path.join('dist', folder, id, 'index.html');
 const blobFor = (digest) => path.join(cache, 'html', digest + '.html');
+const common = sharedSignature();
+if (process.argv.includes('--cache-key')) {
+  console.log(common);
+  process.exit(0);
+}
 directory('.cache');
 directory(cache);
 directory(path.join(cache, 'html'));
 const { signatures, refs } = catalogue();
-const common = sharedSignature();
 let previous;
 try {
-  previous = JSON.parse(regular(previousIndex, 4_000_000));
+  previous = JSON.parse(regular(previousIndex, 8_000_000));
 } catch {
   previous = null;
 }
@@ -224,7 +254,7 @@ const reviewedMeasures = new Set(
 );
 if (
   !process.argv.includes('--full') &&
-  previous?.schema === 1 &&
+  previous?.schema === 2 &&
   previous.shared === common &&
   previous.refs &&
   previous.pages &&
@@ -234,17 +264,25 @@ if (
     // These pages carry links and indicators pinned to this build's edition.
     if (reviewedMeasures.has(id)) continue;
     const entry = Object.hasOwn(previous.pages, id) && previous.pages[id];
-    if (entry?.input !== signatures[id] || !/^[0-9a-f]{64}$/.test(entry.blob))
-      continue;
     try {
-      const bytes = regular(blobFor(entry.blob), 2_000_000);
-      if (hash(bytes) === entry.blob) plan.set(id, entry.blob);
+      if (
+        reusablePair(entry, signatures[id], (digest, index) => {
+          const bytes = regular(blobFor(digest), 2_000_000);
+          return (
+            hash(bytes) === digest &&
+            matchesRecord(bytes, `/${folders[index]}/${id}/`)
+          );
+        })
+      ) {
+        plan.set(id, entry.blobs);
+      }
     } catch {
       /* A missing entry is rendered by Astro. */
     }
   }
 }
-const witness = ids.find((id) => !plan.has(id)) ?? ids[0];
+// Keep a real translated page in the build for language-specific date stamps.
+const witness = plan.keys().next().value;
 if (witness) plan.delete(witness);
 let restored = 0;
 build(plan.size ? ids.filter((id) => !plan.has(id)) : null);
@@ -252,19 +290,23 @@ if (plan.size) {
   try {
     if (previous.assets !== assets())
       throw Error('Ressources compilées modifiées');
-    const dates = stamps(readFileSync(targetFor(witness), 'utf8'));
-    for (const [id, digest] of plan) {
-      const bytes = regular(blobFor(digest), 2_000_000);
-      if (hash(bytes) !== digest) throw Error('Empreinte du cache invalide');
-      let html = bytes.toString('utf8');
-      const old = stamps(html);
-      html = html
-        .replace(old[0], () => dates[0])
-        .replace(old[1], () => dates[1]);
-      directory(path.dirname(targetFor(id)));
-      atomic(targetFor(id), html);
-      restored++;
+    for (const [index, folder] of folders.entries()) {
+      const dates = stamps(readFileSync(targetFor(witness, folder), 'utf8'));
+      for (const [id, digests] of plan) {
+        const digest = digests[index];
+        const bytes = regular(blobFor(digest), 2_000_000);
+        if (hash(bytes) !== digest) throw Error('Empreinte du cache invalide');
+        let html = bytes.toString('utf8');
+        const old = stamps(html);
+        html = html
+          .replace(old[0], () => dates[0])
+          .replace(old[1], () => dates[1]);
+        const target = targetFor(id, folder);
+        directory(path.dirname(target));
+        atomic(target, html);
+      }
     }
+    restored = plan.size;
   } catch {
     console.log(
       'Reconstruction complète après modification du gabarit, des ressources ou du cache.',
@@ -286,18 +328,26 @@ execFileSync(process.execPath, ['scripts/render-brief-social-images.mjs'], {
 });
 execFileSync(process.execPath, ['scripts/postbuild.mjs'], { stdio: 'inherit' });
 const pages = Object.create(null);
+const current = new Set();
+const english = new Set(readdirSync('dist/en/records'));
 for (const id of ids) {
-  const bytes = readFileSync(targetFor(id)),
-    blob = hash(bytes);
-  pages[id] = { input: signatures[id], blob };
-  // Rewriting a verified file is unnecessary. New or repaired entries are atomic.
-  if (plan.get(id) !== blob) atomic(blobFor(blob), bytes);
+  // Untranslated records always pass through Astro, even on a warm build.
+  if (!english.has(id)) continue;
+  const blobs = [];
+  for (const [index, folder] of folders.entries()) {
+    const bytes = readFileSync(targetFor(id, folder));
+    const blob = hash(bytes);
+    if (!restored || plan.get(id)?.[index] !== blob)
+      atomic(blobFor(blob), bytes);
+    current.add(blob + '.html');
+    blobs.push(blob);
+  }
+  pages[id] = { input: signatures[id], blobs };
 }
 atomic(
   previousIndex,
-  JSON.stringify({ schema: 1, shared: common, assets: assets(), refs, pages }),
+  JSON.stringify({ schema: 2, shared: common, assets: assets(), refs, pages }),
 );
-const current = new Set(Object.values(pages).map((p) => p.blob + '.html'));
 for (const file of readdirSync(path.join(cache, 'html'))) {
   if (/^[a-f0-9]{64}\.html$/.test(file) && !current.has(file))
     unlinkSync(path.join(cache, 'html', file));
