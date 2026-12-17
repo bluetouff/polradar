@@ -14,7 +14,7 @@ jobs:
   validate:
     name: Validate
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 55
     permissions:
       contents: read
     steps:
@@ -28,7 +28,7 @@ jobs:
           cache: npm
       - name: Vérifier la fenêtre sur toute la durée du job
         id: poll-gate
-        run: node scripts/check-poll-publication.mjs 40
+        run: node scripts/check-poll-publication.mjs 55
       - run: npm ci --ignore-scripts
       - name: Dater le cache de publication
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
