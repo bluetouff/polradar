@@ -1,6 +1,6 @@
 import { attributionLabel } from './attribution.mjs';
 import { campaignBriefs } from './briefs';
-import { escapeXml } from './escape-html.mjs';
+import { rssDocuments } from './rss-xml.mjs';
 import { getCollection } from 'astro:content';
 import { englishDate, englishPolicyVersion, englishTopics } from './english';
 import { englishBriefPresentations } from './english-briefs';
@@ -15,7 +15,6 @@ import {
   candidateById,
   themeById,
   formatDate,
-  measureById,
 } from './data';
 interface FeedItem {
   title: string;
@@ -26,7 +25,9 @@ interface FeedItem {
   timestamp: string | null;
 }
 type FeedFilter = { candidate?: string; theme?: string; briefsOnly?: boolean };
-export async function rss(title: string, filter?: FeedFilter) {
+const byMeasure = new Map(measures.map((measure) => [measure.id, measure]));
+
+async function frenchItems(filter?: FeedFilter) {
   const kind: Record<string, string> = {
     import: 'Fiche intégrée',
     enrichissement: 'Fiche précisée',
@@ -35,18 +36,14 @@ export async function rss(title: string, filter?: FeedFilter) {
   };
   const items: FeedItem[] = (filter?.briefsOnly ? [] : versions)
     .filter((version) => {
-      const measure = measures.find(
-        (measure) => measure.id === version.measureId,
-      )!;
+      const measure = byMeasure.get(version.measureId)!;
       return (
         (!filter?.candidate || measure.candidate === filter.candidate) &&
         (!filter?.theme || measure.theme === filter.theme)
       );
     })
     .map((version) => {
-      const measure = measures.find(
-        (measure) => measure.id === version.measureId,
-      )!;
+      const measure = byMeasure.get(version.measureId)!;
       return {
         title: `${kind[version.kind]} · ${attributionLabel(version.snapshot, candidateById(measure.candidate).name)} · ${version.snapshot.title}`,
         url: `https://polradar.fr/historique/?mesure=${measure.id}&apres=${version.number}`,
@@ -98,41 +95,14 @@ export async function rss(title: string, filter?: FeedFilter) {
         timestamp: null,
       });
     }
-  return feedResponse(
-    items,
-    title,
-    filter?.briefsOnly ? '/breves/' : '/',
-    filter?.briefsOnly
-      ? 'Brèves de la présidentielle de 2027'
-      : 'Fiches et publications Polradar',
-    'fr',
-  );
-}
-
-function feedResponse(
-  items: FeedItem[],
-  title: string,
-  page: string,
-  description: string,
-  language: 'en' | 'fr',
-) {
-  items.sort(
-    (a, b) =>
-      b.day.localeCompare(a.day) ||
-      (b.timestamp || '').localeCompare(a.timestamp || ''),
-  );
-  // Day-only source dates must not be turned into invented publication hours.
-  return new Response(
-    `<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>${escapeXml(title)}</title><link>https://polradar.fr${page}</link><description>${escapeXml(description)}</description><language>${language}</language><lastBuildDate>${new Date().toUTCString()}</lastBuildDate>${items.map((item) => `<item><title>${escapeXml(item.title)}</title><link>${escapeXml(item.url)}</link><guid>${escapeXml(item.guid)}</guid><description>${escapeXml(item.description)}</description>${item.timestamp ? `<pubDate>${new Date(item.timestamp).toUTCString()}</pubDate>` : ''}</item>`).join('')}</channel></rss>`,
-    { headers: { 'Content-Type': 'application/rss+xml;charset=utf-8' } },
-  );
+  return items;
 }
 
 const site = 'https://polradar.fr';
-export async function englishRss(title: string, filter?: FeedFilter) {
+async function englishItems(filter?: FeedFilter) {
   const items: FeedItem[] = (filter?.briefsOnly ? [] : versions).flatMap(
     (version) => {
-      const measure = measureById(version.measureId);
+      const measure = byMeasure.get(version.measureId)!;
       if (
         (filter?.candidate && measure.candidate !== filter.candidate) ||
         (filter?.theme && measure.theme !== filter.theme)
@@ -194,6 +164,30 @@ export async function englishRss(title: string, filter?: FeedFilter) {
         timestamp: null,
       });
     }
+  return items;
+}
+
+export function rssResponse(xml: string) {
+  return new Response(xml, {
+    headers: { 'Content-Type': 'application/rss+xml;charset=utf-8' },
+  });
+}
+
+export async function rss(title: string, filter: FeedFilter) {
+  return rssResponse(
+    rssDocuments(
+      await frenchItems(filter),
+      title,
+      filter.briefsOnly ? '/breves/' : '/',
+      filter.briefsOnly
+        ? 'Brèves de la présidentielle de 2027'
+        : 'Fiches et publications Polradar',
+      'fr',
+    )[0],
+  );
+}
+
+export async function englishRss(title: string, filter: FeedFilter) {
   const topic = englishTopics.find(({ id }) => id === filter?.theme);
   const page = filter?.briefsOnly
     ? '/en/briefs/'
@@ -202,13 +196,39 @@ export async function englishRss(title: string, filter?: FeedFilter) {
       : topic
         ? '/en/topics/' + topic.slug + '/'
         : '/en/';
-  return feedResponse(
-    items,
-    title,
-    page,
-    filter?.briefsOnly
-      ? 'French presidential campaign briefs'
-      : 'Polradar records and publications',
-    'en',
+  return rssResponse(
+    rssDocuments(
+      await englishItems(filter),
+      title,
+      page,
+      filter?.briefsOnly
+        ? 'French presidential campaign briefs'
+        : 'Polradar records and publications',
+      'en',
+    )[0],
   );
+}
+
+export async function publicationPages(language: 'fr' | 'en') {
+  const en = language === 'en';
+  return rssDocuments(
+    en ? await englishItems() : await frenchItems(),
+    en
+      ? 'Polradar · Publications and updates'
+      : 'Polradar : publications et modifications',
+    en ? '/en/' : '/',
+    en
+      ? 'Polradar records and publications'
+      : 'Fiches et publications Polradar',
+    language,
+    true,
+  );
+}
+
+export async function rssPagePaths(language: 'fr' | 'en') {
+  const pages = await publicationPages(language);
+  return pages.slice(1).map((xml, index) => ({
+    params: { page: String(index + 2) },
+    props: { xml },
+  }));
 }

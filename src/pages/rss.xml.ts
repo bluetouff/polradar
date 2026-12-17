@@ -1,4 +1,2 @@
-import type { APIRoute } from 'astro';
-import { rss } from '../lib/rss';
-export const GET: APIRoute = () =>
-  rss('Polradar : publications et modifications');
+import { publicationPages, rssResponse } from '../lib/rss';
+export const GET = async () => rssResponse((await publicationPages('fr'))[0]);

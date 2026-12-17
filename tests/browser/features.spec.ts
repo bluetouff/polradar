@@ -602,3 +602,38 @@ test('le déficit corrigé conserve sa version précédente et ses dates', async
     row.getByText('Publication', { exact: true }).locator('+ dd'),
   ).toHaveText('Date non indiquée');
 });
+
+test('les deux flux généraux gardent leurs adresses et relient les pages RSS dans chaque langue', async ({
+  page,
+  request,
+}) => {
+  for (const prefix of ['', '/en']) {
+    const first = prefix + '/rss.xml';
+    const second = prefix + '/rss/pages/2.xml';
+    for (const path of [first, second]) {
+      const feed = await request.get(path);
+      expect(feed.status()).toBe(200);
+      const bytes = await feed.body();
+      expect(bytes.length).toBeLessThanOrEqual(512 * 1024);
+      const parsed = await page.evaluate((text) => {
+        const channel = new DOMParser()
+          .parseFromString(text, 'application/xml')
+          .querySelector('rss > channel');
+        if (!channel || !channel.querySelector('item > guid')) return null;
+        return Object.fromEntries(
+          Array.from(
+            channel.getElementsByTagNameNS(
+              'http://www.w3.org/2005/Atom',
+              'link',
+            ),
+            (node) => [node.getAttribute('rel'), node.getAttribute('href')],
+          ),
+        );
+      }, bytes.toString('utf8'));
+      expect(parsed?.self).toBe('https://polradar.fr' + path);
+      if (path === first)
+        expect(parsed?.next).toBe('https://polradar.fr' + second);
+      else expect(parsed?.previous).toBe('https://polradar.fr' + first);
+    }
+  }
+});

@@ -13,6 +13,15 @@ Le service Go recharge l’édition publiée et utilise les mêmes identifiants.
 corpus, le site statique et le binaire du service ont des cycles de publication
 distincts. La preuve d’activation est la révision effectivement lue.
 
+## Flux RSS
+
+Les abonnements généraux conservent les adresses `/rss.xml` et `/en/rss.xml`.
+Chaque page contient au plus 512 Kio de XML encodé en UTF-8. Les liens Atom
+`next` et `previous` permettent de parcourir les entrées plus anciennes et de
+revenir vers les plus récentes. Les numéros de page peuvent changer à chaque
+édition. Utiliser le GUID pour identifier une entrée. Les flux par candidature,
+par thème et par type de publication restent indépendants.
+
 ## Modifier les données
 
 - Pour une candidature, vérifier le statut à sa source et garder les mêmes identifiants dans les fiches et les liens.
