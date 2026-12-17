@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import sharp from 'sharp';
 
 test('le comparateur retrouve la règle de branche et sa source à partir du lien partagé', async ({
   page,
@@ -56,5 +57,40 @@ test('les versions française et anglaise de la pension minimale citent la même
     }
   } finally {
     await context.close();
+  }
+});
+
+test('le portrait d’Agnelli remplit le cadre sans coins blancs dans les deux langues', async ({
+  page,
+}) => {
+  for (const [width, base] of [
+    [360, '/candidats/'],
+    [1440, '/en/candidates/'],
+  ] as const) {
+    await page.setViewportSize({ width, height: 900 });
+    for (const route of [base, base + 'agnelli/']) {
+      await page.goto(route);
+      const frame = page
+        .locator('.person-visual, .profile-portrait')
+        .filter({ has: page.locator('.portrait-agnelli') })
+        .first();
+      await expect(frame).toBeVisible();
+      await expect(frame).toHaveCSS('border-radius', '0px');
+      await frame
+        .locator('img')
+        .evaluate((img: HTMLImageElement) => img.decode());
+      const { data, info } = await sharp(await frame.screenshot())
+        .removeAlpha()
+        .raw()
+        .toBuffer({ resolveWithObject: true });
+      for (const x of [3, info.width - 4]) {
+        for (const y of [3, info.height - 4]) {
+          const pixel = (y * info.width + x) * info.channels;
+          expect(Math.min(...data.subarray(pixel, pixel + 3))).toBeLessThan(
+            242,
+          );
+        }
+      }
+    }
   }
 });

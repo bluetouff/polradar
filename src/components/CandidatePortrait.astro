@@ -88,6 +88,12 @@ const widths = [
     object-fit: cover;
     object-position: 50% 25%;
   }
+  /* Le cliché publié par Réussir Ensemble est inscrit dans un disque blanc. */
+  .portrait-agnelli :global(img) {
+    object-position: center;
+    scale: 1.44;
+    transform-origin: 50% 48%;
+  }
   .portrait-unavailable {
     display: flex;
     flex-direction: column;

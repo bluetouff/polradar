@@ -269,6 +269,11 @@ h1.long {
   mix-blend-mode: luminosity;
 }
 
+.atlas-art.atlas-portrait[src='/assets/portraits/agnelli.jpg'] {
+  object-position: 50% 19%;
+  scale: 1.42;
+}
+
 .atlas-art.atlas-portrait-original {
   inset: 122px 72px auto auto;
   z-index: 1;
