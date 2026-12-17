@@ -2,7 +2,7 @@
   "couverture": "extraits",
   "origine": "collecte-verifiee",
   "urlOriginal": "https://www.debout-la-france.fr/projet/economie-travail/",
-  "sha256Original": "c944fc2cb733652ef0e79f088321bf4ebc77fee515685e3431baec1b838163bb",
+  "sha256Original": "b8dcf57e47e454b8a1e70e833f10117df1221e2fdd607232d9231662712274bf",
   "passages": [
     {
       "texte": "Diviser par 2 le prix de l’électricité dès la première année en :",
@@ -40,18 +40,8 @@
       "fragment": "wpb-content-root"
     },
     {
-      "texte": "Doter chaque nouveau-né français d’un capital",
-      "repere": "Mesures de pouvoir d’achat : capital du nouveau-né",
-      "fragment": "wpb-content-root"
-    },
-    {
       "texte": "Rétablir la possibilité du cumul emploi-retraite entre 62 et 67 ans.",
       "repere": "Mesures de pouvoir d’achat : indexation",
-      "fragment": "wpb-content-root"
-    },
-    {
-      "texte": "Le CDI d’un chômeur de longue durée (5 ans) pour insérer les personnes en extrême difficulté sociale pendant deux ans",
-      "repere": "Mesures de pouvoir d’achat : exonérations à l’embauche",
       "fragment": "wpb-content-root"
     },
     {
@@ -146,15 +136,6 @@
       "termes": ["décret", "montebourg", "secteurs", "tous", "élargir"]
     },
     {
-      "fiche": "dupont-aignan-retraites-capital-naissance",
-      "version": 2,
-      "repere": "Mesures de pouvoir d’achat : capital du nouveau-né",
-      "ancreFiche": "",
-      "fragment": "wpb-content-root",
-      "empreinte": "60d9ff8a0d2c2ba37084047bb7a36021468c29ce861eec9f12928b0c38484b2e",
-      "termes": ["capital", "chaque", "doter", "français", "nouveau"]
-    },
-    {
       "fiche": "dupont-aignan-retraites-indexation",
       "version": 1,
       "repere": "Mesures de pouvoir d’achat : indexation",
@@ -169,28 +150,6 @@
         "possibilité",
         "retraite",
         "rétablir"
-      ]
-    },
-    {
-      "fiche": "dupont-aignan-travail-embauche",
-      "version": 1,
-      "repere": "Mesures de pouvoir d’achat : exonérations à l’embauche",
-      "ancreFiche": "",
-      "fragment": "wpb-content-root",
-      "empreinte": "d302fb5e9b713623f5caa4678be77dbbf5c622c3f01e8058ee80f79226bf5c0a",
-      "termes": [
-        "ans",
-        "cdi",
-        "chômeur",
-        "deux",
-        "difficulté",
-        "durée",
-        "extrême",
-        "insérer",
-        "longue",
-        "pendant",
-        "personnes",
-        "sociale"
       ]
     },
     {
