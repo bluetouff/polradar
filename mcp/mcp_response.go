@@ -50,10 +50,12 @@ func acceptsGzip(values []string) bool {
 	return gz > 0 && gz >= identity
 }
 
-var mcpCompressors = sync.Pool{New: func() any {
+var jsonCompressors = sync.Pool{New: func() any {
 	writer, _ := gzip.NewWriterLevel(io.Discard, gzip.BestSpeed)
 	return writer
 }}
+
+const minGzipSize = 2048
 
 type mcpResponseWriter struct {
 	http.ResponseWriter
@@ -75,27 +77,36 @@ func (w *mcpResponseWriter) Write(p []byte) (int, error) {
 	h := w.Header()
 	started := w.started
 	w.started = true
-	if started || h.Get("Content-Type") != "application/json" || h.Get("Content-Encoding") != "" ||
-		h.Get("Content-Length") != "" || h.Get("Transfer-Encoding") != "" || len(p) < 2048 || len(p) > 3*maxOutput || !json.Valid(p) {
+	if started || h.Get("Content-Type") != "application/json" || len(p) < minGzipSize || len(p) > 3*maxOutput || !json.Valid(p) {
 		return w.ResponseWriter.Write(p)
+	}
+	return writeJSONPayload(w.ResponseWriter, w.accept, p)
+}
+
+// writeJSONPayload takes a complete, size-checked JSON response. Compress
+// only after enforcing the original output limit, including for REST.
+func writeJSONPayload(w http.ResponseWriter, accept []string, p []byte) (int, error) {
+	h := w.Header()
+	if len(p) < minGzipSize || h.Get("Content-Encoding") != "" || h.Get("Content-Length") != "" || h.Get("Transfer-Encoding") != "" {
+		return w.Write(p)
 	}
 	h.Add("Vary", "Accept-Encoding")
 	wire := p
-	if acceptsGzip(w.accept) {
+	if acceptsGzip(accept) {
 		var buf bytes.Buffer
-		z := mcpCompressors.Get().(*gzip.Writer)
+		z := jsonCompressors.Get().(*gzip.Writer)
 		z.Reset(&buf)
 		_, err := z.Write(p)
 		closed := z.Close()
 		z.Reset(io.Discard)
-		mcpCompressors.Put(z)
+		jsonCompressors.Put(z)
 		if err == nil && closed == nil && buf.Len() < len(p) {
 			wire = buf.Bytes()
 			h.Set("Content-Encoding", "gzip")
 		}
 	}
 	h.Set("Content-Length", strconv.Itoa(len(wire)))
-	n, err := w.ResponseWriter.Write(wire)
+	n, err := w.Write(wire)
 	if err != nil {
 		return 0, err
 	}

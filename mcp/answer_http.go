@@ -143,5 +143,5 @@ func serveAnswer(w http.ResponseWriter, r *http.Request, data *store) {
 		answerHTTPError(w, r, 413)
 		return
 	}
-	_, _ = w.Write(raw)
+	_, _ = writeJSONPayload(w, r.Header.Values("Accept-Encoding"), raw)
 }
