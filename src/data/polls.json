@@ -5170,7 +5170,7 @@
     "method": "Internet, méthode des quotas : sexe, âge, profession, région et taille d’agglomération.",
     "noticeSource": "notice-elabe-2026-08-29",
     "noticePage": 7,
-    "noIntention": 15.0,
+    "noIntention": 15,
     "margin": {
       "min": 1.4,
       "max": 3.1,
@@ -5262,7 +5262,7 @@
     "method": "Internet, méthode des quotas : sexe, âge, profession, région et taille d’agglomération.",
     "noticeSource": "notice-elabe-2026-08-29",
     "noticePage": 8,
-    "noIntention": 16.0,
+    "noIntention": 16,
     "margin": {
       "min": 1.4,
       "max": 3.1,
@@ -5354,7 +5354,7 @@
     "method": "Internet, méthode des quotas : sexe, âge, profession, région et taille d’agglomération.",
     "noticeSource": "notice-elabe-2026-08-29",
     "noticePage": 8,
-    "noIntention": 15.0,
+    "noIntention": 15,
     "margin": {
       "min": 1.4,
       "max": 3.1,
@@ -5446,7 +5446,7 @@
     "method": "Internet, méthode des quotas : sexe, âge, profession, région et taille d’agglomération.",
     "noticeSource": "notice-elabe-2026-08-29",
     "noticePage": 8,
-    "noIntention": 13.0,
+    "noIntention": 13,
     "margin": {
       "min": 1.4,
       "max": 3.1,
@@ -5533,7 +5533,7 @@
     "method": "Internet, méthode des quotas : sexe, âge, profession, région et taille d’agglomération.",
     "noticeSource": "notice-elabe-2026-08-29",
     "noticePage": 9,
-    "noIntention": 28.0,
+    "noIntention": 28,
     "margin": {
       "min": 1.4,
       "max": 3.1,
@@ -5580,7 +5580,7 @@
     "method": "Internet, méthode des quotas : sexe, âge, profession, région et taille d’agglomération.",
     "noticeSource": "notice-elabe-2026-08-29",
     "noticePage": 9,
-    "noIntention": 26.0,
+    "noIntention": 26,
     "margin": {
       "min": 1.4,
       "max": 3.1,
@@ -5627,7 +5627,7 @@
     "method": "Internet, méthode des quotas : sexe, âge, profession, région et taille d’agglomération.",
     "noticeSource": "notice-elabe-2026-08-29",
     "noticePage": 9,
-    "noIntention": 23.0,
+    "noIntention": 23,
     "margin": {
       "min": 1.4,
       "max": 3.1,
@@ -5674,7 +5674,7 @@
     "method": "Internet, méthode des quotas : sexe, âge, profession, région et taille d’agglomération.",
     "noticeSource": "notice-elabe-2026-10-17",
     "noticePage": 7,
-    "noIntention": 12.0,
+    "noIntention": 12,
     "margin": {
       "min": 1.2,
       "max": 2.8,
@@ -5766,7 +5766,7 @@
     "method": "Internet, méthode des quotas : sexe, âge, profession, région et taille d’agglomération.",
     "noticeSource": "notice-elabe-2026-10-17",
     "noticePage": 8,
-    "noIntention": 12.0,
+    "noIntention": 12,
     "margin": {
       "min": 1.2,
       "max": 2.8,
@@ -5858,7 +5858,7 @@
     "method": "Internet, méthode des quotas : sexe, âge, profession, région et taille d’agglomération.",
     "noticeSource": "notice-elabe-2026-10-17",
     "noticePage": 8,
-    "noIntention": 11.0,
+    "noIntention": 11,
     "margin": {
       "min": 1.2,
       "max": 2.8,
@@ -5950,7 +5950,7 @@
     "method": "Internet, méthode des quotas : sexe, âge, profession, région et taille d’agglomération.",
     "noticeSource": "notice-elabe-2026-10-17",
     "noticePage": 8,
-    "noIntention": 11.0,
+    "noIntention": 11,
     "margin": {
       "min": 1.2,
       "max": 2.8,
@@ -6042,7 +6042,7 @@
     "method": "Internet, méthode des quotas : sexe, âge, profession, région et taille d’agglomération.",
     "noticeSource": "notice-elabe-2026-10-17",
     "noticePage": 9,
-    "noIntention": 30.0,
+    "noIntention": 30,
     "margin": {
       "min": 1.2,
       "max": 2.8,
@@ -6089,7 +6089,7 @@
     "method": "Internet, méthode des quotas : sexe, âge, profession, région et taille d’agglomération.",
     "noticeSource": "notice-elabe-2026-10-17",
     "noticePage": 9,
-    "noIntention": 22.0,
+    "noIntention": 22,
     "margin": {
       "min": 1.2,
       "max": 2.8,
@@ -6243,7 +6243,7 @@
     "method": "Internet, méthode des quotas : sexe, âge, profession, région et taille d’agglomération.",
     "noticeSource": "notice-elabe-2026-11-14",
     "noticePage": 10,
-    "noIntention": 28.0,
+    "noIntention": 28,
     "margin": {
       "min": 1.1,
       "max": 3.5,
@@ -6331,7 +6331,7 @@
     "sampleSize": 1033,
     "registeredSample": 973,
     "usefulSample": 680,
-    "noIntention": 13.0,
+    "noIntention": 13,
     "noIntentionNote": "Part sans intention de vote dans la colonne « Publié ». La méthode distingue la base des intentions exprimées et celle des autres résultats.",
     "population": "France, 18 ans et plus. Intentions exprimées des inscrits certains d’aller voter.",
     "method": "Questionnaire en ligne, échantillon par quotas.",
@@ -6359,68 +6359,68 @@
         "id": "arthaud",
         "name": "Nathalie Arthaud",
         "percentage": null,
-        "below": 1.0
+        "below": 1
       },
       {
         "id": "melenchon",
         "name": "Jean-Luc Mélenchon",
-        "percentage": 16.0
+        "percentage": 16
       },
       {
         "id": "roussel",
         "name": "Fabien Roussel",
-        "percentage": 1.0
+        "percentage": 1
       },
       {
         "id": "tondelier",
         "name": "Marine Tondelier",
-        "percentage": 1.0
+        "percentage": 1
       },
       {
         "id": "glucksmann",
         "name": "Raphaël Glucksmann",
-        "percentage": 13.0
+        "percentage": 13
       },
       {
         "id": "bouamrane",
         "name": "Karim Bouamrane",
         "percentage": null,
-        "below": 1.0
+        "below": 1
       },
       {
         "id": "attal",
         "name": "Gabriel Attal",
-        "percentage": 4.0
+        "percentage": 4
       },
       {
         "id": "philippe",
         "name": "Édouard Philippe",
-        "percentage": 12.0
+        "percentage": 12
       },
       {
         "id": "retailleau",
         "name": "Bruno Retailleau",
-        "percentage": 6.0
+        "percentage": 6
       },
       {
         "id": "lisnard",
         "name": "David Lisnard",
-        "percentage": 6.0
+        "percentage": 6
       },
       {
         "id": "dupont-aignan",
         "name": "Nicolas Dupont-Aignan",
-        "percentage": 1.0
+        "percentage": 1
       },
       {
         "id": "zemmour",
         "name": "Éric Zemmour",
-        "percentage": 4.0
+        "percentage": 4
       },
       {
         "id": "lepen",
         "name": "Marine Le Pen",
-        "percentage": 36.0
+        "percentage": 36
       }
     ],
     "historicalImport": true
@@ -6436,7 +6436,7 @@
     "sampleSize": 1033,
     "registeredSample": 973,
     "usefulSample": 518,
-    "noIntention": 33.0,
+    "noIntention": 33,
     "noIntentionNote": "Part sans intention de vote dans la colonne « Publié ». La méthode distingue la base des intentions exprimées et celle des autres résultats.",
     "population": "France, 18 ans et plus. Intentions exprimées des inscrits certains d’aller voter.",
     "method": "Questionnaire en ligne, échantillon par quotas.",
@@ -6463,12 +6463,12 @@
       {
         "id": "melenchon",
         "name": "Jean-Luc Mélenchon",
-        "percentage": 31.0
+        "percentage": 31
       },
       {
         "id": "lepen",
         "name": "Marine Le Pen",
-        "percentage": 69.0
+        "percentage": 69
       }
     ],
     "historicalImport": true
@@ -6484,7 +6484,7 @@
     "sampleSize": 1033,
     "registeredSample": 973,
     "usefulSample": 574,
-    "noIntention": 28.0,
+    "noIntention": 28,
     "noIntentionNote": "Part sans intention de vote dans la colonne « Publié ». La méthode distingue la base des intentions exprimées et celle des autres résultats.",
     "population": "France, 18 ans et plus. Intentions exprimées des inscrits certains d’aller voter.",
     "method": "Questionnaire en ligne, échantillon par quotas.",
@@ -6511,12 +6511,12 @@
       {
         "id": "philippe",
         "name": "Édouard Philippe",
-        "percentage": 44.0
+        "percentage": 44
       },
       {
         "id": "lepen",
         "name": "Marine Le Pen",
-        "percentage": 56.0
+        "percentage": 56
       }
     ],
     "historicalImport": true
@@ -6532,7 +6532,7 @@
     "sampleSize": 1033,
     "registeredSample": 973,
     "usefulSample": 603,
-    "noIntention": 24.0,
+    "noIntention": 24,
     "noIntentionNote": "Part sans intention de vote dans la colonne « Publié ». La méthode distingue la base des intentions exprimées et celle des autres résultats.",
     "population": "France, 18 ans et plus. Intentions exprimées des inscrits certains d’aller voter.",
     "method": "Questionnaire en ligne, échantillon par quotas.",
@@ -6559,12 +6559,12 @@
       {
         "id": "glucksmann",
         "name": "Raphaël Glucksmann",
-        "percentage": 44.0
+        "percentage": 44
       },
       {
         "id": "lepen",
         "name": "Marine Le Pen",
-        "percentage": 56.0
+        "percentage": 56
       }
     ],
     "historicalImport": true
@@ -6580,7 +6580,7 @@
     "sampleSize": 1043,
     "registeredSample": 978,
     "usefulSample": null,
-    "noIntention": 15.0,
+    "noIntention": 15,
     "noIntentionNote": "Part sans intention de vote dans la colonne « Publié ». La méthode distingue la base des intentions exprimées et celle des autres résultats.",
     "population": "France, 18 ans et plus. Intentions exprimées des inscrits certains d’aller voter.",
     "method": "Questionnaire en ligne, échantillon par quotas.",
@@ -6607,68 +6607,68 @@
       {
         "id": "arthaud",
         "name": "Nathalie Arthaud",
-        "percentage": 1.0
+        "percentage": 1
       },
       {
         "id": "melenchon",
         "name": "Jean-Luc Mélenchon",
-        "percentage": 15.0
+        "percentage": 15
       },
       {
         "id": "roussel",
         "name": "Fabien Roussel",
-        "percentage": 1.0
+        "percentage": 1
       },
       {
         "id": "tondelier",
         "name": "Marine Tondelier",
-        "percentage": 2.0
+        "percentage": 2
       },
       {
         "id": "glucksmann",
         "name": "Raphaël Glucksmann",
-        "percentage": 13.0
+        "percentage": 13
       },
       {
         "id": "bouamrane",
         "name": "Karim Bouamrane",
         "percentage": null,
-        "below": 1.0
+        "below": 1
       },
       {
         "id": "attal",
         "name": "Gabriel Attal",
-        "percentage": 5.0
+        "percentage": 5
       },
       {
         "id": "philippe",
         "name": "Édouard Philippe",
-        "percentage": 12.0
+        "percentage": 12
       },
       {
         "id": "retailleau",
         "name": "Bruno Retailleau",
-        "percentage": 6.0
+        "percentage": 6
       },
       {
         "id": "lisnard",
         "name": "David Lisnard",
-        "percentage": 4.0
+        "percentage": 4
       },
       {
         "id": "dupont-aignan",
         "name": "Nicolas Dupont-Aignan",
-        "percentage": 1.0
+        "percentage": 1
       },
       {
         "id": "zemmour",
         "name": "Éric Zemmour",
-        "percentage": 5.0
+        "percentage": 5
       },
       {
         "id": "lepen",
         "name": "Marine Le Pen",
-        "percentage": 35.0
+        "percentage": 35
       }
     ],
     "historicalImport": true
@@ -6684,7 +6684,7 @@
     "sampleSize": 1043,
     "registeredSample": 978,
     "usefulSample": null,
-    "noIntention": 34.0,
+    "noIntention": 34,
     "noIntentionNote": "Part sans intention de vote dans la colonne « Publié ». La méthode distingue la base des intentions exprimées et celle des autres résultats.",
     "population": "France, 18 ans et plus. Intentions exprimées des inscrits certains d’aller voter.",
     "method": "Questionnaire en ligne, échantillon par quotas.",
@@ -6711,12 +6711,12 @@
       {
         "id": "melenchon",
         "name": "Jean-Luc Mélenchon",
-        "percentage": 32.0
+        "percentage": 32
       },
       {
         "id": "lepen",
         "name": "Marine Le Pen",
-        "percentage": 68.0
+        "percentage": 68
       }
     ],
     "historicalImport": true
@@ -6732,7 +6732,7 @@
     "sampleSize": 1043,
     "registeredSample": 978,
     "usefulSample": null,
-    "noIntention": 28.0,
+    "noIntention": 28,
     "noIntentionNote": "Part sans intention de vote dans la colonne « Publié ». La méthode distingue la base des intentions exprimées et celle des autres résultats.",
     "population": "France, 18 ans et plus. Intentions exprimées des inscrits certains d’aller voter.",
     "method": "Questionnaire en ligne, échantillon par quotas.",
@@ -6759,12 +6759,12 @@
       {
         "id": "philippe",
         "name": "Édouard Philippe",
-        "percentage": 44.0
+        "percentage": 44
       },
       {
         "id": "lepen",
         "name": "Marine Le Pen",
-        "percentage": 56.0
+        "percentage": 56
       }
     ],
     "historicalImport": true
@@ -6780,7 +6780,7 @@
     "sampleSize": 1043,
     "registeredSample": 978,
     "usefulSample": null,
-    "noIntention": 25.0,
+    "noIntention": 25,
     "noIntentionNote": "Part sans intention de vote dans la colonne « Publié ». La méthode distingue la base des intentions exprimées et celle des autres résultats.",
     "population": "France, 18 ans et plus. Intentions exprimées des inscrits certains d’aller voter.",
     "method": "Questionnaire en ligne, échantillon par quotas.",
@@ -6807,12 +6807,12 @@
       {
         "id": "glucksmann",
         "name": "Raphaël Glucksmann",
-        "percentage": 44.0
+        "percentage": 44
       },
       {
         "id": "lepen",
         "name": "Marine Le Pen",
-        "percentage": 56.0
+        "percentage": 56
       }
     ],
     "historicalImport": true
@@ -6828,7 +6828,7 @@
     "sampleSize": 1001,
     "registeredSample": 935,
     "usefulSample": null,
-    "noIntention": 14.0,
+    "noIntention": 14,
     "noIntentionNote": "Part sans intention de vote dans la colonne « Publié ». La méthode distingue la base des intentions exprimées et celle des autres résultats.",
     "population": "France, 18 ans et plus. Intentions exprimées des inscrits certains d’aller voter.",
     "method": "Questionnaire en ligne, échantillon par quotas.",
@@ -6855,67 +6855,67 @@
       {
         "id": "arthaud",
         "name": "Nathalie Arthaud",
-        "percentage": 1.0
+        "percentage": 1
       },
       {
         "id": "melenchon",
         "name": "Jean-Luc Mélenchon",
-        "percentage": 16.0
+        "percentage": 16
       },
       {
         "id": "roussel",
         "name": "Fabien Roussel",
-        "percentage": 3.0
+        "percentage": 3
       },
       {
         "id": "tondelier",
         "name": "Marine Tondelier",
-        "percentage": 3.0
+        "percentage": 3
       },
       {
         "id": "sonde-francois-hollande",
         "name": "François Hollande",
-        "percentage": 7.0
+        "percentage": 7
       },
       {
         "id": "bouamrane",
         "name": "Karim Bouamrane",
-        "percentage": 1.0
+        "percentage": 1
       },
       {
         "id": "attal",
         "name": "Gabriel Attal",
-        "percentage": 8.0
+        "percentage": 8
       },
       {
         "id": "philippe",
         "name": "Édouard Philippe",
-        "percentage": 16.0
+        "percentage": 16
       },
       {
         "id": "retailleau",
         "name": "Bruno Retailleau",
-        "percentage": 7.0
+        "percentage": 7
       },
       {
         "id": "lisnard",
         "name": "David Lisnard",
-        "percentage": 2.0
+        "percentage": 2
       },
       {
         "id": "dupont-aignan",
         "name": "Nicolas Dupont-Aignan",
-        "percentage": 2.0
+        "percentage": 2
       },
       {
         "id": "zemmour",
         "name": "Éric Zemmour",
-        "percentage": 2.0
+        "percentage": 2
       },
       {
         "id": "lepen",
         "name": "Marine Le Pen",
-        "percentage": 32.0
+        "percentage": 32
       }
     ],
     "historicalImport": true
@@ -6931,7 +6931,7 @@
     "sampleSize": 1001,
     "registeredSample": 935,
     "usefulSample": null,
-    "noIntention": 15.0,
+    "noIntention": 15,
     "noIntentionNote": "Part sans intention de vote dans la colonne « Publié ». La méthode distingue la base des intentions exprimées et celle des autres résultats.",
     "population": "France, 18 ans et plus. Intentions exprimées des inscrits certains d’aller voter.",
     "method": "Questionnaire en ligne, échantillon par quotas.",
@@ -6958,67 +6958,67 @@
       {
         "id": "arthaud",
         "name": "Nathalie Arthaud",
-        "percentage": 1.0
+        "percentage": 1
       },
       {
         "id": "melenchon",
         "name": "Jean-Luc Mélenchon",
-        "percentage": 17.0
+        "percentage": 17
       },
       {
         "id": "roussel",
         "name": "Fabien Roussel",
-        "percentage": 4.0
+        "percentage": 4
       },
       {
         "id": "tondelier",
         "name": "Marine Tondelier",
-        "percentage": 3.0
+        "percentage": 3
       },
       {
         "id": "sonde-segolene-royal",
         "name": "Ségolène Royal",
-        "percentage": 3.0
+        "percentage": 3
       },
       {
         "id": "bouamrane",
         "name": "Karim Bouamrane",
-        "percentage": 1.0
+        "percentage": 1
       },
       {
         "id": "attal",
         "name": "Gabriel Attal",
-        "percentage": 8.0
+        "percentage": 8
       },
       {
         "id": "philippe",
         "name": "Édouard Philippe",
-        "percentage": 16.0
+        "percentage": 16
       },
       {
         "id": "retailleau",
         "name": "Bruno Retailleau",
-        "percentage": 7.0
+        "percentage": 7
       },
       {
         "id": "lisnard",
         "name": "David Lisnard",
-        "percentage": 2.0
+        "percentage": 2
       },
       {
         "id": "dupont-aignan",
         "name": "Nicolas Dupont-Aignan",
-        "percentage": 3.0
+        "percentage": 3
       },
       {
         "id": "zemmour",
         "name": "Éric Zemmour",
-        "percentage": 2.0
+        "percentage": 2
       },
       {
         "id": "lepen",
         "name": "Marine Le Pen",
-        "percentage": 33.0
+        "percentage": 33
       }
     ],
     "historicalImport": true
@@ -7034,7 +7034,7 @@
     "sampleSize": 1001,
     "registeredSample": 935,
     "usefulSample": null,
-    "noIntention": 15.0,
+    "noIntention": 15,
     "noIntentionNote": "Part sans intention de vote dans la colonne « Publié ». La méthode distingue la base des intentions exprimées et celle des autres résultats.",
     "population": "France, 18 ans et plus. Intentions exprimées des inscrits certains d’aller voter.",
     "method": "Questionnaire en ligne, échantillon par quotas.",
@@ -7062,68 +7062,68 @@
         "id": "arthaud",
         "name": "Nathalie Arthaud",
         "percentage": null,
-        "below": 1.0
+        "below": 1
       },
       {
         "id": "melenchon",
         "name": "Jean-Luc Mélenchon",
-        "percentage": 17.0
+        "percentage": 17
       },
       {
         "id": "roussel",
         "name": "Fabien Roussel",
-        "percentage": 2.0
+        "percentage": 2
       },
       {
         "id": "tondelier",
         "name": "Marine Tondelier",
-        "percentage": 3.0
+        "percentage": 3
       },
       {
         "id": "glucksmann",
         "name": "Raphaël Glucksmann",
-        "percentage": 9.0
+        "percentage": 9
       },
       {
         "id": "bouamrane",
         "name": "Karim Bouamrane",
         "percentage": null,
-        "below": 1.0
+        "below": 1
       },
       {
         "id": "attal",
         "name": "Gabriel Attal",
-        "percentage": 7.0
+        "percentage": 7
       },
       {
         "id": "philippe",
         "name": "Édouard Philippe",
-        "percentage": 15.0
+        "percentage": 15
       },
       {
         "id": "retailleau",
         "name": "Bruno Retailleau",
-        "percentage": 7.0
+        "percentage": 7
       },
       {
         "id": "lisnard",
         "name": "David Lisnard",
-        "percentage": 2.0
+        "percentage": 2
       },
       {
         "id": "dupont-aignan",
         "name": "Nicolas Dupont-Aignan",
-        "percentage": 2.0
+        "percentage": 2
       },
       {
         "id": "zemmour",
         "name": "Éric Zemmour",
-        "percentage": 2.0
+        "percentage": 2
       },
       {
         "id": "lepen",
         "name": "Marine Le Pen",
-        "percentage": 34.0
+        "percentage": 34
       }
     ],
     "historicalImport": true
@@ -7139,7 +7139,7 @@
     "sampleSize": 1001,
     "registeredSample": 935,
     "usefulSample": null,
-    "noIntention": 35.0,
+    "noIntention": 35,
     "noIntentionNote": "Part sans intention de vote dans la colonne « Publié ». La méthode distingue la base des intentions exprimées et celle des autres résultats.",
     "population": "France, 18 ans et plus. Intentions exprimées des inscrits certains d’aller voter.",
     "method": "Questionnaire en ligne, échantillon par quotas.",
@@ -7166,12 +7166,12 @@
       {
         "id": "melenchon",
         "name": "Jean-Luc Mélenchon",
-        "percentage": 33.0
+        "percentage": 33
       },
       {
         "id": "lepen",
         "name": "Marine Le Pen",
-        "percentage": 67.0
+        "percentage": 67
       }
     ],
     "historicalImport": true
@@ -7187,7 +7187,7 @@
     "sampleSize": 1001,
     "registeredSample": 935,
     "usefulSample": null,
-    "noIntention": 26.0,
+    "noIntention": 26,
     "noIntentionNote": "Part sans intention de vote dans la colonne « Publié ». La méthode distingue la base des intentions exprimées et celle des autres résultats.",
     "population": "France, 18 ans et plus. Intentions exprimées des inscrits certains d’aller voter.",
     "method": "Questionnaire en ligne, échantillon par quotas.",
@@ -7214,12 +7214,12 @@
       {
         "id": "philippe",
         "name": "Édouard Philippe",
-        "percentage": 45.0
+        "percentage": 45
       },
       {
         "id": "lepen",
         "name": "Marine Le Pen",
-        "percentage": 55.0
+        "percentage": 55
       }
     ],
     "historicalImport": true
@@ -7235,7 +7235,7 @@
     "sampleSize": 1003,
     "registeredSample": 929,
     "usefulSample": null,
-    "noIntention": 16.0,
+    "noIntention": 16,
     "noIntentionNote": "Part sans intention de vote dans la colonne « Publié ». La méthode distingue la base des intentions exprimées et celle des autres résultats.",
     "population": "France, 18 ans et plus. Intentions exprimées des inscrits certains d’aller voter.",
     "method": "Questionnaire en ligne, échantillon par quotas.",
@@ -7262,47 +7262,47 @@
       {
         "id": "arthaud",
         "name": "Nathalie Arthaud",
-        "percentage": 1.0
+        "percentage": 1
       },
       {
         "id": "melenchon",
         "name": "Jean-Luc Mélenchon",
-        "percentage": 17.0
+        "percentage": 17
       },
       {
         "id": "roussel",
         "name": "Fabien Roussel",
-        "percentage": 3.0
+        "percentage": 3
       },
       {
         "id": "tondelier",
         "name": "Marine Tondelier",
-        "percentage": 4.0
+        "percentage": 4
       },
       {
         "id": "glucksmann",
         "name": "Raphaël Glucksmann",
-        "percentage": 13.0
+        "percentage": 13
       },
       {
         "id": "attal",
         "name": "Gabriel Attal",
-        "percentage": 13.0
+        "percentage": 13
       },
       {
         "id": "retailleau",
         "name": "Bruno Retailleau",
-        "percentage": 11.0
+        "percentage": 11
       },
       {
         "id": "zemmour",
         "name": "Éric Zemmour",
-        "percentage": 3.0
+        "percentage": 3
       },
       {
         "id": "lepen",
         "name": "Marine Le Pen",
-        "percentage": 35.0
+        "percentage": 35
       }
     ],
     "historicalImport": true
@@ -7318,7 +7318,7 @@
     "sampleSize": 1003,
     "registeredSample": 929,
     "usefulSample": null,
-    "noIntention": 15.0,
+    "noIntention": 15,
     "noIntentionNote": "Part sans intention de vote dans la colonne « Publié ». La méthode distingue la base des intentions exprimées et celle des autres résultats.",
     "population": "France, 18 ans et plus. Intentions exprimées des inscrits certains d’aller voter.",
     "method": "Questionnaire en ligne, échantillon par quotas.",
@@ -7345,47 +7345,47 @@
       {
         "id": "arthaud",
         "name": "Nathalie Arthaud",
-        "percentage": 1.0
+        "percentage": 1
       },
       {
         "id": "melenchon",
         "name": "Jean-Luc Mélenchon",
-        "percentage": 16.0
+        "percentage": 16
       },
       {
         "id": "roussel",
         "name": "Fabien Roussel",
-        "percentage": 3.0
+        "percentage": 3
       },
       {
         "id": "tondelier",
         "name": "Marine Tondelier",
-        "percentage": 4.0
+        "percentage": 4
       },
       {
         "id": "glucksmann",
         "name": "Raphaël Glucksmann",
-        "percentage": 12.0
+        "percentage": 12
       },
       {
         "id": "philippe",
         "name": "Édouard Philippe",
-        "percentage": 20.0
+        "percentage": 20
       },
       {
         "id": "retailleau",
         "name": "Bruno Retailleau",
-        "percentage": 8.0
+        "percentage": 8
       },
       {
         "id": "zemmour",
         "name": "Éric Zemmour",
-        "percentage": 3.0
+        "percentage": 3
       },
       {
         "id": "lepen",
         "name": "Marine Le Pen",
-        "percentage": 33.0
+        "percentage": 33
       }
     ],
     "historicalImport": true
@@ -7401,7 +7401,7 @@
     "sampleSize": 1003,
     "registeredSample": 929,
     "usefulSample": null,
-    "noIntention": 13.0,
+    "noIntention": 13,
     "noIntentionNote": "Part sans intention de vote dans la colonne « Publié ». La méthode distingue la base des intentions exprimées et celle des autres résultats.",
     "population": "France, 18 ans et plus. Intentions exprimées des inscrits certains d’aller voter.",
     "method": "Questionnaire en ligne, échantillon par quotas.",
@@ -7428,52 +7428,52 @@
       {
         "id": "arthaud",
         "name": "Nathalie Arthaud",
-        "percentage": 1.0
+        "percentage": 1
       },
       {
         "id": "melenchon",
         "name": "Jean-Luc Mélenchon",
-        "percentage": 17.0
+        "percentage": 17
       },
       {
         "id": "roussel",
         "name": "Fabien Roussel",
-        "percentage": 2.0
+        "percentage": 2
       },
       {
         "id": "tondelier",
         "name": "Marine Tondelier",
-        "percentage": 3.0
+        "percentage": 3
       },
       {
         "id": "glucksmann",
         "name": "Raphaël Glucksmann",
-        "percentage": 11.0
+        "percentage": 11
       },
       {
         "id": "attal",
         "name": "Gabriel Attal",
-        "percentage": 7.0
+        "percentage": 7
       },
       {
         "id": "philippe",
         "name": "Édouard Philippe",
-        "percentage": 15.0
+        "percentage": 15
       },
       {
         "id": "retailleau",
         "name": "Bruno Retailleau",
-        "percentage": 7.0
+        "percentage": 7
       },
       {
         "id": "zemmour",
         "name": "Éric Zemmour",
-        "percentage": 3.0
+        "percentage": 3
       },
       {
         "id": "lepen",
         "name": "Marine Le Pen",
-        "percentage": 34.0
+        "percentage": 34
       }
     ],
     "historicalImport": true
@@ -7489,7 +7489,7 @@
     "sampleSize": 1003,
     "registeredSample": 929,
     "usefulSample": null,
-    "noIntention": 27.0,
+    "noIntention": 27,
     "noIntentionNote": "Part sans intention de vote dans la colonne « Publié ». La méthode distingue la base des intentions exprimées et celle des autres résultats.",
     "population": "France, 18 ans et plus. Intentions exprimées des inscrits certains d’aller voter.",
     "method": "Questionnaire en ligne, échantillon par quotas.",
@@ -7516,12 +7516,12 @@
       {
         "id": "attal",
         "name": "Gabriel Attal",
-        "percentage": 45.0
+        "percentage": 45
       },
       {
         "id": "lepen",
         "name": "Marine Le Pen",
-        "percentage": 55.0
+        "percentage": 55
       }
     ],
     "historicalImport": true
@@ -7537,7 +7537,7 @@
     "sampleSize": 1003,
     "registeredSample": 929,
     "usefulSample": null,
-    "noIntention": 24.0,
+    "noIntention": 24,
     "noIntentionNote": "Part sans intention de vote dans la colonne « Publié ». La méthode distingue la base des intentions exprimées et celle des autres résultats.",
     "population": "France, 18 ans et plus. Intentions exprimées des inscrits certains d’aller voter.",
     "method": "Questionnaire en ligne, échantillon par quotas.",
@@ -7564,12 +7564,12 @@
       {
         "id": "philippe",
         "name": "Édouard Philippe",
-        "percentage": 48.0
+        "percentage": 48
       },
       {
         "id": "lepen",
         "name": "Marine Le Pen",
-        "percentage": 52.0
+        "percentage": 52
       }
     ],
     "historicalImport": true
@@ -7585,7 +7585,7 @@
     "sampleSize": 1003,
     "registeredSample": 929,
     "usefulSample": null,
-    "noIntention": 31.0,
+    "noIntention": 31,
     "noIntentionNote": "Part sans intention de vote dans la colonne « Publié ». La méthode distingue la base des intentions exprimées et celle des autres résultats.",
     "population": "France, 18 ans et plus. Intentions exprimées des inscrits certains d’aller voter.",
     "method": "Questionnaire en ligne, échantillon par quotas.",
@@ -7612,12 +7612,12 @@
       {
         "id": "melenchon",
         "name": "Jean-Luc Mélenchon",
-        "percentage": 34.0
+        "percentage": 34
       },
       {
         "id": "lepen",
         "name": "Marine Le Pen",
-        "percentage": 66.0
+        "percentage": 66
       }
     ],
     "historicalImport": true
@@ -7633,7 +7633,7 @@
     "sampleSize": 1009,
     "registeredSample": 945,
     "usefulSample": null,
-    "noIntention": 18.0,
+    "noIntention": 18,
     "noIntentionNote": "Part sans intention de vote dans la colonne « Publié ». La méthode distingue la base des intentions exprimées et celle des autres résultats.",
     "population": "France, 18 ans et plus. Intentions exprimées des inscrits certains d’aller voter.",
     "method": "Questionnaire en ligne, échantillon par quotas.",
@@ -7661,58 +7661,58 @@
         "id": "arthaud",
         "name": "Nathalie Arthaud",
         "percentage": null,
-        "below": 1.0
+        "below": 1
       },
       {
         "id": "sonde-philippe-poutou",
         "name": "Philippe Poutou",
         "percentage": null,
-        "below": 1.0
+        "below": 1
       },
       {
         "id": "melenchon",
         "name": "Jean-Luc Mélenchon",
-        "percentage": 10.0
+        "percentage": 10
       },
       {
         "id": "roussel",
         "name": "Fabien Roussel",
-        "percentage": 3.0
+        "percentage": 3
       },
       {
         "id": "glucksmann",
         "name": "Raphaël Glucksmann",
-        "percentage": 12.0
+        "percentage": 12
       },
       {
         "id": "sonde-sandrine-rousseau",
         "name": "Sandrine Rousseau",
-        "percentage": 1.0
+        "percentage": 1
       },
       {
         "id": "attal",
         "name": "Gabriel Attal",
-        "percentage": 8.0
+        "percentage": 8
       },
       {
         "id": "philippe",
         "name": "Édouard Philippe",
-        "percentage": 23.0
+        "percentage": 23
       },
       {
         "id": "sonde-laurent-wauquiez",
         "name": "Laurent Wauquiez",
-        "percentage": 5.0
+        "percentage": 5
       },
       {
         "id": "zemmour",
         "name": "Éric Zemmour",
-        "percentage": 4.0
+        "percentage": 4
       },
       {
         "id": "lepen",
         "name": "Marine Le Pen",
-        "percentage": 34.0
+        "percentage": 34
       }
     ],
     "historicalImport": true
@@ -7728,7 +7728,7 @@
     "sampleSize": 1009,
     "registeredSample": 945,
     "usefulSample": null,
-    "noIntention": 19.0,
+    "noIntention": 19,
     "noIntentionNote": "Part sans intention de vote dans la colonne « Publié ». La méthode distingue la base des intentions exprimées et celle des autres résultats.",
     "population": "France, 18 ans et plus. Intentions exprimées des inscrits certains d’aller voter.",
     "method": "Questionnaire en ligne, échantillon par quotas.",
@@ -7756,53 +7756,53 @@
         "id": "arthaud",
         "name": "Nathalie Arthaud",
         "percentage": null,
-        "below": 1.0
+        "below": 1
       },
       {
         "id": "sonde-philippe-poutou",
         "name": "Philippe Poutou",
         "percentage": null,
-        "below": 1.0
+        "below": 1
       },
       {
         "id": "melenchon",
         "name": "Jean-Luc Mélenchon",
-        "percentage": 10.0
+        "percentage": 10
       },
       {
         "id": "roussel",
         "name": "Fabien Roussel",
-        "percentage": 4.0
+        "percentage": 4
       },
       {
         "id": "glucksmann",
         "name": "Raphaël Glucksmann",
-        "percentage": 14.0
+        "percentage": 14
       },
       {
         "id": "sonde-sandrine-rousseau",
         "name": "Sandrine Rousseau",
-        "percentage": 1.0
+        "percentage": 1
       },
       {
         "id": "philippe",
         "name": "Édouard Philippe",
-        "percentage": 26.0
+        "percentage": 26
       },
       {
         "id": "sonde-laurent-wauquiez",
         "name": "Laurent Wauquiez",
-        "percentage": 5.0
+        "percentage": 5
       },
       {
         "id": "zemmour",
         "name": "Éric Zemmour",
-        "percentage": 5.0
+        "percentage": 5
       },
       {
         "id": "lepen",
         "name": "Marine Le Pen",
-        "percentage": 35.0
+        "percentage": 35
       }
     ],
     "historicalImport": true
@@ -7818,7 +7818,7 @@
     "sampleSize": 1009,
     "registeredSample": 945,
     "usefulSample": null,
-    "noIntention": 19.0,
+    "noIntention": 19,
     "noIntentionNote": "Part sans intention de vote dans la colonne « Publié ». La méthode distingue la base des intentions exprimées et celle des autres résultats.",
     "population": "France, 18 ans et plus. Intentions exprimées des inscrits certains d’aller voter.",
     "method": "Questionnaire en ligne, échantillon par quotas.",
@@ -7846,53 +7846,53 @@
         "id": "arthaud",
         "name": "Nathalie Arthaud",
         "percentage": null,
-        "below": 1.0
+        "below": 1
       },
       {
         "id": "sonde-philippe-poutou",
         "name": "Philippe Poutou",
         "percentage": null,
-        "below": 1.0
+        "below": 1
       },
       {
         "id": "melenchon",
         "name": "Jean-Luc Mélenchon",
-        "percentage": 10.0
+        "percentage": 10
       },
       {
         "id": "roussel",
         "name": "Fabien Roussel",
-        "percentage": 4.0
+        "percentage": 4
       },
       {
         "id": "glucksmann",
         "name": "Raphaël Glucksmann",
-        "percentage": 14.0
+        "percentage": 14
       },
       {
         "id": "sonde-sandrine-rousseau",
         "name": "Sandrine Rousseau",
-        "percentage": 1.0
+        "percentage": 1
       },
       {
         "id": "philippe",
         "name": "Édouard Philippe",
-        "percentage": 27.0
+        "percentage": 27
       },
       {
         "id": "sonde-michel-barnier",
         "name": "Michel Barnier",
-        "percentage": 4.0
+        "percentage": 4
       },
       {
         "id": "zemmour",
         "name": "Éric Zemmour",
-        "percentage": 4.0
+        "percentage": 4
       },
       {
         "id": "lepen",
         "name": "Marine Le Pen",
-        "percentage": 36.0
+        "percentage": 36
       }
     ],
     "historicalImport": true
@@ -7908,7 +7908,7 @@
     "sampleSize": 1009,
     "registeredSample": 945,
     "usefulSample": null,
-    "noIntention": 25.0,
+    "noIntention": 25,
     "noIntentionNote": "Part sans intention de vote dans la colonne « Publié ». La méthode distingue la base des intentions exprimées et celle des autres résultats.",
     "population": "France, 18 ans et plus. Intentions exprimées des inscrits certains d’aller voter.",
     "method": "Questionnaire en ligne, échantillon par quotas.",
@@ -7935,42 +7935,42 @@
       {
         "id": "arthaud",
         "name": "Nathalie Arthaud",
-        "percentage": 1.0
+        "percentage": 1
       },
       {
         "id": "sonde-philippe-poutou",
         "name": "Philippe Poutou",
-        "percentage": 2.0
+        "percentage": 2
       },
       {
         "id": "melenchon",
         "name": "Jean-Luc Mélenchon",
-        "percentage": 14.0
+        "percentage": 14
       },
       {
         "id": "attal",
         "name": "Gabriel Attal",
-        "percentage": 10.0
+        "percentage": 10
       },
       {
         "id": "philippe",
         "name": "Édouard Philippe",
-        "percentage": 25.0
+        "percentage": 25
       },
       {
         "id": "sonde-laurent-wauquiez",
         "name": "Laurent Wauquiez",
-        "percentage": 6.0
+        "percentage": 6
       },
       {
         "id": "zemmour",
         "name": "Éric Zemmour",
-        "percentage": 4.0
+        "percentage": 4
       },
       {
         "id": "lepen",
         "name": "Marine Le Pen",
-        "percentage": 38.0
+        "percentage": 38
       }
     ],
     "historicalImport": true
@@ -7986,7 +7986,7 @@
     "sampleSize": 1051,
     "registeredSample": 988,
     "usefulSample": null,
-    "noIntention": 16.0,
+    "noIntention": 16,
     "noIntentionNote": "Part sans intention de vote dans la colonne « Publié ». La méthode distingue la base des intentions exprimées et celle des autres résultats.",
     "population": "France, 18 ans et plus. Intentions exprimées des inscrits certains d’aller voter.",
     "method": "Questionnaire en ligne, échantillon par quotas.",
@@ -8013,37 +8013,37 @@
       {
         "id": "arthaud",
         "name": "Nathalie Arthaud",
-        "percentage": 1.0
+        "percentage": 1
       },
       {
         "id": "melenchon",
         "name": "Jean-Luc Mélenchon",
-        "percentage": 13.0
+        "percentage": 13
       },
       {
         "id": "glucksmann",
         "name": "Raphaël Glucksmann",
-        "percentage": 15.0
+        "percentage": 15
       },
       {
         "id": "philippe",
         "name": "Édouard Philippe",
-        "percentage": 18.0
+        "percentage": 18
       },
       {
         "id": "retailleau",
         "name": "Bruno Retailleau",
-        "percentage": 11.0
+        "percentage": 11
       },
       {
         "id": "sonde-sarah-knafo",
         "name": "Sarah Knafo",
-        "percentage": 5.0
+        "percentage": 5
       },
       {
         "id": "sonde-jordan-bardella",
         "name": "Jordan Bardella",
-        "percentage": 37.0
+        "percentage": 37
       }
     ],
     "historicalImport": true
@@ -8059,7 +8059,7 @@
     "sampleSize": 1051,
     "registeredSample": 988,
     "usefulSample": null,
-    "noIntention": 17.0,
+    "noIntention": 17,
     "noIntentionNote": "Part sans intention de vote dans la colonne « Publié ». La méthode distingue la base des intentions exprimées et celle des autres résultats.",
     "population": "France, 18 ans et plus. Intentions exprimées des inscrits certains d’aller voter.",
     "method": "Questionnaire en ligne, échantillon par quotas.",
@@ -8086,37 +8086,37 @@
       {
         "id": "arthaud",
         "name": "Nathalie Arthaud",
-        "percentage": 1.0
+        "percentage": 1
       },
       {
         "id": "melenchon",
         "name": "Jean-Luc Mélenchon",
-        "percentage": 14.0
+        "percentage": 14
       },
       {
         "id": "glucksmann",
         "name": "Raphaël Glucksmann",
-        "percentage": 15.0
+        "percentage": 15
       },
       {
         "id": "attal",
         "name": "Gabriel Attal",
-        "percentage": 15.0
+        "percentage": 15
       },
       {
         "id": "retailleau",
         "name": "Bruno Retailleau",
-        "percentage": 12.0
+        "percentage": 12
       },
       {
         "id": "sonde-sarah-knafo",
         "name": "Sarah Knafo",
-        "percentage": 5.0
+        "percentage": 5
       },
       {
         "id": "sonde-jordan-bardella",
         "name": "Jordan Bardella",
-        "percentage": 38.0
+        "percentage": 38
       }
     ],
     "historicalImport": true
@@ -8132,7 +8132,7 @@
     "sampleSize": 1051,
     "registeredSample": 988,
     "usefulSample": null,
-    "noIntention": 16.0,
+    "noIntention": 16,
     "noIntentionNote": "Part sans intention de vote dans la colonne « Publié ». La méthode distingue la base des intentions exprimées et celle des autres résultats.",
     "population": "France, 18 ans et plus. Intentions exprimées des inscrits certains d’aller voter.",
     "method": "Questionnaire en ligne, échantillon par quotas.",
@@ -8159,37 +8159,37 @@
       {
         "id": "arthaud",
         "name": "Nathalie Arthaud",
-        "percentage": 1.0
+        "percentage": 1
       },
       {
         "id": "melenchon",
         "name": "Jean-Luc Mélenchon",
-        "percentage": 14.0
+        "percentage": 14
       },
       {
         "id": "sonde-francois-hollande",
         "name": "François Hollande",
-        "percentage": 11.0
+        "percentage": 11
       },
       {
         "id": "philippe",
         "name": "Édouard Philippe",
-        "percentage": 20.0
+        "percentage": 20
       },
       {
         "id": "retailleau",
         "name": "Bruno Retailleau",
-        "percentage": 13.0
+        "percentage": 13
       },
       {
         "id": "sonde-sarah-knafo",
         "name": "Sarah Knafo",
-        "percentage": 4.0
+        "percentage": 4
       },
       {
         "id": "sonde-jordan-bardella",
         "name": "Jordan Bardella",
-        "percentage": 37.0
+        "percentage": 37
       }
     ],
     "historicalImport": true
@@ -8205,7 +8205,7 @@
     "sampleSize": 1051,
     "registeredSample": 988,
     "usefulSample": null,
-    "noIntention": 19.0,
+    "noIntention": 19,
     "noIntentionNote": "Part sans intention de vote dans la colonne « Publié ». La méthode distingue la base des intentions exprimées et celle des autres résultats.",
     "population": "France, 18 ans et plus. Intentions exprimées des inscrits certains d’aller voter.",
     "method": "Questionnaire en ligne, échantillon par quotas.",
@@ -8232,37 +8232,37 @@
       {
         "id": "arthaud",
         "name": "Nathalie Arthaud",
-        "percentage": 1.0
+        "percentage": 1
       },
       {
         "id": "melenchon",
         "name": "Jean-Luc Mélenchon",
-        "percentage": 14.0
+        "percentage": 14
       },
       {
         "id": "sonde-francois-hollande",
         "name": "François Hollande",
-        "percentage": 13.0
+        "percentage": 13
       },
       {
         "id": "attal",
         "name": "Gabriel Attal",
-        "percentage": 16.0
+        "percentage": 16
       },
       {
         "id": "retailleau",
         "name": "Bruno Retailleau",
-        "percentage": 13.0
+        "percentage": 13
       },
       {
         "id": "sonde-sarah-knafo",
         "name": "Sarah Knafo",
-        "percentage": 5.0
+        "percentage": 5
       },
       {
         "id": "sonde-jordan-bardella",
         "name": "Jordan Bardella",
-        "percentage": 38.0
+        "percentage": 38
       }
     ],
     "historicalImport": true
@@ -8278,7 +8278,7 @@
     "sampleSize": 1001,
     "registeredSample": 901,
     "usefulSample": null,
-    "noIntention": 16.0,
+    "noIntention": 16,
     "noIntentionNote": "Part sans intention de vote dans la colonne « Publié ». La méthode distingue la base des intentions exprimées et celle des autres résultats.",
     "population": "France, 18 ans et plus. Intentions exprimées des inscrits certains d’aller voter.",
     "method": "Questionnaire en ligne, échantillon par quotas.",
@@ -8305,52 +8305,52 @@
       {
         "id": "arthaud",
         "name": "Nathalie Arthaud",
-        "percentage": 1.0
+        "percentage": 1
       },
       {
         "id": "melenchon",
         "name": "Jean-Luc Mélenchon",
-        "percentage": 13.0
+        "percentage": 13
       },
       {
         "id": "roussel",
         "name": "Fabien Roussel",
-        "percentage": 4.0
+        "percentage": 4
       },
       {
         "id": "tondelier",
         "name": "Marine Tondelier",
-        "percentage": 4.0
+        "percentage": 4
       },
       {
         "id": "glucksmann",
         "name": "Raphaël Glucksmann",
-        "percentage": 14.0
+        "percentage": 14
       },
       {
         "id": "attal",
         "name": "Gabriel Attal",
-        "percentage": 14.0
+        "percentage": 14
       },
       {
         "id": "retailleau",
         "name": "Bruno Retailleau",
-        "percentage": 9.0
+        "percentage": 9
       },
       {
         "id": "dupont-aignan",
         "name": "Nicolas Dupont-Aignan",
-        "percentage": 2.0
+        "percentage": 2
       },
       {
         "id": "zemmour",
         "name": "Éric Zemmour",
-        "percentage": 4.0
+        "percentage": 4
       },
       {
         "id": "sonde-le-pen-ou-bardella",
         "name": "Marine Le Pen ou Jordan Bardella",
-        "percentage": 35.0
+        "percentage": 35
       }
     ],
     "historicalImport": true
@@ -8366,7 +8366,7 @@
     "sampleSize": 1001,
     "registeredSample": 901,
     "usefulSample": null,
-    "noIntention": 15.0,
+    "noIntention": 15,
     "noIntentionNote": "Part sans intention de vote dans la colonne « Publié ». La méthode distingue la base des intentions exprimées et celle des autres résultats.",
     "population": "France, 18 ans et plus. Intentions exprimées des inscrits certains d’aller voter.",
     "method": "Questionnaire en ligne, échantillon par quotas.",
@@ -8393,52 +8393,52 @@
       {
         "id": "arthaud",
         "name": "Nathalie Arthaud",
-        "percentage": 1.0
+        "percentage": 1
       },
       {
         "id": "melenchon",
         "name": "Jean-Luc Mélenchon",
-        "percentage": 13.0
+        "percentage": 13
       },
       {
         "id": "roussel",
         "name": "Fabien Roussel",
-        "percentage": 3.0
+        "percentage": 3
       },
       {
         "id": "tondelier",
         "name": "Marine Tondelier",
-        "percentage": 5.0
+        "percentage": 5
       },
       {
         "id": "glucksmann",
         "name": "Raphaël Glucksmann",
-        "percentage": 13.0
+        "percentage": 13
       },
       {
         "id": "philippe",
         "name": "Édouard Philippe",
-        "percentage": 19.0
+        "percentage": 19
       },
       {
         "id": "retailleau",
         "name": "Bruno Retailleau",
-        "percentage": 8.0
+        "percentage": 8
       },
       {
         "id": "dupont-aignan",
         "name": "Nicolas Dupont-Aignan",
-        "percentage": 2.0
+        "percentage": 2
       },
       {
         "id": "zemmour",
         "name": "Éric Zemmour",
-        "percentage": 3.0
+        "percentage": 3
       },
       {
         "id": "sonde-le-pen-ou-bardella",
         "name": "Marine Le Pen ou Jordan Bardella",
-        "percentage": 33.0
+        "percentage": 33
       }
     ],
     "historicalImport": true
@@ -8454,7 +8454,7 @@
     "sampleSize": 1001,
     "registeredSample": 901,
     "usefulSample": null,
-    "noIntention": 16.0,
+    "noIntention": 16,
     "noIntentionNote": "Part sans intention de vote dans la colonne « Publié ». La méthode distingue la base des intentions exprimées et celle des autres résultats.",
     "population": "France, 18 ans et plus. Intentions exprimées des inscrits certains d’aller voter.",
     "method": "Questionnaire en ligne, échantillon par quotas.",
@@ -8481,42 +8481,42 @@
       {
         "id": "arthaud",
         "name": "Nathalie Arthaud",
-        "percentage": 1.0
+        "percentage": 1
       },
       {
         "id": "melenchon",
         "name": "Jean-Luc Mélenchon",
-        "percentage": 16.0
+        "percentage": 16
       },
       {
         "id": "glucksmann",
         "name": "Raphaël Glucksmann",
-        "percentage": 16.0
+        "percentage": 16
       },
       {
         "id": "philippe",
         "name": "Édouard Philippe",
-        "percentage": 19.0
+        "percentage": 19
       },
       {
         "id": "retailleau",
         "name": "Bruno Retailleau",
-        "percentage": 9.0
+        "percentage": 9
       },
       {
         "id": "dupont-aignan",
         "name": "Nicolas Dupont-Aignan",
-        "percentage": 2.0
+        "percentage": 2
       },
       {
         "id": "zemmour",
         "name": "Éric Zemmour",
-        "percentage": 3.0
+        "percentage": 3
       },
       {
         "id": "sonde-le-pen-ou-bardella",
         "name": "Marine Le Pen ou Jordan Bardella",
-        "percentage": 34.0
+        "percentage": 34
       }
     ],
     "historicalImport": true
@@ -8538,7 +8538,7 @@
     "method": "Questionnaire en ligne, méthode des quotas.",
     "uncertainty": "2523 inscrits ont exprimé un choix. Après pondération, l’effectif utile est de 1920. Pour cette base, la page 3 donne une marge de ±1 à ±2,2 points. Résultats de la colonne « Publié » de la notice.",
     "margin": {
-      "min": 1.0,
+      "min": 1,
       "max": 2.2,
       "confidence": null
     },
@@ -8559,22 +8559,22 @@
       {
         "id": "retailleau",
         "name": "Bruno Retailleau",
-        "percentage": 8.0
+        "percentage": 8
       },
       {
         "id": "philippe",
         "name": "Édouard Philippe",
-        "percentage": 16.0
+        "percentage": 16
       },
       {
         "id": "zemmour",
         "name": "Éric Zemmour",
-        "percentage": 4.0
+        "percentage": 4
       },
       {
         "id": "roussel",
         "name": "Fabien Roussel",
-        "percentage": 2.0
+        "percentage": 2
       },
       {
         "id": "melenchon",
@@ -8584,12 +8584,12 @@
       {
         "id": "lepen",
         "name": "Marine Le Pen",
-        "percentage": 33.0
+        "percentage": 33
       },
       {
         "id": "tondelier",
         "name": "Marine Tondelier",
-        "percentage": 2.0
+        "percentage": 2
       },
       {
         "id": "arthaud",
@@ -8599,12 +8599,12 @@
       {
         "id": "dupont-aignan",
         "name": "Nicolas Dupont-Aignan",
-        "percentage": 3.0
+        "percentage": 3
       },
       {
         "id": "glucksmann",
         "name": "Raphaël Glucksmann",
-        "percentage": 13.0
+        "percentage": 13
       }
     ]
   },
@@ -8625,7 +8625,7 @@
     "method": "Questionnaire en ligne, méthode des quotas.",
     "uncertainty": "2505 inscrits ont exprimé un choix. Après pondération, l’effectif utile est de 1889. Pour cette base, la page 3 donne une marge de ±1 à ±2,2 points. Résultats de la colonne « Publié » de la notice.",
     "margin": {
-      "min": 1.0,
+      "min": 1,
       "max": 2.2,
       "confidence": null
     },
@@ -8646,22 +8646,22 @@
       {
         "id": "retailleau",
         "name": "Bruno Retailleau",
-        "percentage": 10.0
+        "percentage": 10
       },
       {
         "id": "zemmour",
         "name": "Éric Zemmour",
-        "percentage": 4.0
+        "percentage": 4
       },
       {
         "id": "roussel",
         "name": "Fabien Roussel",
-        "percentage": 2.0
+        "percentage": 2
       },
       {
         "id": "attal",
         "name": "Gabriel Attal",
-        "percentage": 12.0
+        "percentage": 12
       },
       {
         "id": "melenchon",
@@ -8676,7 +8676,7 @@
       {
         "id": "tondelier",
         "name": "Marine Tondelier",
-        "percentage": 2.0
+        "percentage": 2
       },
       {
         "id": "arthaud",
@@ -8691,7 +8691,7 @@
       {
         "id": "glucksmann",
         "name": "Raphaël Glucksmann",
-        "percentage": 14.0
+        "percentage": 14
       }
     ]
   },
@@ -8712,7 +8712,7 @@
     "method": "Questionnaire en ligne, méthode des quotas.",
     "uncertainty": "2525 inscrits ont exprimé un choix. Après pondération, l’effectif utile est de 1917. Pour cette base, la page 3 donne une marge de ±1 à ±2,2 points. Résultats de la colonne « Publié » de la notice.",
     "margin": {
-      "min": 1.0,
+      "min": 1,
       "max": 2.2,
       "confidence": null
     },
@@ -8733,22 +8733,22 @@
       {
         "id": "retailleau",
         "name": "Bruno Retailleau",
-        "percentage": 7.0
+        "percentage": 7
       },
       {
         "id": "lisnard",
         "name": "David Lisnard",
-        "percentage": 8.0
+        "percentage": 8
       },
       {
         "id": "philippe",
         "name": "Édouard Philippe",
-        "percentage": 17.0
+        "percentage": 17
       },
       {
         "id": "roussel",
         "name": "Fabien Roussel",
-        "percentage": 2.0
+        "percentage": 2
       },
       {
         "id": "sonde-francois-hollande",
@@ -8778,7 +8778,7 @@
       {
         "id": "dupont-aignan",
         "name": "Nicolas Dupont-Aignan",
-        "percentage": 3.0
+        "percentage": 3
       },
       {
         "id": "zemmour",
@@ -9166,7 +9166,7 @@
     "uncertainty": "1451 inscrits ont exprimé un choix. Après pondération, l’effectif utile est de 1131. Pour cette base, la page 3 donne une marge de ±1,3 à ±3 points. Le rapport de l’institut donne les scores publiés. La notice présente les valeurs avant et après redressement.",
     "margin": {
       "min": 1.3,
-      "max": 3.0,
+      "max": 3,
       "confidence": null
     },
     "questionKey": "intention-vote-presidentielle-2027",
@@ -9664,57 +9664,57 @@
       {
         "id": "retailleau",
         "name": "Bruno Retailleau",
-        "percentage": 6.0
+        "percentage": 6
       },
       {
         "id": "philippe",
         "name": "Édouard Philippe",
-        "percentage": 10.0
+        "percentage": 10
       },
       {
         "id": "zemmour",
         "name": "Éric Zemmour",
-        "percentage": 3.0
+        "percentage": 3
       },
       {
         "id": "roussel",
         "name": "Fabien Roussel",
-        "percentage": 3.0
+        "percentage": 3
       },
       {
         "id": "attal",
         "name": "Gabriel Attal",
-        "percentage": 6.0
+        "percentage": 6
       },
       {
         "id": "melenchon",
         "name": "Jean-Luc Mélenchon",
-        "percentage": 15.0
+        "percentage": 15
       },
       {
         "id": "lepen",
         "name": "Marine Le Pen",
-        "percentage": 36.0
+        "percentage": 36
       },
       {
         "id": "tondelier",
         "name": "Marine Tondelier",
-        "percentage": 6.0
+        "percentage": 6
       },
       {
         "id": "arthaud",
         "name": "Nathalie Arthaud",
-        "percentage": 0.0
+        "percentage": 0
       },
       {
         "id": "dupont-aignan",
         "name": "Nicolas Dupont-Aignan",
-        "percentage": 3.0
+        "percentage": 3
       },
       {
         "id": "glucksmann",
         "name": "Raphaël Glucksmann",
-        "percentage": 12.0
+        "percentage": 12
       }
     ],
     "historicalImport": true,
@@ -9757,52 +9757,52 @@
       {
         "id": "retailleau",
         "name": "Bruno Retailleau",
-        "percentage": 9.0
+        "percentage": 9
       },
       {
         "id": "zemmour",
         "name": "Éric Zemmour",
-        "percentage": 4.0
+        "percentage": 4
       },
       {
         "id": "roussel",
         "name": "Fabien Roussel",
-        "percentage": 3.0
+        "percentage": 3
       },
       {
         "id": "attal",
         "name": "Gabriel Attal",
-        "percentage": 10.0
+        "percentage": 10
       },
       {
         "id": "melenchon",
         "name": "Jean-Luc Mélenchon",
-        "percentage": 15.0
+        "percentage": 15
       },
       {
         "id": "lepen",
         "name": "Marine Le Pen",
-        "percentage": 37.0
+        "percentage": 37
       },
       {
         "id": "tondelier",
         "name": "Marine Tondelier",
-        "percentage": 6.0
+        "percentage": 6
       },
       {
         "id": "arthaud",
         "name": "Nathalie Arthaud",
-        "percentage": 0.0
+        "percentage": 0
       },
       {
         "id": "dupont-aignan",
         "name": "Nicolas Dupont-Aignan",
-        "percentage": 3.0
+        "percentage": 3
       },
       {
         "id": "glucksmann",
         "name": "Raphaël Glucksmann",
-        "percentage": 14.0
+        "percentage": 14
       }
     ],
     "historicalImport": true,
@@ -9845,52 +9845,52 @@
       {
         "id": "retailleau",
         "name": "Bruno Retailleau",
-        "percentage": 7.0
+        "percentage": 7
       },
       {
         "id": "zemmour",
         "name": "Éric Zemmour",
-        "percentage": 3.0
+        "percentage": 3
       },
       {
         "id": "roussel",
         "name": "Fabien Roussel",
-        "percentage": 3.0
+        "percentage": 3
       },
       {
         "id": "philippe",
         "name": "Édouard Philippe",
-        "percentage": 13.0
+        "percentage": 13
       },
       {
         "id": "melenchon",
         "name": "Jean-Luc Mélenchon",
-        "percentage": 15.0
+        "percentage": 15
       },
       {
         "id": "lepen",
         "name": "Marine Le Pen",
-        "percentage": 36.0
+        "percentage": 36
       },
       {
         "id": "tondelier",
         "name": "Marine Tondelier",
-        "percentage": 6.0
+        "percentage": 6
       },
       {
         "id": "arthaud",
         "name": "Nathalie Arthaud",
-        "percentage": 0.0
+        "percentage": 0
       },
       {
         "id": "dupont-aignan",
         "name": "Nicolas Dupont-Aignan",
-        "percentage": 3.0
+        "percentage": 3
       },
       {
         "id": "glucksmann",
         "name": "Raphaël Glucksmann",
-        "percentage": 13.0
+        "percentage": 13
       }
     ],
     "historicalImport": true,
@@ -9933,52 +9933,52 @@
       {
         "id": "retailleau",
         "name": "Bruno Retailleau",
-        "percentage": 7.0
+        "percentage": 7
       },
       {
         "id": "philippe",
         "name": "Édouard Philippe",
-        "percentage": 15.0
+        "percentage": 15
       },
       {
         "id": "zemmour",
         "name": "Éric Zemmour",
-        "percentage": 4.0
+        "percentage": 4
       },
       {
         "id": "roussel",
         "name": "Fabien Roussel",
-        "percentage": 3.0
+        "percentage": 3
       },
       {
         "id": "sonde-francois-hollande",
         "name": "François Hollande",
-        "percentage": 9.0
+        "percentage": 9
       },
       {
         "id": "melenchon",
         "name": "Jean-Luc Mélenchon",
-        "percentage": 16.0
+        "percentage": 16
       },
       {
         "id": "lepen",
         "name": "Marine Le Pen",
-        "percentage": 37.0
+        "percentage": 37
       },
       {
         "id": "tondelier",
         "name": "Marine Tondelier",
-        "percentage": 6.0
+        "percentage": 6
       },
       {
         "id": "arthaud",
         "name": "Nathalie Arthaud",
-        "percentage": 1.0
+        "percentage": 1
       },
       {
         "id": "dupont-aignan",
         "name": "Nicolas Dupont-Aignan",
-        "percentage": 3.0
+        "percentage": 3
       }
     ],
     "historicalImport": true,
@@ -10021,72 +10021,72 @@
       {
         "id": "retailleau",
         "name": "Bruno Retailleau",
-        "percentage": 5.0
+        "percentage": 5
       },
       {
         "id": "philippe",
         "name": "Édouard Philippe",
-        "percentage": 8.0
+        "percentage": 8
       },
       {
         "id": "zemmour",
         "name": "Éric Zemmour",
-        "percentage": 4.0
+        "percentage": 4
       },
       {
         "id": "roussel",
         "name": "Fabien Roussel",
-        "percentage": 2.0
+        "percentage": 2
       },
       {
         "id": "attal",
         "name": "Gabriel Attal",
-        "percentage": 6.0
+        "percentage": 6
       },
       {
         "id": "melenchon",
         "name": "Jean-Luc Mélenchon",
-        "percentage": 13.0
+        "percentage": 13
       },
       {
         "id": "lepen",
         "name": "Marine Le Pen",
-        "percentage": 35.0
+        "percentage": 35
       },
       {
         "id": "tondelier",
         "name": "Marine Tondelier",
-        "percentage": 5.0
+        "percentage": 5
       },
       {
         "id": "arthaud",
         "name": "Nathalie Arthaud",
-        "percentage": 0.0
+        "percentage": 0
       },
       {
         "id": "dupont-aignan",
         "name": "Nicolas Dupont-Aignan",
-        "percentage": 2.0
+        "percentage": 2
       },
       {
         "id": "glucksmann",
         "name": "Raphaël Glucksmann",
-        "percentage": 12.0
+        "percentage": 12
       },
       {
         "id": "lisnard",
         "name": "David Lisnard",
-        "percentage": 4.0
+        "percentage": 4
       },
       {
         "id": "villepin",
         "name": "Dominique de Villepin",
-        "percentage": 1.0
+        "percentage": 1
       },
       {
         "id": "ruffin",
         "name": "François Ruffin",
-        "percentage": 2.0
+        "percentage": 2
       }
     ],
     "historicalImport": true,
@@ -10129,12 +10129,12 @@
       {
         "id": "philippe",
         "name": "Édouard Philippe",
-        "percentage": 48.0
+        "percentage": 48
       },
       {
         "id": "lepen",
         "name": "Marine Le Pen",
-        "percentage": 52.0
+        "percentage": 52
       }
     ],
     "historicalImport": true,
@@ -10177,12 +10177,12 @@
       {
         "id": "lepen",
         "name": "Marine Le Pen",
-        "percentage": 55.0
+        "percentage": 55
       },
       {
         "id": "glucksmann",
         "name": "Raphaël Glucksmann",
-        "percentage": 45.0
+        "percentage": 45
       }
     ],
     "historicalImport": true,
@@ -10225,12 +10225,12 @@
       {
         "id": "sonde-francois-hollande",
         "name": "François Hollande",
-        "percentage": 45.0
+        "percentage": 45
       },
       {
         "id": "lepen",
         "name": "Marine Le Pen",
-        "percentage": 55.0
+        "percentage": 55
       }
     ],
     "historicalImport": true,
@@ -10273,12 +10273,12 @@
       {
         "id": "melenchon",
         "name": "Jean-Luc Mélenchon",
-        "percentage": 32.0
+        "percentage": 32
       },
       {
         "id": "lepen",
         "name": "Marine Le Pen",
-        "percentage": 68.0
+        "percentage": 68
       }
     ],
     "historicalImport": true,
@@ -10321,12 +10321,12 @@
       {
         "id": "attal",
         "name": "Gabriel Attal",
-        "percentage": 45.0
+        "percentage": 45
       },
       {
         "id": "lepen",
         "name": "Marine Le Pen",
-        "percentage": 55.0
+        "percentage": 55
       }
     ],
     "historicalImport": true,
@@ -10369,12 +10369,12 @@
       {
         "id": "philippe",
         "name": "Édouard Philippe",
-        "percentage": 66.0
+        "percentage": 66
       },
       {
         "id": "melenchon",
         "name": "Jean-Luc Mélenchon",
-        "percentage": 34.0
+        "percentage": 34
       }
     ],
     "historicalImport": true,
@@ -10417,57 +10417,57 @@
       {
         "id": "retailleau",
         "name": "Bruno Retailleau",
-        "percentage": 8.0
+        "percentage": 8
       },
       {
         "id": "philippe",
         "name": "Édouard Philippe",
-        "percentage": 12.0
+        "percentage": 12
       },
       {
         "id": "zemmour",
         "name": "Éric Zemmour",
-        "percentage": 6.0
+        "percentage": 6
       },
       {
         "id": "roussel",
         "name": "Fabien Roussel",
-        "percentage": 2.0
+        "percentage": 2
       },
       {
         "id": "attal",
         "name": "Gabriel Attal",
-        "percentage": 9.0
+        "percentage": 9
       },
       {
         "id": "melenchon",
         "name": "Jean-Luc Mélenchon",
-        "percentage": 17.0
+        "percentage": 17
       },
       {
         "id": "lepen",
         "name": "Marine Le Pen",
-        "percentage": 34.0
+        "percentage": 34
       },
       {
         "id": "tondelier",
         "name": "Marine Tondelier",
-        "percentage": 3.0
+        "percentage": 3
       },
       {
         "id": "arthaud",
         "name": "Nathalie Arthaud",
-        "percentage": 1.0
+        "percentage": 1
       },
       {
         "id": "dupont-aignan",
         "name": "Nicolas Dupont-Aignan",
-        "percentage": 2.0
+        "percentage": 2
       },
       {
         "id": "glucksmann",
         "name": "Raphaël Glucksmann",
-        "percentage": 8.0
+        "percentage": 8
       }
     ],
     "historicalImport": true,
@@ -10510,52 +10510,52 @@
       {
         "id": "retailleau",
         "name": "Bruno Retailleau",
-        "percentage": 10.0
+        "percentage": 10
       },
       {
         "id": "zemmour",
         "name": "Éric Zemmour",
-        "percentage": 5.0
+        "percentage": 5
       },
       {
         "id": "roussel",
         "name": "Fabien Roussel",
-        "percentage": 3.0
+        "percentage": 3
       },
       {
         "id": "attal",
         "name": "Gabriel Attal",
-        "percentage": 14.0
+        "percentage": 14
       },
       {
         "id": "melenchon",
         "name": "Jean-Luc Mélenchon",
-        "percentage": 17.0
+        "percentage": 17
       },
       {
         "id": "lepen",
         "name": "Marine Le Pen",
-        "percentage": 35.0
+        "percentage": 35
       },
       {
         "id": "tondelier",
         "name": "Marine Tondelier",
-        "percentage": 3.0
+        "percentage": 3
       },
       {
         "id": "arthaud",
         "name": "Nathalie Arthaud",
-        "percentage": 1.0
+        "percentage": 1
       },
       {
         "id": "dupont-aignan",
         "name": "Nicolas Dupont-Aignan",
-        "percentage": 2.0
+        "percentage": 2
       },
       {
         "id": "glucksmann",
         "name": "Raphaël Glucksmann",
-        "percentage": 9.0
+        "percentage": 9
       }
     ],
     "historicalImport": true,
@@ -10598,47 +10598,47 @@
       {
         "id": "retailleau",
         "name": "Bruno Retailleau",
-        "percentage": 8.0
+        "percentage": 8
       },
       {
         "id": "zemmour",
         "name": "Éric Zemmour",
-        "percentage": 5.0
+        "percentage": 5
       },
       {
         "id": "roussel",
         "name": "Fabien Roussel",
-        "percentage": 3.0
+        "percentage": 3
       },
       {
         "id": "philippe",
         "name": "Édouard Philippe",
-        "percentage": 17.0
+        "percentage": 17
       },
       {
         "id": "melenchon",
         "name": "Jean-Luc Mélenchon",
-        "percentage": 18.0
+        "percentage": 18
       },
       {
         "id": "lepen",
         "name": "Marine Le Pen",
-        "percentage": 37.0
+        "percentage": 37
       },
       {
         "id": "tondelier",
         "name": "Marine Tondelier",
-        "percentage": 7.0
+        "percentage": 7
       },
       {
         "id": "arthaud",
         "name": "Nathalie Arthaud",
-        "percentage": 1.0
+        "percentage": 1
       },
       {
         "id": "dupont-aignan",
         "name": "Nicolas Dupont-Aignan",
-        "percentage": 2.0
+        "percentage": 2
       }
     ],
     "historicalImport": true,
@@ -10681,57 +10681,57 @@
       {
         "id": "retailleau",
         "name": "Bruno Retailleau",
-        "percentage": 8.0
+        "percentage": 8
       },
       {
         "id": "philippe",
         "name": "Édouard Philippe",
-        "percentage": 12.0
+        "percentage": 12
       },
       {
         "id": "zemmour",
         "name": "Éric Zemmour",
-        "percentage": 6.0
+        "percentage": 6
       },
       {
         "id": "roussel",
         "name": "Fabien Roussel",
-        "percentage": 2.0
+        "percentage": 2
       },
       {
         "id": "sonde-olivier-faure",
         "name": "Olivier Faure",
-        "percentage": 5.0
+        "percentage": 5
       },
       {
         "id": "attal",
         "name": "Gabriel Attal",
-        "percentage": 9.0
+        "percentage": 9
       },
       {
         "id": "melenchon",
         "name": "Jean-Luc Mélenchon",
-        "percentage": 16.0
+        "percentage": 16
       },
       {
         "id": "lepen",
         "name": "Marine Le Pen",
-        "percentage": 35.0
+        "percentage": 35
       },
       {
         "id": "tondelier",
         "name": "Marine Tondelier",
-        "percentage": 4.0
+        "percentage": 4
       },
       {
         "id": "arthaud",
         "name": "Nathalie Arthaud",
-        "percentage": 1.0
+        "percentage": 1
       },
       {
         "id": "dupont-aignan",
         "name": "Nicolas Dupont-Aignan",
-        "percentage": 2.0
+        "percentage": 2
       }
     ],
     "historicalImport": true,
@@ -10774,82 +10774,82 @@
       {
         "id": "retailleau",
         "name": "Bruno Retailleau",
-        "percentage": 7.0
+        "percentage": 7
       },
       {
         "id": "philippe",
         "name": "Édouard Philippe",
-        "percentage": 10.0
+        "percentage": 10
       },
       {
         "id": "zemmour",
         "name": "Éric Zemmour",
-        "percentage": 5.0
+        "percentage": 5
       },
       {
         "id": "roussel",
         "name": "Fabien Roussel",
-        "percentage": 1.0
+        "percentage": 1
       },
       {
         "id": "attal",
         "name": "Gabriel Attal",
-        "percentage": 8.0
+        "percentage": 8
       },
       {
         "id": "melenchon",
         "name": "Jean-Luc Mélenchon",
-        "percentage": 15.0
+        "percentage": 15
       },
       {
         "id": "lepen",
         "name": "Marine Le Pen",
-        "percentage": 33.0
+        "percentage": 33
       },
       {
         "id": "tondelier",
         "name": "Marine Tondelier",
-        "percentage": 2.0
+        "percentage": 2
       },
       {
         "id": "arthaud",
         "name": "Nathalie Arthaud",
-        "percentage": 1.0
+        "percentage": 1
       },
       {
         "id": "dupont-aignan",
         "name": "Nicolas Dupont-Aignan",
-        "percentage": 2.0
+        "percentage": 2
       },
       {
         "id": "glucksmann",
         "name": "Raphaël Glucksmann",
-        "percentage": 5.0
+        "percentage": 5
       },
       {
         "id": "sonde-francois-hollande",
         "name": "François Hollande",
-        "percentage": 4.0
+        "percentage": 4
       },
       {
         "id": "lisnard",
         "name": "David Lisnard",
-        "percentage": 2.0
+        "percentage": 2
       },
       {
         "id": "villepin",
         "name": "Dominique de Villepin",
-        "percentage": 2.0
+        "percentage": 2
       },
       {
         "id": "ruffin",
         "name": "François Ruffin",
-        "percentage": 2.0
+        "percentage": 2
       },
       {
         "id": "sonde-xavier-bertrand",
         "name": "Xavier Bertrand",
-        "percentage": 1.0
+        "percentage": 1
       }
     ],
     "historicalImport": true,
@@ -10892,12 +10892,12 @@
       {
         "id": "philippe",
         "name": "Édouard Philippe",
-        "percentage": 45.0
+        "percentage": 45
       },
       {
         "id": "lepen",
         "name": "Marine Le Pen",
-        "percentage": 55.0
+        "percentage": 55
       }
     ],
     "historicalImport": true,
@@ -10940,12 +10940,12 @@
       {
         "id": "lepen",
         "name": "Marine Le Pen",
-        "percentage": 59.0
+        "percentage": 59
       },
       {
         "id": "glucksmann",
         "name": "Raphaël Glucksmann",
-        "percentage": 41.0
+        "percentage": 41
       }
     ],
     "historicalImport": true,
@@ -10988,12 +10988,12 @@
       {
         "id": "sonde-francois-hollande",
         "name": "François Hollande",
-        "percentage": 44.0
+        "percentage": 44
       },
       {
         "id": "lepen",
         "name": "Marine Le Pen",
-        "percentage": 56.0
+        "percentage": 56
       }
     ],
     "historicalImport": true,
@@ -11036,12 +11036,12 @@
       {
         "id": "melenchon",
         "name": "Jean-Luc Mélenchon",
-        "percentage": 36.0
+        "percentage": 36
       },
       {
         "id": "lepen",
         "name": "Marine Le Pen",
-        "percentage": 64.0
+        "percentage": 64
       }
     ],
     "historicalImport": true,
@@ -11084,12 +11084,12 @@
       {
         "id": "attal",
         "name": "Gabriel Attal",
-        "percentage": 43.0
+        "percentage": 43
       },
       {
         "id": "lepen",
         "name": "Marine Le Pen",
-        "percentage": 57.0
+        "percentage": 57
       }
     ],
     "historicalImport": true,
@@ -11132,12 +11132,12 @@
       {
         "id": "philippe",
         "name": "Édouard Philippe",
-        "percentage": 61.0
+        "percentage": 61
       },
       {
         "id": "melenchon",
         "name": "Jean-Luc Mélenchon",
-        "percentage": 39.0
+        "percentage": 39
       }
     ],
     "historicalImport": true,
@@ -11180,57 +11180,57 @@
       {
         "id": "retailleau",
         "name": "Bruno Retailleau",
-        "percentage": 8.0
+        "percentage": 8
       },
       {
         "id": "philippe",
         "name": "Édouard Philippe",
-        "percentage": 13.0
+        "percentage": 13
       },
       {
         "id": "zemmour",
         "name": "Éric Zemmour",
-        "percentage": 6.0
+        "percentage": 6
       },
       {
         "id": "roussel",
         "name": "Fabien Roussel",
-        "percentage": 2.0
+        "percentage": 2
       },
       {
         "id": "sonde-bruno-le-maire",
         "name": "Bruno Le Maire",
-        "percentage": 3.0
+        "percentage": 3
       },
       {
         "id": "melenchon",
         "name": "Jean-Luc Mélenchon",
-        "percentage": 17.0
+        "percentage": 17
       },
       {
         "id": "lepen",
         "name": "Marine Le Pen",
-        "percentage": 35.0
+        "percentage": 35
       },
       {
         "id": "tondelier",
         "name": "Marine Tondelier",
-        "percentage": 3.0
+        "percentage": 3
       },
       {
         "id": "arthaud",
         "name": "Nathalie Arthaud",
-        "percentage": 1.0
+        "percentage": 1
       },
       {
         "id": "dupont-aignan",
         "name": "Nicolas Dupont-Aignan",
-        "percentage": 2.0
+        "percentage": 2
       },
       {
         "id": "glucksmann",
         "name": "Raphaël Glucksmann",
-        "percentage": 9.0
+        "percentage": 9
       }
     ],
     "historicalImport": true,
@@ -13332,7 +13332,7 @@
     "population": "France, 18 ans et plus. Inscrits certains d’aller voter ayant exprimé une intention.",
     "method": "Enquête en ligne. Quotas et redressement selon le sexe, l’âge, la profession, la région et les votes antérieurs.",
     "margin": {
-      "min": 3.0,
+      "min": 3,
       "max": 3.1,
       "confidence": 95
     },
@@ -13379,7 +13379,7 @@
     "population": "France, 18 ans et plus. Inscrits certains d’aller voter ayant exprimé une intention.",
     "method": "Enquête en ligne. Quotas et redressement selon le sexe, l’âge, la profession, la région et les votes antérieurs.",
     "margin": {
-      "min": 3.0,
+      "min": 3,
       "max": 3.1,
       "confidence": 95
     },
@@ -34245,52 +34245,52 @@
       {
         "id": "sonde-philippe-poutou",
         "name": "Philippe Poutou",
-        "percentage": 1.0
+        "percentage": 1
       },
       {
         "id": "roussel",
         "name": "Fabien Roussel",
-        "percentage": 5.0
+        "percentage": 5
       },
       {
         "id": "melenchon",
         "name": "Jean-Luc Mélenchon",
-        "percentage": 17.0
+        "percentage": 17
       },
       {
         "id": "sonde-anne-hidalgo",
         "name": "Anne Hidalgo",
-        "percentage": 2.0
+        "percentage": 2
       },
       {
         "id": "sonde-yannick-jadot",
         "name": "Yannick Jadot",
-        "percentage": 5.0
+        "percentage": 5
       },
       {
         "id": "sonde-emmanuel-macron",
         "name": "Emmanuel Macron",
-        "percentage": 25.0
+        "percentage": 25
       },
       {
         "id": "sonde-valerie-pecresse",
         "name": "Valérie Pécresse",
-        "percentage": 4.0
+        "percentage": 4
       },
       {
         "id": "dupont-aignan",
         "name": "Nicolas Dupont-Aignan",
-        "percentage": 2.0
+        "percentage": 2
       },
       {
         "id": "lepen",
         "name": "Marine Le Pen",
-        "percentage": 31.0
+        "percentage": 31
       },
       {
         "id": "zemmour",
         "name": "Éric Zemmour",
-        "percentage": 6.0
+        "percentage": 6
       },
       {
         "id": "lassalle",
@@ -34339,7 +34339,7 @@
       {
         "id": "arthaud",
         "name": "Nathalie Arthaud",
-        "percentage": 1.0
+        "percentage": 1
       },
       {
         "id": "sonde-philippe-poutou",
@@ -34349,32 +34349,32 @@
       {
         "id": "roussel",
         "name": "Fabien Roussel",
-        "percentage": 5.0
+        "percentage": 5
       },
       {
         "id": "melenchon",
         "name": "Jean-Luc Mélenchon",
-        "percentage": 17.0
+        "percentage": 17
       },
       {
         "id": "faure",
         "name": "Olivier Faure",
-        "percentage": 3.0
+        "percentage": 3
       },
       {
         "id": "tondelier",
         "name": "Marine Tondelier",
-        "percentage": 1.0
+        "percentage": 1
       },
       {
         "id": "philippe",
         "name": "Édouard Philippe",
-        "percentage": 26.0
+        "percentage": 26
       },
       {
         "id": "sonde-laurent-wauquiez",
         "name": "Laurent Wauquiez",
-        "percentage": 5.0
+        "percentage": 5
       },
       {
         "id": "dupont-aignan",
@@ -34384,17 +34384,17 @@
       {
         "id": "lepen",
         "name": "Marine Le Pen",
-        "percentage": 29.0
+        "percentage": 29
       },
       {
         "id": "zemmour",
         "name": "Éric Zemmour",
-        "percentage": 6.0
+        "percentage": 6
       },
       {
         "id": "lassalle",
         "name": "Jean Lassalle",
-        "percentage": 2.0
+        "percentage": 2
       }
     ]
   },
@@ -34438,7 +34438,7 @@
       {
         "id": "arthaud",
         "name": "Nathalie Arthaud",
-        "percentage": 1.0
+        "percentage": 1
       },
       {
         "id": "sonde-philippe-poutou",
@@ -34448,32 +34448,32 @@
       {
         "id": "melenchon",
         "name": "Jean-Luc Mélenchon",
-        "percentage": 22.0
+        "percentage": 22
       },
       {
         "id": "philippe",
         "name": "Édouard Philippe",
-        "percentage": 28.0
+        "percentage": 28
       },
       {
         "id": "sonde-laurent-wauquiez",
         "name": "Laurent Wauquiez",
-        "percentage": 4.0
+        "percentage": 4
       },
       {
         "id": "dupont-aignan",
         "name": "Nicolas Dupont-Aignan",
-        "percentage": 3.0
+        "percentage": 3
       },
       {
         "id": "lepen",
         "name": "Marine Le Pen",
-        "percentage": 31.0
+        "percentage": 31
       },
       {
         "id": "zemmour",
         "name": "Éric Zemmour",
-        "percentage": 6.0
+        "percentage": 6
       },
       {
         "id": "lassalle",
@@ -34522,7 +34522,7 @@
       {
         "id": "arthaud",
         "name": "Nathalie Arthaud",
-        "percentage": 1.0
+        "percentage": 1
       },
       {
         "id": "sonde-philippe-poutou",
@@ -34532,47 +34532,47 @@
       {
         "id": "roussel",
         "name": "Fabien Roussel",
-        "percentage": 6.0
+        "percentage": 6
       },
       {
         "id": "melenchon",
         "name": "Jean-Luc Mélenchon",
-        "percentage": 20.0
+        "percentage": 20
       },
       {
         "id": "faure",
         "name": "Olivier Faure",
-        "percentage": 2.0
+        "percentage": 2
       },
       {
         "id": "tondelier",
         "name": "Marine Tondelier",
-        "percentage": 1.0
+        "percentage": 1
       },
       {
         "id": "sonde-bruno-le-maire",
         "name": "Bruno Le Maire",
-        "percentage": 18.0
+        "percentage": 18
       },
       {
         "id": "sonde-laurent-wauquiez",
         "name": "Laurent Wauquiez",
-        "percentage": 6.0
+        "percentage": 6
       },
       {
         "id": "dupont-aignan",
         "name": "Nicolas Dupont-Aignan",
-        "percentage": 3.0
+        "percentage": 3
       },
       {
         "id": "lepen",
         "name": "Marine Le Pen",
-        "percentage": 32.0
+        "percentage": 32
       },
       {
         "id": "zemmour",
         "name": "Éric Zemmour",
-        "percentage": 6.0
+        "percentage": 6
       },
       {
         "id": "lassalle",
@@ -34631,52 +34631,52 @@
       {
         "id": "roussel",
         "name": "Fabien Roussel",
-        "percentage": 5.0
+        "percentage": 5
       },
       {
         "id": "melenchon",
         "name": "Jean-Luc Mélenchon",
-        "percentage": 20.0
+        "percentage": 20
       },
       {
         "id": "faure",
         "name": "Olivier Faure",
-        "percentage": 3.0
+        "percentage": 3
       },
       {
         "id": "tondelier",
         "name": "Marine Tondelier",
-        "percentage": 2.0
+        "percentage": 2
       },
       {
         "id": "sonde-gerald-darmanin",
         "name": "Gérald Darmanin",
-        "percentage": 11.0
+        "percentage": 11
       },
       {
         "id": "sonde-laurent-wauquiez",
         "name": "Laurent Wauquiez",
-        "percentage": 8.0
+        "percentage": 8
       },
       {
         "id": "dupont-aignan",
         "name": "Nicolas Dupont-Aignan",
-        "percentage": 4.0
+        "percentage": 4
       },
       {
         "id": "lepen",
         "name": "Marine Le Pen",
-        "percentage": 35.0
+        "percentage": 35
       },
       {
         "id": "zemmour",
         "name": "Éric Zemmour",
-        "percentage": 7.0
+        "percentage": 7
       },
       {
         "id": "lassalle",
         "name": "Jean Lassalle",
-        "percentage": 2.0
+        "percentage": 2
       }
     ]
   },
@@ -34720,7 +34720,7 @@
       {
         "id": "arthaud",
         "name": "Nathalie Arthaud",
-        "percentage": 1.0
+        "percentage": 1
       },
       {
         "id": "sonde-philippe-poutou",
@@ -34735,47 +34735,47 @@
       {
         "id": "melenchon",
         "name": "Jean-Luc Mélenchon",
-        "percentage": 20.0
+        "percentage": 20
       },
       {
         "id": "faure",
         "name": "Olivier Faure",
-        "percentage": 2.0
+        "percentage": 2
       },
       {
         "id": "tondelier",
         "name": "Marine Tondelier",
-        "percentage": 1.0
+        "percentage": 1
       },
       {
         "id": "sonde-francois-bayrou",
         "name": "François Bayrou",
-        "percentage": 9.0
+        "percentage": 9
       },
       {
         "id": "sonde-laurent-wauquiez",
         "name": "Laurent Wauquiez",
-        "percentage": 10.0
+        "percentage": 10
       },
       {
         "id": "dupont-aignan",
         "name": "Nicolas Dupont-Aignan",
-        "percentage": 3.0
+        "percentage": 3
       },
       {
         "id": "lepen",
         "name": "Marine Le Pen",
-        "percentage": 36.0
+        "percentage": 36
       },
       {
         "id": "zemmour",
         "name": "Éric Zemmour",
-        "percentage": 7.0
+        "percentage": 7
       },
       {
         "id": "lassalle",
         "name": "Jean Lassalle",
-        "percentage": 3.0
+        "percentage": 3
       }
     ]
   },
@@ -34827,42 +34827,42 @@
       {
         "id": "melenchon",
         "name": "Jean-Luc Mélenchon",
-        "percentage": 13.0
+        "percentage": 13
       },
       {
         "id": "roussel",
         "name": "Fabien Roussel",
-        "percentage": 6.0
+        "percentage": 6
       },
       {
         "id": "faure",
         "name": "Olivier Faure",
-        "percentage": 3.0
+        "percentage": 3
       },
       {
         "id": "tondelier",
         "name": "Marine Tondelier",
-        "percentage": 2.0
+        "percentage": 2
       },
       {
         "id": "philippe",
         "name": "Édouard Philippe",
-        "percentage": 25.0
+        "percentage": 25
       },
       {
         "id": "sonde-laurent-wauquiez",
         "name": "Laurent Wauquiez",
-        "percentage": 5.0
+        "percentage": 5
       },
       {
         "id": "dupont-aignan",
         "name": "Nicolas Dupont-Aignan",
-        "percentage": 2.0
+        "percentage": 2
       },
       {
         "id": "lepen",
         "name": "Marine Le Pen",
-        "percentage": 33.0
+        "percentage": 33
       },
       {
         "id": "zemmour",
@@ -34924,12 +34924,12 @@
       {
         "id": "melenchon",
         "name": "Jean-Luc Mélenchon",
-        "percentage": 15.0
+        "percentage": 15
       },
       {
         "id": "roussel",
         "name": "Fabien Roussel",
-        "percentage": 6.0
+        "percentage": 6
       },
       {
         "id": "faure",
@@ -34944,12 +34944,12 @@
       {
         "id": "philippe",
         "name": "Édouard Philippe",
-        "percentage": 26.0
+        "percentage": 26
       },
       {
         "id": "sonde-laurent-wauquiez",
         "name": "Laurent Wauquiez",
-        "percentage": 6.0
+        "percentage": 6
       },
       {
         "id": "dupont-aignan",
@@ -34959,12 +34959,12 @@
       {
         "id": "bardella",
         "name": "Jordan Bardella",
-        "percentage": 27.0
+        "percentage": 27
       },
       {
         "id": "zemmour",
         "name": "Éric Zemmour",
-        "percentage": 8.0
+        "percentage": 8
       },
       {
         "id": "lassalle",
@@ -35016,12 +35016,12 @@
       {
         "id": "sonde-philippe-poutou",
         "name": "Philippe Poutou",
-        "percentage": 2.0
+        "percentage": 2
       },
       {
         "id": "melenchon",
         "name": "Jean-Luc Mélenchon",
-        "percentage": 14.0
+        "percentage": 14
       },
       {
         "id": "roussel",
@@ -35041,22 +35041,22 @@
       {
         "id": "attal",
         "name": "Gabriel Attal",
-        "percentage": 23.0
+        "percentage": 23
       },
       {
         "id": "sonde-laurent-wauquiez",
         "name": "Laurent Wauquiez",
-        "percentage": 6.0
+        "percentage": 6
       },
       {
         "id": "dupont-aignan",
         "name": "Nicolas Dupont-Aignan",
-        "percentage": 2.0
+        "percentage": 2
       },
       {
         "id": "lepen",
         "name": "Marine Le Pen",
-        "percentage": 32.0
+        "percentage": 32
       },
       {
         "id": "zemmour",
@@ -35108,12 +35108,12 @@
       {
         "id": "arthaud",
         "name": "Nathalie Arthaud",
-        "percentage": 1.0
+        "percentage": 1
       },
       {
         "id": "sonde-philippe-poutou",
         "name": "Philippe Poutou",
-        "percentage": 2.0
+        "percentage": 2
       },
       {
         "id": "melenchon",
@@ -35123,42 +35123,42 @@
       {
         "id": "roussel",
         "name": "Fabien Roussel",
-        "percentage": 5.0
+        "percentage": 5
       },
       {
         "id": "faure",
         "name": "Olivier Faure",
-        "percentage": 4.0
+        "percentage": 4
       },
       {
         "id": "tondelier",
         "name": "Marine Tondelier",
-        "percentage": 1.0
+        "percentage": 1
       },
       {
         "id": "attal",
         "name": "Gabriel Attal",
-        "percentage": 24.0
+        "percentage": 24
       },
       {
         "id": "sonde-laurent-wauquiez",
         "name": "Laurent Wauquiez",
-        "percentage": 6.0
+        "percentage": 6
       },
       {
         "id": "dupont-aignan",
         "name": "Nicolas Dupont-Aignan",
-        "percentage": 3.0
+        "percentage": 3
       },
       {
         "id": "bardella",
         "name": "Jordan Bardella",
-        "percentage": 28.0
+        "percentage": 28
       },
       {
         "id": "zemmour",
         "name": "Éric Zemmour",
-        "percentage": 9.0
+        "percentage": 9
       },
       {
         "id": "lassalle",
@@ -35215,7 +35215,7 @@
       {
         "id": "melenchon",
         "name": "Jean-Luc Mélenchon",
-        "percentage": 14.0
+        "percentage": 14
       },
       {
         "id": "roussel",
@@ -35225,7 +35225,7 @@
       {
         "id": "faure",
         "name": "Olivier Faure",
-        "percentage": 2.0
+        "percentage": 2
       },
       {
         "id": "tondelier",
@@ -35235,7 +35235,7 @@
       {
         "id": "philippe",
         "name": "Édouard Philippe",
-        "percentage": 22.0
+        "percentage": 22
       },
       {
         "id": "sonde-laurent-wauquiez",
@@ -35250,17 +35250,17 @@
       {
         "id": "lepen",
         "name": "Marine Le Pen",
-        "percentage": 36.0
+        "percentage": 36
       },
       {
         "id": "zemmour",
         "name": "Éric Zemmour",
-        "percentage": 6.0
+        "percentage": 6
       },
       {
         "id": "lassalle",
         "name": "Jean Lassalle",
-        "percentage": 3.0
+        "percentage": 3
       }
     ]
   },
@@ -35314,27 +35314,27 @@
       {
         "id": "melenchon",
         "name": "Jean-Luc Mélenchon",
-        "percentage": 14.0
+        "percentage": 14
       },
       {
         "id": "roussel",
         "name": "Fabien Roussel",
-        "percentage": 4.0
+        "percentage": 4
       },
       {
         "id": "faure",
         "name": "Olivier Faure",
-        "percentage": 2.0
+        "percentage": 2
       },
       {
         "id": "tondelier",
         "name": "Marine Tondelier",
-        "percentage": 2.0
+        "percentage": 2
       },
       {
         "id": "attal",
         "name": "Gabriel Attal",
-        "percentage": 22.0
+        "percentage": 22
       },
       {
         "id": "sonde-laurent-wauquiez",
@@ -35349,17 +35349,17 @@
       {
         "id": "lepen",
         "name": "Marine Le Pen",
-        "percentage": 36.0
+        "percentage": 36
       },
       {
         "id": "zemmour",
         "name": "Éric Zemmour",
-        "percentage": 6.0
+        "percentage": 6
       },
       {
         "id": "lassalle",
         "name": "Jean Lassalle",
-        "percentage": 3.0
+        "percentage": 3
       }
     ]
   },
@@ -35401,12 +35401,12 @@
       {
         "id": "philippe",
         "name": "Édouard Philippe",
-        "percentage": 50.0
+        "percentage": 50
       },
       {
         "id": "lepen",
         "name": "Marine Le Pen",
-        "percentage": 50.0
+        "percentage": 50
       }
     ]
   },
@@ -35448,12 +35448,12 @@
       {
         "id": "attal",
         "name": "Gabriel Attal",
-        "percentage": 49.0
+        "percentage": 49
       },
       {
         "id": "lepen",
         "name": "Marine Le Pen",
-        "percentage": 51.0
+        "percentage": 51
       }
     ]
   },
@@ -35495,12 +35495,12 @@
       {
         "id": "melenchon",
         "name": "Jean-Luc Mélenchon",
-        "percentage": 36.0
+        "percentage": 36
       },
       {
         "id": "lepen",
         "name": "Marine Le Pen",
-        "percentage": 64.0
+        "percentage": 64
       }
     ]
   },
@@ -35552,7 +35552,7 @@
       {
         "id": "melenchon",
         "name": "Jean-Luc Mélenchon",
-        "percentage": 13.0
+        "percentage": 13
       },
       {
         "id": "roussel",
@@ -35567,37 +35567,37 @@
       {
         "id": "tondelier",
         "name": "Marine Tondelier",
-        "percentage": 2.0
+        "percentage": 2
       },
       {
         "id": "philippe",
         "name": "Édouard Philippe",
-        "percentage": 24.0
+        "percentage": 24
       },
       {
         "id": "sonde-laurent-wauquiez",
         "name": "Laurent Wauquiez",
-        "percentage": 5.0
+        "percentage": 5
       },
       {
         "id": "dupont-aignan",
         "name": "Nicolas Dupont-Aignan",
-        "percentage": 3.0
+        "percentage": 3
       },
       {
         "id": "lepen",
         "name": "Marine Le Pen",
-        "percentage": 34.0
+        "percentage": 34
       },
       {
         "id": "zemmour",
         "name": "Éric Zemmour",
-        "percentage": 5.0
+        "percentage": 5
       },
       {
         "id": "lassalle",
         "name": "Jean Lassalle",
-        "percentage": 2.0
+        "percentage": 2
       }
     ]
   },
@@ -35639,62 +35639,62 @@
       {
         "id": "arthaud",
         "name": "Nathalie Arthaud",
-        "percentage": 1.0
+        "percentage": 1
       },
       {
         "id": "sonde-philippe-poutou",
         "name": "Philippe Poutou",
-        "percentage": 2.0
+        "percentage": 2
       },
       {
         "id": "melenchon",
         "name": "Jean-Luc Mélenchon",
-        "percentage": 14.0
+        "percentage": 14
       },
       {
         "id": "roussel",
         "name": "Fabien Roussel",
-        "percentage": 4.0
+        "percentage": 4
       },
       {
         "id": "faure",
         "name": "Olivier Faure",
-        "percentage": 4.0
+        "percentage": 4
       },
       {
         "id": "tondelier",
         "name": "Marine Tondelier",
-        "percentage": 3.0
+        "percentage": 3
       },
       {
         "id": "attal",
         "name": "Gabriel Attal",
-        "percentage": 20.0
+        "percentage": 20
       },
       {
         "id": "sonde-laurent-wauquiez",
         "name": "Laurent Wauquiez",
-        "percentage": 7.0
+        "percentage": 7
       },
       {
         "id": "dupont-aignan",
         "name": "Nicolas Dupont-Aignan",
-        "percentage": 2.0
+        "percentage": 2
       },
       {
         "id": "lepen",
         "name": "Marine Le Pen",
-        "percentage": 35.0
+        "percentage": 35
       },
       {
         "id": "zemmour",
         "name": "Éric Zemmour",
-        "percentage": 6.0
+        "percentage": 6
       },
       {
         "id": "lassalle",
         "name": "Jean Lassalle",
-        "percentage": 2.0
+        "percentage": 2
       }
     ]
   },
@@ -35746,12 +35746,12 @@
       {
         "id": "melenchon",
         "name": "Jean-Luc Mélenchon",
-        "percentage": 16.0
+        "percentage": 16
       },
       {
         "id": "roussel",
         "name": "Fabien Roussel",
-        "percentage": 5.0
+        "percentage": 5
       },
       {
         "id": "faure",
@@ -35766,32 +35766,32 @@
       {
         "id": "sonde-bruno-le-maire",
         "name": "Bruno Le Maire",
-        "percentage": 14.0
+        "percentage": 14
       },
       {
         "id": "sonde-laurent-wauquiez",
         "name": "Laurent Wauquiez",
-        "percentage": 8.0
+        "percentage": 8
       },
       {
         "id": "dupont-aignan",
         "name": "Nicolas Dupont-Aignan",
-        "percentage": 3.0
+        "percentage": 3
       },
       {
         "id": "lepen",
         "name": "Marine Le Pen",
-        "percentage": 35.0
+        "percentage": 35
       },
       {
         "id": "zemmour",
         "name": "Éric Zemmour",
-        "percentage": 7.0
+        "percentage": 7
       },
       {
         "id": "lassalle",
         "name": "Jean Lassalle",
-        "percentage": 2.0
+        "percentage": 2
       }
     ]
   },
@@ -35833,7 +35833,7 @@
       {
         "id": "arthaud",
         "name": "Nathalie Arthaud",
-        "percentage": 2.0
+        "percentage": 2
       },
       {
         "id": "sonde-philippe-poutou",
@@ -35843,12 +35843,12 @@
       {
         "id": "melenchon",
         "name": "Jean-Luc Mélenchon",
-        "percentage": 15.0
+        "percentage": 15
       },
       {
         "id": "roussel",
         "name": "Fabien Roussel",
-        "percentage": 6.0
+        "percentage": 6
       },
       {
         "id": "faure",
@@ -35858,12 +35858,12 @@
       {
         "id": "tondelier",
         "name": "Marine Tondelier",
-        "percentage": 3.0
+        "percentage": 3
       },
       {
         "id": "sonde-gerald-darmanin",
         "name": "Gérald Darmanin",
-        "percentage": 12.0
+        "percentage": 12
       },
       {
         "id": "sonde-laurent-wauquiez",
@@ -35873,12 +35873,12 @@
       {
         "id": "dupont-aignan",
         "name": "Nicolas Dupont-Aignan",
-        "percentage": 2.0
+        "percentage": 2
       },
       {
         "id": "lepen",
         "name": "Marine Le Pen",
-        "percentage": 36.0
+        "percentage": 36
       },
       {
         "id": "zemmour",
@@ -35888,7 +35888,7 @@
       {
         "id": "lassalle",
         "name": "Jean Lassalle",
-        "percentage": 2.0
+        "percentage": 2
       }
     ]
   },
@@ -35940,7 +35940,7 @@
       {
         "id": "melenchon",
         "name": "Jean-Luc Mélenchon",
-        "percentage": 14.0
+        "percentage": 14
       },
       {
         "id": "roussel",
@@ -35950,37 +35950,37 @@
       {
         "id": "faure",
         "name": "Olivier Faure",
-        "percentage": 3.0
+        "percentage": 3
       },
       {
         "id": "tondelier",
         "name": "Marine Tondelier",
-        "percentage": 2.0
+        "percentage": 2
       },
       {
         "id": "philippe",
         "name": "Édouard Philippe",
-        "percentage": 26.0
+        "percentage": 26
       },
       {
         "id": "sonde-laurent-wauquiez",
         "name": "Laurent Wauquiez",
-        "percentage": 5.0
+        "percentage": 5
       },
       {
         "id": "dupont-aignan",
         "name": "Nicolas Dupont-Aignan",
-        "percentage": 2.0
+        "percentage": 2
       },
       {
         "id": "bardella",
         "name": "Jordan Bardella",
-        "percentage": 33.0
+        "percentage": 33
       },
       {
         "id": "zemmour",
         "name": "Éric Zemmour",
-        "percentage": 7.0
+        "percentage": 7
       },
       {
         "id": "lassalle",
@@ -36022,47 +36022,47 @@
     "scenario": "Premier tour · Gabriel Attal, François Ruffin et Jordan Bardella",
     "noticeSource": "notice-commission-9766",
     "noticePage": 13,
-    "noIntention": 37.0,
+    "noIntention": 37,
     "results": [
       {
         "id": "arthaud",
         "name": "Nathalie Arthaud",
-        "percentage": 1.0
+        "percentage": 1
       },
       {
         "id": "sonde-philippe-poutou",
         "name": "Philippe Poutou",
-        "percentage": 2.0
+        "percentage": 2
       },
       {
         "id": "ruffin",
         "name": "François Ruffin",
-        "percentage": 13.0
+        "percentage": 13
       },
       {
         "id": "roussel",
         "name": "Fabien Roussel",
-        "percentage": 5.0
+        "percentage": 5
       },
       {
         "id": "faure",
         "name": "Olivier Faure",
-        "percentage": 3.0
+        "percentage": 3
       },
       {
         "id": "tondelier",
         "name": "Marine Tondelier",
-        "percentage": 2.0
+        "percentage": 2
       },
       {
         "id": "attal",
         "name": "Gabriel Attal",
-        "percentage": 22.0
+        "percentage": 22
       },
       {
         "id": "sonde-laurent-wauquiez",
         "name": "Laurent Wauquiez",
-        "percentage": 8.0
+        "percentage": 8
       },
       {
         "id": "dupont-aignan",
@@ -36072,12 +36072,12 @@
       {
         "id": "bardella",
         "name": "Jordan Bardella",
-        "percentage": 30.0
+        "percentage": 30
       },
       {
         "id": "zemmour",
         "name": "Éric Zemmour",
-        "percentage": 9.0
+        "percentage": 9
       },
       {
         "id": "lassalle",
@@ -36129,22 +36129,22 @@
       {
         "id": "sonde-philippe-poutou",
         "name": "Philippe Poutou",
-        "percentage": 1.0
+        "percentage": 1
       },
       {
         "id": "melenchon",
         "name": "Jean-Luc Mélenchon",
-        "percentage": 13.0
+        "percentage": 13
       },
       {
         "id": "roussel",
         "name": "Fabien Roussel",
-        "percentage": 5.0
+        "percentage": 5
       },
       {
         "id": "faure",
         "name": "Olivier Faure",
-        "percentage": 4.0
+        "percentage": 4
       },
       {
         "id": "tondelier",
@@ -36154,32 +36154,32 @@
       {
         "id": "philippe",
         "name": "Édouard Philippe",
-        "percentage": 24.0
+        "percentage": 24
       },
       {
         "id": "sonde-xavier-bertrand",
         "name": "Xavier Bertrand",
-        "percentage": 6.0
+        "percentage": 6
       },
       {
         "id": "dupont-aignan",
         "name": "Nicolas Dupont-Aignan",
-        "percentage": 2.0
+        "percentage": 2
       },
       {
         "id": "lepen",
         "name": "Marine Le Pen",
-        "percentage": 33.0
+        "percentage": 33
       },
       {
         "id": "zemmour",
         "name": "Éric Zemmour",
-        "percentage": 6.0
+        "percentage": 6
       },
       {
         "id": "lassalle",
         "name": "Jean Lassalle",
-        "percentage": 2.0
+        "percentage": 2
       }
     ]
   },
@@ -36221,17 +36221,17 @@
       {
         "id": "arthaud",
         "name": "Nathalie Arthaud",
-        "percentage": 1.0
+        "percentage": 1
       },
       {
         "id": "sonde-philippe-poutou",
         "name": "Philippe Poutou",
-        "percentage": 2.0
+        "percentage": 2
       },
       {
         "id": "melenchon",
         "name": "Jean-Luc Mélenchon",
-        "percentage": 12.0
+        "percentage": 12
       },
       {
         "id": "roussel",
@@ -36241,27 +36241,27 @@
       {
         "id": "hollande",
         "name": "François Hollande",
-        "percentage": 8.0
+        "percentage": 8
       },
       {
         "id": "philippe",
         "name": "Édouard Philippe",
-        "percentage": 24.0
+        "percentage": 24
       },
       {
         "id": "sonde-laurent-wauquiez",
         "name": "Laurent Wauquiez",
-        "percentage": 5.0
+        "percentage": 5
       },
       {
         "id": "dupont-aignan",
         "name": "Nicolas Dupont-Aignan",
-        "percentage": 2.0
+        "percentage": 2
       },
       {
         "id": "lepen",
         "name": "Marine Le Pen",
-        "percentage": 32.0
+        "percentage": 32
       },
       {
         "id": "zemmour",
@@ -36271,7 +36271,7 @@
       {
         "id": "lassalle",
         "name": "Jean Lassalle",
-        "percentage": 2.0
+        "percentage": 2
       }
     ]
   },
@@ -36318,17 +36318,17 @@
       {
         "id": "sonde-philippe-poutou",
         "name": "Philippe Poutou",
-        "percentage": 2.0
+        "percentage": 2
       },
       {
         "id": "ruffin",
         "name": "François Ruffin",
-        "percentage": 7.0
+        "percentage": 7
       },
       {
         "id": "roussel",
         "name": "Fabien Roussel",
-        "percentage": 5.0
+        "percentage": 5
       },
       {
         "id": "faure",
@@ -36338,17 +36338,17 @@
       {
         "id": "tondelier",
         "name": "Marine Tondelier",
-        "percentage": 3.0
+        "percentage": 3
       },
       {
         "id": "philippe",
         "name": "Édouard Philippe",
-        "percentage": 26.0
+        "percentage": 26
       },
       {
         "id": "sonde-laurent-wauquiez",
         "name": "Laurent Wauquiez",
-        "percentage": 5.0
+        "percentage": 5
       },
       {
         "id": "dupont-aignan",
@@ -36358,7 +36358,7 @@
       {
         "id": "lepen",
         "name": "Marine Le Pen",
-        "percentage": 35.0
+        "percentage": 35
       },
       {
         "id": "zemmour",
@@ -36368,7 +36368,7 @@
       {
         "id": "lassalle",
         "name": "Jean Lassalle",
-        "percentage": 3.0
+        "percentage": 3
       }
     ]
   },
@@ -36410,12 +36410,12 @@
       {
         "id": "philippe",
         "name": "Édouard Philippe",
-        "percentage": 49.0
+        "percentage": 49
       },
       {
         "id": "lepen",
         "name": "Marine Le Pen",
-        "percentage": 51.0
+        "percentage": 51
       }
     ]
   },
@@ -36457,12 +36457,12 @@
       {
         "id": "attal",
         "name": "Gabriel Attal",
-        "percentage": 47.0
+        "percentage": 47
       },
       {
         "id": "lepen",
         "name": "Marine Le Pen",
-        "percentage": 53.0
+        "percentage": 53
       }
     ]
   },
@@ -36504,12 +36504,12 @@
       {
         "id": "philippe",
         "name": "Édouard Philippe",
-        "percentage": 50.0
+        "percentage": 50
       },
       {
         "id": "bardella",
         "name": "Jordan Bardella",
-        "percentage": 50.0
+        "percentage": 50
       }
     ]
   },
@@ -36551,12 +36551,12 @@
       {
         "id": "attal",
         "name": "Gabriel Attal",
-        "percentage": 49.0
+        "percentage": 49
       },
       {
         "id": "bardella",
         "name": "Jordan Bardella",
-        "percentage": 51.0
+        "percentage": 51
       }
     ]
   },
@@ -36963,52 +36963,52 @@
       {
         "id": "arthaud",
         "name": "Nathalie Arthaud",
-        "percentage": 1.0
+        "percentage": 1
       },
       {
         "id": "sonde-philippe-poutou",
         "name": "Philippe Poutou",
-        "percentage": 2.0
+        "percentage": 2
       },
       {
         "id": "melenchon",
         "name": "Jean-Luc Mélenchon",
-        "percentage": 14.0
+        "percentage": 14
       },
       {
         "id": "roussel",
         "name": "Fabien Roussel",
-        "percentage": 6.0
+        "percentage": 6
       },
       {
         "id": "sonde-olivier-faure",
         "name": "Olivier Faure",
-        "percentage": 4.0
+        "percentage": 4
       },
       {
         "id": "tondelier",
         "name": "Marine Tondelier",
-        "percentage": 1.0
+        "percentage": 1
       },
       {
         "id": "philippe",
         "name": "Édouard Philippe",
-        "percentage": 25.0
+        "percentage": 25
       },
       {
         "id": "sonde-laurent-wauquiez",
         "name": "Laurent Wauquiez",
-        "percentage": 5.0
+        "percentage": 5
       },
       {
         "id": "dupont-aignan",
         "name": "Nicolas Dupont-Aignan",
-        "percentage": 2.0
+        "percentage": 2
       },
       {
         "id": "lepen",
         "name": "Marine Le Pen",
-        "percentage": 31.0
+        "percentage": 31
       },
       {
         "id": "zemmour",
@@ -37066,12 +37066,12 @@
       {
         "id": "sonde-philippe-poutou",
         "name": "Philippe Poutou",
-        "percentage": 2.0
+        "percentage": 2
       },
       {
         "id": "ruffin",
         "name": "François Ruffin",
-        "percentage": 7.0
+        "percentage": 7
       },
       {
         "id": "roussel",
@@ -37081,32 +37081,32 @@
       {
         "id": "sonde-olivier-faure",
         "name": "Olivier Faure",
-        "percentage": 4.0
+        "percentage": 4
       },
       {
         "id": "tondelier",
         "name": "Marine Tondelier",
-        "percentage": 2.0
+        "percentage": 2
       },
       {
         "id": "philippe",
         "name": "Édouard Philippe",
-        "percentage": 26.0
+        "percentage": 26
       },
       {
         "id": "sonde-laurent-wauquiez",
         "name": "Laurent Wauquiez",
-        "percentage": 6.0
+        "percentage": 6
       },
       {
         "id": "dupont-aignan",
         "name": "Nicolas Dupont-Aignan",
-        "percentage": 3.0
+        "percentage": 3
       },
       {
         "id": "lepen",
         "name": "Marine Le Pen",
-        "percentage": 32.0
+        "percentage": 32
       },
       {
         "id": "zemmour",
@@ -37164,17 +37164,17 @@
       {
         "id": "sonde-philippe-poutou",
         "name": "Philippe Poutou",
-        "percentage": 1.0
+        "percentage": 1
       },
       {
         "id": "melenchon",
         "name": "Jean-Luc Mélenchon",
-        "percentage": 15.0
+        "percentage": 15
       },
       {
         "id": "roussel",
         "name": "Fabien Roussel",
-        "percentage": 7.0
+        "percentage": 7
       },
       {
         "id": "sonde-olivier-faure",
@@ -37184,17 +37184,17 @@
       {
         "id": "tondelier",
         "name": "Marine Tondelier",
-        "percentage": 2.0
+        "percentage": 2
       },
       {
         "id": "sonde-bruno-le-maire",
         "name": "Bruno Le Maire",
-        "percentage": 18.0
+        "percentage": 18
       },
       {
         "id": "sonde-laurent-wauquiez",
         "name": "Laurent Wauquiez",
-        "percentage": 6.0
+        "percentage": 6
       },
       {
         "id": "dupont-aignan",
@@ -37204,7 +37204,7 @@
       {
         "id": "lepen",
         "name": "Marine Le Pen",
-        "percentage": 32.0
+        "percentage": 32
       },
       {
         "id": "zemmour",
@@ -37214,7 +37214,7 @@
       {
         "id": "lassalle",
         "name": "Jean Lassalle",
-        "percentage": 3.0
+        "percentage": 3
       }
     ],
     "question": {
@@ -37267,32 +37267,32 @@
       {
         "id": "melenchon",
         "name": "Jean-Luc Mélenchon",
-        "percentage": 15.0
+        "percentage": 15
       },
       {
         "id": "roussel",
         "name": "Fabien Roussel",
-        "percentage": 6.0
+        "percentage": 6
       },
       {
         "id": "sonde-olivier-faure",
         "name": "Olivier Faure",
-        "percentage": 6.0
+        "percentage": 6
       },
       {
         "id": "tondelier",
         "name": "Marine Tondelier",
-        "percentage": 2.0
+        "percentage": 2
       },
       {
         "id": "sonde-gerald-darmanin",
         "name": "Gérald Darmanin",
-        "percentage": 16.0
+        "percentage": 16
       },
       {
         "id": "sonde-laurent-wauquiez",
         "name": "Laurent Wauquiez",
-        "percentage": 6.0
+        "percentage": 6
       },
       {
         "id": "dupont-aignan",
@@ -37302,12 +37302,12 @@
       {
         "id": "lepen",
         "name": "Marine Le Pen",
-        "percentage": 33.0
+        "percentage": 33
       },
       {
         "id": "zemmour",
         "name": "Éric Zemmour",
-        "percentage": 7.0
+        "percentage": 7
       },
       {
         "id": "lassalle",
@@ -37355,62 +37355,62 @@
       {
         "id": "arthaud",
         "name": "Nathalie Arthaud",
-        "percentage": 1.0
+        "percentage": 1
       },
       {
         "id": "sonde-philippe-poutou",
         "name": "Philippe Poutou",
-        "percentage": 1.0
+        "percentage": 1
       },
       {
         "id": "melenchon",
         "name": "Jean-Luc Mélenchon",
-        "percentage": 14.0
+        "percentage": 14
       },
       {
         "id": "roussel",
         "name": "Fabien Roussel",
-        "percentage": 6.0
+        "percentage": 6
       },
       {
         "id": "sonde-olivier-faure",
         "name": "Olivier Faure",
-        "percentage": 5.0
+        "percentage": 5
       },
       {
         "id": "tondelier",
         "name": "Marine Tondelier",
-        "percentage": 2.0
+        "percentage": 2
       },
       {
         "id": "attal",
         "name": "Gabriel Attal",
-        "percentage": 19.0
+        "percentage": 19
       },
       {
         "id": "sonde-laurent-wauquiez",
         "name": "Laurent Wauquiez",
-        "percentage": 6.0
+        "percentage": 6
       },
       {
         "id": "dupont-aignan",
         "name": "Nicolas Dupont-Aignan",
-        "percentage": 3.0
+        "percentage": 3
       },
       {
         "id": "lepen",
         "name": "Marine Le Pen",
-        "percentage": 33.0
+        "percentage": 33
       },
       {
         "id": "zemmour",
         "name": "Éric Zemmour",
-        "percentage": 6.0
+        "percentage": 6
       },
       {
         "id": "lassalle",
         "name": "Jean Lassalle",
-        "percentage": 4.0
+        "percentage": 4
       }
     ],
     "question": {
@@ -38871,7 +38871,7 @@
     "noIntention": null,
     "margin": {
       "min": 1.3,
-      "max": 3.0,
+      "max": 3,
       "confidence": null
     },
     "scenario": "Premier tour · Scénario élargi à 16 candidats",
@@ -38887,32 +38887,32 @@
       {
         "id": "melenchon",
         "name": "Jean-Luc Mélenchon",
-        "percentage": 20.0
+        "percentage": 20
       },
       {
         "id": "roussel",
         "name": "Fabien Roussel",
-        "percentage": 2.0
+        "percentage": 2
       },
       {
         "id": "tondelier",
         "name": "Marine Tondelier",
-        "percentage": 2.0
+        "percentage": 2
       },
       {
         "id": "glucksmann",
         "name": "Raphaël Glucksmann",
-        "percentage": 9.0
+        "percentage": 9
       },
       {
         "id": "villepin",
         "name": "Dominique de Villepin",
-        "percentage": 3.0
+        "percentage": 3
       },
       {
         "id": "philippe",
         "name": "Édouard Philippe",
-        "percentage": 8.0
+        "percentage": 8
       },
       {
         "id": "attal",
@@ -38922,22 +38922,22 @@
       {
         "id": "polony",
         "name": "Natacha Polony",
-        "percentage": 2.0
+        "percentage": 2
       },
       {
         "id": "riner",
         "name": "Teddy Riner",
-        "percentage": 2.0
+        "percentage": 2
       },
       {
         "id": "lisnard",
         "name": "David Lisnard",
-        "percentage": 10.0
+        "percentage": 10
       },
       {
         "id": "retailleau",
         "name": "Bruno Retailleau",
-        "percentage": 5.0
+        "percentage": 5
       },
       {
         "id": "asselineau",
@@ -38947,7 +38947,7 @@
       {
         "id": "dupont-aignan",
         "name": "Nicolas Dupont-Aignan",
-        "percentage": 2.0
+        "percentage": 2
       },
       {
         "id": "lepen",
@@ -38957,7 +38957,7 @@
       {
         "id": "zemmour",
         "name": "Éric Zemmour",
-        "percentage": 2.0
+        "percentage": 2
       }
     ],
     "uncertainty": "La notice fournit les marges indicatives correspondant à l’effectif utile, pour des scores de 5 % à 95 % (p. 3). Les scores reprennent la colonne « Publié » de la notice.",
@@ -38989,7 +38989,7 @@
     "noIntention": null,
     "margin": {
       "min": 1.3,
-      "max": 3.0,
+      "max": 3,
       "confidence": null
     },
     "scenario": "Premier tour · Scénario classique à 13 candidats",
@@ -39005,27 +39005,27 @@
       {
         "id": "melenchon",
         "name": "Jean-Luc Mélenchon",
-        "percentage": 21.0
+        "percentage": 21
       },
       {
         "id": "roussel",
         "name": "Fabien Roussel",
-        "percentage": 2.0
+        "percentage": 2
       },
       {
         "id": "tondelier",
         "name": "Marine Tondelier",
-        "percentage": 2.0
+        "percentage": 2
       },
       {
         "id": "glucksmann",
         "name": "Raphaël Glucksmann",
-        "percentage": 10.0
+        "percentage": 10
       },
       {
         "id": "villepin",
         "name": "Dominique de Villepin",
-        "percentage": 3.0
+        "percentage": 3
       },
       {
         "id": "philippe",
@@ -39040,7 +39040,7 @@
       {
         "id": "lisnard",
         "name": "David Lisnard",
-        "percentage": 11.0
+        "percentage": 11
       },
       {
         "id": "retailleau",
@@ -39055,7 +39055,7 @@
       {
         "id": "lepen",
         "name": "Marine Le Pen",
-        "percentage": 29.0
+        "percentage": 29
       },
       {
         "id": "zemmour",
@@ -39108,12 +39108,12 @@
       {
         "id": "melenchon",
         "name": "Jean-Luc Mélenchon",
-        "percentage": 21.0
+        "percentage": 21
       },
       {
         "id": "roussel",
         "name": "Fabien Roussel",
-        "percentage": 2.0
+        "percentage": 2
       },
       {
         "id": "tondelier",
@@ -39123,32 +39123,32 @@
       {
         "id": "glucksmann",
         "name": "Raphaël Glucksmann",
-        "percentage": 11.0
+        "percentage": 11
       },
       {
         "id": "philippe",
         "name": "Édouard Philippe",
-        "percentage": 12.0
+        "percentage": 12
       },
       {
         "id": "lisnard",
         "name": "David Lisnard",
-        "percentage": 14.0
+        "percentage": 14
       },
       {
         "id": "dupont-aignan",
         "name": "Nicolas Dupont-Aignan",
-        "percentage": 3.0
+        "percentage": 3
       },
       {
         "id": "lepen",
         "name": "Marine Le Pen",
-        "percentage": 31.0
+        "percentage": 31
       },
       {
         "id": "zemmour",
         "name": "Éric Zemmour",
-        "percentage": 3.0
+        "percentage": 3
       }
     ],
     "uncertainty": "La notice fournit les marges indicatives correspondant à l’effectif utile, pour des scores de 5 % à 95 % (p. 3). Les scores reprennent la colonne « Publié » de la notice.",
@@ -39196,7 +39196,7 @@
       {
         "id": "melenchon",
         "name": "Jean-Luc Mélenchon",
-        "percentage": 22.0
+        "percentage": 22
       },
       {
         "id": "roussel",
@@ -39211,7 +39211,7 @@
       {
         "id": "glucksmann",
         "name": "Raphaël Glucksmann",
-        "percentage": 13.0
+        "percentage": 13
       },
       {
         "id": "philippe",
@@ -39226,7 +39226,7 @@
       {
         "id": "lepen",
         "name": "Marine Le Pen",
-        "percentage": 35.0
+        "percentage": 35
       },
       {
         "id": "zemmour",
@@ -39274,12 +39274,12 @@
       {
         "id": "arthaud",
         "name": "Nathalie Arthaud",
-        "percentage": 1.0
+        "percentage": 1
       },
       {
         "id": "melenchon",
         "name": "Jean-Luc Mélenchon",
-        "percentage": 22.0
+        "percentage": 22
       },
       {
         "id": "roussel",
@@ -39294,27 +39294,27 @@
       {
         "id": "glucksmann",
         "name": "Raphaël Glucksmann",
-        "percentage": 15.0
+        "percentage": 15
       },
       {
         "id": "lisnard",
         "name": "David Lisnard",
-        "percentage": 18.0
+        "percentage": 18
       },
       {
         "id": "dupont-aignan",
         "name": "Nicolas Dupont-Aignan",
-        "percentage": 3.0
+        "percentage": 3
       },
       {
         "id": "lepen",
         "name": "Marine Le Pen",
-        "percentage": 33.0
+        "percentage": 33
       },
       {
         "id": "zemmour",
         "name": "Éric Zemmour",
-        "percentage": 3.0
+        "percentage": 3
       }
     ],
     "uncertainty": "La notice fournit les marges indicatives correspondant à l’effectif utile, pour des scores de 5 % à 95 % (p. 3). Les scores reprennent la colonne « Publié » de la notice.",
@@ -39660,7 +39660,7 @@
     "noIntention": null,
     "margin": {
       "min": 1.4,
-      "max": 3.0,
+      "max": 3,
       "confidence": 95
     },
     "scenario": "Premier tour · Gabriel Attal seul candidat de la droite et du centre",
@@ -39738,7 +39738,7 @@
     "noIntention": null,
     "margin": {
       "min": 1.4,
-      "max": 3.0,
+      "max": 3,
       "confidence": 95
     },
     "scenario": "Premier tour · Édouard Philippe seul candidat de la droite et du centre",
@@ -39816,7 +39816,7 @@
     "noIntention": null,
     "margin": {
       "min": 1.4,
-      "max": 3.0,
+      "max": 3,
       "confidence": 95
     },
     "scenario": "Premier tour · Bruno Retailleau seul candidat de la droite et du centre",
@@ -39971,8 +39971,8 @@
     "noticePage": 17,
     "noIntention": null,
     "margin": {
-      "min": 3.0,
-      "max": 3.0,
+      "min": 3,
+      "max": 3,
       "confidence": 95
     },
     "scenario": "Second tour · Jean-Luc Mélenchon face à Marine Le Pen",
@@ -40019,8 +40019,8 @@
     "noticePage": 18,
     "noIntention": null,
     "margin": {
-      "min": 3.0,
-      "max": 3.0,
+      "min": 3,
+      "max": 3,
       "confidence": 95
     },
     "scenario": "Second tour · Raphaël Glucksmann face à Marine Le Pen",
@@ -40067,8 +40067,8 @@
     "noticePage": 19,
     "noIntention": null,
     "margin": {
-      "min": 3.0,
-      "max": 3.0,
+      "min": 3,
+      "max": 3,
       "confidence": 95
     },
     "scenario": "Second tour · Gabriel Attal face à Marine Le Pen",
@@ -40115,8 +40115,8 @@
     "noticePage": 20,
     "noIntention": null,
     "margin": {
-      "min": 3.0,
-      "max": 3.0,
+      "min": 3,
+      "max": 3,
       "confidence": 95
     },
     "scenario": "Second tour · Édouard Philippe face à Marine Le Pen",
@@ -41090,7 +41090,7 @@
       {
         "id": "glucksmann",
         "name": "Raphaël Glucksmann",
-        "percentage": 11.0
+        "percentage": 11
       },
       {
         "id": "philippe",
@@ -41100,17 +41100,17 @@
       {
         "id": "attal",
         "name": "Gabriel Attal",
-        "percentage": 3.0
+        "percentage": 3
       },
       {
         "id": "retailleau",
         "name": "Bruno Retailleau",
-        "percentage": 3.0
+        "percentage": 3
       },
       {
         "id": "zemmour",
         "name": "Éric Zemmour",
-        "percentage": 3.0
+        "percentage": 3
       },
       {
         "id": "tondelier",
@@ -41125,12 +41125,12 @@
       {
         "id": "roussel",
         "name": "Fabien Roussel",
-        "percentage": 2.0
+        "percentage": 2
       },
       {
         "id": "dupont-aignan",
         "name": "Nicolas Dupont-Aignan",
-        "percentage": 2.0
+        "percentage": 2
       },
       {
         "id": "riner",
@@ -41140,7 +41140,7 @@
       {
         "id": "polony",
         "name": "Natacha Polony",
-        "percentage": 1.0
+        "percentage": 1
       },
       {
         "id": "arthaud",
@@ -41189,7 +41189,7 @@
       {
         "id": "lepen",
         "name": "Marine Le Pen",
-        "percentage": 30.0
+        "percentage": 30
       },
       {
         "id": "melenchon",
@@ -41204,7 +41204,7 @@
       {
         "id": "glucksmann",
         "name": "Raphaël Glucksmann",
-        "percentage": 12.0
+        "percentage": 12
       },
       {
         "id": "philippe",
@@ -41214,32 +41214,32 @@
       {
         "id": "zemmour",
         "name": "Éric Zemmour",
-        "percentage": 3.0
+        "percentage": 3
       },
       {
         "id": "tondelier",
         "name": "Marine Tondelier",
-        "percentage": 3.0
+        "percentage": 3
       },
       {
         "id": "villepin",
         "name": "Dominique de Villepin",
-        "percentage": 3.0
+        "percentage": 3
       },
       {
         "id": "roussel",
         "name": "Fabien Roussel",
-        "percentage": 2.0
+        "percentage": 2
       },
       {
         "id": "dupont-aignan",
         "name": "Nicolas Dupont-Aignan",
-        "percentage": 2.0
+        "percentage": 2
       },
       {
         "id": "riner",
         "name": "Teddy Riner",
-        "percentage": 2.0
+        "percentage": 2
       },
       {
         "id": "arthaud",
@@ -41298,17 +41298,17 @@
       {
         "id": "lisnard",
         "name": "David Lisnard",
-        "percentage": 17.0
+        "percentage": 17
       },
       {
         "id": "glucksmann",
         "name": "Raphaël Glucksmann",
-        "percentage": 13.0
+        "percentage": 13
       },
       {
         "id": "attal",
         "name": "Gabriel Attal",
-        "percentage": 6.0
+        "percentage": 6
       },
       {
         "id": "villepin",
@@ -41318,27 +41318,27 @@
       {
         "id": "tondelier",
         "name": "Marine Tondelier",
-        "percentage": 3.0
+        "percentage": 3
       },
       {
         "id": "zemmour",
         "name": "Éric Zemmour",
-        "percentage": 3.0
+        "percentage": 3
       },
       {
         "id": "roussel",
         "name": "Fabien Roussel",
-        "percentage": 2.0
+        "percentage": 2
       },
       {
         "id": "dupont-aignan",
         "name": "Nicolas Dupont-Aignan",
-        "percentage": 2.0
+        "percentage": 2
       },
       {
         "id": "riner",
         "name": "Teddy Riner",
-        "percentage": 2.0
+        "percentage": 2
       },
       {
         "id": "arthaud",
@@ -41397,17 +41397,17 @@
       {
         "id": "glucksmann",
         "name": "Raphaël Glucksmann",
-        "percentage": 13.0
+        "percentage": 13
       },
       {
         "id": "philippe",
         "name": "Édouard Philippe",
-        "percentage": 12.0
+        "percentage": 12
       },
       {
         "id": "retailleau",
         "name": "Bruno Retailleau",
-        "percentage": 7.0
+        "percentage": 7
       },
       {
         "id": "zemmour",
@@ -41422,7 +41422,7 @@
       {
         "id": "tondelier",
         "name": "Marine Tondelier",
-        "percentage": 3.0
+        "percentage": 3
       },
       {
         "id": "riner",
@@ -41432,12 +41432,12 @@
       {
         "id": "dupont-aignan",
         "name": "Nicolas Dupont-Aignan",
-        "percentage": 2.0
+        "percentage": 2
       },
       {
         "id": "roussel",
         "name": "Fabien Roussel",
-        "percentage": 2.0
+        "percentage": 2
       },
       {
         "id": "arthaud",
@@ -41486,7 +41486,7 @@
       {
         "id": "lepen",
         "name": "Marine Le Pen",
-        "percentage": 34.0
+        "percentage": 34
       },
       {
         "id": "melenchon",
@@ -41496,12 +41496,12 @@
       {
         "id": "glucksmann",
         "name": "Raphaël Glucksmann",
-        "percentage": 14.0
+        "percentage": 14
       },
       {
         "id": "retailleau",
         "name": "Bruno Retailleau",
-        "percentage": 9.0
+        "percentage": 9
       },
       {
         "id": "attal",
@@ -41511,7 +41511,7 @@
       {
         "id": "villepin",
         "name": "Dominique de Villepin",
-        "percentage": 4.0
+        "percentage": 4
       },
       {
         "id": "zemmour",
@@ -41521,22 +41521,22 @@
       {
         "id": "tondelier",
         "name": "Marine Tondelier",
-        "percentage": 3.0
+        "percentage": 3
       },
       {
         "id": "riner",
         "name": "Teddy Riner",
-        "percentage": 3.0
+        "percentage": 3
       },
       {
         "id": "dupont-aignan",
         "name": "Nicolas Dupont-Aignan",
-        "percentage": 2.0
+        "percentage": 2
       },
       {
         "id": "roussel",
         "name": "Fabien Roussel",
-        "percentage": 2.0
+        "percentage": 2
       },
       {
         "id": "arthaud",
@@ -43849,5 +43849,777 @@
       "checked": "2026-12-16",
       "base": "Inscrits ayant donné une note de 9 ou 10 sur 10 à la probabilité d’aller voter et exprimant une intention."
     }
+  },
+  {
+    "id": "yougov-2026-12-17-10436-premier-1",
+    "institute": "YouGov",
+    "commissioner": "Le HuffPost",
+    "published": "2026-12-17",
+    "fieldworkStart": "2026-12-09",
+    "fieldworkEnd": "2026-12-15",
+    "sampleSize": 1135,
+    "usefulSample": 784,
+    "registeredSample": 1045,
+    "round": "premier",
+    "questionKey": "intention-vote-presidentielle-2027",
+    "question": {
+      "status": "a-relire"
+    },
+    "population": "France, 18 ans et plus ; inscrits ayant déclaré vouloir voter et choisi un candidat selon la définition YouGov.",
+    "method": "Panel en ligne. Pondération sociodémographique et politique, avec prise en compte de l’intention d’aller voter.",
+    "noticePage": 21,
+    "noIntention": null,
+    "margin": {
+      "min": 1.4,
+      "max": 3.1,
+      "confidence": 95
+    },
+    "scenario": "Premier tour · Hypothèse 1",
+    "noticeSource": "notice-commission-10436",
+    "rounding": "unite",
+    "results": [
+      {
+        "id": "retailleau",
+        "name": "Bruno Retailleau",
+        "percentage": 4
+      },
+      {
+        "id": "philippe",
+        "name": "Édouard Philippe",
+        "percentage": 5
+      },
+      {
+        "id": "zemmour",
+        "name": "Éric Zemmour",
+        "percentage": 3
+      },
+      {
+        "id": "roussel",
+        "name": "Fabien Roussel",
+        "percentage": 3
+      },
+      {
+        "id": "attal",
+        "name": "Gabriel Attal",
+        "percentage": 4
+      },
+      {
+        "id": "melenchon",
+        "name": "Jean-Luc Mélenchon",
+        "percentage": 15
+      },
+      {
+        "id": "lepen",
+        "name": "Marine Le Pen",
+        "percentage": 31
+      },
+      {
+        "id": "tondelier",
+        "name": "Marine Tondelier",
+        "percentage": 2
+      },
+      {
+        "id": "arthaud",
+        "name": "Nathalie Arthaud",
+        "percentage": 2
+      },
+      {
+        "id": "dupont-aignan",
+        "name": "Nicolas Dupont-Aignan",
+        "percentage": 3
+      },
+      {
+        "id": "glucksmann",
+        "name": "Raphaël Glucksmann",
+        "percentage": 12
+      },
+      {
+        "id": "lisnard",
+        "name": "David Lisnard",
+        "percentage": 15
+      },
+      {
+        "id": "villepin",
+        "name": "Dominique de Villepin",
+        "percentage": 2
+      }
+    ],
+    "uncertainty": "La notice donne la marge des résultats d’ensemble à 95 %. L’effectif utile est la base brute de chaque scénario. Les scores pondérés sont publiés à l’unité et leur somme peut différer de 100 %."
+  },
+  {
+    "id": "yougov-2026-12-17-10436-premier-2",
+    "institute": "YouGov",
+    "commissioner": "Le HuffPost",
+    "published": "2026-12-17",
+    "fieldworkStart": "2026-12-09",
+    "fieldworkEnd": "2026-12-15",
+    "sampleSize": 1135,
+    "usefulSample": 778,
+    "registeredSample": 1045,
+    "round": "premier",
+    "questionKey": "intention-vote-presidentielle-2027",
+    "question": {
+      "status": "a-relire"
+    },
+    "population": "France, 18 ans et plus ; inscrits ayant déclaré vouloir voter et choisi un candidat selon la définition YouGov.",
+    "method": "Panel en ligne. Pondération sociodémographique et politique, avec prise en compte de l’intention d’aller voter.",
+    "noticePage": 22,
+    "noIntention": null,
+    "margin": {
+      "min": 1.4,
+      "max": 3.1,
+      "confidence": 95
+    },
+    "scenario": "Premier tour · Hypothèse 2",
+    "noticeSource": "notice-commission-10436",
+    "rounding": "unite",
+    "results": [
+      {
+        "id": "zemmour",
+        "name": "Éric Zemmour",
+        "percentage": 4
+      },
+      {
+        "id": "roussel",
+        "name": "Fabien Roussel",
+        "percentage": 3
+      },
+      {
+        "id": "attal",
+        "name": "Gabriel Attal",
+        "percentage": 5
+      },
+      {
+        "id": "melenchon",
+        "name": "Jean-Luc Mélenchon",
+        "percentage": 15
+      },
+      {
+        "id": "lepen",
+        "name": "Marine Le Pen",
+        "percentage": 34
+      },
+      {
+        "id": "tondelier",
+        "name": "Marine Tondelier",
+        "percentage": 3
+      },
+      {
+        "id": "arthaud",
+        "name": "Nathalie Arthaud",
+        "percentage": 1
+      },
+      {
+        "id": "dupont-aignan",
+        "name": "Nicolas Dupont-Aignan",
+        "percentage": 2
+      },
+      {
+        "id": "glucksmann",
+        "name": "Raphaël Glucksmann",
+        "percentage": 12
+      },
+      {
+        "id": "lisnard",
+        "name": "David Lisnard",
+        "percentage": 18
+      },
+      {
+        "id": "villepin",
+        "name": "Dominique de Villepin",
+        "percentage": 3
+      }
+    ],
+    "uncertainty": "La notice donne la marge des résultats d’ensemble à 95 %. L’effectif utile est la base brute de chaque scénario. Les scores pondérés sont publiés à l’unité et leur somme peut différer de 100 %."
+  },
+  {
+    "id": "yougov-2026-12-17-10436-premier-3",
+    "institute": "YouGov",
+    "commissioner": "Le HuffPost",
+    "published": "2026-12-17",
+    "fieldworkStart": "2026-12-09",
+    "fieldworkEnd": "2026-12-15",
+    "sampleSize": 1135,
+    "usefulSample": 781,
+    "registeredSample": 1045,
+    "round": "premier",
+    "questionKey": "intention-vote-presidentielle-2027",
+    "question": {
+      "status": "a-relire"
+    },
+    "population": "France, 18 ans et plus ; inscrits ayant déclaré vouloir voter et choisi un candidat selon la définition YouGov.",
+    "method": "Panel en ligne. Pondération sociodémographique et politique, avec prise en compte de l’intention d’aller voter.",
+    "noticePage": 23,
+    "noIntention": null,
+    "margin": {
+      "min": 1.4,
+      "max": 3.1,
+      "confidence": 95
+    },
+    "scenario": "Premier tour · Hypothèse 3",
+    "noticeSource": "notice-commission-10436",
+    "rounding": "unite",
+    "results": [
+      {
+        "id": "zemmour",
+        "name": "Éric Zemmour",
+        "percentage": 4
+      },
+      {
+        "id": "roussel",
+        "name": "Fabien Roussel",
+        "percentage": 3
+      },
+      {
+        "id": "philippe",
+        "name": "Édouard Philippe",
+        "percentage": 7
+      },
+      {
+        "id": "melenchon",
+        "name": "Jean-Luc Mélenchon",
+        "percentage": 14
+      },
+      {
+        "id": "lepen",
+        "name": "Marine Le Pen",
+        "percentage": 33
+      },
+      {
+        "id": "tondelier",
+        "name": "Marine Tondelier",
+        "percentage": 2
+      },
+      {
+        "id": "arthaud",
+        "name": "Nathalie Arthaud",
+        "percentage": 2
+      },
+      {
+        "id": "dupont-aignan",
+        "name": "Nicolas Dupont-Aignan",
+        "percentage": 2
+      },
+      {
+        "id": "glucksmann",
+        "name": "Raphaël Glucksmann",
+        "percentage": 12
+      },
+      {
+        "id": "lisnard",
+        "name": "David Lisnard",
+        "percentage": 17
+      },
+      {
+        "id": "villepin",
+        "name": "Dominique de Villepin",
+        "percentage": 4
+      }
+    ],
+    "uncertainty": "La notice donne la marge des résultats d’ensemble à 95 %. L’effectif utile est la base brute de chaque scénario. Les scores pondérés sont publiés à l’unité et leur somme peut différer de 100 %."
+  },
+  {
+    "id": "yougov-2026-12-17-10436-premier-4",
+    "institute": "YouGov",
+    "commissioner": "Le HuffPost",
+    "published": "2026-12-17",
+    "fieldworkStart": "2026-12-09",
+    "fieldworkEnd": "2026-12-15",
+    "sampleSize": 1135,
+    "usefulSample": 765,
+    "registeredSample": 1045,
+    "round": "premier",
+    "questionKey": "intention-vote-presidentielle-2027",
+    "question": {
+      "status": "a-relire"
+    },
+    "population": "France, 18 ans et plus ; inscrits ayant déclaré vouloir voter et choisi un candidat selon la définition YouGov.",
+    "method": "Panel en ligne. Pondération sociodémographique et politique, avec prise en compte de l’intention d’aller voter.",
+    "noticePage": 24,
+    "noIntention": null,
+    "margin": {
+      "min": 1.4,
+      "max": 3.1,
+      "confidence": 95
+    },
+    "scenario": "Premier tour · Hypothèse 4",
+    "noticeSource": "notice-commission-10436",
+    "rounding": "unite",
+    "results": [
+      {
+        "id": "zemmour",
+        "name": "Éric Zemmour",
+        "percentage": 4
+      },
+      {
+        "id": "roussel",
+        "name": "Fabien Roussel",
+        "percentage": 3
+      },
+      {
+        "id": "melenchon",
+        "name": "Jean-Luc Mélenchon",
+        "percentage": 16
+      },
+      {
+        "id": "lepen",
+        "name": "Marine Le Pen",
+        "percentage": 35
+      },
+      {
+        "id": "arthaud",
+        "name": "Nathalie Arthaud",
+        "percentage": 1
+      },
+      {
+        "id": "dupont-aignan",
+        "name": "Nicolas Dupont-Aignan",
+        "percentage": 3
+      },
+      {
+        "id": "glucksmann",
+        "name": "Raphaël Glucksmann",
+        "percentage": 14
+      },
+      {
+        "id": "lisnard",
+        "name": "David Lisnard",
+        "percentage": 20
+      },
+      {
+        "id": "villepin",
+        "name": "Dominique de Villepin",
+        "percentage": 5
+      }
+    ],
+    "uncertainty": "La notice donne la marge des résultats d’ensemble à 95 %. L’effectif utile est la base brute de chaque scénario. Les scores pondérés sont publiés à l’unité et leur somme peut différer de 100 %."
+  },
+  {
+    "id": "yougov-2026-12-17-10436-premier-5",
+    "institute": "YouGov",
+    "commissioner": "Le HuffPost",
+    "published": "2026-12-17",
+    "fieldworkStart": "2026-12-09",
+    "fieldworkEnd": "2026-12-15",
+    "sampleSize": 1135,
+    "usefulSample": 746,
+    "registeredSample": 1045,
+    "round": "premier",
+    "questionKey": "intention-vote-presidentielle-2027",
+    "question": {
+      "status": "a-relire"
+    },
+    "population": "France, 18 ans et plus ; inscrits ayant déclaré vouloir voter et choisi un candidat selon la définition YouGov.",
+    "method": "Panel en ligne. Pondération sociodémographique et politique, avec prise en compte de l’intention d’aller voter.",
+    "noticePage": 25,
+    "noIntention": null,
+    "margin": {
+      "min": 1.4,
+      "max": 3.1,
+      "confidence": 95
+    },
+    "scenario": "Premier tour · Hypothèse 5",
+    "noticeSource": "notice-commission-10436",
+    "rounding": "unite",
+    "results": [
+      {
+        "id": "zemmour",
+        "name": "Éric Zemmour",
+        "percentage": 5
+      },
+      {
+        "id": "roussel",
+        "name": "Fabien Roussel",
+        "percentage": 3
+      },
+      {
+        "id": "philippe",
+        "name": "Édouard Philippe",
+        "percentage": 12
+      },
+      {
+        "id": "melenchon",
+        "name": "Jean-Luc Mélenchon",
+        "percentage": 16
+      },
+      {
+        "id": "lepen",
+        "name": "Marine Le Pen",
+        "percentage": 39
+      },
+      {
+        "id": "arthaud",
+        "name": "Nathalie Arthaud",
+        "percentage": 2
+      },
+      {
+        "id": "dupont-aignan",
+        "name": "Nicolas Dupont-Aignan",
+        "percentage": 4
+      },
+      {
+        "id": "glucksmann",
+        "name": "Raphaël Glucksmann",
+        "percentage": 15
+      },
+      {
+        "id": "villepin",
+        "name": "Dominique de Villepin",
+        "percentage": 5
+      }
+    ],
+    "uncertainty": "La notice donne la marge des résultats d’ensemble à 95 %. L’effectif utile est la base brute de chaque scénario. Les scores pondérés sont publiés à l’unité et leur somme peut différer de 100 %."
+  },
+  {
+    "id": "yougov-2026-12-17-10436-premier-6",
+    "institute": "YouGov",
+    "commissioner": "Le HuffPost",
+    "published": "2026-12-17",
+    "fieldworkStart": "2026-12-09",
+    "fieldworkEnd": "2026-12-15",
+    "sampleSize": 1135,
+    "usefulSample": 786,
+    "registeredSample": 1045,
+    "round": "premier",
+    "questionKey": "intention-vote-presidentielle-2027",
+    "question": {
+      "status": "a-relire"
+    },
+    "population": "France, 18 ans et plus ; inscrits ayant déclaré vouloir voter et choisi un candidat selon la définition YouGov.",
+    "method": "Panel en ligne. Pondération sociodémographique et politique, avec prise en compte de l’intention d’aller voter.",
+    "noticePage": 26,
+    "noIntention": null,
+    "margin": {
+      "min": 1.4,
+      "max": 3.1,
+      "confidence": 95
+    },
+    "scenario": "Premier tour · Hypothèse 6",
+    "noticeSource": "notice-commission-10436",
+    "rounding": "unite",
+    "results": [
+      {
+        "id": "retailleau",
+        "name": "Bruno Retailleau",
+        "percentage": 4
+      },
+      {
+        "id": "philippe",
+        "name": "Édouard Philippe",
+        "percentage": 6
+      },
+      {
+        "id": "zemmour",
+        "name": "Éric Zemmour",
+        "percentage": 4
+      },
+      {
+        "id": "roussel",
+        "name": "Fabien Roussel",
+        "percentage": 2
+      },
+      {
+        "id": "attal",
+        "name": "Gabriel Attal",
+        "percentage": 3
+      },
+      {
+        "id": "melenchon",
+        "name": "Jean-Luc Mélenchon",
+        "percentage": 13
+      },
+      {
+        "id": "lepen",
+        "name": "Marine Le Pen",
+        "percentage": 32
+      },
+      {
+        "id": "tondelier",
+        "name": "Marine Tondelier",
+        "percentage": 2
+      },
+      {
+        "id": "arthaud",
+        "name": "Nathalie Arthaud",
+        "percentage": 1
+      },
+      {
+        "id": "dupont-aignan",
+        "name": "Nicolas Dupont-Aignan",
+        "percentage": 2
+      },
+      {
+        "id": "glucksmann",
+        "name": "Raphaël Glucksmann",
+        "percentage": 12
+      },
+      {
+        "id": "lisnard",
+        "name": "David Lisnard",
+        "percentage": 14
+      },
+      {
+        "id": "villepin",
+        "name": "Dominique de Villepin",
+        "percentage": 2
+      },
+      {
+        "id": "riner",
+        "name": "Teddy Riner",
+        "percentage": 1
+      },
+      {
+        "id": "polony",
+        "name": "Natacha Polony",
+        "percentage": 1
+      }
+    ],
+    "uncertainty": "La notice donne la marge des résultats d’ensemble à 95 %. L’effectif utile est la base brute de chaque scénario. Les scores pondérés sont publiés à l’unité et leur somme peut différer de 100 %."
+  },
+  {
+    "id": "yougov-2026-12-17-10436-second-1",
+    "institute": "YouGov",
+    "commissioner": "Le HuffPost",
+    "published": "2026-12-17",
+    "fieldworkStart": "2026-12-09",
+    "fieldworkEnd": "2026-12-15",
+    "sampleSize": 1135,
+    "usefulSample": 669,
+    "registeredSample": 1045,
+    "round": "second",
+    "questionKey": "intention-vote-presidentielle-2027",
+    "question": {
+      "status": "a-relire"
+    },
+    "population": "France, 18 ans et plus ; inscrits ayant déclaré vouloir voter et choisi un candidat selon la définition YouGov.",
+    "method": "Panel en ligne. Pondération sociodémographique et politique, avec prise en compte de l’intention d’aller voter.",
+    "noticePage": 28,
+    "noIntention": null,
+    "margin": {
+      "min": 1.4,
+      "max": 3.1,
+      "confidence": 95
+    },
+    "scenario": "Second tour · Édouard Philippe / Marine Le Pen",
+    "noticeSource": "notice-commission-10436",
+    "rounding": "unite",
+    "results": [
+      {
+        "id": "philippe",
+        "name": "Édouard Philippe",
+        "percentage": 42
+      },
+      {
+        "id": "lepen",
+        "name": "Marine Le Pen",
+        "percentage": 58
+      }
+    ],
+    "uncertainty": "La notice donne la marge des résultats d’ensemble à 95 %. L’effectif utile est la base brute de chaque scénario. Les scores pondérés sont publiés à l’unité et leur somme peut différer de 100 %."
+  },
+  {
+    "id": "yougov-2026-12-17-10436-second-2",
+    "institute": "YouGov",
+    "commissioner": "Le HuffPost",
+    "published": "2026-12-17",
+    "fieldworkStart": "2026-12-09",
+    "fieldworkEnd": "2026-12-15",
+    "sampleSize": 1135,
+    "usefulSample": 733,
+    "registeredSample": 1045,
+    "round": "second",
+    "questionKey": "intention-vote-presidentielle-2027",
+    "question": {
+      "status": "a-relire"
+    },
+    "population": "France, 18 ans et plus ; inscrits ayant déclaré vouloir voter et choisi un candidat selon la définition YouGov.",
+    "method": "Panel en ligne. Pondération sociodémographique et politique, avec prise en compte de l’intention d’aller voter.",
+    "noticePage": 28,
+    "noIntention": null,
+    "margin": {
+      "min": 1.4,
+      "max": 3.1,
+      "confidence": 95
+    },
+    "scenario": "Second tour · Marine Le Pen / Raphaël Glucksmann",
+    "noticeSource": "notice-commission-10436",
+    "rounding": "unite",
+    "results": [
+      {
+        "id": "lepen",
+        "name": "Marine Le Pen",
+        "percentage": 56
+      },
+      {
+        "id": "glucksmann",
+        "name": "Raphaël Glucksmann",
+        "percentage": 44
+      }
+    ],
+    "uncertainty": "La notice donne la marge des résultats d’ensemble à 95 %. L’effectif utile est la base brute de chaque scénario. Les scores pondérés sont publiés à l’unité et leur somme peut différer de 100 %."
+  },
+  {
+    "id": "yougov-2026-12-17-10436-second-3",
+    "institute": "YouGov",
+    "commissioner": "Le HuffPost",
+    "published": "2026-12-17",
+    "fieldworkStart": "2026-12-09",
+    "fieldworkEnd": "2026-12-15",
+    "sampleSize": 1135,
+    "usefulSample": 669,
+    "registeredSample": 1045,
+    "round": "second",
+    "questionKey": "intention-vote-presidentielle-2027",
+    "question": {
+      "status": "a-relire"
+    },
+    "population": "France, 18 ans et plus ; inscrits ayant déclaré vouloir voter et choisi un candidat selon la définition YouGov.",
+    "method": "Panel en ligne. Pondération sociodémographique et politique, avec prise en compte de l’intention d’aller voter.",
+    "noticePage": 29,
+    "noIntention": null,
+    "margin": {
+      "min": 1.4,
+      "max": 3.1,
+      "confidence": 95
+    },
+    "scenario": "Second tour · Jean-Luc Mélenchon / Marine Le Pen",
+    "noticeSource": "notice-commission-10436",
+    "rounding": "unite",
+    "results": [
+      {
+        "id": "melenchon",
+        "name": "Jean-Luc Mélenchon",
+        "percentage": 33
+      },
+      {
+        "id": "lepen",
+        "name": "Marine Le Pen",
+        "percentage": 67
+      }
+    ],
+    "uncertainty": "La notice donne la marge des résultats d’ensemble à 95 %. L’effectif utile est la base brute de chaque scénario. Les scores pondérés sont publiés à l’unité et leur somme peut différer de 100 %."
+  },
+  {
+    "id": "yougov-2026-12-17-10436-second-4",
+    "institute": "YouGov",
+    "commissioner": "Le HuffPost",
+    "published": "2026-12-17",
+    "fieldworkStart": "2026-12-09",
+    "fieldworkEnd": "2026-12-15",
+    "sampleSize": 1135,
+    "usefulSample": 658,
+    "registeredSample": 1045,
+    "round": "second",
+    "questionKey": "intention-vote-presidentielle-2027",
+    "question": {
+      "status": "a-relire"
+    },
+    "population": "France, 18 ans et plus ; inscrits ayant déclaré vouloir voter et choisi un candidat selon la définition YouGov.",
+    "method": "Panel en ligne. Pondération sociodémographique et politique, avec prise en compte de l’intention d’aller voter.",
+    "noticePage": 29,
+    "noIntention": null,
+    "margin": {
+      "min": 1.4,
+      "max": 3.1,
+      "confidence": 95
+    },
+    "scenario": "Second tour · Gabriel Attal / Marine Le Pen",
+    "noticeSource": "notice-commission-10436",
+    "rounding": "unite",
+    "results": [
+      {
+        "id": "attal",
+        "name": "Gabriel Attal",
+        "percentage": 40
+      },
+      {
+        "id": "lepen",
+        "name": "Marine Le Pen",
+        "percentage": 60
+      }
+    ],
+    "uncertainty": "La notice donne la marge des résultats d’ensemble à 95 %. L’effectif utile est la base brute de chaque scénario. Les scores pondérés sont publiés à l’unité et leur somme peut différer de 100 %."
+  },
+  {
+    "id": "yougov-2026-12-17-10436-second-5",
+    "institute": "YouGov",
+    "commissioner": "Le HuffPost",
+    "published": "2026-12-17",
+    "fieldworkStart": "2026-12-09",
+    "fieldworkEnd": "2026-12-15",
+    "sampleSize": 1135,
+    "usefulSample": 520,
+    "registeredSample": 1045,
+    "round": "second",
+    "questionKey": "intention-vote-presidentielle-2027",
+    "question": {
+      "status": "a-relire"
+    },
+    "population": "France, 18 ans et plus ; inscrits ayant déclaré vouloir voter et choisi un candidat selon la définition YouGov.",
+    "method": "Panel en ligne. Pondération sociodémographique et politique, avec prise en compte de l’intention d’aller voter.",
+    "noticePage": 30,
+    "noIntention": null,
+    "margin": {
+      "min": 1.4,
+      "max": 3.1,
+      "confidence": 95
+    },
+    "scenario": "Second tour · Édouard Philippe / Jean-Luc Mélenchon",
+    "noticeSource": "notice-commission-10436",
+    "rounding": "unite",
+    "results": [
+      {
+        "id": "philippe",
+        "name": "Édouard Philippe",
+        "percentage": 62
+      },
+      {
+        "id": "melenchon",
+        "name": "Jean-Luc Mélenchon",
+        "percentage": 38
+      }
+    ],
+    "uncertainty": "La notice donne la marge des résultats d’ensemble à 95 %. L’effectif utile est la base brute de chaque scénario. Les scores pondérés sont publiés à l’unité et leur somme peut différer de 100 %."
+  },
+  {
+    "id": "yougov-2026-12-17-10436-second-6",
+    "institute": "YouGov",
+    "commissioner": "Le HuffPost",
+    "published": "2026-12-17",
+    "fieldworkStart": "2026-12-09",
+    "fieldworkEnd": "2026-12-15",
+    "sampleSize": 1135,
+    "usefulSample": 633,
+    "registeredSample": 1045,
+    "round": "second",
+    "questionKey": "intention-vote-presidentielle-2027",
+    "question": {
+      "status": "a-relire"
+    },
+    "population": "France, 18 ans et plus ; inscrits ayant déclaré vouloir voter et choisi un candidat selon la définition YouGov.",
+    "method": "Panel en ligne. Pondération sociodémographique et politique, avec prise en compte de l’intention d’aller voter.",
+    "noticePage": 30,
+    "noIntention": null,
+    "margin": {
+      "min": 1.4,
+      "max": 3.1,
+      "confidence": 95
+    },
+    "scenario": "Second tour · Marine Le Pen / David Lisnard",
+    "noticeSource": "notice-commission-10436",
+    "rounding": "unite",
+    "results": [
+      {
+        "id": "lepen",
+        "name": "Marine Le Pen",
+        "percentage": 53
+      },
+      {
+        "id": "lisnard",
+        "name": "David Lisnard",
+        "percentage": 47
+      }
+    ],
+    "uncertainty": "La notice donne la marge des résultats d’ensemble à 95 %. L’effectif utile est la base brute de chaque scénario. Les scores pondérés sont publiés à l’unité et leur somme peut différer de 100 %."
   }
 ]
