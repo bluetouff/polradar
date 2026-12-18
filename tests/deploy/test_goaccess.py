@@ -677,6 +677,9 @@ class GoAccessUpdateTests(unittest.TestCase):
                 self.assertEqual(calls.count(['/bin/systemctl', 'reload', 'apache2']), 2 if fail_reload else 1)
         self.assertIn(installer.PRIVATE_LOCATION, previous)
         self.assertEqual(installer.native_config(previous), installer.APACHE)
+        old_case = installer.APACHE.replace(installer.NATIVE_ALIAS, installer.LEGACY_NATIVE_ALIAS)
+        self.assertEqual(installer.native_config(old_case), installer.APACHE)
+        self.assertIn('^/stats/GoAccess[.]html$', installer.NATIVE_ALIAS)
         google = 'AliasMatch "^/stats/google[.]html$" /example/google.html'
         with_google = previous.replace(installer.REPORT_ALIAS, google + '\n' + installer.REPORT_ALIAS)
         self.assertIn(google, installer.native_config(with_google))

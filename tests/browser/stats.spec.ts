@@ -469,51 +469,45 @@ async function statsFixture(
   await page.goto('/stats-qa/');
 }
 
-test('le lien envoie vers le rapport HTML natif lorsqu’il est prêt', async ({
-  page,
+test('Rapport GoAccess est un lien direct vers /stats/GoAccess.html', async ({
+  browser,
+  baseURL,
 }) => {
-  let disponible = false;
-  await page.route('**/stats-qa/**', async (route) => {
-    const file =
-      new URL(route.request().url()).pathname.split('/').at(-1) || 'index.html';
-    if (file === 'report.json') return route.fulfill({ json: fixture });
-    if (file === 'goaccess.html')
-      return route.fulfill({
-        status: disponible ? 200 : 404,
-        contentType: 'text/html',
-      });
-    if (!['index.html', 'viewer.css', 'viewer.mjs'].includes(file))
-      return route.abort();
-    return route.fulfill({
-      contentType: file.endsWith('.mjs')
-        ? 'text/javascript'
-        : file.endsWith('.css')
-          ? 'text/css'
-          : 'text/html',
-      headers: { 'Content-Security-Policy': policy },
-      body: await readFile(
-        new URL('../../deploy/goaccess/' + file, import.meta.url),
-        'utf8',
-      ),
-    });
+  const contexte = await browser.newContext({
+    baseURL,
+    javaScriptEnabled: false,
+    viewport: { width: 320, height: 900 },
   });
-  await page.setViewportSize({ width: 320, height: 900 });
-  const denied = page.waitForResponse(
-    (response) =>
-      response.request().method() === 'HEAD' &&
-      response.url().endsWith('/goaccess.html') &&
-      response.status() === 404,
-  );
-  await page.goto('/stats-qa/');
-  await denied;
-  const lien = page.getByRole('link', { name: 'Rapport GoAccess' });
-  await expect(lien).toHaveCount(0);
-  disponible = true;
-  await page.reload();
-  await expect(lien).toHaveAttribute('href', 'goaccess.html');
-  await page.getByLabel('Trafic affiché').focus();
-  await page.keyboard.press('Tab');
-  await expect(lien).toBeFocused();
-  await page.keyboard.press('Enter');
-  await expect(page).toHaveURL(/\/stats-qa\/goaccess\.html$/);
+  try {
+    const page = await contexte.newPage();
+    await contexte.route('**/stats/**', async (route) => {
+      const file =
+        new URL(route.request().url()).pathname.split('/').at(-1) ||
+        'index.html';
+      if (file === 'GoAccess.html')
+        return route.fulfill({
+          contentType: 'text/html',
+          body: '<!doctype html><title>Rapport natif</title>',
+        });
+      if (!['index.html', 'viewer.css'].includes(file)) return route.abort();
+      return route.fulfill({
+        contentType: file === 'viewer.css' ? 'text/css' : 'text/html',
+        headers: { 'Content-Security-Policy': policy },
+        body: await readFile(
+          new URL('../../deploy/goaccess/' + file, import.meta.url),
+          'utf8',
+        ),
+      });
+    });
+    await page.goto('/stats/');
+    const lien = page.getByRole('link', { name: 'Rapport GoAccess' });
+    await expect(lien).toHaveAttribute('href', '/stats/GoAccess.html');
+    await page.getByLabel('Trafic affiché').focus();
+    await page.keyboard.press('Tab');
+    await expect(lien).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(page).toHaveURL(/\/stats\/GoAccess\.html$/);
+  } finally {
+    await contexte.close();
+  }
 });

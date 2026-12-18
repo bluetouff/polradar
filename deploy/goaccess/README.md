@@ -76,7 +76,7 @@ La première génération reprend les jours encore disponibles dans les journaux
 
 Les IP, agents utilisateurs bruts, référents complets et paramètres d’URL sont exclus du JSON servi. Le filtre hors robots reconnus utilise un second passage du moteur GoAccess. Il ne mesure pas des personnes : les robots inconnus restent présents, et un même client peut produire plusieurs profils quotidiens.
 
-L’export HTML natif se trouve sur `/stats/goaccess.html`. Il couvre la période des journaux disponibles et inclut le trafic automatisé. Le collecteur l’actualise au plus une fois par heure, après le relevé JSON. Si l’export échoue, le dernier rapport natif reste disponible. L’installateur signale la disponibilité du rapport dans `nativeReady`.
+L’export HTML natif se trouve sur `/stats/GoAccess.html`. Il couvre la période des journaux disponibles et inclut le trafic automatisé. Le collecteur l’actualise au plus une fois par heure, après le relevé JSON. Si l’export échoue, le dernier rapport natif reste disponible. L’installateur signale la disponibilité du rapport dans `nativeReady`.
 
 Les quatre ressources HTML, JavaScript, CSS et WOFF sont derrière la même authentification, sans cache et hors indexation. La mise en page et les interactions sont celles de GoAccess. Ses gabarits Hogan précompilés et ses assets locaux permettent leur exécution avec la CSP existante. Les panneaux susceptibles d’exposer des identifiants sont désactivés et les libellés de requêtes et de référents suivent les mêmes règles que dans le JSON privé.
 
@@ -84,4 +84,4 @@ Pour mettre à jour les gabarits après une évolution du moteur, produire un ex
 
 ## Vérifications après activation
 
-Vérifier `apache2ctl configtest`, les deux unités, un 401 sans identifiants sur `/stats/`, `/stats/goaccess.html` et `/stats/report.json`, puis ouvrir le rapport authentifié. Confirmer les graphiques et l’absence de violation CSP dans le navigateur. Vérifier les vrais agrégats produits par le moteur, l’horodatage et la première date. Un succès CI ou un écran de connexion ne vaut pas vérification du rendu privé.
+Vérifier `apache2ctl configtest`, les deux unités, un 401 sans identifiants sur `/stats/`, `/stats/GoAccess.html` et `/stats/report.json`, puis ouvrir le rapport authentifié. Confirmer les graphiques et l’absence de violation CSP dans le navigateur. Vérifier les vrais agrégats produits par le moteur, l’horodatage et la première date. Un succès CI ou un écran de connexion ne vaut pas vérification du rendu privé.

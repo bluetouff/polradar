@@ -641,14 +641,10 @@ archiveMonth.addEventListener('change', renderArchiveMonth);
 setInterval(() => {
   if (!report.hidden && parisToday() !== displayedDay) render();
 }, 60000);
-// A private report can be absent until its collector has published a snapshot.
-for (const [id, path] of [
-  ['google-report', 'google.html'],
-  ['goaccess-report', 'goaccess.html'],
-]) {
-  const link = document.getElementById(id);
-  if (!link) continue;
-  fetch(path, {
+// A GoAccess-only installation has no Search Console report.
+const googleReport = document.getElementById('google-report');
+if (googleReport) {
+  fetch('google.html', {
     method: 'HEAD',
     cache: 'no-store',
     credentials: 'same-origin',
@@ -659,7 +655,7 @@ for (const [id, path] of [
         response.ok &&
         response.headers.get('Content-Type')?.startsWith('text/html')
       )
-        link.hidden = false;
+        googleReport.hidden = false;
     })
     .catch(() => {});
 }

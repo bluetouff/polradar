@@ -165,7 +165,7 @@ button:disabled {
   font-size: 13px;
   font-weight: 600;
 }
-#goaccess-report:not([hidden]),
+#goaccess-report,
 #google-report a {
   display: inline-flex;
   align-items: center;

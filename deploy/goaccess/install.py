@@ -36,7 +36,10 @@ LIB = Path(render('@@STATS_LIB@@'))
 UNITS = Path(render('@@UNITS@@'))
 BACKUPS = Path(render('@@BACKUPS@@'))
 CSP = "default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
-NATIVE_ALIAS = render('AliasMatch "^/stats/goaccess[.](html|js|css|woff)$" @@STATS_STATE@@/native/goaccess.$1')
+LEGACY_NATIVE_ALIAS = render('AliasMatch "^/stats/goaccess[.](html|js|css|woff)$" @@STATS_STATE@@/native/goaccess.$1')
+NATIVE_ALIAS = render('''AliasMatch "^/stats/GoAccess[.]html$" @@STATS_STATE@@/native/goaccess.html
+AliasMatch "^/stats/goaccess[.](js|css|woff)$" @@STATS_STATE@@/native/goaccess.$1
+RedirectMatch 302 ^/stats/goaccess[.]html$ /stats/GoAccess.html''')
 NATIVE_TYPES = render('''<Directory @@STATS_STATE@@/native>
     Options None
     AllowOverride None
@@ -91,7 +94,11 @@ def native_config(text):
         if text.index(NATIVE_ALIAS) >= text.index(REPORT_ALIAS):
             raise ValueError('Unexpected GoAccess alias order')
         return text
-    if '/stats/goaccess' in text or '/native/goaccess' in text or NATIVE_TYPES in text:
+    if text.count(LEGACY_NATIVE_ALIAS) == 1 and text.count(NATIVE_TYPES) == 1:
+        if text.index(LEGACY_NATIVE_ALIAS) >= text.index(REPORT_ALIAS):
+            raise ValueError('Unexpected GoAccess alias order')
+        return text.replace(LEGACY_NATIVE_ALIAS, NATIVE_ALIAS)
+    if '/stats/goaccess' in text or '/stats/GoAccess' in text or '/native/goaccess' in text or NATIVE_TYPES in text:
         raise ValueError('Existing GoAccess HTML alias requires review')
     return text.replace(REPORT_ALIAS, NATIVE_ALIAS + '\n' + NATIVE_TYPES + '\n' + REPORT_ALIAS)
 
