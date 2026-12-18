@@ -158,12 +158,14 @@ button:disabled {
   }
 }
 #refresh,
+#goaccess-report,
 #google-report a {
   min-height: 44px;
   padding: 6px 12px;
   font-size: 13px;
   font-weight: 600;
 }
+#goaccess-report:not([hidden]),
 #google-report a {
   display: inline-flex;
   align-items: center;
@@ -171,6 +173,7 @@ button:disabled {
   color: #245c58;
   text-underline-offset: 0.2em;
 }
+#goaccess-report:hover,
 #google-report a:hover {
   color: #1c343e;
 }
@@ -336,6 +339,7 @@ footer {
     display: grid;
     width: 100%;
   }
+  #goaccess-report,
   #google-report a {
     padding-inline-start: 0;
   }
@@ -1032,4 +1036,15 @@ footer {
   .gsc-activity .gsc-table tbody tr {
     padding-inline: 0;
   }
+}
+
+.goaccess-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+.goaccess-pagination [aria-disabled='true'] {
+  opacity: 0.6;
+  cursor: default;
 }

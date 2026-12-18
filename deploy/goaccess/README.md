@@ -6,7 +6,7 @@ Le paquet crée un journal HTTPS dédié, sans paramètres d’URL dans la ligne
 
 ## Paquet et activation par l’opérateur
 
-La version GitHub `site-<commit complet>` contient `polradar-goaccess.tar.gz` et son SHA-256. Le manifeste embarqué référence ce commit et les empreintes des huit fichiers du paquet. Télécharger le paquet de la version vérifiée, comparer son SHA-256, l’extraire dans un répertoire temporaire neuf, puis examiner `install.py`, `generate.py` et les unités. Placer le profil privé `layout.json` en mode 0600 à côté des scripts vérifiés dans un dossier privé. Ce profil est également nécessaire pour les mises à jour. L’opérateur lance la commande suivante.
+La version GitHub `site-<commit complet>` contient `polradar-goaccess.tar.gz` et son SHA-256. Le manifeste embarqué référence ce commit et les empreintes des neuf fichiers du paquet. Télécharger le paquet de la version vérifiée, comparer son SHA-256, l’extraire dans un répertoire temporaire neuf, puis examiner `install.py`, `generate.py` et les unités. Placer le profil privé `layout.json` en mode 0600 à côté des scripts vérifiés dans un dossier privé. Ce profil est également nécessaire pour les mises à jour. L’opérateur lance la commande suivante.
 
 ```sh
 sudo python3 -I ./install.py
@@ -76,6 +76,8 @@ La première génération reprend les jours encore disponibles dans les journaux
 
 Les IP, agents utilisateurs bruts, référents complets et paramètres d’URL sont exclus du JSON servi. Le filtre hors robots reconnus utilise un second passage du moteur GoAccess. Il ne mesure pas des personnes : les robots inconnus restent présents, et un même client peut produire plusieurs profils quotidiens.
 
+Le lien « Rapport GoAccess » mène à `/stats/goaccess.html`. Cette page présente les agrégats des journaux de la période disponible, avec les deux filtres et les lignes paginées par rubrique. Elle utilise le même JSON qualifié et la même protection Apache que le tableau d’audience.
+
 ## Vérifications après activation
 
-Vérifier `apache2ctl configtest`, les deux unités, un 401 sans identifiants sur `/stats/` **et** `/stats/report.json`, puis ouvrir le rapport authentifié. Confirmer les graphiques et l’absence de violation CSP dans le navigateur. Vérifier les vrais agrégats produits par le moteur, l’horodatage et la première date. Un succès CI ou un écran de connexion ne vaut pas vérification du rendu privé.
+Vérifier `apache2ctl configtest`, les deux unités, un 401 sans identifiants sur `/stats/`, `/stats/goaccess.html` et `/stats/report.json`, puis ouvrir le rapport authentifié. Confirmer les graphiques et l’absence de violation CSP dans le navigateur. Vérifier les vrais agrégats produits par le moteur, l’horodatage et la première date. Un succès CI ou un écran de connexion ne vaut pas vérification du rendu privé.

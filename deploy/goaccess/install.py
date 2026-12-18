@@ -26,7 +26,7 @@ else:
         return template
 
 
-BUNDLE = ('generate.py', 'index.html', 'viewer.mjs', 'viewer.css', 'polradar-stats.service', 'polradar-stats.timer', 'install.py', 'layout.py')
+BUNDLE = ('generate.py', 'index.html', 'goaccess.html', 'viewer.mjs', 'viewer.css', 'polradar-stats.service', 'polradar-stats.timer', 'install.py', 'layout.py')
 VHOST = Path(render('@@VHOST@@'))
 INCLUDE = Path(render('@@STATS_CONF@@'))
 AUTH = Path(render('@@AUTH@@'))
@@ -169,8 +169,8 @@ systemctl reload apache2
     os.chown(STATE, uid, www)
     logdir = Path(render('@@STATS_LOG@@')); make_directory(logdir, 0o750); os.chown(logdir, 0, log_group)
     logfile = logdir / 'access.log'; logfile.touch(mode=0o640); logfile.chmod(0o640); os.chown(logfile, 0, log_group)
-    for name in ['index.html', 'viewer.mjs', 'viewer.css']:
-        shutil.copyfile(directory / name, SHARE / name); (SHARE / name).chmod(0o644)
+    for name in ('goaccess.html', 'viewer.mjs', 'viewer.css', 'index.html'):
+        atomic_copy(directory / name, SHARE / name, expected_digest=manifest['files'][name])
     atomic_copy(directory / 'generate.py', LIB / 'generate.py', expected_digest=manifest['files']['generate.py'])
     for name in ['polradar-stats.service', 'polradar-stats.timer']:
         destination = UNITS / name
@@ -299,8 +299,12 @@ def update(directory):
         raise ValueError('Unexpected private state directory')
     targets = {name: SHARE / name for name in ('index.html', 'viewer.mjs', 'viewer.css')}
     targets['generate.py'] = LIB / 'generate.py'
-    for path in targets.values():
-        checked_file(path)
+    # Existing installations may not have the dedicated report page yet.
+    targets['goaccess.html'] = SHARE / 'goaccess.html'
+    new_page = not os.path.lexists(targets['goaccess.html'])
+    for name, path in targets.items():
+        if name != 'goaccess.html' or not new_page:
+            checked_file(path)
     # Units, Apache routing, authentication and log rotation are preserved.
     for name in ('polradar-stats.service', 'polradar-stats.timer'):
         installed = UNITS / name
@@ -331,6 +335,8 @@ def update(directory):
         except FileNotFoundError:
             previous_warmup = None
         for name, path in targets.items():
+            if name == 'goaccess.html' and new_page:
+                continue
             shutil.copyfile(path, backup / name)
             (backup / name).chmod(0o600)
         shutil.copyfile(report, backup / 'report.json')
@@ -350,7 +356,10 @@ def update(directory):
                 run(['/bin/systemctl', 'stop', 'polradar-stats.service'])
                 save_pending_report(pending, backup / 'failed-report.tmp', uid)
                 for name, path in targets.items():
-                    atomic_copy(backup / name, path)
+                    if name == 'goaccess.html' and new_page:
+                        path.unlink(missing_ok=True)
+                    else:
+                        atomic_copy(backup / name, path)
                 atomic_copy(backup / 'report.json', report, previous_stat.st_mode & 0o777, previous_stat.st_uid, previous_stat.st_gid)
             except BaseException:
                 resume_timer = False

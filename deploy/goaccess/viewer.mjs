@@ -32,6 +32,7 @@ let referralLimit = 20;
 let displayedDay;
 const feedback = document.querySelector('#feedback');
 const report = document.querySelector('#report');
+const goaccessPanel = document.querySelector('#goaccess-panel');
 const validCount = (v) => Number.isSafeInteger(v) && v >= 0;
 const validDate = (v) =>
   typeof v === 'string' &&
@@ -112,6 +113,7 @@ function validate(data) {
       'referring_sites',
       'browsers',
       'status_codes',
+      ...(goaccessPanel ? ['static_requests'] : []),
     ]) {
       const rows = view.panels?.[panel];
       if (
@@ -543,6 +545,59 @@ function renderCurrentReferrals() {
     snapshot.history ? `Journaux disponibles · ${period}` : period,
   );
 }
+let goaccessPage = 0;
+const goaccessPageSize = 30;
+
+function renderGoAccess(view) {
+  renderMetrics(
+    document.querySelector('#metrics'),
+    { profiles: view.dailyProfiles, hits: view.requests, bytes: view.bytes },
+    'Uniques cumulés par jour',
+  );
+  const key = goaccessPanel.value;
+  const rows = [...view.panels[key]].sort((a, b) =>
+    key === 'visitors'
+      ? b.label.localeCompare(a.label)
+      : key === 'visit_time'
+        ? a.label.localeCompare(b.label)
+        : b.hits - a.hits,
+  );
+  const first = goaccessPage * goaccessPageSize;
+  const last = Math.min(rows.length, first + goaccessPageSize);
+  document.querySelector('#goaccess-count').textContent = rows.length
+    ? 'Entrées ' +
+      number.format(first + 1) +
+      ' à ' +
+      number.format(last) +
+      ' sur ' +
+      number.format(rows.length)
+    : 'Aucune observation dans ce filtre.';
+  const tbody = document.querySelector('#goaccess-rows');
+  tbody.replaceChildren(
+    ...rows.slice(first, last).map((row) => {
+      const tr = make('tr');
+      const name = make(
+        'th',
+        key === 'visitors' ? dateLabel(row.label) : row.label,
+      );
+      name.scope = 'row';
+      tr.append(
+        name,
+        make('td', number.format(row.hits)),
+        make('td', number.format(row.profiles)),
+        make('td', byteLabel(row.bytes)),
+      );
+      return tr;
+    }),
+  );
+  document
+    .querySelector('#goaccess-prev')
+    .setAttribute('aria-disabled', String(goaccessPage === 0));
+  document
+    .querySelector('#goaccess-next')
+    .setAttribute('aria-disabled', String(last === rows.length));
+}
+
 function render() {
   const data = snapshot;
   const stale = Date.now() - Date.parse(data.generatedAt) > 35 * 60000;
@@ -556,11 +611,17 @@ function render() {
   const period = hasRaw
     ? periodLabel(data.firstDate, data.lastDate)
     : 'Aucune période observée';
-  document.querySelector('#coverage').textContent = history
-    ? `365 jours · ${periodLabel(history.startDate, history.endDate)}`
-    : period;
+  document.querySelector('#coverage').textContent =
+    history && !goaccessPanel
+      ? `365 jours · ${periodLabel(history.startDate, history.endDate)}`
+      : period;
   document.querySelector('#generated-at').textContent =
     `Généré le ${new Date(data.generatedAt).toLocaleString('fr-FR', { timeZone: 'Europe/Paris' })} (Paris)`;
+  if (goaccessPanel) {
+    report.hidden = !hasRaw;
+    if (hasRaw) renderGoAccess(data[currentScope()]);
+    return;
+  }
   report.hidden = !hasRaw && !history;
   if (report.hidden) return;
   report.toggleAttribute('data-history', !!history);
@@ -613,6 +674,7 @@ async function load() {
     if (text.length > 20 * 1024 * 1024) throw Error('Rapport trop volumineux.');
     snapshot = validate(JSON.parse(text));
     referralLimit = 20;
+    goaccessPage = 0;
     render();
   } catch (error) {
     feedback.textContent =
@@ -626,25 +688,47 @@ document.querySelector('#refresh').addEventListener('click', load);
 document.querySelector('#scope').addEventListener('change', () => {
   if (snapshot) {
     referralLimit = 20;
+    goaccessPage = 0;
     render();
   }
 });
-document.querySelector('#daily-metric').addEventListener('change', () => {
-  if (!report.hidden) renderDailyChart();
-});
-document.querySelector('#referral-more').addEventListener('click', () => {
-  referralLimit += 20;
-  if (!report.hidden && snapshot.status === 'ready') renderCurrentReferrals();
-});
-dailyMonth.addEventListener('change', renderDailyMonth);
-archiveMonth.addEventListener('change', renderArchiveMonth);
-setInterval(() => {
-  if (!report.hidden && parisToday() !== displayedDay) render();
-}, 60000);
-// A GoAccess-only installation has no Search Console report.
-const googleReport = document.getElementById('google-report');
-if (googleReport) {
-  fetch('google.html', {
+if (goaccessPanel) {
+  goaccessPanel.addEventListener('change', () => {
+    goaccessPage = 0;
+    render();
+  });
+  for (const [id, delta] of [
+    ['goaccess-prev', -1],
+    ['goaccess-next', 1],
+  ]) {
+    document.getElementById(id).addEventListener('click', (event) => {
+      if (event.currentTarget.getAttribute('aria-disabled') === 'true') return;
+      goaccessPage += delta;
+      render();
+    });
+  }
+} else {
+  document.querySelector('#daily-metric').addEventListener('change', () => {
+    if (!report.hidden) renderDailyChart();
+  });
+  document.querySelector('#referral-more').addEventListener('click', () => {
+    referralLimit += 20;
+    if (!report.hidden && snapshot.status === 'ready') renderCurrentReferrals();
+  });
+  dailyMonth.addEventListener('change', renderDailyMonth);
+  archiveMonth.addEventListener('change', renderArchiveMonth);
+  setInterval(() => {
+    if (!report.hidden && parisToday() !== displayedDay) render();
+  }, 60000);
+}
+// During an update, either private report can be absent until its package is installed.
+for (const [id, path] of [
+  ['google-report', 'google.html'],
+  ['goaccess-report', 'goaccess.html'],
+]) {
+  const link = document.getElementById(id);
+  if (!link) continue;
+  fetch(path, {
     method: 'HEAD',
     cache: 'no-store',
     credentials: 'same-origin',
@@ -655,7 +739,7 @@ if (googleReport) {
         response.ok &&
         response.headers.get('Content-Type')?.startsWith('text/html')
       )
-        googleReport.hidden = false;
+        link.hidden = false;
     })
     .catch(() => {});
 }

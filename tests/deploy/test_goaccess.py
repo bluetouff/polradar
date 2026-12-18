@@ -623,6 +623,11 @@ class GoAccessUpdateTests(unittest.TestCase):
                 else:installer.update(bundle)
                 self.assertEqual(commands.count(['/bin/systemctl', 'start', 'polradar-stats.service']), 1)
                 for name,path in targets.items():self.assertEqual(path.read_text(),('old-' if fail_new else 'new-')+name)
+                detail = root / 'share' / 'goaccess.html'
+                if fail_new:
+                    self.assertFalse(detail.exists())
+                else:
+                    self.assertEqual(detail.read_text(), 'new-goaccess.html')
                 self.assertEqual(json.loads(report.read_text())['marker'],'old-report' if fail_new else 'new-report')
                 self.assertFalse((report.parent/'report.tmp').exists())
                 for name in ['vhost','include','auth']:self.assertEqual((root/name).read_text(),'unchanged')

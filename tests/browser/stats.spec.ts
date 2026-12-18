@@ -468,3 +468,107 @@ async function statsFixture(
   });
   await page.goto('/stats-qa/');
 }
+
+test('le lien Rapport GoAccess ouvre le détail privé et paginé sous CSP stricte', async ({
+  page,
+}) => {
+  const erreurs: string[] = [];
+  page.on('pageerror', (err) => erreurs.push(err.message));
+  const requests = Array.from({ length: 31 }, (_, i) =>
+    row(i ? '/page-' + i : '/<img src=x onerror=alert(1)>', 12),
+  );
+  const data = {
+    ...fixture,
+    all: {
+      ...fixture.all,
+      panels: {
+        ...panel,
+        requests,
+        static_requests: [row('/polradar.css', 2)],
+      },
+    },
+    withoutKnownBots: {
+      ...fixture.withoutKnownBots,
+      panels: { ...fixture.withoutKnownBots.panels, static_requests: [] },
+    },
+  };
+  let disponible = false;
+  await page.route('**/stats-qa/**', async (route) => {
+    const file =
+      new URL(route.request().url()).pathname.split('/').at(-1) || 'index.html';
+    if (file === 'report.json') return route.fulfill({ json: data });
+    if (file === 'google.html' || (file === 'goaccess.html' && !disponible))
+      return route.fulfill({ status: 404, contentType: 'text/html' });
+    if (
+      !['index.html', 'goaccess.html', 'viewer.css', 'viewer.mjs'].includes(
+        file,
+      )
+    )
+      return route.abort();
+    const type = file.endsWith('.mjs')
+      ? 'text/javascript'
+      : file.endsWith('.css')
+        ? 'text/css'
+        : 'text/html';
+    return route.fulfill({
+      contentType: type,
+      headers: { 'Content-Security-Policy': policy },
+      body:
+        route.request().method() === 'HEAD'
+          ? ''
+          : await readFile(
+              new URL('../../deploy/goaccess/' + file, import.meta.url),
+              'utf8',
+            ),
+    });
+  });
+  await page.setViewportSize({ width: 320, height: 900 });
+  const denied = page.waitForResponse(
+    (response) =>
+      response.request().method() === 'HEAD' &&
+      response.url().endsWith('/goaccess.html') &&
+      response.status() === 404,
+  );
+  await page.goto('/stats-qa/');
+  await denied;
+  const lien = page.getByRole('link', { name: 'Rapport GoAccess' });
+  await expect(lien).toHaveCount(0);
+  disponible = true;
+  await page.reload();
+  await expect(lien).toHaveAttribute('href', 'goaccess.html');
+  await page.getByLabel('Trafic affiché').focus();
+  await page.keyboard.press('Tab');
+  await expect(lien).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(page).toHaveURL(/\/stats-qa\/goaccess\.html$/);
+  await expect(
+    page.getByRole('heading', { name: 'Rapport GoAccess' }),
+  ).toBeVisible();
+  await expect(page.locator('#goaccess-count')).toHaveText(
+    'Entrées 1 à 30 sur 31',
+  );
+  await expect(page.getByRole('rowheader').first()).toHaveText(
+    '/<img src=x onerror=alert(1)>',
+  );
+  await expect(page.locator('img[src=x]')).toHaveCount(0);
+  const suivant = page.getByRole('button', { name: 'Suivant' });
+  await suivant.press('Enter');
+  await expect(suivant).toBeFocused();
+  await expect(suivant).toBeDisabled();
+  await expect(page.getByRole('rowheader')).toHaveText('/page-30');
+  await page.getByLabel('Rubrique').selectOption('static_requests');
+  await expect(page.getByRole('rowheader')).toHaveText('/polradar.css');
+  await page.getByLabel('Trafic affiché').selectOption('withoutKnownBots');
+  await expect(page.locator('#goaccess-count')).toHaveText(
+    'Aucune observation dans ce filtre.',
+  );
+  for (const width of [320, 390, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBeLessThanOrEqual(width);
+  }
+  await page.getByRole('link', { name: 'Audience' }).click();
+  await expect(lien).toBeVisible();
+  expect(erreurs).toEqual([]);
+});
