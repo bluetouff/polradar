@@ -10,7 +10,7 @@ on:
       passage:
         description: Recherche à effectuer
         type: choice
-        options: [complet, annonces]
+        options: [complet, annonces, brouillons]
         default: complet
 
 permissions: {}
@@ -51,12 +51,21 @@ jobs:
           options=(--cache .cache/collecteurs/redaction.json)
           if [[ "$POLRADAR_ANNOUNCEMENTS_ONLY" == true ]]; then options+=(--announcements-only); fi
           python3 scripts/editorial-collect.py "${options[@]}" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Préparer les brouillons sur preuves
+        if: inputs.passage == 'brouillons'
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm ci --ignore-scripts
+          node scripts/publish-editorial.mjs --draft-briefs | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Conserver les validateurs HTTP (redaction)
+        if: inputs.passage != 'brouillons'
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .cache/collecteurs/redaction.json
           key: polradar-http-main-v1-redaction-${{ github.run_id }}-${{ github.run_attempt }}
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: inputs.passage != 'brouillons'
         with:
           name: editorial-observations
           path: artifacts/editorial/edition.json
@@ -65,7 +74,7 @@ jobs:
   publish:
     name: Valider et publier la revue
     needs: collect
-    if: github.repository == 'bluetouff/polradar' && github.ref == 'refs/heads/main'
+    if: github.repository == 'bluetouff/polradar' && github.ref == 'refs/heads/main' && inputs.passage != 'brouillons'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:
