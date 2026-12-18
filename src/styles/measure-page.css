@@ -274,6 +274,24 @@
     font-size: clamp(1.25rem, 2.5vw, 1.7rem);
     font-variant-numeric: tabular-nums;
   }
+  .measure-record .measure-number-grid .measure-figure-proof {
+    justify-self: start;
+    color: var(--blue);
+    padding-block: 0.3rem;
+    font-size: 0.82rem;
+    font-weight: 580;
+    text-underline-offset: 0.18em;
+  }
+  .measure-references .precise-sources > li:target {
+    scroll-margin-block: 1.5rem;
+    border-inline-start: 2px solid var(--carmine);
+    padding-inline-start: 0.65rem;
+  }
+  .measure-field-note {
+    margin: 0.4rem 0 0;
+    color: var(--muted);
+    font-size: 0.82rem;
+  }
   .measure-record .measure-fields {
     margin: 0;
     padding: 0 0.85rem;

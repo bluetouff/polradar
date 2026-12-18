@@ -95,6 +95,16 @@ const sourceHref = (ref: MeasureReference) => {
   const url = sourceById(ref.sourceId).url;
   return ref.fragment ? url.split('#')[0] + '#' + ref.fragment : url;
 };
+const refsBySource = Map.groupBy(
+  measure.sourceRefs,
+  ({ sourceId }) => sourceId,
+);
+const referenceId = (id: string) => 'reference-' + id;
+const figureProof = (sourceId: string) => {
+  const refs = refsBySource.get(sourceId)!;
+  // One cited document can have several recorded passages.
+  return refs.length === 1 ? sourceHref(refs[0]) : '#' + referenceId(sourceId);
+};
 const linkedScenarios = scenariosForMeasure(measure.id);
 const linkedBudgets = (budgetIdsByMeasure.get(measure.id) ?? []).map((id) =>
   budgetById.get(id)!,
@@ -332,6 +342,14 @@ const related = [
                 <small>{metric.unit}</small>
               </strong>
               {metric.condition && <p>{metric.condition}</p>}
+              <a
+                class="measure-figure-proof"
+                href={figureProof(metric.sourceId)}
+                aria-label={'Source du chiffre · ' + metric.label}
+                rel="noreferrer"
+              >
+                Source du chiffre
+              </a>
             </div>
           ))}
           {measure.amounts.map((amount) => (
@@ -354,6 +372,14 @@ const related = [
                     .join(' · ')}
                 </p>
               )}
+              <a
+                class="measure-figure-proof"
+                href={figureProof(amount.sourceId)}
+                aria-label={'Source du chiffre · ' + amount.label}
+                rel="noreferrer"
+              >
+                Source du chiffre
+              </a>
             </div>
           ))}
         </div>
@@ -433,29 +459,35 @@ const related = [
         <dl class="measure-fields">
           {fields
             .filter((f) => f.value)
-            .map((f) => (
-              <div>
-                <dt>
-                  <Icon name={f.icon} />
-                  {f.label}
-                </dt>
-                <dd>
-                  {f.value}
-                  {measure.sourceRefs
-                    .filter((ref) => ref.fields?.includes(f.key))
-                    .map((ref) => (
-                      <p>
-                        <a href={sourceHref(ref)}>
-                          {sourceById(ref.sourceId).title}
-                          {ref.fragment?.startsWith('page=')
-                            ? ' · p. ' + ref.fragment.slice(5)
-                            : ''}
-                        </a>
+            .map((f) => {
+              const refs = measure.sourceRefs.filter((ref) =>
+                ref.fields?.includes(f.key),
+              );
+              return (
+                <div>
+                  <dt>
+                    <Icon name={f.icon} />
+                    {f.label}
+                  </dt>
+                  <dd>
+                    {f.value}
+                    {refs.length ? (
+                      refs.map((ref) => (
+                        <p>
+                          <a href={sourceHref(ref)} rel="noreferrer">
+                            {sourceById(ref.sourceId).title} · {ref.locator}
+                          </a>
+                        </p>
+                      ))
+                    ) : (
+                      <p class="measure-field-note">
+                        Passage à préciser dans les références.
                       </p>
-                    ))}
-                </dd>
-              </div>
-            ))}
+                    )}
+                  </dd>
+                </div>
+              );
+            })}
         </dl>
       )}
       <EconomicStatementLinks
@@ -475,8 +507,9 @@ const related = [
           {measure.sourceRefs.map((ref) => {
             const source = sourceById(ref.sourceId);
             const credit = collective ? documentCredit(ref.sourceId) : null;
+            const first = refsBySource.get(ref.sourceId)?.[0] === ref;
             return (
-              <li>
+              <li id={first ? referenceId(ref.sourceId) : undefined}>
                 <a
                   href={sourceHref(ref)}
                   target="_blank"
@@ -592,13 +625,14 @@ const related = [
                                 ? before
                                 : before === null
                                   ? 'Indisponible'
-                                  : 'Voir la version précédente'}{' '}
+                                  : 'Voir la version ' +
+                                    (version.number - 1)}{' '}
                               →{' '}
                               {typeof after === 'string'
                                 ? after
                                 : after === null
                                   ? 'Indisponible'
-                                  : 'Voir la version suivante'}
+                                  : 'Voir la version ' + version.number}
                             </dd>
                           </div>
                         ))}

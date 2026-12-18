@@ -1,6 +1,42 @@
 import { expect, test } from '@playwright/test';
 import { createHash } from 'node:crypto';
 
+test('un chiffre mène au bon document et distingue les passages ambigus', async ({
+  browser,
+  baseURL,
+}) => {
+  const page = await browser.newPage({
+    baseURL,
+    javaScriptEnabled: false,
+    viewport: { width: 360, height: 800 },
+  });
+  try {
+    await page.goto('/mesures/agnelli-pr-3f767b/');
+    await expect(
+      page.getByRole('link', { name: /Source du chiffre · Part maximale/ }),
+    ).toHaveAttribute(
+      'href',
+      /^https:\/\/www\.parti-reussirensemble\.fr\/.*#climat-2$/,
+    );
+    await page.goto('/mesures/attal-travail-puissance-calcul/');
+    const proof = page.getByRole('link', {
+      name: /Source du chiffre · Part mondiale/,
+    });
+    await proof.press('Enter');
+    await expect(page).toHaveURL(/#reference-attal-calcul-europeen$/);
+    await expect(
+      page.locator('#reference-attal-calcul-europeen a').first(),
+    ).toHaveAttribute('href', /^https:\/\/.*#:~:text=/);
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBe(360);
+    await page.goto('/mesures/attal-social-professionnels-enfance/');
+    await expect(page.locator('.measure-field-note').first()).toBeVisible();
+  } finally {
+    await page.close();
+  }
+});
+
 test('les relations publiées conservent les références, la date et la version', async ({
   request,
 }) => {
