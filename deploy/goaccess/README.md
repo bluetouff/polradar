@@ -24,6 +24,11 @@ sudo python3 -I ./install.py --update
 
 Cette option remplace uniquement le lecteur HTML/CSS/JS et le collecteur Python. Elle vérifie les propriétaires, permissions, unités et empreintes, sauvegarde les fichiers et le rapport dans un répertoire privé, puis relance la génération. Le timer est suspendu pendant l’opération et retrouve son état actif ou inactif. En cas d’échec, les fichiers précédents et le rapport sont restaurés. Si la restauration échoue, le timer reste arrêté et le dossier de sauvegarde est signalé. Les journaux, les identifiants, la configuration Apache, la CSP, les unités et la rotation ne sont pas modifiés. Le déploiement du site Astro publie le paquet ; il n’exécute jamais cette opération privilégiée.
 
+Avec un timer actif, une première génération qui a mis en cache quelques
+journées peut reprendre au cycle suivant. La sortie de l’installateur indique
+alors `reportReady: false` et le nombre de journées déjà traitées. Le dernier
+rapport publié reste disponible jusqu’à la fin du calcul.
+
 L’opération peut partir d’un collecteur en échec si un dernier rapport valide est disponible. L’installateur attend la fin de toute génération en cours et sauvegarde le dernier rapport avant de lancer le nouveau collecteur.
 
 ## Indicateurs et référents
@@ -32,12 +37,20 @@ Le suivi d’audience présente 365 jours civils glissants en heure de Paris, jo
 
 Le détail par chemin, référent, heure, navigateur et code HTTP porte sur la période des journaux disponibles. Le tableau des sites référents affiche les domaines externes, avec les requêtes et les uniques journaliers propres à chaque site. Les liens de navigation interne et les référents non retenus sont regroupés dans un détail séparé. Toutes les lignes disponibles dans le relevé sont consultables par tranches de vingt. Un accès sans référent transmis ne permet pas de nommer un site d’origine.
 
-Le collecteur convertit une seule fois les horodatages Apache en date et heure
-de Paris à partir du décalage inscrit dans le journal. GoAccess reçoit ces
-valeurs avec un fuseau fixe, ce qui évite une conversion par ligne dans chacun
-des deux passages. Une ligne au format inhabituel ou incomplète fait relire
-l’instantané d’origine par GoAccess avec sa conversion Paris. Voir le
-[manuel officiel GoAccess](https://goaccess.io/man).
+Le collecteur convertit les horodatages Apache en date et heure de Paris à
+partir du décalage inscrit dans le journal. Il indexe les journaux par date et
+réutilise l’index des fichiers intacts. GoAccess calcule les deux vues des
+journées dont les entrées ont changé. Le collecteur additionne les compteurs
+journaliers pour composer le rapport des journaux disponibles. Le classement
+retient jusqu’à 10 000 entrées par panneau. Les ex æquo sont départagés par
+libellé et empreinte.
+
+Les mesures réutilisables résident dans une base SQLite privée distincte de
+l’historique. Elle conserve les libellés sous la même forme filtrée que le
+rapport. Les chemins regroupés par GoAccess selon leur méthode et leur
+protocole restent distincts. En présence d’un horodatage inhabituel ou d’un
+panneau journalier incomplet, GoAccess relit l’instantané d’origine avec sa
+conversion Paris. Voir le [manuel officiel GoAccess](https://goaccess.io/man).
 
 ## Accès, confidentialité et périmètre
 
@@ -47,12 +60,13 @@ L’installateur applique explicitement les permissions des dossiers et du journ
 
 Le service `polradar-stats.service`, avec une identité sans connexion, lit les seuls journaux dédiés. Il écrit le rapport dans son dossier privé. Le timer recalcule les agrégats toutes les 15 minutes. La rotation quotidienne garde 14 archives de journaux.
 
-La génération lit jusqu’à 1 Gio de journaux décompressés. La copie de travail
-des journaux utilise un fichier temporaire sans nom dans le répertoire d’état
-privé. Les sorties intermédiaires de GoAccess restent dans le répertoire
-temporaire du service. Le collecteur désactive les panneaux absents du rapport
-et analyse les lignes par lots de 256. La capture et les deux passages
-partagent un budget de 280 secondes dans le délai global de 300 secondes.
+La génération couvre jusqu’à 1 Gio de journaux décompressés. Le collecteur
+prépare le journal temporaire d’une seule journée à la fois, dans un fichier
+sans nom du répertoire d’état privé. Les sorties intermédiaires de GoAccess
+résident dans le répertoire temporaire du service. Le collecteur désactive les
+panneaux absents du rapport et analyse les lignes par lots de 256.
+L’indexation et les passages GoAccess partagent un budget de 280 secondes
+dans le délai global de 300 secondes.
 Le journal du service signale un dépassement du volume par
 `AccessLogLimitExceeded`.
 

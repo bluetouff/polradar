@@ -11,6 +11,7 @@ import pwd
 import re
 import runpy
 import shutil
+import stat
 import subprocess
 import tempfile
 import time
@@ -216,6 +217,25 @@ def checked_report(path, uid):
     return metadata
 
 
+def checked_warmup(path, uid, previous):
+    checked_directory(path.parent, uid)
+    if path.parent.stat().st_mode & 0o077:
+        raise ValueError('Unsafe cache directory')
+    descriptor = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+    with os.fdopen(descriptor, 'rb') as stream:
+        metadata = os.fstat(stream.fileno())
+        if (not stat.S_ISREG(metadata.st_mode) or metadata.st_uid != uid or metadata.st_mode & 0o027
+                or metadata.st_size > 1024 or (previous and os.path.samestat(previous, metadata))):
+            raise ValueError('Invalid GoAccess cache progress file')
+        progress = json.loads(stream.read(1025))
+    if not isinstance(progress, dict) or set(progress) != {'completedDays', 'totalDays'}:
+        raise ValueError('Invalid GoAccess cache progress')
+    complete, total = progress['completedDays'], progress['totalDays']
+    if type(complete) is not int or type(total) is not int or not 0 < complete < total:
+        raise ValueError('Invalid GoAccess cache progress')
+    return progress
+
+
 def save_pending_report(path, destination, uid):
     if path.exists() or path.is_symlink():
         checked_file(path, uid)
@@ -298,12 +318,18 @@ def update(directory):
     (backup / 'manifest.json').write_text(json.dumps(manifest, indent=2))
     saved = False
     resume_timer = True
+    warmup = None
     try:
         run(['/bin/systemctl', 'stop', 'polradar-stats.timer'])
         wait_for_collector()
         report = STATE / 'report.json'
         pending = STATE / 'report.tmp'
         previous_stat = checked_report(report, uid)
+        marker = STATE / 'history' / 'warmup.json'
+        try:
+            previous_warmup = marker.lstat()
+        except FileNotFoundError:
+            previous_warmup = None
         for name, path in targets.items():
             shutil.copyfile(path, backup / name)
             (backup / name).chmod(0o600)
@@ -315,7 +341,9 @@ def update(directory):
             atomic_copy(directory / name, path, expected_digest=manifest['files'][name])
         run(['/bin/systemctl', 'start', 'polradar-stats.service'])
         if os.path.samestat(previous_stat, checked_report(report, uid)):
-            raise ValueError('Collector did not publish a new report')
+            if timer != 'active':
+                raise ValueError('Collector did not publish a new report')
+            warmup = checked_warmup(marker, uid, previous_warmup)
     except BaseException:
         if saved:
             try:
@@ -331,7 +359,11 @@ def update(directory):
     finally:
         if timer == 'active' and resume_timer:
             run(['/bin/systemctl', 'start', 'polradar-stats.timer'])
-    print(json.dumps({'updated': True, 'sourceCommit': manifest['sourceCommit'], 'reportUrl': 'https://polradar.fr/stats/', 'backup': str(backup)}))
+    result = {'updated': True, 'sourceCommit': manifest['sourceCommit'], 'reportUrl': 'https://polradar.fr/stats/',
+              'backup': str(backup), 'reportReady': warmup is None}
+    if warmup is not None:
+        result['warmup'] = warmup
+    print(json.dumps(result))
 
 
 if __name__ == '__main__':

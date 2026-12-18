@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Rebuild private GoAccess reports and preserve qualified daily totals."""
-from contextlib import closing
+from contextlib import closing, contextmanager
 from datetime import datetime, timedelta, timezone
 from functools import lru_cache
 import gzip
+from hashlib import sha256
 import json
 import math
 import os
@@ -12,6 +13,7 @@ import re
 import sqlite3
 import stat
 import subprocess
+import sys
 import tempfile
 import time
 from zoneinfo import ZoneInfo
@@ -23,6 +25,9 @@ GOACCESS = '/usr/bin/goaccess'
 MAX_BYTES = 1024 * 1024 * 1024
 MAX_NORMALIZED_LINE = 64 * 1024
 COLLECTION_TIMEOUT_SECONDS = 280
+MAX_REPORT_ROWS = 10000
+MAX_DAY_ROWS = 100000
+MAX_BATCH_DAYS = 64
 PARIS = ZoneInfo('Europe/Paris')
 HISTORY_DAYS = 365
 PANELS = ('visitors', 'requests', 'static_requests', 'not_found', 'visit_time', 'referring_sites', 'browsers', 'status_codes')
@@ -46,6 +51,16 @@ class AccessLogLimitExceeded(ValueError):
 
 class UnsupportedLogTimestamp(ValueError):
     """Keep the original GoAccess parser for nonstandard log input."""
+
+
+class UnsupportedDailyBatch(ValueError):
+    """Keep the single report when a day cannot be aggregated independently."""
+
+
+class CacheWarmup(Exception):
+    def __init__(self, complete, expected):
+        self.complete = complete
+        self.expected = expected
 
 
 @lru_cache(maxsize=4096)
@@ -77,8 +92,8 @@ def paris_line(line):
     stamp = APACHE_TIMESTAMP.match(line)
     if stamp is None or len(line) > MAX_NORMALIZED_LINE or not line.endswith(b'\n'):
         raise UnsupportedLogTimestamp
-    return line[:stamp.start(1)] + paris_timestamp(stamp[1]) + line[stamp.end(1):]
-
+    local = paris_timestamp(stamp[1])
+    return line[:stamp.start(1)] + local + line[stamp.end(1):], local[:8]
 
 def count(value):
     if type(value) not in (int, float) or not math.isfinite(value) or value < 0 or int(value) != value or value > 2**53 - 1:
@@ -86,31 +101,34 @@ def count(value):
     return int(value)
 
 
+def qualified_row(row, panel):
+    label = str(row['data'])
+    if panel == 'visitors':
+        if not re.fullmatch(r'\d{8}', label):
+            raise ValueError('Unsupported GoAccess date grain')
+        label = datetime.strptime(label, '%Y%m%d').date().isoformat()
+    elif panel in ('requests', 'static_requests', 'not_found'):
+        label = label.split('?', 1)[0].split('#', 1)[0][:500]
+        if not label.startswith('/') or label.startswith('//'):
+            label = '(requête hors chemin local)'
+    elif panel == 'referring_sites':
+        # Keep only a domain. No referring URL, query, IP address or credential.
+        if not re.fullmatch(r'[a-zA-Z0-9][a-zA-Z0-9.-]*\.[a-zA-Z]{2,63}', label) or re.search(r'\d+\.\d+\.\d+\.\d+', label):
+            label = '(référent non retenu)'
+    else:
+        label = re.sub(r'[\x00-\x1f\x7f]', '', label)[:160]
+    hits = count(row['hits']['count'])
+    profiles = count(row['visitors']['count'])
+    if profiles > hits:
+        raise ValueError('Inconsistent GoAccess profiles')
+    return {'label': label, 'hits': hits, 'profiles': profiles, 'bytes': count(row['bytes']['count'])}
+
+
 def rows(raw, panel):
     data = raw.get(panel, {}).get('data', [])
-    if not isinstance(data, list) or len(data) > 10000:
+    if not isinstance(data, list) or len(data) > MAX_REPORT_ROWS:
         raise ValueError('Invalid GoAccess panel')
-    result = []
-    for row in data:
-        label = str(row['data'])
-        if panel == 'visitors':
-            if not re.fullmatch(r'\d{8}', label):
-                raise ValueError('Unsupported GoAccess date grain')
-            label = datetime.strptime(label, '%Y%m%d').date().isoformat()
-        elif panel in ('requests', 'static_requests', 'not_found'):
-            label = label.split('?', 1)[0].split('#', 1)[0][:500]
-            if not label.startswith('/') or label.startswith('//'):
-                label = '(requête hors chemin local)'
-        elif panel == 'referring_sites':
-            # Keep only a domain. No referring URL, query, IP address or credential.
-            if not re.fullmatch(r'[a-zA-Z0-9][a-zA-Z0-9.-]*\.[a-zA-Z]{2,63}', label) or re.search(r'\d+\.\d+\.\d+\.\d+', label):
-                label = '(référent non retenu)'
-        else:
-            label = re.sub(r'[\x00-\x1f\x7f]', '', label)[:160]
-        result.append({'label': label, 'hits': count(row['hits']['count']), 'profiles': count(row['visitors']['count']), 'bytes': count(row['bytes']['count'])})
-        if result[-1]['profiles'] > result[-1]['hits']:
-            raise ValueError('Inconsistent GoAccess profiles')
-    return result
+    return [qualified_row(row, panel) for row in data]
 
 
 def qualify(raw):
@@ -130,13 +148,14 @@ def qualify(raw):
     return {'requests': requests, 'dailyProfiles': profiles, 'bytes': sum(r['bytes'] for r in panels['visitors']), 'panels': panels}
 
 
-def run_aggregate(spool, output, without_bots, *, paris_dates=False, deadline=None):
+def run_aggregate(spool, output, without_bots, *, paris_dates=False, deadline=None, daily=False):
     date_format = '%Y%m%d:%H:%M:%S' if paris_dates else '%d/%b/%Y:%H:%M:%S %z'
     command = [
         GOACCESS, '-', '--no-global-config',
         '--log-format=%h %^[%x] "%r" %s %b "%R" "%u"',
         f'--datetime-format={date_format}', '--no-query-string',
-        '--anonymize-ip', '--max-items=10000', '--chunk-size=256', f'--output={output}',
+        '--anonymize-ip', f'--max-items={MAX_DAY_ROWS if daily else MAX_REPORT_ROWS}',
+        '--chunk-size=256', f'--output={output}',
     ]
     # With --tz, GoAccess 1.12 calls tzset() for each input timestamp.
     # These date and hour labels are already Paris civil time. A fixed engine
@@ -150,6 +169,8 @@ def run_aggregate(spool, output, without_bots, *, paris_dates=False, deadline=No
         command.append(f'--ignore-panel={panel}')
     if without_bots:
         command.append('--ignore-crawlers')
+    if daily:
+        command.append('--num-tests=0')
     remaining = COLLECTION_TIMEOUT_SECONDS if deadline is None else deadline - time.monotonic()
     if remaining <= 0:
         raise subprocess.TimeoutExpired(GOACCESS, COLLECTION_TIMEOUT_SECONDS)
@@ -158,7 +179,11 @@ def run_aggregate(spool, output, without_bots, *, paris_dates=False, deadline=No
         command, stdin=spool, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
         timeout=remaining, env=env, check=False,
     )
-    if process.returncode or not output.is_file() or output.stat().st_size > 20 * 1024 * 1024:
+    if process.returncode or not output.is_file():
+        raise ValueError('GoAccess generation failed; previous report retained')
+    if output.stat().st_size > (96 if daily else 20) * 1024 * 1024:
+        if daily:
+            raise UnsupportedDailyBatch('Daily GoAccess output exceeds its bound')
         raise ValueError('GoAccess generation failed; previous report retained')
 
 
@@ -193,26 +218,27 @@ def access_logs(log_dir):
     return files
 
 
-def spool_logs(log_dir, files, spool, *, paris_dates=False):
+@contextmanager
+def open_log(path, expected):
+    fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+    with os.fdopen(fd, 'rb') as raw:
+        opened = os.fstat(raw.fileno())
+        if not stat.S_ISREG(opened.st_mode) or (opened.st_dev, opened.st_ino) != expected:
+            raise ValueError('Access logs rotated during collection')
+        incoming = gzip.GzipFile(fileobj=raw) if path.suffix == '.gz' else raw
+        with incoming:
+            yield incoming, opened
+
+
+def spool_logs(log_dir, files, spool):
     size = 0
-    spool.seek(0)
-    spool.truncate()
-    for path, expected in files.items():
-        fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
-        with os.fdopen(fd, 'rb') as raw:
-            opened = os.fstat(raw.fileno())
-            if not stat.S_ISREG(opened.st_mode) or (opened.st_dev, opened.st_ino) != expected:
-                raise ValueError('Access logs rotated during collection')
-            incoming = gzip.GzipFile(fileobj=raw) if path.suffix == '.gz' else raw
-            with incoming:
-                while chunk := (
-                    incoming.readline(MAX_NORMALIZED_LINE + 1)
-                    if paris_dates else incoming.read(1024 * 1024)
-                ):
-                    size += len(chunk)
-                    if size > MAX_BYTES:
-                        raise AccessLogLimitExceeded('Access logs exceed the reviewed generation limit')
-                    spool.write(paris_line(chunk) if paris_dates else chunk)
+    for path, identity in files.items():
+        with open_log(path, identity) as (incoming, _):
+            while chunk := incoming.read(1024 * 1024):
+                size += len(chunk)
+                if size > MAX_BYTES:
+                    raise AccessLogLimitExceeded('Access logs exceed the reviewed generation limit')
+                spool.write(chunk)
     if access_logs(log_dir) != files:
         raise ValueError('Access logs rotated during collection')
     return size
@@ -246,20 +272,27 @@ def history_directory(report):
     return directory
 
 
+def private_database(directory, name):
+    database = directory / name
+    try:
+        meta = database.lstat()
+    except FileNotFoundError:
+        pass
+    else:
+        if not stat.S_ISREG(meta.st_mode) or meta.st_uid != os.geteuid() or meta.st_mode & 0o027:
+            raise ValueError('Unsafe audience database')
+    return sqlite3.connect(database)
+
+
 def preserve_history(report, today, observed):
     directory = history_directory(report)
-    database = directory / 'daily.sqlite3'
-    if database.exists() or database.is_symlink():
-        meta = database.lstat()
-        if not stat.S_ISREG(meta.st_mode) or meta.st_uid != os.geteuid() or meta.st_mode & 0o027:
-            raise ValueError('Unsafe audience history file')
     start = (today - timedelta(days=HISTORY_DAYS - 1)).isoformat()
     end = today.isoformat()
     # One row per day. Keep the larger observation when the oldest
     # days of the log window become partial or disappear during rotation.
     upsert = (' ON CONFLICT(day) DO UPDATE SET hits=excluded.hits, payload=excluded.payload'
               ' WHERE excluded.hits > hits')
-    with closing(sqlite3.connect(database)) as store, store:
+    with closing(private_database(directory, 'daily.sqlite3')) as store, store:
         store.execute('BEGIN IMMEDIATE')
         store.execute('CREATE TABLE IF NOT EXISTS recent'
                       ' (day TEXT PRIMARY KEY, hits INTEGER NOT NULL, payload TEXT NOT NULL)')
@@ -279,6 +312,222 @@ def preserve_history(report, today, observed):
     return {'startDate': start, 'endDate': end, 'days': days, 'archived': archived}
 
 
+def log_signature(info):
+    return f'{info.st_dev}:{info.st_ino}:{info.st_size}:{info.st_mtime_ns}:{info.st_ctime_ns}'
+
+
+def snapshot_lines(path, info, deadline):
+    compressed = path.suffix == '.gz'
+    remaining = info.st_size
+    with open_log(path, (info.st_dev, info.st_ino)) as (incoming, opened):
+        if compressed and log_signature(opened) != log_signature(info):
+            raise ValueError('Compressed access log changed during collection')
+        while compressed or remaining > 0:
+            if time.monotonic() >= deadline:
+                raise subprocess.TimeoutExpired(GOACCESS, COLLECTION_TIMEOUT_SECONDS)
+            limit = MAX_NORMALIZED_LINE + 1 if compressed else min(MAX_NORMALIZED_LINE + 1, remaining)
+            line = incoming.readline(limit)
+            if not line:
+                if not compressed:
+                    raise ValueError('Access log truncated during collection')
+                break
+            remaining -= len(line)
+            yield line
+        if compressed and log_signature(path.lstat()) != log_signature(info):
+            raise ValueError('Compressed access log changed during collection')
+
+
+def index_log(path, info, available, deadline):
+    size = 0
+    dates = {}
+    for line in snapshot_lines(path, info, deadline):
+        size += len(line)
+        if size > available:
+            raise AccessLogLimitExceeded('Access logs exceed the reviewed generation limit')
+        normalized, day = paris_line(line)
+        if day not in dates:
+            if len(dates) >= MAX_BATCH_DAYS:
+                raise UnsupportedDailyBatch('Too many dates in the log window')
+            dates[day] = sha256()
+        dates[day].update(normalized)
+    return size, {day.decode('ascii'): digest.hexdigest() for day, digest in dates.items()}
+
+
+def plan_batches(store, log_dir, files, deadline):
+    size = 0
+    batches = {}
+    signatures = []
+    for path, expected in files.items():
+        info = path.lstat()
+        if not stat.S_ISREG(info.st_mode) or (info.st_dev, info.st_ino) != expected:
+            raise ValueError('Access logs rotated during collection')
+        signature = log_signature(info)
+        signatures.append(signature)
+        cached = store.execute('SELECT bytes, days FROM source_log WHERE signature = ?', (signature,)).fetchone()
+        if cached is None:
+            length, dates = index_log(path, info, MAX_BYTES - size, deadline)
+            with store:
+                store.execute('INSERT OR REPLACE INTO source_log VALUES (?, ?, ?)',
+                              (signature, length, json.dumps(dates)))
+        else:
+            length, indexed = cached
+            dates = json.loads(indexed)
+        size += length
+        if size > MAX_BYTES:
+            raise AccessLogLimitExceeded('Access logs exceed the reviewed generation limit')
+        for day, digest in dates.items():
+            batches.setdefault(day, []).append((path, info, digest))
+        if len(batches) > MAX_BATCH_DAYS:
+            raise UnsupportedDailyBatch('Too many dates in the log window')
+    if access_logs(log_dir) != files:
+        raise ValueError('Access logs rotated during collection')
+    if not batches:
+        return []
+    engine = sha256(Path(GOACCESS).read_bytes()).digest()
+    with store:
+        placeholders = ','.join('?' for _ in signatures)
+        store.execute(f'DELETE FROM source_log WHERE signature NOT IN ({placeholders})', signatures)
+    return [(day, sources, sha256(engine + b''.join(bytes.fromhex(digest) for _, _, digest in sources)).digest())
+            for day, sources in batches.items()]
+
+
+def spool_day(day, sources, spool, deadline):
+    day_key = day.encode('ascii')
+    for path, info, expected in sources:
+        digest = sha256()
+        for line in snapshot_lines(path, info, deadline):
+            normalized, current = paris_line(line)
+            if current == day_key:
+                spool.write(normalized)
+                digest.update(normalized)
+        if digest.hexdigest() != expected:
+            raise ValueError('Access log changed after indexing')
+
+
+def batch_records(path, day, scope):
+    with path.open(encoding='utf-8') as stream:
+        raw = json.load(stream)
+    general = raw['general']
+    visitors = rows(raw, 'visitors')
+    if (len(visitors) > 1 or any(row['label'].replace('-', '') != day for row in visitors)
+            or sum(row['hits'] for row in visitors) != count(general['valid_requests'])
+            or sum(row['profiles'] for row in visitors) != count(general['unique_visitors'])):
+        raise ValueError('Daily metrics disagree with GoAccess summary')
+    for panel in PANELS:
+        section = raw.get(panel, {})
+        data = section.get('data', [])
+        if not isinstance(data, list) or len(data) >= MAX_DAY_ROWS:
+            raise UnsupportedDailyBatch('Daily GoAccess panel is truncated')
+        # GoAccess reports the raw item count even when the JSON has only top
+        # items. For hierarchical panels that count includes child keys.
+        if panel not in ('browsers', 'status_codes') and section:
+            if len(data) != count(section['metadata']['data']['total']['value']):
+                raise UnsupportedDailyBatch('Daily GoAccess panel is incomplete')
+        for item in data:
+            row = qualified_row(item, panel)
+            # The native request key includes method and protocol. Preserve
+            # distinct keys without retaining the raw label or those fields.
+            key = json.dumps([item['data'], item.get('method'), item.get('protocol')], separators=(',', ':'))
+            identity = sha256(key.encode('utf-8')).digest()
+            yield day, scope, panel, identity, row['label'], row['hits'], row['profiles'], row['bytes']
+
+
+def cached_view(store, scope):
+    panels = {}
+    for panel in PANELS:
+        order = 'label, identity' if panel in ('visitors', 'visit_time') else 'total_hits DESC, label, identity'
+        results = store.execute(
+            'SELECT label, SUM(hits) AS total_hits, SUM(profiles), SUM(bytes)'
+            ' FROM metric JOIN snapshot USING (day) WHERE scope = ? AND panel = ?'
+            f' GROUP BY identity, label ORDER BY {order} LIMIT ?', (scope, panel, MAX_REPORT_ROWS),
+        )
+        panels[panel] = [dict(label=label, hits=count(hits), profiles=count(profiles), bytes=count(size))
+                         for label, hits, profiles, size in results]
+    return {'requests': count(sum(row['hits'] for row in panels['visitors'])),
+            'dailyProfiles': count(sum(row['profiles'] for row in panels['visitors'])),
+            'bytes': count(sum(row['bytes'] for row in panels['visitors'])), 'panels': panels}
+
+
+def cached_reports(log_dir, files, state, directory, deadline):
+    with closing(private_database(state, 'goaccess-rollup-v1.sqlite3')) as store:
+        store.execute('PRAGMA foreign_keys=ON')
+        store.execute('CREATE TABLE IF NOT EXISTS source_log ('
+                      'signature TEXT PRIMARY KEY, bytes INTEGER NOT NULL, days TEXT NOT NULL)')
+        store.execute('CREATE TABLE IF NOT EXISTS batch (day TEXT PRIMARY KEY, digest BLOB NOT NULL)')
+        store.execute('CREATE TABLE IF NOT EXISTS metric ('
+                      'day TEXT NOT NULL REFERENCES batch(day) ON DELETE CASCADE, scope INTEGER NOT NULL,'
+                      ' panel TEXT NOT NULL, identity BLOB NOT NULL, label TEXT NOT NULL,'
+                      ' hits INTEGER NOT NULL, profiles INTEGER NOT NULL, bytes INTEGER NOT NULL,'
+                      ' PRIMARY KEY (day, scope, panel, identity)) WITHOUT ROWID')
+        batches = plan_batches(store, log_dir, files, deadline)
+        if not batches:
+            return None, None
+        store.execute('CREATE TEMP TABLE snapshot (day TEXT PRIMARY KEY, digest BLOB NOT NULL)')
+        with store:
+            store.executemany('INSERT INTO snapshot VALUES (?, ?)', ((day, digest) for day, _, digest in batches))
+            store.execute('DELETE FROM batch WHERE day NOT IN (SELECT day FROM snapshot)')
+        stored = dict(store.execute('SELECT day, digest FROM batch'))
+        # Complete older, stable days first so a growing live day cannot keep
+        # invalidating the only batch that fits on subsequent runs.
+        pending = sorted(((day, spool, digest) for day, spool, digest in batches if stored.get(day) != digest),
+                         key=lambda item: item[0])
+        all_report = directory / 'all.json'
+        filtered_report = directory / 'filtered.json'
+        for index, (day, sources, digest) in enumerate(pending):
+            try:
+                # Only one day's expanded input exists at a time, outside the
+                # runtime directory (which may be tmpfs).
+                with tempfile.TemporaryFile(dir=state) as spool:
+                    spool_day(day, sources, spool, deadline)
+                    run_aggregate(spool, all_report, False, paris_dates=True, deadline=deadline, daily=True)
+                    run_aggregate(spool, filtered_report, True, paris_dates=True, deadline=deadline, daily=True)
+            except subprocess.TimeoutExpired as error:
+                if index:
+                    raise CacheWarmup(len(batches) - len(pending) + index, len(batches)) from error
+                raise
+            with store:
+                store.execute('DELETE FROM batch WHERE day = ?', (day,))
+                store.execute('INSERT INTO batch VALUES (?, ?)', (day, digest))
+                for scope, path in enumerate((all_report, filtered_report)):
+                    store.executemany('INSERT INTO metric VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
+                                      batch_records(path, day, scope))
+                    path.unlink()
+        if access_logs(log_dir) != files:
+            raise ValueError('Access logs rotated during collection')
+        with store:
+            store.execute('BEGIN IMMEDIATE')
+            (ready,) = store.execute('SELECT COUNT(*) FROM batch JOIN snapshot USING (day, digest)').fetchone()
+            if ready != len(batches):
+                raise ValueError('GoAccess cache changed during generation')
+            all_traffic = cached_view(store, 0)
+            filtered = cached_view(store, 1)
+            if not all_traffic['panels']['visitors']:
+                raise ValueError('No daily observations from GoAccess')
+    print(f'GoAccess: {len(batches)} days, {len(pending)} parsed, {len(batches) - len(pending)} reused',
+          file=sys.stderr, flush=True)
+    return all_traffic, filtered
+
+
+def full_reports(log_dir, files, state, directory, deadline):
+    all_report = directory / 'all.json'
+    filtered_report = directory / 'filtered.json'
+    with tempfile.TemporaryFile(dir=state) as spool:
+        if not spool_logs(log_dir, files, spool):
+            return None, None
+        run_aggregate(spool, all_report, False, deadline=deadline)
+        run_aggregate(spool, filtered_report, True, deadline=deadline)
+    return read_aggregate(all_report, False), read_aggregate(filtered_report, True)
+
+
+def record_warmup(state, progress):
+    with tempfile.TemporaryDirectory(dir=state, prefix='.warmup-') as name:
+        marker = Path(name) / 'warmup.json'
+        marker.write_text(json.dumps({'completedDays': progress.complete, 'totalDays': progress.expected}))
+        os.replace(marker, state / marker.name)
+    print(f'GoAccess: cache warming up ({progress.complete}/{progress.expected} days); previous report retained',
+          file=sys.stderr, flush=True)
+
+
 def generate(log_dir=LOG_DIR, report=REPORT, runtime=RUNTIME, *, now=None):
     os.umask(0o027)
     deadline = time.monotonic() + COLLECTION_TIMEOUT_SECONDS
@@ -286,32 +535,22 @@ def generate(log_dir=LOG_DIR, report=REPORT, runtime=RUNTIME, *, now=None):
     today = now.astimezone(PARIS).date()
     files = access_logs(log_dir)
     payload = {'schemaVersion': 1, 'generatedAt': now.isoformat(), 'engine': 'GoAccess', 'status': 'waiting', 'logFiles': len(files), 'all': None, 'withoutKnownBots': None}
+    state = history_directory(report)
     with tempfile.TemporaryDirectory(dir=runtime, prefix='build-') as temporary:
         directory = Path(temporary)
-        all_report = directory / 'all.json'
-        filtered_report = directory / 'filtered.json'
-        # A spool on the private state filesystem avoids charging the whole
-        # expanded log to tmpfs when the service runtime is in memory.
-        with tempfile.TemporaryFile(dir=history_directory(report)) as spool:
-            paris_dates = True
+        if files:
             try:
-                size = spool_logs(log_dir, files, spool, paris_dates=True)
-            except UnsupportedLogTimestamp:
-                # Replay the exact original bytes for nonstandard timestamps
-                # and incomplete lines.
-                paris_dates = False
-                size = spool_logs(log_dir, files, spool)
-            if size:
-                run_aggregate(
-                    spool, all_report, False, paris_dates=paris_dates, deadline=deadline,
-                )
-                run_aggregate(
-                    spool, filtered_report, True, paris_dates=paris_dates, deadline=deadline,
-                )
-        if size:
-            # Release the spool and both engine processes before decoding JSON.
-            payload['all'] = read_aggregate(all_report, False)
-            payload['withoutKnownBots'] = read_aggregate(filtered_report, True)
+                payload['all'], payload['withoutKnownBots'] = cached_reports(log_dir, files, state, directory, deadline)
+            except (UnsupportedLogTimestamp, UnsupportedDailyBatch) as error:
+                print(f'GoAccess: {type(error).__name__}; parsing the original snapshot', file=sys.stderr, flush=True)
+                # The original bytes and parser retain their previous semantics.
+                for output in (directory / 'all.json', directory / 'filtered.json'):
+                    output.unlink(missing_ok=True)
+                payload['all'], payload['withoutKnownBots'] = full_reports(log_dir, files, state, directory, deadline)
+            except CacheWarmup as progress:
+                record_warmup(state, progress)
+                return None
+        if payload['all'] is not None:
             if payload['withoutKnownBots']['requests'] > payload['all']['requests']:
                 raise ValueError('Inconsistent crawler-filtered total')
             payload['status'] = 'ready'
@@ -330,6 +569,7 @@ def generate(log_dir=LOG_DIR, report=REPORT, runtime=RUNTIME, *, now=None):
                 os.fsync(output.fileno())
             if temporary_report.stat().st_size > 20 * 1024 * 1024:
                 raise ValueError('Generated report exceeds its bound')
+            (state / 'warmup.json').unlink(missing_ok=True)
             os.replace(temporary_report, report)
     return payload
 
