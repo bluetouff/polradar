@@ -48,6 +48,13 @@ export const date = (value: string) =>
     timeZone: 'Europe/Paris',
   }).format(new Date(`${value}T12:00:00Z`));
 export const number = (value: number) => value.toLocaleString('fr-FR');
+export async function dataDigest(bytes: BufferSource) {
+  const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', bytes));
+  return Array.from(digest, (byte) => byte.toString(16).padStart(2, '0')).join(
+    '',
+  );
+}
+
 export async function publicData<T>(
   path:
     | '/api/radar/signaux.json'
@@ -68,7 +75,7 @@ export async function publicData<T>(
     | '/api/radar/explorer.json'
     | '/en/radar/explorer/data.json'
     | '/api/presentations-en.json'
-    | `/data/comparaisons/${string}.json`,
+    | `/data/comparateur/${string}.json`,
   expectedDigest?: string,
 ): Promise<T> {
   const response = await fetch(path, {
@@ -84,11 +91,7 @@ export async function publicData<T>(
   const digestExpected = expectedDigest ?? stamp?.content;
   if (!digestExpected) return response.json();
   const buffer = await response.arrayBuffer();
-  const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', buffer));
-  const hex = Array.from(digest, (byte) =>
-    byte.toString(16).padStart(2, '0'),
-  ).join('');
-  if (hex !== digestExpected)
+  if ((await dataDigest(buffer)) !== digestExpected)
     throw new DataEditionError('Édition des données différente');
   return JSON.parse(new TextDecoder().decode(buffer)) as T;
 }
@@ -112,7 +115,14 @@ export function download(content: string, type: string, filename: string) {
 }
 export function measureCard(
   measure: Measure,
-  data: Corpus,
+  data: {
+    candidates: Pick<
+      Corpus['candidates'][number],
+      'id' | 'name' | 'withdrawnOn'
+    >[];
+    themes: Pick<Corpus['themes'][number], 'id' | 'label'>[];
+    sources: Corpus['sources'];
+  },
   compact = false,
   level: 'h3' | 'h4' = 'h3',
   version?: Corpus['versions'][number],

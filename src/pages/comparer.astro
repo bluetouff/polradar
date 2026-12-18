@@ -3,9 +3,9 @@ import Base from '../layouts/Base.astro';
 import CandidatePortrait from '../components/CandidatePortrait.astro';
 import ComparePicker from '../components/ComparePicker.astro';
 import Icon from '../components/Icon.astro';
-import { candidates, themes } from '../lib/data';
+import { candidates, themes, meta } from '../lib/data';
 import { questions, questionThemes } from '../lib/questions';
-import { comparisonReadings } from '../lib/comparison-readings';
+import { comparisonCatalogue } from '../lib/comparison-packs';
 import { digitalLawRoot } from '../lib/digital-law.mjs';
 import { maxComparisonCandidates } from '../lib/compare-selection';
 import { economicScenariosPath } from '../lib/economic-scenarios';
@@ -14,10 +14,6 @@ import '../styles/comparison-tabs.css';
 import '../styles/compare-heading.css';
 import '../styles/questions.css';
 import '../styles/documentary-indicators.css';
-
-const readingsByTheme = new Map(
-  comparisonReadings.map(({ theme, digest }) => [theme, digest]),
-);
 ---
 
 <Base
@@ -65,6 +61,8 @@ const readingsByTheme = new Map(
     class="compare-builder"
     action="/comparer/"
     data-revision={sourceCommit}
+    data-corpus-updated={meta.corpusUpdated}
+    data-catalogue={comparisonCatalogue}
     inert
   >
     <section class="compare-subject" aria-labelledby="compare-subject-title">
@@ -112,10 +110,7 @@ const readingsByTheme = new Map(
         {questionThemes.map((theme) => {
           const rows = questions.filter((row) => row.theme === theme.id);
           return rows.length ? (
-            <optgroup
-              label={theme.label}
-              data-reading={readingsByTheme.get(theme.id)}
-            >
+            <optgroup label={theme.label}>
               {rows.map((question) => (
                 <option
                   value={question.id}
@@ -212,7 +207,12 @@ const readingsByTheme = new Map(
               <select id={`compare-candidate-${index}`}>
                 <option value="">Choisir un candidat</option>
                 {candidates.map((c) => (
-                  <option value={c.id} data-name={c.name} data-party={c.party}>
+                  <option
+                    value={c.id}
+                    data-name={c.name}
+                    data-party={c.party}
+                    data-withdrawn={c.withdrawnOn}
+                  >
                     {c.name}
                     {c.withdrawnOn ? ' · candidature retirée' : ''}
                   </option>

@@ -207,7 +207,7 @@ test('une erreur de chargement préserve la comparaison initiale', async ({
   page,
 }) => {
   let downloads = 0;
-  await page.route('**/api/corpus.json', (route) => {
+  await page.route('**/data/comparateur/*.json', (route) => {
     downloads++;
     return route.abort();
   });

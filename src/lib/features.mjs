@@ -640,7 +640,7 @@ export function safePreferences(raw, candidates, themes) {
 }
 /**
  * @param {import('./data').Measure[]} measures
- * @param {import('./data').Candidate[]} candidates
+ * @param {Pick<import('./data').Candidate, 'id' | 'name'>[]} candidates
  * @returns {Array<{key:string,label:string,unit:string,values:Array<{candidate:string,name:string,value:number,measureId:string,condition?:string}>}>}
  */
 export function metricGroups(measures, candidates) {

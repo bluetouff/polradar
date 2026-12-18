@@ -1,7 +1,5 @@
 import { initGallery } from './compare-gallery';
 import {
-  corpus,
-  publicData,
   el,
   anchor,
   measureCard,
@@ -16,7 +14,10 @@ import {
   comparisonParameters,
   comparisonPath,
 } from '../lib/selection-links.mjs';
-import type { DocumentaryRepers } from '../lib/documentary-indicators';
+import type {
+  ComparisonManifest,
+  QuestionReading,
+} from '../lib/comparison-data-types';
 import {
   documentaryConditionPanel,
   appendConditions,
@@ -34,53 +35,10 @@ import {
 import {
   comparisonIds,
   comparisonSlots,
-  matchesComparisonTheme as matchesTheme,
   maxComparisonCandidates,
 } from '../lib/compare-selection';
 import type { Corpus } from '../lib/data';
 
-interface QuestionReading {
-  indicators?: DocumentaryRepers[];
-  versions: string[];
-  candidates: number;
-  coverage: Record<string, string>;
-  alerts: Record<string, string>;
-  complements: { versionId: string; justification: string }[];
-  reviews: {
-    candidate: string;
-    sourceId: string;
-    locator: string;
-    checked: string;
-  }[];
-  scopeNotes?: Record<string, string>;
-  context?: string;
-  positions?: { label: string; versions: string[] }[];
-  related?: { label: string; href: string };
-}
-const readingsByTheme = new Map<
-  string,
-  Promise<Record<string, QuestionReading>>
->();
-async function subjectReading(option: HTMLOptionElement) {
-  const digest = option.parentElement?.dataset.reading ?? '';
-  if (!/^[a-f0-9]{64}$/.test(digest))
-    throw Error('Édition des questions absente');
-  let pending = readingsByTheme.get(digest);
-  if (!pending) {
-    pending = publicData<Record<string, QuestionReading>>(
-      `/data/comparaisons/${digest}.json`,
-      digest,
-    ).catch((error) => {
-      readingsByTheme.delete(digest);
-      throw error;
-    });
-    readingsByTheme.set(digest, pending);
-  }
-  const rows = await pending;
-  if (!Object.hasOwn(rows, option.value))
-    throw Error('Question absente de cette édition');
-  return rows[option.value];
-}
 const coverageLabels: Record<string, string> = {
   mesure: 'Proposition de campagne',
   declaration: 'Déclaration publique',
@@ -149,9 +107,20 @@ function start() {
   pinned.disabled = !currentRevision;
   nativeShare.hidden = typeof navigator.share !== 'function';
   let fixedRevision: string | null = null;
-  const valid = new Set(
-    Array.from(selects[0].options, (option) => option.value).filter(Boolean),
-  );
+  const candidates = Array.from(selects[0].options)
+    .filter(({ value }) => value)
+    .map(({ value, dataset }) => ({
+      id: value,
+      name: dataset.name!,
+      party: dataset.party!,
+      withdrawnOn: dataset.withdrawn,
+    }));
+  const themes = Array.from(themeSelect.options, ({ value, text }) => ({
+    id: value,
+    label: text,
+  }));
+  const corpusUpdated = form.dataset.corpusUpdated!;
+  const valid = new Set(candidates.map(({ id }) => id));
   const slots = selects.map((select) => ({
     wrapper: select.parentElement!,
     earlier: select.parentElement!.querySelector<HTMLButtonElement>(
@@ -287,10 +256,14 @@ function start() {
     );
   }
   let generation = 0;
+  let request = new AbortController();
   let exportData: string | undefined;
   let savedView: { parameters: URLSearchParams; title: string } | undefined;
   async function render(focus = false, save?: 'push' | 'replace') {
     const ticket = ++generation;
+    request.abort();
+    request = new AbortController();
+    const signal = request.signal;
     const active = [
       ...new Set(
         selects
@@ -410,20 +383,32 @@ function start() {
       address !== location.pathname + location.search + location.hash
     )
       history.pushState(null, '', address);
-    if (subject) {
-      feedback.textContent = 'Chargement des réponses à cette question…';
+    let manifest: ComparisonManifest | undefined;
+    let loader: typeof import('./compare-data') | undefined;
+    if (subject || active.length >= 2) {
+      feedback.textContent = subject
+        ? 'Chargement des réponses à cette question…'
+        : 'Chargement des propositions…';
       document.querySelector('#comparison-metrics')!.replaceChildren();
       try {
-        reading = await subjectReading(subject);
+        loader = await import('./compare-data');
+        manifest = await loader.comparisonManifest(
+          form.dataset.catalogue,
+          subject ? 'questions' : 'themes',
+          (subject ?? theme).value,
+        );
       } catch {
         if (ticket === generation)
-          feedback.textContent =
-            'Les données de comparaison sont indisponibles. Le lien « Voir toutes les réponses » ouvre la question et ses sources.';
+          feedback.textContent = subject
+            ? 'Les données de comparaison sont indisponibles. Le lien « Voir toutes les réponses » ouvre la question et ses sources.'
+            : 'Le corpus interactif n’a pas pu être chargé. Les propositions restent accessibles depuis les pages thématiques.';
         return;
       }
       if (ticket !== generation) return;
-      document.querySelector('#comparison-note')!.textContent =
-        reading.context ?? '';
+      reading = manifest.reading ?? null;
+      if (reading)
+        document.querySelector('#comparison-note')!.textContent =
+          reading.context ?? '';
     }
     questionCoverage.hidden = !reading;
     questionCoverage.textContent = reading
@@ -447,7 +432,12 @@ function start() {
     document.querySelector('#comparison-metrics')!.replaceChildren();
     let data;
     try {
-      data = await corpus();
+      data = await loader!.comparisonData(
+        manifest!,
+        active,
+        includeArchives,
+        signal,
+      );
     } catch {
       if (ticket === generation)
         feedback.textContent =
@@ -460,7 +450,8 @@ function start() {
     const versionsById = new Map(
       data.versions.map((version) => [version.id, version]),
     );
-    const selected = data.candidates.filter(({ id }) => active.includes(id));
+    const selected = candidates.filter(({ id }) => active.includes(id));
+    const cardData = { candidates: selected, themes, sources: data.sources };
     const measuresById = new Map(data.measures.map((m) => [m.id, m]));
     const showCoalition = active.some((id) =>
       coalitionProjectDossiers.includes(id),
@@ -501,23 +492,13 @@ function start() {
               { ...version.snapshot, id, parentId, candidate, theme, revision },
             ];
           })
-      : data.measures.filter(
-          (measure) =>
-            active.includes(measure.candidate) &&
-            matchesTheme(measure, themeId) &&
-            !isCoalitionProjectMeasure(measure) &&
-            (measure.scope !== 'archive' || includeArchives),
-        );
+      : data.measures.filter((measure) => !isCoalitionProjectMeasure(measure));
     const sharedProgramme = showCoalition
       ? subject
         ? complements
             .filter(({ shared }) => shared)
             .map(({ measure }) => measure)
-        : data.measures.filter(
-            (measure) =>
-              isCoalitionProjectMeasure(measure) &&
-              matchesTheme(measure, themeId),
-          )
+        : data.measures.filter(isCoalitionProjectMeasure)
       : [];
     if (sharedProgramme.length) {
       const section = el('section'),
@@ -608,7 +589,7 @@ function start() {
           body.append(
             measureCard(
               measure,
-              data,
+              cardData,
               true,
               'h4',
               vByMeasure.get(measure.id),
@@ -618,12 +599,7 @@ function start() {
       } else {
         const reviews =
           reading?.reviews.filter(({ candidate }) => candidate === id) ?? [];
-        const old = data.measures.some(
-          (measure) =>
-            measure.candidate === id &&
-            matchesTheme(measure, themeId) &&
-            measure.scope === 'archive',
-        );
+        const old = Boolean(manifest?.candidates[id]?.archive);
         body.append(
           el(
             'h4',
@@ -667,15 +643,7 @@ function start() {
             body.append(details, el('p', review.locator));
           }
         }
-        if (
-          subjectTheme &&
-          data.measures.some(
-            (measure) =>
-              measure.candidate === id &&
-              matchesTheme(measure, subjectTheme.value) &&
-              measure.scope !== 'archive',
-          )
-        ) {
+        if (subjectTheme && manifest?.themeCandidates?.includes(id)) {
           const details = el('p');
           details.append(
             anchor(
@@ -689,7 +657,7 @@ function start() {
       for (const { measure, version, justification } of extra) {
         body.append(
           el('p', 'Complément · ' + justification, 'compare-complement'),
-          measureCard(measure, data, true, 'h4', version),
+          measureCard(measure, cardData, true, 'h4', version),
         );
       }
       const footer = el('footer');
@@ -716,10 +684,7 @@ function start() {
       resultPanels.push({ id, card, jump, tab });
     }
     const metrics = document.querySelector<HTMLElement>('#comparison-metrics')!;
-    renderMetricPlots(
-      metrics,
-      comparableMetricGroups(relevant, data.candidates),
-    );
+    renderMetricPlots(metrics, comparableMetricGroups(relevant, selected));
     if (subject)
       metrics.append(anchor('Voir toutes les réponses', questionDetail.href));
     const indicators = active.flatMap((id) =>
@@ -793,7 +758,7 @@ function start() {
     for (const { sourceId } of reviews) sourceIds.add(sourceId);
     exportData = JSON.stringify(
       {
-        corpusUpdated: data.meta.corpusUpdated,
+        corpusUpdated,
         sourceCommit: form.dataset.revision ?? null,
         theme: themeId,
         candidates: active,
@@ -836,7 +801,7 @@ function start() {
       heading.focus({ preventScroll: true });
       comparison.scrollIntoView({ block: 'start' });
     }
-    feedback.textContent = `${available} candidature${available > 1 ? 's' : ''} renseignée${available > 1 ? 's' : ''} sur ${active.length} · ${relevant.length} fiche${relevant.length > 1 ? 's' : ''} · corpus du ${date(data.meta.corpusUpdated)}`;
+    feedback.textContent = `${available} candidature${available > 1 ? 's' : ''} renseignée${available > 1 ? 's' : ''} sur ${active.length} · ${relevant.length} fiche${relevant.length > 1 ? 's' : ''} · corpus du ${date(corpusUpdated)}`;
   }
   document.getElementById('comparison-edit')!.addEventListener('click', () => {
     form.focus({ preventScroll: true });

@@ -4,7 +4,7 @@ import { metricGroups } from './features.mjs';
  * A numeric key can cover several rules. Keep their labels distinct while the
  * common grouping checks units and the renderer shows each entry's conditions.
  * @param {import('./data').Measure[]} measures
- * @param {import('./data').Candidate[]} candidates
+ * @param {Pick<import('./data').Candidate, 'id' | 'name'>[]} candidates
  */
 export function comparableMetricGroups(measures, candidates) {
   return metricGroups(
