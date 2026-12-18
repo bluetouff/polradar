@@ -1,8 +1,9 @@
 import { createHash, randomUUID } from 'node:crypto';
+import { constants } from 'node:fs';
 import {
   readFile,
   readdir,
-  lstat,
+  open,
   writeFile,
   rename,
   unlink,
@@ -884,6 +885,38 @@ async function saveBriefDrafts(raw, db, target) {
   );
 }
 
+export async function readEditorialArtifact(target) {
+  const file = await open(
+    target,
+    constants.O_RDONLY | constants.O_NOFOLLOW | constants.O_NONBLOCK,
+  );
+  try {
+    const stat = await file.stat();
+    if (!stat.isFile() || stat.size > 1024 * 1024)
+      throw Error('Artefact invalide');
+    const bytes = Buffer.alloc(stat.size + 1);
+    let length = 0;
+    while (length < bytes.length) {
+      const { bytesRead } = await file.read(
+        bytes,
+        length,
+        bytes.length - length,
+      );
+      if (!bytesRead) break;
+      length += bytesRead;
+    }
+    if (length !== stat.size)
+      throw Error('Artefact modifié pendant la lecture');
+    return JSON.parse(
+      new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(
+        bytes.subarray(0, length),
+      ),
+    );
+  } finally {
+    await file.close();
+  }
+}
+
 async function main() {
   const mode = process.argv[2];
   if (
@@ -895,9 +928,7 @@ async function main() {
     '../artifacts/editorial/edition.json',
     import.meta.url,
   );
-  const stat = await lstat(target);
-  if (!stat.isFile() || stat.size > 1024 * 1024)
-    throw Error('Artefact invalide');
+  const raw = await readEditorialArtifact(target);
   const db = Object.fromEntries(
     await Promise.all(
       Object.entries(files).map(async ([k, name]) => [
@@ -909,7 +940,6 @@ async function main() {
   const before = Object.fromEntries(
     writable.map((k) => [k, JSON.stringify(db[k])]),
   );
-  const raw = JSON.parse(await readFile(target, 'utf8'));
   const programmeReview = integrate(
     raw,
     db,

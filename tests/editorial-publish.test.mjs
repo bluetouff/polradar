@@ -1,7 +1,33 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { integrate, pendingBriefs } from '../scripts/publish-editorial.mjs';
+import { mkdtemp, rm, symlink, truncate, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import {
+  integrate,
+  pendingBriefs,
+  readEditorialArtifact,
+} from '../scripts/publish-editorial.mjs';
 import { editorialSections } from '../src/lib/editorial-reviews.mjs';
+test('le relevé éditorial doit être un fichier ordinaire dans la limite de lecture', async () => {
+  const temp = await mkdtemp(join(tmpdir(), 'polradar-editorial-'));
+  try {
+    const ordinary = join(temp, 'observations.json');
+    await writeFile(ordinary, '{"checks":[]}');
+    assert.deepEqual(await readEditorialArtifact(ordinary), { checks: [] });
+    const shortcut = join(temp, 'alias.json');
+    await symlink(ordinary, shortcut);
+    await assert.rejects(readEditorialArtifact(shortcut));
+    await assert.rejects(readEditorialArtifact(temp), /Artefact invalide/);
+    await truncate(ordinary, 1024 * 1024 + 1);
+    await assert.rejects(readEditorialArtifact(ordinary), /Artefact invalide/);
+    await writeFile(ordinary, Buffer.from([0x22, 0xff, 0x22]));
+    await assert.rejects(readEditorialArtifact(ordinary), TypeError);
+  } finally {
+    await rm(temp, { recursive: true, force: true });
+  }
+});
+
 const keys = Object.keys(editorialSections);
 const day = '2026-11-21',
   at = day + 'T18:00:00.000Z',
