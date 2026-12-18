@@ -396213,5 +396213,40 @@
       "edition": "Entretien d’Édouard Philippe sur BFMTV, 15 décembre 2026",
       "checked": "2026-12-18"
     }
+  },
+  {
+    "id": "lisnard-carte-scolaire-financement-v4",
+    "measureId": "lisnard-carte-scolaire-financement",
+    "number": 4,
+    "kind": "correction",
+    "observedOn": "2026-12-18",
+    "recordedAt": "2026-12-18T19:30:30.159Z",
+    "summary": "La fiche réunit le mécanisme de financement déjà documenté et les précisions du 18 décembre sur la sectorisation et les admissions.",
+    "snapshot": {
+      "title": "Supprimer la carte scolaire et financer l’établissement choisi en ville",
+      "description": "En ville, David Lisnard veut supprimer la sectorisation. Le financement public suivrait le choix des familles. Le candidat propose de maintenir la sectorisation en zone rurale et un établissement public de référence par ancien canton, y compris en ville. La dotation suivrait l’élève et serait majorée selon la pauvreté de sa famille, son handicap ou, temporairement, s’il est allophone. Lorsqu’un établissement ne peut accueillir tous les demandeurs, il pourrait choisir une partie de ses élèves. Un tirage au sort répartirait les autres places, avec des priorités pour les élèves déjà inscrits, les fratries et le handicap.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "ed-src-9782c7f2bef0b015ad5e",
+          "locator": "Réponses sur la carte scolaire, la dotation par élève et les admissions quand un établissement est complet."
+        },
+        {
+          "sourceId": "ed-src-cf651445ed12afd7e2e2",
+          "locator": "Réponse sur les émeutes et l’intégration, passage sur la carte scolaire et le financement public."
+        },
+        {
+          "sourceId": "lisnard-crayon-2026",
+          "locator": "Section consacrée au travail, aux retraites et à l’école, passage sur la carte scolaire."
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Entretien de David Lisnard dans Valeurs actuelles, republié le 18 décembre 2026 par Nouvelle Énergie",
+      "checked": "2026-12-18"
+    }
   }
 ]

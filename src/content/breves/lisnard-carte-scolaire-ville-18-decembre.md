@@ -14,4 +14,4 @@ Quand les places manquent, il prévoit que l’établissement choisisse une part
 
 Le 15 décembre, Édouard Philippe s’est prononcé pour le maintien de la carte scolaire sur BFMTV. Il défend davantage d’autonomie pour les établissements et estime que les mettre en concurrence les pousserait à sélectionner leurs élèves. [Entretien de Philippe, passage sur la carte scolaire](https://www.youtube.com/watch?v=ZdgBdbhKZrU&t=566s).
 
-[La mesure de David Lisnard](/mesures/lisnard-carte-scolaire-financement/#version-3) · [La position d’Édouard Philippe](/mesures/philippe-maintien-carte-scolaire/#version-1) · [Comparer la gouvernance des écoles](/questions/education-gouvernance-ecoles/).
+[La mesure de David Lisnard](/mesures/lisnard-carte-scolaire-financement/#version-4) · [La position d’Édouard Philippe](/mesures/philippe-maintien-carte-scolaire/#version-1) · [Comparer la gouvernance des écoles](/questions/education-gouvernance-ecoles/).

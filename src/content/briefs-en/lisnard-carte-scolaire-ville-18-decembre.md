@@ -1,5 +1,5 @@
 ---
-from: e56c137b0b196e105ab6165b3bd3ee06ccdfc47c24c7a8555d338d23f80d3411
+from: 087eea772609b1391ea109ed1e7bea4867570a9ec7598fcaa36907433dbfebb2
 alt: 'A school building above a street map.'
 ---
 
