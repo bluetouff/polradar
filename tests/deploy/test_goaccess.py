@@ -2,7 +2,10 @@ from datetime import datetime, timezone
 import gzip
 import importlib.util
 import json
+import os
 from pathlib import Path
+import shutil
+import subprocess
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -48,11 +51,12 @@ class GoAccessTests(unittest.TestCase):
     def test_rebuild_is_idempotent_and_failure_keeps_last_report(self):
         with tempfile.TemporaryDirectory() as temp:
             root=Path(temp);logs=root/'logs';logs.mkdir();(logs/'access.log').write_text('fixture-only\n');runtime=root/'run';runtime.mkdir();report=root/'report.json'
-            with patch.object(generator,'aggregate',return_value=generator.qualify(self.raw())):
+            with patch.object(generator,'run_aggregate'), \
+                    patch.object(generator,'read_aggregate',return_value=generator.qualify(self.raw())):
                 a=generator.generate(logs,report,runtime);b=generator.generate(logs,report,runtime)
             self.assertEqual(a['all'],b['all'])
             previous=report.read_bytes()
-            with patch.object(generator,'aggregate',side_effect=ValueError('failed')):
+            with patch.object(generator,'run_aggregate',side_effect=ValueError('failed')):
                 with self.assertRaises(ValueError):generator.generate(logs,report,runtime)
             self.assertEqual(report.read_bytes(),previous)
 
@@ -99,8 +103,8 @@ class GoAccessTests(unittest.TestCase):
             files = generator.access_logs(logs)
             live.rename(logs / 'access.log.1')
             live.write_text('after rotation')
-            with self.assertRaisesRegex(ValueError, 'rotated'):
-                generator.spool_logs(logs, files, root / 'spool')
+            with tempfile.TemporaryFile(dir=root) as spool, self.assertRaisesRegex(ValueError, 'rotated'):
+                generator.spool_logs(logs, files, spool)
             (logs / 'access.log.1.gz').touch()
             with self.assertRaisesRegex(ValueError, 'Unexpected access-log set'):
                 generator.access_logs(logs)
@@ -114,15 +118,15 @@ class GoAccessTests(unittest.TestCase):
             journal = logs / 'access.log'
             journal.write_bytes(b'current\n')
             (logs / 'access.log.1.gz').write_bytes(gzip.compress(b'archive\n' * 8))
-            spool = root / 'spool'
             files = generator.access_logs(logs)
-            with patch.object(generator, 'MAX_BYTES', 72):
+            with tempfile.TemporaryFile(dir=root) as spool, patch.object(generator, 'MAX_BYTES', 72):
                 self.assertEqual(generator.spool_logs(logs, files, spool), 72)
-                self.assertEqual(len(spool.read_bytes()), 72)
+                spool.seek(0)
+                self.assertEqual(len(spool.read()), 72)
                 journal.write_bytes(b'current\n!')
                 report = root / 'report.json'
                 report.write_bytes(b'last-valid-report')
-                with patch.object(generator, 'aggregate') as aggregate:
+                with patch.object(generator, 'run_aggregate') as aggregate:
                     with self.assertRaises(generator.AccessLogLimitExceeded):
                         generator.generate(logs, report, root)
                 aggregate.assert_not_called()
@@ -199,9 +203,9 @@ class GoAccessHistoryTests(unittest.TestCase):
         })
 
     def collect(self, all_dates, filtered_dates):
-        with patch.object(
+        with patch.object(generator, 'run_aggregate'), patch.object(
             generator,
-            'aggregate',
+            'read_aggregate',
             side_effect=[self.qualified(all_dates), self.qualified(filtered_dates)],
         ):
             return generator.generate(self.logs, self.report, self.runtime, now=self.now)
@@ -284,7 +288,7 @@ class GoAccessHistoryTests(unittest.TestCase):
         view['panels']['requests'] = [
             {'label': '/chemin-prive', 'hits': 2, 'profiles': 1, 'bytes': 240},
         ]
-        with patch.object(generator, 'aggregate', return_value=view):
+        with patch.object(generator, 'run_aggregate'), patch.object(generator, 'read_aggregate', return_value=view):
             report = generator.generate(self.logs, self.report, self.runtime, now=self.now)
         private_dir = self.report.parent / 'history'
         self.assertTrue((private_dir / 'daily.sqlite3').is_file())
@@ -307,25 +311,165 @@ class GoAccessUpdateTests(unittest.TestCase):
         from types import SimpleNamespace
         with tempfile.TemporaryDirectory() as temp:
             root=Path(temp);spool=root/'input';spool.write_text('fixture');out=root/'raw.json';out.write_text(json.dumps(GoAccessTests().raw()))
-            with patch.object(generator.subprocess,'run',return_value=SimpleNamespace(returncode=0)) as run:
-                generator.aggregate(spool,out,False)
+            with spool.open('rb') as spool_input, patch.object(generator.subprocess,'run',return_value=SimpleNamespace(returncode=0)) as run:
+                generator.run_aggregate(spool_input,out,False)
             command=run.call_args.args[0]
             self.assertIn('--datetime-format=%d/%b/%Y:%H:%M:%S %z',command)
             self.assertIn('--log-format=%h %^[%x] "%r" %s %b "%R" "%u"',command)
             self.assertFalse(any(c.startswith('--date-format=') or c.startswith('--time-format=') for c in command))
             self.assertIn('--anonymize-ip',command)
 
-    def test_empty_filtered_panel_requires_a_real_zero_summary(self):
-        from types import SimpleNamespace
+    def test_paris_timestamp_keeps_the_request_bytes_and_explicit_offset(self):
+        body = b' "GET /test/ HTTP/1.1" 200 15 "-" "Fixture"\n'
+        prefix = b'192.0.2.1 - - ['
+        for stamp, local in [
+            (b'24/Oct/2026:23:15:00 +0000', b'20261025:01:15:00'),
+            (b'25/Oct/2026:02:30:00 +0200', b'20261025:02:30:00'),
+            (b'25/Oct/2026:02:30:00 +0100', b'20261025:02:30:00'),
+            (b'18/Dec/2026:20:49:00 -0330', b'20261219:01:19:00'),
+        ]:
+            with self.subTest(stamp=stamp):
+                self.assertEqual(generator.paris_line(prefix + stamp + b']' + body), prefix + local + b']' + body)
+        for stamp in (b'31/Feb/2026:23:00:00 +0000', b'18/Dec/2026:20:49:00 +0260'):
+            with self.subTest(stamp=stamp), self.assertRaises(generator.UnsupportedLogTimestamp):
+                generator.paris_line(prefix + stamp + b']' + body)
+
+    def test_nonstandard_input_replays_the_entire_original_snapshot(self):
+        valid = b'192.0.2.1 - - [18/Nov/2026:01:00:00 +0100] "GET / HTTP/1.1" 200 15 "-" "Fixture"\n'
         with tempfile.TemporaryDirectory() as temp:
-            root=Path(temp);spool=root/'input';spool.write_text('fixture');out=root/'raw.json'
+            root = Path(temp)
+            logs = root / 'logs'
+            logs.mkdir()
+            (logs / 'access.log').write_bytes(valid)
+            archive = b'archive without canonical Apache timestamp'
+            (logs / 'access.log.1.gz').write_bytes(gzip.compress(archive))
+            inputs = []
+
+            def qualified_original(spool, output, without_bots, *, paris_dates, deadline):
+                self.assertFalse(paris_dates)
+                self.assertEqual(os.fstat(spool.fileno()).st_nlink, 0)
+                inputs.append(spool)
+                spool.seek(0)
+                self.assertEqual(spool.read(), valid + archive)
+                output.write_text(json.dumps(GoAccessTests().raw()))
+
+            read_aggregate = generator.read_aggregate
+
+            def read_after_closing_spool(output, without_bots):
+                self.assertEqual(len(inputs), 2)
+                self.assertTrue(all(spool.closed for spool in inputs))
+                return read_aggregate(output, without_bots)
+
+            with patch.object(generator, 'run_aggregate', side_effect=qualified_original), \
+                    patch.object(generator, 'read_aggregate', side_effect=read_after_closing_spool):
+                report = generator.generate(logs, root / 'report.json', root, now=datetime(2026, 11, 18, 12, tzinfo=timezone.utc))
+            self.assertEqual(report['all']['requests'], 2)
+
+    def test_normalization_ceiling_counts_original_bytes(self):
+        line = b'192.0.2.1 - - [18/Nov/2026:01:00:00 +0100] "GET / HTTP/1.1" 200 15 "-" "Fixture"\n'
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            logs = root / 'logs'
+            logs.mkdir()
+            (logs / 'access.log.1.gz').write_bytes(gzip.compress(line))
+            with tempfile.TemporaryFile(dir=root) as spool, patch.object(generator, 'MAX_BYTES', len(line) - 1), self.assertRaises(generator.AccessLogLimitExceeded):
+                generator.spool_logs(logs, generator.access_logs(logs), spool, paris_dates=True)
+
+    def test_passes_share_the_existing_budget_and_keep_history_on_timeout(self):
+        from types import SimpleNamespace
+
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            logs = root / 'logs'
+            logs.mkdir()
+            (logs / 'access.log').write_text('fixture\n')
+            report = root / 'report.json'
+            now = datetime(2026, 11, 18, 12, tzinfo=timezone.utc)
+            with patch.object(generator, 'run_aggregate'), \
+                    patch.object(generator, 'read_aggregate', return_value=generator.qualify(GoAccessTests().raw())):
+                generator.generate(logs, report, root, now=now)
+            original = report.read_bytes()
+            history = next((root / 'history').glob('*.sqlite3')).read_bytes()
+
+            def first_succeeds(command, **kwargs):
+                if '--ignore-crawlers' in command:
+                    raise subprocess.TimeoutExpired('goaccess', kwargs['timeout'])
+                output = next(c.split('=', 1)[1] for c in command if c.startswith('--output='))
+                Path(output).write_text(json.dumps(GoAccessTests().raw()))
+                return SimpleNamespace(returncode=0)
+
+            with patch.object(generator.time, 'monotonic', side_effect=[1000, 1003, 1150]), \
+                    patch.object(generator.subprocess, 'run', side_effect=first_succeeds) as run:
+                with self.assertRaises(subprocess.TimeoutExpired):
+                    generator.generate(logs, report, root, now=now)
+                self.assertEqual([call.kwargs['timeout'] for call in run.call_args_list], [277, 130])
+            self.assertEqual(report.read_bytes(), original)
+            self.assertEqual(next((root / 'history').glob('*.sqlite3')).read_bytes(), history)
+
+    @unittest.skipUnless(shutil.which('goaccess'), 'GoAccess 1.12 is required for native parity')
+    def test_native_goaccess_qualified_panels_and_history_match_the_original(self):
+        executable = shutil.which('goaccess')
+        version = subprocess.check_output([executable, '--version'], text=True, timeout=5)
+        if 'GoAccess - 1.12.' not in version:
+            self.skipTest('GoAccess 1.12 is required for native parity')
+
+        def line(ip, stamp, request, status, size, referrer, agent):
+            return f'{ip} - - [{stamp}] "{request}" {status} {size} "{referrer}" "{agent}"\n'.encode()
+
+        firefox = 'Mozilla/5.0 (X11; Linux x86_64; rv:146.0) Gecko/20100101 Firefox/146.0'
+        bot = 'Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)'
+        referrer = 'https://www.example.org/page?fixture=1'
+        old = [
+            line('192.0.2.1', '24/Oct/2026:23:10:00 +0000', 'GET /question/?fixture=2 HTTP/1.1', 200, 187, referrer, firefox),
+            line('192.0.2.1', '25/Oct/2026:02:15:00 +0200', 'GET /question/ HTTP/1.1', 200, 92, referrer, firefox),
+            line('192.0.2.1', '25/Oct/2026:02:15:00 +0100', 'GET /question/ HTTP/1.1', 304, 0, '-', firefox),
+            line('192.0.2.2', '25/Oct/2026:02:30:00 +0200', 'GET /assets/site.css HTTP/2.0', 200, 300, '-', bot),
+        ]
+        live = [
+            line('2001:db8::1', '25/Oct/2026:11:30:00 +0530', 'HEAD /problem/ HTTP/1.1', 404, 5, '-', 'curl/8.14.1'),
+            line('192.0.2.3', '26/Oct/2026:01:45:00 +0100', 'GET /other/ HTTP/1.1', 200, 20, referrer, bot),
+        ]
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            logs = root / 'logs'
+            logs.mkdir()
+            (logs / 'access.log').write_bytes(b''.join(live))
+            (logs / 'access.log.1.gz').write_bytes(gzip.compress(b''.join(old)))
+            source_log = root / 'original.log'
+            source_log.write_bytes(b''.join(live + old))
+            now = datetime(2026, 10, 26, 12, tzinfo=timezone.utc)
+            baseline = {}
+            for name, args in [('all', []), ('withoutKnownBots', ['--ignore-crawlers'])]:
+                result = root / f'{name}.json'
+                command = [
+                    executable, '-', '--no-global-config',
+                    '--log-format=%h %^[%x] "%r" %s %b "%R" "%u"',
+                    '--datetime-format=%d/%b/%Y:%H:%M:%S %z', '--no-query-string',
+                    '--anonymize-ip', '--max-items=10000', '--tz=Europe/Paris',
+                    *['--ignore-panel=' + panel for panel in ('HOSTS', 'REFERRERS', 'REMOTE_USER', 'GEO_LOCATION', 'ASN')],
+                    *args, f'--output={result}',
+                ]
+                with source_log.open('rb') as spool:
+                    subprocess.run(command, stdin=spool, check=True, timeout=15, capture_output=True)
+                baseline[name] = generator.qualify(json.loads(result.read_text()))
+            report = root / 'report.json'
+            with patch.object(generator, 'GOACCESS', executable):
+                payload = generator.generate(logs, report, root, now=now)
+            for key, expected in baseline.items():
+                self.assertEqual(payload[key], expected)
+            observed = generator.daily_observations(baseline['all'], baseline['withoutKnownBots'], '2026-10-26')
+            self.assertEqual(payload['history']['days'], [json.loads(day[2]) for day in observed])
+            self.assertEqual(payload['history']['days'][-1]['withoutKnownBots']['hits'], 0)
+
+    def test_empty_filtered_panel_requires_a_real_zero_summary(self):
+        with tempfile.TemporaryDirectory() as temp:
+            out = Path(temp) / 'raw.json'
             for requests,profiles in [(1,0),(0,1)]:
                 out.write_text(json.dumps({'general':{'valid_requests':requests,'unique_visitors':profiles}}))
-                with patch.object(generator.subprocess,'run',return_value=SimpleNamespace(returncode=0)):
-                    with self.assertRaises(ValueError):generator.aggregate(spool,out,True)
+                with self.assertRaises(ValueError):
+                    generator.read_aggregate(out, True)
             out.write_text(json.dumps({'general':{'valid_requests':0,'unique_visitors':0}}))
-            with patch.object(generator.subprocess,'run',return_value=SimpleNamespace(returncode=0)):
-                self.assertEqual(generator.aggregate(spool,out,True)['dailyProfiles'],0)
+            self.assertEqual(generator.read_aggregate(out, True)['dailyProfiles'],0)
 
     def test_file_guards_reject_links_and_group_writable_paths(self):
         import os

@@ -32,7 +32,12 @@ Le suivi d’audience présente 365 jours civils glissants en heure de Paris, jo
 
 Le détail par chemin, référent, heure, navigateur et code HTTP porte sur la période des journaux disponibles. Le tableau des sites référents affiche les domaines externes, avec les requêtes et les uniques journaliers propres à chaque site. Les liens de navigation interne et les référents non retenus sont regroupés dans un détail séparé. Toutes les lignes disponibles dans le relevé sont consultables par tranches de vingt. Un accès sans référent transmis ne permet pas de nommer un site d’origine.
 
-La date Apache complète et son décalage UTC sont lus avec `%x` et `--datetime-format`, puis convertis vers `Europe/Paris`. L’ancien assemblage date/heure séparées décalait les heures observées ; la régénération relit les mêmes journaux avec le fuseau correct. Voir le [manuel officiel GoAccess](https://goaccess.io/man).
+Le collecteur convertit une seule fois les horodatages Apache en date et heure
+de Paris à partir du décalage inscrit dans le journal. GoAccess reçoit ces
+valeurs avec un fuseau fixe, ce qui évite une conversion par ligne dans chacun
+des deux passages. Une ligne au format inhabituel ou incomplète fait relire
+l’instantané d’origine par GoAccess avec sa conversion Paris. Voir le
+[manuel officiel GoAccess](https://goaccess.io/man).
 
 ## Accès, confidentialité et périmètre
 
@@ -42,7 +47,14 @@ L’installateur applique explicitement les permissions des dossiers et du journ
 
 Le service `polradar-stats.service`, avec une identité sans connexion, lit les seuls journaux dédiés. Il écrit le rapport dans son dossier privé. Le timer recalcule les agrégats toutes les 15 minutes. La rotation quotidienne garde 14 archives de journaux.
 
-La génération lit jusqu’à 1 Gio de journaux décompressés. Les fichiers de travail résident dans le répertoire temporaire privé du service, dont il faut vérifier le montage et l’espace disponible avant activation. Chaque passage GoAccess est limité à 140 secondes dans le délai global de 300 secondes. Le journal du service signale un dépassement du plafond par `AccessLogLimitExceeded`.
+La génération lit jusqu’à 1 Gio de journaux décompressés. La copie de travail
+des journaux utilise un fichier temporaire sans nom dans le répertoire d’état
+privé. Les sorties intermédiaires de GoAccess restent dans le répertoire
+temporaire du service. Le collecteur désactive les panneaux absents du rapport
+et analyse les lignes par lots de 256. La capture et les deux passages
+partagent un budget de 280 secondes dans le délai global de 300 secondes.
+Le journal du service signale un dépassement du volume par
+`AccessLogLimitExceeded`.
 
 La base privée conserve une observation par jour, avec les requêtes, les uniques et les octets pour chaque filtre. Les lectures qui se recouvrent actualisent la même journée lorsque davantage de requêtes sont observées. Lorsqu’une journée sort de la fenêtre glissante, ses agrégats passent dans la table d’archives dans la même transaction. Ils restent consultables dans le tableau privé. La base elle-même reste hors des routes Apache.
 
