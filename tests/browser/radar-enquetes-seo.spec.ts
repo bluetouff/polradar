@@ -126,7 +126,10 @@ test('le fragment Harris historique mène à la même paire dans le Studio', asy
   const studio = detail.getByRole('link', { name: 'Ouvrir au Studio' });
   await studio.focus();
   await page.keyboard.press('Enter');
-  await expect(page).toHaveURL('/studio/#radar-' + pair);
+  const { sourceCommit } = await (await page.request.get('/build.json')).json();
+  await expect(page).toHaveURL(
+    '/studio/#radar-' + pair + '?revision=' + sourceCommit,
+  );
   await expect(page.locator('#studio-item')).toHaveValue('radar-' + pair);
   await expect(page.locator('#studio-title')).toContainText('Harris');
 });
