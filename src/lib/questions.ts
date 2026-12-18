@@ -10155,7 +10155,8 @@ const additionalAnswers: Record<string, string[]> = {
   'education-gouvernance-ecoles': [
     'agnelli-pr-3822d4-v1',
     'agnelli-pr-335ce4-v1',
-    'lisnard-carte-scolaire-financement-v2',
+    'lisnard-carte-scolaire-financement-v3',
+    'philippe-maintien-carte-scolaire-v1',
     'melenchon-livre-reviser-carte-education-prioritaire-v1',
     'melenchon-livre-revoir-carte-scolaire-contre-segregation-v1',
     'melenchon-livre-interdire-interventions-fondations-entreprises-ecole-v1',

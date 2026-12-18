@@ -1,8 +1,10 @@
 ---
-from: 4aa930f8596193f8a3b6bdfaf92b73d2f347f28ed4ea872542493fc7514f0eaf
+from: 8f95e95e0502df0776f8322019d55aa3b87656b5f325f9a668cb088971a4003e
 title: 'France’s 2027 state and social security budgets in Parliament'
-description: 'All four no-confidence motions failed on 16 December. Both bills passed a further reading in the Assembly. The Senate then rejected the social security budget.'
+description: 'French MPs debated four no-confidence motions on the 2027 budgets on 18 December. The High Council of Public Finances assessed the deficit target of 5% of GDP.'
 ---
+
+On **18 December**, the National Assembly debated four no-confidence motions, two over the social security budget and two over the state budget. Sébastien Lecornu had invoked Article 49.3 on both bills at their final reading after the Senate rejected them. [18 December sitting, National Assembly](https://videos.assemblee-nationale.fr/video.19890317_6b2547172cabb.1ere-seance--motions-de-censure-sur-le-plfss--2027-et-sur-le-plf-2027-18-decembre-2026) · [LCP broadcast](https://www.youtube.com/watch?v=EE9Hpirpveo).
 
 On **16 December**, MPs rejected four no-confidence motions. The [social security budget](https://www.assemblee-nationale.fr/dyn/actualites-accueil-hub/adoption-en-nouvelle-lecture-du-projet-de-loi-de-financement-de-la-securite-sociale-pour-2027-apres-engagements-de-la-responsabilite-du-gouverneme) and [state budget](https://www.assemblee-nationale.fr/dyn/actualites-accueil-hub/adoption-en-nouvelle-lecture-du-projet-de-loi-de-finances-pour-2027-apres-engagements-de-la-responsabilite-du-gouvernement-et-rejets-des-motions-d) for 2027 were therefore deemed adopted at a further reading in the National Assembly. MPs voted on whether to bring down the government, without voting directly on the bills.
 
@@ -50,9 +52,11 @@ On the **state budget**, the motion led by Cyrielle Chatelain, Mathilde Panot an
 
 [Each motion needed 288 votes](https://lcp.fr/actualites/budget-2027-quatre-motions-de-censure-rejetees-deux-nouveaux-493-attendus-ce-soir-a-l). The [Assembly’s voting records](https://data.assemblee-nationale.fr/travaux-parlementaires/votes) give the threshold for each motion in the `nbrSuffragesRequis` field of the JSON file. [François Ruffin backed all four](/en/votes/#an17-10463). Only votes in favour of no confidence are recorded. Adding the totals would count some MPs more than once.
 
-The Senate then [rejected the social security budget](https://www.senat.fr/leg/tas26-047.html) by passing a procedural motion that ended debate before senators considered individual articles. The [state budget](https://www.senat.fr/dossier-legislatif/pjlf2027.html) follows a separate parliamentary process.
+The Senate then [rejected the social security budget](https://www.senat.fr/leg/tas26-047.html) by passing a procedural motion that ended debate before senators considered individual articles. In a separate vote, senators also [rejected the state budget](https://www.senat.fr/leg/tas26-048.html) by a procedural motion.
 
 ## Deficit figures by set of accounts and version of the bill
+
+In its **17 December opinion**, the High Council of Public Finances sets out the government’s revised forecast. The **2027 general government deficit** would reach **5.2% of GDP** before the additional measures included under Article 49.3. With those measures, the government is targeting **5.0% of GDP**. It expects a net improvement of around **€3 billion**, with nearly €8 billion in extra revenue and about €5 billion in extra spending. The council considers the target achievable if the measures are implemented in full and flags mostly downside risks. Some of the revenue is one-off and public debt would continue to rise. [HCFP opinion, summary](https://www.hcfp.fr/liste-avis/avis-ndeg2026-7-previsions-revisees-lois-de-finances-2027).
 
 For **2026**, the government accepted an amendment putting the revised deficit of compulsory basic schemes at **€22.3 billion**. The Social Affairs Committee report still put it at **€21.8 billion**, against **€19.4 billion** in the act passed for 2026. The amendment says refunding contributions owed by pharmaceutical companies reduces health insurance revenue by **€561 million**. [Accepted amendments, page 2](https://www.assemblee-nationale.fr/dyn/static/17/pdf/txtsgvt/amendements-nvelle-lecture-P1-PLFSS.pdf#page=2) · [Amendment 1335](https://www.assemblee-nationale.fr/dyn/17/amendements/3488/AN/1335) · [Report 3556, Article 1](https://www.assemblee-nationale.fr/dyn/17/rapports/cion-soc/l17b3556_rapport-fond.pdf)
 

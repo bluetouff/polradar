@@ -10,4 +10,8 @@ David Lisnard veut supprimer la **carte scolaire en ville** et conserver la sect
 
 Il propose que le financement suive l’élève. La dotation serait majorée en fonction de la pauvreté de la famille ou du handicap de l’élève, et temporairement pour les élèves allophones. Il dit aussi vouloir maintenir un établissement public de référence par ancien canton, y compris en ville. [Entretien reproduit par Nouvelle Énergie](https://www.unenouvelleenergie.fr/dans-valeurs-actuelles-david-lisnard-detaille-sa-revolution-educative/).
 
-[Le programme de David Lisnard](/candidats/lisnard/).
+Quand les places manquent, il prévoit que l’établissement choisisse une partie des élèves. Les places restantes seraient attribuées par tirage au sort, avec priorité aux élèves déjà inscrits, aux fratries et au handicap. [Les critères d’admission dans l’entretien](https://www.unenouvelleenergie.fr/dans-valeurs-actuelles-david-lisnard-detaille-sa-revolution-educative/).
+
+Le 15 décembre, Édouard Philippe s’est prononcé pour le maintien de la carte scolaire sur BFMTV. Il défend davantage d’autonomie pour les établissements et estime que les mettre en concurrence les pousserait à sélectionner leurs élèves. [Entretien de Philippe, passage sur la carte scolaire](https://www.youtube.com/watch?v=ZdgBdbhKZrU&t=566s).
+
+[La mesure de David Lisnard](/mesures/lisnard-carte-scolaire-financement/#version-3) · [La position d’Édouard Philippe](/mesures/philippe-maintien-carte-scolaire/#version-1) · [Comparer la gouvernance des écoles](/questions/education-gouvernance-ecoles/).

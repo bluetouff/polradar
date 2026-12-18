@@ -396151,5 +396151,67 @@
       "edition": "l’entretien de Marine Le Pen sur BFMTV du 16 décembre 2026",
       "checked": "2026-12-17"
     }
+  },
+  {
+    "id": "lisnard-carte-scolaire-financement-v3",
+    "measureId": "lisnard-carte-scolaire-financement",
+    "number": 3,
+    "kind": "enrichissement",
+    "observedOn": "2026-12-18",
+    "recordedAt": "2026-12-18T18:43:55Z",
+    "summary": "L’entretien du 18 décembre précise la sectorisation rurale, la dotation par élève et les admissions en cas de demandes trop nombreuses.",
+    "snapshot": {
+      "title": "Supprimer la carte scolaire en ville et faire suivre le financement de l’élève",
+      "description": "David Lisnard propose de maintenir la sectorisation en zone rurale et un établissement public de référence par ancien canton, y compris en ville. La dotation suivrait l’élève et serait majorée selon la pauvreté de sa famille, son handicap ou, temporairement, s’il est allophone. Lorsqu’un établissement ne peut accueillir tous les demandeurs, il pourrait choisir une partie de ses élèves. Un tirage au sort répartirait les autres places, avec des priorités pour les élèves déjà inscrits, les fratries et le handicap.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "ed-src-9782c7f2bef0b015ad5e",
+          "locator": "Réponses sur la carte scolaire, la dotation par élève et les admissions quand un établissement est complet."
+        },
+        {
+          "sourceId": "ed-src-cf651445ed12afd7e2e2",
+          "locator": "Réponse sur les émeutes et l’intégration, passage sur la carte scolaire et le financement public."
+        },
+        {
+          "sourceId": "lisnard-crayon-2026",
+          "locator": "Section consacrée au travail, aux retraites et à l’école, passage sur la carte scolaire."
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Entretien de David Lisnard dans Valeurs actuelles, republié le 18 décembre 2026 par Nouvelle Énergie",
+      "checked": "2026-12-18"
+    }
+  },
+  {
+    "id": "philippe-maintien-carte-scolaire-v1",
+    "measureId": "philippe-maintien-carte-scolaire",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-18",
+    "recordedAt": "2026-12-18T18:43:55Z",
+    "summary": "Position sur la carte scolaire relevée dans l’entretien du 15 décembre.",
+    "snapshot": {
+      "title": "S’opposer à la suppression de la carte scolaire",
+      "description": "Sur BFMTV, Édouard Philippe défend le maintien de la carte scolaire et davantage d’autonomie pour les établissements. Il estime qu’une mise en concurrence des écoles les pousserait à sélectionner leurs élèves.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "bfmtv-philippe-carte-scolaire-20261215",
+          "locator": "9 min 26 s à 10 min 20 s · Carte scolaire, sélection des élèves et autonomie des établissements."
+        }
+      ],
+      "scope": "orientation",
+      "edition": "Entretien d’Édouard Philippe sur BFMTV, 15 décembre 2026",
+      "checked": "2026-12-18"
+    }
   }
 ]

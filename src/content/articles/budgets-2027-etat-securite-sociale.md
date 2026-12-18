@@ -1,11 +1,15 @@
 ---
 title: Budgets 2027 de l’État et de la Sécurité sociale au Parlement
-description: 'Le 16 décembre, les quatre motions de censure ont échoué. Les deux budgets ont franchi la nouvelle lecture à l’Assemblée. Le Sénat a ensuite rejeté le budget de la Sécurité sociale.'
+description: 'L’Assemblée a débattu le 18 décembre de quatre motions de censure sur les budgets 2027. Le Haut Conseil des finances publiques a examiné la cible de déficit de 5 % du PIB.'
 category: Économie
 published: '2026-12-09'
-updated: '2026-12-16'
+updated: '2026-12-18'
 sources:
   [
+    assemblee-replay-budgets-2027-1812,
+    lcp-budgets-censure-video-1812,
+    hcfp-2026-7-avis-budgets-2027-revises,
+    senat-plf-question-prealable-1612,
     assemblee-scrutin-10460-censure-plfss-2027,
     assemblee-scrutin-10461-censure-plfss-2027,
     assemblee-scrutin-10462-censure-plf-2027,
@@ -68,6 +72,8 @@ sources:
 themes: [fiscalite, institutions, sante, retraites]
 ---
 
+Le **18 décembre**, l’Assemblée a débattu de quatre motions de censure, deux sur le budget de la Sécurité sociale et deux sur le budget de l’État. Sébastien Lecornu avait engagé la responsabilité du gouvernement sur les deux textes en lecture définitive, après leur rejet au Sénat. [Séance du 18 décembre, Assemblée nationale](https://videos.assemblee-nationale.fr/video.19890317_6b2547172cabb.1ere-seance--motions-de-censure-sur-le-plfss--2027-et-sur-le-plf-2027-18-decembre-2026) · [Retransmission de LCP](https://www.youtube.com/watch?v=EE9Hpirpveo).
+
 Le **16 décembre**, les députés ont rejeté quatre motions de censure. Le [budget de la Sécurité sociale](https://www.assemblee-nationale.fr/dyn/actualites-accueil-hub/adoption-en-nouvelle-lecture-du-projet-de-loi-de-financement-de-la-securite-sociale-pour-2027-apres-engagements-de-la-responsabilite-du-gouverneme) et le [budget de l’État](https://www.assemblee-nationale.fr/dyn/actualites-accueil-hub/adoption-en-nouvelle-lecture-du-projet-de-loi-de-finances-pour-2027-apres-engagements-de-la-responsabilite-du-gouvernement-et-rejets-des-motions-d) pour 2027 sont donc considérés comme adoptés à l’Assemblée en nouvelle lecture. Les députés se sont prononcés sur la censure du gouvernement, sans voter directement sur les budgets.
 
 Le **14 décembre**, l’Assemblée a rejeté [quatre motions de censure](/breves/budgets-2027-motions-14-decembre/) sur les recettes des deux budgets. Le gouvernement a aussitôt engagé sa responsabilité sur [la troisième partie et l’ensemble du budget de la Sécurité sociale](https://www.assemblee-nationale.fr/dyn/actualites-accueil-hub/engagement-de-la-responsabilite-du-gouvernement-49-al.3-sur-la-3eme-partie-et-l-ensemble-du-projet-de-loi-financement-de-la-securite-sociale-pour) et sur [la seconde partie du budget de l’État](https://www.assemblee-nationale.fr/dyn/actualites-accueil-hub/rejet-de-deux-motions-de-censure-suite-a-l-engagement-de-la-responsabilite-du-gouvernement-49-al.3-sur-la-premiere-partie-du-projet-de-loi-de-fin).
@@ -114,9 +120,11 @@ Pour le **budget de l’État**, la motion de Cyrielle Chatelain, Mathilde Panot
 
 [Chaque motion devait réunir 288 voix](https://lcp.fr/actualites/budget-2027-quatre-motions-de-censure-rejetees-deux-nouveaux-493-attendus-ce-soir-a-l). Le seuil figure dans les [données de l’Assemblée](https://data.assemblee-nationale.fr/travaux-parlementaires/votes), à la rubrique « Votes au format JSON », dans le champ `nbrSuffragesRequis` de chaque scrutin. [François Ruffin a soutenu les quatre](/votes/#scrutin-an17-10463). Seuls les votes pour la censure sont recensés. Additionner les quatre résultats compterait donc plusieurs fois les mêmes députés.
 
-Le Sénat a ensuite [rejeté le budget de la Sécurité sociale](https://www.senat.fr/leg/tas26-047.html) en adoptant une question préalable. Cette procédure met fin à l’examen du texte avant la discussion de ses articles. Le [budget de l’État](https://www.senat.fr/dossier-legislatif/pjlf2027.html) suit une procédure distincte.
+Le Sénat a ensuite [rejeté le budget de la Sécurité sociale](https://www.senat.fr/leg/tas26-047.html) en adoptant une question préalable. Cette procédure met fin à l’examen du texte avant la discussion de ses articles. Le Sénat a aussi [rejeté le budget de l’État](https://www.senat.fr/leg/tas26-048.html) par une question préalable, dans un vote distinct.
 
 ## Les chiffres du déficit selon le périmètre et la version du texte
+
+Dans son **avis du 17 décembre**, le Haut Conseil des finances publiques détaille la prévision révisée du gouvernement. Le déficit de l’ensemble des administrations publiques atteindrait **5,2 % du PIB en 2027** avant les ajustements ajoutés par le 49.3. Le gouvernement vise **5,0 % du PIB** après ces mesures. Il en attend une amélioration nette d’environ **3 milliards d’euros**, avec près de 8 milliards de recettes et 5 milliards de dépenses supplémentaires. Le Haut Conseil juge la cible atteignable si les mesures sont appliquées dans leur intégralité et souligne des risques principalement défavorables. Certaines recettes sont ponctuelles et la dette publique continuerait d’augmenter. [Avis HCFP, synthèse](https://www.hcfp.fr/liste-avis/avis-ndeg2026-7-previsions-revisees-lois-de-finances-2027).
 
 Pour **2026**, le gouvernement a retenu un amendement qui chiffre le déficit révisé des régimes obligatoires de base à **22,3 milliards d’euros**. Le rapport de la commission des affaires sociales reprenait encore un déficit révisé de **21,8 milliards**, contre **19,4 milliards** dans la loi votée pour 2026. Selon l’amendement, le remboursement de contributions dues par des laboratoires pharmaceutiques réduit les recettes de la branche maladie de **561 millions d’euros**. [Liste des amendements retenus, page 2](https://www.assemblee-nationale.fr/dyn/static/17/pdf/txtsgvt/amendements-nvelle-lecture-P1-PLFSS.pdf#page=2) · [Amendement n° 1335](https://www.assemblee-nationale.fr/dyn/17/amendements/3488/AN/1335) · [Rapport n° 3556, article 1](https://www.assemblee-nationale.fr/dyn/17/rapports/cion-soc/l17b3556_rapport-fond.pdf).
 
