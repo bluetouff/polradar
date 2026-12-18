@@ -391,12 +391,23 @@ const steps = [
         <code>expectedRevision</code>.
       </p>
       <ul>
-        <li>
+        <li id="amplitudes-radar">
           <a href="/radar/bascules/">
             Quels choix de liste changent le classement ?
           </a>{' '}
           Choisissez <code>vue: "indicateurs"</code> et une candidature. La
           distance au deuxième concerne uniquement les troisièmes sans égalité.
+          Dans <code>resume.sensibilite</code>, <code>paires</code> compte les
+          comparaisons et <code>enquetes</code> les enquêtes distinctes. Pour
+          chaque candidature ajoutée ou retirée, <code>amplitudeExemple</code>
+          donne la référence de la paire et les écarts absolus, en points de
+          pourcentage pour les scores et en places pour les rangs. Une mesure
+          indéterminée vaut <code>null</code>. Pour relire la paire, passez sa
+          référence dans <code>ref</code> avec <code>mode: "synthese"</code>
+          et reprenez <code>revisionDuSite</code> dans
+          <code>expectedRevision</code>. Le{' '}
+          <a href="/api/radar/indicateurs.json">jeu complet des indicateurs</a>{' '}
+          indique toutes les amplitudes disponibles.
         </li>
         <li>
           <a href="/radar/memoire/">Quand le classement a-t-il changé ?</a> La

@@ -114,6 +114,22 @@ test('le guide agent et la description de l’API restent lisibles sans JavaScri
       },
       volets: { maxItems: 4 },
     });
+    await page
+      .getByRole('link', { name: 'Citer une paire via MCP' })
+      .press('Enter');
+    await expect(page).toHaveURL(/\/mcp\/documentation\/#amplitudes-radar$/);
+    const explanation = page.locator('#amplitudes-radar');
+    await expect(explanation).toContainText('enquêtes distinctes');
+    const indicators = await page.request.get(
+      new URL(
+        (await explanation
+          .getByRole('link', { name: 'jeu complet des indicateurs' })
+          .getAttribute('href'))!,
+        page.url(),
+      ).href,
+    );
+    expect(indicators.ok()).toBe(true);
+    expect((await indicators.json()).candidats.length).toBeGreaterThan(0);
     expect(
       await (
         await page.request.get(new URL('/llms.txt', page.url()).href)
