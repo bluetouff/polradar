@@ -134,7 +134,7 @@ test('les premières données sont visibles sur un téléphone sans défiler', a
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   const cases = [
-    ['/', '.home-brief-lead h3'],
+    ['/', '.cover-story h2'],
     ['/sondages/', '#poll-bars .poll-bar-row'],
     ['/mesures/', '#measure-results h3'],
     ['/numerique/ce-qui-changerait/', '.law-card h3'],
@@ -151,6 +151,15 @@ test('les premières données sont visibles sur un téléphone sans défiler', a
       ratio: 0.9,
     });
     if (route === '/') {
+      const brief = page.locator('.home-brief-lead h3 a');
+      await expect(page.locator(target)).toHaveText(
+        (await brief.textContent()) ?? '',
+      );
+      await expect(
+        page
+          .locator('#front-preview')
+          .getByRole('link', { name: 'Lire la brève' }),
+      ).toBeInViewport({ ratio: 0.9 });
       await expect(
         page
           .getByRole('navigation', { name: 'Navigation principale' })
