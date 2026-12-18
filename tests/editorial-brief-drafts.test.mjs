@@ -134,6 +134,62 @@ test('une nouvelle date modifie le même brouillon et une parution bloque sa ré
   assert.equal(subsequent.deferred[0].reason, 'deja-publiee');
 });
 
+test('un vote se résume uniquement avec le décompte et le résultat du scrutin officiel', () => {
+  const f = data('2026-12-17', 0);
+  const event = {
+    id: 'scrutin-revu',
+    date: f.today,
+    dateKind: 'evenement',
+    title: 'Une modification qui ne découle pas du scrutin',
+    sources: ['decompte'],
+  };
+  const source = {
+    id: 'decompte',
+    url: 'https://www.senat.fr/scrutin-public/2026/exemple.html',
+    checked: f.today,
+    kind: 'institution',
+  };
+  const tally = {
+    for: 52,
+    against: null,
+    abstained: null,
+    expressed: 52,
+    voters: 52,
+    majority: 60,
+  };
+  const vote = {
+    id: 'motion-exemple',
+    chamber: 'senat',
+    date: f.today,
+    kind: 'motion-censure',
+    decision: 'rejete',
+    shortTitle: 'Motion au scrutin fictif',
+    number: 30,
+    tally,
+    source: {
+      url: source.url,
+      sha256: 'a'.repeat(64),
+      checkedAt: f.today + 'T09:00:00Z',
+    },
+  };
+  const input = { ...f, sources: [source], events: [event], ballots: [vote] };
+  const plan = prepareBriefDrafts(input);
+  assert.equal(plan.drafts.length, 1);
+  assert.match(plan.drafts[0].markdown, /Motion rejetée au Sénat/);
+  assert.match(plan.drafts[0].markdown, /52 voix en faveur de la motion/);
+  assert.doesNotMatch(plan.drafts[0].markdown, /contre|Une modification/);
+  assert.equal(plan.drafts[0].evidence[0].sha256, vote.source.sha256);
+  assert.equal(
+    prepareBriefDrafts({ ...input, existingEvents: new Set([event.id]) }).drafts
+      .length,
+    0,
+  );
+  const mismatched = { ...vote, tally: { ...tally, majority: 50 } };
+  const outcome = prepareBriefDrafts({ ...input, ballots: [mismatched] });
+  assert.equal(outcome.drafts.length, 0);
+  assert.equal(outcome.deferred[0].reason, 'decompte-incoherent');
+});
+
 test('une divergence de date, de personne ou de provenance suspend le brouillon', () => {
   for (const alter of [
     (f) => {

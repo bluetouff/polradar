@@ -1,8 +1,19 @@
 import { createHash, randomUUID } from 'node:crypto';
-import { readFile, lstat, writeFile, rename, unlink } from 'node:fs/promises';
+import {
+  readFile,
+  readdir,
+  lstat,
+  writeFile,
+  rename,
+  unlink,
+} from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 import { z } from 'astro/zod';
 import { prepareBriefDrafts } from '../src/lib/editorial-brief-drafts.mjs';
+import {
+  legislativeVotesSchema,
+  validateLegislativeReferences,
+} from '../src/lib/legislative-votes.mjs';
 import {
   civilDateInParis,
   dateSchema,
@@ -828,6 +839,22 @@ async function saveBriefDrafts(raw, db, target) {
   const coverage =
     review?.sections.find(({ id }) => id === 'breves')?.status ??
     'indisponible';
+  const legislation = legislativeVotesSchema.parse(
+    JSON.parse(await readFile(new URL('legislative-votes.json', data), 'utf8')),
+  );
+  if (validateLegislativeReferences(legislation, db).length)
+    throw Error('Incohérence du registre institutionnel');
+  const { parseFrontmatter } =
+    await import('@astrojs/internal-helpers/frontmatter');
+  const folder = new URL('../src/content/breves/', import.meta.url);
+  const existingEvents = new Set();
+  for (const entry of await readdir(folder, { withFileTypes: true })) {
+    if (!entry.isFile() || !entry.name.endsWith('.md')) continue;
+    const { frontmatter } = parseFrontmatter(
+      await readFile(new URL(entry.name, folder), 'utf8'),
+    );
+    existingEvents.add(idSchema.parse(frontmatter.event));
+  }
   const drafts = prepareBriefDrafts({
     queued: pendingBriefs(db.events, db.sources),
     events: db.events,
@@ -836,6 +863,8 @@ async function saveBriefDrafts(raw, db, target) {
     candidates: db.candidates,
     today,
     coverage,
+    ballots: legislation.ballots,
+    existingEvents,
   });
   const result = new URL('./brouillons.json', target);
   const temporary = new URL('./brouillons-' + randomUUID() + '.tmp', target);
