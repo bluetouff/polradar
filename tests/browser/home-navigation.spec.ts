@@ -76,6 +76,33 @@ test('l’accueil donne accès aux preuves et aux trois outils sans JavaScript',
   }
 });
 
+test('l’illustration du calendrier se charge quand le visiteur l’ouvre', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  const calendarImages: string[] = [];
+  page.on('request', (request) => {
+    if (new URL(request.url()).pathname.includes('/palais-elysee.')) {
+      calendarImages.push(request.url());
+    }
+  });
+  await page.goto('/');
+  const art = page.locator('.cover-art');
+  await art
+    .locator('.feature-drawing')
+    .evaluate((image: HTMLImageElement) => image.decode());
+  expect(calendarImages).toHaveLength(0);
+  const height = (await art.boundingBox())!.height;
+  await page
+    .getByRole('button', { name: 'Le calendrier de la présidentielle' })
+    .press('Enter');
+  const palace = art.locator('.cover-illustration img');
+  await palace.evaluate((image: HTMLImageElement) => image.decode());
+  await expect(palace).toBeVisible();
+  expect(calendarImages).toHaveLength(1);
+  expect(Math.abs((await art.boundingBox())!.height - height)).toBeLessThan(1);
+});
+
 test('la recherche conserve la saisie si le stockage de session est bloqué', async ({
   page,
 }) => {

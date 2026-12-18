@@ -34,7 +34,7 @@ const displayDate = new Intl.DateTimeFormat(en ? 'en-GB' : 'fr-FR', {
         sizes="(max-width: 760px) 90vw, (max-width: 90rem) 57vw, 51rem"
         format="webp"
         quality={88}
-        loading="eager"
+        loading={opening ? 'lazy' : 'eager'}
         fetchpriority={opening ? 'low' : 'high'}
         decoding="async"
       />
@@ -363,7 +363,12 @@ const displayDate = new Intl.DateTimeFormat(en ? 'en-GB' : 'fr-FR', {
     order: 2;
   }
   .cover-art:has(.feature-drawing) .cover-illustration {
+    /* Keep the calendar artwork’s intrinsic frame while its image is hidden. */
+    aspect-ratio: 1400 / 583;
     visibility: hidden;
+  }
+  .cover-art:has(.feature-drawing) .cover-illustration img {
+    display: none;
   }
   @media (max-width: 40rem) {
     .cover-copy:has(.cover-story:not([hidden])) .cover-default,
