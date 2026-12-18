@@ -1,5 +1,154 @@
 [
   {
+    "run": "50308238418",
+    "attempt": 1,
+    "at": "2026-12-18T14:00:30.978Z",
+    "sourceChecks": [],
+    "rows": [
+      {
+        "id": "sondages",
+        "checked": "2026-12-18T14:00:18Z",
+        "dataDate": "2026-12-15",
+        "lastChange": "2026-12-17T14:27:32.167Z",
+        "lastSuccessAt": "2026-12-18T14:00:18Z",
+        "status": "verified",
+        "changes": [],
+        "review": ["Notice 10434 à relire"],
+        "incidents": []
+      },
+      {
+        "id": "polymarket",
+        "checked": "2026-12-18T14:00:26.916705Z",
+        "dataDate": "2026-12-18T13:58:13.517Z",
+        "lastChange": "2026-12-18T14:00:30.978Z",
+        "lastSuccessAt": "2026-12-18T14:00:26.916705Z",
+        "status": "verified",
+        "changes": [
+          "Marine Le Pen · contrat actualisé",
+          "Jordan Bardella · contrat actualisé",
+          "Éric Zemmour · contrat actualisé",
+          "Édouard Philippe · contrat actualisé",
+          "David Lisnard · contrat actualisé",
+          "Xavier Bertrand · contrat actualisé",
+          "Laurent Wauquiez · contrat actualisé",
+          "François Ruffin · contrat actualisé",
+          "Gabriel Attal · contrat actualisé",
+          "Bruno Retailleau · contrat actualisé",
+          "François Hollande · contrat actualisé",
+          "Raphaël Glucksmann · contrat actualisé",
+          "Jean-Luc Mélenchon · contrat actualisé",
+          "Marine Tondelier · contrat actualisé",
+          "Fabien Roussel · contrat actualisé",
+          "Olivier Faure · contrat actualisé",
+          "Dominique de Villepin · contrat actualisé",
+          "Ségolène Royal · contrat actualisé",
+          "François Asselineau · contrat actualisé",
+          "Clémentine Autain · contrat actualisé",
+          "Nicolas Dupont-Aignan · contrat actualisé",
+          "Michel Barnier · contrat actualisé",
+          "Valérie Pécresse · contrat actualisé",
+          "François Bayrou · contrat actualisé",
+          "Élisabeth Borne · contrat actualisé",
+          "Yaël Braun-Pivet · contrat actualisé",
+          "Jean Castex · contrat actualisé",
+          "Gérald Darmanin · contrat actualisé",
+          "Carole Delga · contrat actualisé",
+          "Bernard Cazeneuve · contrat actualisé",
+          "Manuel Bompard · contrat actualisé",
+          "Mathilde Panot · contrat actualisé",
+          "Sarah Knafo · contrat actualisé",
+          "Juan Branco · contrat actualisé",
+          "Clémence Guetté · contrat actualisé",
+          "Sébastien Lecornu · contrat actualisé",
+          "Karim Bouamrane · contrat actualisé",
+          "Lucie Castets · contrat actualisé",
+          "Yannick Jadot · contrat actualisé",
+          "François Baroin · contrat actualisé",
+          "Marion Maréchal · contrat actualisé",
+          "Christine Lagarde · contrat actualisé",
+          "Natacha Polony · contrat actualisé",
+          "Anasse Kazib · contrat actualisé",
+          "Sylvain Durif · contrat actualisé",
+          "Teddy Riner · contrat actualisé",
+          "Emmanuel Macron · contrat actualisé",
+          "Bruno Le Maire · contrat actualisé",
+          "Manuel Valls · contrat actualisé",
+          "Jean-Marc Jancovici · contrat actualisé",
+          "Philippe Poutou · contrat actualisé",
+          "Patrick Sébastien · contrat actualisé",
+          "Florian Philippot · contrat actualisé",
+          "Francis Lalanne · contrat actualisé",
+          "Données générales du marché"
+        ],
+        "review": [],
+        "incidents": []
+      },
+      {
+        "id": "kalshi",
+        "checked": "2026-12-18T14:00:27.289616Z",
+        "dataDate": "2026-11-30T23:32:18.750Z",
+        "lastChange": "2026-12-18T14:00:30.978Z",
+        "lastSuccessAt": "2026-12-18T14:00:27.289616Z",
+        "status": "verified",
+        "changes": [
+          "Édouard Philippe · contrat actualisé",
+          "Marine Le Pen · contrat actualisé",
+          "Jordan Bardella · contrat actualisé",
+          "David Lisnard · contrat actualisé",
+          "Jean-Luc Mélenchon · contrat actualisé",
+          "Raphaël Glucksmann · contrat actualisé",
+          "Données générales du marché"
+        ],
+        "review": [],
+        "incidents": []
+      },
+      {
+        "id": "economie",
+        "checked": "2026-12-18T14:00:27+00:00",
+        "dataDate": "2026-12-18T10:00:00.000Z",
+        "lastChange": "2026-12-18T14:00:30.978Z",
+        "lastSuccessAt": "2026-12-18T14:00:27+00:00",
+        "status": "verified",
+        "periods": [
+          "Inflation harmonisée · 2026-11",
+          "Prix de l’alimentation · 2026-11",
+          "Prix de l’énergie · 2026-11",
+          "Taux de chômage · 2026-10",
+          "Chômage des moins de 25 ans · 2026-10",
+          "Taux d’emploi des 20–64 ans · 2026-Q3",
+          "Croissance du PIB · 2026-Q3",
+          "Consommation des ménages · 2026-Q3",
+          "Investissement · 2026-Q3",
+          "Exportations de biens et services · 2026-Q3",
+          "Dette publique en part du PIB · 2026-Q2",
+          "Encours de dette publique · 2026-Q2",
+          "Solde des administrations publiques · 2025",
+          "Dépenses publiques · 2025",
+          "Recettes publiques · 2025",
+          "Revenu disponible réel par habitant · 2026-Q2",
+          "Taux d’épargne des ménages · 2026-Q2",
+          "Salaires et traitements horaires · 2026-Q3"
+        ],
+        "changes": [
+          "Taux de chômage · 2026-11",
+          "Chômage des moins de 25 ans · 2026-11"
+        ],
+        "review": [],
+        "incidents": []
+      },
+      {
+        "id": "veille",
+        "checked": null,
+        "dataDate": null,
+        "lastChange": null,
+        "status": "unavailable",
+        "changes": [],
+        "review": [],
+        "incidents": ["Rapport de veille indisponible"]
+      }
+    ]
+  },
+  {
     "run": "50156236147",
     "attempt": 1,
     "at": "2026-12-17T20:59:37.539Z",
@@ -40669,25 +40818,6 @@
           "Jean Lassalle · Retrouvailles avec Jean Lassalle, passage sur le Mercosur · accès bloqué",
           "Aux avant-postes de la France · Programme Outre-mer · accès bloqué"
         ]
-      }
-    ]
-  },
-  {
-    "run": "46901687239",
-    "attempt": 1,
-    "at": "2026-12-02T14:22:10.379Z",
-    "scope": "sondages",
-    "rows": [
-      {
-        "id": "sondages",
-        "checked": "2026-12-02T14:22:07Z",
-        "dataDate": "2026-11-26",
-        "lastChange": null,
-        "lastSuccessAt": "2026-12-02T14:22:07Z",
-        "status": "verified",
-        "changes": [],
-        "review": [],
-        "incidents": []
       }
     ]
   }
