@@ -129,6 +129,17 @@ const label = (p: { institut: string; fin: string }) =>
             '.'
           : 'Aucune enquête ne permet d’isoler une seule différence de candidature pour cette personne.'}
       </p>
+      {sensibilite.paires > 0 && (
+        <p data-sensitivity-coverage>
+          {count(sensibilite.paires, 'paire')} dans{' '}
+          {count(
+            sensibilite.enquetes,
+            'enquête distincte',
+            'enquêtes distinctes',
+          )}
+          . Les amplitudes sont calculées séparément pour chaque paire.
+        </p>
+      )}
       {sensibilite.pivots.map((p) => (
         <div class="ba-check">
           <b>
@@ -138,11 +149,22 @@ const label = (p: { institut: string; fin: string }) =>
             {p.changementsRang} sur {p.paires}
           </span>
           <div>
-            {p.comparaisons.map((key: string) => {
-              const c = comparisons.get(key);
+            {p.amplitudes.map((value) => {
+              const c = comparisons.get(value.comparaison);
               return (
                 <a href={readingUrl(c, doc.sourceCommit)}>
-                  {label(proofs.get(c.a))}
+                  {label(proofs.get(c.a))} ·{' '}
+                  {value.points === null
+                    ? 'Écart de score indéterminé'
+                    : count(
+                        value.points,
+                        'point de pourcentage',
+                        'points de pourcentage',
+                      )}{' '}
+                  {value.rangs === null
+                    ? '· Rang indéterminé'
+                    : '· ' +
+                      count(value.rangs, 'place d’écart', 'places d’écart')}
                 </a>
               );
             })}

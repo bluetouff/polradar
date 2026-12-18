@@ -1,5 +1,5 @@
 import { stability } from './coverage.mjs';
-import { combined } from './exploration.mjs';
+import { combined, points } from './exploration.mjs';
 import { canonicalInstitute } from './institute.mjs';
 import { classify } from './signal-model.mjs';
 import { podium } from './switch.mjs';
@@ -84,8 +84,9 @@ function sensitivity(pairs, id) {
     bascules: 0,
     indetermine: 0,
   });
-  const all = counts(),
-    byPivot = new Map();
+  const all = counts();
+  const surveys = new Set();
+  const byPivot = new Map();
   for (const { a, b, c } of pairs) {
     const pivot = singlePivot(c);
     if (
@@ -97,12 +98,28 @@ function sensitivity(pairs, id) {
     )
       continue;
     if (!byPivot.has(pivot))
-      byPivot.set(pivot, { id: pivot, ...counts(), comparaisons: [] });
+      byPivot.set(pivot, {
+        id: pivot,
+        ...counts(),
+        comparaisons: [],
+        amplitudes: [],
+        surveys: new Set(),
+      });
     const group = byPivot.get(pivot);
     group.comparaisons.push(c.id);
+    group.surveys.add(a.enquete);
+    surveys.add(a.enquete);
     const x = score(a, id),
       y = score(b, id);
     const uncertain = [x, y].some((s) => s.qualifie == null || s.rang == null);
+    group.amplitudes.push({
+      comparaison: c.id,
+      points:
+        x.score == null || y.score == null
+          ? null
+          : Math.abs(points(x.score, y.score)),
+      rangs: uncertain ? null : Math.abs(x.rang - y.rang),
+    });
     for (const tally of [all, group]) {
       tally.paires++;
       if (uncertain) tally.indetermine++;
@@ -114,12 +131,18 @@ function sensitivity(pairs, id) {
   }
   return {
     ...all,
-    pivots: [...byPivot.values()].sort(
-      (a, b) =>
-        b.bascules - a.bascules ||
-        b.paires - a.paires ||
-        a.id.localeCompare(b.id),
-    ),
+    enquetes: surveys.size,
+    pivots: [...byPivot.values()]
+      .map(({ surveys: involved, ...group }) => ({
+        ...group,
+        enquetes: involved.size,
+      }))
+      .sort(
+        (a, b) =>
+          b.bascules - a.bascules ||
+          b.paires - a.paires ||
+          a.id.localeCompare(b.id),
+      ),
   };
 }
 

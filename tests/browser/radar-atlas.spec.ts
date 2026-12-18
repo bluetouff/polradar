@@ -152,6 +152,22 @@ test('Les cinq indicateurs correspondent à l’export, le lien daté refuse une
       c.stabilite.listes.total,
     );
     await expect(selected.locator('.ba-findings summary')).toHaveCount(4);
+    if (c.sensibilite.paires > 0) {
+      const current = selected.locator('.ba-findings details').first();
+      await current.locator('summary').press('Enter');
+      await expect(
+        current.locator('[data-sensitivity-coverage]'),
+      ).toContainText(c.sensibilite.enquetes + ' enquête');
+      const value = c.sensibilite.pivots[0].amplitudes[0].points;
+      await expect(
+        current.locator('.ba-check a[href*="edition="]').first(),
+      ).toContainText(
+        value === null
+          ? 'Écart de score indéterminé'
+          : value.toLocaleString('fr-FR') + ' point',
+      );
+      await current.locator('summary').press('Enter');
+    }
     const args = JSON.parse(await selected.locator('textarea').inputValue());
     expect(args.arguments).toEqual({
       mode: 'synthese',

@@ -111,7 +111,16 @@ test('Les unités restent distinctes et un classement incertain ne dessine aucun
   assert.equal(y.sensibilite.bascules, 1);
   assert.equal(y.sensibilite.changementsRang, 1);
   assert.equal(y.sensibilite.paires, 1);
+  assert.equal(y.sensibilite.enquetes, 1);
+  assert.deepEqual(y.sensibilite.pivots[0].amplitudes, [
+    {
+      comparaison: y.sensibilite.pivots[0].comparaisons[0],
+      points: 1,
+      rangs: 1,
+    },
+  ]);
   assert.equal(profile(doc, 'p').sensibilite.paires, 0);
+  assert.equal(profile(doc, 'p').sensibilite.enquetes, 0);
   assert.equal(y.dependance.instituts[0].sans, 'absent');
   assert.equal(profile(doc, 'x').distance.mediane, null);
   const tied = register(true),
@@ -119,6 +128,23 @@ test('Les unités restent distinctes et un classement incertain ne dessine aucun
   assert.deepEqual([p.changes, p.unknown, p.rows[0].graph], [0, 1, null]);
   assert.equal(profile(tied, 'y').sensibilite.indetermine, 1);
   assert.equal(profile(tied, 'y').sensibilite.bascules, 0);
+  assert.equal(
+    profile(tied, 'y').sensibilite.pivots[0].amplitudes[0].points,
+    1,
+  );
+  assert.equal(
+    profile(tied, 'y').sensibilite.pivots[0].amplitudes[0].rangs,
+    null,
+  );
+  const missing = register();
+  const result = missing.preuves
+    .find((r) => r.id === 'a')
+    .resultats.find((r) => r.id === 'y');
+  Object.assign(result, { score: null, sous: 1, rang: null, qualifie: null });
+  assert.equal(
+    profile(missing, 'y').sensibilite.pivots[0].amplitudes[0].points,
+    null,
+  );
   assert.equal(profile(tied, 'y').distance.tests, 1);
 });
 test('Médiane exacte au demi-centième et retrait des marques d’un même institut', () => {

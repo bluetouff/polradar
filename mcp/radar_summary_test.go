@@ -110,6 +110,22 @@ func TestRadarStrictThird(t *testing.T) {
 	}
 }
 
+func TestSensitivityAmplitudeKeepsPercentagePointsAndMissingRanks(t *testing.T) {
+	left, right, threshold := 26.4, 25.13, 1.0
+	first, third, top, outside := 1, 3, true, false
+	a := &explorerScore{Value: &left, Rank: &first, TopTwo: &top}
+	b := &explorerScore{Value: &right, Rank: &third, TopTwo: &outside}
+	got := compareAmplitude("paire", a, b)
+	if got.Comparaison != "paire" || got.Points == nil || *got.Points != 1.27 || got.Rangs == nil || *got.Rangs != 2 {
+		t.Fatalf("Amplitude inattendue: %+v", got)
+	}
+	b.Value, b.Below, b.Rank, b.TopTwo = nil, &threshold, nil, nil
+	got = compareAmplitude("paire", a, b)
+	if got.Points != nil || got.Rangs != nil {
+		t.Fatalf("Mesure sous seuil ou rang indéterminé: %+v", got)
+	}
+}
+
 func TestPublishedRadarSynthesis(t *testing.T) {
 	data := publishedStore(t)
 	c, err := data.load()
@@ -161,6 +177,20 @@ func TestPublishedRadarSynthesis(t *testing.T) {
 		p.Sensibilite.Paires++
 		if p.validTests(d, register) || p.validPairs(d, register) {
 			t.Fatal("Décomptes incompatibles avec les preuves")
+		}
+		for i := range export.Candidats {
+			candidate := &export.Candidats[i]
+			if candidate.Sensibilite.Enquetes == nil {
+				continue
+			}
+			value := *candidate.Sensibilite.Enquetes
+			*candidate.Sensibilite.Enquetes = value + 1
+			valid := candidate.validPairs(d, register)
+			*candidate.Sensibilite.Enquetes = value
+			if valid {
+				t.Fatal("Nombre d’enquêtes incompatible avec les paires")
+			}
+			break
 		}
 		p = export.Candidats[0]
 		p.URL = site + "/radar/"

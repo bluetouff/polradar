@@ -30,16 +30,38 @@ func (p pivotCount) fields() explorerFields {
 	return explorerFields{"paires": p.Paires, "changementsRang": p.ChangementsRang, "bascules": p.Bascules, "indetermine": p.Indetermine}
 }
 
+type pivotAmplitude struct {
+	Comparaison string
+	Points      *float64
+	Rangs       *int
+}
+
+func compareAmplitude(id string, a, b *explorerScore) pivotAmplitude {
+	value := pivotAmplitude{Comparaison: id}
+	if a.Value != nil && b.Value != nil && a.Below == nil && b.Below == nil {
+		delta := math.Abs(math.Round(*a.Value*100)-math.Round(*b.Value*100)) / 100
+		value.Points = &delta
+	}
+	if a.Rank != nil && b.Rank != nil && a.TopTwo != nil && b.TopTwo != nil {
+		ranks := max(*a.Rank, *b.Rank) - min(*a.Rank, *b.Rank)
+		value.Rangs = &ranks
+	}
+	return value
+}
+
 type radarIndicators struct {
 	ID, Nom, URL string
 	Preuves      []string
 	Stabilite    struct{ Enquetes, Listes, Tests map[string]int }
 	Sensibilite  struct {
 		pivotCount
-		Pivots []struct {
+		Enquetes *int
+		Pivots   []struct {
 			pivotCount
 			ID           string
 			Comparaisons []string
+			Enquetes     *int
+			Amplitudes   []pivotAmplitude
 		}
 	}
 	Reproductibilite struct {
@@ -165,6 +187,9 @@ func (p *radarIndicators) validPairs(d *explorerData, doc *readingDocument) bool
 	var total pivotCount
 	pivots := map[string][]string{}
 	counts := map[string]pivotCount{}
+	amplitudes := map[string][]pivotAmplitude{}
+	surveys := map[string]bool{}
+	byPivot := map[string]map[string]bool{}
 	established := map[string]bool{}
 	// Connected components, never pool unrelated series on roster alone.
 	group := map[string]string{}
@@ -202,16 +227,35 @@ func (p *radarIndicators) validPairs(d *explorerData, doc *readingDocument) bool
 		pivots[pivot] = append(pivots[pivot], pair.ID)
 		left, right := d.rows[pair.A].score(p.ID), d.rows[pair.B].score(p.ID)
 		total.observe(left, right)
+		amplitudes[pivot] = append(amplitudes[pivot], compareAmplitude(pair.ID, left, right))
+		surveys[a.Enquete] = true
+		if byPivot[pivot] == nil {
+			byPivot[pivot] = map[string]bool{}
+		}
+		byPivot[pivot][a.Enquete] = true
 		count := counts[pivot]
 		count.observe(left, right)
 		counts[pivot] = count
 	}
-	if p.Sensibilite.pivotCount != total || len(p.Sensibilite.Pivots) != len(pivots) {
+	if p.Sensibilite.pivotCount != total || len(p.Sensibilite.Pivots) != len(pivots) ||
+		p.Sensibilite.Enquetes != nil && *p.Sensibilite.Enquetes != len(surveys) {
 		return false
 	}
 	for _, pivot := range p.Sensibilite.Pivots {
 		if len(pivot.Comparaisons) == 0 || !slices.Equal(pivot.Comparaisons, pivots[pivot.ID]) || pivot.pivotCount != counts[pivot.ID] {
 			return false
+		}
+		// Older snapshots have only the pair counts. Verify the extra detail
+		// against the same proofs whenever the export includes it.
+		if pivot.Enquetes != nil || pivot.Amplitudes != nil {
+			expected := amplitudes[pivot.ID]
+			if pivot.Enquetes == nil || *pivot.Enquetes != len(byPivot[pivot.ID]) ||
+				!slices.EqualFunc(pivot.Amplitudes, expected, func(x, y pivotAmplitude) bool {
+					return x.Comparaison == y.Comparaison &&
+						sameReadingValue(x.Points, y.Points) && sameReadingValue(x.Rangs, y.Rangs)
+				}) {
+				return false
+			}
 		}
 		delete(pivots, pivot.ID)
 	}
@@ -263,10 +307,22 @@ func (c *snapshot) indicatorSummary(d *explorerData, a radarArgs) (any, bool, er
 	}
 	names := map[string]string{p.ID: p.Nom}
 	sensitivity := p.Sensibilite.fields()
+	if p.Sensibilite.Enquetes != nil {
+		sensitivity["enquetes"] = *p.Sensibilite.Enquetes
+	}
 	pivots := []explorerFields{}
 	for _, v := range p.Sensibilite.Pivots {
 		entry := v.fields()
 		entry["id"], entry["exemple"] = v.ID, v.Comparaisons[0]
+		if v.Enquetes != nil {
+			entry["enquetes"] = *v.Enquetes
+			amplitude := v.Amplitudes[0]
+			entry["amplitudeExemple"] = explorerFields{
+				"comparaison": amplitude.Comparaison,
+				"points":      amplitude.Points,
+				"rangs":       amplitude.Rangs,
+			}
+		}
 		names[v.ID] = d.names[v.ID]
 		pivots = append(pivots, entry)
 	}
