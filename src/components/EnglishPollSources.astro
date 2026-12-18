@@ -69,9 +69,10 @@ const count = new Intl.NumberFormat('en-GB');
           {evidence.margin && (
             <p class="en-note">
               Reported margin of error:{' '}
-              {englishPollMargin(evidence.margin.min, evidence.margin.max)} at{' '}
-              {evidence.margin.confidence}% confidence for the survey as a
-              whole.
+              {englishPollMargin(evidence.margin.min, evidence.margin.max)}.{' '}
+              {evidence.margin.confidence === null
+                ? 'Confidence level not stated.'
+                : `Reported confidence level ${evidence.margin.confidence}%.`}
             </p>
           )}
           {copy.question && evidence.question && (

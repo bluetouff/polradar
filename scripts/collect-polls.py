@@ -307,17 +307,119 @@ def check_results(results, round, whole=False):
         raise ValueError('Tableau de résultats incomplet ou incohérent')
 
 
+IFOP_MARGIN_HEADER = re.compile(r'\(%\)\s{2,}\(± X,X points\)')
+IFOP_SCENARIO_HEADING = re.compile(
+    r"Les intentions de vote (?:à|au (premier|second) tour de) l'élection présidentielle [–—-] (Hypothèse .{1,160})",
+    re.IGNORECASE,
+)
+IFOP_MARGIN_ROW = re.compile(
+    rf'(.+?)\s{{2,}}(<\s*(?:{PERCENT})|{PERCENT}|[-–—])\s{{2,}}({PERCENT}|[-–—])'
+)
+
+
+def ifop_inline_margins(pages, identities, registered):
+    """Read the layout with published scores and individual margins side by side."""
+    scenarios, keys = [], set()
+    for page_number, page in enumerate(pages, 1):
+        lines = [line.strip() for line in page.splitlines() if line.strip()]
+        headings = [(i, match) for i, line in enumerate(lines)
+                    if (match := IFOP_SCENARIO_HEADING.fullmatch(plain(line)))]
+        if sum(bool(IFOP_MARGIN_HEADER.fullmatch(line)) for line in lines) != len(headings):
+            raise ValueError('Disposition des scénarios Ifop non reconnue')
+        for index, (start, title) in enumerate(headings, 1):
+            end = headings[index][0] if index < len(headings) else len(lines)
+            block = lines[start:end]
+            text = plain(' '.join(block))
+            round_name = required(
+                r"Question\s*:\s*Si dimanche prochain se déroulait le (premier|second) tour de l'élection présidentielle",
+                text, 'Question ou tour Ifop non reconnu',
+            )[1].lower()
+            key = (round_name, normalized(title[2]))
+            if (title[1] and title[1].lower() != round_name) or key in keys:
+                raise ValueError('Hypothèse Ifop répétée ou incohérente')
+            keys.add(key)
+            table = next(i for i, line in enumerate(block) if IFOP_MARGIN_HEADER.fullmatch(line))
+            header = plain(' '.join(block[:table]))
+            if not all(label in header for label in ('suffrages exprimés', 'Résultats publiés', "Marge d'erreur")):
+                raise ValueError('Colonnes des résultats Ifop non reconnues')
+            base_line = next(i for i, line in enumerate(block[:table]) if line.startswith('Base :'))
+            base = plain(' '.join(re.split(r'\s{2,}', line, maxsplit=1)[0]
+                                  for line in block[base_line:table]))
+            bases = required(
+                rf"^Base\s*:\s*Ensemble des personnes inscrites sur les listes électorales "
+                rf"ayant exprimé une intention de vote \(({COUNT}), dont ({COUNT}) certains d'aller voter\)$",
+                base, 'Effectifs du scénario Ifop non reconnus',
+            )
+            expressed, certain = map(number, bases.groups())
+            if not 1 <= certain <= expressed <= registered:
+                raise ValueError('Effectifs du scénario Ifop incohérents')
+            total = next(i for i in range(table + 1, len(block)) if re.fullmatch(r'TOTAL\s+100', block[i]))
+            results, margins = [], []
+            for line in block[table + 1:total]:
+                parsed = IFOP_MARGIN_ROW.fullmatch(line)
+                if not parsed:
+                    raise ValueError('Ligne de résultat Ifop non reconnue')
+                name, score, margin = parsed.groups()
+                absent = ('-', '–', '—')
+                point = result(name, '-' if score.startswith('<') else score, identities)
+                if score.startswith('<'):
+                    threshold = percentage(score[1:].strip())
+                    if not threshold:
+                        raise ValueError('Seuil Ifop non valable')
+                    point['below'] = threshold
+                if (point['percentage'] is None) != (margin in absent):
+                    raise ValueError('Score et marge Ifop incomplets')
+                if margin not in absent:
+                    margins.append(percentage(margin))
+                results.append(point)
+            check_results(results, round_name)
+            omitted = []
+            for label in ('Ne sait pas', 'Abstention', 'Blanc ou nul'):
+                footer = next((re.fullmatch(rf'{label}\s{{2,}}({PERCENT})', line)
+                               for line in block[total + 1:] if line.startswith(label)), None)
+                if footer:
+                    percentage(footer[1])
+                    omitted.append(f'{label} {footer[1]} %')
+            # The base cell reports an overall number and a subset. Without
+            # an explicit denominator for the published column, keep both.
+            scenarios.append({
+                'key': f'p{page_number}-h{index}', 'round': round_name, 'noticePage': page_number,
+                'scenario': f'{round_name.capitalize()} tour · {title[2]}',
+                'usefulSample': None, 'noIntention': None, 'results': results,
+                'margin': {'min': min(margins), 'max': max(margins), 'confidence': None},
+                'uncertainty': (
+                    f'La notice indique {expressed} intentions exprimées, dont {certain} personnes certaines d’aller voter. '
+                    'Les bornes reprennent les marges par candidat indiquées dans le tableau.'
+                    + (' La notice distingue ' + ', '.join(omitted) + '.' if omitted else '')
+                ),
+            })
+    if not scenarios:
+        raise ValueError('Aucun scénario Ifop reconnu')
+    return scenarios
+
+
 def ifop(pages, identities):
-    method = plain(pages[1])
+    inline = 'Notice technique' in plain(pages[0]) and any(
+        IFOP_MARGIN_HEADER.fullmatch(line.strip()) for page in pages for line in page.splitlines()
+    )
+    method = plain(pages[0] if inline else pages[1])
     commissioner = required(r"Etude réalisée par Ifop(?:-Fiducial)? pour (.+?) Echantillon\b", method, 'Commanditaire Ifop absent')[1]
     counts = required(
         rf"échantillon de ({COUNT}) personnes inscrites sur les listes électorales, extrait d'un échantillon de ({COUNT}) personnes",
         method, 'Effectifs Ifop non reconnus',
     )
     registered, sample = map(number, counts.groups())
-    if 'méthode des quotas' not in method or 'questionnaire auto-administré en ligne' not in method:
+    if 'méthode des quotas' not in method.lower() or 'questionnaire auto-administré en ligne' not in method.lower():
         raise ValueError('Méthode Ifop non reconnue')
     dates = period(method)
+    metadata = {
+        'commissioner': commissioner, 'sampleSize': sample, 'registeredSample': registered,
+        'population': 'France, 18 ans et plus ; inscrits certains d’aller voter et exprimant une intention de vote.',
+        'method': 'Internet, méthode des quotas : sexe, âge, profession, région et taille d’agglomération.',
+    }
+    if inline:
+        metadata['population'] = 'France, 18 ans et plus ; inscrits ayant exprimé une intention de vote.'
+        return dates, metadata, ifop_inline_margins(pages, identities, registered)
     margin_page = plain(pages[2])
     required(r'intervalle de confiance [aà] 95\s*%', margin_page, 'Niveau de confiance Ifop absent')
     margins = [
@@ -325,11 +427,6 @@ def ifop(pages, identities):
         for line in pages[2].splitlines()
         if (match := re.fullmatch(rf'\s*({COUNT})\s{{2,}}((?:{PERCENT}\s+){{5}}{PERCENT})\s*', line))
     ]
-    metadata = {
-        'commissioner': commissioner, 'sampleSize': sample, 'registeredSample': registered,
-        'population': 'France, 18 ans et plus ; inscrits certains d’aller voter et exprimant une intention de vote.',
-        'method': 'Internet, méthode des quotas : sexe, âge, profession, région et taille d’agglomération.',
-    }
     scenarios = []
     for index, page in enumerate(pages, 1):
         combined = plain(page)
@@ -493,7 +590,10 @@ def import_notice(notice, pages, identities, today):
     if not start <= end <= publication <= today or publication - end > timedelta(days=10):
         raise ValueError('Chronologie de publication non confirmée')
     registered = metadata['registeredSample']
-    if not 1 <= registered <= metadata['sampleSize'] or any(not 1 <= row['usefulSample'] <= registered for row in scenarios):
+    if not 1 <= registered <= metadata['sampleSize'] or any(
+        row['usefulSample'] is not None and not 1 <= row['usefulSample'] <= registered
+        for row in scenarios
+    ):
         raise ValueError('Effectifs de la notice incohérents')
     source_id = f"notice-commission-{notice['number']}"
     source = {

@@ -19,6 +19,74 @@ polls = load('poll_collector', 'collect-polls.py')
 
 
 class PollCollectorTests(unittest.TestCase):
+    def ifop_inline_fixture(self):
+        method = ("Ifop Notice technique Méthodologie\n"
+                  "Etude réalisée par Ifop pour Journal exemple Echantillon\n"
+                  "L'enquête a été menée auprès d'un échantillon de 300 personnes inscrites sur les listes électorales, "
+                  "extrait d'un échantillon de 350 personnes. Méthode des quotas. "
+                  "Les interviews ont été réalisées par questionnaire auto-administré en ligne du 14 au 16 décembre 2026.")
+        def table(label, tour, rows, base, sure):
+            return '\n'.join([
+                "Les intentions de vote à l’élection présidentielle – Hypothèse " + label,
+                f"Question : Si dimanche prochain se déroulait le {tour} tour de l'élection présidentielle ?",
+                "En pourcentage des suffrages exprimés",
+                "Base : Ensemble des personnes inscrites sur les listes",
+                f"électorales ayant exprimé une intention de vote ({base}, dont    Résultats publiés    Marge d'erreur",
+                f"{sure} certains d'aller voter)",
+                "(%)    (± X,X points)",
+                *rows,
+                "TOTAL    100",
+                "Ne sait pas    3,5",
+                "Abstention    1,4",
+                "Blanc ou nul    1,9",
+            ])
+        first = table('test premier', 'premier', [
+            'Anne Cas    39,5    2,1',
+            'Basile Cas    25,5    1,3',
+            'Claire Cas    20    2,1',
+            'Denis Cas    15    1,2',
+            'Emma Cas    -    -',
+            'Farid Cas    < 0,5    -',
+        ], 240, 200)
+        second = table('test second', 'second', [
+            'Anne Cas    51    2,1',
+            'Basile Cas    49    2,1',
+        ], 230, 180)
+        return [method, 'Tableau hors sondage\n' + first + '\n' + second]
+
+    def test_ifop_inline_margins_distinguish_tables_on_the_same_page(self):
+        pages = self.ifop_inline_fixture()
+        item = {'number': '11101', 'institute': 'ifop', 'published': date(2026, 12, 16),
+                'url': polls.notice_url('8101')}
+        _, rows = polls.import_notice(item, pages, {}, date(2026, 12, 18))
+        self.assertEqual([(r['id'],r['noticePage'],r['round']) for r in rows], [
+            ('ifop-2026-12-16-11101-p2-h1', 2, 'premier'),
+            ('ifop-2026-12-16-11101-p2-h2', 2, 'second'),
+        ])
+        self.assertEqual(rows[0]['results'][-2]['percentage'], None)
+        self.assertNotIn('below', rows[0]['results'][-2])
+        self.assertEqual(rows[0]['results'][-1]['below'], .5)
+        self.assertEqual(rows[0]['margin'], {'min': 1.2, 'max': 2.1, 'confidence': None})
+        self.assertIsNone(rows[0]['usefulSample'])
+        self.assertIsNone(rows[0]['noIntention'])
+        self.assertIn('240', rows[0]['uncertainty'])
+        self.assertIn('200', rows[0]['uncertainty'])
+        self.assertIn('Ne sait pas 3,5 %, Abstention 1,4 %, Blanc ou nul 1,9 %', rows[0]['uncertainty'])
+
+    def test_ifop_inline_margins_reject_partial_or_misaligned_tables(self):
+        method, tables = self.ifop_inline_fixture()
+        for corrupt in [
+            tables.replace('Marge d\'erreur', 'Autre colonne', 1),
+            tables.replace('TOTAL    100', 'TOTAL    80', 1),
+            tables.replace('240, dont', '100, dont', 1),
+            tables.replace('test second', 'test premier', 1)
+                  .replace('le second tour', 'le premier tour', 1),
+            tables.replace("électorales ayant exprimé une intention de vote", "autre ensemble", 1),
+        ]:
+            with self.subTest(case=corrupt[:50]):
+                with self.assertRaises((ValueError, StopIteration, IndexError)):
+                    polls.ifop([method, corrupt], {})
+
     def test_catalogue_binds_day_and_download_to_commission(self):
         def entry(path, label, css='download-line'):
             return f'<p class="{css}"><a class="pdf_download" href="{path}">{label}</a> - Novembre 2026</p>'
