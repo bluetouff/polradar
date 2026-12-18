@@ -1147,20 +1147,32 @@ function start(data, doc) {
   }
   preset(initial);
   window.addEventListener('hashchange', route);
+  $('attente').hidden = true;
   $('apercu').hidden = true;
   $('form').hidden = false;
   route();
 }
-if (root)
+if (root) {
+  $('statique').hidden = true;
+  $('attente').hidden = false;
   Promise.all([
     publicData('/api/radar/explorer.json', root.dataset.explorer),
     publicData('/api/radar/analyses.json', root.dataset.methodes),
   ])
     .then(([data, doc]) => start(data, doc))
     .catch(() => {
+      $('attente').hidden = true;
       $('form').hidden = true;
-      $('apercu').hidden = !!location.hash;
+      $('resultat').replaceChildren();
+      $('apercu').open = false;
+      $('apercu').hidden = false;
       error(
         'Vérification indisponible. Rechargez la page pour retrouver les données de la même édition.',
       );
+      $('error').append(
+        ' ',
+        anchor('Consulter les enquêtes du Radar', '/radar/enquetes/'),
+        '.',
+      );
     });
+}

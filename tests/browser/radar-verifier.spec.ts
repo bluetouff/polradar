@@ -154,8 +154,37 @@ test('Une édition divergente du questionnaire interdit un verdict', async ({
   );
   await page.goto(route + '#candidat=lisnard');
   await expect(page.locator('#rv-error')).toContainText('indisponible');
-  await expect(page.locator('#rv-apercu')).toBeHidden();
+  await expect(page.locator('#rv-apercu > summary')).toBeVisible();
+  await expect(page.locator('#rv-apercu h2')).toBeHidden();
+  await expect(page.locator('#rv-error a')).toHaveAttribute(
+    'href',
+    '/radar/enquetes/',
+  );
   await expect(page.locator('.rv-state')).toHaveCount(0);
+});
+
+test('Une sélection partagée attend les données vérifiées avant d’afficher un verdict', async ({
+  page,
+}) => {
+  let resume: () => void = () => {};
+  const wait = new Promise<void>((resolve) => {
+    resume = resolve;
+  });
+  await page.route('**/api/radar/explorer.json', async (route) => {
+    await wait;
+    await route.continue();
+  });
+  try {
+    await page.goto(route + '#candidat=lepen&frequence=jamais&jours=90');
+    await expect(page.locator('#rv-attente')).toBeVisible();
+    await expect(page.locator('#rv-apercu h2')).toBeHidden();
+    await expect(page.locator('#rv-resultat')).toBeEmpty();
+  } finally {
+    resume();
+  }
+  await expect(page.locator('#rv-resultat h2')).toContainText('jamais');
+  await expect(page.locator('#rv-attente')).toBeHidden();
+  await expect(page.locator('#rv-apercu')).toBeHidden();
 });
 
 test('Sans script la sélection du lien reste distincte de l’exemple', async ({
@@ -169,12 +198,15 @@ test('Sans script la sélection du lien reste distincte de l’exemple', async (
   });
   try {
     await page.goto(route + '#candidat=lepen');
-    await expect(page.locator('#rv-apercu')).toContainText(
-      'Exemple de l’édition',
+    await expect(page.locator('#rv-statique')).toBeVisible();
+    await expect(page.locator('#rv-statique a')).toHaveAttribute(
+      'href',
+      '/radar/enquetes/',
     );
-    await expect(page.locator('#rv-apercu')).toContainText(
-      'Activez JavaScript',
-    );
+    await expect(page.locator('#rv-apercu h2')).toBeHidden();
+    await page.locator('#rv-apercu summary').press('Enter');
+    await expect(page.locator('#rv-apercu h2')).toContainText('Mélenchon');
+    await expect(page.locator('#rv-resultat')).toBeEmpty();
     await expect(page.locator('#rv-form')).toBeHidden();
     await expect(page.locator('#methode summary')).toBeVisible();
   } finally {

@@ -143,13 +143,17 @@ const exceptions = apercu.resultats.filter(
         période dans « Construire ma question ».
       </p>
     </div>
+    <p id="rv-attente" class="rv-hint" role="status" hidden>
+      Chargement des données de l’édition…
+    </p>
     <div id="rv-error" role="alert" hidden></div>
     <div id="rv-resultat" tabindex="-1" aria-live="polite"></div>
-    <div id="rv-apercu">
-      <p>
-        Exemple de l’édition. La sélection du lien n’est pas encore affichée.
-        Activez JavaScript pour vérifier une phrase ou retrouver une sélection.
-      </p>
+    <p id="rv-statique">
+      Activez JavaScript pour vérifier une phrase ou retrouver la sélection d’un
+      lien. <a href="/radar/enquetes/">Consulter les enquêtes du Radar</a>.
+    </p>
+    <details id="rv-apercu">
+      <summary>Consulter un exemple de l’édition</summary>
       <h2>Jean-Luc Mélenchon est-il toujours devant David Lisnard ?</h2>
       <p>
         <strong>{verdicts[verdict as keyof typeof verdicts]}</strong> ·{' '}
@@ -174,7 +178,7 @@ const exceptions = apercu.resultats.filter(
           ),
         )}
       </ul>
-    </div>
+    </details>
     <details id="methode">
       <summary>Méthode, sources et réutilisation</summary>
       <p>
