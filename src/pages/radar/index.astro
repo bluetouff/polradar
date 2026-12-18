@@ -57,6 +57,10 @@ const paths = [
     short: 'Dates',
   },
 ];
+const exclusions = radarCore.coverage.exclusions;
+const afterCutoff = exclusions['publication-apres-arret'] ?? 0;
+const awaitingQuestion = exclusions['question-a-relire'] ?? 0;
+const reviewedAfterCutoff = exclusions['relecture-apres-arret'] ?? 0;
 const changes = edition.changes;
 const previous = radarCore.archives.find(
   (row) => row.id === edition.previousEdition,
@@ -86,6 +90,34 @@ const previous = radarCore.archives.find(
           Au <time datetime={asOf}>{formatDate(asOf)}</time>
         </a>
       </p>
+      {(afterCutoff || awaitingQuestion || reviewedAfterCutoff) > 0 && (
+        <p class="radar-intro-description" id="perimetre-sondages-radar">
+          {afterCutoff > 0 && (
+            <span data-motif="publication-apres-arret">
+              {n.format(afterCutoff)}{' '}
+              {afterCutoff === 1
+                ? 'scénario a été publié'
+                : 'scénarios ont été publiés'}{' '}
+              après la date d’arrêt. <a href="/sondages/">Voir les sondages</a>
+              .{' '}
+            </span>
+          )}
+          {awaitingQuestion > 0 && (
+            <span data-motif="question-a-relire">
+              La question reste à vérifier pour {n.format(awaitingQuestion)}{' '}
+              {awaitingQuestion === 1 ? 'scénario' : 'scénarios'}.{' '}
+              <a href="/sondages/notices/">Consulter les notices</a>.{' '}
+            </span>
+          )}
+          {reviewedAfterCutoff > 0 && (
+            <span data-motif="relecture-apres-arret">
+              La question a été vérifiée après la date d’arrêt pour{' '}
+              {n.format(reviewedAfterCutoff)}{' '}
+              {reviewedAfterCutoff === 1 ? 'scénario' : 'scénarios'}.
+            </span>
+          )}
+        </p>
+      )}
     </header>
     <section
       id="bilan-radar"

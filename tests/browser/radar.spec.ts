@@ -1,5 +1,55 @@
 import { expect, test } from '@playwright/test';
 
+test('le Radar explique les scénarios hors de son arrêté avec les mêmes comptes que son édition', async ({
+  page,
+  request,
+}) => {
+  const response = await request.get('/api/radar/v1.json');
+  expect(response.ok()).toBe(true);
+  const { asOf, coverage } = await response.json();
+  await page.goto('/radar/');
+  await expect(page.locator('.radar-cutoff time')).toHaveAttribute(
+    'datetime',
+    asOf,
+  );
+  const status = page.locator('#perimetre-sondages-radar');
+  const expected = [
+    ['publication-apres-arret', 'Voir les sondages'],
+    ['question-a-relire', 'Consulter les notices'],
+    ['relecture-apres-arret', null],
+  ] as const;
+  const any = expected.some(([id]) => coverage.exclusions[id] > 0);
+  if (!any) {
+    await expect(status).toHaveCount(0);
+    return;
+  }
+  await expect(status).toBeVisible();
+  for (const [id, label] of expected) {
+    const count = coverage.exclusions[id] ?? 0;
+    const diagnostic = status.locator(`[data-motif="${id}"]`);
+    if (!count) {
+      await expect(diagnostic).toHaveCount(0);
+      continue;
+    }
+    await expect(diagnostic).toContainText(
+      new Intl.NumberFormat('fr-FR').format(count) + ' scénario',
+    );
+    if (label) {
+      const link = diagnostic.getByRole('link', { name: label, exact: true });
+      await expect(link).toBeVisible();
+      expect((await request.get((await link.getAttribute('href'))!)).ok()).toBe(
+        true,
+      );
+    }
+  }
+  const link = status.getByRole('link').first();
+  if (await link.count()) {
+    await page.locator('.radar-cutoff a').focus();
+    await page.keyboard.press('Tab');
+    await expect(link).toBeFocused();
+  }
+});
+
 test('le catalogue Radar garde les preuves et renvoie à la formulation complète', async ({
   request,
 }) => {
