@@ -227,6 +227,69 @@ test('la recherche peut faire lire son noindex sans ouvrir les variantes à Goog
   expect(robots).toContain('Disallow: /recherche/\nAllow: /recherche/$\n');
 });
 
+test('les flux éditoriaux français et anglais renvoient à des articles originaux', async ({
+  page,
+  request,
+}) => {
+  for (const [language, feed] of [
+    ['fr', '/publications.xml'],
+    ['en', '/en/publications.xml'],
+  ]) {
+    const response = await request.get(feed);
+    expect(response.ok()).toBe(true);
+    const entries = await page.evaluate(
+      (source) => {
+        const xml = new DOMParser().parseFromString(source, 'application/xml');
+        if (xml.querySelector('parsererror'))
+          throw new Error('Flux RSS invalide');
+        return [...xml.querySelectorAll('item')].map((item) => ({
+          link: item.querySelector('link')?.textContent,
+          guid: item.querySelector('guid')?.textContent,
+          date: item.getElementsByTagNameNS(
+            'http://purl.org/dc/elements/1.1/',
+            'date',
+          )[0]?.textContent,
+          language: xml.querySelector('language')?.textContent,
+        }));
+      },
+      await response.text(),
+    );
+    expect(entries.length).toBeGreaterThan(0);
+    expect(new Set(entries.map(({ guid }) => guid)).size).toBe(entries.length);
+    for (const entry of entries) {
+      expect(entry.link).toBe(entry.guid);
+      expect(entry.language).toBe(language);
+      expect(entry.date).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      expect(entry.link).toMatch(
+        language === 'fr'
+          ? /^https:\/\/polradar\.fr\/(breves|dossiers)\/[^/]+\/$/
+          : /^https:\/\/polradar\.fr\/en\/(briefs|explainers)\/[^/]+\/$/,
+      );
+    }
+
+    const articleUrl = entries.find(({ link }) =>
+      link?.includes(language === 'fr' ? '/breves/' : '/en/briefs/'),
+    )!.link!;
+    await page.goto(new URL(articleUrl).pathname);
+    await expect(page.locator('head > link[rel="canonical"]')).toHaveCount(1);
+    await expect(page.locator('head > link[rel="canonical"]')).toHaveAttribute(
+      'href',
+      articleUrl,
+    );
+    const json = await page
+      .locator('head > script[type="application/ld+json"]')
+      .textContent();
+    const article = JSON.parse(json!);
+    expect(article.url).toBe(articleUrl);
+    expect(article.mainEntityOfPage['@id']).toBe(articleUrl);
+    expect(article.publisher['@id']).toBe('https://polradar.fr/#publisher');
+    expect(article.datePublished).toBe(
+      entries.find(({ link }) => link === articleUrl)?.date,
+    );
+    expect(article.inLanguage).toBe(language);
+  }
+});
+
 test('l’ancienne page de notices renvoie vers une page existante lorsqu’elle a disparu', async ({
   request,
 }) => {

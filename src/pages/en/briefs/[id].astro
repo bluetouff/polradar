@@ -1,6 +1,7 @@
 ---
 import { render } from 'astro:content';
 import Base from '../../../layouts/Base.astro';
+import { editorialByline } from '../../../lib/publication.mjs';
 import EnglishSource from '../../../components/EnglishSource.astro';
 import {
   briefIllustrationWidth,
@@ -23,11 +24,14 @@ const Content = brief.body ? (await render(brief.body)).Content : undefined;
 
 <Base
   language="en"
-  alternatePath={brief.originalUrl}
+  frenchPath={brief.originalUrl}
+  alternatePath={brief.coverage === 'full' ? brief.originalUrl : undefined}
   title={brief.title}
   description={brief.description}
   articleSchema={brief.body ? 'NewsArticle' : undefined}
   articlePublished={brief.published}
+  articleByline={editorialByline}
+  articleImage={brief.illustration?.src}
   mainClass="en-shell"
 >
   <nav aria-label="Breadcrumb">

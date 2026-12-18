@@ -1,31 +1,41 @@
 ---
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import { publication } from '../../lib/publication.mjs';
+import { editorialByline, publication } from '../../lib/publication.mjs';
 import SourceLinks from '../../components/SourceLinks.astro';
 import { candidateById, formatDate } from '../../lib/data';
-import { englishBriefSummary } from '../../lib/english-briefs';
+import { englishBriefs } from '../../lib/english-briefs';
 import { campaignBriefs } from '../../lib/briefs';
 import {
   briefIllustrationWidth,
   briefIllustrationHeight,
 } from '../../lib/brief-illustrations.mjs';
 export async function getStaticPaths() {
-  return (await campaignBriefs()).map((brief) => ({
+  const [briefs, english] = await Promise.all([
+    campaignBriefs(),
+    englishBriefs(),
+  ]);
+  const translations = new Map(english.map((brief) => [brief.id, brief]));
+  return briefs.map((brief) => ({
     params: { id: brief.article.id },
-    props: { brief },
+    props: { brief, translation: translations.get(brief.article.id) },
   }));
 }
-const { article, event, entry, illustration } = Astro.props.brief;
+const { brief, translation } = Astro.props;
+const { article, event, entry, illustration } = brief;
 const Content = entry ? (await render(entry)).Content : null;
 ---
 
 <Base
   title={article.data.title}
-  alternatePath={englishBriefSummary(article)?.url}
+  englishPath={translation?.url}
+  alternatePath={translation?.coverage === 'full' ? translation.url : undefined}
   description={article.data.description}
   section="/breves/"
   articlePublished={article.data.published}
+  articleSchema={entry ? 'NewsArticle' : undefined}
+  articleByline={editorialByline}
+  articleImage={illustration.src}
 >
   <nav class="breadcrumbs" aria-label="Fil d’Ariane">
     <a href="/breves/">Brèves de campagne</a>
@@ -59,9 +69,7 @@ const Content = entry ? (await render(entry)).Content : null;
           itemtype="https://schema.org/Organization"
         >
           <span itemprop="name">
-            {entry
-              ? 'Rédaction Polradar'
-              : 'Veille des publications officielles'}
+            {entry ? editorialByline : 'Veille des publications officielles'}
           </span>
         </span>{' '}
         · <span class="brief-date-prefix">Publié le </span>

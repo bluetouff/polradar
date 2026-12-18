@@ -42,3 +42,24 @@ test('une traduction intégrale conserve son URL et sa langue dans Actualités',
   assert.match(xml, /<news:language>en<\/news:language>/);
   assert.match(xml, /<news:title>The vote &amp; its aftermath<\/news:title>/);
 });
+
+test('les dossiers utilisent leur jour original et le sitemap rejette les alias', () => {
+  const dossier = {
+    day: '2026-03-29',
+    path: '/dossiers/dossier/',
+    title: 'Nouvelle édition',
+    language: 'fr',
+  };
+  assert.match(newsSitemap([dossier], '2026-03-30'), /2026-03-29/);
+  assert.doesNotMatch(newsSitemap([dossier], '2026-03-31'), /2026-03-29/);
+  assert.throws(
+    () => newsSitemap([dossier, dossier], '2026-03-29'),
+    /dupliquée/,
+  );
+  for (const path of ['https://t.co/alias', '/dossiers/dossier/share/']) {
+    assert.throws(
+      () => newsSitemap([{ ...dossier, path }], '2026-03-29'),
+      /invalide/,
+    );
+  }
+});

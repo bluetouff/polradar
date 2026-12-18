@@ -1,9 +1,10 @@
 import { attributionLabel } from './attribution.mjs';
 import { campaignBriefs } from './briefs';
 import { rssDocuments } from './rss-xml.mjs';
+import { publication } from './publication.mjs';
 import { getCollection } from 'astro:content';
 import { englishDate, englishPolicyVersion, englishTopics } from './english';
-import { englishBriefPresentations } from './english-briefs';
+import { englishBriefPresentations, englishBriefs } from './english-briefs';
 import { englishExplainerPresentations } from './english-articles';
 import {
   englishVersionKinds,
@@ -24,7 +25,12 @@ interface FeedItem {
   day: string;
   timestamp: string | null;
 }
-type FeedFilter = { candidate?: string; theme?: string; briefsOnly?: boolean };
+type FeedFilter = {
+  candidate?: string;
+  theme?: string;
+  briefsOnly?: boolean;
+  editorialOnly?: boolean;
+};
 const byMeasure = new Map(measures.map((measure) => [measure.id, measure]));
 
 async function frenchItems(filter?: FeedFilter) {
@@ -34,7 +40,9 @@ async function frenchItems(filter?: FeedFilter) {
     correction: 'Correction',
     programme: 'Programme modifié',
   };
-  const items: FeedItem[] = (filter?.briefsOnly ? [] : versions)
+  const items: FeedItem[] = (
+    filter?.briefsOnly || filter?.editorialOnly ? [] : versions
+  )
     .filter((version) => {
       const measure = byMeasure.get(version.measureId)!;
       return (
@@ -54,7 +62,8 @@ async function frenchItems(filter?: FeedFilter) {
       };
     });
   if (!filter?.theme) {
-    for (const { article, event, href } of await campaignBriefs()) {
+    for (const { article, event, href, entry } of await campaignBriefs()) {
+      if (filter?.editorialOnly && !entry) continue;
       if (filter?.candidate && !event.candidates.includes(filter.candidate))
         continue;
       const url = new URL(href, 'https://polradar.fr').href;
@@ -98,47 +107,50 @@ async function frenchItems(filter?: FeedFilter) {
   return items;
 }
 
-const site = 'https://polradar.fr';
+const site = new URL(publication.url).origin;
 async function englishItems(filter?: FeedFilter) {
-  const items: FeedItem[] = (filter?.briefsOnly ? [] : versions).flatMap(
-    (version) => {
-      const measure = byMeasure.get(version.measureId)!;
-      if (
-        (filter?.candidate && measure.candidate !== filter.candidate) ||
-        (filter?.theme && measure.theme !== filter.theme)
-      )
-        return [];
-      const copy = englishPolicyVersion(measure, version);
-      if (copy.lang !== 'en' || !copy.recordHref) return [];
-      const author = attributionLabel(
-        version.snapshot,
-        candidateById(measure.candidate).name,
-      );
-      const note = policyRevisionNote(version.summary, 'en');
-      return [
-        {
-          title: [
-            englishVersionKinds[version.kind],
-            author === 'Document de parti' ? 'Party document' : author,
-            copy.title,
-          ].join(' · '),
-          url: site + copy.recordHref,
-          guid: site + '/en/records/' + measure.id + '/#' + version.id,
-          description: [
-            note.lang === 'en' ? note.text : '',
-            copy.summary,
-            'Observed on ' + englishDate(version.observedOn),
-          ]
-            .filter(Boolean)
-            .join('\n'),
-          day: version.observedOn,
-          timestamp: version.recordedAt,
-        },
-      ];
-    },
-  );
-  if (!filter?.theme)
-    for (const brief of await englishBriefPresentations()) {
+  const items: FeedItem[] = (
+    filter?.briefsOnly || filter?.editorialOnly ? [] : versions
+  ).flatMap((version) => {
+    const measure = byMeasure.get(version.measureId)!;
+    if (
+      (filter?.candidate && measure.candidate !== filter.candidate) ||
+      (filter?.theme && measure.theme !== filter.theme)
+    )
+      return [];
+    const copy = englishPolicyVersion(measure, version);
+    if (copy.lang !== 'en' || !copy.recordHref) return [];
+    const author = attributionLabel(
+      version.snapshot,
+      candidateById(measure.candidate).name,
+    );
+    const note = policyRevisionNote(version.summary, 'en');
+    return [
+      {
+        title: [
+          englishVersionKinds[version.kind],
+          author === 'Document de parti' ? 'Party document' : author,
+          copy.title,
+        ].join(' · '),
+        url: site + copy.recordHref,
+        guid: site + '/en/records/' + measure.id + '/#' + version.id,
+        description: [
+          note.lang === 'en' ? note.text : '',
+          copy.summary,
+          'Observed on ' + englishDate(version.observedOn),
+        ]
+          .filter(Boolean)
+          .join('\n'),
+        day: version.observedOn,
+        timestamp: version.recordedAt,
+      },
+    ];
+  });
+  if (!filter?.theme) {
+    const briefs = filter?.editorialOnly
+      ? (await englishBriefs()).filter(({ body }) => body)
+      : await englishBriefPresentations();
+    for (const brief of briefs) {
       if (filter?.candidate && !brief.candidates.includes(filter.candidate))
         continue;
       const url = site + brief.url;
@@ -151,6 +163,7 @@ async function englishItems(filter?: FeedFilter) {
         timestamp: null,
       });
     }
+  }
   if (!filter?.candidate && !filter?.briefsOnly)
     for (const article of await englishExplainerPresentations()) {
       if (filter?.theme && !article.themes.includes(filter.theme)) continue;
@@ -171,6 +184,27 @@ export function rssResponse(xml: string) {
   return new Response(xml, {
     headers: { 'Content-Type': 'application/rss+xml;charset=utf-8' },
   });
+}
+
+export async function editorialRss(language: 'fr' | 'en') {
+  const english = language === 'en';
+  const items = await (english ? englishItems : frenchItems)({
+    editorialOnly: true,
+  });
+  const title = english ? 'Editorial publications' : 'Publications éditoriales';
+  return rssResponse(
+    rssDocuments(
+      items,
+      `${publication.name} · ${title}`,
+      english ? '/en/' : '/',
+      english
+        ? 'Polradar briefs and analysis in English'
+        : 'Brèves et dossiers de Polradar',
+      language,
+      false,
+      true,
+    )[0],
+  );
 }
 
 export async function rss(title: string, filter: FeedFilter) {
