@@ -1,7 +1,8 @@
-import { createHash } from 'node:crypto';
-import { readFile, lstat, writeFile } from 'node:fs/promises';
+import { createHash, randomUUID } from 'node:crypto';
+import { readFile, lstat, writeFile, rename, unlink } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 import { z } from 'astro/zod';
+import { prepareBriefDrafts } from '../src/lib/editorial-brief-drafts.mjs';
 import {
   civilDateInParis,
   dateSchema,
@@ -819,7 +820,48 @@ const writable = [
   'reviews',
   'agenda',
 ];
+async function saveBriefDrafts(raw, db, target) {
+  const today = civilDateInParis(new Date(raw.checkedAt));
+  const review = db.reviews.find(
+    (entry) => entry.hosted && entry.checkedAt === raw.checkedAt,
+  );
+  const coverage =
+    review?.sections.find(({ id }) => id === 'breves')?.status ??
+    'indisponible';
+  const drafts = prepareBriefDrafts({
+    queued: pendingBriefs(db.events, db.sources),
+    events: db.events,
+    sources: db.sources,
+    agenda: db.agenda,
+    candidates: db.candidates,
+    today,
+    coverage,
+  });
+  const result = new URL('./brouillons.json', target);
+  const temporary = new URL('./brouillons-' + randomUUID() + '.tmp', target);
+  try {
+    await writeFile(temporary, JSON.stringify(drafts, null, 2) + '\n', {
+      mode: 0o600,
+      flag: 'wx',
+    });
+    await rename(temporary, result);
+  } finally {
+    await unlink(temporary).catch((error) => {
+      if (error.code !== 'ENOENT') throw error;
+    });
+  }
+  console.log(
+    `Brouillons préparés ${drafts.drafts.length}. État ${drafts.status}.`,
+  );
+}
+
 async function main() {
+  const mode = process.argv[2];
+  if (
+    process.argv.length > 3 ||
+    (mode !== undefined && !['--check', '--draft-briefs'].includes(mode))
+  )
+    throw Error('Argument inconnu');
   const target = new URL(
     '../artifacts/editorial/edition.json',
     import.meta.url,
@@ -838,8 +880,9 @@ async function main() {
   const before = Object.fromEntries(
     writable.map((k) => [k, JSON.stringify(db[k])]),
   );
+  const raw = JSON.parse(await readFile(target, 'utf8'));
   const programmeReview = integrate(
-    JSON.parse(await readFile(target, 'utf8')),
+    raw,
     db,
     process.env.GITHUB_RUN_ID,
     Number(process.env.GITHUB_RUN_ATTEMPT),
@@ -856,8 +899,11 @@ async function main() {
     ),
   ];
   if (errors.length) throw Error('Incohérence dans les données éditoriales');
-  if (process.argv[2] === '--check') return;
-  if (process.argv.length !== 2) throw Error('Argument inconnu');
+  if (mode === '--check') return;
+  if (mode === '--draft-briefs') {
+    await saveBriefDrafts(raw, db, target);
+    return;
+  }
   for (const k of writable)
     if (before[k] !== JSON.stringify(db[k]))
       await writeFile(
