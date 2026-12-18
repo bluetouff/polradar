@@ -107,8 +107,8 @@ test('le journal conserve le dernier changement, les indisponibilités et les do
 });
 
 test('un index accessible ne masque pas un PDF récent en échec au passage précédent', () => {
-  const f = fixture();
-  f.polls.checkedAt = at;
+  const initial = fixture();
+  const f = { ...initial, polls: { ...initial.polls, checkedAt: at } };
   f.history = [
     {
       run: '11',
