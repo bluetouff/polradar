@@ -62,6 +62,12 @@ export function englishCollectionItem(family: string, value: string) {
     if (label) return { label: english(label), detail };
   }
   if (family === 'sondages') {
+    if (/^Notice \d{4,6}[a-z]?$/.test(subject)) {
+      if (detail === 'format non reconnu')
+        return { label: english(subject), detail: 'Unrecognized format' };
+      if (detail === 'téléchargement indisponible')
+        return { label: english(subject), detail: 'Download unavailable' };
+    }
     const notice = /^Notice (\d+) à relire$/.exec(value);
     if (notice)
       return { label: english(`Notice ${notice[1]} awaiting review`) };
@@ -80,6 +86,12 @@ export function englishCollectionItem(family: string, value: string) {
         };
     }
   }
+  if (
+    family === 'veille' &&
+    subject === 'Documents non contrôlés lors de ce passage' &&
+    /^[1-9]\d*$/.test(detail)
+  )
+    return { label: english('Documents not checked in this run'), detail };
   if (family === 'economie') {
     const title = seriesByTitle.get(subject);
     const periods = detail.split(', ');

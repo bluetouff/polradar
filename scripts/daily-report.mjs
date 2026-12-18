@@ -1,6 +1,7 @@
 import { readFile, writeFile, rename } from 'node:fs/promises';
 import { execFileSync } from 'node:child_process';
 import { isDeepStrictEqual } from 'node:util';
+import { catalogueSchema } from '../src/lib/poll-catalogue.mjs';
 import { pathToFileURL } from 'node:url';
 import {
   collectionAttemptAt,
@@ -34,10 +35,46 @@ function updatedIds(before, after, key = 'id') {
     .filter((k) => !isDeepStrictEqual(a.get(k), b.get(k)));
 }
 
+const pollIncident = {
+  'notice-inaccessible': 'téléchargement indisponible',
+  'format-non-reconnu': 'format non reconnu',
+};
+
+function pollNotices(polls, catalogue, at) {
+  const review = new Set();
+  const issues = new Map();
+  // The detailed catalogue retains older notices. This report covers the
+  // recent collection window, including issues still open in a delta pass.
+  const oldest = Date.parse(at) - 21 * 86_400_000;
+  for (const { number, issue, lastListedAt } of catalogue?.rows ?? []) {
+    if (
+      number &&
+      issue &&
+      lastListedAt === catalogue.lastSuccessAt &&
+      Date.parse(issue.at) >= oldest
+    )
+      issues.set(number, pollIncident[issue.reason]);
+  }
+  for (const { number, reason } of polls?.review ?? []) {
+    if (Object.hasOwn(pollIncident, reason))
+      issues.set(number, pollIncident[reason]);
+    else review.add(number);
+  }
+  return {
+    review: [...review]
+      .filter((number) => !issues.has(number))
+      .map((number) => 'Notice ' + number + ' à relire'),
+    incidents: [...issues]
+      .sort(([a], [b]) => a.localeCompare(b, 'fr'))
+      .map(([number, reason]) => 'Notice ' + number + ' · ' + reason),
+  };
+}
+
 export function makeDailyReport({
   before,
   after,
   polls,
+  pollCatalogue,
   markets,
   economy,
   economyReview,
@@ -116,6 +153,7 @@ export function makeDailyReport({
   }
   const sourceNames = new Map(sources?.map((s) => [s.id, s.title]));
   if (!marketsOnly) {
+    const { review, incidents } = pollNotices(polls, pollCatalogue, at);
     const ids = updatedIds(before.polls, after.polls);
     const noticeIds = new Set(
       [...before.polls, ...after.polls].map((p) => p.noticeSource),
@@ -135,8 +173,10 @@ export function makeDailyReport({
           return p.institute + ' · ' + p.scenario + ' · ' + p.published;
         }),
       ],
-      (polls?.review ?? []).map((n) => 'Notice ' + n.number + ' à relire'),
-      polls?.status === 'available' ? [] : ['Index ou relevé indisponible'],
+      review,
+      polls?.status === 'available'
+        ? incidents
+        : ['Index ou relevé indisponible', ...incidents],
       polls?.status === 'available',
     );
     if (pollsOnly && !withMarketCatchup)
@@ -263,7 +303,20 @@ export function makeDailyReport({
           (w.status === 'bloque' ? 'accès bloqué' : 'indisponible'),
       );
   }
-  if (!watch?.length) incidents.push('Rapport de veille indisponible');
+  if (!watch?.length) {
+    incidents.push('Rapport de veille indisponible');
+  } else {
+    const checked = new Set(watch.map((entry) => entry.sourceId));
+    const remaining = (sources ?? []).filter(({ id, kind, watch }) => {
+      const monitored =
+        watch ?? (kind === 'campagne' || kind === 'parti' || id === 'sondages');
+      return monitored && !checked.has(id);
+    }).length;
+    if (remaining > 0)
+      incidents.push(
+        'Documents non contrôlés lors de ce passage · ' + remaining,
+      );
+  }
   add(
     'veille',
     newest((watch ?? []).map((w) => w.checkedAt)),
@@ -330,6 +383,9 @@ async function main() {
     ? { markets: await json('artifacts/markets-review.json') }
     : {
         polls: await optional('artifacts/polls-review/review.json'),
+        pollCatalogue: catalogueSchema.parse(
+          await json('src/data/poll-catalogue.json'),
+        ),
         markets: await optional('artifacts/markets-review.json'),
         economy: await optional('artifacts/economy-review/economy.json'),
         economyReview: await optional('artifacts/economy-review/status.json'),

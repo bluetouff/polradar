@@ -106,6 +106,91 @@ test('le journal conserve le dernier changement, les indisponibilités et les do
   assert.equal(dailyHistorySchema.safeParse([report, report]).success, false);
 });
 
+test('un index accessible ne masque pas un PDF récent en échec au passage précédent', () => {
+  const f = fixture();
+  f.polls.checkedAt = at;
+  f.history = [
+    {
+      run: '11',
+      attempt: 1,
+      at: previous,
+      rows: [{ id: 'sondages', status: 'verified', checked: previous }],
+    },
+  ];
+  f.pollCatalogue = {
+    lastSuccessAt: at,
+    rows: [
+      {
+        number: '10434',
+        lastListedAt: at,
+        issue: { at: previous, reason: 'format-non-reconnu' },
+      },
+      {
+        number: '10435',
+        lastListedAt: at,
+        issue: { at: previous, reason: 'notice-inaccessible' },
+      },
+      {
+        number: '10012',
+        lastListedAt: at,
+        issue: { at: '2026-10-01T10:00:00Z', reason: 'format-non-reconnu' },
+      },
+      {
+        number: '10436',
+        lastListedAt: previous,
+        issue: { at: previous, reason: 'notice-inaccessible' },
+      },
+    ],
+  };
+  f.polls.review = [
+    { number: '10434', reason: 'format-non-reconnu' },
+    {
+      number: '10439',
+      reason: 'notice-a-relire',
+    },
+  ];
+  const reports = () =>
+    makeDailyReport(f).rows.find(({ id }) => id === 'sondages');
+  assert.equal(reports().status, 'partial');
+  assert.equal(reports().lastSuccessAt, previous);
+  assert.deepEqual(reports().incidents, [
+    'Notice 10434 · format non reconnu',
+    'Notice 10435 · téléchargement indisponible',
+  ]);
+  assert.deepEqual(reports().review, ['Notice 10439 à relire']);
+  f.polls.review = [];
+  f.pollCatalogue.rows = [];
+  assert.equal(reports().status, 'verified');
+  assert.equal(reports().lastSuccessAt, at);
+});
+
+test('la veille signale les documents non vérifiés sans leur inventer une tentative', () => {
+  const f = fixture();
+  f.sources = [
+    { id: 'campaign', title: 'Document contrôlé', kind: 'campagne' },
+    { id: 'programme', title: 'Programme à contrôler', kind: 'parti' },
+    {
+      id: 'institution',
+      title: 'Institution suivie',
+      kind: 'institution',
+      watch: true,
+    },
+    { id: 'excluded', title: 'Archive exclue', kind: 'parti', watch: false },
+    { id: 'outside', title: 'Autre document', kind: 'institution' },
+  ];
+  const report = makeDailyReport(f);
+  const row = report.rows.find(({ id }) => id === 'veille');
+  assert.equal(row.status, 'partial');
+  assert.deepEqual(row.incidents, [
+    'Documents non contrôlés lors de ce passage · 2',
+  ]);
+  assert.deepEqual(report.sourceChecks, f.watch);
+  assert.deepEqual(
+    report.rows.find(({ id }) => id === 'sondages').incidents,
+    [],
+  );
+});
+
 test('chaque contrôle public garde uniquement le document, le statut et son heure effective', () => {
   const f = fixture();
   f.watch = [
