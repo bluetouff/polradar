@@ -276,10 +276,13 @@ const previous = radarCore.archives.find(
         et une estimation adaptée à la méthode de sondage.
       </p>
       <p>
-        La dispersion est l’écart entre la plus haute et la plus basse mesure.
-        La médiane donne le même poids à chaque institut. L’écart interquartile
-        est calculé à partir de cinq instituts. Les évolutions sont exprimées en
-        points de pourcentage.
+        Pour chaque liste comparable, le Radar retient le dernier terrain
+        admissible de chaque institut dans les quatorze jours. Médiane et
+        dispersion sont publiées à partir de trois instituts, chacun de même
+        poids. La dispersion est la différence entre les scores extrêmes. À
+        partir de cinq instituts, l’écart interquartile est calculé entre les
+        quartiles à 25 % et 75 % par interpolation linéaire des scores ordonnés.
+        Les variations sont exprimées en points de pourcentage.
       </p>
       <p>
         <a href="/radar/suivre/">L’historique des sondages</a> affiche les

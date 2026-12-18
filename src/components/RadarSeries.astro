@@ -40,6 +40,7 @@ const readingDate = new Intl.DateTimeFormat(locale, {
 });
 
 const pollsById = new Map(documentedPolls.map((poll) => [poll.id, poll]));
+const sampleNumber = new Intl.NumberFormat(locale);
 const pointNumber = new Intl.NumberFormat(locale, {
   maximumFractionDigits: 2,
 });
@@ -439,24 +440,46 @@ const proofKeys = panels.map((row) =>
                   )}
                   {variation.pairs.length > 0 && (
                     <ul class="radar-observed-deltas">
-                      {variation.pairs.map((point) => (
-                        <li>
-                          <strong>
-                            {point.institute} · {points(point.delta)}
-                          </strong>
-                          {' · '}
-                          {percent(point.previous)} {t('le', 'on')}{' '}
-                          {formatDate(evidenceFor(point.previousId).end)}
-                          {' → '}
-                          {percent(point.current)} {t('le', 'on')}{' '}
-                          {formatDate(evidenceFor(point.observationId).end)}
-                          {point.belowResolution &&
-                            t(
-                              ' · écart inférieur à la précision publiée',
-                              ' · change below the precision of the published figures',
+                      {variation.pairs.map((point) => {
+                        const previous = evidenceFor(point.previousId);
+                        const current = evidenceFor(point.observationId);
+                        return (
+                          <li>
+                            <strong>
+                              {point.institute} · {points(point.delta)}
+                            </strong>
+                            {' · '}
+                            {percent(point.previous)} {t('le', 'on')}{' '}
+                            {formatDate(previous.end)}
+                            {' → '}
+                            {percent(point.current)} {t('le', 'on')}{' '}
+                            {formatDate(current.end)}
+                            {point.belowResolution &&
+                              t(
+                                ' · écart inférieur à la précision publiée',
+                                ' · change below the precision of the published figures',
+                              )}
+                            {!english && (
+                              <div>
+                                {point.days} jours entre les terrains ·{' '}
+                                <a href={previous.result.url} rel="noreferrer">
+                                  Base utile au départ{' '}
+                                  {previous.usefulSample
+                                    ? sampleNumber.format(previous.usefulSample)
+                                    : 'non renseignée'}
+                                </a>{' '}
+                                ·{' '}
+                                <a href={current.result.url} rel="noreferrer">
+                                  Base utile à l’arrivée{' '}
+                                  {current.usefulSample
+                                    ? sampleNumber.format(current.usefulSample)
+                                    : 'non renseignée'}
+                                </a>
+                              </div>
                             )}
-                        </li>
-                      ))}
+                          </li>
+                        );
+                      })}
                     </ul>
                   )}
                 </section>
