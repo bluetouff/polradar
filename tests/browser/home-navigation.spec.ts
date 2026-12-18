@@ -487,6 +487,52 @@ test('la fiche ouvre le comparateur sur la bonne question et la bonne candidatur
   await expect(page.locator('#compare-candidate-0')).toHaveValue('lisnard');
 });
 
+test('le choix de langue reste dans l’en-tête et mène à la page équivalente sans JavaScript', async ({
+  browser,
+  baseURL,
+}) => {
+  const page = await browser.newPage({ baseURL, javaScriptEnabled: false });
+  try {
+    const record = 'lisnard-soutenir-ukraine-livraisons-materiel';
+    for (const [width, frenchPath, englishPath] of [
+      [320, '/', '/en/'],
+      [1440, '/mesures/' + record + '/', '/en/records/' + record + '/'],
+    ] as const) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto(frenchPath);
+      const french = page.getByRole('navigation', { name: 'Langue du site' });
+      await expect(french.locator('[aria-current="true"]')).toHaveText('FR');
+      const toEnglish = french.getByRole('link', { name: 'English' });
+      await expect(toEnglish).toHaveAttribute('href', englishPath);
+      await expect(toEnglish).toHaveAttribute('hreflang', 'en');
+      await expect(toEnglish).toBeInViewport({ ratio: 1 });
+      const target = await toEnglish.boundingBox();
+      expect(target?.width).toBeGreaterThanOrEqual(44);
+      expect(target?.height).toBeGreaterThanOrEqual(44);
+      await toEnglish.press('Enter');
+      await expect(page).toHaveURL(englishPath);
+      await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+
+      const english = page.getByRole('navigation', { name: 'Site language' });
+      await expect(english.locator('[aria-current="true"]')).toHaveText('EN');
+      const toFrench = english.getByRole('link', { name: 'Français' });
+      await expect(toFrench).toHaveAttribute('href', frenchPath);
+      await expect(toFrench).toBeInViewport({ ratio: 1 });
+      await toFrench.press('Enter');
+      await expect(page).toHaveURL(frenchPath);
+    }
+    await page.goto('/questions-suivies/');
+    await expect(
+      page
+        .getByRole('navigation', { name: 'Langue du site' })
+        .getByRole('link', { name: 'English' }),
+    ).toHaveAttribute('href', '/en/');
+    await expect(page.locator('head link[hreflang="en"]')).toHaveCount(0);
+  } finally {
+    await page.close();
+  }
+});
+
 test('le logo reste centré entre les commandes quand le texte double', async ({
   page,
 }) => {

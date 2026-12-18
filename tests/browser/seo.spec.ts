@@ -120,11 +120,20 @@ test('le sitemap réserve lastmod aux dates éditoriales documentées', async ({
   expect(sitemap['https://polradar.fr/mesures/durif-deforestation/']).toBe(
     knownVersion.recordedAt,
   );
+  expect(sitemap['https://polradar.fr/en/records/durif-deforestation/']).toBe(
+    knownVersion.recordedAt,
+  );
+  expect(sitemap['https://polradar.fr/en/records/melenchon-education-1/']).toBe(
+    sitemap['https://polradar.fr/mesures/melenchon-education-1/'],
+  );
   expect(sitemap['https://polradar.fr/dossiers/indexation-pensions/']).toMatch(
     /^\d{4}-\d{2}-\d{2}$/,
   );
   expect(
     sitemap['https://polradar.fr/mesures/melenchon-fiscalite-2/'],
+  ).toBeNull();
+  expect(
+    sitemap['https://polradar.fr/en/records/melenchon-fiscalite-2/'],
   ).toBeNull();
   expect(sitemap['https://polradar.fr/themes/retraites/']).toBeNull();
   expect(sitemap['https://polradar.fr/recherche/']).toBeUndefined();

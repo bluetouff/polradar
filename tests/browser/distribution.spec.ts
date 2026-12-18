@@ -45,7 +45,10 @@ test('les guides anglais mènent aux données de la même édition', async ({
   request,
 }) => {
   await page.goto('/');
-  await page.getByRole('link', { name: 'English', exact: true }).click();
+  await page
+    .getByRole('navigation', { name: 'Langue du site' })
+    .getByRole('link', { name: 'English', exact: true })
+    .click();
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
   await expect(
     page.getByRole('heading', { name: 'French presidential election 2027' }),

@@ -233,7 +233,7 @@ const socialImageUrl = new URL(social.url, Astro.site);
         <EnglishHeader frenchPath={pair?.fr ?? frenchPath ?? '/'} />
       ) : (
         <header class="publication-header">
-          <Masthead {publicationTool}>
+          <Masthead {publicationTool} englishPath={pair?.en}>
             {!publicationTool && <SiteDirectory />}
           </Masthead>
           {!publicationTool && <SiteNavigation current={navigation.current} />}

@@ -7,9 +7,10 @@ import { englishDate } from '../lib/english';
 
 interface Props {
   frenchPath?: string;
+  englishPath?: string;
   publicationTool?: boolean;
 }
-const { frenchPath, publicationTool } = Astro.props;
+const { frenchPath, englishPath = '/en/', publicationTool } = Astro.props;
 const en = Boolean(frenchPath);
 const root = en ? '/en/' : '/';
 const front = Astro.url.pathname === root;
@@ -49,6 +50,41 @@ const date = new Intl.DateTimeFormat(en ? 'en-GB' : 'fr-FR', {
     </a>
   </div>
   <div class="masthead-actions">
+    <nav
+      class="masthead-languages"
+      aria-label={en ? 'Site language' : 'Langue du site'}
+    >
+      {en ? (
+        <a
+          class="language-switch"
+          href={frenchPath}
+          lang="fr"
+          hreflang="fr"
+          aria-label="Français"
+        >
+          FR
+        </a>
+      ) : (
+        <span aria-current="true" lang="fr">
+          FR
+        </span>
+      )}
+      {en ? (
+        <span aria-current="true" lang="en">
+          EN
+        </span>
+      ) : (
+        <a
+          class="language-switch"
+          href={englishPath}
+          lang="en"
+          hreflang="en"
+          aria-label="English"
+        >
+          EN
+        </a>
+      )}
+    </nav>
     {front && !en ? (
       <a class="masthead-follow" href="/suivi/">
         <Icon name="bookmark" /> Mon suivi
@@ -74,17 +110,6 @@ const date = new Intl.DateTimeFormat(en ? 'en-GB' : 'fr-FR', {
     >
       <span>{searchLabel}</span>
     </a>
-    {frenchPath && (
-      <a
-        class="language-switch"
-        href={frenchPath}
-        lang="fr"
-        hreflang="fr"
-        aria-label="Français"
-      >
-        FR
-      </a>
-    )}
     <button
       type="button"
       class="appearance-toggle"
@@ -114,3 +139,58 @@ const date = new Intl.DateTimeFormat(en ? 'en-GB' : 'fr-FR', {
     </button>
   </div>
 </div>
+
+<style>
+  .masthead-languages {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    flex-wrap: wrap;
+    max-inline-size: 100%;
+    outline: 1px solid var(--line);
+    outline-offset: -1px;
+    border-radius: var(--surface-radius);
+    color: var(--ink);
+    font-size: 0.8rem;
+    font-weight: 720;
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  .masthead-languages a {
+    display: grid;
+    place-items: center;
+    min-inline-size: 44px;
+    min-block-size: 44px;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .masthead-languages a:focus-visible {
+    outline-offset: -3px;
+  }
+
+  .masthead-languages [aria-current] {
+    display: grid;
+    place-items: center;
+    align-self: stretch;
+    margin: 3px 2px;
+    padding: 0.2em;
+    border-radius: 0.2rem;
+    background: var(--ink);
+    color: var(--sheet);
+  }
+
+  @media (forced-colors: active) {
+    .masthead-languages [aria-current] {
+      outline: 1px solid CanvasText;
+    }
+  }
+
+  @media print {
+    .masthead-languages {
+      display: none;
+    }
+  }
+</style>
