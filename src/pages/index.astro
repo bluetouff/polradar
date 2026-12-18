@@ -98,17 +98,25 @@ const register = [
       <a
         class="home-edition-radar"
         href={radarPair ? '/radar/#' + radarPair.id : '/radar/'}
+        aria-label={
+          radarPair ? 'Le Radar · Comparer les scénarios' : 'Le Radar'
+        }
+        aria-describedby={
+          radarPair
+            ? 'home-edition-date home-edition-detail'
+            : 'home-edition-date'
+        }
       >
         <span class="home-edition-mark" aria-hidden="true">
           <Icon name="sondages" />
         </span>
         <span class="home-edition-copy">
           <strong>Le Radar</strong>
-          <span class="home-edition-date">
+          <span id="home-edition-date" class="home-edition-date">
             Données au <time datetime={radarAsOf}>{formatDate(radarAsOf)}</time>
           </span>
           {radarPair && (
-            <span class="home-edition-detail">
+            <span id="home-edition-detail" class="home-edition-detail">
               Deux listes de candidats · {radarPair.institute} · terrain terminé
               le{' '}
               <time datetime={radarPair.end}>{formatDate(radarPair.end)}</time>

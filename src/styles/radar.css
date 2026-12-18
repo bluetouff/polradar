@@ -221,6 +221,7 @@
   padding-block: 0.8rem;
 }
 .radar-coverage dl,
+.radar-intro .radar-edition-counts,
 .radar-reading {
   display: flex;
   flex-wrap: wrap;
@@ -236,6 +237,27 @@
   margin: 0;
   font-size: 1.25rem;
   font-weight: 720;
+}
+.radar-edition-counts {
+  grid-column: 1 / -1;
+  margin: 0.3rem 0 0;
+  padding-block: 0.55rem 0.4rem;
+  border-block-start: 1px solid var(--radar-hairline);
+  overflow-wrap: anywhere;
+}
+.radar-edition-counts > div {
+  display: flex;
+  flex-direction: column-reverse;
+  min-inline-size: 0;
+  line-height: 1.25;
+}
+.radar-edition-counts dt {
+  color: var(--radar-muted);
+  font-size: 0.82rem;
+}
+.radar-edition-counts dd {
+  margin: 0 0 0.12rem;
+  font: 600 1.38rem / 1.1 var(--serif);
 }
 .radar-reading {
   margin: 0.8rem 0;

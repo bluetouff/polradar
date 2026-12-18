@@ -6,8 +6,16 @@ test('le Radar explique les scénarios hors de son arrêté avec les mêmes comp
 }) => {
   const response = await request.get('/api/radar/v1.json');
   expect(response.ok()).toBe(true);
-  const { asOf, coverage } = await response.json();
+  const { asOf, coverage, edition } = await response.json();
+  await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/radar/');
+  const counts = page.locator('.radar-edition-counts');
+  await expect(counts).toBeInViewport({ ratio: 1 });
+  await expect(counts.locator('dd')).toHaveText(
+    [edition.counts.surveys, coverage.reviewed, edition.counts.institutes].map(
+      (count) => new Intl.NumberFormat('fr-FR').format(count),
+    ),
+  );
   await expect(page.locator('.radar-cutoff time')).toHaveAttribute(
     'datetime',
     asOf,

@@ -90,6 +90,20 @@ const previous = radarCore.archives.find(
           Au <time datetime={asOf}>{formatDate(asOf)}</time>
         </a>
       </p>
+      <dl class="radar-edition-counts" aria-label="Périmètre de l’édition">
+        <div>
+          <dt>Enquêtes publiées</dt>
+          <dd>{n.format(edition.counts.surveys)}</dd>
+        </div>
+        <div>
+          <dt>Scénarios analysés</dt>
+          <dd>{n.format(edition.counts.observations)}</dd>
+        </div>
+        <div>
+          <dt>Instituts</dt>
+          <dd>{n.format(edition.counts.institutes)}</dd>
+        </div>
+      </dl>
       {(afterCutoff || awaitingQuestion || reviewedAfterCutoff) > 0 && (
         <p class="radar-intro-description" id="perimetre-sondages-radar">
           {afterCutoff > 0 && (
@@ -167,20 +181,6 @@ const previous = radarCore.archives.find(
     <RadarSeries />
     <RadarChronology />
     <aside class="radar-coverage" aria-label="Couverture de l’édition">
-      <dl>
-        <div>
-          <dt>Enquêtes</dt>
-          <dd>{n.format(edition.counts.surveys)}</dd>
-        </div>
-        <div>
-          <dt>Scénarios documentés</dt>
-          <dd>{n.format(edition.counts.observations)}</dd>
-        </div>
-        <div>
-          <dt>Instituts</dt>
-          <dd>{n.format(edition.counts.institutes)}</dd>
-        </div>
-      </dl>
       <p class="radar-comparability">
         <strong>Premier tour sur 30 jours.</strong>{' '}
         {coverage.totalPerimetres ? (
