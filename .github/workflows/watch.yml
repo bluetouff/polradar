@@ -50,7 +50,7 @@ jobs:
           key: polradar-http-main-v1-sources-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: polradar-http-main-v1-sources-
       - name: Relever les sources autorisées
-        run: python3 scripts/watch-sources.py --cache .cache/collecteurs/sources.json
+        run: python3 scripts/watch-sources.py --cache .cache/collecteurs/sources.json --budget-seconds 480
       - name: Conserver les validateurs HTTP (sources)
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:

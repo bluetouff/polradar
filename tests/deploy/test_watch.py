@@ -42,6 +42,41 @@ class WatchTests(unittest.TestCase):
         self.assertEqual(reviewed['status'], 'accessible')
         self.assertNotIn('initialFingerprint', reviewed)
 
+    def test_budget_preserves_completed_checks_and_resumes_with_oldest_source(self):
+        same_host = [
+            {'id': 'checked', 'url': 'https://example.org/a'},
+            {'id': 'pending', 'url': 'https://example.org/b'},
+        ]
+        logical_time = [0]
+
+        def check(source, previous, refs, hosts):
+            logical_time[0] += 5
+            return {'sourceId': source['id'], 'checkedAt': '2026-12-18T07:01:00Z'}
+
+        with patch.object(watch, 'compare_source', side_effect=check):
+            first = watch.collect_checks(
+                same_host, {}, [], self.allowed, budget_seconds=4,
+                clock=lambda: logical_time[0],
+            )
+            resumed = watch.collect_checks(
+                same_host, {}, [{'sourceChecks': first}], self.allowed, budget_seconds=4,
+                clock=lambda: logical_time[0],
+            )
+        self.assertEqual([row['sourceId'] for row in first], ['checked'])
+        self.assertEqual([row['sourceId'] for row in resumed], ['pending'])
+
+    def test_atomic_report_keeps_published_bytes_after_failed_replacement(self):
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / 'report.json'
+            output.write_text('[]')
+            with patch.object(Path, 'replace', side_effect=OSError('interruption')):
+                with self.assertRaises(OSError):
+                    watch.http_cache.write_text_atomic(output, '[1]')
+            self.assertEqual(output.read_text(), '[]')
+            self.assertEqual(list(output.parent.iterdir()), [output])
+            watch.http_cache.write_text_atomic(output, '[1]')
+            self.assertEqual(output.read_text(), '[1]')
+
     def setUp(self):
         self.sleep_patch=patch.object(watch.time,'sleep')
         self.sleep_patch.start()

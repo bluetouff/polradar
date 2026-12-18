@@ -5,6 +5,7 @@ import hashlib
 import json
 from pathlib import Path
 import re
+import tempfile
 import threading
 import time
 
@@ -34,6 +35,18 @@ def retry_at(value, now):
         return int(now + max(1, int(value)))
     expiry = http_date(value)
     return int(expiry) if expiry and expiry > now else int(now + 3600)
+
+
+def write_text_atomic(path, text):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.NamedTemporaryFile(dir=path.parent, delete=False, mode='w', encoding='utf-8') as out:
+        temporary = Path(out.name)
+        try:
+            out.write(text)
+            out.close()
+            temporary.replace(path)
+        finally:
+            temporary.unlink(missing_ok=True)
 
 
 class State:
@@ -93,15 +106,11 @@ class State:
     def save(self):
         if not self.path:
             return
-        self.path.parent.mkdir(parents=True, exist_ok=True)
         data = {'version':1,'records':dict(list(self.records.items())[-1600:]), 'hosts':{k:v for k,v in self.hosts.items() if v > time.time()}}
         raw = json.dumps(data, separators=(',', ':'))
         if len(raw) > 1024 * 1024:
             raise ValueError('Cache HTTP hors limites')
-        tmp = self.path.with_suffix('.tmp')
-        with tmp.open('x') as out:
-            out.write(raw)
-        tmp.replace(self.path)
+        write_text_atomic(self.path, raw)
 
 
 def headers(row, url):

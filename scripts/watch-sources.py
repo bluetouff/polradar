@@ -11,6 +11,7 @@ import ipaddress
 import json
 from pathlib import Path
 import re
+import random
 import socket
 import ssl
 import time
@@ -62,7 +63,7 @@ def fetch_reliably(url, allowed_hosts, **options):
                     raise
             finally:
                 HOST_LAST[host] = time.monotonic()
-            time.sleep(2 ** attempt)
+            time.sleep(2 ** attempt + random.uniform(0, 0.25))
 
 
 def checked_url(url, allowed_hosts):
@@ -404,7 +405,46 @@ def compare_source(source, previous, refs, allowed_hosts):
     return row
 
 
-def run(output, baseline, selected=None):
+def collect_checks(targets, previous, history, allowed_hosts, *, budget_seconds=None, clock=time.monotonic):
+    """Stop admitting new work before the job limit and retain completed checks."""
+    last_attempt = {}
+    for entry in history:
+        for check in entry.get('sourceChecks', []):
+            instant = datetime.fromisoformat(check['checkedAt'].replace('Z', '+00:00')).timestamp()
+            ident = check['sourceId']
+            last_attempt[ident] = max(last_attempt.get(ident, 0), instant)
+    ordered = sorted(targets, key=lambda source: (last_attempt.get(source['id'], 0), source['id']))
+    pending = [
+        ('www.youtube.com' if source.get('watchFormat') == 'youtube-oembed'
+         else urllib.parse.urlsplit(source['url']).hostname, source)
+        for source in ordered
+    ]
+    refs = initial_references(history)
+    deadline = None if budget_seconds is None else clock() + budget_seconds
+    rows = {}
+    running = {}
+    workers = 4
+    with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as executor:
+        while pending or running:
+            while pending and len(running) < workers and (deadline is None or clock() < deadline):
+                occupied = set(running.values())
+                index = next((i for i, (host, _) in enumerate(pending) if host not in occupied), None)
+                if index is None:
+                    break
+                host, source = pending.pop(index)
+                check = executor.submit(compare_source, source, previous.get(source['id'], {}), refs, allowed_hosts)
+                running[check] = host
+            if not running:
+                break
+            done, _ = concurrent.futures.wait(running, return_when=concurrent.futures.FIRST_COMPLETED)
+            for check in done:
+                running.pop(check)
+                row = check.result()
+                rows[row['sourceId']] = row
+    return [rows[source['id']] for source in targets if source['id'] in rows]
+
+
+def run(output, baseline, selected=None, *, budget_seconds=None):
     sources = json.loads((ROOT/'src/data/sources.json').read_text())
     allowed_hosts = {urllib.parse.urlsplit(source['url']).hostname for source in sources}
     targets = [source for source in sources if monitored(source)]
@@ -414,17 +454,17 @@ def run(output, baseline, selected=None):
         targets = [source for source in targets if source['id'] in selected]
     previous = {row['sourceId']:row for row in json.loads(baseline.read_text())} if baseline.exists() else {}
     history = ROOT / 'src/data/daily-updates.json'
-    refs = initial_references(json.loads(history.read_text())) if history.is_file() else {}
-    with concurrent.futures.ThreadPoolExecutor(max_workers=4) as executor:
-        rows = list(executor.map(lambda source:compare_source(source, previous.get(source['id'],{}), refs, allowed_hosts), targets))
-    output.parent.mkdir(parents=True,exist_ok=True)
-    output.write_text(json.dumps(rows,ensure_ascii=False,indent=2)+'\n')
+    rows = collect_checks(
+        targets, previous, json.loads(history.read_text()) if history.is_file() else [],
+        allowed_hosts, budget_seconds=budget_seconds,
+    )
+    http_cache.write_text_atomic(output, json.dumps(rows,ensure_ascii=False,indent=2)+'\n')
     counts = {status:sum(row['status']==status for row in rows) for status in ('accessible','modifie','indisponible','bloque')}
-    summary = ['## Veille des sources','',f"{len(rows)} sources contrôlées. Relevé technique, sans modification des fiches éditoriales.",'', '| État | Nombre |','|---|---:|', *[f'| {status} | {count} |' for status,count in counts.items()], '', 'Le rapport JSON peut être relu puis intégré dans `src/data/watch.json`. Les changements de contenu nécessitent une vérification éditoriale.', '', '| Source | État | Relevé UTC |', '|---|---|---|']
+    summary = ['## Veille des sources','',f"{len(rows)} sources contrôlées sur {len(targets)}.",'', '| État | Nombre |','|---|---:|', *[f'| {status} | {count} |' for status,count in counts.items()], '', 'Le rapport JSON peut être relu puis intégré dans `src/data/watch.json`. Les changements de contenu nécessitent une vérification éditoriale.', '', '| Source | État | Relevé UTC |', '|---|---|---|']
     # Fixed identifiers only: remote HTML never enters the Actions summary.
     summary.extend(f"| {row['sourceId']} | {row['status']} | {row['checkedAt']} |" for row in rows)
-    output.with_suffix('.md').write_text('\n'.join(summary)+'\n')
-    print(json.dumps({'sources':len(rows),'statuses':counts}))
+    http_cache.write_text_atomic(output.with_suffix('.md'), '\n'.join(summary)+'\n')
+    print(json.dumps({'sources':len(rows), 'remaining':len(targets)-len(rows), 'statuses':counts}))
 
 
 if __name__ == '__main__':
@@ -433,7 +473,8 @@ if __name__ == '__main__':
     parser.add_argument('--baseline',type=Path,default=ROOT/'src/data/watch.json')
     parser.add_argument('--source',action='append')
     parser.add_argument('--cache',type=Path)
+    parser.add_argument('--budget-seconds', type=int, choices=range(1, 481), metavar='1–480')
     args=parser.parse_args()
     configure_cache(args.cache)
-    run(args.output,args.baseline,args.source)
+    run(args.output, args.baseline, args.source, budget_seconds=args.budget_seconds)
     STATE.save()

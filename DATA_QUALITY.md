@@ -25,6 +25,8 @@ Le passage du matin lit directement les index d’annonces de campagne et leurs 
 
 Les comptes nationaux annuels de l’Insee et les sources institutionnelles marquées pour la veille sont contrôlés au passage complet. L’Arcom fournit une date de dernière modification pour ses relevés mensuels. Polradar réutilise un mois déjà compilé lorsque le serveur confirme le fichier et que son adresse, son empreinte et les règles de calcul correspondent au relevé publié.
 
+Le passage des documents de campagne commence par les sources sans contrôle, puis par celles dont la dernière tentative est la plus ancienne. Quand le budget de lancement de requêtes est atteint, le rapport conserve les contrôles terminés et indique le nombre de documents restants. Le catalogue peut être couvert sur plusieurs passages.
+
 Pour une nouvelle source, le journal conserve l’empreinte de la première lecture réussie jusqu’à la revue éditoriale. Une erreur réseau ou un nouveau contrôle du même document modifié conserve cette référence.
 
 Le cache GitHub conserve les validateurs HTTP, des empreintes et la durée d’attente demandée par un éditeur. Une réponse HTTP 304 réutilise une observation identifiable. Pour le catalogue des sondages, elle doit correspondre à la dernière liste effectivement intégrée dans le dépôt. Un HTTP 429 diffère les demandes vers cet hôte jusqu’à l’échéance de son `Retry-After`, ou d’une heure si l’éditeur ne précise pas de délai. Les PDF Famille de Debout la France et Programme synthétique d’Équinoxe sont lus en flux dans une limite de 24 Mio à leurs adresses déclarées. Le contrôle vérifie le type, la signature PDF et l’empreinte SHA-256 des octets. Les autres documents gardent leur limite de 3 Mio.
