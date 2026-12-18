@@ -42,6 +42,12 @@ const briefs = en
         : [];
     })
   : original;
+const otherCount = en
+  ? original.length
+  : original.filter(({ article }) => englishBriefSummary(article)).length;
+const otherRoot = t('/en/briefs/', '/breves/');
+const alternatePath =
+  page <= pageRange(otherCount).pages ? pagePath(otherRoot, page) : undefined;
 const range = pageRange(briefs.length, page);
 const editions = page === 1 ? await briefEditions() : [];
 const recentEditions = editions.slice(0, 7);
@@ -55,7 +61,8 @@ const olderEditions = editions.slice(recentEditions.length);
     (page > 1 ? ' · page ' + page : '')
   }
   section={root}
-  alternatePath={pagePath(t('/en/briefs/', '/breves/'), page)}
+  {alternatePath}
+  englishPath={en ? undefined : otherRoot}
   description={t(
     'Les annonces de candidature, les programmes et les décisions des partis pour la présidentielle de 2027.',
     'Campaign announcements, policy proposals and parliamentary developments, with original documents and recordings.',

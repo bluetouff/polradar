@@ -61,6 +61,35 @@ test('les corrections et les références des brèves concordent avec l’export
   }
 });
 
+test('la dernière page des brèves propose un lien de langue existant', async ({
+  page,
+  request,
+}) => {
+  await page.goto('/breves/');
+  const numbers = page.locator('.catalog-pager a[href^="/breves/page/"]');
+  const last = await numbers.evaluateAll((links) =>
+    Math.max(
+      ...links.map((link) => Number(link.getAttribute('href')?.split('/')[3])),
+    ),
+  );
+  expect(last).toBeGreaterThan(1);
+  await page.goto(`/breves/page/${last}/`);
+  const translated = `/en/briefs/page/${last}/`;
+  const exists = (await request.get(translated)).ok();
+  await expect(
+    page.getByRole('link', { name: 'English', exact: true }).first(),
+  ).toHaveAttribute('href', exists ? translated : '/en/briefs/');
+  const alternate = page.locator('head link[hreflang="en"]');
+  if (exists) {
+    await expect(alternate).toHaveAttribute(
+      'href',
+      'https://polradar.fr' + translated,
+    );
+  } else {
+    await expect(alternate).toHaveCount(0);
+  }
+});
+
 test('une brève illustrée affiche son dessin et possède sa propre carte de partage', async ({
   browser,
   request,
