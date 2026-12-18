@@ -86,6 +86,12 @@ function sensitivity(pairs, id) {
   });
   const all = counts();
   const surveys = new Set();
+  /** @type {Map<string, ReturnType<typeof counts> & {
+   *   id: string,
+   *   comparaisons: string[],
+   *   amplitudes: { comparaison: string, points: number | null, rangs: number | null }[],
+   *   surveys: Set<string>,
+   * }>} */
   const byPivot = new Map();
   for (const { a, b, c } of pairs) {
     const pivot = singlePivot(c);
