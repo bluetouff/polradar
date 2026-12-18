@@ -239,8 +239,9 @@ test('la home affiche les séries et les accès au corpus sans exemple nominatif
         .locator('.home-briefs article h3 a[href^="/breves/"]')
         .evaluateAll((links) => links.map((link) => link.getAttribute('href'))),
     ).toEqual(latestBriefs);
+    // La brève à la une partage l’en-tête du calendrier et peut citer un candidat.
     const permanentSections = await page
-      .locator('.election-cover, .home-choices, .home-layout')
+      .locator('.election-cover .cover-default, .home-choices, .home-layout')
       .allTextContents();
     for (const candidate of candidateRows) {
       expect(permanentSections.join(' ')).not.toContain(candidate.name);
