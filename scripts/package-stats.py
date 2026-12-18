@@ -7,7 +7,7 @@ import subprocess
 import tarfile
 import tempfile
 
-FILES = ('generate.py', 'index.html', 'goaccess.html', 'viewer.mjs', 'viewer.css', 'polradar-stats.service', 'polradar-stats.timer', 'install.py', 'layout.py')
+FILES = ('generate.py', 'native.py', 'native-templates.json', 'GOACCESS-LICENSE.txt', 'index.html', 'viewer.mjs', 'viewer.css', 'polradar-stats.service', 'polradar-stats.timer', 'install.py', 'layout.py')
 
 
 def package(root=Path('.')):

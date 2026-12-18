@@ -13,7 +13,7 @@ from unittest.mock import patch
 ROOT=Path(__file__).resolve().parents[2]
 def module(name):
     spec=importlib.util.spec_from_file_location(name,ROOT/'deploy/goaccess'/f'{name}.py');m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m);return m
-generator=module('generate');installer=module('install')
+generator=module('generate');installer=module('install');native=module('native')
 
 class GoAccessTests(unittest.TestCase):
     def test_restrictive_operator_umask_preserves_service_and_apache_traversal(self):
@@ -576,6 +576,7 @@ class GoAccessUpdateTests(unittest.TestCase):
         for name in ['polradar-stats.service','polradar-stats.timer']:(units/name).write_bytes((bundle/name).read_bytes())
         vhost=root/'vhost';include=root/'include';auth=root/'auth'
         for path in [vhost,include,auth]:path.write_text('unchanged')
+        include.write_text(installer.APACHE)
         auth.chmod(0o640)
         report=state/'report.json';report.write_text(json.dumps({'schemaVersion':1,'status':'ready','marker':'old-report'}));report.chmod(0o640)
         manifest={'sourceCommit':'b'*40,'files':{name:hashlib.sha256((bundle/name).read_bytes()).hexdigest() for name in installer.BUNDLE}}
@@ -623,16 +624,98 @@ class GoAccessUpdateTests(unittest.TestCase):
                 else:installer.update(bundle)
                 self.assertEqual(commands.count(['/bin/systemctl', 'start', 'polradar-stats.service']), 1)
                 for name,path in targets.items():self.assertEqual(path.read_text(),('old-' if fail_new else 'new-')+name)
-                detail = root / 'share' / 'goaccess.html'
-                if fail_new:
-                    self.assertFalse(detail.exists())
-                else:
-                    self.assertEqual(detail.read_text(), 'new-goaccess.html')
+                for name in ('native.py', 'native-templates.json', 'GOACCESS-LICENSE.txt'):
+                    added = root / 'lib' / name
+                    if fail_new:
+                        self.assertFalse(added.exists())
+                    else:
+                        self.assertEqual(added.read_text(), 'new-'+name)
                 self.assertEqual(json.loads(report.read_text())['marker'],'old-report' if fail_new else 'new-report')
                 self.assertFalse((report.parent/'report.tmp').exists())
-                for name in ['vhost','include','auth']:self.assertEqual((root/name).read_text(),'unchanged')
+                for name in ['vhost','auth']:self.assertEqual((root/name).read_text(),'unchanged')
+                self.assertEqual((root/'include').read_text(),installer.APACHE)
                 self.assertEqual(['/bin/systemctl','start','polradar-stats.timer'] in commands,timer=='active')
                 self.assertFalse(any('daemon-reload' in a or 'enable' in a or 'reload' in a for a in commands))
+
+    def test_native_alias_preserves_stats_policy_and_restores_apache_after_reload_failure(self):
+        from contextlib import ExitStack
+        fragment = installer.NATIVE_ALIAS + '\n' + installer.NATIVE_TYPES + '\n'
+        previous = installer.APACHE.replace(fragment, '')
+        for fail_reload in (False, True):
+            with self.subTest(fail_reload=fail_reload), tempfile.TemporaryDirectory() as temp, ExitStack() as stack:
+                root = Path(temp)
+                bundle, targets, report, patches = self.update_fixture(root)
+                include = root / 'include'
+                include.write_text(previous)
+                for patcher in patches:
+                    stack.enter_context(patcher)
+                calls = []
+                def run(args, **kwargs):
+                    calls.append(args)
+                    if args == ['/usr/bin/goaccess', '--version']:
+                        return 'GoAccess - 1.12.'
+                    if args[1:3] == ['show', 'polradar-stats.timer']:
+                        return 'active\n'
+                    if args[1:3] == ['show', 'polradar-stats.service']:
+                        return 'ActiveState=inactive\nMainPID=0\nJob=\n'
+                    if args == ['/bin/systemctl', 'start', 'polradar-stats.service']:
+                        fresh = report.with_suffix('.new')
+                        fresh.write_text(json.dumps({'schemaVersion': 1, 'status': 'ready', 'marker': 'new'}))
+                        fresh.chmod(0o640)
+                        fresh.replace(report)
+                    if args == ['/bin/systemctl', 'reload', 'apache2'] and fail_reload and calls.count(args) == 1:
+                        raise ValueError('Fixture Apache reload failed')
+                    return ''
+                stack.enter_context(patch.object(installer, 'run', side_effect=run))
+                if fail_reload:
+                    with self.assertRaises(ValueError):
+                        installer.update(bundle)
+                else:
+                    installer.update(bundle)
+                self.assertEqual(include.read_text(), previous if fail_reload else installer.APACHE)
+                self.assertEqual(json.loads(report.read_text())['marker'], 'old-report' if fail_reload else 'new')
+                self.assertEqual(calls.count(['/bin/systemctl', 'reload', 'apache2']), 2 if fail_reload else 1)
+        self.assertIn(installer.PRIVATE_LOCATION, previous)
+        self.assertEqual(installer.native_config(previous), installer.APACHE)
+        google = 'AliasMatch "^/stats/google[.]html$" /example/google.html'
+        with_google = previous.replace(installer.REPORT_ALIAS, google + '\n' + installer.REPORT_ALIAS)
+        self.assertIn(google, installer.native_config(with_google))
+        with self.assertRaises(ValueError):
+            installer.native_config(previous.replace('Require valid-user', 'Require all granted'))
+
+    @unittest.skipUnless(shutil.which('goaccess'), 'GoAccess 1.12 is required for native HTML')
+    def test_real_native_report_is_precompiled_qualified_and_separates_assets(self):
+        binary = shutil.which('goaccess')
+        if 'GoAccess - 1.12.' not in generator.subprocess.check_output([binary, '--version'], text=True):
+            self.skipTest('GoAccess 1.12 is required for native HTML')
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            logs = root / 'logs'
+            logs.mkdir()
+            line = (b'192.0.2.230 - private-user [18/Dec/2026:15:12:07 +0000] '
+                    b'"GET /<unsafe>?secret=private-query HTTP/1.1" 200 901 '
+                    b'"https://example.net/private-referer?secret=ref-marker" "private-agent"\n')
+            (logs / 'access.log').write_bytes(line)
+            report = root / 'report.json'
+            deadline = generator.time.monotonic() + 20
+            with patch.object(generator, 'GOACCESS', binary):
+                native.publish_native(report, logs, generator.access_logs, generator.spool_logs,
+                                      generator.run_aggregate, generator.PANELS, generator.qualified_label, deadline)
+            page = root / 'native' / 'goaccess.html'
+            document = native.NativeDocument()
+            document.feed(page.read_text())
+            self.assertEqual(document.scripts, [{'src': 'goaccess.js'}])
+            self.assertEqual(len(document.templates), 13)
+            script = (page.parent / 'goaccess.js').read_text()
+            self.assertIn("new Hogan.Template(polradarTemplates['tpl-chart-tooltip'])", script)
+            self.assertIn('"total_requests":1', script)
+            data, _ = json.JSONDecoder().raw_decode(script.split(native.DATA_MARKER, 1)[1])
+            data_string = json.dumps(data)
+            self.assertIn('/&lt;unsafe&gt;', data_string)
+            self.assertIn('example.net', data_string)
+            for raw in ('192.0.2.230', 'private-user', 'private-query', 'private-agent', 'private-referer', 'ref-marker'):
+                self.assertNotIn(raw, data_string)
+            self.assertTrue((page.parent / 'goaccess.woff').read_bytes().startswith(b'wOFF'))
 
     def test_update_waits_for_queued_and_running_jobs_and_backs_up_last_report(self):
         from contextlib import ExitStack

@@ -1,12 +1,12 @@
 # GoAccess privé pour Polradar
 
-Le moteur GoAccess 1.12 agrège les journaux côté serveur. L’interface fournie lit uniquement son JSON qualifié. Elle évite les templates exécutés dynamiquement du rapport HTML natif : scripts et styles locaux, aucune permission CSP `unsafe-inline` ou `unsafe-eval`, aucun script ajouté au site public.
+Le moteur GoAccess 1.12 agrège les journaux côté serveur. Le tableau d’audience lit son JSON qualifié. Son lien « Rapport GoAccess » ouvre l’export HTML natif de GoAccess, avec ses graphiques, ses tableaux et ses options.
 
 Le paquet crée un journal HTTPS dédié, sans paramètres d’URL dans la ligne de requête. La collecte commence à son activation. Les anciennes requêtes non attribuables ne sont pas réaffectées à Polradar.
 
 ## Paquet et activation par l’opérateur
 
-La version GitHub `site-<commit complet>` contient `polradar-goaccess.tar.gz` et son SHA-256. Le manifeste embarqué référence ce commit et les empreintes des neuf fichiers du paquet. Télécharger le paquet de la version vérifiée, comparer son SHA-256, l’extraire dans un répertoire temporaire neuf, puis examiner `install.py`, `generate.py` et les unités. Placer le profil privé `layout.json` en mode 0600 à côté des scripts vérifiés dans un dossier privé. Ce profil est également nécessaire pour les mises à jour. L’opérateur lance la commande suivante.
+La version GitHub `site-<commit complet>` contient `polradar-goaccess.tar.gz` et son SHA-256. Le manifeste embarqué référence ce commit et les empreintes des onze fichiers du paquet. Télécharger le paquet de la version vérifiée, comparer son SHA-256, l’extraire dans un répertoire temporaire neuf, puis examiner `install.py`, `generate.py` et les unités. Placer le profil privé `layout.json` en mode 0600 à côté des scripts vérifiés dans un dossier privé. Ce profil est également nécessaire pour les mises à jour. L’opérateur lance la commande suivante.
 
 ```sh
 sudo python3 -I ./install.py
@@ -22,7 +22,7 @@ Après téléchargement du paquet publié et vérification de son SHA-256, l’o
 sudo python3 -I ./install.py --update
 ```
 
-Cette option remplace uniquement le lecteur HTML/CSS/JS et le collecteur Python. Elle vérifie les propriétaires, permissions, unités et empreintes, sauvegarde les fichiers et le rapport dans un répertoire privé, puis relance la génération. Le timer est suspendu pendant l’opération et retrouve son état actif ou inactif. En cas d’échec, les fichiers précédents et le rapport sont restaurés. Si la restauration échoue, le timer reste arrêté et le dossier de sauvegarde est signalé. Les journaux, les identifiants, la configuration Apache, la CSP, les unités et la rotation ne sont pas modifiés. Le déploiement du site Astro publie le paquet ; il n’exécute jamais cette opération privilégiée.
+Cette option met à jour le lecteur et le collecteur. Elle ajoute au besoin les quatre routes du rapport GoAccess natif derrière la protection Apache existante. Elle vérifie les propriétaires, permissions, unités et empreintes, sauvegarde les fichiers et le rapport dans un répertoire privé, puis relance la génération. Le timer est suspendu pendant l’opération et retrouve son état actif ou inactif. En cas d’échec, les fichiers précédents et le rapport sont restaurés. Si la restauration échoue, le timer reste arrêté et le dossier de sauvegarde est signalé. Les journaux, les identifiants, la CSP, les unités et la rotation restent inchangés. Apache est rechargé seulement lors de l’ajout des routes protégées. Le déploiement du site Astro publie le paquet ; il n’exécute jamais cette opération privilégiée.
 
 Avec un timer actif, une première génération qui a mis en cache quelques
 journées peut reprendre au cycle suivant. La sortie de l’installateur indique
@@ -76,7 +76,11 @@ La première génération reprend les jours encore disponibles dans les journaux
 
 Les IP, agents utilisateurs bruts, référents complets et paramètres d’URL sont exclus du JSON servi. Le filtre hors robots reconnus utilise un second passage du moteur GoAccess. Il ne mesure pas des personnes : les robots inconnus restent présents, et un même client peut produire plusieurs profils quotidiens.
 
-Le lien « Rapport GoAccess » mène à `/stats/goaccess.html`. Cette page présente les agrégats des journaux de la période disponible, avec les deux filtres et les lignes paginées par rubrique. Elle utilise le même JSON qualifié et la même protection Apache que le tableau d’audience.
+L’export HTML natif se trouve sur `/stats/goaccess.html`. Il couvre la période des journaux disponibles et inclut le trafic automatisé. Le collecteur l’actualise au plus une fois par heure, après le relevé JSON. Si l’export échoue, le dernier rapport natif reste disponible. L’installateur signale la disponibilité du rapport dans `nativeReady`.
+
+Les quatre ressources HTML, JavaScript, CSS et WOFF sont derrière la même authentification, sans cache et hors indexation. La mise en page et les interactions sont celles de GoAccess. Ses gabarits Hogan précompilés et ses assets locaux permettent leur exécution avec la CSP existante. Les panneaux susceptibles d’exposer des identifiants sont désactivés et les libellés de requêtes et de référents suivent les mêmes règles que dans le JSON privé.
+
+Pour mettre à jour les gabarits après une évolution du moteur, produire un export de test avec `--external-assets`, puis lancer `node scripts/precompile-goaccess.mjs RAPPORT_TEST.html SOURCES_GOACCESS/resources/js/hogan.min.js`. Vérifier la sortie avant de remplacer `native-templates.json`.
 
 ## Vérifications après activation
 

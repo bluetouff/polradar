@@ -10,6 +10,7 @@ import math
 import os
 from pathlib import Path
 import re
+import runpy
 import sqlite3
 import stat
 import subprocess
@@ -101,8 +102,7 @@ def count(value):
     return int(value)
 
 
-def qualified_row(row, panel):
-    label = str(row['data'])
+def qualified_label(label, panel):
     if panel == 'visitors':
         if not re.fullmatch(r'\d{8}', label):
             raise ValueError('Unsupported GoAccess date grain')
@@ -117,6 +117,11 @@ def qualified_row(row, panel):
             label = '(référent non retenu)'
     else:
         label = re.sub(r'[\x00-\x1f\x7f]', '', label)[:160]
+    return label
+
+
+def qualified_row(row, panel):
+    label = qualified_label(str(row['data']), panel)
     hits = count(row['hits']['count'])
     profiles = count(row['visitors']['count'])
     if profiles > hits:
@@ -148,7 +153,7 @@ def qualify(raw):
     return {'requests': requests, 'dailyProfiles': profiles, 'bytes': sum(r['bytes'] for r in panels['visitors']), 'panels': panels}
 
 
-def run_aggregate(spool, output, without_bots, *, paris_dates=False, deadline=None, daily=False):
+def run_aggregate(spool, output, without_bots, *, paris_dates=False, deadline=None, daily=False, native=False):
     date_format = '%Y%m%d:%H:%M:%S' if paris_dates else '%d/%b/%Y:%H:%M:%S %z'
     command = [
         GOACCESS, '-', '--no-global-config',
@@ -167,6 +172,11 @@ def run_aggregate(spool, output, without_bots, *, paris_dates=False, deadline=No
         command.append(f'--tz={PARIS.key}')
     for panel in UNUSED_PANELS:
         command.append(f'--ignore-panel={panel}')
+    if native:
+        command.extend((
+            '--external-assets', '--jobs=4', '--html-report-title=polradar.fr',
+            '--html-prefs={"theme":"darkPurple","layout":"horizontal","showTables":true}',
+        ))
     if without_bots:
         command.append('--ignore-crawlers')
     if daily:
@@ -230,11 +240,13 @@ def open_log(path, expected):
             yield incoming, opened
 
 
-def spool_logs(log_dir, files, spool):
+def spool_logs(log_dir, files, spool, *, deadline=None):
     size = 0
     for path, identity in files.items():
         with open_log(path, identity) as (incoming, _):
             while chunk := incoming.read(1024 * 1024):
+                if deadline is not None and time.monotonic() >= deadline:
+                    raise subprocess.TimeoutExpired(GOACCESS, COLLECTION_TIMEOUT_SECONDS)
                 size += len(chunk)
                 if size > MAX_BYTES:
                     raise AccessLogLimitExceeded('Access logs exceed the reviewed generation limit')
@@ -575,8 +587,17 @@ def generate(log_dir=LOG_DIR, report=REPORT, runtime=RUNTIME, *, now=None):
 
 
 if __name__ == '__main__':
+    deadline = time.monotonic() + COLLECTION_TIMEOUT_SECONDS
     try:
         generate()
     except Exception as error:
         # Parsing errors may contain raw requests. Never emit their messages.
         raise SystemExit(f'GoAccess: {type(error).__name__}; previous report retained') from None
+
+    # A slow native export must never discard or delay the next qualified report.
+    try:
+        publish_native = runpy.run_path(str(Path(__file__).with_name('native.py')))['publish_native']
+        publish_native(REPORT, LOG_DIR, access_logs, spool_logs, run_aggregate, PANELS, qualified_label, deadline)
+    except Exception as error:
+        print(f'GoAccess HTML: {type(error).__name__}; previous native report retained',
+              file=sys.stderr, flush=True)

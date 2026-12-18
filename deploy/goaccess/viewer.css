@@ -1037,14 +1037,3 @@ footer {
     padding-inline: 0;
   }
 }
-
-.goaccess-pagination {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 12px;
-}
-.goaccess-pagination [aria-disabled='true'] {
-  opacity: 0.6;
-  cursor: default;
-}

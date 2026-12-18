@@ -26,7 +26,7 @@ else:
         return template
 
 
-BUNDLE = ('generate.py', 'index.html', 'goaccess.html', 'viewer.mjs', 'viewer.css', 'polradar-stats.service', 'polradar-stats.timer', 'install.py', 'layout.py')
+BUNDLE = ('generate.py', 'native.py', 'native-templates.json', 'GOACCESS-LICENSE.txt', 'index.html', 'viewer.mjs', 'viewer.css', 'polradar-stats.service', 'polradar-stats.timer', 'install.py', 'layout.py')
 VHOST = Path(render('@@VHOST@@'))
 INCLUDE = Path(render('@@STATS_CONF@@'))
 AUTH = Path(render('@@AUTH@@'))
@@ -36,6 +36,17 @@ LIB = Path(render('@@STATS_LIB@@'))
 UNITS = Path(render('@@UNITS@@'))
 BACKUPS = Path(render('@@BACKUPS@@'))
 CSP = "default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+NATIVE_ALIAS = render('AliasMatch "^/stats/goaccess[.](html|js|css|woff)$" @@STATS_STATE@@/native/goaccess.$1')
+NATIVE_TYPES = render('''<Directory @@STATS_STATE@@/native>
+    Options None
+    AllowOverride None
+    AddType text/html .html
+    AddType text/javascript .js
+    AddType text/css .css
+    AddType font/woff .woff
+    Require all denied
+</Directory>''')
+REPORT_ALIAS = render('Alias /stats/report.json @@STATS_STATE@@/report.json')
 APACHE = render('''# Private GoAccess viewer. Root-owned. Included only in Polradar HTTPS.
 LogFormat "%h %l %u %t \\"%m %U %H\\" %>s %b \\"%{Referer}i\\" \\"%{User-Agent}i\\"" polradar_stats_combined
 SetEnvIf Request_URI "^/stats(?:/|$)" polradar_stats_request
@@ -70,6 +81,22 @@ Alias /stats/ @@VIEW@@/
 </LocationMatch>
 RedirectMatch 302 ^/stats$ /stats/
 ''').replace('CSP_PLACEHOLDER', CSP)
+PRIVATE_LOCATION = APACHE[APACHE.index('<LocationMatch'):APACHE.index('RedirectMatch')].strip()
+
+
+def native_config(text):
+    if text.count(PRIVATE_LOCATION) != 1 or text.count(REPORT_ALIAS) != 1:
+        raise ValueError('Existing private statistics routing requires review')
+    if text.count(NATIVE_ALIAS) == 1 and text.count(NATIVE_TYPES) == 1:
+        if text.index(NATIVE_ALIAS) >= text.index(REPORT_ALIAS):
+            raise ValueError('Unexpected GoAccess alias order')
+        return text
+    if '/stats/goaccess' in text or '/native/goaccess' in text or NATIVE_TYPES in text:
+        raise ValueError('Existing GoAccess HTML alias requires review')
+    return text.replace(REPORT_ALIAS, NATIVE_ALIAS + '\n' + NATIVE_TYPES + '\n' + REPORT_ALIAS)
+
+
+APACHE = native_config(APACHE)
 LOGROTATE = render('''@@STATS_LOG@@/access.log {
     daily
     rotate 14
@@ -169,9 +196,10 @@ systemctl reload apache2
     os.chown(STATE, uid, www)
     logdir = Path(render('@@STATS_LOG@@')); make_directory(logdir, 0o750); os.chown(logdir, 0, log_group)
     logfile = logdir / 'access.log'; logfile.touch(mode=0o640); logfile.chmod(0o640); os.chown(logfile, 0, log_group)
-    for name in ('goaccess.html', 'viewer.mjs', 'viewer.css', 'index.html'):
+    for name in ('viewer.mjs', 'viewer.css', 'index.html'):
         atomic_copy(directory / name, SHARE / name, expected_digest=manifest['files'][name])
-    atomic_copy(directory / 'generate.py', LIB / 'generate.py', expected_digest=manifest['files']['generate.py'])
+    for name in ('generate.py', 'native.py', 'native-templates.json', 'GOACCESS-LICENSE.txt'):
+        atomic_copy(directory / name, LIB / name, expected_digest=manifest['files'][name])
     for name in ['polradar-stats.service', 'polradar-stats.timer']:
         destination = UNITS / name
         atomic_copy(directory / name, destination, expected_digest=manifest['files'][name])
@@ -298,14 +326,16 @@ def update(directory):
     if STATE.stat().st_mode & 0o007:
         raise ValueError('Unexpected private state directory')
     targets = {name: SHARE / name for name in ('index.html', 'viewer.mjs', 'viewer.css')}
-    targets['generate.py'] = LIB / 'generate.py'
-    # Existing installations may not have the dedicated report page yet.
-    targets['goaccess.html'] = SHARE / 'goaccess.html'
-    new_page = not os.path.lexists(targets['goaccess.html'])
+    targets.update({name: LIB / name for name in ('generate.py', 'native.py', 'native-templates.json', 'GOACCESS-LICENSE.txt')})
+    optional = {'native.py', 'native-templates.json', 'GOACCESS-LICENSE.txt'}
+    absent = {name for name in optional if not os.path.lexists(targets[name])}
     for name, path in targets.items():
-        if name != 'goaccess.html' or not new_page:
+        if name not in absent:
             checked_file(path)
-    # Units, Apache routing, authentication and log rotation are preserved.
+    config_before = INCLUDE.read_text()
+    config_after = native_config(config_before)
+    change_config = config_after != config_before
+    # The existing auth, CSP, log rotation and units are kept byte for byte.
     for name in ('polradar-stats.service', 'polradar-stats.timer'):
         installed = UNITS / name
         checked_file(installed)
@@ -335,13 +365,18 @@ def update(directory):
         except FileNotFoundError:
             previous_warmup = None
         for name, path in targets.items():
-            if name == 'goaccess.html' and new_page:
+            if name in absent:
                 continue
             shutil.copyfile(path, backup / name)
             (backup / name).chmod(0o600)
         shutil.copyfile(report, backup / 'report.json')
         (backup / 'report.json').chmod(0o600)
         save_pending_report(pending, backup / 'previous-report.tmp', uid)
+        if change_config:
+            (backup / 'apache.conf').write_text(config_before)
+            (backup / 'apache.conf').chmod(0o600)
+            (backup / 'apache.new.conf').write_text(config_after)
+            (backup / 'apache.new.conf').chmod(0o600)
         saved = True
         for name, path in targets.items():
             atomic_copy(directory / name, path, expected_digest=manifest['files'][name])
@@ -350,17 +385,25 @@ def update(directory):
             if timer != 'active':
                 raise ValueError('Collector did not publish a new report')
             warmup = checked_warmup(marker, uid, previous_warmup)
+        if change_config:
+            atomic_copy(backup / 'apache.new.conf', INCLUDE)
+            run(['/usr/sbin/apache2ctl', 'configtest'])
+            run(['/bin/systemctl', 'reload', 'apache2'])
     except BaseException:
         if saved:
             try:
                 run(['/bin/systemctl', 'stop', 'polradar-stats.service'])
                 save_pending_report(pending, backup / 'failed-report.tmp', uid)
                 for name, path in targets.items():
-                    if name == 'goaccess.html' and new_page:
+                    if name in absent:
                         path.unlink(missing_ok=True)
                     else:
                         atomic_copy(backup / name, path)
                 atomic_copy(backup / 'report.json', report, previous_stat.st_mode & 0o777, previous_stat.st_uid, previous_stat.st_gid)
+                if change_config and INCLUDE.read_text() != config_before:
+                    atomic_copy(backup / 'apache.conf', INCLUDE)
+                    run(['/usr/sbin/apache2ctl', 'configtest'])
+                    run(['/bin/systemctl', 'reload', 'apache2'])
             except BaseException:
                 resume_timer = False
                 raise ValueError(f'Update stopped; rollback requires review; timer remains stopped. Backup: {backup}') from None
@@ -369,7 +412,8 @@ def update(directory):
         if timer == 'active' and resume_timer:
             run(['/bin/systemctl', 'start', 'polradar-stats.timer'])
     result = {'updated': True, 'sourceCommit': manifest['sourceCommit'], 'reportUrl': 'https://polradar.fr/stats/',
-              'backup': str(backup), 'reportReady': warmup is None}
+              'backup': str(backup), 'reportReady': warmup is None,
+              'nativeReady': (STATE / 'native' / 'goaccess.html').is_file()}
     if warmup is not None:
         result['warmup'] = warmup
     print(json.dumps(result))
