@@ -350,7 +350,6 @@ async function refresh() {
   node<HTMLButtonElement>('zoom-open').disabled = false;
   copyButton.disabled = false;
   citationButton.disabled = false;
-  node('cite').hidden = false;
   node('proof').removeAttribute('aria-busy');
   feedback('');
 }
@@ -762,9 +761,12 @@ for (const btn of exportButtons)
         ),
       ),
   );
-for (const panel of node('controls').querySelectorAll<HTMLDetailsElement>(
-  '.studio-options',
-))
-  panel.open = !window.matchMedia('(max-width: 760px)').matches;
-node('controls').hidden = false;
+const controls = node('controls');
+if (!window.matchMedia('(max-width: 760px)').matches) {
+  for (const panel of controls.querySelectorAll<HTMLDetailsElement>(
+    '.studio-options',
+  ))
+    panel.open = true;
+}
+controls.inert = false;
 openHash();

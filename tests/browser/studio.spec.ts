@@ -468,6 +468,36 @@ test('les compositions illustrées gardent les titres et les chiffres dans leur 
   }
 });
 
+test('l’aperçu mobile garde sa position pendant le chargement du Studio', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  let releaseScripts!: () => void;
+  const scriptsReady = new Promise<void>((resolve) => {
+    releaseScripts = resolve;
+  });
+  await page.route('**/_astro/**', async (route) => {
+    if (route.request().resourceType() === 'script') await scriptsReady;
+    await route.continue();
+  });
+  const image = page.locator('#studio-img');
+  const controls = page.locator('#studio-controls');
+  let top: number;
+  try {
+    await page.goto('/studio/', { waitUntil: 'commit' });
+    await expect(controls).toHaveAttribute('inert', '');
+    await expect(controls).toBeVisible();
+    await expect(image).toBeVisible();
+    await page.evaluate(() => document.fonts.ready);
+    top = (await image.boundingBox())!.y;
+  } finally {
+    releaseScripts();
+  }
+  await ready(page);
+  await expect(controls).not.toHaveAttribute('inert', '');
+  expect(Math.abs((await image.boundingBox())!.y - top)).toBeLessThan(2);
+});
+
 test('le Studio conserve son catalogue de SVG sans JavaScript', async ({
   browser,
   request,
@@ -476,6 +506,8 @@ test('le Studio conserve son catalogue de SVG sans JavaScript', async ({
   try {
     const page = await context.newPage();
     await page.goto(testOrigin + '/studio/');
+    await expect(page.locator('#studio-controls')).toBeHidden();
+    await expect(page.locator('#studio-img')).toBeVisible();
     await page
       .getByRole('link', { name: 'Catalogue des graphiques et des sources' })
       .click();

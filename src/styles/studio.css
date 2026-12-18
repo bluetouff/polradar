@@ -72,6 +72,9 @@
   border-radius: 0.85rem;
   min-width: 0;
 }
+.studio-controls {
+  display: grid;
+}
 .studio-controls section,
 .studio-controls .studio-options,
 .studio-save,
@@ -361,10 +364,6 @@
 .studio-noscript details {
   padding: 0.65rem 0;
 }
-.studio-proof:first-child,
-.studio-controls[hidden] + .studio-proof {
-  grid-column: 1/-1;
-}
 @media (max-width: 760px) {
   .studio-desk {
     grid-template-columns: 1fr;
@@ -383,7 +382,6 @@
     max-height: 32rem;
   }
   .studio-controls {
-    display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
   }
   .studio-controls .studio-options {
@@ -397,8 +395,20 @@
     max-width: 37%;
   }
 }
-.studio-desk:has(.studio-controls[hidden]) > .studio-proof {
+.studio-controls[inert] {
+  display: none;
+}
+.studio-desk:has(.studio-controls[inert]) > .studio-proof {
   grid-column: 1/-1;
+}
+@media (scripting: enabled) {
+  /* Keep the native controls in place while the module loads. */
+  .studio-controls[inert] {
+    display: grid;
+  }
+  .studio-desk:has(.studio-controls[inert]) > .studio-proof {
+    grid-column: auto;
+  }
 }
 .studio-prompt {
   border: 1px dashed var(--carbon-edge, #91aeb4);

@@ -106,7 +106,7 @@ const institutes = [
     </p>
   </noscript>
   <div class="studio-desk" id="studio" data-site={meta.site}>
-    <div class="studio-controls" id="studio-controls" hidden>
+    <div class="studio-controls" id="studio-controls" inert>
       <section>
         <h2>Données</h2>
         <label for="studio-family">Sujet</label>
@@ -145,7 +145,7 @@ const institutes = [
           ))}
         </select>
       </section>
-      <details class="studio-options" open>
+      <details class="studio-options">
         <summary>Mise en page</summary>
         <div class="studio-pair">
           <label>
@@ -173,7 +173,7 @@ const institutes = [
           dans le HTML
         </label>
       </details>
-      <details class="studio-options" open>
+      <details class="studio-options">
         <summary>Intégrer le graphique</summary>
         <label for="studio-mode">Mode d’intégration</label>
         <select id="studio-mode">
@@ -195,7 +195,7 @@ const institutes = [
           Copier le code
         </button>
       </details>
-      <details class="studio-options" id="studio-cite" hidden>
+      <details class="studio-options">
         <summary>Citer le graphique</summary>
         <label for="studio-citation">Texte de citation</label>
         <textarea id="studio-citation" rows="3" readonly></textarea>
@@ -233,9 +233,6 @@ const institutes = [
         <select id="studio-card"></select>
       </div>
       <figure>
-        <figcaption>
-          <ChartTheme target="studio" />
-        </figcaption>
         <img
           id="studio-img"
           src={first.live}
@@ -243,6 +240,9 @@ const institutes = [
           height={first.graphic.height + studioCreditHeight}
           alt={first.graphic.alt}
         />
+        <figcaption>
+          <ChartTheme target="studio" />
+        </figcaption>
       </figure>
       <div class="studio-enlarge" id="studio-enlarge" hidden>
         <button type="button" id="studio-zoom-open">
