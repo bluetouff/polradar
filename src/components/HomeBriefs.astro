@@ -229,11 +229,13 @@ const opening =
   announcements={housing?.home?.annonces}
   href={housing?.href}
 />
-<div class="home-tools">
+<div class:list={['home-tools', { 'has-radar': Astro.slots.has('radar') }]}>
   <HomeSearch {language} />
-  <div class="home-brief-radar">
-    <slot name="radar" />
-  </div>
+  {Astro.slots.has('radar') && (
+    <div class="home-brief-radar">
+      <slot name="radar" />
+    </div>
+  )}
 </div>
 <style>
   .home-front,
@@ -242,6 +244,9 @@ const opening =
     grid-template-columns: var(--front-columns);
     gap: var(--front-gap);
     padding-block: var(--front-gap);
+  }
+  .home-tools:not(.has-radar) {
+    grid-template-columns: minmax(0, 1fr);
   }
   .home-tools {
     border-block: 1px solid var(--line);

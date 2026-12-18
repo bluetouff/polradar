@@ -93,41 +93,47 @@ const register = [
   title="Présidentielle 2027 : candidats, programmes et sondages"
   description="Suivez la présidentielle française de 2027. Retrouvez les candidats, comparez les programmes et consultez les sondages, le calendrier et les sources."
 >
-  <HomeBriefs>
-    <section slot="radar" class="home-radar" aria-labelledby="home-radar-title">
-      <a href={radarPair ? '/radar/#' + radarPair.id : '/radar/'}>
-        <span class="home-radar-icon" aria-hidden="true">
+  <div class="home-edition">
+    <section class="home-edition-summary" aria-label="Le Radar">
+      <a
+        class="home-edition-radar"
+        href={radarPair ? '/radar/#' + radarPair.id : '/radar/'}
+      >
+        <span class="home-edition-mark" aria-hidden="true">
           <Icon name="sondages" />
         </span>
-        <div class="home-radar-copy">
-          <div class="home-radar-edition">
-            <h2 id="home-radar-title">Le Radar</h2>
-            <span>
-              Données au{' '}
-              <time datetime={radarAsOf}>{formatDate(radarAsOf)}</time>
+        <span class="home-edition-copy">
+          <strong>Le Radar</strong>
+          <span class="home-edition-date">
+            Données au <time datetime={radarAsOf}>{formatDate(radarAsOf)}</time>
+          </span>
+          {radarPair && (
+            <span class="home-edition-detail">
+              Deux listes de candidats · {radarPair.institute} · terrain terminé
+              le{' '}
+              <time datetime={radarPair.end}>{formatDate(radarPair.end)}</time>
             </span>
-          </div>
-          {radarPair ? (
-            <>
-              <p>Deux listes de candidats, une même enquête</p>
-              <span>
-                {radarPair.institute} · terrain terminé le{' '}
-                <time datetime={radarPair.end}>
-                  {formatDate(radarPair.end)}
-                </time>
-              </span>
-            </>
-          ) : (
-            <p>Évolutions des sondages et chronologie de campagne</p>
           )}
-        </div>
-        <span class="home-radar-action">
-          {radarPair ? 'Comparer les scénarios' : 'Ouvrir le Radar'}{' '}
-          <Icon name="arrow" />
         </span>
+        <Icon name="arrow" class="home-edition-arrow" />
       </a>
     </section>
-  </HomeBriefs>
+    <nav class="home-edition-tools" aria-label="Outils de la présidentielle">
+      <a href="/comparer/">
+        <Icon name="exchange" />
+        <span>Comparer les programmes</span>
+      </a>
+      <a href="/radar/verifier/">
+        <Icon name="check" />
+        <span>Vérifier une affirmation</span>
+      </a>
+      <a href="/sondages/">
+        <Icon name="source" />
+        <span>Voir les sondages</span>
+      </a>
+    </nav>
+  </div>
+  <HomeBriefs />
   <section class="home-start" aria-labelledby="home-start-title">
     <h2 id="home-start-title">Par où commencer</h2>
     <nav class="home-choices" aria-label="Par où commencer">

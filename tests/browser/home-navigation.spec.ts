@@ -1,5 +1,81 @@
 import { expect, test } from '@playwright/test';
 
+test('l’édition et les trois outils tiennent dans le premier écran', async ({
+  page,
+}) => {
+  const errors: string[] = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  const links = page.locator('.home-edition').getByRole('link');
+  for (const colorScheme of ['light', 'dark'] as const) {
+    await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
+    for (const width of [360, 390, 768, 1024, 1440]) {
+      await page.setViewportSize({ width, height: width < 761 ? 720 : 900 });
+      await page.goto('/');
+      await expect(links).toHaveCount(4);
+      for (const link of await links.all()) {
+        await expect(link).toBeInViewport({ ratio: 1 });
+      }
+      await expect(page.locator('.cover-story h2')).toBeInViewport();
+      expect(
+        await page.evaluate(() => document.documentElement.scrollWidth),
+      ).toBe(width);
+    }
+  }
+  await links.first().focus();
+  for (const link of await links.all()) {
+    await expect(link).toBeFocused();
+    expect(
+      await link.evaluate((a) => getComputedStyle(a).outlineStyle),
+    ).not.toBe('none');
+    await page.keyboard.press('Tab');
+  }
+  expect(errors).toEqual([]);
+});
+
+test('l’accueil donne accès aux preuves et aux trois outils sans JavaScript', async ({
+  browser,
+  baseURL,
+}) => {
+  const page = await browser.newPage({
+    baseURL,
+    javaScriptEnabled: false,
+    viewport: { width: 360, height: 720 },
+  });
+  try {
+    await page.goto('/');
+    const radar = page.locator('.home-edition-radar');
+    const href = await radar.getAttribute('href');
+    await expect(radar.locator('time').first()).toHaveAttribute(
+      'datetime',
+      /^\d{4}-\d{2}-\d{2}$/,
+    );
+    await radar.press('Enter');
+    await expect(page).toHaveURL(href!);
+    if (href?.includes('#')) {
+      const pair = page.locator('#' + href.split('#')[1]);
+      await expect(pair).toBeVisible();
+      await expect(
+        pair.getByRole('link', { name: /résultats, p\./i }).first(),
+      ).toHaveAttribute('href', /^https:/);
+    }
+    for (const [label, url] of [
+      ['Comparer les programmes', '/comparer/'],
+      ['Vérifier une affirmation', '/radar/verifier/'],
+      ['Voir les sondages', '/sondages/'],
+    ]) {
+      await page.goto('/');
+      await page
+        .getByRole('navigation', { name: 'Outils de la présidentielle' })
+        .getByRole('link', { name: label })
+        .press('Enter');
+      await expect(page).toHaveURL(url);
+      await expect(page.locator('main h1')).toBeVisible();
+    }
+  } finally {
+    await page.close();
+  }
+});
+
 test('la recherche conserve la saisie si le stockage de session est bloqué', async ({
   page,
 }) => {
