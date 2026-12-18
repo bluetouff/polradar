@@ -15,6 +15,7 @@ interface PairRow {
 }
 
 export interface RadarComparison {
+  sourceCommit?: string | null;
   title: string;
   a: string;
   b: string;

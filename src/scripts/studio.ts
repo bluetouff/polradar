@@ -83,10 +83,14 @@ const exportButtons = [
   ...node('formats').querySelectorAll<HTMLButtonElement>('[data-format]'),
 ];
 const copyButton = node<HTMLButtonElement>('copy');
+const citationButton = node<HTMLButtonElement>('copy-citation');
+const citation = node<HTMLTextAreaElement>('citation');
 
 function invalidateOutput() {
   current = undefined;
   copyButton.disabled = true;
+  citationButton.disabled = true;
+  citation.value = '';
   for (const button of exportButtons) button.disabled = true;
   node<HTMLTextAreaElement>('code').value = '';
   node<HTMLButtonElement>('zoom-open').disabled = true;
@@ -297,6 +301,16 @@ async function refresh() {
   preview.height = h;
   preview.alt = layout.alt;
   node<HTMLTextAreaElement>('code').value = code;
+  const editionPath = choices.get(data.id)?.edition;
+  citation.value = [
+    `${graphic.title} · ${graphic.dateLabel}`,
+    'Graphique ' + data.rights.author + ' · ' + data.rights.work,
+    'Données et méthode · ' + data.pageUrl,
+    ...(editionPath
+      ? ['SVG de l’édition · ' + new URL(editionPath, site).href]
+      : []),
+    ...publicLinks(data).map(({ label, url }) => label + ' · ' + url),
+  ].join('\n');
   node('mode-note').textContent = data.radarComparison
     ? 'Le code autonome conserve le format et la carte affichés. L’intégration actualisée est indisponible pour ces cartes.'
     : liveUrl
@@ -335,6 +349,8 @@ async function refresh() {
   node('enlarge').hidden = false;
   node<HTMLButtonElement>('zoom-open').disabled = false;
   copyButton.disabled = false;
+  citationButton.disabled = false;
+  node('cite').hidden = false;
   node('proof').removeAttribute('aria-busy');
   feedback('');
 }
@@ -380,7 +396,11 @@ function renderSelection(data: Publication) {
   if (investigation && investigationButton) {
     investigation.dataset.path =
       data.documentaryIndicator?.studio ??
-      '/studio/#' + encodeURIComponent(data.id);
+      '/studio/#' +
+        encodeURIComponent(data.id) +
+        (data.radarComparison?.sourceCommit
+          ? '?revision=' + data.radarComparison.sourceCommit
+          : '');
     investigation.dataset.title = `${data.graphic.title} · ${data.graphic.dateLabel}`;
     investigationButton.textContent = 'Ajouter ce graphique à un dossier';
     investigationButton.disabled = false;
@@ -440,7 +460,8 @@ async function select(id: string, revision?: string) {
     if (data.id !== id) throw Error('Identifiant invalide');
     if (
       revision !== undefined &&
-      data.documentaryIndicator?.sourceCommit !== revision
+      (data.documentaryIndicator?.sourceCommit ??
+        data.radarComparison?.sourceCommit) !== revision
     ) {
       if (request.signal.aborted) return;
       node('proof').removeAttribute('aria-busy');
@@ -585,18 +606,23 @@ bindChartTheme('studio', (dark) => {
   carbon = dark;
   updateChart();
 });
-copyButton.addEventListener('click', async () => {
-  const rendered = current;
-  if (!rendered) return;
-  try {
-    await navigator.clipboard.writeText(rendered.code);
-    if (current === rendered) feedback('Code copié.');
-  } catch {
-    if (current !== rendered) return;
-    node<HTMLTextAreaElement>('code').select();
-    feedback('Code sélectionné. Utilisez la commande Copier du navigateur.');
-  }
-});
+for (const [button, field, confirmation] of [
+  [copyButton, node<HTMLTextAreaElement>('code'), 'Code copié.'],
+  [citationButton, citation, 'Citation copiée.'],
+] as const) {
+  button.addEventListener('click', async () => {
+    const rendered = current;
+    if (!rendered) return;
+    try {
+      await navigator.clipboard.writeText(field.value);
+      if (current === rendered) feedback(confirmation);
+    } catch {
+      if (current !== rendered) return;
+      field.select();
+      feedback('Texte sélectionné. Utilisez la commande Copier du navigateur.');
+    }
+  });
+}
 node('zoom-open').addEventListener('click', () => {
   if (!current) return;
   const zoomImage = node<HTMLImageElement>('zoom-image');

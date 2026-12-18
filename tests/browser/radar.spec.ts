@@ -952,17 +952,36 @@ test('le Studio et l’édition SVG figée reprennent exactement la paire publiq
       row.bStatus,
     ]);
   }
-  await page.goto('/studio/#' + id);
+  await page.goto('/radar/enquetes/' + pair.surveyId + '/#' + pair.id);
+  const studio = page
+    .locator('#' + pair.id)
+    .getByRole('link', { name: 'Ouvrir au Studio' });
+  await expect(studio).toHaveAttribute(
+    'href',
+    '/studio/#' + id + '?revision=' + data.sourceCommit,
+  );
+  await studio.click();
   await expect(page.locator('#studio-title')).toContainText(pair.institute);
   await expect(page.locator('#studio-img')).toHaveAttribute(
     'src',
     /^data:image\/svg\+xml;base64/,
   );
+  await page.getByText('Citer le graphique', { exact: true }).click();
+  const citation = page.locator('#studio-citation');
+  await expect(citation).not.toHaveValue('');
+  const reference = await citation.inputValue();
+  expect(reference).toContain(pair.institute);
+  expect(reference).toContain(pair.protocolUrl);
+  expect(reference).toContain(published.fige);
+  expect(reference).toContain('CC BY 4.0');
   await page.getByText('Édition archivée', { exact: true }).click();
   await expect(page.locator('#studio-archive-link')).toHaveAttribute(
     'href',
     new URL(published.fige).pathname,
   );
+  await page.goto('/studio/#' + id + '?revision=' + '0'.repeat(40));
+  await expect(page.locator('#studio-status')).toContainText('indisponible');
+  await expect(page.locator('#studio-proof')).toBeHidden();
 });
 
 test('La chronologie conserve les liens et ne charge les titres vérifiés qu’au choix d’un événement', async ({

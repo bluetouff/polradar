@@ -8,6 +8,7 @@ import RadarObservation from './RadarObservation.astro';
 import {
   asOf,
   comparisonSurveys,
+  edition,
   featuredPair,
   evidenceFor,
   transitions,
@@ -275,7 +276,17 @@ if (recentDuelSurvey && !recent.some(({ duels }) => duels.length))
                   {!survey && (
                     <a href={href}>Voir toutes les hypothèses de l’enquête</a>
                   )}
-                  <a href={'/studio/#radar-' + pair.id}>Ouvrir au Studio</a>
+                  <a
+                    href={
+                      '/studio/#radar-' +
+                      pair.id +
+                      (edition.sourceCommit
+                        ? '?revision=' + edition.sourceCommit
+                        : '')
+                    }
+                  >
+                    Ouvrir au Studio
+                  </a>
                 </div>
               </div>
             </div>

@@ -756,6 +756,7 @@ function publishRadarPair(radarPair: (typeof radarPairs)[number], key: string) {
     ]),
     undefined,
     {
+      sourceCommit,
       title,
       a: 'A (' + radarPair.aNumber + ') · ' + scenario(a.title),
       b: 'B (' + radarPair.bNumber + ') · ' + scenario(b.title),
