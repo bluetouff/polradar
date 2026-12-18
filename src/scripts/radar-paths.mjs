@@ -1394,8 +1394,9 @@ async function start() {
   }
   render();
   window.addEventListener('hashchange', () => {
+    const focusInTabs = nav.contains(document.activeElement);
     render();
-    buttons.get(view).focus({ preventScroll: true });
+    if (!focusInTabs) buttons.get(view).focus({ preventScroll: true });
     nav.scrollIntoView({ block: 'nearest' });
   });
 }

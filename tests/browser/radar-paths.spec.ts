@@ -16,6 +16,12 @@ test('Deux tours, égalité sans attribution et second score sur téléphone', a
     await expect(lines.first()).toContainText('67 %');
     await expect(lines.last()).toContainText('18,5 %');
     await expect(page.locator('.rp-route a[href$="#page=17"]')).toBeVisible();
+    const gaps = page.locator('[data-view=ecarts]');
+    await gaps.focus();
+    await page.evaluate(() =>
+      window.dispatchEvent(new HashChangeEvent('hashchange')),
+    );
+    await expect(gaps).toBeFocused();
     for (const v of [
       'chemins',
       'ecarts',
