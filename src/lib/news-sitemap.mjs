@@ -1,3 +1,5 @@
+import { publication } from './publication.mjs';
+
 const xml = (value) =>
   value.replace(
     /[<>&"']/g,
@@ -23,9 +25,13 @@ export function newsSitemap(articles, today) {
     items
       .map(
         (a) =>
-          '<url><loc>https://polradar.fr' +
-          xml(a.path) +
-          '</loc><news:news><news:publication><news:name>Polradar</news:name><news:language>fr</news:language></news:publication><news:publication_date>' +
+          '<url><loc>' +
+          xml(new URL(a.path, publication.url).href) +
+          '</loc><news:news><news:publication><news:name>' +
+          xml(publication.name) +
+          '</news:name><news:language>' +
+          (a.language === 'en' ? 'en' : 'fr') +
+          '</news:language></news:publication><news:publication_date>' +
           a.day +
           '</news:publication_date><news:title>' +
           xml(a.title) +

@@ -390,3 +390,63 @@ test('les lectures complémentaires relient les fiches et les outils qui les éc
     }),
   ).toHaveAttribute('href', '/radar/#series');
 });
+
+test('Polradar identifie le média, son logo et son dossier d’origine', async ({
+  request,
+  page,
+}) => {
+  await page.goto('/');
+  const home = JSON.parse(
+    (await page
+      .locator('script[type="application/ld+json"]')
+      .first()
+      .textContent()) ?? '{}',
+  );
+  const publisher = home['@graph'].find(
+    (node: { '@type': string }) => node['@type'] === 'NewsMediaOrganization',
+  );
+  const website = home['@graph'].find(
+    (node: { '@type': string }) => node['@type'] === 'WebSite',
+  );
+  expect(publisher).toMatchObject({
+    '@id': 'https://polradar.fr/#publisher',
+    name: 'Polradar',
+    url: 'https://polradar.fr/',
+  });
+  expect(website.publisher['@id']).toBe(publisher['@id']);
+  const logo = new URL(publisher.logo);
+  expect(logo.origin).toBe('https://polradar.fr');
+  expect((await request.get(logo.pathname)).ok()).toBe(true);
+
+  await page.goto('/dossiers/villepin-abattement-pensions-retraites/');
+  const canonical = page.locator('link[rel="canonical"]');
+  await expect(canonical).toHaveCount(1);
+  const url = await canonical.getAttribute('href');
+  await expect(page.locator('meta[property="og:url"]')).toHaveAttribute(
+    'content',
+    url ?? '',
+  );
+  await expect(
+    page.locator('meta[name="robots"][content*="noindex"]'),
+  ).toHaveCount(0);
+  const dossier = JSON.parse(
+    (await page
+      .locator('script[type="application/ld+json"]')
+      .first()
+      .textContent()) ?? '{}',
+  );
+  expect(dossier).toMatchObject({
+    '@type': 'Article',
+    url,
+    mainEntityOfPage: { '@id': url },
+    publisher,
+  });
+  const shares = await page
+    .locator('a[href^="https://twitter.com/intent/tweet"]')
+    .evaluateAll((anchors) =>
+      anchors.map((a) =>
+        new URL(a.getAttribute('href') ?? '').searchParams.get('url'),
+      ),
+    );
+  expect(shares).toEqual([url]);
+});

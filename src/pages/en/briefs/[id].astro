@@ -26,6 +26,7 @@ const Content = brief.body ? (await render(brief.body)).Content : undefined;
   alternatePath={brief.originalUrl}
   title={brief.title}
   description={brief.description}
+  articleSchema={brief.body ? 'NewsArticle' : undefined}
   articlePublished={brief.published}
   mainClass="en-shell"
 >

@@ -24,3 +24,21 @@ test('les flux conservent les caractères XML valides et normalisent les chaîne
     'Débat &amp; vote &lt; 500 🗳\n\uFFFD',
   );
 });
+
+test('une traduction intégrale conserve son URL et sa langue dans Actualités', () => {
+  const xml = newsSitemap(
+    [
+      {
+        day: '2026-12-18',
+        path: '/en/briefs/report/',
+        title: 'The vote & its aftermath',
+        language: 'en',
+      },
+    ],
+    '2026-12-18',
+  );
+  assert.match(xml, /<loc>https:\/\/polradar\.fr\/en\/briefs\/report\/<\/loc>/);
+  assert.match(xml, /<news:name>Polradar<\/news:name>/);
+  assert.match(xml, /<news:language>en<\/news:language>/);
+  assert.match(xml, /<news:title>The vote &amp; its aftermath<\/news:title>/);
+});

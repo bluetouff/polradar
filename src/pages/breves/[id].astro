@@ -1,6 +1,7 @@
 ---
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import { publication } from '../../lib/publication.mjs';
 import SourceLinks from '../../components/SourceLinks.astro';
 import { candidateById, formatDate } from '../../lib/data';
 import { englishBriefSummary } from '../../lib/english-briefs';
@@ -43,9 +44,12 @@ const Content = entry ? (await render(entry)).Content : null;
     <span
       itemprop="publisher"
       itemscope
-      itemtype="https://schema.org/Organization"
+      itemtype="https://schema.org/NewsMediaOrganization"
+      itemid={publication['@id']}
     >
-      <meta itemprop="name" content="Polradar" />
+      <meta itemprop="name" content={publication.name} />
+      <link itemprop="url" href={publication.url} />
+      <link itemprop="logo" href={publication.logo} />
     </span>
     <header>
       <p class="brief-byline reading-meta">

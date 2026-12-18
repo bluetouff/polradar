@@ -20,6 +20,7 @@ import ShareLinks from '../components/ShareLinks.astro';
 import InvestigationButton from '../components/InvestigationButton.astro';
 import { investigationPage } from '../scripts/investigations-store';
 import { socialImageFor } from '../lib/social-images.mjs';
+import { publication, website } from '../lib/publication.mjs';
 import archivoFont from '../assets/fonts/archivo-latin.woff2?url';
 import Masthead from '../components/Masthead.astro';
 import newsreaderFont from '../assets/fonts/newsreader-latin.woff2?url';
@@ -33,6 +34,7 @@ interface Props {
   publicationTool?: boolean;
   share?: boolean;
   articlePublished?: string;
+  articleSchema?: 'Article' | 'NewsArticle';
   lastModified?: string;
   frenchPath?: string;
   englishPath?: string;
@@ -52,6 +54,7 @@ const {
   publicationTool = false,
   share = true,
   articlePublished,
+  articleSchema,
   lastModified,
   noindex = false,
   canonicalPath = Astro.url.pathname,
@@ -91,6 +94,25 @@ const schemaType =
       : 'WebPage';
 const social = socialImageFor(Astro.url.pathname, noindex ? null : title);
 const socialImageUrl = new URL(social.url, Astro.site);
+const structuredData =
+  canonical.pathname === '/'
+    ? { '@graph': [publication, website] }
+    : articleSchema && articlePublished
+      ? {
+          '@type': articleSchema,
+          '@id': `${canonical.href}#article`,
+          headline: title,
+          description,
+          image: socialImageUrl.href,
+          datePublished: articlePublished,
+          dateModified: lastModified,
+          inLanguage: language,
+          url: canonical.href,
+          mainEntityOfPage: { '@type': 'WebPage', '@id': canonical.href },
+          author: { '@id': publication['@id'] },
+          publisher: publication,
+        }
+      : undefined;
 ---
 
 <!doctype html>
@@ -99,6 +121,7 @@ const socialImageUrl = new URL(social.url, Astro.site);
   data-last-modified={lastModified}
   itemscope={Boolean(schemaType)}
   itemtype={schemaType && 'https://schema.org/' + schemaType}
+  itemid={schemaType === 'WebSite' ? website['@id'] : undefined}
 >
   <head>
     <meta charset="utf-8" />
@@ -143,6 +166,16 @@ const socialImageUrl = new URL(social.url, Astro.site);
           href={new URL(alternate.en, Astro.site)}
         />
       </>
+    )}
+    {!noindex && structuredData && (
+      <script
+        is:inline
+        type="application/ld+json"
+        set:html={JSON.stringify({
+          '@context': 'https://schema.org',
+          ...structuredData,
+        }).replaceAll('<', '\\u003c')}
+      />
     )}
     <slot name="head" />
     <link
@@ -208,7 +241,7 @@ const socialImageUrl = new URL(social.url, Astro.site);
     />
     <meta
       property="og:site_name"
-      content="Polradar"
+      content={publication.name}
       itemprop={schemaType === 'WebSite' ? 'name' : undefined}
     />
     <meta property="og:image" content={socialImageUrl} />
