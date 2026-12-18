@@ -9,9 +9,14 @@ import {
 interface Props {
   observations: { end: string; institute: string; value: number }[];
   frame: NonNullable<ReturnType<typeof seriesFrame>>;
+  connect?: boolean;
   language?: 'en' | 'fr';
 }
 const { observations, frame, language = 'fr' } = Astro.props;
+const connect =
+  Astro.props.connect ??
+  (new Set(observations.map(({ institute }) => institute)).size === 1 &&
+    new Set(observations.map(({ end }) => end)).size === observations.length);
 const en = language === 'en';
 const number = new Intl.NumberFormat('en-GB', { maximumFractionDigits: 2 });
 const valueLabel = (value: number) =>
@@ -37,9 +42,6 @@ const separated = ordered.every(
 );
 const dates = separated ? ordered : [ordered[0], ordered.at(-1)!];
 const latestDate = observations.at(-1)!.end;
-const connect =
-  new Set(observations.map(({ institute }) => institute)).size === 1 &&
-  new Set(observations.map(({ end }) => end)).size === observations.length;
 ---
 
 <figure class="radar-follow-plot">

@@ -9,6 +9,7 @@ import {
 } from '../src/lib/radar/graphics.mjs';
 import {
   analysedPolls,
+  distinctWaves,
   distribution,
   pairedTransitions,
   scenarioDifference,
@@ -89,6 +90,24 @@ test('Le graphique des mesures conserve les écarts de date et une échelle born
     boundary.marks.map(({ y }) => y),
     [seriesPlot.bottom, seriesPlot.top],
   );
+});
+
+test('Le trait d’une série exige des terrains séparés du même institut', () => {
+  const first = fixture('Ifop', 'a', '2026-11-20', 22);
+  const next = fixture('Ifop-Fiducial', 'b', '2026-11-26', 24, {
+    fieldworkStart: '2026-11-24',
+  });
+  assert.equal(distinctWaves(first, next), true);
+  for (const change of [
+    { surveyId: first.surveyId },
+    { surveyId: undefined },
+    { institute: 'Ipsos' },
+    { fieldworkStart: '2026-11-20' },
+    { fieldworkStart: '2026-11-18' },
+    { method: 'Internet, panel longitudinal' },
+  ]) {
+    assert.equal(distinctWaves(first, { ...next, ...change }), false);
+  }
 });
 
 test('Médiane, amplitude et écart interquartile sur sources exactes', () => {

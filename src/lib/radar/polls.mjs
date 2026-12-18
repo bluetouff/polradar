@@ -214,11 +214,16 @@ function latestTerrains(rows) {
     });
 }
 
-/** @param {ReviewedPoll} a @param {ReviewedPoll} b */
-function distinctWaves(a, b) {
+/** @typedef {Pick<Poll, 'institute' | 'surveyId' | 'fieldworkStart' | 'fieldworkEnd' | 'method'>} Wave */
+/** @param {Wave} a @param {Wave} b */
+export function distinctWaves(a, b) {
   return (
     canonicalInstitute(a.institute) === canonicalInstitute(b.institute) &&
+    !!a.surveyId &&
+    !!b.surveyId &&
     a.surveyId !== b.surveyId &&
+    !!a.fieldworkEnd &&
+    !!b.fieldworkStart &&
     a.fieldworkEnd < b.fieldworkStart &&
     !/\b(?:rolling|vagues? glissantes?|panel longitudinal|mêmes répondants|échantillon (?:commun|réinterrogé))\b/iu.test(
       a.method + ' ' + b.method,

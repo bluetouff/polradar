@@ -9,6 +9,7 @@ import {
   points as frenchPoints,
   seriesFrame,
 } from '../lib/radar/graphics.mjs';
+import { distinctWaves } from '../lib/radar/polls.mjs';
 import { scenarioDisplayTitle } from '../lib/radar/presentation.mjs';
 import { radarCitation } from '../lib/radar/publication';
 import { documentedPolls, formatDate as frenchDate } from '../lib/data';
@@ -238,6 +239,14 @@ const proofKeys = panels.map((row) =>
       const dispersion = 'dispersion' in row ? row.dispersion : null;
       const observations = row.observations.toReversed();
       const frame = seriesFrame(observations);
+      const connect =
+        !!frame &&
+        observations.every((row, i) => {
+          if (i === 0) return true;
+          const previous = pollsById.get(observations[i - 1].observationId);
+          const current = pollsById.get(row.observationId);
+          return previous && current && distinctWaves(previous, current);
+        });
       const single = observations.length === 1 ? observations[0] : null;
       const singleSource = single && evidenceFor(single.observationId).result;
       const latestDate = observations.at(-1)?.end;
@@ -332,7 +341,14 @@ const proofKeys = panels.map((row) =>
                 {comparison && <p class="radar-follow-change">{comparison}</p>}
               </div>
               <div class="radar-follow-layout" data-plot={!!frame || undefined}>
-                {frame && <RadarSeriesPlot {observations} {frame} {language} />}
+                {frame && (
+                  <RadarSeriesPlot
+                    {observations}
+                    {frame}
+                    {connect}
+                    {language}
+                  />
+                )}
                 <section class="radar-follow-readings">
                   <h4>{t('Mesures et sources', 'Readings and sources')}</h4>
                   <ol role="list">
