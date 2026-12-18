@@ -76,6 +76,36 @@ test('l’accueil donne accès aux preuves et aux trois outils sans JavaScript',
   }
 });
 
+test('la date et les outils de la Une restent en place lors du chargement de la police', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  let releaseFont!: () => void;
+  const fontReady = new Promise<void>((resolve) => {
+    releaseFont = resolve;
+  });
+  await page.route('**/newsreader-latin.*.woff2', async (route) => {
+    await fontReady;
+    await route.continue();
+  });
+  const tools = page.locator('.home-edition-tools');
+  let top: number;
+  try {
+    await page.goto('/', { waitUntil: 'domcontentloaded' });
+    await page.evaluate(() => document.fonts.load('600 1rem Archivo'));
+    top = (await tools.boundingBox())!.y;
+  } finally {
+    releaseFont();
+  }
+  await page.evaluate(async () => {
+    await document.fonts.ready;
+    await new Promise<void>((resolve) =>
+      requestAnimationFrame(() => resolve()),
+    );
+  });
+  expect(Math.abs((await tools.boundingBox())!.y - top)).toBeLessThan(2);
+});
+
 test('l’illustration du calendrier se charge quand le visiteur l’ouvre', async ({
   page,
 }) => {

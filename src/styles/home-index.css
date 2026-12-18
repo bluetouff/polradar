@@ -101,6 +101,9 @@ body[data-front] {
   .home-edition {
     grid-template-columns: minmax(0, 1fr);
   }
+  .home-edition-copy {
+    display: grid;
+  }
   .home-edition-tools {
     border-block-start: 1px solid var(--line);
   }
