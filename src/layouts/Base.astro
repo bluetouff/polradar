@@ -35,6 +35,8 @@ interface Props {
   share?: boolean;
   articlePublished?: string;
   articleSchema?: 'Article' | 'NewsArticle';
+  articleByline?: string;
+  articleImage?: string;
   lastModified?: string;
   frenchPath?: string;
   englishPath?: string;
@@ -55,6 +57,8 @@ const {
   share = true,
   articlePublished,
   articleSchema,
+  articleByline,
+  articleImage,
   lastModified,
   noindex = false,
   canonicalPath = Astro.url.pathname,
@@ -103,13 +107,17 @@ const structuredData =
           '@id': `${canonical.href}#article`,
           headline: title,
           description,
-          image: socialImageUrl.href,
+          image: articleImage
+            ? new URL(articleImage, canonical).href
+            : socialImageUrl.href,
           datePublished: articlePublished,
           dateModified: lastModified,
           inLanguage: language,
           url: canonical.href,
           mainEntityOfPage: { '@type': 'WebPage', '@id': canonical.href },
-          author: { '@id': publication['@id'] },
+          author: articleByline
+            ? { '@type': 'Organization', name: articleByline }
+            : { '@id': publication['@id'] },
           publisher: publication,
         }
       : undefined;
@@ -195,6 +203,16 @@ const structuredData =
       href={language === 'en' ? '/en/manifest.json' : '/manifest.json'}
     />
     <link rel="apple-touch-icon" href="/marque/polradar-192.png" />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title={
+        language === 'en'
+          ? `${publication.name} · Editorial publications`
+          : `${publication.name} · Publications éditoriales`
+      }
+      href={language === 'en' ? '/en/publications.xml' : '/publications.xml'}
+    />
     <link
       rel="alternate"
       type="application/rss+xml"

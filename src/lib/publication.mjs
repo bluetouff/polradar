@@ -14,3 +14,5 @@ export const website = {
   inLanguage: ['fr', 'en'],
   publisher: { '@id': publication['@id'] },
 };
+
+export const editorialByline = 'Rédaction Polradar';
