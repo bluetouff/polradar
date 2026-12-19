@@ -44621,5 +44621,485 @@
       }
     ],
     "uncertainty": "La notice donne la marge des résultats d’ensemble à 95 %. L’effectif utile est la base brute de chaque scénario. Les scores pondérés sont publiés à l’unité et leur somme peut différer de 100 %."
+  },
+  {
+    "id": "ifop-2026-12-16-10434-p2-h1",
+    "institute": "Ifop",
+    "commissioner": "LCI, le Figaro et Sud Radio",
+    "published": "2026-12-16",
+    "fieldworkStart": "2026-12-14",
+    "fieldworkEnd": "2026-12-16",
+    "sampleSize": 1703,
+    "usefulSample": null,
+    "registeredSample": 1605,
+    "round": "premier",
+    "questionKey": "intention-vote-presidentielle-2027",
+    "question": {
+      "status": "a-relire"
+    },
+    "population": "France, 18 ans et plus ; inscrits ayant exprimé une intention de vote.",
+    "method": "Internet, méthode des quotas : sexe, âge, profession, région et taille d’agglomération.",
+    "noticePage": 2,
+    "noIntention": null,
+    "margin": {
+      "min": 0.4,
+      "max": 2.9,
+      "confidence": null
+    },
+    "scenario": "Premier tour · Hypothèse offre élargie",
+    "noticeSource": "notice-commission-10434",
+    "results": [
+      {
+        "id": "arthaud",
+        "name": "Nathalie Arthaud",
+        "percentage": 0.5
+      },
+      {
+        "id": "melenchon",
+        "name": "Jean-Luc Mélenchon",
+        "percentage": 19
+      },
+      {
+        "id": "roussel",
+        "name": "Fabien Roussel",
+        "percentage": 2
+      },
+      {
+        "id": "glucksmann",
+        "name": "Raphaël Glucksmann",
+        "percentage": 11.5
+      },
+      {
+        "id": "attal",
+        "name": "Gabriel Attal",
+        "percentage": 3
+      },
+      {
+        "id": "philippe",
+        "name": "Édouard Philippe",
+        "percentage": 6
+      },
+      {
+        "id": "villepin",
+        "name": "Dominique de Villepin",
+        "percentage": 1.5
+      },
+      {
+        "id": "retailleau",
+        "name": "Bruno Retailleau",
+        "percentage": 2.5
+      },
+      {
+        "id": "lisnard",
+        "name": "David Lisnard",
+        "percentage": 17
+      },
+      {
+        "id": "dupont-aignan",
+        "name": "Nicolas Dupont-Aignan",
+        "percentage": 1
+      },
+      {
+        "id": "lepen",
+        "name": "Marine Le Pen",
+        "percentage": 31.5
+      },
+      {
+        "id": "zemmour",
+        "name": "Éric Zemmour",
+        "percentage": 2.5
+      },
+      {
+        "id": "polony",
+        "name": "Natacha Polony",
+        "percentage": 1
+      },
+      {
+        "id": "riner",
+        "name": "Teddy Riner",
+        "percentage": 1
+      }
+    ],
+    "uncertainty": "La notice indique 1225 intentions exprimées, dont 1000 personnes certaines d’aller voter. Les bornes reprennent les marges par candidat indiquées dans le tableau. La notice distingue Ne sait pas 16,1 %, Abstention 2,7 %, Blanc ou nul 4,9 %."
+  },
+  {
+    "id": "ifop-2026-12-16-10434-p3-h1",
+    "institute": "Ifop",
+    "commissioner": "LCI, le Figaro et Sud Radio",
+    "published": "2026-12-16",
+    "fieldworkStart": "2026-12-14",
+    "fieldworkEnd": "2026-12-16",
+    "sampleSize": 1703,
+    "usefulSample": null,
+    "registeredSample": 1605,
+    "round": "premier",
+    "questionKey": "intention-vote-presidentielle-2027",
+    "question": {
+      "status": "a-relire"
+    },
+    "population": "France, 18 ans et plus ; inscrits ayant exprimé une intention de vote.",
+    "method": "Internet, méthode des quotas : sexe, âge, profession, région et taille d’agglomération.",
+    "noticePage": 3,
+    "noIntention": null,
+    "margin": {
+      "min": 0.6,
+      "max": 2.9,
+      "confidence": null
+    },
+    "scenario": "Premier tour · Hypothèse E. Philippe et D. Lisnard",
+    "noticeSource": "notice-commission-10434",
+    "results": [
+      {
+        "id": "arthaud",
+        "name": "Nathalie Arthaud",
+        "percentage": null
+      },
+      {
+        "id": "melenchon",
+        "name": "Jean-Luc Mélenchon",
+        "percentage": 20
+      },
+      {
+        "id": "roussel",
+        "name": "Fabien Roussel",
+        "percentage": 2.5
+      },
+      {
+        "id": "glucksmann",
+        "name": "Raphaël Glucksmann",
+        "percentage": 12
+      },
+      {
+        "id": "philippe",
+        "name": "Édouard Philippe",
+        "percentage": 8
+      },
+      {
+        "id": "villepin",
+        "name": "Dominique de Villepin",
+        "percentage": 2
+      },
+      {
+        "id": "lisnard",
+        "name": "David Lisnard",
+        "percentage": 18.5
+      },
+      {
+        "id": "dupont-aignan",
+        "name": "Nicolas Dupont-Aignan",
+        "percentage": 1
+      },
+      {
+        "id": "lepen",
+        "name": "Marine Le Pen",
+        "percentage": 33
+      },
+      {
+        "id": "zemmour",
+        "name": "Éric Zemmour",
+        "percentage": 3
+      }
+    ],
+    "uncertainty": "La notice indique 1228 intentions exprimées, dont 1006 personnes certaines d’aller voter. Les bornes reprennent les marges par candidat indiquées dans le tableau. La notice distingue Ne sait pas 15,0 %, Abstention 2,7 %, Blanc ou nul 5,8 %."
+  },
+  {
+    "id": "ifop-2026-12-16-10434-p3-h2",
+    "institute": "Ifop",
+    "commissioner": "LCI, le Figaro et Sud Radio",
+    "published": "2026-12-16",
+    "fieldworkStart": "2026-12-14",
+    "fieldworkEnd": "2026-12-16",
+    "sampleSize": 1703,
+    "usefulSample": null,
+    "registeredSample": 1605,
+    "round": "premier",
+    "questionKey": "intention-vote-presidentielle-2027",
+    "question": {
+      "status": "a-relire"
+    },
+    "population": "France, 18 ans et plus ; inscrits ayant exprimé une intention de vote.",
+    "method": "Internet, méthode des quotas : sexe, âge, profession, région et taille d’agglomération.",
+    "noticePage": 3,
+    "noIntention": null,
+    "margin": {
+      "min": 0.4,
+      "max": 3,
+      "confidence": null
+    },
+    "scenario": "Premier tour · Hypothèse E. Philippe candidat unique de la droite et du centre",
+    "noticeSource": "notice-commission-10434",
+    "results": [
+      {
+        "id": "arthaud",
+        "name": "Nathalie Arthaud",
+        "percentage": 0.5
+      },
+      {
+        "id": "melenchon",
+        "name": "Jean-Luc Mélenchon",
+        "percentage": 21.5
+      },
+      {
+        "id": "roussel",
+        "name": "Fabien Roussel",
+        "percentage": 3
+      },
+      {
+        "id": "glucksmann",
+        "name": "Raphaël Glucksmann",
+        "percentage": 15.5
+      },
+      {
+        "id": "philippe",
+        "name": "Édouard Philippe",
+        "percentage": 16.5
+      },
+      {
+        "id": "dupont-aignan",
+        "name": "Nicolas Dupont-Aignan",
+        "percentage": 2.5
+      },
+      {
+        "id": "lepen",
+        "name": "Marine Le Pen",
+        "percentage": 35.5
+      },
+      {
+        "id": "zemmour",
+        "name": "Éric Zemmour",
+        "percentage": 5
+      }
+    ],
+    "uncertainty": "La notice indique 1158 intentions exprimées, dont 949 personnes certaines d’aller voter. Les bornes reprennent les marges par candidat indiquées dans le tableau. La notice distingue Ne sait pas 16,8 %, Abstention 3,5 %, Blanc ou nul 7,5 %."
+  },
+  {
+    "id": "ifop-2026-12-16-10434-p4-h1",
+    "institute": "Ifop",
+    "commissioner": "LCI, le Figaro et Sud Radio",
+    "published": "2026-12-16",
+    "fieldworkStart": "2026-12-14",
+    "fieldworkEnd": "2026-12-16",
+    "sampleSize": 1703,
+    "usefulSample": null,
+    "registeredSample": 1605,
+    "round": "premier",
+    "questionKey": "intention-vote-presidentielle-2027",
+    "question": {
+      "status": "a-relire"
+    },
+    "population": "France, 18 ans et plus ; inscrits ayant exprimé une intention de vote.",
+    "method": "Internet, méthode des quotas : sexe, âge, profession, région et taille d’agglomération.",
+    "noticePage": 4,
+    "noIntention": null,
+    "margin": {
+      "min": 0.9,
+      "max": 2.9,
+      "confidence": null
+    },
+    "scenario": "Premier tour · Hypothèse D. Lisnard candidat unique de la droite et du centre",
+    "noticeSource": "notice-commission-10434",
+    "results": [
+      {
+        "id": "arthaud",
+        "name": "Nathalie Arthaud",
+        "percentage": null
+      },
+      {
+        "id": "melenchon",
+        "name": "Jean-Luc Mélenchon",
+        "percentage": 21.5
+      },
+      {
+        "id": "roussel",
+        "name": "Fabien Roussel",
+        "percentage": 3
+      },
+      {
+        "id": "glucksmann",
+        "name": "Raphaël Glucksmann",
+        "percentage": 15
+      },
+      {
+        "id": "lisnard",
+        "name": "David Lisnard",
+        "percentage": 23
+      },
+      {
+        "id": "dupont-aignan",
+        "name": "Nicolas Dupont-Aignan",
+        "percentage": 2
+      },
+      {
+        "id": "lepen",
+        "name": "Marine Le Pen",
+        "percentage": 33
+      },
+      {
+        "id": "zemmour",
+        "name": "Éric Zemmour",
+        "percentage": 2.5
+      }
+    ],
+    "uncertainty": "La notice indique 1216 intentions exprimées, dont 997 personnes certaines d’aller voter. Les bornes reprennent les marges par candidat indiquées dans le tableau. La notice distingue Ne sait pas 15,0 %, Abstention 2,9 %, Blanc ou nul 6,4 %."
+  },
+  {
+    "id": "ifop-2026-12-16-10434-p4-h2",
+    "institute": "Ifop",
+    "commissioner": "LCI, le Figaro et Sud Radio",
+    "published": "2026-12-16",
+    "fieldworkStart": "2026-12-14",
+    "fieldworkEnd": "2026-12-16",
+    "sampleSize": 1703,
+    "usefulSample": null,
+    "registeredSample": 1605,
+    "round": "second",
+    "questionKey": "intention-vote-presidentielle-2027",
+    "question": {
+      "status": "a-relire"
+    },
+    "population": "France, 18 ans et plus ; inscrits ayant exprimé une intention de vote.",
+    "method": "Internet, méthode des quotas : sexe, âge, profession, région et taille d’agglomération.",
+    "noticePage": 4,
+    "noIntention": null,
+    "margin": {
+      "min": 3.2,
+      "max": 3.2,
+      "confidence": null
+    },
+    "scenario": "Second tour · Hypothèse J.L. Mélenchon vs. M. Le Pen",
+    "noticeSource": "notice-commission-10434",
+    "results": [
+      {
+        "id": "melenchon",
+        "name": "Jean-Luc Mélenchon",
+        "percentage": 34
+      },
+      {
+        "id": "lepen",
+        "name": "Marine Le Pen",
+        "percentage": 66
+      }
+    ],
+    "uncertainty": "La notice indique 1022 intentions exprimées, dont 821 personnes certaines d’aller voter. Les bornes reprennent les marges par candidat indiquées dans le tableau. La notice distingue Ne sait pas 9,2 %, Abstention 6,4 %, Blanc ou nul 20,8 %."
+  },
+  {
+    "id": "ifop-2026-12-16-10434-p4-h3",
+    "institute": "Ifop",
+    "commissioner": "LCI, le Figaro et Sud Radio",
+    "published": "2026-12-16",
+    "fieldworkStart": "2026-12-14",
+    "fieldworkEnd": "2026-12-16",
+    "sampleSize": 1703,
+    "usefulSample": null,
+    "registeredSample": 1605,
+    "round": "second",
+    "questionKey": "intention-vote-presidentielle-2027",
+    "question": {
+      "status": "a-relire"
+    },
+    "population": "France, 18 ans et plus ; inscrits ayant exprimé une intention de vote.",
+    "method": "Internet, méthode des quotas : sexe, âge, profession, région et taille d’agglomération.",
+    "noticePage": 4,
+    "noIntention": null,
+    "margin": {
+      "min": 3.2,
+      "max": 3.2,
+      "confidence": null
+    },
+    "scenario": "Second tour · Hypothèse R. Glucksmann vs. M. Le Pen",
+    "noticeSource": "notice-commission-10434",
+    "results": [
+      {
+        "id": "glucksmann",
+        "name": "Raphaël Glucksmann",
+        "percentage": 45
+      },
+      {
+        "id": "lepen",
+        "name": "Marine Le Pen",
+        "percentage": 55
+      }
+    ],
+    "uncertainty": "La notice indique 1149 intentions exprimées, dont 922 personnes certaines d’aller voter. Les bornes reprennent les marges par candidat indiquées dans le tableau. La notice distingue Ne sait pas 9,2 %, Abstention 5,0 %, Blanc ou nul 14,2 %."
+  },
+  {
+    "id": "ifop-2026-12-16-10434-p5-h1",
+    "institute": "Ifop",
+    "commissioner": "LCI, le Figaro et Sud Radio",
+    "published": "2026-12-16",
+    "fieldworkStart": "2026-12-14",
+    "fieldworkEnd": "2026-12-16",
+    "sampleSize": 1703,
+    "usefulSample": null,
+    "registeredSample": 1605,
+    "round": "second",
+    "questionKey": "intention-vote-presidentielle-2027",
+    "question": {
+      "status": "a-relire"
+    },
+    "population": "France, 18 ans et plus ; inscrits ayant exprimé une intention de vote.",
+    "method": "Internet, méthode des quotas : sexe, âge, profession, région et taille d’agglomération.",
+    "noticePage": 5,
+    "noIntention": null,
+    "margin": {
+      "min": 3.3,
+      "max": 3.3,
+      "confidence": null
+    },
+    "scenario": "Second tour · Hypothèse E. Philippe vs. M. Le Pen",
+    "noticeSource": "notice-commission-10434",
+    "results": [
+      {
+        "id": "philippe",
+        "name": "Édouard Philippe",
+        "percentage": 43
+      },
+      {
+        "id": "lepen",
+        "name": "Marine Le Pen",
+        "percentage": 57
+      }
+    ],
+    "uncertainty": "La notice indique 1105 intentions exprimées, dont 886 personnes certaines d’aller voter. Les bornes reprennent les marges par candidat indiquées dans le tableau. La notice distingue Ne sait pas 8,5 %, Abstention 6,4 %, Blanc ou nul 16,2 %."
+  },
+  {
+    "id": "ifop-2026-12-16-10434-p5-h2",
+    "institute": "Ifop",
+    "commissioner": "LCI, le Figaro et Sud Radio",
+    "published": "2026-12-16",
+    "fieldworkStart": "2026-12-14",
+    "fieldworkEnd": "2026-12-16",
+    "sampleSize": 1703,
+    "usefulSample": null,
+    "registeredSample": 1605,
+    "round": "second",
+    "questionKey": "intention-vote-presidentielle-2027",
+    "question": {
+      "status": "a-relire"
+    },
+    "population": "France, 18 ans et plus ; inscrits ayant exprimé une intention de vote.",
+    "method": "Internet, méthode des quotas : sexe, âge, profession, région et taille d’agglomération.",
+    "noticePage": 5,
+    "noIntention": null,
+    "margin": {
+      "min": 3.4,
+      "max": 3.4,
+      "confidence": null
+    },
+    "scenario": "Second tour · Hypothèse D. Lisnard vs. M. Le Pen",
+    "noticeSource": "notice-commission-10434",
+    "results": [
+      {
+        "id": "lisnard",
+        "name": "David Lisnard",
+        "percentage": 49
+      },
+      {
+        "id": "lepen",
+        "name": "Marine Le Pen",
+        "percentage": 51
+      }
+    ],
+    "uncertainty": "La notice indique 1026 intentions exprimées, dont 821 personnes certaines d’aller voter. Les bornes reprennent les marges par candidat indiquées dans le tableau. La notice distingue Ne sait pas 11,0 %, Abstention 6,0 %, Blanc ou nul 19,1 %."
   }
 ]
