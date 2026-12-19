@@ -1,10 +1,12 @@
 ---
-from: 8f95e95e0502df0776f8322019d55aa3b87656b5f325f9a668cb088971a4003e
+from: fbd2e9bec2803fab3bece5ba05c548ab30c600a74cf896367bd649197f0ee712
 title: 'France’s 2027 state and social security budgets in Parliament'
-description: 'French MPs debated four no-confidence motions on the 2027 budgets on 18 December. The High Council of Public Finances assessed the deficit target of 5% of GDP.'
+description: 'On 18 December, the National Assembly rejected all four no-confidence motions. The state and social security budgets for 2027 were deemed adopted at final reading.'
 ---
 
-On **18 December**, the National Assembly debated four no-confidence motions, two over the social security budget and two over the state budget. Sébastien Lecornu had invoked Article 49.3 on both bills at their final reading after the Senate rejected them. [18 December sitting, National Assembly](https://videos.assemblee-nationale.fr/video.19890317_6b2547172cabb.1ere-seance--motions-de-censure-sur-le-plfss--2027-et-sur-le-plf-2027-18-decembre-2026) · [LCP broadcast](https://www.youtube.com/watch?v=EE9Hpirpveo).
+On **18 December**, the National Assembly rejected all four no-confidence motions filed after the government invoked Article 49.3. Each motion needed **288 votes**. Both bills were therefore deemed adopted at final reading in the National Assembly. [Official record of the sitting](https://www.assemblee-nationale.fr/dyn/17/comptes-rendus/seance/session-ordinaire-de-2026-2027/seance-du-vendredi-18-decembre-2026).
+
+On **social security**, the motion filed by Mathilde Panot, Cyrielle Chatelain and Stéphane Peu received **[119 votes](/en/votes/#an17-10503)**. Boris Vallaud’s received **[149](/en/votes/#an17-10504)**. On the **state budget**, their motions received **[120 votes](/en/votes/#an17-10505)** and **[142](/en/votes/#an17-10506)**, respectively. MPs voted on confidence in the government. [18 December sitting, National Assembly](https://videos.assemblee-nationale.fr/video.19890317_6b2547172cabb.1ere-seance--motions-de-censure-sur-le-plfss--2027-et-sur-le-plf-2027-18-decembre-2026) · [LCP broadcast](https://www.youtube.com/watch?v=EE9Hpirpveo).
 
 On **16 December**, MPs rejected four no-confidence motions. The [social security budget](https://www.assemblee-nationale.fr/dyn/actualites-accueil-hub/adoption-en-nouvelle-lecture-du-projet-de-loi-de-financement-de-la-securite-sociale-pour-2027-apres-engagements-de-la-responsabilite-du-gouverneme) and [state budget](https://www.assemblee-nationale.fr/dyn/actualites-accueil-hub/adoption-en-nouvelle-lecture-du-projet-de-loi-de-finances-pour-2027-apres-engagements-de-la-responsabilite-du-gouvernement-et-rejets-des-motions-d) for 2027 were therefore deemed adopted at a further reading in the National Assembly. MPs voted on whether to bring down the government, without voting directly on the bills.
 

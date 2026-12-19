@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "checked": "2026-12-16",
+  "checked": "2026-12-19",
   "readingSources": [
     {
       "ballotId": "pe8-20170215-ceta",
@@ -3257,6 +3257,158 @@
           "groupAtTime": "Écologiste et Social"
         }
       ],
+      "rectification": null
+    },
+    {
+      "id": "an17-10503",
+      "chamber": "assemblee",
+      "term": "17e législature",
+      "number": 10503,
+      "contextOnly": true,
+      "date": "2026-12-18",
+      "dateKind": "seance",
+      "title": "Motion de censure de Mathilde Panot, Cyrielle Chatelain et Stéphane Peu et 114 autres députés après le 49.3 sur le projet de loi de financement de la Sécurité sociale pour 2027 en lecture définitive",
+      "shortTitle": "Motion de censure Panot, Chatelain et Peu sur le budget de la Sécurité sociale pour 2027 en lecture définitive",
+      "kind": "motion-censure",
+      "decision": "rejete",
+      "context": "Motion déposée par Mathilde Panot, Cyrielle Chatelain et Stéphane Peu et 114 autres députés après l’engagement de responsabilité sur le budget de la Sécurité sociale pour 2027 en lecture définitive. Les 119 voix recensées soutiennent la censure. Il en fallait 288. Le rejet de la motion ne vaut pas vote pour le budget.",
+      "tally": {
+        "voters": 119,
+        "expressed": 119,
+        "for": 119,
+        "against": null,
+        "abstained": null,
+        "majority": 288,
+        "nonVoters": null
+      },
+      "source": {
+        "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10503",
+        "title": "Assemblée nationale · Scrutin n° 10503, motion Panot, Chatelain et Peu sur le budget de la Sécurité sociale 2027 en lecture définitive",
+        "sha256": "baf9b2ba9661cec6d4f5fe5e1a38e20504cc571cd2fc378d69757e66c9b496ed",
+        "checkedAt": "2026-12-19T20:20:19+01:00",
+        "locator": "Synthèse du vote et compte rendu de la séance du 18 décembre."
+      },
+      "documents": [
+        {
+          "title": "Assemblée nationale · Texte de la motion de censure Panot, Chatelain et Peu",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/textes/l17b3662-n35_motion-censure"
+        }
+      ],
+      "positions": [],
+      "rectification": null
+    },
+    {
+      "id": "an17-10504",
+      "chamber": "assemblee",
+      "term": "17e législature",
+      "number": 10504,
+      "contextOnly": true,
+      "date": "2026-12-18",
+      "dateKind": "seance",
+      "title": "Motion de censure de Boris Vallaud et 60 autres députés après le 49.3 sur le projet de loi de financement de la Sécurité sociale pour 2027 en lecture définitive",
+      "shortTitle": "Motion de censure Vallaud sur le budget de la Sécurité sociale pour 2027 en lecture définitive",
+      "kind": "motion-censure",
+      "decision": "rejete",
+      "context": "Motion déposée par Boris Vallaud et 60 autres députés après l’engagement de responsabilité sur le budget de la Sécurité sociale pour 2027 en lecture définitive. Les 149 voix recensées soutiennent la censure. Il en fallait 288. Le rejet de la motion ne vaut pas vote pour le budget.",
+      "tally": {
+        "voters": 149,
+        "expressed": 149,
+        "for": 149,
+        "against": null,
+        "abstained": null,
+        "majority": 288,
+        "nonVoters": null
+      },
+      "source": {
+        "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10504",
+        "title": "Assemblée nationale · Scrutin n° 10504, motion Vallaud sur le budget de la Sécurité sociale 2027 en lecture définitive",
+        "sha256": "a8d04e00befc8c243951641c6418578d3f3438b395b98ad23ffc048d23827d10",
+        "checkedAt": "2026-12-19T20:20:19+01:00",
+        "locator": "Synthèse du vote et compte rendu de la séance du 18 décembre."
+      },
+      "documents": [
+        {
+          "title": "Assemblée nationale · Texte de la motion de censure Vallaud",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/textes/l17b3662-n37_motion-censure"
+        }
+      ],
+      "positions": [],
+      "rectification": null
+    },
+    {
+      "id": "an17-10505",
+      "chamber": "assemblee",
+      "term": "17e législature",
+      "number": 10505,
+      "contextOnly": true,
+      "date": "2026-12-18",
+      "dateKind": "seance",
+      "title": "Motion de censure de Mathilde Panot, Cyrielle Chatelain et Stéphane Peu et 113 autres députés après le 49.3 sur le projet de loi de finances pour 2027 en lecture définitive",
+      "shortTitle": "Motion de censure Panot, Chatelain et Peu sur le budget de l’État pour 2027 en lecture définitive",
+      "kind": "motion-censure",
+      "decision": "rejete",
+      "context": "Motion déposée par Mathilde Panot, Cyrielle Chatelain et Stéphane Peu et 113 autres députés après l’engagement de responsabilité sur le budget de l’État pour 2027 en lecture définitive. Les 120 voix recensées soutiennent la censure. Il en fallait 288. Le rejet de la motion ne vaut pas vote pour le budget.",
+      "tally": {
+        "voters": 120,
+        "expressed": 120,
+        "for": 120,
+        "against": null,
+        "abstained": null,
+        "majority": 288,
+        "nonVoters": null
+      },
+      "source": {
+        "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10505",
+        "title": "Assemblée nationale · Scrutin n° 10505, motion Panot, Chatelain et Peu sur le budget de l’État 2027 en lecture définitive",
+        "sha256": "047ffbb0cae8a93462109c96bcef78358a1afb50279190fd794743e873edfb4e",
+        "checkedAt": "2026-12-19T20:20:19+01:00",
+        "locator": "Synthèse du vote et compte rendu de la séance du 18 décembre."
+      },
+      "documents": [
+        {
+          "title": "Assemblée nationale · Dossier législatif du 49.3 sur le budget de l’État en lecture définitive",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/dossiers/engagement_responsabilite_Gouvernement_vote_lecture_definitive_plf_2027"
+        }
+      ],
+      "positions": [],
+      "rectification": null
+    },
+    {
+      "id": "an17-10506",
+      "chamber": "assemblee",
+      "term": "17e législature",
+      "number": 10506,
+      "contextOnly": true,
+      "date": "2026-12-18",
+      "dateKind": "seance",
+      "title": "Motion de censure de Boris Vallaud et 60 autres députés après le 49.3 sur le projet de loi de finances pour 2027 en lecture définitive",
+      "shortTitle": "Motion de censure Vallaud sur le budget de l’État pour 2027 en lecture définitive",
+      "kind": "motion-censure",
+      "decision": "rejete",
+      "context": "Motion déposée par Boris Vallaud et 60 autres députés après l’engagement de responsabilité sur le budget de l’État pour 2027 en lecture définitive. Les 142 voix recensées soutiennent la censure. Il en fallait 288. Le rejet de la motion ne vaut pas vote pour le budget.",
+      "tally": {
+        "voters": 142,
+        "expressed": 142,
+        "for": 142,
+        "against": null,
+        "abstained": null,
+        "majority": 288,
+        "nonVoters": null
+      },
+      "source": {
+        "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10506",
+        "title": "Assemblée nationale · Scrutin n° 10506, motion Vallaud sur le budget de l’État 2027 en lecture définitive",
+        "sha256": "83b487c9fa9a42e8426677f24da15c516ee5e48d0ad5b1b87e03c732a68e28c4",
+        "checkedAt": "2026-12-19T20:20:19+01:00",
+        "locator": "Synthèse du vote et compte rendu de la séance du 18 décembre."
+      },
+      "documents": [
+        {
+          "title": "Assemblée nationale · Dossier législatif du 49.3 sur le budget de l’État en lecture définitive",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/dossiers/engagement_responsabilite_Gouvernement_vote_lecture_definitive_plf_2027"
+        }
+      ],
+      "positions": [],
       "rectification": null
     }
   ],

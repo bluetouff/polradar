@@ -3179,7 +3179,12 @@
       "assemblee-censure-plf-lecture-definitive-20261216",
       "legifrance-article-49-constitution",
       "assemblee-replay-budgets-2027-1812",
-      "lcp-budgets-censure-video-1812"
+      "lcp-budgets-censure-video-1812",
+      "assemblee-compte-rendu-budgets-2027-1812",
+      "assemblee-scrutin-10503-censure-budget-2027",
+      "assemblee-scrutin-10504-censure-budget-2027",
+      "assemblee-scrutin-10505-censure-budget-2027",
+      "assemblee-scrutin-10506-censure-budget-2027"
     ]
   },
   {
@@ -3208,7 +3213,11 @@
     "category": "meeting",
     "dateKind": "evenement",
     "candidates": ["attal"],
-    "sources": ["ed-src-19e1b335a9fd0c0cf09d", "ed-src-875f0342f7c5b31683eb"]
+    "sources": [
+      "ed-src-19e1b335a9fd0c0cf09d",
+      "ed-src-875f0342f7c5b31683eb",
+      "bfmtv-attal-kyiv-adhesion-agriculture-20261218"
+    ]
   },
   {
     "id": "cazeneuve-soutien-glucksmann-18-decembre",
@@ -3320,5 +3329,36 @@
       "hatvp-macron-avis-patrimoine-2027"
     ],
     "publicationBrief": "2026-12-19"
+  },
+  {
+    "id": "budgets-2027-resultats-lecture-definitive-18-decembre",
+    "date": "2026-12-18",
+    "title": "Les motions de censure échouent et les deux budgets 2027 sont considérés comme adoptés",
+    "description": "Le 18 décembre, les motions sur la Sécurité sociale recueillent 119 et 149 voix, celles sur le budget de l’État 120 et 142. Chaque motion devait réunir 288 voix. Les deux projets sont considérés comme adoptés en lecture définitive à l’Assemblée.",
+    "kind": "past",
+    "category": "calendrier",
+    "dateKind": "evenement",
+    "candidates": [],
+    "sources": [
+      "assemblee-compte-rendu-budgets-2027-1812",
+      "assemblee-scrutin-10503-censure-budget-2027",
+      "assemblee-scrutin-10504-censure-budget-2027",
+      "assemblee-scrutin-10505-censure-budget-2027",
+      "assemblee-scrutin-10506-censure-budget-2027"
+    ]
+  },
+  {
+    "id": "cnosf-debat-presidentiel-sport-20261219",
+    "date": "2026-12-19",
+    "title": "Le CNOSF prépare un débat présidentiel sur le sport pour le 1er février",
+    "description": "Sur Public Sénat, la présidente du CNOSF Amélie Oudéa-Castéra revient sur le débat préparé par le collectif Sport 2027. L’organisateur l’annonce le 1er février 2027 à 20 h, avec BFMTV, RMC et L’Équipe.",
+    "kind": "past",
+    "category": "calendrier",
+    "dateKind": "evenement",
+    "candidates": [],
+    "sources": [
+      "cnosf-debat-sport-2027-20261028",
+      "publicsenat-cnosf-debat-sport-20261219"
+    ]
   }
 ]

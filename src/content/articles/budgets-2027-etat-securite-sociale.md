@@ -1,11 +1,16 @@
 ---
 title: Budgets 2027 de l’État et de la Sécurité sociale au Parlement
-description: 'L’Assemblée a débattu le 18 décembre de quatre motions de censure sur les budgets 2027. Le Haut Conseil des finances publiques a examiné la cible de déficit de 5 % du PIB.'
+description: 'Le 18 décembre, l’Assemblée a rejeté les quatre motions de censure. Les budgets 2027 de l’État et de la Sécurité sociale sont considérés comme adoptés en lecture définitive.'
 category: Économie
 published: '2026-12-09'
-updated: '2026-12-18'
+updated: '2026-12-19'
 sources:
   [
+    assemblee-compte-rendu-budgets-2027-1812,
+    assemblee-scrutin-10503-censure-budget-2027,
+    assemblee-scrutin-10504-censure-budget-2027,
+    assemblee-scrutin-10505-censure-budget-2027,
+    assemblee-scrutin-10506-censure-budget-2027,
     assemblee-replay-budgets-2027-1812,
     lcp-budgets-censure-video-1812,
     hcfp-2026-7-avis-budgets-2027-revises,
@@ -72,7 +77,9 @@ sources:
 themes: [fiscalite, institutions, sante, retraites]
 ---
 
-Le **18 décembre**, l’Assemblée a débattu de quatre motions de censure, deux sur le budget de la Sécurité sociale et deux sur le budget de l’État. Sébastien Lecornu avait engagé la responsabilité du gouvernement sur les deux textes en lecture définitive, après leur rejet au Sénat. [Séance du 18 décembre, Assemblée nationale](https://videos.assemblee-nationale.fr/video.19890317_6b2547172cabb.1ere-seance--motions-de-censure-sur-le-plfss--2027-et-sur-le-plf-2027-18-decembre-2026) · [Retransmission de LCP](https://www.youtube.com/watch?v=EE9Hpirpveo).
+Le **18 décembre**, l’Assemblée nationale a rejeté les quatre motions de censure déposées après le recours au 49.3. Aucune motion n’a atteint les **288 voix requises**. Les deux projets sont donc considérés comme adoptés en lecture définitive à l’Assemblée nationale. [Compte rendu de la séance](https://www.assemblee-nationale.fr/dyn/17/comptes-rendus/seance/session-ordinaire-de-2026-2027/seance-du-vendredi-18-decembre-2026).
+
+Sur le **budget de la Sécurité sociale**, la motion de Mathilde Panot, Cyrielle Chatelain et Stéphane Peu a recueilli **[119 voix](/votes/#scrutin-an17-10503)**, celle de Boris Vallaud **[149](/votes/#scrutin-an17-10504)**. Sur le **budget de l’État**, leurs motions ont recueilli respectivement **[120 voix](/votes/#scrutin-an17-10505)** et **[142](/votes/#scrutin-an17-10506)**. Le scrutin porte sur la censure du gouvernement. [Séance du 18 décembre, Assemblée nationale](https://videos.assemblee-nationale.fr/video.19890317_6b2547172cabb.1ere-seance--motions-de-censure-sur-le-plfss--2027-et-sur-le-plf-2027-18-decembre-2026) · [Retransmission de LCP](https://www.youtube.com/watch?v=EE9Hpirpveo).
 
 Le **16 décembre**, les députés ont rejeté quatre motions de censure. Le [budget de la Sécurité sociale](https://www.assemblee-nationale.fr/dyn/actualites-accueil-hub/adoption-en-nouvelle-lecture-du-projet-de-loi-de-financement-de-la-securite-sociale-pour-2027-apres-engagements-de-la-responsabilite-du-gouverneme) et le [budget de l’État](https://www.assemblee-nationale.fr/dyn/actualites-accueil-hub/adoption-en-nouvelle-lecture-du-projet-de-loi-de-finances-pour-2027-apres-engagements-de-la-responsabilite-du-gouvernement-et-rejets-des-motions-d) pour 2027 sont donc considérés comme adoptés à l’Assemblée en nouvelle lecture. Les députés se sont prononcés sur la censure du gouvernement, sans voter directement sur les budgets.
 

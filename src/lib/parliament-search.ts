@@ -151,6 +151,10 @@ const recordedThresholds = new Set([
   'an17-10461',
   'an17-10462',
   'an17-10463',
+  'an17-10503',
+  'an17-10504',
+  'an17-10505',
+  'an17-10506',
 ]);
 const speakers: Record<string, [string, string]> = {
   'Loïc Prud’homme': ['PA719578', '1184463'],

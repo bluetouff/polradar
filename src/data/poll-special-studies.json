@@ -9765,5 +9765,69 @@
         ]
       }
     ]
+  },
+  {
+    "id": "verian-image-rn-20261218",
+    "sha256": "50cad3a572e7cc6a6e3bb4d294b9a9fb458d93fab34f55e87ec513bf085d6e6d",
+    "category": "opinion",
+    "title": "Image du Rassemblement national en décembre 2026",
+    "institute": "Verian",
+    "commissioner": "Le Monde",
+    "fieldworkStart": "2026-12-11",
+    "fieldworkEnd": "2026-12-14",
+    "population": "1 522 personnes représentatives de la population française âgée de 18 ans et plus.",
+    "method": "Questionnaire auto-administré en ligne. Quotas de sexe, d’âge et de profession de la personne de référence du foyer, après stratification par région et catégorie d’agglomération.",
+    "methodPage": 4,
+    "pdfUrl": "https://www.veriangroup.com/hubfs/C121009405%20-%20Barom%C3%A8tre%20dimage%20du%20RN%202027%20-%20Rapport.pdf",
+    "scope": "Enquête Verian pour Le Monde sur l’image du Rassemblement national. Les résultats décrivent les opinions déclarées sur le parti et ses idées, hors intentions de vote.",
+    "publication": {
+      "label": "Publication du baromètre par Le Monde",
+      "url": "https://www.lemonde.fr/politique/article/2026/12/18/presidentielle-2027-avec-une-credibilite-en-baisse-l-image-du-rn-marque-le-pas-dans-l-opinion-a-l-approche-des-scrutins-electoraux_6822774_823448.html",
+      "date": "2026-12-18"
+    },
+    "tables": [
+      {
+        "title": "Accord avec les idées du Rassemblement national",
+        "page": 7,
+        "question": "Êtes-vous d’accord ou pas d’accord avec les idées défendues par le Rassemblement national ?",
+        "base": "Ensemble des 1 522 personnes interrogées.",
+        "results": [
+          {
+            "label": "D’accord",
+            "percentage": 39
+          },
+          {
+            "label": "Pas d’accord",
+            "percentage": 49
+          },
+          {
+            "label": "Sans opinion",
+            "percentage": 12
+          }
+        ],
+        "note": "Par rapport à janvier 2026, l’accord recule de 3 points et le désaccord augmente de 5 points."
+      },
+      {
+        "title": "Rassemblement national et démocratie",
+        "page": 8,
+        "question": "Le Rassemblement national représente-t-il un danger pour la démocratie en France ?",
+        "base": "Ensemble des 1 522 personnes interrogées.",
+        "results": [
+          {
+            "label": "Oui",
+            "percentage": 48
+          },
+          {
+            "label": "Non",
+            "percentage": 39
+          },
+          {
+            "label": "Sans opinion",
+            "percentage": 13
+          }
+        ],
+        "note": "Par rapport à janvier 2026, la réponse oui augmente de 7 points et la réponse non diminue de 5 points."
+      }
+    ]
   }
 ]

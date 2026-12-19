@@ -1479,7 +1479,10 @@ const additions: Definition[] = [
     title: 'Quelle place pour la chaleur renouvelable et la géothermie ?',
     terms:
       'géothermie chaleur renouvelable réseau de chaleur production de chaleur',
-    versions: ['retailleau-2026-developper-geothermie-adaptation-v1'],
+    versions: [
+      'retailleau-2026-developper-geothermie-adaptation-v1',
+      'lepen-geothermie-surveillance-indemnisation-20261218-v1',
+    ],
   },
   {
     id: 'securite-incendies-secours',
@@ -12385,7 +12388,7 @@ const scopedComplements: Record<string, Record<string, string>> = {
   'europe-participation-union': {
     'riner-reduire-normes-europeennes-competitivite-v1':
       'Le passage porte sur le rôle de la France dans les institutions et la simplification des normes. Aucun texte n’est cité.',
-    'attal-verdun-adhesion-ukraine-ue-programmes-par-etapes-v1':
+    'attal-verdun-adhesion-ukraine-ue-programmes-par-etapes-v2':
       'La proposition concerne l’adhésion de l’Ukraine et les conditions d’accès aux dispositifs de l’Union.',
     'melenchon-reexaminer-relation-franco-allemande-v1':
       'La déclaration porte sur la relation avec l’Allemagne au sein de l’Union européenne.',

@@ -10,4 +10,6 @@ Gabriel Attal est arrivé à **Kyiv le 18 décembre** pour une visite de trois j
 
 Sa campagne rappelle à cette occasion l’engagement inscrit dans son programme de poursuivre le soutien à l’Ukraine, notamment en mobilisant les avoirs russes gelés en Europe. [Déclaration de campagne](https://attalpresident.fr/actualites/gabriel-attal-arrive-a-kyiv).
 
+Dans un entretien à BFMTV le 18 décembre, Gabriel Attal défend une adhésion de l’Ukraine à l’Union européenne par étapes. Il cite la possibilité de différer de plusieurs années l’accès des produits agricoles ukrainiens au marché commun, le temps de rapprocher les exigences de production. [Entretien à Kyiv, 14 min 12 s](https://www.youtube.com/watch?v=Cx63fVke7Gk&t=852s) · [Fiche et historique](/mesures/attal-verdun-adhesion-ukraine-ue-programmes-par-etapes/).
+
 [Le programme de Gabriel Attal](/candidats/attal/).
