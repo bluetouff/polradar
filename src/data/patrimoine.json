@@ -694,6 +694,54 @@
       "published": "2022-03-08"
     },
     {
+      "id": "macron-fin-mandat-2026",
+      "person": "macron",
+      "label": "Fin du second mandat présidentiel",
+      "referenceDate": "2026-11-30",
+      "published": "2026-12-19",
+      "source": {
+        "url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055295764",
+        "label": "Déclaration publiée au Journal officiel",
+        "kind": "officielle"
+      },
+      "amounts": {
+        "debts": {
+          "cents": 0,
+          "passage": "La rubrique XII indique « Néant ». La rubrique XIV signale un remboursement de 32 877 € le 5 mai 2025 à la suite d’une vente immobilière. Le passif de la SCI figure en rubrique II-1."
+        },
+        "property": {
+          "cents": 0,
+          "passage": "La rubrique I indique « Néant » pour l’immobilier détenu directement. La maison figure dans la rubrique des biens détenus par la SCI."
+        },
+        "sci": {
+          "cents": 3000,
+          "passage": "Rubriques II-1 et II-2. Les parts déclarées représentent 3 % du capital. La SCI détient la maison de 420 m², acquise pour 2 300 000 € hors frais. Le formulaire indique 1 099 248 € de travaux au 30 novembre 2026."
+        },
+        "bank": {
+          "cents": 4826563,
+          "passage": "Rubrique VI. Somme des dix soldes au 30 novembre 2026, y compris le compte joint et les lignes dont le titulaire est masqué dans la publication."
+        },
+        "lifeInsurance": {
+          "cents": 47237800,
+          "passage": "Rubrique V. Somme des deux valeurs de rachat, 153 119 € et 319 259 €. Le nom du second souscripteur est masqué dans la publication."
+        },
+        "financialInstruments": {
+          "cents": 8115101,
+          "passage": "Rubrique IV. Somme des deux PEA et des deux comptes-titres du formulaire, dont un compte-titres joint."
+        },
+        "unlistedHoldings": {
+          "cents": 138464,
+          "passage": "Rubrique III. Somme de deux lignes à des dates distinctes. Pour le fonds de placement, le tableau indique le 30 septembre 2026 et la note 15 mentionne le 30 juin 2026."
+        },
+        "mandateIncome": {
+          "cents": 97423400,
+          "passage": "Rubrique XIII. Somme des montants de la colonne Président de la République de mai 2022 au 30 novembre 2026, dont 954 875 € d’indemnités d’élu."
+        }
+      },
+      "comparable": [],
+      "note": "La déclaration est signée le 10 décembre 2026. La HATVP annonce pour janvier 2027 son avis sur la variation du patrimoine pendant le second mandat."
+    },
+    {
       "id": "macron-fin-mandat-2021",
       "person": "macron",
       "label": "Fin du premier mandat présidentiel",

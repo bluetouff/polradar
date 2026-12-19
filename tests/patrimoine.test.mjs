@@ -104,3 +104,25 @@ test('les soldes datés et les prêts de campagne ont leurs propres séries', ()
     ['2022-01-01', 1069177500],
   ]);
 });
+
+test('la déclaration de Macron distingue les parts de SCI, les dettes et les revenus', () => {
+  const { declarations } = patrimoineProfiles.find(({ id }) => id === 'macron');
+  const [declaration] = declarations;
+  assert.equal(declaration.id, 'macron-fin-mandat-2026');
+  assert.equal(declaration.election, undefined);
+  assert.equal(declaration.referenceDate, '2026-11-30');
+  assert.equal(declaration.published, '2026-12-19');
+  assert.equal(declaration.amounts.sci.cents, 3_000);
+  assert.match(
+    declaration.amounts.sci.passage,
+    /3 % du capital.*2\s300\s000 €/,
+  );
+  assert.equal(declaration.amounts.debts.cents, 0);
+  assert.match(declaration.amounts.debts.passage, /32\s877 € le 5 mai 2025/);
+  assert.equal(declaration.amounts.mandateIncome.cents, 97_423_400);
+  assert.equal(
+    patrimoineNet(declaration.amounts, declaration.referenceDate),
+    null,
+  );
+  assert.deepEqual(declaration.comparable, []);
+});

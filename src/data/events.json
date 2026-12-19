@@ -3305,5 +3305,20 @@
     "dateKind": "evenement",
     "candidates": ["attal"],
     "sources": ["ed-src-c618ade2575bf6d44045", "ed-src-e84670458ffb3867c42e"]
+  },
+  {
+    "id": "macron-patrimoine-second-mandat",
+    "date": "2026-12-19",
+    "title": "La déclaration de patrimoine d’Emmanuel Macron publiée au Journal officiel",
+    "description": "Le document détaille les revenus du second mandat et distingue le prix de la maison détenue par une SCI de la valeur des parts déclarées.",
+    "kind": "past",
+    "category": "calendrier",
+    "dateKind": "publication",
+    "candidates": [],
+    "sources": [
+      "jorf-macron-patrimoine-fin-mandat-2026",
+      "hatvp-macron-avis-patrimoine-2027"
+    ],
+    "publicationBrief": "2026-12-19"
   }
 ]

@@ -166,6 +166,21 @@ const metric = assetMetrics[language];
               row.amounts.lifeInsurance?.cents,
               row.amounts.lifeInsurance,
             ],
+            [
+              'financialInstruments',
+              row.amounts.financialInstruments?.cents,
+              row.amounts.financialInstruments,
+            ],
+            [
+              'unlistedHoldings',
+              row.amounts.unlistedHoldings?.cents,
+              row.amounts.unlistedHoldings,
+            ],
+            [
+              'mandateIncome',
+              row.amounts.mandateIncome?.cents,
+              row.amounts.mandateIncome,
+            ],
           ] as const;
           return (
             <li id={row.id} class="patrimoine-record">

@@ -33,6 +33,10 @@ export const assetMetrics = {
     bank: 'Declared bank balances and cash',
     currentAccount: 'Declared current account balance',
     lifeInsurance: 'Declared life insurance',
+    financialInstruments:
+      'Declared equity savings plans and securities accounts',
+    unlistedHoldings: 'Other declared unlisted holdings',
+    mandateIncome: 'Declared income during the period in office',
     property: 'Directly owned property',
     communityProperty: 'Declared marital community property',
     sci: 'Declared shares in property holding companies (SCI)',
