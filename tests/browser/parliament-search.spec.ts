@@ -1,6 +1,107 @@
 import { expect, test } from '@playwright/test';
 import type { ActIndex } from '../../src/lib/parliament-search-types';
 
+test('French and English parliamentary search share filters and result layout', async ({
+  page: french,
+  context,
+}) => {
+  const english = await context.newPage();
+  const filters = {
+    query: 'CETA',
+    candidat: 'melenchon',
+    institution: 'parlement-europeen',
+    nature: 'vote',
+    position: 'contre',
+    theme: 'europe',
+    debut: '2017-02-15',
+    fin: '2017-02-15',
+  };
+  const query = '?' + new URLSearchParams(filters);
+  const compareControls = (page: typeof french) =>
+    page.locator('[data-act-form] :is(input, select)').evaluateAll((fields) =>
+      fields.map((field) => {
+        const control = field as HTMLInputElement | HTMLSelectElement;
+        const options =
+          control instanceof HTMLSelectElement
+            ? Array.from(control.options, (option) => option.value)
+            : [];
+        return {
+          name: control.name,
+          type: control.type,
+          options,
+          value: control.value,
+        };
+      }),
+    );
+  await Promise.all([
+    french.setViewportSize({ width: 320, height: 640 }),
+    english.setViewportSize({ width: 320, height: 640 }),
+  ]);
+  await Promise.all([
+    french.goto('/votes/recherche/' + query),
+    english.goto('/en/votes/search/' + query),
+  ]);
+  const fr = french.locator('[data-act-list] article');
+  const en = english.locator('[data-act-list] article');
+  await expect(fr).toHaveCount(1);
+  await expect(en).toHaveCount(1);
+  await expect(en).toHaveAttribute('data-act-id', 'pe8-20170215-ceta');
+  expect(await compareControls(english)).toEqual(await compareControls(french));
+  const layout = (card: typeof fr) =>
+    card.evaluate((node) =>
+      Array.from(
+        node.children,
+        (child) => child.tagName + '.' + child.className,
+      ),
+    );
+  expect(await layout(en)).toEqual(await layout(fr));
+  await expect(
+    en.getByRole('link', { name: 'Official record' }),
+  ).toHaveAttribute(
+    'href',
+    (await fr
+      .getByRole('link', { name: 'Document officiel' })
+      .getAttribute('href'))!,
+  );
+  await expect(en.locator('li')).toContainText(['Marine Le Pen · Against']);
+  await en.locator('.parl-original summary').press('Enter');
+  await expect(en.locator('.parl-original[open] [lang="fr"]')).toContainText(
+    'accord économique et commercial global',
+  );
+  expect(
+    await english.locator('html').evaluate((node) => node.scrollWidth),
+  ).toBe(320);
+  await english.reload();
+  await expect(en).toHaveAttribute('data-act-id', 'pe8-20170215-ceta');
+  await expect(
+    english.getByRole('combobox', { name: 'Policy area', exact: true }),
+  ).toHaveValue('europe');
+});
+
+test('English results retain the full motion wording and translate the supporting record', async ({
+  page,
+}) => {
+  await page.goto('/en/votes/search/?query=an17-10505');
+  const cards = page.locator('[data-act-list] article');
+  await expect(cards).toHaveCount(1);
+  await expect(cards).toContainText(
+    '113 other MPs after Article 49.3 was invoked',
+  );
+  await cards.locator('.parl-documents summary').press('Enter');
+  await expect(
+    cards.getByRole('link', {
+      name: /VTANR5L17V10505 · Votes required for a majority/,
+    }),
+  ).toHaveAttribute(
+    'href',
+    'https://data.assemblee-nationale.fr/travaux-parlementaires/votes',
+  );
+  await page.getByLabel('Topic or record ID').fill('VTANR5L17V5313 tax');
+  await page.getByRole('button', { name: 'Search', exact: true }).click();
+  await expect(page.getByRole('status')).toContainText('No results.');
+  await expect(cards).toHaveCount(0);
+});
+
 test('un scrutin européen ouvre le texte soumis et le point exact du procès-verbal', async ({
   page,
 }) => {

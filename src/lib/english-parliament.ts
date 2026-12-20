@@ -6,7 +6,7 @@ export const englishParliamentChambers: Record<string, string> = {
   'parlement-europeen': 'European Parliament',
 };
 export const englishActKinds: Record<string, string> = {
-  vote: 'Vote',
+  vote: 'Roll-call vote',
   depot: 'Tabled text',
   rapport: 'Report or opinion',
   intervention: 'Speech',
@@ -91,10 +91,20 @@ export function archiveSearchTerms(query: string, english: boolean) {
 const documents: Record<string, string> = {
   'Texte soumis au vote': 'Text put to the vote',
   'Point du procès-verbal': 'Item in the minutes',
+  'Compte rendu de séance · majorité requise pour la censure':
+    'Sitting record · majority required for the motion of no confidence',
 };
 
 export function englishParliamentDocument(title: string) {
-  return Object.hasOwn(documents, title) ? documents[title] : undefined;
+  if (Object.hasOwn(documents, title)) return documents[title];
+  const threshold =
+    /^Assemblée nationale · (VTANR5L17V\d+) · syntheseVote\.nbrSuffragesRequis$/u.exec(
+      title,
+    );
+  if (threshold)
+    return (
+      'National Assembly · ' + threshold[1] + ' · Votes required for a majority'
+    );
 }
 
 const individualActs = new Map([

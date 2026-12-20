@@ -82,6 +82,7 @@ export interface ParliamentaryAct {
   mentions: Mention[];
   themes?: string[];
   intitule?: string;
+  intituleEn?: string;
   scrutinEditorial?: string;
   sujetsReponse?: string[][];
   intervenant?: string;
@@ -93,6 +94,7 @@ export interface ActIndex {
   empreinte: string;
   candidats: Record<string, string>;
   themes: Record<string, string>;
+  titresDocumentsEn?: Record<string, string>;
   assembleeXVII: {
     scrutinsExamines: number;
     scrutinsAvecMention: number;

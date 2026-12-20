@@ -156,11 +156,12 @@ test('English archives translate the cited edition of a policy and a parliamenta
     .getByRole('button', { name: 'Search', exact: true })
     .press('Enter');
   await expect(page.locator('[data-act-status]')).toContainText(/\d+ results?/);
-  const heading = page.getByRole('heading', {
-    name: 'Draft resolution to guarantee continuous access to drinking water in France’s overseas territories',
-  });
-  await expect(heading).toBeVisible();
-  const vote = page.locator('.parl-card').filter({ has: heading });
+  const title = page.getByText(
+    'Draft resolution to guarantee continuous access to drinking water in France’s overseas territories',
+    { exact: true },
+  );
+  await expect(title).toBeVisible();
+  const vote = page.locator('.parl-card').filter({ has: title });
   await vote.getByText('Original French title', { exact: true }).press('Enter');
   await expect(vote.locator('details[open] [lang="fr"]')).toContainText(
     'accès continu à l’eau potable',
@@ -467,9 +468,10 @@ test('English parliamentary search indexes a reviewed Senate title', async ({
   await page.getByLabel('Topic or record ID').fill('all forms of antisemitism');
   await page.getByRole('button', { name: 'Search', exact: true }).click();
   await expect(
-    page.getByRole('heading', {
-      name: 'Resolution under Article 34-1 on combating all forms of antisemitism',
-    }),
+    page.getByText(
+      'Resolution under Article 34-1 on combating all forms of antisemitism',
+      { exact: true },
+    ),
   ).toBeVisible();
 });
 

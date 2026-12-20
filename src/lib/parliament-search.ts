@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto';
 import { z } from 'astro/zod';
 import rollCallSubjects from '../data/legislative-vote-subjects.json';
+import searchTitles from '../data/english-parliamentary-search-titles.json';
 import { candidates, themes } from './data';
 import { archiveBallots, archiveMetadata } from './parliamentary-archives';
 import { complementXVII, register } from './parliamentary-register';
@@ -12,8 +13,16 @@ import {
   voteCases,
 } from './votes-data';
 import { englishBallot } from './english-votes';
-import { senateDocumentTitle } from './senate-document-titles';
-import { englishIndividualAct } from './english-parliament';
+import {
+  englishSenateDocumentType,
+  senateDocumentTitle,
+} from './senate-document-titles';
+import {
+  englishIndividualAct,
+  englishParliamentDocument,
+} from './english-parliament';
+import { readingNote } from './english-reference';
+import { sourceTitle } from './english-source-titles';
 import {
   assemblyVoteData,
   foldAct,
@@ -43,11 +52,15 @@ for (const id of Object.keys(answerSubjects)) {
 
 const rows = new Map<string, ParliamentaryAct>();
 const primarySources = new Map<string, string>();
+const translatedSearchTitles: Record<string, string> = searchTitles;
 function add(row: ParliamentaryAct) {
   officialParliamentURL(row.source);
   if (rows.has(row.id)) throw new Error('Acte en double : ' + row.id);
   const translation =
     row.titreEn ??
+    (Object.hasOwn(translatedSearchTitles, row.titre)
+      ? translatedSearchTitles[row.titre]
+      : undefined) ??
     englishIndividualAct(row.titre) ??
     senateDocumentTitle(row.id, row.titre);
   if (translation) row.titreEn = translation;
@@ -119,6 +132,7 @@ for (const b of senateRegister.documents) {
     nature: b.categorie === 'rapport' ? 'rapport' : 'depot',
     titre: b.titre,
     intitule: b.nature,
+    intituleEn: englishSenateDocumentType(b.nature),
     source: b.source,
     mentions: b.signatures.map((p) => [p.candidat, p.role, 'signature']),
   });
@@ -166,7 +180,9 @@ for (const b of legislativeVotes.ballots) {
     'https://www.assemblee-nationale.fr/dyn/',
   );
   const linkedID = attached.get(b.id) ?? primarySources.get(source);
-  const editorial = linkedID ? undefined : englishBallot(b);
+  const editorial = englishBallot(b);
+  const shortTitleEn =
+    editorial.language === 'en' ? editorial.title : undefined;
   const row: ParliamentaryAct = linkedID
     ? rows.get(linkedID)!
     : {
@@ -175,9 +191,6 @@ for (const b of legislativeVotes.ballots) {
         institution: b.chamber,
         nature: 'vote',
         titre: b.title,
-        titreEn:
-          englishIndividualAct(b.title) ??
-          (editorial?.language === 'en' ? editorial.title : undefined),
         source: b.source.url,
         mentions: b.positions.map(
           (p) => [p.candidate, p.choice, 'vote'] as Mention,
@@ -196,6 +209,7 @@ for (const b of legislativeVotes.ballots) {
   )
     throw new Error('Attribution discordante : ' + b.id);
   row.intitule = b.shortTitle;
+  row.intituleEn = shortTitleEn;
   const subjects = answerSubjects[b.id];
   if (!subjects || row.scrutinEditorial)
     throw new Error('Sujet absent ou scrutin déjà associé : ' + b.id);
@@ -241,6 +255,7 @@ for (const b of legislativeVotes.ballots) {
       nature: 'intervention',
       titre: speech.summary,
       intitule: b.shortTitle,
+      intituleEn: shortTitleEn,
       intervenant: speech.speaker,
       source: speech.url + '#' + person[1],
       mentions: [],
@@ -254,9 +269,19 @@ const digitalSubjects = [
   /\b(?:donnees (?:a caractere )?personnelles|rgpd|espace europeen des donnees de sante|gouvernance des donnees|donnees ouvertes|open data)\b/u,
   /\b(?:internet|communications electroniques|telecommunications?|plateformes? en ligne|services? en ligne|reseaux sociaux|fibre optique|cryptoactifs?|blockchain)\b/u,
 ];
+const englishDocuments = new Map<string, string>();
 for (const row of rows.values()) {
-  for (const document of row.documents ?? [])
+  for (const document of row.documents ?? []) {
     officialParliamentURL(document.url);
+    if (englishDocuments.has(document.title)) continue;
+    const catalogue = sourceTitle(document.title, 'en');
+    const reading = readingNote(document.title);
+    const label =
+      englishParliamentDocument(document.title) ??
+      (catalogue.lang === 'en' ? catalogue.text : undefined) ??
+      (reading.lang === 'en' ? reading.text : undefined);
+    if (label) englishDocuments.set(document.title, label);
+  }
   // The common ELAN bill title alone cannot identify the subject of an amendment.
   const subject = foldAct(row.titre + ' ' + (row.intitule ?? '')).replaceAll(
     'evolution du logement de l amenagement et du numerique',
@@ -282,6 +307,7 @@ export const searchIndex: ActIndex = {
   version: 1,
   empreinte: createHash('sha256').update(JSON.stringify(actes)).digest('hex'),
   candidats: Object.fromEntries(candidates.map((c) => [c.id, c.name])),
+  titresDocumentsEn: Object.fromEntries(englishDocuments),
   themes: {
     ...Object.fromEntries(themes.map((t) => [t.id, t.label])),
     numerique: 'Numérique',

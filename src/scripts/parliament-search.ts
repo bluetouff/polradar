@@ -1,10 +1,10 @@
 import {
   chamberLabels,
   kindLabels,
-  mentionLabels,
   coverage,
   coverageLabels,
   findAct,
+  foldAct,
   officialParliamentURL,
   pageSize,
 } from '../lib/parliament-search-types';
@@ -15,18 +15,20 @@ import type {
 } from '../lib/parliament-search-types';
 
 import {
-  archiveSearchTerms,
   englishActKinds,
   englishArchiveCoverage,
-  englishMentions,
   englishParliamentChambers,
   englishParliamentDocument,
 } from '../lib/english-parliament';
+import {
+  actDossier,
+  actHeadings,
+  actMention,
+} from '../lib/parliament-search-presentation';
 
 const en = document.documentElement.lang === 'en';
 const chambers = en ? englishParliamentChambers : chamberLabels;
 const kinds = en ? englishActKinds : kindLabels;
-const mentionsLabel = en ? englishMentions : mentionLabels;
 const coverageText = en ? englishArchiveCoverage : coverageLabels;
 const locale = en ? 'en-GB' : 'fr-FR';
 const form = document.querySelector<HTMLFormElement>('[data-act-form]')!;
@@ -66,69 +68,38 @@ const text = <T extends keyof HTMLElementTagNameMap>(
 const translatedDossiers = new Set(
   (form.dataset.translatedDossiers ?? '').split(' '),
 );
-const dossierURL = (value: string) => {
-  const url = new URL(value, location.origin);
-  if (
-    url.origin === location.origin &&
-    url.pathname === '/votes/' &&
-    !url.search &&
-    /^#scrutin-(?:an17-\d+|senat-\d{4}-\d+)$/u.test(url.hash)
-  ) {
-    if (en) {
-      url.pathname = '/en/votes/';
-      url.hash = url.hash.replace(/^#scrutin-/u, '#');
-    }
-    return url;
-  }
-  if (
-    url.origin === location.origin &&
-    url.pathname.startsWith('/votes/dossiers/')
-  ) {
-    const id = url.pathname.split('/')[3];
-    if (en && translatedDossiers.has(id)) {
-      url.pathname = '/en/votes/' + id + '/';
-      url.hash = url.hash.replace(/^#scrutin-/u, '#roll-call-');
-    }
-    return url;
-  }
-  throw Error('Lien invalide');
-};
 function card(row: ParliamentaryAct, data: ActIndex) {
   const item = text('article', '', 'parl-card'),
     meta = text('div', '', 'parl-meta'),
     day = text('time', dates.format(new Date(row.date + 'T00:00:00Z')));
   day.dateTime = row.date;
+  item.dataset.actId = row.id;
   meta.append(
     day,
     ' · ' + chambers[row.institution] + ' · ' + kinds[row.nature],
   );
-  const reviewed = en ? row.titreEn : undefined;
-  const heading = text('h2', reviewed ?? row.intitule ?? row.titre);
-  heading.lang = reviewed ? 'en' : 'fr';
-  item.append(meta, heading);
-  if (reviewed || row.intitule) {
-    const original = text('p', row.titre);
-    original.lang = 'fr';
-    if (reviewed) {
-      const details = text('details', '', 'parl-original');
-      details.append(text('summary', 'Original French title'), original);
-      item.append(details);
-    } else {
-      item.append(original);
-    }
+  const { heading, full, alternate } = actHeadings(row, en);
+  const title = text('h2', heading.value);
+  title.lang = heading.lang;
+  item.append(meta, title);
+  if (full) {
+    const description = text('p', full.value);
+    description.lang = full.lang;
+    item.append(description);
+  }
+  if (alternate) {
+    const details = text('details', '', 'parl-original');
+    const original = text('p', alternate.value);
+    original.lang = alternate.lang;
+    details.append(text('summary', alternate.label), original);
+    item.append(details);
   }
   if (row.intervenant) item.append(text('p', row.intervenant));
   if (row.mentions.length) {
     const mentions = text('ul', '', 'parl-positions');
-    for (const [p, v, k] of row.mentions)
+    for (const mention of row.mentions)
       mentions.append(
-        text(
-          'li',
-          data.candidats[p] +
-            ' · ' +
-            (k === 'note' ? kinds['mise-au-point'] + ' · ' : '') +
-            (mentionsLabel[v] ?? v),
-        ),
+        text('li', actMention(mention, row.institution, data.candidats, en)),
       );
     item.append(mentions);
   } else if (row.nature === 'vote')
@@ -149,14 +120,10 @@ function card(row: ParliamentaryAct, data: ActIndex) {
   source.rel = 'noreferrer';
   item.append(source);
   if (row.dossier) {
-    const url = dossierURL(row.dossier);
-    const inEnglish = url.pathname.startsWith('/en/');
-    const label = en
-      ? 'Dossier and vote' + (inEnglish ? '' : ' (French)')
-      : 'Dossier et scrutin';
-    const a = text('a', label, 'parl-source');
-    a.href = url.href;
-    a.hreflang = inEnglish ? 'en' : 'fr';
+    const dossier = actDossier(row.dossier, en, translatedDossiers);
+    const a = text('a', dossier.label, 'parl-source');
+    a.href = dossier.href;
+    a.hreflang = dossier.lang;
     item.append(a);
   }
   if (row.documents?.length) {
@@ -166,7 +133,12 @@ function card(row: ParliamentaryAct, data: ActIndex) {
     );
     const links = text('ul', '');
     for (const doc of row.documents) {
-      const title = en ? englishParliamentDocument(doc.title) : undefined;
+      const translations = data.titresDocumentsEn;
+      const title = en
+        ? translations && Object.hasOwn(translations, doc.title)
+          ? translations[doc.title]
+          : englishParliamentDocument(doc.title)
+        : undefined;
       const link = text('a', title ?? doc.title);
       link.lang = title ? 'en' : 'fr';
       link.href = officialParliamentURL(doc.url);
@@ -232,9 +204,18 @@ async function show(q: URLSearchParams, write: boolean) {
       });
     const data = await request;
     if (s !== seq) return;
-    const terms = archiveSearchTerms(filters.query || '', en);
+    const terms = foldAct(filters.query || '')
+      .split(' ')
+      .filter(Boolean);
     const hits = data.actes.filter((row) =>
-      findAct(row, filters, terms, en ? row.titreEn : undefined),
+      findAct(
+        row,
+        filters,
+        terms,
+        en
+          ? [row.titreEn, row.intituleEn].filter(Boolean).join(' ')
+          : undefined,
+      ),
     );
     const pages = Math.max(1, Math.ceil(hits.length / pageSize));
     const changed = q.has('edition') && q.get('edition') !== data.empreinte;

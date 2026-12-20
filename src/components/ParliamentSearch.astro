@@ -6,15 +6,20 @@ import { englishDate, englishTopics } from '../lib/english';
 import { englishVoteCases } from '../lib/english-votes';
 import {
   englishParliamentChambers,
-  englishParliamentDocument,
   englishActKinds,
   englishMentions,
 } from '../lib/english-parliament';
+import {
+  actDossier,
+  actHeadings,
+  actMention,
+} from '../lib/parliament-search-presentation';
 import { searchIndex } from '../lib/parliament-search';
 import {
   chamberLabels,
   kindLabels,
   mentionLabels,
+  officialParliamentURL,
   pageSize,
 } from '../lib/parliament-search-types';
 import '../styles/parliamentary-register.css';
@@ -31,9 +36,8 @@ const kinds = en ? englishActKinds : kindLabels;
 const mentions = en ? englishMentions : mentionLabels;
 const topics = new Map(englishTopics.map(({ id, label }) => [id, label]));
 topics.set('numerique', 'Digital policy');
-const reviewedDossiers = new Map(
-  englishVoteCases.map(({ id, href }) => [id, href]),
-);
+const reviewedDossiers = new Set(englishVoteCases.map(({ id }) => id));
+const documentTitles = searchIndex.titresDocumentsEn ?? {};
 const englishLinks = {
   register: '/en/votes/register/',
   archives: '/en/votes/archives/',
@@ -71,9 +75,7 @@ const total = number.format(searchIndex.actes.length);
     data-act-form
     class="parl-search"
     action={en ? '/en/votes/search/' : '/votes/recherche/'}
-    data-translated-dossiers={
-      en ? [...reviewedDossiers.keys()].join(' ') : undefined
-    }
+    data-translated-dossiers={en ? [...reviewedDossiers].join(' ') : undefined}
     method="get"
     hidden
   >
@@ -176,65 +178,79 @@ const total = number.format(searchIndex.actes.length);
     </p>
     <div class="parl-grid" data-act-list>
       {searchIndex.actes.slice(0, pageSize).map((row) => {
-        const reviewed = en ? row.titreEn : undefined;
+        const { heading, full, alternate } = actHeadings(row, en);
+        const dossier =
+          row.dossier && actDossier(row.dossier, en, reviewedDossiers);
         return (
-          <article class="parl-card">
+          <article class="parl-card" data-act-id={row.id}>
             <div class="parl-meta">
               <time datetime={row.date}>
                 {en ? englishDate(row.date) : formatDate(row.date)}
               </time>{' '}
-              · {chambers[row.institution]}
+              · {chambers[row.institution]} · {kinds[row.nature]}
             </div>
-            <h2 lang={reviewed ? 'en' : 'fr'}>
-              {reviewed ?? row.intitule ?? row.titre}
-            </h2>
-            {reviewed && (
+            <h2 lang={heading.lang}>{heading.value}</h2>
+            {full && <p lang={full.lang}>{full.value}</p>}
+            {alternate && (
               <details class="parl-original">
-                <summary>Original French title</summary>
-                <p lang="fr">{row.titre}</p>
+                <summary>{alternate.label}</summary>
+                <p lang={alternate.lang}>{alternate.value}</p>
               </details>
             )}
-            {!reviewed && row.intitule && <p lang="fr">{row.titre}</p>}
-            <p>{kinds[row.nature]}</p>
-            <a class="parl-source" href={row.source} rel="noreferrer">
+            {row.intervenant && <p>{row.intervenant}</p>}
+            {row.mentions.length ? (
+              <ul class="parl-positions">
+                {row.mentions.map((mention) => (
+                  <li>
+                    {actMention(
+                      mention,
+                      row.institution,
+                      searchIndex.candidats,
+                      en,
+                    )}
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              row.nature === 'vote' && (
+                <p>
+                  {en
+                    ? 'This roll call has no named vote for the candidates covered.'
+                    : 'Aucune mention nominative pour les candidats suivis dans ce relevé.'}
+                </p>
+              )
+            )}
+            <a
+              class="parl-source"
+              href={officialParliamentURL(row.source)}
+              rel="noreferrer"
+            >
               {en ? 'Official record ↗' : 'Document officiel ↗'}
             </a>
-            {row.dossier && (
+            {dossier && (
               <a
                 class="parl-source"
-                href={
-                  en && row.dossier.startsWith('/votes/#scrutin-')
-                    ? row.dossier.replace('/votes/#scrutin-', '/en/votes/#')
-                    : en && reviewedDossiers.has(row.dossier.split('/')[3])
-                      ? row.dossier
-                          .replace('/votes/dossiers/', '/en/votes/')
-                          .replace('#scrutin-', '#roll-call-')
-                      : row.dossier
-                }
+                href={dossier.href}
+                hreflang={dossier.lang}
               >
-                {en
-                  ? 'Dossier and vote' +
-                    (row.dossier.startsWith('/votes/#scrutin-') ||
-                    reviewedDossiers.has(row.dossier.split('/')[3])
-                      ? ''
-                      : ' (French)')
-                  : 'Dossier et scrutin'}
+                {dossier.label}
               </a>
             )}
-            {row.documents?.length && (
+            {!!row.documents?.length && (
               <details class="parl-documents">
                 <summary>
                   {en ? 'Texts and minutes' : 'Textes et procès-verbaux'}
                 </summary>
                 <ul>
                   {row.documents.map((doc) => {
-                    const title = en
-                      ? englishParliamentDocument(doc.title)
-                      : undefined;
+                    const title =
+                      en && Object.hasOwn(documentTitles, doc.title)
+                        ? documentTitles[doc.title]
+                        : undefined;
                     return (
                       <li>
                         <a
-                          href={doc.url}
+                          href={officialParliamentURL(doc.url)}
                           lang={title ? 'en' : 'fr'}
                           rel="noreferrer"
                         >
@@ -293,10 +309,14 @@ const total = number.format(searchIndex.actes.length);
       <a href={en ? englishLinks.senate : '/votes/textes-senat/'}>
         {en ? 'Senate texts and reports' : 'Textes déposés au Sénat'}
       </a>
-      <a href="/statistiques/#couverture-parlementaire">
-        {en
-          ? 'Archive coverage statistics (French)'
-          : 'Couverture des archives'}
+      <a
+        href={
+          en
+            ? '/en/coverage/#parliament'
+            : '/statistiques/#couverture-parlementaire'
+        }
+      >
+        {en ? 'Archive coverage statistics' : 'Couverture des archives'}
       </a>
       <a href="/api/parlement/recherche.json">
         {en ? 'JSON index' : 'Index JSON'}
@@ -324,7 +344,7 @@ const total = number.format(searchIndex.actes.length);
     align-items: center;
     gap: 0.9rem;
   }
-  .parl-card p {
+  [data-act-list] :global(.parl-card p) {
     margin: 0;
   }
   [data-act-nav][hidden] {

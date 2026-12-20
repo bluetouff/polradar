@@ -2,7 +2,10 @@
 import Base from '../layouts/Base.astro';
 import ParliamentaryTitle from './ParliamentaryTitle.astro';
 import { formatDate } from '../lib/data';
-import { senateDocumentTitle } from '../lib/senate-document-titles';
+import {
+  englishSenateDocumentType,
+  senateDocumentTitle,
+} from '../lib/senate-document-titles';
 import { englishDate, englishCandidatePath } from '../lib/english';
 import { englishMentions } from '../lib/english-parliament';
 import { senateGroups, senateRegister } from '../lib/senate-documents';
@@ -22,25 +25,6 @@ const headings: Record<string, string> = {
   'propositions-de-loi': 'Members’ bills',
   'autres-textes': 'Resolutions, motions and other texts',
   rapports: 'Reports and opinions',
-};
-const types: Record<string, string> = {
-  'proposition de loi': 'Member’s bill',
-  'proposition de loi constitutionnelle':
-    'Member’s constitutional amendment bill',
-  'proposition de loi organique': 'Member’s organic bill',
-  "proposition de loi en application de l'article 11":
-    'Member’s bill under Article 11 of the Constitution',
-  'modification réglement Sénat': 'Change to the Senate’s rules',
-  "commission d'enquête": 'Committee of inquiry',
-  'motion référendaire': 'Referendum motion',
-  'résolution européenne': 'European affairs resolution',
-  "résolution en application de l'article 34-1":
-    'Resolution under Article 34-1 of the Constitution',
-  Avis: 'Opinion',
-  Rapport: 'Report',
-  "Rapport d'information": 'Information report',
-  "Rapport de groupe interparlementaire d'amitié":
-    'Interparliamentary friendship group report',
 };
 const groupName = (group: (typeof senateGroups)[number]) =>
   en ? (headings[group.id] ?? group.title) : group.title;
@@ -164,7 +148,9 @@ const title = current
               <div class="parl-card-meta">
                 <time datetime={doc.dateDepot}>{formatDay(doc.dateDepot)}</time>
                 <span>
-                  {en ? (types[doc.nature] ?? doc.nature) : doc.nature}
+                  {en
+                    ? (englishSenateDocumentType(doc.nature) ?? doc.nature)
+                    : doc.nature}
                 </span>
               </div>
               <ParliamentaryTitle
