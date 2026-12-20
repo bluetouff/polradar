@@ -290,44 +290,6 @@
     font-size: 17px;
     line-height: 1.8;
   }
-  .measure-number-grid {
-    display: flex;
-    flex-wrap: wrap;
-    border-block: 1px solid var(--ink);
-    margin-top: 26px;
-  }
-  .measure-number-grid > div {
-    flex: 1 1 180px;
-    padding: 20px;
-    min-width: 0;
-    display: grid;
-    grid-template-columns: 24px minmax(0, 1fr);
-    gap: 8px 12px;
-    background: var(--carbon-surface, #f4f6fa);
-  }
-  .measure-number-grid > div + div {
-    border-left: 1px solid var(--line);
-  }
-  .measure-number-grid .icon {
-    color: var(--blue);
-    grid-row: span 3;
-  }
-  .measure-number-grid span {
-    font-size: 12px;
-    color: var(--muted);
-  }
-  .measure-number-grid strong {
-    font: 600 30px/1.4 var(--mono);
-    letter-spacing: -0.06em;
-  }
-  .measure-number-grid small {
-    font: 12px var(--sans);
-    letter-spacing: 0;
-  }
-  .measure-number-grid p {
-    font-size: 12px;
-    color: var(--muted);
-  }
   .measure-fields {
     margin: 24px 0 0;
   }
@@ -1630,16 +1592,6 @@
     }
     .measure-lead {
       font-size: 15px;
-    }
-    .measure-number-grid > div {
-      padding: 18px 12px;
-      flex-basis: 140px;
-    }
-    .measure-number-grid strong {
-      font-size: 26px;
-    }
-    .measure-number-grid > div.large-quantity {
-      flex-basis: 240px;
     }
     #history-form > label:first-child {
       flex-basis: 100%;

@@ -256,32 +256,6 @@
     color: var(--accent);
     font-size: 0.84rem;
   }
-  .measure-record .measure-number-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
-    gap: 0.5rem;
-    margin: 0;
-    border: 0;
-  }
-  .measure-record .measure-number-grid > div {
-    align-content: start;
-    padding: 0.8rem;
-    border: 1px solid var(--line);
-    border-radius: 0.45rem;
-    background: var(--sheet);
-  }
-  .measure-record .measure-number-grid strong {
-    font-size: clamp(1.25rem, 2.5vw, 1.7rem);
-    font-variant-numeric: tabular-nums;
-  }
-  .measure-record .measure-number-grid .measure-figure-proof {
-    justify-self: start;
-    color: var(--blue);
-    padding-block: 0.3rem;
-    font-size: 0.82rem;
-    font-weight: 580;
-    text-underline-offset: 0.18em;
-  }
   .measure-references .precise-sources > li:target {
     scroll-margin-block: 1.5rem;
     border-inline-start: 2px solid var(--carmine);

@@ -10,6 +10,7 @@ import DocumentaryRepers from '../../components/DocumentaryRepers.astro';
 import { documentaryRepers } from '../../lib/documentary-indicators';
 import { comparisonPath } from '../../lib/selection-links.mjs';
 import ArticleAside from '../../components/ArticleAside.astro';
+import MeasureFigures from '../../components/MeasureFigures.astro';
 import Icon from '../../components/Icon.astro';
 import FollowButton from '../../components/FollowButton.astro';
 import MeasureVotes from '../../components/MeasureVotes.astro';
@@ -105,6 +106,30 @@ const figureProof = (sourceId: string) => {
   // One cited document can have several recorded passages.
   return refs.length === 1 ? sourceHref(refs[0]) : '#' + referenceId(sourceId);
 };
+const amountPeriods = {
+  mois: 'par mois',
+  an: 'par an',
+  mandat: 'par mandat',
+  ponctuel: '(ponctuel)',
+} as const;
+const figures = [
+  ...measure.metrics.map((metric) => ({
+    ...metric,
+    href: figureProof(metric.sourceId),
+  })),
+  ...measure.amounts.map((amount) => ({
+    ...amount,
+    monetary: true,
+    period: amountPeriods[amount.period],
+    condition: [
+      amount.basis === 'non-applicable' ? '' : amount.basis,
+      amount.condition,
+    ]
+      .filter(Boolean)
+      .join(' · '),
+    href: figureProof(amount.sourceId),
+  })),
+];
 const linkedScenarios = scenariosForMeasure(measure.id);
 const linkedBudgets = (budgetIdsByMeasure.get(measure.id) ?? []).map((id) =>
   budgetById.get(id)!,
@@ -331,59 +356,7 @@ const related = [
           <p class="archive-warning">Archive du programme de 2022.</p>
         )}
       </div>
-      {(measure.metrics.length > 0 || measure.amounts.length > 0) && (
-        <div class="measure-number-grid">
-          {measure.metrics.map((metric) => (
-            <div class:list={{ 'large-quantity': metric.value >= 100000 }}>
-              <Icon name="sondages" />
-              <span>{metric.label}</span>
-              <strong>
-                {metric.value.toLocaleString('fr-FR')}{' '}
-                <small>{metric.unit}</small>
-              </strong>
-              {metric.condition && <p>{metric.condition}</p>}
-              <a
-                class="measure-figure-proof"
-                href={figureProof(metric.sourceId)}
-                aria-label={'Source du chiffre · ' + metric.label}
-                rel="noreferrer"
-              >
-                Source du chiffre
-              </a>
-            </div>
-          ))}
-          {measure.amounts.map((amount) => (
-            <div class:list={{ 'large-quantity': amount.value >= 100000 }}>
-              <Icon name="euro" />
-              <span>{amount.label}</span>
-              <strong>
-                {amount.value.toLocaleString('fr-FR')}{' '}
-                <small>
-                  {amount.unit} / {amount.period}
-                </small>
-              </strong>
-              {(amount.basis !== 'non-applicable' || amount.condition) && (
-                <p>
-                  {[
-                    amount.basis === 'non-applicable' ? '' : amount.basis,
-                    amount.condition,
-                  ]
-                    .filter(Boolean)
-                    .join(' · ')}
-                </p>
-              )}
-              <a
-                class="measure-figure-proof"
-                href={figureProof(amount.sourceId)}
-                aria-label={'Source du chiffre · ' + amount.label}
-                rel="noreferrer"
-              >
-                Source du chiffre
-              </a>
-            </div>
-          ))}
-        </div>
-      )}
+      <MeasureFigures figures={figures} />
       {reviewedIndicator && <DocumentaryRepers indicator={reviewedIndicator} />}
       {voteRecords.length > 0 && (
         <MeasureVotes records={voteRecords} revision={measure.revision} />

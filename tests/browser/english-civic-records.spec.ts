@@ -169,7 +169,7 @@ test('English housing and health records retain their version, figures and sourc
     'data-policy-version',
     housing + '-v2',
   );
-  await expect(page.locator('.en-record-fields')).toContainText(
+  await expect(page.getByRole('region', { name: 'Key figures' })).toContainText(
     '200,000 homes per year',
   );
   await expect(page.locator('.en-record-fields')).toContainText(

@@ -3,6 +3,7 @@ import { recordsToRender } from '../../../../scripts/measure-cache.mjs';
 import { englishDocumentAuthor } from '../../../lib/english-document-author.mjs';
 import EvidenceLinks from '../../../components/EvidenceLinks.astro';
 import MeasureLegalPath from '../../../components/MeasureLegalPath.astro';
+import MeasureFigures from '../../../components/MeasureFigures.astro';
 import { relationsFor } from '../../../lib/documentary-relations';
 import Base from '../../../layouts/Base.astro';
 import { programmeEdition } from '../../../lib/english-programme-editions';
@@ -65,33 +66,48 @@ const amountPeriods = {
   mois: 'per month',
   an: 'per year',
   mandat: 'per term',
-  ponctuel: 'one-off',
+  ponctuel: '(one-off)',
 } as const;
+const figureProof = (sourceId: string) => {
+  const refs = measure.sourceRefs.filter((ref) => ref.sourceId === sourceId);
+  if (refs.length === 1) return englishSource(sourceId, refs[0]).url;
+  const index = measure.sourceRefs.findIndex(
+    (ref) => ref.sourceId === sourceId,
+  );
+  return index < 0 ? '#record-sources' : '#record-source-' + (index + 1);
+};
 const figures = detail
   ? [
-      ...measure.metrics.map(({ key, value, condition }) => {
+      ...measure.metrics.map(({ key, value, condition, sourceId }) => {
         const copy = detail.metrics?.[key];
         if (!copy || (condition && !copy.condition))
           throw new Error(
             'Missing English figure for ' + policy.versionId + ' · ' + key,
           );
-        return { ...copy, value, qualifiers: [] };
+        return { ...copy, value, href: figureProof(sourceId) };
       }),
-      ...measure.amounts.map(({ period, basis, value, condition }, index) => {
-        const copy = detail.amounts?.[index];
-        if (!copy || (condition && !copy.condition))
-          throw new Error(
-            'Missing English amount for ' + policy.versionId + ' · ' + index,
-          );
-        return {
-          ...copy,
-          value,
-          qualifiers: [
-            amountPeriods[period],
-            basis === 'brut' ? 'gross' : basis === 'net' ? 'net' : null,
-          ].filter(Boolean),
-        };
-      }),
+      ...measure.amounts.map(
+        ({ period, basis, value, condition, sourceId }, index) => {
+          const copy = detail.amounts?.[index];
+          if (!copy || (condition && !copy.condition))
+            throw new Error(
+              'Missing English amount for ' + policy.versionId + ' · ' + index,
+            );
+          return {
+            ...copy,
+            value,
+            href: figureProof(sourceId),
+            period: amountPeriods[period],
+            monetary: true,
+            condition: [
+              basis === 'brut' ? 'gross' : basis === 'net' ? 'net' : null,
+              copy.condition,
+            ]
+              .filter(Boolean)
+              .join(' · '),
+          };
+        },
+      ),
     ]
   : [];
 const requiresDetail =
@@ -130,9 +146,6 @@ const sourceLinks = measure.sourceRefs.map((ref, index) => {
   if (!locator)
     throw new Error('Missing English source location for ' + policy.versionId);
   return { ...source, locator, locatorLang: 'en' };
-});
-const formatNumber = new Intl.NumberFormat('en-GB', {
-  maximumFractionDigits: 20,
 });
 const edition = detail
   ? { text: detail.edition, lang: 'en' }
@@ -188,7 +201,8 @@ const edition = detail
         for detailed terms and figures.
       </p>
     )}
-    {(facts.length > 0 || figures.length > 0) && (
+    <MeasureFigures figures={figures} language="en" />
+    {facts.length > 0 && (
       <section class="en-panel en-stack" aria-labelledby="record-details">
         <h2 id="record-details">Proposal details</h2>
         <dl class="en-record-fields">
@@ -198,28 +212,14 @@ const edition = detail
               <dd>{value}</dd>
             </div>
           ))}
-          {figures.map(({ label, unit, value, condition, qualifiers }) => (
-            <div>
-              <dt>{label}</dt>
-              <dd>
-                <strong>
-                  {formatNumber.format(value)} {unit}
-                </strong>
-                {qualifiers.length > 0 && (
-                  <span> · {qualifiers.join(' · ')}</span>
-                )}
-                {condition && <p>{condition}</p>}
-              </dd>
-            </div>
-          ))}
         </dl>
       </section>
     )}
     <section class="en-panel en-stack" aria-labelledby="record-sources">
       <h2 id="record-sources">Original sources</h2>
       <ul class="en-sources">
-        {sourceLinks.map((source) => (
-          <li>
+        {sourceLinks.map((source, index) => (
+          <li id={'record-source-' + (index + 1)}>
             <EnglishSource source={source} />
             {source.checked && (
               <p class="en-note">

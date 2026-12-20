@@ -1,0 +1,232 @@
+---
+import Icon from './Icon.astro';
+
+interface Figure {
+  label: string;
+  value: number;
+  unit: string;
+  period?: string;
+  condition?: string | null;
+  href: string;
+  monetary?: boolean;
+}
+
+interface Props {
+  figures: Figure[];
+  language?: 'fr' | 'en';
+}
+
+const { figures, language = 'fr' } = Astro.props;
+const english = language === 'en';
+const number = new Intl.NumberFormat(english ? 'en-GB' : 'fr-FR', {
+  maximumFractionDigits: 20,
+});
+const items = figures.map((figure) => {
+  const { value, unit, period } = figure;
+  const euros = unit === '€' || unit === 'euros';
+  const absolute = Math.abs(value);
+  // Only abbreviate when the amount can be expressed exactly with three decimals.
+  const scale =
+    euros && Number.isSafeInteger(value)
+      ? absolute >= 1e9 && value % 1e6 === 0
+        ? 1e9
+        : absolute >= 1e6 && value % 1e3 === 0
+          ? 1e6
+          : 1
+      : 1;
+  const displayUnit =
+    scale === 1e9
+      ? english
+        ? 'billion euros'
+        : 'milliard' + (absolute < 2e9 ? '' : 's') + ' d’euros'
+      : scale === 1e6
+        ? english
+          ? 'million euros'
+          : 'million' + (absolute < 2e6 ? '' : 's') + ' d’euros'
+        : unit;
+  return {
+    ...figure,
+    number: number.format(value / scale),
+    unit: [displayUnit, period].filter(Boolean).join(' '),
+  };
+});
+---
+
+{items.length > 0 && (
+  <section class="measure-figures" aria-labelledby="measure-figures-title">
+    <header>
+      <h2 id="measure-figures-title">
+        {english ? 'Key figures' : 'Chiffres clés'}
+      </h2>
+    </header>
+    <dl
+      class="measure-number-grid"
+      data-multiple={items.length > 1 || undefined}
+    >
+      {items.map((figure) => (
+        <div class="measure-figure">
+          <dt>
+            <span>{figure.label}</span>
+            <Icon name={figure.monetary ? 'euro' : 'sondages'} />
+          </dt>
+          <dd>
+            <strong>
+              <data
+                value={figure.value}
+                class:list={{
+                  'measure-figure-long': figure.number.length > 12,
+                }}
+              >
+                {figure.number}
+              </data>{' '}
+              <small>{figure.unit}</small>
+            </strong>
+            {figure.condition && <p>{figure.condition}</p>}
+            <a
+              class="measure-figure-proof"
+              href={figure.href}
+              aria-label={
+                (english
+                  ? 'Source for this figure · '
+                  : 'Source du chiffre · ') + figure.label
+              }
+              rel="noreferrer"
+            >
+              <Icon name="source" />{' '}
+              {english ? 'View source' : 'Voir la source'}
+            </a>
+          </dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+)}
+
+<style>
+  .measure-figures {
+    container: measure-figures / inline-size;
+    min-inline-size: 0;
+    overflow-wrap: normal;
+    border: 1px solid var(--line);
+    border-radius: var(--surface-radius);
+    background: var(--sheet);
+  }
+  header {
+    padding: 0.85rem clamp(1rem, 3cqi, 1.4rem);
+    border-radius: calc(var(--surface-radius) - 1px)
+      calc(var(--surface-radius) - 1px) 0 0;
+    background: color-mix(in srgb, var(--sheet), var(--accent) 6%);
+  }
+  h2 {
+    margin: 0;
+    color: var(--ink);
+    font: 600 1.2rem/1.3 var(--serif);
+  }
+  .measure-number-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1px;
+    margin: 0;
+    border-block-start: 1px solid var(--line);
+    background: var(--line);
+    border-radius: 0 0 calc(var(--surface-radius) - 1px)
+      calc(var(--surface-radius) - 1px);
+    overflow: hidden;
+  }
+  @container measure-figures (min-width: 37rem) {
+    .measure-number-grid[data-multiple] {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .measure-number-grid[data-multiple] > :last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+    }
+  }
+  .measure-figure {
+    display: flex;
+    flex-direction: column;
+    min-inline-size: 0;
+    padding: clamp(0.9rem, 2.35cqi, 1.4rem);
+    background: var(--sheet);
+  }
+  @supports (grid-template-rows: subgrid) {
+    @container measure-figures (min-width: 37rem) {
+      .measure-number-grid[data-multiple] > .measure-figure {
+        display: grid;
+        grid-row: span 2;
+        grid-template-rows: subgrid;
+        row-gap: 0;
+      }
+    }
+  }
+  dt {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.8rem;
+    color: var(--ink);
+    font-size: 0.87rem;
+    font-weight: 650;
+    line-height: 1.35;
+  }
+  dt :global(.icon) {
+    flex: none;
+    inline-size: 1.1rem;
+    block-size: 1.1rem;
+    color: var(--accent);
+  }
+  dd {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    min-inline-size: 0;
+    gap: 0.55rem;
+    margin: 0.55rem 0 0;
+  }
+  strong {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.2rem 0.55rem;
+    color: var(--ink);
+  }
+  data {
+    font: 710 clamp(1.85rem, 12cqi, 2.8rem)/1.08 var(--sans);
+    font-variant-numeric: lining-nums tabular-nums;
+    letter-spacing: -0.045em;
+    white-space: nowrap;
+  }
+  .measure-figure-long {
+    font-size: clamp(1.1rem, 8cqi, 2.15rem);
+  }
+  small {
+    font-size: 0.88rem;
+    font-weight: 560;
+    line-height: 1.3;
+  }
+  p {
+    max-inline-size: 53ch;
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.85rem;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+  }
+  .measure-figure-proof {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-block-size: var(--target-size);
+    margin-block-start: auto;
+    color: var(--blue);
+    font-size: 0.8rem;
+    font-weight: 630;
+    text-underline-offset: 0.2em;
+    white-space: nowrap;
+  }
+  .measure-figure-proof :global(.icon) {
+    flex: none;
+    inline-size: 0.9rem;
+    block-size: 0.9rem;
+  }
+</style>

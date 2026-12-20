@@ -562,7 +562,7 @@ test('les dossiers numériques s’explorent sur mobile et renvoient à leurs so
   await expect(page.getByText(/candidature retirée le/).first()).toBeVisible();
   await expect(page.locator('.measure-number-grid strong')).toHaveText([
     '500 personnes',
-    /1\s000\s000\s000\s+€\s*\/\s*an/,
+    '1 milliard d’euros par an',
   ]);
   expect(
     await page.evaluate(
