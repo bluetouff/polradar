@@ -76,6 +76,23 @@ test('deep links open the dated source and the matching policy version in Englis
   request,
 }) => {
   const data = await (await request.get('/api/debats.json')).json();
+  const replay = data.items.filter(
+    ({ source }: { source: { id: string } }) =>
+      source.id === 'retailleau-lci-patrons',
+  );
+  expect(replay.length).toBeGreaterThan(0);
+  for (const { source } of replay)
+    expect(source.url).toBe(
+      'https://www.tf1info.fr/replay-lci/videos/video-les-candidats-face-aux-petits-patrons-avec-bruno-retailleau-2477266.html',
+    );
+  const timestamped = data.items.find(
+    ({ source }: { source: { id: string; passage: string } }) =>
+      source.id === 'asselineau-thinkerview-20261130' &&
+      source.passage.startsWith('1 h 35 min 42 s'),
+  );
+  expect(timestamped.source.url).toBe(
+    'https://www.youtube.com/watch?v=dePAn-neqbw&t=5742s',
+  );
   const liveblog = data.items.find(
     ({ version, source }: { version: string; source: { id: string } }) =>
       version === 'lepen-apprentissage-remuneration-v1' &&

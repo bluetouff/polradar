@@ -392,7 +392,9 @@ const evidenceGroups = Map.groupBy(
                       <a
                         class="debate-source"
                         href={row.source.url}
-                        hreflang="fr"
+                        hreflang={
+                          source.hostname === 'elpais.com' ? 'es' : 'fr'
+                        }
                         rel="noreferrer"
                       >
                         {opensPassage
