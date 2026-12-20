@@ -47,7 +47,7 @@ export function historicReceipt(id: string, candidate: string) {
 
 const errors = validateLegislativeReferences(legislativeVotes, dataset);
 if (errors.length) throw new Error(errors.join('\n'));
-const readingSources = new Map(
+export const readingSources = new Map(
   legislativeVotes.readingSources.map((s) => [s.ballotId, s]),
 );
 export const voteCases = legislativeVotes.cases.map((record) => ({

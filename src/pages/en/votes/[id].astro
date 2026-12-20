@@ -1,11 +1,13 @@
 ---
 import Base from '../../../layouts/Base.astro';
+import EnglishSource from '../../../components/EnglishSource.astro';
 import EnglishVoteBallot from '../../../components/EnglishVoteBallot.astro';
 import {
   englishCandidatePath,
   englishDate,
   englishPolicyVersion,
   englishPolicyPath,
+  englishSource,
   englishTopics,
 } from '../../../lib/english';
 import { englishVoteCases, englishBallot } from '../../../lib/english-votes';
@@ -21,6 +23,9 @@ export function getStaticPaths() {
 const { record } = Astro.props as ReturnType<
   typeof getStaticPaths
 >[number]['props'];
+const proposalSources = record.version.snapshot.sourceRefs.map((reference) =>
+  englishSource(reference.sourceId, reference),
+);
 const current = record.measure.revision === record.version.number;
 const policy = englishPolicyVersion(record.measure, record.version);
 const topic = englishTopics.find(({ id }) => id === record.measure.theme);
@@ -59,16 +64,31 @@ const englishRecord =
     </p>
     <p lang={policy.lang}>{policy.summary}</p>
     <p class="en-note">
-      Version {record.version.number} ·{' '}
+      Version {record.version.number} · Recorded{' '}
       <time datetime={record.version.observedOn}>
         {englishDate(record.version.observedOn)}
       </time>
+      {record.version.snapshot.checked !== record.version.observedOn && (
+        <>
+          {' · '}Proposal checked{' '}
+          <time datetime={record.version.snapshot.checked}>
+            {englishDate(record.version.snapshot.checked)}
+          </time>
+        </>
+      )}
     </p>
     <a href={englishRecord || original} hreflang={englishRecord ? 'en' : 'fr'}>
       {englishRecord
         ? 'Read the proposal'
         : 'Read the original proposal (French)'}
     </a>
+    <ul class="en-sources" aria-label="Original sources for the proposal">
+      {proposalSources.map((source) => (
+        <li>
+          <EnglishSource source={source} />
+        </li>
+      ))}
+    </ul>
   </section>
 
   <section class="en-stack section-space" aria-labelledby="roll-calls">

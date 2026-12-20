@@ -1,9 +1,16 @@
 ---
 import EnglishReference from './EnglishReference.astro';
 import { readingNote } from '../lib/english-reference';
+import { sourceTitle } from '../lib/english-source-titles';
 import { englishDate, englishPolicyVersion } from '../lib/english';
 import { measureById } from '../lib/data';
-import { relatedProposalsByBallot } from '../lib/votes-data';
+import { archivesByEditorialBallot } from '../lib/parliamentary-archives';
+import {
+  cetaArchive,
+  historicReceipt,
+  readingSources,
+  relatedProposalsByBallot,
+} from '../lib/votes-data';
 import {
   englishBallot,
   englishChambers,
@@ -17,17 +24,36 @@ interface Props {
   person?: EnglishBallot['positions'][number];
   rollCall?: EnglishBallot['source'];
 }
-const { ballot, person, rollCall = ballot.source } = Astro.props;
+const {
+  ballot,
+  person,
+  rollCall = readingSources.get(ballot.id) ?? ballot.source,
+} = Astro.props;
 const copy = englishBallot(ballot);
-const positions = person ? [person] : ballot.positions;
-const related = relatedProposalsByBallot.get(ballot.id)?.map(({ version }) => {
-  const policy = englishPolicyVersion(measureById(version.measureId), version);
+const positions =
+  person && ballot.id !== cetaArchive.ballotId ? [person] : ballot.positions;
+const archiveUrl = archivesByEditorialBallot.get(ballot.id)?.url;
+const related = relatedProposalsByBallot
+  .get(ballot.id)
+  ?.map(({ version, context }) => {
+    const policy = englishPolicyVersion(
+      measureById(version.measureId),
+      version,
+    );
+    return {
+      ...policy,
+      context: readingNote(context),
+      href:
+        policy.recordHref ??
+        '/mesures/' + version.measureId + '/#version-' + version.number,
+      linkLanguage: policy.recordHref ? 'en' : 'fr',
+    };
+  });
+const documents = ballot.documents.map((document) => {
+  const title = sourceTitle(document.title, 'en');
   return {
-    ...policy,
-    href:
-      policy.detailHref ??
-      '/mesures/' + version.measureId + '/#version-' + version.number,
-    linkLanguage: policy.detailHref ? 'en' : 'fr',
+    ...document,
+    copy: title.lang === 'en' ? title : readingNote(document.title),
   };
 });
 const tally = [
@@ -36,6 +62,11 @@ const tally = [
   ['Abstentions', ballot.tally.abstained],
   ['Majority required', ballot.tally.majority],
 ] as const;
+const checkedOn = new Intl.DateTimeFormat('en-GB', {
+  timeZone: 'Europe/Paris',
+  dateStyle: 'medium',
+  timeStyle: 'short',
+}).format(new Date(rollCall.checkedAt));
 ---
 
 <div class="en-stack">
@@ -61,31 +92,81 @@ const tally = [
       </div>
     ))}
   </dl>
+  {ballot.kind === 'motion-censure' && (
+    <p class="en-note">
+      Only votes in favour of the motion are counted towards the required
+      majority.
+    </p>
+  )}
   {positions.length > 0 && (
     <ul class="en-sources" aria-label="Recorded individual votes">
-      {positions.map((position) => (
-        <li>
-          <strong>{position.officialName}</strong> ·{' '}
-          {englishVoteChoices[position.choice]} ·{' '}
-          {position.groupAtTime === 'Non inscrit' ? (
-            'Unaffiliated'
-          ) : (
-            <span lang="fr">{position.groupAtTime}</span>
-          )}
-        </li>
-      ))}
+      {positions.map((position) => {
+        const receipt = historicReceipt(ballot.id, position.candidate);
+        return (
+          <li>
+            <strong>{position.officialName}</strong> ·{' '}
+            {englishVoteChoices[position.choice]} ·{' '}
+            {['Non inscrit', 'Députés non inscrits'].includes(
+              position.groupAtTime,
+            ) ? (
+              'Unaffiliated'
+            ) : (
+              <span lang="fr">{position.groupAtTime}</span>
+            )}
+            {position.profileUrl && (
+              <>
+                {' '}
+                · <a href={position.profileUrl}>Parliamentary profile</a>
+              </>
+            )}
+            {receipt && (
+              <>
+                {' '}
+                ·{' '}
+                <a href={receipt.confirmationUrl}>
+                  European Parliament confirmation
+                </a>
+              </>
+            )}
+          </li>
+        );
+      })}
     </ul>
   )}
   {related && (
     <ul class="en-sources" aria-label="Campaign proposals on this topic">
-      {related.map(({ title, href, lang, linkLanguage }) => (
+      {related.map(({ title, href, lang, linkLanguage, context }) => (
         <li>
           <a lang={lang} hreflang={linkLanguage} href={href}>
             {title}
           </a>
+          <p class="en-note" lang={context.lang}>
+            {context.text}
+          </p>
         </li>
       ))}
     </ul>
+  )}
+  {!!ballot.speeches?.length && (
+    <details>
+      <summary>Statements in the chamber</summary>
+      <ul class="en-sources">
+        {ballot.speeches.map((speech) => {
+          const summary = readingNote(speech.summary);
+          const locator = readingNote(speech.locator);
+          return (
+            <li>
+              <strong>{speech.speaker}</strong> ·{' '}
+              <span lang="fr">{speech.group}</span>
+              <p lang={summary.lang}>{summary.text}</p>
+              <a href={speech.url} lang={locator.lang}>
+                {locator.text}
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </details>
   )}
   {copy.correction && (
     <p class="en-note" lang={copy.language}>
@@ -97,18 +178,28 @@ const tally = [
       <a href={rollCall.url}>Official roll call</a> ·{' '}
       <EnglishReference original={rollCall.locator} />
     </li>
-    {ballot.documents.map((document) => (
+    {archiveUrl && (
+      <li>
+        <a href={archiveUrl.replace('/votes/archives/', '/en/votes/archives/')}>
+          Roll call in the parliamentary archive
+        </a>
+      </li>
+    )}
+    {documents.map((document) => (
       <li>
         <a
           href={document.url}
-          lang={readingNote(document.title).lang}
-          title={document.title}
+          lang={document.copy.lang}
+          title={
+            document.copy.text !== document.title ? document.title : undefined
+          }
         >
-          {readingNote(document.title).text}
+          {document.copy.text}
         </a>
       </li>
     ))}
   </ul>
+  <p class="en-note">Official roll call checked {checkedOn} (Paris time).</p>
 </div>
 
 <style>

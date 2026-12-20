@@ -3,12 +3,18 @@ import Base from '../../../layouts/Base.astro';
 import Icon from '../../../components/Icon.astro';
 import Distribution from '../../../components/Distribution.astro';
 import EnglishVoteBallot from '../../../components/EnglishVoteBallot.astro';
+import ReadingIndex from '../../../components/ReadingIndex.astro';
 import { englishDate } from '../../../lib/english';
 import {
+  englishBallot,
   englishBallotRegister,
   englishChambers,
   englishVoteCases,
+  englishVoteChoices,
 } from '../../../lib/english-votes';
+import { archiveBallots } from '../../../lib/parliamentary-archives';
+import { register } from '../../../lib/parliamentary-register';
+import { senateRegister } from '../../../lib/senate-documents';
 import { legislativeVotes } from '../../../lib/votes-data';
 import '../../../styles/english.css';
 import '../../../styles/votes.css';
@@ -37,16 +43,39 @@ const groups = [
     </a>
   </header>
 
-  <Distribution
-    language="en"
-    title={englishBallotRegister.length + ' votes by chamber'}
-    note={'Register checked ' + englishDate(legislativeVotes.checked)}
-    parts={Object.entries(englishChambers).map(([id, label]) => ({
-      label,
-      count: englishBallotRegister.filter(({ ballot }) => ballot.chamber === id)
-        .length,
-    }))}
-  />
+  <nav class="en-chips section-space" aria-label="On this page">
+    <a href="#dossiers">Dossiers by candidate</a>
+    <a href="#register">Documented roll calls</a>
+    <a href="#archives">Parliamentary archives</a>
+    <a href="#method">How to read a vote</a>
+  </nav>
+
+  <section class="en-panel en-stack section-space" aria-labelledby="archives">
+    <h2 id="archives">Parliamentary archives</h2>
+    <ul class="en-sources archive-links">
+      <li>
+        <a href="/en/votes/register/">National Assembly roll-call register</a>
+        <span class="en-note">
+          {register.scrutins.length.toLocaleString('en-GB')} roll calls · 15th,
+          16th and 17th parliamentary terms
+        </span>
+      </li>
+      <li>
+        <a href="/en/votes/archives/">
+          Senate and European Parliament roll calls
+        </a>
+        <span class="en-note">
+          {archiveBallots.length.toLocaleString('en-GB')} archived roll calls
+        </span>
+      </li>
+      <li>
+        <a href="/en/votes/senate-documents/">Senate texts and reports</a>
+        <span class="en-note">
+          {senateRegister.documents.length.toLocaleString('en-GB')} documents
+        </span>
+      </li>
+    </ul>
+  </section>
 
   <section class="en-panel en-stack section-space" aria-labelledby="dossiers">
     <h2 id="dossiers">Dossiers by candidate</h2>
@@ -60,11 +89,24 @@ const groups = [
         <section aria-labelledby={'candidate-' + candidate.id} class="en-stack">
           <h3 id={'candidate-' + candidate.id}>{candidate.name}</h3>
           <ul class="en-sources">
-            {records.map((record) => (
-              <li>
-                <a href={record.href}>{record.copy.title}</a>
-              </li>
-            ))}
+            {records.map((record) => {
+              const latest = record.ballots.at(-1)!;
+              const copy = englishBallot(latest);
+              return (
+                <li>
+                  <a href={record.href}>{record.copy.title}</a>
+                  <span class="en-note dossier-vote">
+                    {record.ballots.length > 1 && 'Latest vote · '}
+                    <span lang={copy.language}>{copy.title}</span> ·{' '}
+                    <time datetime={latest.date}>
+                      {englishDate(latest.date)}
+                    </time>
+                    {' · '}
+                    {englishVoteChoices[latest.position.choice]}
+                  </span>
+                </li>
+              );
+            })}
           </ul>
         </section>
       ))}
@@ -72,68 +114,112 @@ const groups = [
   </section>
 
   <section class="en-panel en-stack section-space" aria-labelledby="register">
-    <div class="register-heading">
-      <h2 id="register">Roll-call register</h2>
-      <nav class="en-chips" aria-label="Parliamentary archives">
-        <a href="/en/votes/register/">National Assembly</a>
-        <a href="/en/votes/archives/">Senate and European Parliament</a>
-        <a href="/en/votes/senate-documents/">Senate texts and reports</a>
-      </nav>
-    </div>
-    {englishBallotRegister.map(({ ballot, copy, cases, independent }) => (
-      <details id={ballot.id} class="en-vote-entry">
-        <summary>
-          <strong lang={copy.language}>{copy.title}</strong>
-          <span>
-            {englishChambers[ballot.chamber]} ·{' '}
-            <time datetime={ballot.date}>{englishDate(ballot.date)}</time>
-          </span>
-        </summary>
-        <div class="en-stack section-space">
-          <EnglishVoteBallot ballot={ballot} />
-          {cases.length > 0 && (
-            <ul class="en-sources" aria-label="Related dossiers">
-              {cases.map((record) => (
-                <li>
-                  <a href={record.href}>
-                    {record.candidateRecord.name} · {record.copy.title}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          )}
-          {independent.some(({ archive }) => archive) && (
-            <ul
-              class="en-sources"
-              aria-label="Archived confirmation of individual votes"
-            >
-              {independent.flatMap(({ archive, candidate }) =>
-                archive
-                  ? [
-                      <li>
-                        <a href={archive.confirmationUrl}>
-                          {candidate.name} · European Parliament confirmation
-                        </a>
-                      </li>,
-                    ]
-                  : [],
+    <h2 id="register">Documented roll calls</h2>
+    <Distribution
+      language="en"
+      title={englishBallotRegister.length + ' selected roll calls by chamber'}
+      note={'Selection checked ' + englishDate(legislativeVotes.checked)}
+      parts={Object.entries(englishChambers).map(([id, label]) => ({
+        label,
+        count: englishBallotRegister.filter(
+          ({ ballot }) => ballot.chamber === id,
+        ).length,
+      }))}
+    />
+    <ReadingIndex
+      id="roll-calls"
+      language="en"
+      total={englishBallotRegister.length}
+      label="Pages of documented roll calls"
+      search="Search documented roll calls by title or number"
+      topics={Object.values(englishChambers)}
+      topicLabel="Chamber"
+      allTopicsLabel="All chambers"
+    >
+      <div>
+        {englishBallotRegister.map(({ ballot, copy, cases }) => (
+          <details
+            id={ballot.id}
+            class="en-vote-entry"
+            data-topic={englishChambers[ballot.chamber]}
+          >
+            <summary>
+              <strong lang={copy.language}>{copy.title}</strong>
+              <span>
+                {englishChambers[ballot.chamber]} ·{' '}
+                <time datetime={ballot.date}>{englishDate(ballot.date)}</time>
+                {ballot.number && ' · Roll call ' + ballot.number}
+                {' · '}
+                {ballot.decision === 'adopte' ? 'Adopted' : 'Rejected'}
+              </span>
+            </summary>
+            <div class="en-stack section-space">
+              <EnglishVoteBallot ballot={ballot} />
+              {cases.length > 0 && (
+                <ul class="en-sources" aria-label="Related dossiers">
+                  {cases.map((record) => (
+                    <li>
+                      <a href={record.href + '#roll-call-' + ballot.id}>
+                        {record.candidateRecord.name} · {record.copy.title}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
               )}
-            </ul>
-          )}
-        </div>
-      </details>
-    ))}
+            </div>
+          </details>
+        ))}
+      </div>
+    </ReadingIndex>
   </section>
+
+  <aside class="en-panel en-stack section-space" aria-labelledby="method">
+    <h2 id="method">How to read a vote</h2>
+    <p>
+      A vote can concern an amendment, a single article, an entire bill or a
+      motion of no confidence. Check the wording and scope before comparing it
+      with a campaign proposal. For a motion of no confidence in the National
+      Assembly, only votes in favour of the motion count towards the required
+      majority.
+    </p>
+    <p>
+      Individual positions come from official roll-call lists. Sitting dates
+      come from the parliamentary record. The date a proposal was checked is
+      shown separately.
+    </p>
+    <nav class="en-chips" aria-label="Further sources">
+      <a href="/en/sources/">Source catalogue</a>
+      <a href="/en/evolution/">How proposals have changed</a>
+      <a href="/en/economy/claims/">Public claims and figures</a>
+    </nav>
+  </aside>
 </Base>
 
+<script>
+  function openLinkedRollCall() {
+    const target = document.getElementById(location.hash.slice(1));
+    if (
+      target instanceof HTMLDetailsElement &&
+      target.matches('.en-vote-entry')
+    )
+      target.open = true;
+  }
+  addEventListener('hashchange', openLinkedRollCall);
+  openLinkedRollCall();
+</script>
+
 <style>
+  .archive-links .en-note,
+  .dossier-vote {
+    display: block;
+  }
   .en-vote-entry {
     border-block-start: 1px solid var(--en-rule);
   }
   .en-vote-entry summary {
     padding-block: 0.65rem;
   }
-  .en-vote-entry summary span {
+  .en-vote-entry summary > span {
     display: block;
     margin-inline-start: 1rem;
     color: var(--en-muted);

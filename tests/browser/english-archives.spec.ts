@@ -1,4 +1,130 @@
 import { expect, test } from '@playwright/test';
+import votes from '../../src/data/legislative-votes.json' with { type: 'json' };
+
+test('English vote overview exposes the complete curated register without JavaScript', async ({
+  browser,
+  baseURL,
+}) => {
+  const context = await browser.newContext({
+    baseURL,
+    javaScriptEnabled: false,
+    viewport: { width: 320, height: 640 },
+  });
+  try {
+    const page = await context.newPage();
+    await page.goto('/en/votes/');
+    const dossiers = page.getByRole('region', {
+      name: 'Dossiers by candidate',
+    });
+    await expect(dossiers.locator('a[href^="/en/votes/"]')).toHaveCount(
+      votes.cases.length,
+    );
+    const rollCalls = page.locator('.en-vote-entry');
+    expect(
+      await rollCalls.evaluateAll((entries) =>
+        entries.map(({ id }) => id).sort(),
+      ),
+    ).toEqual(votes.ballots.map(({ id }) => id).sort());
+    await expect(rollCalls.locator('summary strong[lang="en"]')).toHaveCount(
+      votes.ballots.length,
+    );
+    const vote = page.locator('#an17-10400');
+    await expect(vote.locator(':scope > summary')).toContainText(
+      'Roll call 10400 · Adopted',
+    );
+    await vote.locator(':scope > summary').press('Enter');
+    await expect(
+      vote.getByRole('list', { name: 'Campaign proposals on this topic' }),
+    ).toContainText(
+      'The vote concerned changes to the repayment terms for existing green loans.',
+    );
+    await expect(
+      vote.getByRole('link', { name: 'Official roll call' }),
+    ).toHaveAttribute(
+      'href',
+      'https://www.assemblee-nationale.fr/dyn/17/scrutins/10400',
+    );
+    const archives = page.getByRole('region', {
+      name: 'Parliamentary archives',
+    });
+    await expect(
+      archives.getByRole('link', {
+        name: 'National Assembly roll-call register',
+      }),
+    ).toHaveAttribute('href', '/en/votes/register/');
+    await expect(
+      archives.getByRole('link', {
+        name: 'Senate and European Parliament roll calls',
+      }),
+    ).toHaveAttribute('href', '/en/votes/archives/');
+    await expect(
+      archives.getByRole('link', { name: 'Senate texts and reports' }),
+    ).toHaveAttribute('href', '/en/votes/senate-documents/');
+    expect(
+      await page.locator('html').evaluate((node) => node.scrollWidth),
+    ).toBe(320);
+  } finally {
+    await context.close();
+  }
+});
+
+test('English vote overview filters the selection and opens archived links directly', async ({
+  page,
+}) => {
+  await page.goto('/en/votes/');
+  await page
+    .getByRole('searchbox', {
+      name: 'Search documented roll calls by title or number',
+    })
+    .fill('10505');
+  const motion = page.locator('#an17-10505');
+  await expect(page.locator('.en-vote-entry:visible')).toHaveCount(1);
+  await expect(motion.locator(':scope > summary')).toContainText(
+    'Roll call 10505 · Rejected',
+  );
+  await motion.locator(':scope > summary').press('Enter');
+  await expect(
+    motion.getByText('Only votes in favour', { exact: false }),
+  ).toBeVisible();
+  await expect(
+    motion
+      .getByText('Majority required', { exact: true })
+      .locator('..')
+      .locator('dd'),
+  ).toHaveText('288');
+  await expect(
+    motion.getByRole('link', {
+      name: /final reading of the state budget bill/,
+    }),
+  ).toBeVisible();
+  const chamber = page.getByLabel('Chamber', { exact: true });
+  await chamber.selectOption('Senate');
+  await expect(motion).toBeHidden();
+  await expect(
+    page.getByText('No results. Try clearing the filters.'),
+  ).toBeVisible();
+
+  await page.goto('/en/votes/#an15-389');
+  const debate = page.locator('#an15-389[open]');
+  await expect(debate).toBeVisible();
+  await debate
+    .getByText('Statements in the chamber', { exact: true })
+    .press('Enter');
+  await expect(
+    debate.getByText('He calls for a public debate', { exact: false }),
+  ).toBeVisible();
+  await expect(
+    debate.getByRole('link', {
+      name: /Personal data protection, explanation of vote/,
+    }),
+  ).toHaveCount(2);
+  await expect(
+    debate.getByRole('link', { name: /Jean-Luc Mélenchon/ }),
+  ).toHaveAttribute(
+    'href',
+    '/en/votes/melenchon-controle-cnil/#roll-call-an15-389',
+  );
+});
 
 test('English archives translate the cited edition of a policy and a parliamentary vote', async ({
   page,

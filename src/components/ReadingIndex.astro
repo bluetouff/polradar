@@ -8,8 +8,19 @@ interface Props {
   label: string;
   search?: string;
   topics?: string[];
+  topicLabel?: string;
+  allTopicsLabel?: string;
 }
-const { id, total, language = 'fr', label, search, topics } = Astro.props;
+const {
+  id,
+  total,
+  language = 'fr',
+  label,
+  search,
+  topics,
+  topicLabel,
+  allTopicsLabel,
+} = Astro.props;
 const en = language === 'en';
 ---
 
@@ -24,8 +35,13 @@ const en = language === 'en';
         aria-label={search}
       />
       {topics && (
-        <select name="topic" aria-label={en ? 'Topic' : 'Thème'}>
-          <option value="">{en ? 'All topics' : 'Tous les thèmes'}</option>
+        <select
+          name="topic"
+          aria-label={topicLabel ?? (en ? 'Topic' : 'Thème')}
+        >
+          <option value="">
+            {allTopicsLabel ?? (en ? 'All topics' : 'Tous les thèmes')}
+          </option>
           {topics.map((t) => (
             <option>{t}</option>
           ))}
