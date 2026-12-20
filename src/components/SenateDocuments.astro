@@ -8,7 +8,12 @@ import {
 } from '../lib/senate-document-titles';
 import { englishDate, englishCandidatePath } from '../lib/english';
 import { englishMentions } from '../lib/english-parliament';
-import { senateGroups, senateRegister } from '../lib/senate-documents';
+import { officialParliamentURL } from '../lib/parliament-search-types';
+import {
+  senateDocumentPageSize,
+  senateGroups,
+  senateRegister,
+} from '../lib/senate-documents';
 import '../styles/parliamentary-register.css';
 
 interface Props {
@@ -33,8 +38,12 @@ const overallTitle = en
   : 'Textes et rapports du Sénat';
 const current = senateGroups.find((g) => g.id === groupId);
 const total = current?.rows.length ?? 0;
-const pages = Math.ceil(total / 24);
-const rows = current?.rows.slice((page - 1) * 24, page * 24) ?? [];
+const pages = Math.ceil(total / senateDocumentPageSize);
+const rows =
+  current?.rows.slice(
+    (page - 1) * senateDocumentPageSize,
+    page * senateDocumentPageSize,
+  ) ?? [];
 const pageLink = (n: number) =>
   root + groupId + '/' + (n > 1 ? n + '/' : '') + '#documents';
 const first = senateRegister.documents.at(-1)!;
@@ -78,7 +87,7 @@ const title = current
     ) : (
       <p>
         {en
-          ? 'Senate documents signed by Jean-Luc Mélenchon or Bruno Retailleau, and documents for which the Senate lists either as chair.'
+          ? 'Senate documents that list Jean-Luc Mélenchon or Bruno Retailleau as a signatory or chair.'
           : 'Les documents déposés au Sénat que Jean-Luc Mélenchon ou Bruno Retailleau ont signés, ou pour lesquels le Sénat indique un rôle de président.'}
       </p>
     )}
@@ -141,17 +150,17 @@ const title = current
       <div class="parl-grid senate-documents">
         {rows.map((doc) => {
           const reviewed = senateDocumentTitle(doc.id, doc.titre);
+          const type = en ? englishSenateDocumentType(doc.nature) : undefined;
+          const source = officialParliamentURL(doc.source);
+          const path = new URL(source).pathname;
+          const filing = path.startsWith('/seances/');
           const original =
             doc.titre.charAt(0).toLocaleUpperCase('fr') + doc.titre.slice(1);
           return (
-            <article class="parl-card">
+            <article class="parl-card" id={doc.id}>
               <div class="parl-card-meta">
                 <time datetime={doc.dateDepot}>{formatDay(doc.dateDepot)}</time>
-                <span>
-                  {en
-                    ? (englishSenateDocumentType(doc.nature) ?? doc.nature)
-                    : doc.nature}
-                </span>
+                <span lang={type ? 'en' : 'fr'}>{type ?? doc.nature}</span>
               </div>
               <ParliamentaryTitle
                 {original}
@@ -179,9 +188,21 @@ const title = current
                   </li>
                 ))}
               </ul>
-              <a class="parl-source" href={doc.source} rel="noreferrer">
-                {en ? 'Senate document No.' : 'Document du Sénat n°'}{' '}
-                {doc.numero} ↗
+              <a
+                class="parl-source"
+                href={source}
+                hreflang="fr"
+                rel="noreferrer"
+              >
+                {filing
+                  ? en
+                    ? 'Official filing record for No.'
+                    : 'Compte rendu officiel du dépôt du n°'
+                  : en
+                    ? 'Senate document No.'
+                    : 'Document du Sénat n°'}{' '}
+                {doc.numero}
+                {path.endsWith('.pdf') ? ' (PDF)' : ''} ↗
               </a>
             </article>
           );
@@ -211,12 +232,12 @@ const title = current
     <h2>{en ? 'Register sources' : 'Sources du registre'}</h2>
     <p>
       {en
-        ? 'The Senate links each signature to the senator’s official ID. The register gives their role and term of office when the text was tabled. The source database contains'
-        : 'Le Sénat rattache chaque signature au matricule de son auteur. Le registre donne son rôle et son mandat au dépôt. Le relevé compte'}{' '}
+        ? 'The register uses the Senate’s official member IDs to identify the senator, their role and their term of office when the document was filed. The source database lists'
+        : 'Le registre utilise les matricules du Sénat pour identifier le sénateur, son rôle et son mandat au moment du dépôt. La base source recense'}{' '}
       {senateRegister.signaturesSansDocument.length}{' '}
       {en
-        ? 'signatures whose documents are missing. Presidential campaign commitments are listed in the'
-        : 'signatures dont le document manque dans la base. Les engagements de la campagne présidentielle figurent dans'}{' '}
+        ? 'signatures for which it has no matching document. Presidential campaign commitments appear in the'
+        : 'signatures sans document associé. Les engagements de la campagne présidentielle figurent dans'}{' '}
       <a href={en ? '/en/proposals/' : '/mesures/'}>
         {en ? 'campaign programmes' : 'les programmes'}
       </a>

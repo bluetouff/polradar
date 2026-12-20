@@ -54,12 +54,16 @@ export const senateGroups = [
     })),
 ];
 
+export const senateDocumentPageSize = 24;
 export const senateDocumentPaths = () => [
   { params: { selection: undefined }, props: { groupId: '', page: 1 } },
   ...senateGroups.flatMap((g) =>
-    Array.from({ length: Math.ceil(g.rows.length / 24) }, (_, i) => ({
-      params: { selection: g.id + (i ? '/' + (i + 1) : '') },
-      props: { groupId: g.id, page: i + 1 },
-    })),
+    Array.from(
+      { length: Math.ceil(g.rows.length / senateDocumentPageSize) },
+      (_, i) => ({
+        params: { selection: g.id + (i ? '/' + (i + 1) : '') },
+        props: { groupId: g.id, page: i + 1 },
+      }),
+    ),
   ),
 ];

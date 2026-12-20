@@ -33,6 +33,13 @@ class SenateDocuments(unittest.TestCase):
         self.assertEqual((municipales['dateDepot'],municipales['signatures'][0]['role'],municipales['signatures'][0]['personne']),('1999-12-11','coauteur','86039K'))
         self.assertEqual(DOCS['senat-rapport-r10-302']['titre'],"La neutralité de l'Internet")
         self.assertEqual(DOCS['senat-rapport-ga137']['signatures'][0]['role'],'président')
+    def test_titres_des_depots_et_compte_rendu_officiel(self):
+        notice=DOCS['senat-texte-1708']
+        self.assertEqual(notice['numero'],'493')
+        self.assertEqual(notice['source'],'https://www.senat.fr/seances/s199806/s19980611/sc19980611088.html')
+        self.assertEqual(DOCS['senat-texte-1709']['titre'],"relative à l'élection des députés et à l'élection des conseillers généraux")
+        self.assertEqual(DOCS['senat-texte-21327']['titre'],"relative à la prévention des risques miniers après la fin de l'exploitation")
+        self.assertEqual(DOCS['senat-texte-83423']['titre'],'tendant à assurer une gestion effective du risque de submersion marine')
     def test_chemins_du_senat(self):
         path=IMPORT['relative_path']
         for value in ('../ppl.html','https://ailleurs.fr/ppl.html','/ppl.html','notice%2failleurs'):

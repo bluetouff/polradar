@@ -22,6 +22,24 @@ official = 'https://www.senat.fr/'
 KNOWN_ROLES = {'o': 'primo-signataire', 'n': 'coauteur', 'p': 'président'}
 HEADER = re.compile(rb'^COPY ([a-z_]+) \(([a-z_0-9, ]+)\) FROM stdin;\r?\n$')
 
+# DOSLEG sometimes uses a consolidated bill's title for multiple deposits.
+# Use the heading of the numbered text and the sitting record when its link
+# leads to a different deposit.
+DEPOSIT_CORRECTIONS = {
+    ('1708', '493', 'leg/ppl98-493.html'): {
+        'source': official + 'seances/s199806/s19980611/sc19980611088.html',
+    },
+    ('1709', '494', 'leg/ppl97-494.html'): {
+        'titre': "relative à l'élection des députés et à l'élection des conseillers généraux",
+    },
+    ('21327', '229', 'leg/ppl97-229.html'): {
+        'titre': "relative à la prévention des risques miniers après la fin de l'exploitation",
+    },
+    ('83423', '172', 'leg/ppl10-172.html'): {
+        'titre': 'tendant à assurer une gestion effective du risque de submersion marine',
+    },
+}
+
 def records(cache, names):
     with ZipFile(cache / 'dosleg.zip') as archive:
         require(archive.namelist() == ['dosleg.sql'] and archive.getinfo('dosleg.sql').file_size <= 192 << 20, 'Archive DOSLEG non reconnue')
@@ -155,6 +173,7 @@ def generate(cache, fetch, consulted):
             'dossierDOSLEG': sid,
             'source': source,
         }
+        record.update(DEPOSIT_CORRECTIONS.get((code, number, source.removeprefix(official)), {}))
         if nid in documents:
             require(record == {k:documents[nid][k]for k in record},'Deux actes incompatibles sous la même référence')
         else:
