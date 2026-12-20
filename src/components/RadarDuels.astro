@@ -1,14 +1,31 @@
 ---
-import { documentedPolls, formatDate } from '../lib/data';
+import CandidatePortrait from './CandidatePortrait.astro';
+import EnglishPollSources from './EnglishPollSources.astro';
+import { englishPollCopy, englishPollChoice } from '../lib/english-poll-labels';
+import {
+  englishPollObservation,
+  englishPollRecordPath,
+  pollValue,
+} from '../lib/english-polls';
+import { englishDate } from '../lib/english';
+import { points } from '../lib/radar/exploration.mjs';
+import { candidates, documentedPolls, formatDate } from '../lib/data';
 import RadarSplit from './RadarSplit.astro';
 import RadarChooser from './RadarChooser.astro';
 import { comparisonSurveys, evidenceFor } from '../lib/radar/data';
 import { percent, reading } from '../lib/radar/graphics.mjs';
 
 interface Props {
+  language?: 'fr' | 'en';
   survey?: (typeof comparisonSurveys)[number];
 }
-const { survey } = Astro.props;
+const { survey, language = 'fr' } = Astro.props;
+const en = language === 'en';
+const t = (fr: string, english: string) => (en ? english : fr);
+const fmt = new Intl.NumberFormat(t('fr-FR', 'en-GB'));
+const name = (choice: string) => (en ? englishPollChoice(choice) : choice);
+const people = new Map(candidates.map((c) => [c.id, c]));
+
 const groups = (survey ? [survey] : comparisonSurveys)
   .filter((item) => item.duels.length > 0)
   .map((item) => ({
@@ -24,7 +41,7 @@ const choose = !survey && groups.length > 1;
 
 {groups.length > 0 && (
   <section class="radar-section" id="duels" aria-labelledby="titre-duels">
-    <h2 id="titre-duels">Duels de second tour</h2>
+    <h2 id="titre-duels">{t('Duels de second tour', 'Run-off matchups')}</h2>
     {choose && (
       <RadarChooser
         scope="duels"
@@ -56,6 +73,31 @@ const choose = !survey && groups.length > 1;
                 <a href={group.href}>Ouvrir l’enquête</a>
               </p>
             )}
+            {survey && (
+              <p class="rs-duel-guide">
+                <strong>
+                  {group.institute} ·{' '}
+                  {en ? englishDate(group.end) : formatDate(group.end)}
+                </strong>
+                {' · '}
+                {common
+                  ? t(
+                      name(common.name) +
+                        ' face à ' +
+                        duels.length +
+                        ' adversaires.',
+                      name(common.name) +
+                        ' against ' +
+                        duels.length +
+                        ' opponents.',
+                    ) + ' '
+                  : ''}
+                {t(
+                  'Chaque ligne représente un duel distinct. Le trait marque 50 % des intentions exprimées.',
+                  'Each row is a separate matchup. The marker shows 50% of expressed preferences.',
+                )}
+              </p>
+            )}
             <ul class="radar-duels" role="list">
               {duels.map(({ id, rows, noIntention, usefulSample }) => {
                 const evidence = evidenceFor(id);
@@ -68,65 +110,137 @@ const choose = !survey && groups.length > 1;
                     ? null
                     : documentedPolls.find((poll) => poll.id === id)
                         ?.noIntentionNote;
+                const note =
+                  noIntentionNote &&
+                  (en
+                    ? englishPollCopy(noIntentionNote, 'noIntentionNotes')
+                    : { language: 'fr', text: noIntentionNote });
+                const gap =
+                  left.percentage !== null &&
+                  right.percentage !== null &&
+                  left.below == null &&
+                  right.below == null
+                    ? Math.abs(points(left.percentage, right.percentage))
+                    : null;
                 return (
                   <li id={id} data-duel>
-                    <dl class="radar-duel-pair">
-                      {[left, right].map((row) => (
-                        <div data-duel-score>
-                          <dt>{row.name}</dt>
-                          <dd>
-                            {reading(
-                              row.percentage,
-                              'non-publie',
-                              row.below ?? null,
-                            )}
-                          </dd>
-                        </div>
-                      ))}
-                    </dl>
-                    <RadarSplit
-                      left={left.below == null ? left.percentage : null}
-                      right={right.below == null ? right.percentage : null}
-                    />
-                    <p class="radar-duel-base">
-                      {usefulSample === null ? (
-                        'Scores parmi les personnes ayant exprimé un choix. Le nombre de personnes est inconnu.'
-                      ) : (
-                        <>
-                          Scores calculés sur{' '}
-                          <strong>
-                            {`${usefulSample.toLocaleString('fr-FR')} intentions de vote exprimées.`}
-                          </strong>
-                        </>
+                    <div class="rs-duel-line">
+                      <dl class="radar-duel-pair">
+                        {[left, right].map((row) => {
+                          const person = people.get(row.id);
+                          return (
+                            <div data-duel-score>
+                              <dt>
+                                {survey && person && (
+                                  <CandidatePortrait
+                                    candidate={person}
+                                    compact
+                                    {language}
+                                  />
+                                )}
+                                <span>{name(row.name)}</span>
+                              </dt>
+                              <dd>
+                                {en
+                                  ? pollValue({
+                                      value: row.percentage,
+                                      below: row.below ?? null,
+                                      tested: true,
+                                    })
+                                  : reading(
+                                      row.percentage,
+                                      'non-publie',
+                                      row.below ?? null,
+                                    )}
+                              </dd>
+                            </div>
+                          );
+                        })}
+                      </dl>
+                      {survey && gap !== null && (
+                        <p class="rs-duel-gap">
+                          {gap === 0
+                            ? t('Égalité', 'Tie')
+                            : t(
+                                'Écart de ' +
+                                  fmt.format(gap) +
+                                  (gap < 2 ? ' point' : ' points'),
+                                fmt.format(gap) +
+                                  (gap === 1 ? ' point' : ' points') +
+                                  ' apart',
+                              )}
+                        </p>
                       )}
-                    </p>
-                    {noIntention !== null && (
+                      <RadarSplit
+                        left={left.below == null ? left.percentage : null}
+                        right={right.below == null ? right.percentage : null}
+                      />
+                    </div>
+                    <div class="rs-duel-document">
                       <p class="radar-duel-base">
-                        <strong>{percent(noIntention)}</strong> sans intention
-                        exprimée. {noIntentionNote}
+                        {usefulSample === null ? (
+                          t(
+                            'Scores parmi les personnes ayant exprimé un choix. Le nombre de personnes est inconnu.',
+                            'Scores among those who expressed a preference. Sample size not reported.',
+                          )
+                        ) : (
+                          <>
+                            {t('Scores calculés sur ', 'Based on ')}
+                            <strong>
+                              {fmt.format(usefulSample)}
+                              {t(
+                                ' intentions de vote exprimées.',
+                                ' expressed preferences.',
+                              )}
+                            </strong>
+                          </>
+                        )}
                       </p>
-                    )}
-                    <p class="radar-duel-references">
-                      {(survey ||
-                        evidence.end !== group.end ||
-                        evidence.institute !== group.institute) && (
-                        <span>
-                          {evidence.institute} · Terrain terminé le{' '}
-                          <time datetime={evidence.end}>
-                            {formatDate(evidence.end)}
-                          </time>
-                        </span>
+                      {noIntention !== null && (
+                        <p class="radar-duel-base">
+                          <strong>
+                            {en
+                              ? fmt.format(noIntention) + '%'
+                              : percent(noIntention)}
+                          </strong>
+                          {t(
+                            ' sans intention exprimée. ',
+                            ' expressed no preference. ',
+                          )}
+                          {note && (
+                            <span lang={note.language}>{note.text}</span>
+                          )}
+                        </p>
                       )}
-                      <a href={evidence.result.url} rel="noreferrer">
-                        Résultats, p. {evidence.result.page}
-                      </a>
-                      {evidence.notice.url !== evidence.result.url && (
-                        <a href={evidence.notice.url} rel="noreferrer">
-                          Notice, p. {evidence.notice.page}
+                      <p class="radar-duel-references">
+                        {!survey &&
+                          (evidence.end !== group.end ||
+                            evidence.institute !== group.institute) && (
+                            <span>
+                              {evidence.institute} · Terrain terminé le{' '}
+                              <time datetime={evidence.end}>
+                                {formatDate(evidence.end)}
+                              </time>
+                            </span>
+                          )}
+                        <a href={evidence.result.url} rel="noreferrer">
+                          {t('Résultats, p. ', 'Results, p. ')}
+                          {evidence.result.page}
                         </a>
+                        {evidence.notice.url !== evidence.result.url && (
+                          <a href={evidence.notice.url} rel="noreferrer">
+                            {t('Notice, p. ', 'Notice, p. ')}
+                            {evidence.notice.page}
+                          </a>
+                        )}
+                        <a href={en ? englishPollRecordPath(id) : evidence.url}>
+                          {t('Détail du duel', 'Full matchup')}
+                        </a>
+                      </p>
+                      {en && (
+                        <EnglishPollSources poll={englishPollObservation(id)} />
                       )}
-                      <a href={evidence.url}>Détail du duel</a>
-                    </p>
+                    </div>
                   </li>
                 );
               })}

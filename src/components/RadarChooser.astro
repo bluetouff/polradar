@@ -10,6 +10,7 @@ interface Props {
   scope: string;
   selectedId?: string;
   fixedGroup?: boolean;
+  stepper?: boolean;
   language?: 'fr' | 'en';
 }
 const {
@@ -19,6 +20,7 @@ const {
   scope,
   selectedId,
   fixedGroup,
+  stepper,
   language = 'fr',
 } = Astro.props;
 const selectedGroup = groups.find(({ items }) =>
@@ -43,13 +45,42 @@ const selectedItem = selectedGroup?.items.find(({ id }) => id === selectedId);
           ))}
         </select>
       </div>
-      <div>
+      <div class:list={{ 'rs-picker': stepper }}>
+        {stepper && (
+          <button
+            type="button"
+            data-step="-1"
+            disabled
+            aria-label={
+              language === 'en'
+                ? 'Previous comparison'
+                : 'Comparaison précédente'
+            }
+          >
+            ←
+          </button>
+        )}
         <label for={scope + '-selection'}>{itemLabel}</label>
         <select id={scope + '-selection'} disabled>
           {selectedItem && (
             <option value={selectedItem.id}>{selectedItem.label}</option>
           )}
         </select>
+        {stepper && (
+          <>
+            <button
+              type="button"
+              data-step="1"
+              disabled
+              aria-label={
+                language === 'en' ? 'Next comparison' : 'Comparaison suivante'
+              }
+            >
+              →
+            </button>
+            <span role="status" class="radar-sr"></span>
+          </>
+        )}
       </div>
     </div>
     <noscript>
@@ -115,6 +146,13 @@ const selectedItem = selectedGroup?.items.find(({ id }) => id === selectedId);
         ...(groups.get(groupId) ?? []).map((option) => option.cloneNode(true)),
       );
       select.value = value;
+      const status = chooser.querySelector('[role="status"]');
+      if (status)
+        status.textContent =
+          select.selectedOptions[0].textContent +
+          ' · ' +
+          document.getElementById(value)?.querySelector('.rs-cap h3')
+            ?.textContent;
       const source = shared.get(value);
       if (source)
         document
@@ -145,6 +183,17 @@ const selectedItem = selectedGroup?.items.find(({ id }) => id === selectedId);
         show(panels?.querySelector<HTMLElement>('[data-default]')?.id ?? '');
     }
 
+    for (const step of chooser.querySelectorAll<HTMLButtonElement>(
+      '[data-step]',
+    )) {
+      step.addEventListener('click', () => {
+        const n = select.options.length;
+        const index =
+          (select.selectedIndex + Number(step.dataset.step) + n) % n;
+        choose(select.options[index].value);
+      });
+      step.disabled = false;
+    }
     group.addEventListener('change', () =>
       choose(groups.get(group.value)?.[0]?.value ?? ''),
     );

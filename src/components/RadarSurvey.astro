@@ -1,0 +1,92 @@
+---
+import RadarPairs from './RadarPairs.astro';
+import RadarByCandidate from './RadarByCandidate.astro';
+import SurveyReadings from './SurveyReadings.astro';
+import { comparisonSurveys, evidenceFor } from '../lib/radar/data';
+import { frontCopy, type Language } from '../lib/radar/front';
+import { explorer } from '../lib/radar/explorer-data';
+import { englishExplorer } from '../lib/radar/english-explorer';
+import { englishPollSurveyPath } from '../lib/english-polls';
+import { pollCommissioner } from '../lib/poll-commissioner';
+import '../styles/radar-front.css';
+import '../styles/radar-survey.css';
+
+interface Props {
+  survey: (typeof comparisonSurveys)[number];
+  title: string;
+  language: Language;
+}
+const { survey, language, title } = Astro.props;
+const en = language === 'en';
+const data = en ? englishExplorer : explorer;
+const copy = frontCopy(language, data.people);
+const { t } = copy;
+const reference = evidenceFor(
+  survey.firstRoundPairs[0]?.aId ?? survey.duels[0].id,
+);
+const eligible = new Set(survey.firstRoundPairs.flatMap((p) => [p.aId, p.bId]));
+const rows = data.rows.filter(
+  (row) => row.survey === survey.id && eligible.has(row.id),
+);
+const dates = new Intl.DateTimeFormat(en ? 'en-GB' : 'fr-FR', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+  timeZone: 'UTC',
+}).formatRange(new Date(reference.start), new Date(survey.end));
+---
+
+<div class="rs-survey">
+  <header class="rs-heading">
+    <a href={t('/radar/enquetes/', '/en/radar/surveys/')}>
+      ← {t('Enquêtes du Radar', 'Radar surveys')}
+    </a>
+    <h1>{title}</h1>
+    <div>
+      <p>
+        {survey.institute} {t('pour', 'for')}{' '}
+        {pollCommissioner(reference.commissioner, language)} ·{' '}
+        {t('Terrain', 'Fieldwork')} {dates}
+      </p>
+      <a
+        href={
+          t('/radar/analyses/', '/en/radar/analysis/') +
+          '#vue=lecture&enquete=' +
+          survey.id
+        }
+      >
+        {t(
+          'Lire les résultats en six questions',
+          'Read this poll in six questions',
+        )}{' '}
+        →
+      </a>
+    </div>
+  </header>
+  <RadarPairs {survey} {language} />
+  {rows.length > 1 && (
+    <div class="rf rs-follow">
+      <RadarByCandidate {rows} {copy} {language} onSurvey />
+    </div>
+  )}
+  <nav
+    class="radar-reading"
+    aria-label={t('Documentation de l’enquête', 'Survey documentation')}
+  >
+    <SurveyReadings
+      sources={[reference.notice.id, reference.result.id]}
+      {language}
+    />
+    {en && (
+      <a href={englishPollSurveyPath(survey.id)}>
+        All scenarios and original notices
+      </a>
+    )}
+    <a href={t('/radar/#methode', '/en/radar/#method')}>
+      {t('Méthode du Radar', 'Radar method')}
+    </a>
+    <a href="/api/radar/v1.json">
+      {t('Résultats et sources (JSON)', 'Results and sources (JSON)')}
+    </a>
+  </nav>
+</div>

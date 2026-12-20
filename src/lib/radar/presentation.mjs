@@ -2,6 +2,8 @@ import { dayDifference, radarPollTitle, recentDays } from './polls.mjs';
 
 /** @param {string} title @param {number | undefined} count */
 export function scenarioDisplayTitle(title, count) {
+  if (title === 'First round · Expanded field' && count)
+    return `First round · ${count} candidates`;
   return title === 'Premier tour · offre élargie' && count
     ? `Premier tour · ${count} noms proposés`
     : title;

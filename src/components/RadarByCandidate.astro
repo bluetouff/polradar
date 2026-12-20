@@ -7,11 +7,12 @@ import { comparisonSurveys } from '../lib/radar/data';
 interface Props {
   rows: Row[];
   selected?: string;
+  onSurvey?: boolean;
   pivot?: string;
   language: Language;
   copy: Copy;
 }
-const { rows, selected, pivot, language, copy } = Astro.props;
+const { rows, selected, pivot, language, copy, onSurvey } = Astro.props;
 const { t, name, percent, portraits, info } = copy;
 const lists = rows.map(info).sort((a, b) => a.page - b.page);
 const first = lists[0];
@@ -128,9 +129,11 @@ const active = options.find((o) => o.id === initial)!;
       'Each row is a different list in the same poll. Ranks follow the published scores, even when the gaps are small.',
     )}
   </p>
-  <a class="rf-all" href={href}>
-    {t('Toutes les listes et les scores', 'All lists and scores')} →
-  </a>
+  {!onSurvey && (
+    <a class="rf-all" href={href}>
+      {t('Toutes les listes et les scores', 'All lists and scores')} →
+    </a>
+  )}
 </section>
 <script>
   const select = document.querySelector<HTMLSelectElement>('.rf-select select');

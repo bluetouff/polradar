@@ -1,17 +1,8 @@
 ---
-import SurveyReadings from '../../../../components/SurveyReadings.astro';
+import RadarSurvey from '../../../../components/RadarSurvey.astro';
 import Base from '../../../../layouts/Base.astro';
-import { pollCommissioner } from '../../../../lib/poll-commissioner';
-import EnglishPollTable from '../../../../components/EnglishPollTable.astro';
-import EnglishPollSources from '../../../../components/EnglishPollSources.astro';
-import { comparisonSurveys, evidenceFor } from '../../../../lib/radar/data';
-import { pairNoiseThreshold } from '../../../../lib/radar/presentation.mjs';
-import {
-  englishPollComparison,
-  englishPollObservation,
-  englishPollSurveyPath,
-  fieldwork,
-} from '../../../../lib/english-polls';
+import { comparisonSurveys } from '../../../../lib/radar/data';
+import { englishDate } from '../../../../lib/english';
 import '../../../../styles/radar.css';
 import '../../../../styles/english.css';
 
@@ -23,11 +14,16 @@ export function getStaticPaths() {
 }
 
 const { survey } = Astro.props;
-const reference = evidenceFor(
-  survey.firstRoundPairs[0]?.aId ?? survey.duels[0].id,
-);
-const number = new Intl.NumberFormat('en-GB', { maximumFractionDigits: 2 });
-const title = survey.institute + ' · ' + fieldwork(reference);
+const scope = survey.firstRoundCount
+  ? survey.firstRoundCount + ' first-round scenarios'
+  : survey.duels.length +
+    (survey.duels.length === 1 ? ' run-off' : ' run-offs');
+const title =
+  survey.institute +
+  ', ' +
+  englishDate(survey.published ?? survey.end) +
+  ' · ' +
+  scope;
 ---
 
 <Base
@@ -42,74 +38,5 @@ const title = survey.institute + ' · ' + fieldwork(reference);
   }
   mainClass="radar en-shell"
 >
-  <header class="page-title">
-    <a href="/en/radar/surveys/">← Radar survey comparisons</a>
-    <h1>{title}</h1>
-    <p>
-      {survey.institute} for {pollCommissioner(reference.commissioner, 'en')} ·
-      Fieldwork {fieldwork(reference)}
-    </p>
-    <a href={englishPollSurveyPath(survey.id)}>
-      All scenarios and original notices
-    </a>
-    <a href={'/en/radar/analysis/#vue=lecture&enquete=' + survey.id}>
-      Read this poll in six questions
-    </a>
-  </header>
-  {survey.firstRoundPairs.length > 0 && (
-    <section
-      class="en-panel en-stack section-space"
-      aria-labelledby="first-round"
-    >
-      <h2 id="first-round">First-round comparisons</h2>
-      {survey.firstRoundPairs.map((pair, index) => {
-        const poll = englishPollComparison(pair);
-        const evidence = poll.series.map(({ evidence }) => evidence);
-        const cue = pairNoiseThreshold(
-          evidence[0].usefulSample,
-          evidence[1].usefulSample,
-        );
-        return (
-          <details id={pair.id} open={index === 0}>
-            <summary>
-              Comparison {index + 1}
-              {' · '}
-              pages {evidence.map(({ result }) => result.page).join(' and ')}
-            </summary>
-            <EnglishPollTable {poll} />
-            {cue !== null && (
-              <p>
-                The smaller effective sample gives an indicative threshold of{' '}
-                {number.format(cue)} percentage points.
-              </p>
-            )}
-            <EnglishPollSources {poll} />
-          </details>
-        );
-      })}
-    </section>
-  )}
-  {survey.duels.length > 0 && (
-    <section class="en-panel en-stack section-space" aria-labelledby="duels">
-      <h2 id="duels">Run-off matchups</h2>
-      {survey.duels.map(({ id, rows }) => {
-        const poll = englishPollObservation(id);
-        return (
-          <details id={id} open={survey.duels.length === 1}>
-            <summary>{rows.map(({ name }) => name).join(' vs ')}</summary>
-            <EnglishPollTable {poll} />
-            <EnglishPollSources {poll} />
-          </details>
-        );
-      })}
-    </section>
-  )}
-  <nav class="radar-reading" aria-label="Survey documentation">
-    <SurveyReadings
-      sources={[reference.notice.id, reference.result.id]}
-      language="en"
-    />
-    <a href="/en/radar/#method">Radar method</a>
-    <a href="/api/radar/v1.json">Results and sources (JSON)</a>
-  </nav>
+  <RadarSurvey {survey} {title} language="en" />
 </Base>

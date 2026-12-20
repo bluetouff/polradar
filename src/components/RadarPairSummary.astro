@@ -1,0 +1,233 @@
+---
+import CandidatePortrait from './CandidatePortrait.astro';
+import { candidates } from '../lib/data';
+import { evidenceFor, type pairs } from '../lib/radar/data';
+import {
+  listChanges,
+  pairDifferences,
+} from '../lib/radar/survey-comparison.mjs';
+import { englishPollChoice } from '../lib/english-poll-labels';
+
+interface Props {
+  pair: (typeof pairs)[number];
+  names: [string, string];
+  language: 'fr' | 'en';
+  threshold: number | null;
+  scale: number;
+}
+const { pair, names, threshold, language, scale } = Astro.props;
+const en = language === 'en';
+const t = (fr: string, english: string) => (en ? english : fr);
+const person = (name: string) => (en ? englishPollChoice(name) : name);
+const fmt = new Intl.NumberFormat(en ? 'en-GB' : 'fr-FR', {
+  maximumFractionDigits: 2,
+});
+const list = new Intl.ListFormat(en ? 'en-GB' : 'fr-FR');
+const percentage = (n: number) => fmt.format(n) + t(' %', '%');
+const gap = (n: number) =>
+  fmt.format(n) +
+  (en ? (n === 1 ? ' point' : ' points') : n < 2 ? ' point' : ' points');
+const { single, sides } = listChanges(pair);
+const numbers = [pair.aNumber, pair.bNumber];
+const comparable = pairDifferences(pair.results);
+const changing = comparable.filter((row) => row.delta !== 0);
+const first = changing[0];
+const visible = changing.slice(0, 3);
+const short = (n: number) => t('liste ', 'list ') + n;
+const main = !comparable.length
+  ? t(
+      'Aucun écart chiffrable entre les listes',
+      'No scores can be compared directly',
+    )
+  : !first
+    ? t(
+        'Tous les scores comparables sont identiques',
+        'All comparable scores are identical',
+      )
+    : changing.length === 1
+      ? t(
+          gap(Math.abs(first.delta)) + ' d’écart',
+          'Gap of ' + gap(Math.abs(first.delta)),
+        )
+      : t(
+          'Jusqu’à ' + gap(Math.abs(first.delta)) + ' d’écart',
+          'Gaps of up to ' + gap(Math.abs(first.delta)),
+        );
+---
+
+<div class="rs-overview">
+  <dl class="radar-hypothesis-names rs-lists">
+    {sides.map(({ count, only }, i) => {
+      const source = evidenceFor(i ? pair.bId : pair.aId);
+      const title = single
+        ? (only.length ? t('Avec ', 'With ') : t('Sans ', 'Without ')) +
+          person(single)
+        : names[i];
+      const extra = (i ? pair.added : pair.removed).map(person);
+      const examples = list.format(only.slice(0, 3).map(person));
+      return (
+        <div>
+          <dt>
+            {t('Hypothèse ', 'Scenario ')}
+            {numbers[i]}
+          </dt>
+          <dd>
+            <strong>{title}</strong>
+            {!title.startsWith(count + ' ') && (
+              <span class="rs-count">
+                {count}
+                {t(' noms', ' candidates')}
+                <span class="rs-long">
+                  {t(' proposés dans cette liste.', ' on this list.')}
+                </span>
+              </span>
+            )}
+            <a
+              href={source.result.url}
+              rel="noreferrer"
+              aria-label={
+                t('Résultats de l’hypothèse ', 'Results for scenario ') +
+                numbers[i] +
+                ', page ' +
+                source.result.page
+              }
+            >
+              {t('Résultats, p. ', 'Results, p. ')}
+              {source.result.page} ↗
+            </a>
+          </dd>
+          {!single && only.length > 0 && (
+            <dd class="rs-only">
+              {only.length > 3 ? (
+                <>
+                  <span>
+                    {t(
+                      only.length + ' noms proposés ici seulement',
+                      only.length + ' candidates only on this list',
+                    )}
+                    <span class="rs-long">
+                      {t(', dont ', ', including ')}
+                      {examples}
+                    </span>
+                  </span>
+                  <details>
+                    <summary>
+                      {t(
+                        'Voir les ' + only.length + ' noms',
+                        'See all ' + only.length + ' names',
+                      )}
+                    </summary>
+                    <p>{list.format(extra)}</p>
+                  </details>
+                </>
+              ) : (
+                <span>
+                  {t('Ici seulement · ', 'Only here · ')}
+                  {examples}
+                </span>
+              )}
+            </dd>
+          )}
+        </div>
+      );
+    })}
+  </dl>
+  <div class="rs-balance">
+    <div class="rs-cap">
+      <h3>{main}</h3>
+      {visible.length > 0 && (
+        <span>
+          <span class="rs-long">
+            {t('Échelle commune de ', 'Shared scale from ')}
+          </span>
+          {t('0 à ', '0 to ')}
+          {percentage(scale)}
+        </span>
+      )}
+    </div>
+    {visible.length > 0 && (
+      <ol
+        role="list"
+        aria-label={t(
+          'Plus grands écarts entre les scores publiés dans les deux listes',
+          'Largest differences for candidates with scores on both lists',
+        )}
+      >
+        {visible.map(({ id, name, a, b, delta }) => {
+          const candidate = candidates.find((c) => c.id === id);
+          const higher = delta > 0 ? pair.bNumber : pair.aNumber;
+          return (
+            <li
+              data-difference={id}
+              data-small={
+                (threshold !== null && Math.abs(delta) <= threshold) ||
+                undefined
+              }
+            >
+              <div class="rs-person">
+                {candidate && (
+                  <CandidatePortrait candidate={candidate} {language} compact />
+                )}
+                <b>{person(name)}</b>
+                <span>
+                  {gap(Math.abs(delta))}
+                  {t(' de plus dans la ', ' higher on ')}
+                  {short(higher)}
+                </span>
+              </div>
+              {[a, b].map((value, index) => (
+                <div class={index ? 'rs-b' : 'rs-a'}>
+                  <strong>
+                    <span class="radar-sr">{short(numbers[index])} · </span>
+                    {percentage(value)}
+                  </strong>
+                  <svg
+                    viewBox={'0 0 ' + scale + ' 10'}
+                    preserveAspectRatio="none"
+                    aria-hidden="true"
+                  >
+                    <rect width={scale} height="10" />
+                    <rect
+                      x={index ? 0 : scale - value}
+                      width={value}
+                      height="10"
+                    />
+                  </svg>
+                </div>
+              ))}
+            </li>
+          );
+        })}
+      </ol>
+    )}
+    <p class="rs-guide">
+      {changing.length === 1 &&
+        t(
+          'Un seul score comparable change. ',
+          'Only one comparable score differs. ',
+        )}
+      {changing.length > visible.length &&
+        t(
+          'Les trois plus grands écarts sont affichés. ',
+          'The three largest differences are shown. ',
+        )}
+      {t(
+        'Intentions de vote exprimées dans un même sondage. Ces écarts ne mesurent pas des transferts de voix.',
+        'Shares of expressed preferences in one poll. Differences do not measure vote transfers.',
+      )}{' '}
+      {threshold === null
+        ? t(
+            'La base disponible ne permet pas de calculer le repère de précision.',
+            'The sample information is insufficient to calculate a precision guide.',
+          )
+        : t(
+            'Les écarts jusqu’à environ ' +
+              threshold.toLocaleString('fr-FR', { maximumFractionDigits: 1 }) +
+              ' points sont grisés. Ce repère ne permet pas de conclure à un écart significatif.',
+            'Gaps up to about ' +
+              threshold.toLocaleString('en-GB', { maximumFractionDigits: 1 }) +
+              ' points are muted. This guide does not establish statistical significance.',
+          )}
+    </p>
+  </div>
+</div>

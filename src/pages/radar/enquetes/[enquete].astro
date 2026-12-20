@@ -1,9 +1,7 @@
 ---
-import SurveyReadings from '../../../components/SurveyReadings.astro';
+import RadarSurvey from '../../../components/RadarSurvey.astro';
 import Base from '../../../layouts/Base.astro';
-import RadarPairs from '../../../components/RadarPairs.astro';
-import { formatDate } from '../../../lib/data';
-import { comparisonSurveys, evidenceFor } from '../../../lib/radar/data';
+import { comparisonSurveys } from '../../../lib/radar/data';
 import { surveyPage } from '../../../lib/radar/survey-page';
 import '../../../styles/radar.css';
 
@@ -16,9 +14,6 @@ export function getStaticPaths() {
 
 const { survey } = Astro.props;
 const { title, description } = surveyPage(survey);
-const observation = evidenceFor(
-  survey.firstRoundPairs[0]?.aId ?? survey.duels[0].id,
-);
 ---
 
 <Base
@@ -28,32 +23,6 @@ const observation = evidenceFor(
   alternatePath={'/en/radar/surveys/' + survey.id + '/'}
 >
   <div class="radar">
-    <header class="page-title">
-      <a href="/radar/enquetes/">Enquêtes du Radar</a>
-      <h1>{title}</h1>
-      <p>
-        {survey.institute} pour {observation.commissioner} · Terrain du{' '}
-        <time datetime={observation.start}>
-          {formatDate(observation.start)}
-        </time>
-        {observation.start !== survey.end && (
-          <>
-            {' '}
-            au <time datetime={survey.end}>{formatDate(survey.end)}</time>
-          </>
-        )}
-      </p>
-      <a href={'/radar/analyses/#vue=lecture&enquete=' + survey.id}>
-        Lire les résultats en six questions
-      </a>
-    </header>
-    <RadarPairs survey={survey} />
-    <nav class="radar-reading" aria-label="Documentation de l’enquête">
-      <SurveyReadings
-        sources={[observation.notice.id, observation.result.id]}
-      />
-      <a href="/radar/#methode">Méthode du Radar</a>
-      <a href="/api/radar/v1.json">Résultats et sources (JSON)</a>
-    </nav>
+    <RadarSurvey {survey} {title} language="fr" />
   </div>
 </Base>

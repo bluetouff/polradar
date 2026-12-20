@@ -1,4 +1,9 @@
 ---
+import RadarPairSummary from './RadarPairSummary.astro';
+import EnglishPollSources from './EnglishPollSources.astro';
+import { englishPollComparison } from '../lib/english-polls';
+import { englishPollScenario } from '../lib/english-poll-labels';
+import { pairDifferences } from '../lib/radar/survey-comparison.mjs';
 import RadarPairLinks from './RadarPairLinks.astro';
 import RadarCompareMenu from './RadarCompareMenu.astro';
 import RadarChooser from './RadarChooser.astro';
@@ -13,7 +18,12 @@ import {
   evidenceFor,
   transitions,
 } from '../lib/radar/data';
-import { orderedPairRows, percent, points } from '../lib/radar/graphics.mjs';
+import {
+  comparisonScale,
+  orderedPairRows,
+  percent,
+  points,
+} from '../lib/radar/graphics.mjs';
 import '../styles/radar-comparisons.css';
 import {
   pairNoiseThreshold,
@@ -24,9 +34,16 @@ import { radarCitation } from '../lib/radar/publication';
 import { documentedPolls, formatDate } from '../lib/data';
 
 interface Props {
+  language?: 'fr' | 'en';
   survey?: (typeof comparisonSurveys)[number];
 }
-const { survey } = Astro.props;
+const { survey, language = 'fr' } = Astro.props;
+const en = language === 'en';
+const t = (fr: string, english: string) => (en ? english : fr);
+const scope = t('hypotheses', 'first-round');
+const scale = comparisonScale(
+  comparisonSurveys.flatMap((s) => s.firstRoundPairs),
+);
 const surveyPath = (id: string) => '/radar/enquetes/' + id + '/';
 const ordered = survey?.firstRoundPairs ?? (featuredPair ? [featuredPair] : []);
 const selected = survey
@@ -35,18 +52,25 @@ const selected = survey
       asOf,
     ) ?? ordered[0])
   : featuredPair;
-const candidateCounts = new Map(
-  documentedPolls.map(({ id, results }) => [id, results.length]),
-);
-const hypothesisName = (id: string) =>
-  scenarioDisplayTitle(evidenceFor(id).title, candidateCounts.get(id)).replace(
-    /^Premier tour · /,
-    '',
-  );
+const polls = new Map(documentedPolls.map((p) => [p.id, p]));
+const hypothesisName = (id: string) => {
+  const poll = polls.get(id)!;
+  return scenarioDisplayTitle(
+    en ? englishPollScenario(poll) : evidenceFor(id).title,
+    poll.results.length,
+  ).replace(/^(Premier tour|First round) · /u, '');
+};
 const listNames = new Intl.ListFormat('fr-FR', { type: 'conjunction' });
 const items = ordered.map((row) => ({
   id: row.id,
-  label: `${hypothesisName(row.aId)} / ${hypothesisName(row.bId)}`,
+  label:
+    row.aNumber +
+    t(' et ', ' and ') +
+    row.bNumber +
+    ' · ' +
+    hypothesisName(row.aId) +
+    ' / ' +
+    hypothesisName(row.bId),
 }));
 const number = new Intl.NumberFormat('fr-FR');
 const decimal = new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 2 });
@@ -62,13 +86,18 @@ if (recentDuelSurvey && !recent.some(({ duels }) => duels.length))
 {(!survey || ordered.length > 0) && (
   <section
     class="radar-section radar-primary"
-    id="hypotheses"
+    id={scope}
     aria-labelledby="titre-hypotheses"
   >
     <div class="radar-follow-nav">
-      <h2 id="titre-hypotheses">Premier tour</h2>
+      <h2 id="titre-hypotheses">{t('Premier tour', 'First round')}</h2>
       {!survey && <a href="/radar/enquetes/">Toutes les enquêtes</a>}
-      {survey && survey.duels.length > 0 && <a href="#duels">Voir les duels</a>}
+      {survey && (
+        <a href="#candidat-radar">{t('Par candidat', 'By candidate')} ↓</a>
+      )}
+      {survey && survey.duels.length > 0 && (
+        <a href="#duels">{t('Second tour', 'Run-offs')} ↓</a>
+      )}
     </div>
     {!ordered.length && !survey && (
       <p class="radar-absence">
@@ -78,9 +107,11 @@ if (recentDuelSurvey && !recent.some(({ duels }) => duels.length))
     )}
     {survey && items.length > 1 && (
       <RadarChooser
-        scope="hypotheses"
-        groupLabel="Enquête"
-        itemLabel="Hypothèses à comparer"
+        {language}
+        {scope}
+        stepper
+        groupLabel={t('Enquête', 'Survey')}
+        itemLabel={t('Hypothèses à comparer', 'Compare scenarios')}
         groups={[{ id: survey.id, label: survey.institute, items }]}
         selectedId={selected?.id}
         fixedGroup
@@ -94,6 +125,11 @@ if (recentDuelSurvey && !recent.some(({ duels }) => duels.length))
           hypothesisName(a.id),
           hypothesisName(b.id),
         ];
+        const english = en ? englishPollComparison(pair) : null;
+        if (english) {
+          english.series[0].label = 'Scenario ' + pair.aNumber;
+          english.series[1].label = 'Scenario ' + pair.bNumber;
+        }
         const threshold = pairNoiseThreshold(a.usefulSample, b.usefulSample);
         const rosterByScore = orderedPairRows(pair.results).map(
           ({ name }) => name,
@@ -112,18 +148,7 @@ if (recentDuelSurvey && !recent.some(({ duels }) => duels.length))
             only: pair.added,
           },
         ];
-        const largestChanges = pair.results
-          .filter(
-            (
-              row,
-            ): row is typeof row & { a: number; b: number; delta: number } =>
-              row.a !== null && row.b !== null && row.delta !== null,
-          )
-          .sort(
-            (left, right) =>
-              Math.abs(right.delta) - Math.abs(left.delta) ||
-              left.name.localeCompare(right.name, 'fr'),
-          );
+        const largestChanges = survey ? [] : pairDifferences(pair.results);
         const highlighted = largestChanges
           .filter(({ delta }) => Math.abs(delta) > (threshold ?? 0))
           .slice(0, 2);
@@ -138,207 +163,266 @@ if (recentDuelSurvey && !recent.some(({ duels }) => duels.length))
             id={pair.id}
             data-default={pair.id === selected?.id || undefined}
           >
-            <div class="radar-comparison-heading">
-              <p class="radar-dateline">
-                <strong>{pair.institute}</strong>
-                <span>
-                  Fin du terrain le{' '}
-                  <time datetime={pair.end}>{formatDate(pair.end)}</time>
-                </span>
-              </p>
-              {!survey && (
-                <RadarCompareMenu
-                  selected={pair}
-                  hypothesisName={hypothesisName}
+            {survey ? (
+              <>
+                <RadarPairSummary
+                  {pair}
+                  {names}
+                  {language}
+                  {threshold}
+                  {scale}
                 />
-              )}
-            </div>
-            {!survey && (
-              <p class="radar-note">
-                L’exemple initial privilégie le contraste. La somme des écarts
-                absolus entre scores communs y est la plus élevée parmi les
-                paires retenues. Il ne représente pas l’ensemble des enquêtes.
-              </p>
-            )}
-            <div class="radar-comparison-body">
-              <div class="radar-comparison-main">
-                <dl class="radar-hypothesis-names">
-                  {lists.map(({ evidence, number, name }, index) => (
-                    <div>
-                      <dt class={index === 0 ? 'radar-key-a' : 'radar-key-b'}>
-                        Hypothèse {number}
-                      </dt>
-                      <dd>
-                        <strong>{name}</strong>
-                        <a href={evidence.result.url} rel="noreferrer">
-                          Résultats, p. {evidence.result.page}
-                          <span class="radar-sr"> de l’hypothèse {number}</span>
-                        </a>
-                      </dd>
-                    </div>
-                  ))}
-                </dl>
-                {threshold !== null && (
+                <div class="radar-comparison-main">
+                  <div class="rs-table-title">
+                    <h3>{t('Tous les scores', 'All scores')}</h3>
+                    <a
+                      href={
+                        '/studio/#radar-' +
+                        pair.id +
+                        (edition.sourceCommit
+                          ? '?revision=' + edition.sourceCommit
+                          : '')
+                      }
+                    >
+                      {t('Ouvrir au Studio', 'Open in Studio (French)')} ↗
+                    </a>
+                  </div>
+                  <RadarPairTable
+                    {pair}
+                    {names}
+                    {threshold}
+                    {language}
+                    {scale}
+                  />
                   <p class="radar-note">
-                    Les écarts jusqu’à environ {rounded.format(threshold)}{' '}
-                    points sont grisés. Ce repère théorique, calculé sur la plus
-                    petite base utile, ne teste pas la significativité d’un
-                    écart entre scénarios appariés.
+                    {t(
+                      'Écart en points de l’hypothèse ' +
+                        pair.aNumber +
+                        ' à l’hypothèse ' +
+                        pair.bNumber +
+                        '. « Non testé » indique une absence de la liste.',
+                      'Difference in percentage points from scenario ' +
+                        pair.aNumber +
+                        ' to scenario ' +
+                        pair.bNumber +
+                        '. “Not tested” means the candidate was not on that list.',
+                    )}
                   </p>
-                )}
-                <RadarPairTable
-                  pair={pair}
-                  names={names}
-                  threshold={threshold}
-                />
-              </div>
-              <div class="radar-comparison-summary">
-                <h3>Les écarts entre ces hypothèses</h3>
-                {highlighted.length ? (
-                  <ul role="list">
-                    {highlighted.map((row) => (
-                      <li>
-                        <strong>{row.name}</strong>
-                        <b>{points(row.delta)}</b>
-                        <span>
-                          Hyp. {pair.aNumber} · {percent(row.a)}{' '}
-                          <span aria-hidden="true">/</span> Hyp. {pair.bNumber}{' '}
-                          · {percent(row.b)}
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-                ) : threshold !== null && largest?.delta ? (
-                  <p>
-                    {`Le plus grand écart publié est de ${pointLabel(Math.abs(largest.delta))}. Il se situe dans le repère indicatif d’environ ${rounded.format(threshold)} points.`}
-                  </p>
-                ) : largest ? (
-                  <p>
-                    Les scores chiffrés dans les deux hypothèses sont
-                    identiques.
-                  </p>
-                ) : (
-                  <p>
-                    Les scores disponibles ne permettent pas de chiffrer un
-                    écart.
-                  </p>
-                )}
-                <p class="radar-note">
-                  L’écart se lit en points, de l’hypothèse {pair.aNumber} à
-                  l’hypothèse {pair.bNumber}. Les deux listes ont été testées
-                  dans la même enquête.
-                </p>
-                <h3>Composition des listes</h3>
-                {lists.map(({ evidence, number, name, only }) => {
-                  const count = candidateCounts.get(evidence.id);
-                  const sample = rosterByScore
-                    .filter((person) => only.includes(person))
-                    .slice(0, 3);
-                  return (
-                    <div class="radar-roster">
-                      <strong>Hypothèse {number}</strong>
-                      {count !== undefined &&
-                        name === `${count} noms proposés` && (
-                          <span>{count} candidatures testées.</span>
-                        )}
-                      {count !== undefined &&
-                        name !== `${count} noms proposés` && (
-                          <span>{count} noms proposés dans cette liste.</span>
-                        )}
-                      {only.length > 3 ? (
-                        <>
-                          <span>
-                            {only.length} noms proposés ici seulement, dont{' '}
-                            {listNames.format(sample)}.
-                          </span>
-                          <details>
-                            <summary>Voir les {only.length} noms</summary>
-                            <p>{listNames.format(only)}</p>
-                          </details>
-                        </>
-                      ) : (
-                        only.length > 0 && (
-                          <span>
-                            Dans cette liste seulement ·{' '}
-                            {listNames.format(only)}
-                          </span>
-                        )
-                      )}
-                    </div>
-                  );
-                })}
-                <h3>Comment lire les scores</h3>
-                <p class="radar-note">
-                  Les pourcentages portent sur les intentions de vote exprimées.
-                  « Non testé » indique une absence de la liste.
-                </p>
-                <div class="radar-actions">
-                  {!survey && (
-                    <a href={href}>Voir toutes les hypothèses de l’enquête</a>
-                  )}
-                  <a
-                    href={
-                      '/studio/#radar-' +
-                      pair.id +
-                      (edition.sourceCommit
-                        ? '?revision=' + edition.sourceCommit
-                        : '')
-                    }
-                  >
-                    Ouvrir au Studio
-                  </a>
                 </div>
-              </div>
-            </div>
-            <div class="radar-panel-footer">
-              <details class="radar-evidence">
-                <summary>Voir les preuves et les bases</summary>
-                <p>{pair.protocol}</p>
-                <p>
-                  Les hypothèses peuvent être posées aux mêmes répondants. Les
-                  écarts décrivent les scores publiés dans cette enquête, sans
-                  mesurer des transferts de voix.
-                </p>
-                {threshold !== null && (
-                  <p>
-                    Les écarts jusqu’à environ {rounded.format(threshold)}{' '}
-                    points sont grisés. Ce repère à 95 %, estimé à 50 % sur la
-                    plus petite base utile, suppose un échantillon aléatoire
-                    simple. Il ne permet pas de trancher la significativité d’un
-                    écart dans ces enquêtes par quotas.
+              </>
+            ) : (
+              <>
+                <div class="radar-comparison-heading">
+                  <p class="radar-dateline">
+                    <strong>{pair.institute}</strong>
+                    <span>
+                      Fin du terrain le{' '}
+                      <time datetime={pair.end}>{formatDate(pair.end)}</time>
+                    </span>
                   </p>
-                )}
-                <p>
-                  {number.format(transition?.pairIds.length ?? 0)} institut(s)
-                  pour cette transition dans les 14 derniers jours. La médiane
-                  demande trois instituts. L’écart interquartile en demande
-                  cinq.
+                  <RadarCompareMenu
+                    selected={pair}
+                    hypothesisName={hypothesisName}
+                  />
+                </div>
+                <p class="radar-note">
+                  L’exemple initial privilégie le contraste. La somme des écarts
+                  absolus entre scores communs y est la plus élevée parmi les
+                  paires retenues. Il ne représente pas l’ensemble des enquêtes.
                 </p>
-                {(transition?.results ?? [])
-                  .filter(({ median }) => median !== null)
-                  .map((row) => (
-                    <p>
-                      {row.name} · médiane {points(row.median!)} · amplitude{' '}
-                      {points(row.amplitude!)}
-                      {row.iqr !== null &&
-                        ' · écart interquartile ' + points(row.iqr)}
+                <div class="radar-comparison-body">
+                  <div class="radar-comparison-main">
+                    <dl class="radar-hypothesis-names">
+                      {lists.map(({ evidence, number, name }, index) => (
+                        <div>
+                          <dt
+                            class={index === 0 ? 'radar-key-a' : 'radar-key-b'}
+                          >
+                            Hypothèse {number}
+                          </dt>
+                          <dd>
+                            <strong>{name}</strong>
+                            <a href={evidence.result.url} rel="noreferrer">
+                              Résultats, p. {evidence.result.page}
+                              <span class="radar-sr">
+                                {' '}
+                                de l’hypothèse {number}
+                              </span>
+                            </a>
+                          </dd>
+                        </div>
+                      ))}
+                    </dl>
+                    {threshold !== null && (
+                      <p class="radar-note">
+                        Les écarts jusqu’à environ {rounded.format(threshold)}{' '}
+                        points sont grisés. Ce repère théorique, calculé sur la
+                        plus petite base utile, ne teste pas la significativité
+                        d’un écart entre scénarios appariés.
+                      </p>
+                    )}
+                    <RadarPairTable
+                      pair={pair}
+                      names={names}
+                      threshold={threshold}
+                      {scale}
+                    />
+                  </div>
+                  <div class="radar-comparison-summary">
+                    <h3>Les écarts entre ces hypothèses</h3>
+                    {highlighted.length ? (
+                      <ul role="list">
+                        {highlighted.map((row) => (
+                          <li>
+                            <strong>{row.name}</strong>
+                            <b>{points(row.delta)}</b>
+                            <span>
+                              Hyp. {pair.aNumber} · {percent(row.a)}{' '}
+                              <span aria-hidden="true">/</span> Hyp.{' '}
+                              {pair.bNumber} · {percent(row.b)}
+                            </span>
+                          </li>
+                        ))}
+                      </ul>
+                    ) : threshold !== null && largest?.delta ? (
+                      <p>
+                        {`Le plus grand écart publié est de ${pointLabel(Math.abs(largest.delta))}. Il se situe dans le repère indicatif d’environ ${rounded.format(threshold)} points.`}
+                      </p>
+                    ) : largest ? (
+                      <p>
+                        Les scores chiffrés dans les deux hypothèses sont
+                        identiques.
+                      </p>
+                    ) : (
+                      <p>
+                        Les scores disponibles ne permettent pas de chiffrer un
+                        écart.
+                      </p>
+                    )}
+                    <p class="radar-note">
+                      L’écart se lit en points, de l’hypothèse {pair.aNumber} à
+                      l’hypothèse {pair.bNumber}. Les deux listes ont été
+                      testées dans la même enquête.
                     </p>
-                  ))}
-                <a href={pair.protocolUrl} rel="noreferrer">
-                  Lire le tableau et la méthode de l’institut
-                </a>
-                <div class="radar-result">
-                  <RadarObservation
-                    id={pair.aId}
-                    caption={`Hypothèse ${pair.aNumber}`}
-                  />
-                  <RadarObservation
-                    id={pair.bId}
-                    caption={`Hypothèse ${pair.bNumber}`}
-                  />
+                    <h3>Composition des listes</h3>
+                    {lists.map(({ evidence, number, name, only }) => {
+                      const count = polls.get(evidence.id)?.results.length;
+                      const sample = rosterByScore
+                        .filter((person) => only.includes(person))
+                        .slice(0, 3);
+                      return (
+                        <div class="radar-roster">
+                          <strong>Hypothèse {number}</strong>
+                          {count !== undefined &&
+                            name === `${count} noms proposés` && (
+                              <span>{count} candidatures testées.</span>
+                            )}
+                          {count !== undefined &&
+                            name !== `${count} noms proposés` && (
+                              <span>
+                                {count} noms proposés dans cette liste.
+                              </span>
+                            )}
+                          {only.length > 3 ? (
+                            <>
+                              <span>
+                                {only.length} noms proposés ici seulement, dont{' '}
+                                {listNames.format(sample)}.
+                              </span>
+                              <details>
+                                <summary>Voir les {only.length} noms</summary>
+                                <p>{listNames.format(only)}</p>
+                              </details>
+                            </>
+                          ) : (
+                            only.length > 0 && (
+                              <span>
+                                Dans cette liste seulement ·{' '}
+                                {listNames.format(only)}
+                              </span>
+                            )
+                          )}
+                        </div>
+                      );
+                    })}
+                    <h3>Comment lire les scores</h3>
+                    <p class="radar-note">
+                      Les pourcentages portent sur les intentions de vote
+                      exprimées. « Non testé » indique une absence de la liste.
+                    </p>
+                    <div class="radar-actions">
+                      <a href={href}>Voir toutes les hypothèses de l’enquête</a>
+                      <a
+                        href={
+                          '/studio/#radar-' +
+                          pair.id +
+                          (edition.sourceCommit
+                            ? '?revision=' + edition.sourceCommit
+                            : '')
+                        }
+                      >
+                        Ouvrir au Studio
+                      </a>
+                    </div>
+                  </div>
                 </div>
-                <p class="radar-citation">{radarCitation(pair.title, href)}</p>
-              </details>
+              </>
+            )}
+            <div class="radar-panel-footer">
+              {english ? (
+                <EnglishPollSources poll={english} />
+              ) : (
+                <details class="radar-evidence">
+                  <summary>Voir les preuves et les bases</summary>
+                  <p>{pair.protocol}</p>
+                  <p>
+                    Les hypothèses peuvent être posées aux mêmes répondants. Les
+                    écarts décrivent les scores publiés dans cette enquête, sans
+                    mesurer des transferts de voix.
+                  </p>
+                  {threshold !== null && (
+                    <p>
+                      Les écarts jusqu’à environ {rounded.format(threshold)}{' '}
+                      points sont grisés. Ce repère à 95 %, estimé à 50 % sur la
+                      plus petite base utile, suppose un échantillon aléatoire
+                      simple. Il ne permet pas de trancher la significativité
+                      d’un écart dans ces enquêtes par quotas.
+                    </p>
+                  )}
+                  <p>
+                    {number.format(transition?.pairIds.length ?? 0)} institut(s)
+                    pour cette transition dans les 14 derniers jours. La médiane
+                    demande trois instituts. L’écart interquartile en demande
+                    cinq.
+                  </p>
+                  {(transition?.results ?? [])
+                    .filter(({ median }) => median !== null)
+                    .map((row) => (
+                      <p>
+                        {row.name} · médiane {points(row.median!)} · amplitude{' '}
+                        {points(row.amplitude!)}
+                        {row.iqr !== null &&
+                          ' · écart interquartile ' + points(row.iqr)}
+                      </p>
+                    ))}
+                  <a href={pair.protocolUrl} rel="noreferrer">
+                    Lire le tableau et la méthode de l’institut
+                  </a>
+                  <div class="radar-result">
+                    <RadarObservation
+                      id={pair.aId}
+                      caption={`Hypothèse ${pair.aNumber}`}
+                    />
+                    <RadarObservation
+                      id={pair.bId}
+                      caption={`Hypothèse ${pair.bNumber}`}
+                    />
+                  </div>
+                  <p class="radar-citation">
+                    {radarCitation(pair.title, href)}
+                  </p>
+                </details>
+              )}
             </div>
           </article>
         );
@@ -347,9 +431,17 @@ if (recentDuelSurvey && !recent.some(({ duels }) => duels.length))
     {survey && survey.referenceId && survey.referencePairs.length > 1 && (
       <nav
         class="radar-reference-list"
-        aria-label="Comparaisons avec la liste de départ"
+        aria-label={t(
+          'Comparaisons avec la liste de départ',
+          'Compare with the reference list',
+        )}
       >
-        <h3>Comparer avec la liste de départ</h3>
+        <h3>
+          {t(
+            'Comparer avec la liste de départ',
+            'Compare with the reference list',
+          )}
+        </h3>
         <p class="radar-note">{hypothesisName(survey.referenceId)}</p>
         <ul role="list">
           {survey.referencePairs.map((pair) => {
@@ -362,7 +454,12 @@ if (recentDuelSurvey && !recent.some(({ duels }) => duels.length))
               <li>
                 <a
                   href={'#' + pair.id}
-                  aria-label={`Hypothèse ${againstNumber} · ${againstTitle}`}
+                  aria-label={
+                    t('Hypothèse ', 'Scenario ') +
+                    againstNumber +
+                    ' · ' +
+                    againstTitle
+                  }
                 >
                   {againstTitle}
                 </a>
@@ -375,9 +472,14 @@ if (recentDuelSurvey && !recent.some(({ duels }) => duels.length))
     {survey && items.length > 1 && (
       <details
         class="radar-catalogue radar-pair-fallback"
-        id="hypotheses-catalogue"
+        id={scope + '-catalogue'}
       >
-        <summary>Toutes les comparaisons de l’enquête</summary>
+        <summary>
+          {t(
+            'Toutes les comparaisons de l’enquête',
+            'All comparisons in this survey',
+          )}
+        </summary>
         <div data-radar-option-group={survey.id}>
           <ul>
             {items.map((item) => (
@@ -406,4 +508,4 @@ if (recentDuelSurvey && !recent.some(({ duels }) => duels.length))
     {!survey && <RadarPairLinks except={featuredPair?.id} />}
   </section>
 )}
-<RadarDuels survey={survey} />
+<RadarDuels {survey} {language} />
