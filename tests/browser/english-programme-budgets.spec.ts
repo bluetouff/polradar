@@ -25,6 +25,22 @@ test('English programme budgets retain the full ledger and source chart proporti
       })),
     );
     expect(bars.map(({ id }) => id).sort()).toEqual(entryIds.sort());
+    const fund = page.locator('#polony-fonds-investissements');
+    const fundSources = fund.locator('a[href^="https://"]');
+    await expect(fund.locator('.budget-number')).toContainText('27 Md€');
+    await expect(fund).toContainText('Quinze ans dans le livret');
+    await expect(fund).toContainText('40 milliards d’euros par an sur dix ans');
+    await expect(fund).toContainText(
+      'Le scénario du meeting ne s’y ajoute pas',
+    );
+    const documents = await fundSources.evaluateAll((links) =>
+      links.map((link) => link.getAttribute('href')).sort(),
+    );
+    expect(documents).toEqual([
+      'https://www.npolony.fr/discours/premier-meeting/un-new-deal-productif',
+      'https://www.npolony.fr/projet/mesures/programme-mesures.pdf',
+      'https://www.youtube.com/watch?v=Th1qBzG5r9s&t=3921s',
+    ]);
     await page
       .locator('a[hreflang="en"][href="/en/programme-budgets/"]')
       .first()
@@ -42,9 +58,15 @@ test('English programme budgets retain the full ledger and source chart proporti
         })),
       ),
     ).toEqual(bars);
-    await expect(page.locator('#polony-fonds-investissements')).toContainText(
-      'Each year for 15 years',
-    );
+    await expect(fund.locator('.budget-number')).toContainText('€27bn');
+    await expect(fund).toContainText('15 years in the booklet');
+    await expect(fund).toContainText('€40 billion a year for ten years');
+    await expect(fund).toContainText('The rally scenario is an alternative');
+    expect(
+      await fundSources.evaluateAll((links) =>
+        links.map((link) => link.getAttribute('href')).sort(),
+      ),
+    ).toEqual(documents);
     const construction = page.locator('#melenchon-investissement-btp');
     await expect(construction.getByRole('heading', { level: 3 })).toHaveText(
       'Construction and housing plan, state share',

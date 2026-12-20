@@ -1,0 +1,45 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://legrandcontinent.eu/fr/2026/12/14/entretien-bruno-retailleau/",
+  "sha256Original": "4b657fad6deb75866b4ace4c7f60542c80e7bc149a92fe01b9f320246bb25656",
+  "passages": [
+    {
+      "texte": "le référendum aura lieu le 3 octobre",
+      "repere": "Calendrier suivant la présidentielle, puis discussion des articles 89 et 11.",
+      "fragment": ":~:text=le%20r%C3%A9f%C3%A9rendum%20aura%20lieu%20le%203%20octobre"
+    },
+    {
+      "texte": "il n’est pas opportun d’y faire siéger les anciens présidents de la République",
+      "repere": "Réponse sur les nominations au Conseil constitutionnel et la présence des anciens présidents.",
+      "fragment": ":~:text=il%20n%E2%80%99est%20pas%20opportun%20d%E2%80%99y%20faire%20si%C3%A9ger%20les%20anciens%20pr%C3%A9sidents%20de%20la%20R%C3%A9publique"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "retailleau-calendrier-revision-constitutionnelle",
+      "version": 1,
+      "repere": "Calendrier suivant la présidentielle, puis discussion des articles 89 et 11.",
+      "ancreFiche": "",
+      "fragment": ":~:text=le%20r%C3%A9f%C3%A9rendum%20aura%20lieu%20le%203%20octobre",
+      "empreinte": "8af2761e6852dff16bc551c573f8c28443ec5ac20c70135a9dcae3e697df7c5d",
+      "termes": ["aura", "lieu", "octobre", "référendum"]
+    },
+    {
+      "fiche": "retailleau-anciens-presidents-conseil-constitutionnel",
+      "version": 1,
+      "repere": "Réponse sur les nominations au Conseil constitutionnel et la présence des anciens présidents.",
+      "ancreFiche": "",
+      "fragment": ":~:text=il%20n%E2%80%99est%20pas%20opportun%20d%E2%80%99y%20faire%20si%C3%A9ger%20les%20anciens%20pr%C3%A9sidents%20de%20la%20R%C3%A9publique",
+      "empreinte": "0b1884a4f6b36c05ed713a5429b2c03fbbee5305a77a85291cf9b0a114a8fb72",
+      "termes": [
+        "anciens",
+        "faire",
+        "opportun",
+        "présidents",
+        "république",
+        "siéger"
+      ]
+    }
+  ]
+}

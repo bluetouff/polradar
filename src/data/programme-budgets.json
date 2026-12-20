@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "checked": "2026-12-16",
+  "checked": "2026-12-20",
   "profiles": [
     {
       "candidate": "asselineau",
@@ -2508,27 +2508,31 @@
       "entries": [
         {
           "id": "polony-fonds-investissements",
-          "label": "Investissements du fonds souverain dans sept filières",
+          "label": "Fonds souverain industriel · scénario du livret",
           "euros": 27000000000,
           "kind": "financement",
           "period": "annuel",
-          "horizon": "Chaque année pendant quinze ans",
+          "horizon": "Quinze ans dans le livret. Au meeting du 12 décembre, 40 milliards d’euros par an sur dix ans pour le même fonds.",
           "approximate": false,
-          "funding": null,
+          "funding": "Épargne des Français encouragée par des incitations fiscales. Au meeting, la candidate évoque aussi une contribution de la banque publique qu’elle propose de créer.",
           "source": "polony-quinze-mesures-2027",
-          "locator": "Page 5, mesure 2, investissement annuel du fonds souverain.",
+          "additionalSources": [
+            "polony-meeting-industrie-20261212",
+            "polony-paris-20261212-industrie"
+          ],
+          "locator": "Livret p. 5, mesure 2. Discours du 12 décembre, partie 19, et vidéo à 1 h 05 min 21 s.",
           "allocationUnit": null,
           "allocation": [],
           "review": {
             "status": "reliee",
-            "checked": "2026-12-12",
+            "checked": "2026-12-20",
             "estimator": "Natacha Polony",
             "origin": "annonce",
             "publicScope": "Financement industriel mobilisant notamment l’épargne des ménages.",
-            "assumptions": "Le fonds serait doté d’au moins 400 milliards d’euros. La part publique des 27 milliards investis chaque année reste à préciser.",
+            "assumptions": "Le montant retenu ici est celui de la mesure 2. Le scénario du meeting ne s’y ajoute pas. La part publique de l’investissement reste à préciser.",
             "targets": [
               {
-                "versionId": "polony-orienter-epargne-fonds-souverain-v3",
+                "versionId": "polony-orienter-epargne-fonds-souverain-v4",
                 "locator": "Page 5, mesure 2, investissement annuel du fonds souverain."
               }
             ]

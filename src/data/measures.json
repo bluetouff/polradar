@@ -127065,11 +127065,11 @@
     "parentId": "polony-education",
     "candidate": "polony",
     "theme": "education",
-    "revision": 3,
-    "title": "Créer des certifications anonymes de la sixième à la terminale",
-    "description": "Un organisme public indépendant préparerait les épreuves de lecture, d’écriture ou de calcul. Chaque élève pourrait les repasser à volonté. Les niveaux atteints serviraient de repères pour accéder aux études supérieures, sans règle de sélection précisée.",
+    "revision": 4,
+    "title": "Remplacer le baccalauréat par des certifications nationales anonymes",
+    "description": "De la sixième à la terminale, chaque élève pourrait repasser les épreuves à volonté. Un organisme public indépendant préparerait ces épreuves, notamment en lecture, en écriture et en calcul. Sur franceinfo, Natacha Polony précise que l’accès à une formation du supérieur exigerait les certifications demandées par cette formation. Elle ne détaille pas les seuils par cursus.",
     "beneficiaries": null,
-    "timing": "De la sixième à la terminale, au rythme de chaque élève.",
+    "timing": "De la sixième à la terminale. Si elle est élue en mai, elle envisage le remplacement du bac dès l’année scolaire suivante, avec une formation des professeurs et une information des parents.",
     "financing": null,
     "metrics": [],
     "amounts": [],
@@ -127087,11 +127087,20 @@
       {
         "sourceId": "polony-grand-oral-20261206-2257s",
         "locator": "37 min 37 s à 37 min 49 s · Certifications anonymes pour situer le niveau des élèves"
+      },
+      {
+        "sourceId": "polony-bfmtv-20261216-bac",
+        "locator": "16 min 35 s à 17 min 45 s · Remplacement du bac et organisation des épreuves"
+      },
+      {
+        "sourceId": "polony-franceinfo-20261217-bac",
+        "locator": "9 min 58 s à 10 min 30 s, 11 min 58 s à 12 min 26 s et 13 min 28 s à 13 min 40 s · Calendrier et accès au supérieur",
+        "fields": ["timing"]
       }
     ],
     "scope": "campagne",
-    "edition": "Natacha Polony · 15 mesures pour changer la France",
-    "checked": "2026-12-12"
+    "edition": "Natacha Polony · Mesure 7 et entretiens des 16 et 17 décembre 2026",
+    "checked": "2026-12-20"
   },
   {
     "id": "polony-reorganiser-filieres-insertion",
@@ -127532,19 +127541,19 @@
     "parentId": "polony-fiscalite-production",
     "candidate": "polony",
     "theme": "fiscalite",
-    "revision": 3,
+    "revision": 4,
     "title": "Doter un fonds souverain d’au moins 400 milliards d’euros pour l’industrie",
-    "description": "Le fonds investirait 27 milliards d’euros par an pendant quinze ans. Une loi de programmation orienterait les investissements vers sept filières. Natacha Polony vise un million d’emplois industriels directs d’ici 2040.",
+    "description": "Natacha Polony vise un million d’emplois industriels directs. Le livret prévoit 27 milliards d’euros par an sur quinze ans et fixe l’objectif à 2040. Au meeting du 12 décembre, elle annonce 40 milliards par an sur dix ans et vise 2037. Les deux calendriers restent publiés. Le livret confie à une loi de programmation le choix de sept filières. La candidate cite sept domaines à propos de la recherche, sans les désigner explicitement comme les bénéficiaires du fonds.",
     "beneficiaries": null,
-    "timing": "Investissements sur quinze ans. Objectif d’emploi à l’horizon 2040.",
-    "financing": "Incitations fiscales pour attirer notamment l’épargne des ménages français.",
+    "timing": "Livret, mesure 2 · quinze ans, objectif d’emploi en 2040. Meeting du 12 décembre · dix ans, objectif en 2037. Il s’agit de deux calendriers pour le même fonds.",
+    "financing": "Le 6 décembre, Polony propose d’apporter des fonds propres aux entreprises. Le livret prévoit des incitations fiscales pour mobiliser l’épargne des Français. Au meeting, la candidate ajoute une contribution de la banque publique qu’elle veut créer. Ces deux textes ne chiffrent ni la part publique ni celle des épargnants et ne désignent pas le gestionnaire du fonds.",
     "metrics": [
       {
         "key": "dotation",
         "label": "Dotation minimale",
         "value": 400,
         "unit": "milliards d’euros",
-        "condition": "Capital du fonds, distinct des investissements annuels.",
+        "condition": "Capital du fonds, également annoncé au meeting du 12 décembre.",
         "sourceId": "polony-quinze-mesures-2027"
       },
       {
@@ -127552,19 +127561,28 @@
         "label": "Objectif industriel",
         "value": 1000000,
         "unit": "emplois directs",
-        "condition": "D’ici 2040.",
+        "condition": "Le livret vise 2040. Le discours du 12 décembre avance la cible à 2037.",
         "sourceId": "polony-quinze-mesures-2027"
       }
     ],
     "amounts": [
       {
-        "label": "Investissement annuel",
+        "label": "Investissement annuel du livret",
         "value": 27000000000,
         "unit": "euros",
         "period": "an",
         "basis": "non-applicable",
-        "condition": "Pendant quinze ans dans sept filières stratégiques.",
+        "condition": "Pendant quinze ans. Le meeting présente un autre calendrier pour le même fonds.",
         "sourceId": "polony-quinze-mesures-2027"
+      },
+      {
+        "label": "Investissement annuel annoncé au meeting",
+        "value": 40000000000,
+        "unit": "euros",
+        "period": "an",
+        "basis": "non-applicable",
+        "condition": "Pendant dix ans. Cette somme ne s’ajoute pas aux 27 milliards du livret.",
+        "sourceId": "polony-meeting-industrie-20261212"
       }
     ],
     "sourceRefs": [
@@ -127581,11 +127599,21 @@
       {
         "sourceId": "polony-grand-oral-20261206-1351s",
         "locator": "22 min 31 s à 22 min 45 s · Épargne des Français et financement en fonds propres"
+      },
+      {
+        "sourceId": "polony-meeting-industrie-20261212",
+        "locator": "Partie 19 · Dotation, calendrier, emplois et rôle de la banque publique",
+        "fields": ["timing", "financing"]
+      },
+      {
+        "sourceId": "polony-paris-20261212-industrie",
+        "locator": "1 h 05 min 21 s à 1 h 06 min 14 s · Fonds, banque publique et recherche",
+        "fields": ["timing", "financing"]
       }
     ],
     "scope": "campagne",
-    "edition": "Natacha Polony · 15 mesures pour changer la France",
-    "checked": "2026-12-12"
+    "edition": "Natacha Polony · 15 mesures pour changer la France, version 1.0, et meeting du 12 décembre 2026",
+    "checked": "2026-12-20"
   },
   {
     "id": "polony-privilegier-acteurs-souverains-donnees-sante",
@@ -129641,15 +129669,21 @@
     "parentId": "roussel-parti-2027-climat",
     "candidate": "roussel",
     "theme": "climat",
-    "revision": 1,
-    "title": "Relancer l’étude d’une mise en service d’un réacteur à neutrons rapides",
-    "description": "La résolution du PCF préconise de relancer une étude sur la mise en service d’un réacteur à neutrons rapides.",
+    "revision": 2,
+    "title": "Mettre en service un démonstrateur de réacteur à neutrons rapides dans les années 2040",
+    "description": "La résolution du PCF proposait de relancer une étude sur les réacteurs à neutrons rapides. Son plan climat prévoit désormais un démonstrateur pour tester cette technologie dans le cadre du recyclage des matières nucléaires. Le calendrier concerne le démonstrateur et laisse ouverte la date de déploiement industriel.",
     "beneficiaries": null,
-    "timing": null,
+    "timing": "Mise en service du démonstrateur au cours des années 2040.",
     "financing": null,
     "metrics": [],
     "amounts": [],
     "sourceRefs": [
+      {
+        "sourceId": "pcf-empreinte2050-resume-2026",
+        "locator": "Page 12 du PDF (p. 10 imprimée) · Fermeture du cycle et mise en service d’un démonstrateur.",
+        "fragment": "page=12",
+        "fields": ["timing"]
+      },
       {
         "sourceId": "pcf-pacte-avenir-france",
         "locator": "Objectif 3 · Énergie, climat et alimentation",
@@ -129658,8 +129692,8 @@
     ],
     "scope": "parti",
     "partyAuthor": "Parti communiste français",
-    "edition": "Un pacte national pour l’avenir de la France",
-    "checked": "2026-11-27"
+    "edition": "Parti communiste français · Plan climat Empreinte2050 présenté le 14 décembre 2026",
+    "checked": "2026-12-20"
   },
   {
     "id": "roussel-renover-700000-logements-par-an",
@@ -147655,11 +147689,11 @@
     "parentId": "melenchon-climat",
     "candidate": "melenchon",
     "theme": "climat",
-    "revision": 1,
+    "revision": 2,
     "title": "Lancer un plan d’urgence pour les régions durablement polluées",
-    "description": "Le programme prévoit de dépolluer en priorité la Guadeloupe et la Martinique du fait de la contamination au chlordécone.",
+    "description": "Le programme de Jean-Luc Mélenchon donne la priorité à la Guadeloupe et à la Martinique pour la dépollution des terres contaminées au chlordécone. À Capesterre-Belle-Eau, il demande de cartographier la pollution et de lancer des essais de décontamination des sols sur plusieurs sites. Il ne désigne pas les parcelles.",
     "beneficiaries": null,
-    "timing": null,
+    "timing": "Il demande de lancer les expérimentations immédiatement. Il ne donne pas de date de fin pour la dépollution.",
     "financing": null,
     "metrics": [],
     "amounts": [],
@@ -147668,11 +147702,16 @@
         "sourceId": "lfi-2027-biodiversite",
         "locator": "« Pollutions : désempoisonner le monde » · proposition 5",
         "fragment": ":~:text=%C3%89tablir%20un%20plan%20d%E2%80%99urgence"
+      },
+      {
+        "sourceId": "melenchon-capesterre-20261217-chlordecone",
+        "locator": "1 h 38 min 11 s à 1 h 38 min 53 s · Cartographie et essais de décontamination sur plusieurs sites.",
+        "fields": ["timing"]
       }
     ],
     "scope": "campagne",
-    "edition": "réparer l’écosystème et la biodiversité",
-    "checked": "2026-11-27"
+    "edition": "Programme et réunion de Capesterre-Belle-Eau en Guadeloupe",
+    "checked": "2026-12-20"
   },
   {
     "id": "melenchon-reduire-pollution-au-cadmium",
@@ -149239,9 +149278,9 @@
     "parentId": "polony-campagne-2027-climat",
     "candidate": "polony",
     "theme": "climat",
-    "revision": 1,
-    "title": "Redonner une place au fret ferroviaire et améliorer les dessertes entre Paris et les territoires",
-    "description": "Natacha Polony cite le recul du fret et la dégradation des liaisons ferroviaires avec Paris pour appeler à une politique d’aménagement. Cette intervention n’annonce ni ligne précise ni budget.",
+    "revision": 2,
+    "title": "Développer les trains de nuit, les dessertes régionales et le fret",
+    "description": "Natacha Polony propose de rénover les infrastructures ferroviaires et d’étudier la réouverture de certaines lignes. Elle cite les trajets quotidiens vers les lieux de travail et d’études parmi les critères à prendre en compte, au-delà des recettes de billetterie.",
     "beneficiaries": null,
     "timing": null,
     "financing": null,
@@ -149249,14 +149288,18 @@
     "amounts": [],
     "sourceRefs": [
       {
+        "sourceId": "polony-meeting-train-20261212",
+        "locator": "Partie 20 · Programmation ferroviaire et examen des réouvertures"
+      },
+      {
         "sourceId": "polony-cahier-17-novembre",
         "locator": "Intervention du 17 novembre, description de la vidéo",
         "fragment": ":~:text=la%20d%C3%A9gradation%20des%20liaisons%20entre%20de%20nombreux%20territoires%20et%20Paris"
       }
     ],
     "scope": "orientation",
-    "edition": "Intervention sur les liaisons ferroviaires et le fret",
-    "checked": "2026-11-27"
+    "edition": "Natacha Polony · Premier meeting à Paris, 12 décembre 2026",
+    "checked": "2026-12-20"
   },
   {
     "id": "arthaud-reduire-journees-cadences-canicule",
@@ -271857,15 +271900,20 @@
     "candidate": "lisnard",
     "theme": "immigration",
     "parentId": "lisnard-campagne-2027-immigration",
-    "revision": 3,
+    "revision": 4,
     "title": "Étendre la déchéance de nationalité à certains binationaux récemment naturalisés",
-    "description": "Le 10 décembre sur France 2, David Lisnard vise les binationaux récemment naturalisés. Le 15 décembre sur RTL, il propose d’étendre l’article 25 du code civil aux crimes et délits graves et répétés. Il évoque une période probatoire sans en fixer la durée et renvoie au Parlement le choix des infractions.",
-    "beneficiaries": "Binationaux récemment naturalisés auteurs de crimes ou délits graves et répétés, selon le candidat.",
-    "timing": null,
+    "description": "David Lisnard propose d’étendre la déchéance de nationalité aux crimes et délits graves et répétés. Sur RTL, le 15 décembre, il évoquait une période probatoire. Dans l’entretien repris le 18 décembre, il avance une durée possible de cinq ans après l’acquisition de la nationalité française. Il laisserait au Parlement et aux pénalistes le soin de définir les infractions.",
+    "beneficiaries": "Binationaux récemment naturalisés. Il exclut expressément les Français de naissance qui acquièrent une autre nationalité.",
+    "timing": "Il envisage cinq ans après la naturalisation. La durée reste à fixer.",
     "financing": null,
     "metrics": [],
     "amounts": [],
     "sourceRefs": [
+      {
+        "sourceId": "ed-src-9782c7f2bef0b015ad5e",
+        "locator": "Réponse sur les binationaux récemment naturalisés et le délai possible de cinq ans.",
+        "fields": ["timing", "beneficiaries"]
+      },
       {
         "sourceId": "ed-src-cf651445ed12afd7e2e2",
         "locator": "Réponse au sujet de la régularisation, paragraphe sur la perte de nationalité."
@@ -271888,8 +271936,8 @@
       }
     ],
     "scope": "orientation",
-    "edition": "l’entretien de David Lisnard sur RTL du 15 décembre 2026",
-    "checked": "2026-12-15"
+    "edition": "David Lisnard · Entretien à Valeurs actuelles repris le 18 décembre 2026 par Nouvelle Énergie",
+    "checked": "2026-12-20"
   },
   {
     "id": "lisnard-figaro-envisager-referendum-article-11-malgre-opposition",
@@ -275117,23 +275165,37 @@
     "candidate": "lisnard",
     "theme": "education",
     "parentId": "lisnard-education-financement",
-    "revision": 1,
-    "title": "Confier aux départements les établissements spécialisés pour certains élèves handicapés",
-    "description": "David Lisnard envisage des établissements spécialisés lorsqu’une scolarité en milieu ordinaire ne répond pas aux besoins de l’enfant. Il estime que ces établissements relèveraient des départements. Il cite la scolarisation ordinaire et les unités inclusives pour d’autres situations.",
+    "revision": 2,
+    "title": "Accompagner 20 000 enfants handicapés de plus et décider de leur scolarisation dans chaque département",
+    "description": "David Lisnard veut qu’une équipe de spécialistes décide au niveau départemental de la scolarisation adaptée à chaque enfant. Il cite la classe ordinaire, les unités localisées pour l’inclusion scolaire (Ulis) et les établissements spécialisés, dont il confierait la responsabilité aux départements. Il vise la prise en charge de 20 000 enfants supplémentaires, sans fixer le nombre de places à créer en institut médico-éducatif.",
     "beneficiaries": null,
-    "timing": null,
-    "financing": null,
-    "metrics": [],
+    "timing": "Sur les cinq ans du mandat.",
+    "financing": "Il affecterait environ un milliard d’euros au handicap une fois réalisées les économies attendues de la baisse des effectifs scolaires. L’entretien ne précise ni la périodicité ni la part réservée aux établissements spécialisés.",
+    "metrics": [
+      {
+        "key": "enfants",
+        "label": "Prises en charge supplémentaires",
+        "value": 20000,
+        "unit": "enfants",
+        "condition": "Sur le quinquennat, sans répartition par type de prise en charge.",
+        "sourceId": "ed-src-9782c7f2bef0b015ad5e"
+      }
+    ],
     "amounts": [],
     "sourceRefs": [
+      {
+        "sourceId": "ed-src-9782c7f2bef0b015ad5e",
+        "locator": "Passages sur l’inclusion, les instituts médico-éducatifs et les économies attendues de la démographie scolaire.",
+        "fields": ["timing", "financing"]
+      },
       {
         "sourceId": "lisnard-specialise-enfants-handicapes-departements-video",
         "locator": "53 min 03 s à 53 min 40 s · situations de handicap et proposition de compétence des départements."
       }
     ],
     "scope": "orientation",
-    "edition": "Destinée · Entretien de David Lisnard avec Anne Coffinier",
-    "checked": "2026-11-30"
+    "edition": "David Lisnard · Entretien à Valeurs actuelles repris le 18 décembre 2026 par Nouvelle Énergie",
+    "checked": "2026-12-20"
   },
   {
     "id": "lisnard-analyse-cout-avantages-eloignement-ecoles",
@@ -285459,15 +285521,20 @@
     "parentId": "glucksmann-institutions-mesures-complementaires",
     "candidate": "glucksmann",
     "theme": "institutions",
-    "revision": 1,
+    "revision": 2,
     "title": "Instaurer la proportionnelle avant une dissolution de l’Assemblée nationale",
-    "description": "Raphaël Glucksmann annonce qu’il instaurerait la proportionnelle avant les premières législatives organisées après son élection et avant de dissoudre l’Assemblée. Il ne précise pas le seuil d’accès aux sièges ni le découpage des circonscriptions dans ce passage.",
+    "description": "Raphaël Glucksmann veut faire voter la proportionnelle avant de dissoudre l’Assemblée. Il privilégie un scrutin régional, avec des circonscriptions à définir au sein de chaque région. Si les parlementaires ne se mettent pas d’accord, il propose de soumettre la réforme aux électeurs par référendum au titre de l’article 11. Il ne précise pas le seuil pour obtenir des sièges.",
     "beneficiaries": null,
-    "timing": "Dès son élection, avant une dissolution et de nouvelles élections législatives.",
+    "timing": "En cas de victoire, il donnerait quelques semaines au Parlement. Il veut que le Parlement ou les électeurs aient tranché à la fin de l’été, avant de nouvelles législatives.",
     "financing": null,
     "metrics": [],
     "amounts": [],
     "sourceRefs": [
+      {
+        "sourceId": "glucksmann-grand-continent-20261218",
+        "locator": "Échange sur les circonscriptions infrarégionales, l’article 11 et le délai laissé au Parlement.",
+        "fields": ["timing"]
+      },
       {
         "sourceId": "glucksmann-villette-20261206-8036s",
         "locator": "2 h 13 min 56 s à 2 h 14 min 21 s · Ordre annoncé des réformes et des élections législatives",
@@ -285475,8 +285542,8 @@
       }
     ],
     "scope": "campagne",
-    "edition": "Meeting de La Villette · 6 décembre 2026",
-    "checked": "2026-12-06"
+    "edition": "Entretien au Grand Continent du 18 décembre 2026 et déclaration de campagne",
+    "checked": "2026-12-20"
   },
   {
     "id": "glucksmann-confiance-censure-constructive-49-3",
@@ -323448,5 +323515,527 @@
     "scope": "orientation",
     "edition": "Entretien de Marine Le Pen sur BFMTV à Betschdorf, 18 décembre 2026",
     "checked": "2026-12-19"
+  },
+  {
+    "id": "polony-banque-publique-sans-frais-de-gestion",
+    "parentId": "polony-fiscalite-production",
+    "candidate": "polony",
+    "theme": "fiscalite",
+    "revision": 1,
+    "title": "Créer une banque publique sans frais de gestion pour alimenter le fonds souverain",
+    "description": "Natacha Polony veut ouvrir cette banque à tous les Français. Elle prévoit de diriger une partie des ressources de la banque vers le fonds souverain industriel. Elle ne précise ni la part transférée ni le rendement proposé aux épargnants.",
+    "beneficiaries": "Tous les Français.",
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "polony-meeting-industrie-20261212",
+        "locator": "Partie 19 · Banque publique et frais de gestion",
+        "fields": ["beneficiaries"]
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Natacha Polony · Premier meeting à Paris, 12 décembre 2026",
+    "checked": "2026-12-20"
+  },
+  {
+    "id": "polony-separer-banques-depot-investissement",
+    "parentId": "polony-fiscalite-production",
+    "candidate": "polony",
+    "theme": "fiscalite",
+    "revision": 1,
+    "title": "Séparer les banques de dépôt des banques d’investissement",
+    "description": "Natacha Polony annonce la séparation de ces deux activités bancaires sans préciser comment les groupes qui les exercent ensemble seraient réorganisés.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "polony-meeting-industrie-20261212",
+        "locator": "Partie 19 · Séparation bancaire, après la proposition de banque publique"
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Natacha Polony · Premier meeting à Paris, 12 décembre 2026",
+    "checked": "2026-12-20"
+  },
+  {
+    "id": "polony-recherche-developpement-trois-pour-cent",
+    "parentId": "polony-travail",
+    "candidate": "polony",
+    "theme": "travail",
+    "revision": 1,
+    "title": "Porter la recherche et développement à 3 % du PIB",
+    "description": "Natacha Polony cite sept priorités pour les investissements. Elle mentionne les médicaments, les semi-conducteurs, les machines-outils, l’énergie, les transports, l’intelligence artificielle et la robotique. Elle ne répartit pas les crédits entre ces secteurs.",
+    "beneficiaries": null,
+    "timing": "Au cours du quinquennat.",
+    "financing": null,
+    "metrics": [
+      {
+        "key": "recherche-pib",
+        "label": "Effort national de recherche et développement",
+        "value": 3,
+        "unit": "% du PIB",
+        "condition": "Objectif national sur le quinquennat. La contribution de l’État seul n’est pas précisée.",
+        "sourceId": "polony-meeting-industrie-20261212"
+      }
+    ],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "polony-meeting-industrie-20261212",
+        "locator": "Partie 19 · Recherche et développement, puis liste des secteurs",
+        "fields": ["timing"]
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Natacha Polony · Premier meeting à Paris, 12 décembre 2026",
+    "checked": "2026-12-20"
+  },
+  {
+    "id": "polony-navires-marchands-propulsion-nucleaire",
+    "parentId": "polony-travail",
+    "candidate": "polony",
+    "theme": "travail",
+    "revision": 1,
+    "title": "Lancer un programme industriel de navires marchands à propulsion nucléaire",
+    "description": "La candidate cite les porte-conteneurs et les pétroliers que la France pourrait construire en mobilisant ses compétences navales et nucléaires. Elle ne fixe ni nombre de navires ni date de mise en service.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "polony-meeting-industrie-20261212",
+        "locator": "Partie 19 · Projet de construction navale en fin de séquence"
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Natacha Polony · Premier meeting à Paris, 12 décembre 2026",
+    "checked": "2026-12-20"
+  },
+  {
+    "id": "polony-ajouter-tranches-impot-revenu",
+    "parentId": "polony-fiscalite-production",
+    "candidate": "polony",
+    "theme": "fiscalite",
+    "revision": 1,
+    "title": "Ajouter des tranches à l’impôt sur le revenu",
+    "description": "Natacha Polony veut renforcer la progressivité de l’impôt sur le revenu en augmentant le nombre de tranches. Elle ne donne ni le nombre de tranches supplémentaires ni leurs seuils et taux.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "polony-meeting-fiscalite-20261212",
+        "locator": "Partie 7 · Progressivité de l’impôt après les droits de succession"
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Natacha Polony · Premier meeting à Paris, 12 décembre 2026",
+    "checked": "2026-12-20"
+  },
+  {
+    "id": "polony-monopole-public-edf",
+    "parentId": "polony-campagne-2027-climat",
+    "candidate": "polony",
+    "theme": "climat",
+    "revision": 1,
+    "title": "Rétablir un monopole public national pour EDF",
+    "description": "Au meeting de Paris, Natacha Polony défend un monopole public national pour EDF. Elle ne délimite pas dans ce passage les activités concernées, de la production à la vente d’électricité.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "polony-meeting-nucleaire-20261212",
+        "locator": "Partie 17 · Statut d’EDF en fin de séquence"
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Natacha Polony · Premier meeting à Paris, 12 décembre 2026",
+    "checked": "2026-12-20"
+  },
+  {
+    "id": "polony-recherche-astrid-thorium-fusion",
+    "parentId": "polony-campagne-2027-climat",
+    "candidate": "polony",
+    "theme": "climat",
+    "revision": 1,
+    "title": "Relancer la recherche nucléaire sur ASTRID, le thorium et la fusion",
+    "description": "En présentant sa politique énergétique, Natacha Polony cite les réacteurs de quatrième génération, dont le projet ASTRID. Elle souhaite aussi relancer les recherches sur le thorium et la fusion. Elle ne fixe pas de date de construction.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "polony-meeting-nucleaire-20261212",
+        "locator": "Partie 17 · Recherches nucléaires après la proposition sur EDF"
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Natacha Polony · Premier meeting à Paris, 12 décembre 2026",
+    "checked": "2026-12-20"
+  },
+  {
+    "id": "polony-taxe-carbone-importations-produits-finis",
+    "parentId": "polony-campagne-2027-europe",
+    "candidate": "polony",
+    "theme": "europe",
+    "revision": 1,
+    "title": "Taxer le carbone des importations extra-européennes dans les filières vitales",
+    "description": "La taxe proposée par Natacha Polony couvrirait aussi les produits finis. Le discours ne donne ni la liste des filières vitales, ni le tarif, ni les modalités de calcul des émissions.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "polony-meeting-commerce-20261212",
+        "locator": "Partie 21 · Réciprocité commerciale et taxe carbone"
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Natacha Polony · Premier meeting à Paris, 12 décembre 2026",
+    "checked": "2026-12-20"
+  },
+  {
+    "id": "polony-equilibre-balance-commerciale-2035",
+    "parentId": "polony-travail",
+    "candidate": "polony",
+    "theme": "travail",
+    "revision": 1,
+    "title": "Retrouver une balance commerciale à l’équilibre en 2035",
+    "description": "Natacha Polony fixe l’objectif d’équilibrer les exportations et les importations en 2035. Elle distingue cette échéance de celle de 2032 qu’elle donne pour ramener le déficit public sous 3 % du PIB.",
+    "beneficiaries": null,
+    "timing": "À l’horizon 2035 pour la balance commerciale.",
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "polony-meeting-budget-20261212",
+        "locator": "Partie 22 · Les deux échéances en fin de séquence",
+        "fields": ["timing"]
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Natacha Polony · Premier meeting à Paris, 12 décembre 2026",
+    "checked": "2026-12-20"
+  },
+  {
+    "id": "retailleau-calendrier-revision-constitutionnelle",
+    "parentId": "retailleau-institutions",
+    "candidate": "retailleau",
+    "theme": "institutions",
+    "revision": 1,
+    "title": "Soumettre une révision de la Constitution à référendum le 3 octobre 2027",
+    "description": "S’il est élu, Bruno Retailleau propose de déposer son projet de révision au Sénat le 25 mai, après la dissolution de l’Assemblée qu’il envisage. Il entend suivre la procédure de l’article 89 de la Constitution et écarte le recours à l’article 11 pour cette révision.",
+    "beneficiaries": null,
+    "timing": "Dépôt au Sénat le 25 mai 2027 et référendum le 3 octobre 2027 selon le calendrier proposé par le candidat. Ces dates restent conditionnelles.",
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "retailleau-grand-continent-20261214",
+        "locator": "Calendrier suivant la présidentielle, puis discussion des articles 89 et 11.",
+        "fields": ["timing"]
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Bruno Retailleau · Entretien au Grand Continent du 14 décembre 2026",
+    "checked": "2026-12-20"
+  },
+  {
+    "id": "retailleau-anciens-presidents-conseil-constitutionnel",
+    "parentId": "retailleau-institutions",
+    "candidate": "retailleau",
+    "theme": "institutions",
+    "revision": 1,
+    "title": "Écarter les anciens présidents de la République du Conseil constitutionnel",
+    "description": "Bruno Retailleau juge inopportun que les anciens présidents siègent au Conseil constitutionnel. Il défend le mode de nomination des autres membres et le renouvellement par tiers tous les trois ans. Il ne précise pas comment il mettrait fin à la présence des anciens présidents.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "retailleau-grand-continent-20261214",
+        "locator": "Réponse sur les nominations au Conseil constitutionnel et la présence des anciens présidents."
+      }
+    ],
+    "scope": "orientation",
+    "edition": "Bruno Retailleau · Entretien au Grand Continent du 14 décembre 2026",
+    "checked": "2026-12-20"
+  },
+  {
+    "id": "philippe-refuser-extension-decheance-nationalite",
+    "parentId": "philippe-immigration",
+    "candidate": "philippe",
+    "theme": "immigration",
+    "revision": 1,
+    "title": "Refuser d’étendre la déchéance de nationalité aux crimes et délits des binationaux",
+    "description": "Interrogé sur la proposition de David Lisnard, Édouard Philippe s’oppose à cette extension au nom de l’égalité des droits et des devoirs des Français. Il demande une sanction rapide et effective, quelle que soit la date d’acquisition de la nationalité française.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "philippe-bfmtv-20261215-nationalite",
+        "locator": "27 min 18 s à 29 min 11 s · Réponse sur les binationaux et les sanctions pénales."
+      }
+    ],
+    "scope": "orientation",
+    "edition": "Édouard Philippe · Entretien sur BFMTV, 15 décembre 2026",
+    "checked": "2026-12-20"
+  },
+  {
+    "id": "roussel-amnistie-jeunes-responsables-syndicaux",
+    "parentId": "roussel-securite",
+    "candidate": "roussel",
+    "theme": "securite",
+    "revision": 1,
+    "title": "Amnistier des jeunes et des responsables syndicaux poursuivis pour avoir manifesté",
+    "description": "À Échirolles, Fabien Roussel propose une loi d’amnistie pour des jeunes poursuivis à la suite de manifestations. Il veut aussi couvrir les responsables syndicaux poursuivis pour avoir manifesté en défense de leur outil de travail. Il ne donne ni liste d’infractions ni période de référence.",
+    "beneficiaries": "Jeunes mobilisés pour leurs droits et responsables syndicaux qui défendent leur outil de travail.",
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "roussel-echirolles-20261215-amnistie",
+        "locator": "41 min 53 s à 42 min 03 s · Jeunes. 48 min 14 s à 48 min 44 s et 50 min 10 s à 50 min 15 s · Syndicalistes.",
+        "fields": ["beneficiaries"]
+      },
+      {
+        "sourceId": "roussel-actualites-campagne-decembre-2026",
+        "locator": "Réunion d’Échirolles, mardi 15 décembre · Réponse aux lycéens mobilisés.",
+        "fields": ["beneficiaries"]
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Fabien Roussel · Réunion publique à Échirolles le 15 décembre 2026",
+    "checked": "2026-12-20"
+  },
+  {
+    "id": "roussel-pcf-puissance-nucleaire-2050",
+    "parentId": "roussel-parti-2027-climat",
+    "candidate": "roussel",
+    "theme": "climat",
+    "revision": 1,
+    "title": "Porter la puissance nucléaire installée à 84 GW en 2050",
+    "description": "Le PCF vise un parc nucléaire de 84 gigawatts en 2050. Ce total englobe les centrales existantes encore en service, les nouveaux EPR2 et les petits réacteurs modulaires. Le parti envisage de remplacer progressivement les centrales historiques à partir de 2037 à 2039.",
+    "beneficiaries": null,
+    "timing": "Objectif pour 2050.",
+    "financing": null,
+    "metrics": [
+      {
+        "key": "nucleaire",
+        "label": "Parc nucléaire total",
+        "value": 84,
+        "unit": "GW",
+        "condition": "Puissance installée visée en 2050 par le PCF.",
+        "sourceId": "pcf-empreinte2050-resume-2026"
+      }
+    ],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "pcf-empreinte2050-resume-2026",
+        "locator": "Page 12 du PDF (p. 10 imprimée) · Composition du parc nucléaire en 2050.",
+        "fragment": "page=12",
+        "fields": ["timing"]
+      }
+    ],
+    "scope": "parti",
+    "partyAuthor": "Parti communiste français",
+    "edition": "Parti communiste français · Plan climat Empreinte2050 présenté le 14 décembre 2026",
+    "checked": "2026-12-20"
+  },
+  {
+    "id": "roussel-pcf-prolonger-centrales-nucleaires",
+    "parentId": "roussel-parti-2027-climat",
+    "candidate": "roussel",
+    "theme": "climat",
+    "revision": 1,
+    "title": "Prolonger les centrales nucléaires existantes jusqu’à au moins 70 ans de fonctionnement",
+    "description": "Le PCF propose de prolonger les centrales historiques sous le contrôle de l’autorité de sûreté. Il prévoit des investissements pour les adapter au réchauffement climatique. Le document ne détaille pas les décisions à prendre pour chaque centrale.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [
+      {
+        "key": "duree",
+        "label": "Durée minimale de fonctionnement visée",
+        "value": 70,
+        "unit": "ans",
+        "condition": "Sous le contrôle de l’autorité de sûreté.",
+        "sourceId": "pcf-empreinte2050-resume-2026"
+      }
+    ],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "pcf-empreinte2050-resume-2026",
+        "locator": "Page 12 du PDF (p. 10 imprimée) · Prolongation et adaptation des centrales historiques.",
+        "fragment": "page=12"
+      }
+    ],
+    "scope": "parti",
+    "partyAuthor": "Parti communiste français",
+    "edition": "Parti communiste français · Plan climat Empreinte2050 présenté le 14 décembre 2026",
+    "checked": "2026-12-20"
+  },
+  {
+    "id": "roussel-pcf-solaire-eolien-2050",
+    "parentId": "roussel-parti-2027-climat",
+    "candidate": "roussel",
+    "theme": "climat",
+    "revision": 1,
+    "title": "Viser 82 GW de solaire, 53 GW d’éolien terrestre et 33 GW d’éolien en mer en 2050",
+    "description": "Le PCF fixe pour 2050 des objectifs de puissance installée par filière. Les chiffres portent sur la capacité totale des équipements photovoltaïques et éoliens. La production annuelle dépendrait notamment du vent et de l’ensoleillement.",
+    "beneficiaries": null,
+    "timing": "Objectifs pour 2050.",
+    "financing": null,
+    "metrics": [
+      {
+        "key": "solaire",
+        "label": "Photovoltaïque",
+        "value": 82,
+        "unit": "GW",
+        "condition": "Puissance installée visée en 2050 par le PCF.",
+        "sourceId": "pcf-empreinte2050-resume-2026"
+      },
+      {
+        "key": "terrestre",
+        "label": "Éolien terrestre",
+        "value": 53,
+        "unit": "GW",
+        "condition": "Puissance installée visée en 2050 par le PCF.",
+        "sourceId": "pcf-empreinte2050-resume-2026"
+      },
+      {
+        "key": "mer",
+        "label": "Éolien en mer",
+        "value": 33,
+        "unit": "GW",
+        "condition": "Puissance installée visée en 2050 par le PCF.",
+        "sourceId": "pcf-empreinte2050-resume-2026"
+      }
+    ],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "pcf-empreinte2050-resume-2026",
+        "locator": "Page 13 du PDF (p. 11 imprimée) · Objectifs pour le photovoltaïque et l’éolien.",
+        "fragment": "page=13",
+        "fields": ["timing"]
+      }
+    ],
+    "scope": "parti",
+    "partyAuthor": "Parti communiste français",
+    "edition": "Parti communiste français · Plan climat Empreinte2050 présenté le 14 décembre 2026",
+    "checked": "2026-12-20"
+  },
+  {
+    "id": "roussel-pcf-stockage-pompage",
+    "parentId": "roussel-parti-2027-climat",
+    "candidate": "roussel",
+    "theme": "climat",
+    "revision": 1,
+    "title": "Doubler la puissance du pompage-turbinage pour atteindre 10 GW",
+    "description": "Le PCF veut construire de nouvelles stations où l’eau est pompée en hauteur puis relâchée pour produire de l’électricité. Il vise au total 10 GW de puissance et 110 GWh d’énergie stockable, contre 80 GWh de stockage selon son état des lieux.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [
+      {
+        "key": "puissance",
+        "label": "Puissance totale",
+        "value": 10,
+        "unit": "GW",
+        "condition": "Ensemble des stations de pompage-turbinage après extension.",
+        "sourceId": "pcf-empreinte2050-resume-2026"
+      },
+      {
+        "key": "capacite",
+        "label": "Énergie stockable",
+        "value": 110,
+        "unit": "GWh",
+        "condition": "Ensemble des stations de pompage-turbinage après extension.",
+        "sourceId": "pcf-empreinte2050-resume-2026"
+      }
+    ],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "pcf-empreinte2050-resume-2026",
+        "locator": "Page 13 du PDF (p. 11 imprimée) · Équilibre entre production et consommation, pompage-turbinage.",
+        "fragment": "page=13"
+      }
+    ],
+    "scope": "parti",
+    "partyAuthor": "Parti communiste français",
+    "edition": "Parti communiste français · Plan climat Empreinte2050 présenté le 14 décembre 2026",
+    "checked": "2026-12-20"
+  },
+  {
+    "id": "roussel-pcf-stockage-batteries",
+    "parentId": "roussel-parti-2027-climat",
+    "candidate": "roussel",
+    "theme": "climat",
+    "revision": 1,
+    "title": "Porter la capacité des batteries stationnaires à 60 GWh",
+    "description": "Le PCF propose de mener à terme les projets de batteries stationnaires déjà approuvés. Il vise une puissance totale de 12 GW et une capacité de stockage de 60 GWh. Ce passage ne fixe pas d’échéance précise.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [
+      {
+        "key": "puissance",
+        "label": "Puissance totale",
+        "value": 12,
+        "unit": "GW",
+        "condition": "Après réalisation des projets approuvés.",
+        "sourceId": "pcf-empreinte2050-resume-2026"
+      },
+      {
+        "key": "capacite",
+        "label": "Énergie stockable",
+        "value": 60,
+        "unit": "GWh",
+        "condition": "Après réalisation des projets approuvés.",
+        "sourceId": "pcf-empreinte2050-resume-2026"
+      }
+    ],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "pcf-empreinte2050-resume-2026",
+        "locator": "Page 13 du PDF (p. 11 imprimée) · Équilibre entre production et consommation, batteries stationnaires.",
+        "fragment": "page=13"
+      }
+    ],
+    "scope": "parti",
+    "partyAuthor": "Parti communiste français",
+    "edition": "Parti communiste français · Plan climat Empreinte2050 présenté le 14 décembre 2026",
+    "checked": "2026-12-20"
   }
 ]

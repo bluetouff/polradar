@@ -1008,5 +1008,30 @@
         ]
       }
     ]
+  },
+  {
+    "id": "nationalite-decheance",
+    "theme": "immigration",
+    "label": "Dans quels cas retirer la nationalité française à un binational ?",
+    "context": "Le débat porte sur les infractions qui pourraient entraîner la perte de la nationalité. David Lisnard évoque un délai après naturalisation. Édouard Philippe répond à cette proposition. Éric Zemmour détaille une mesure distincte pour les crimes.",
+    "positions": [
+      {
+        "id": "naturalisation",
+        "label": "Viser les crimes et délits graves et répétés après la naturalisation",
+        "versions": [
+          "lisnard-figaro-reexaminer-decheance-binationaux-auteurs-delits-v4"
+        ]
+      },
+      {
+        "id": "opposition",
+        "label": "Refuser cette extension",
+        "versions": ["philippe-refuser-extension-decheance-nationalite-v1"]
+      },
+      {
+        "id": "crimes",
+        "label": "Étendre la déchéance aux binationaux condamnés pour des crimes",
+        "versions": ["zemmour-decheance-nationalite-binationaux-crimes-v1"]
+      }
+    ]
   }
 ]

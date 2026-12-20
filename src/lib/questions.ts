@@ -3782,7 +3782,7 @@ const additions: Definition[] = [
       'pic-chambre-citoyenne-senat-v1',
       'markovic-vote-blanc-suffrage-exprime-v1',
       'markovic-proportionnelle-legislatives-v1',
-      'glucksmann-proportionnelle-avant-dissolution-v1',
+      'glucksmann-proportionnelle-avant-dissolution-v2',
       'tinland-scrutin-parlementaire-prime-majorite-v1',
       'rohou-equilibre-amendements-budgetaires-v1',
       'asselineau-ramener-senat-100-membres-v1',
@@ -5061,6 +5061,10 @@ const additionalAnswers: Record<string, string[]> = {
     'riner-travail-volontaire-v2',
   ],
   'climat-production-nucleaire': [
+    'polony-recherche-astrid-thorium-fusion-v1',
+    'roussel-pcf-puissance-nucleaire-2050-v1',
+    'roussel-pcf-prolonger-centrales-nucleaires-v1',
+    'roussel-etudier-reacteur-neutrons-rapides-v2',
     'agnelli-pr-57e43b-v1',
     'agnelli-pr-e91c06-v1',
     'agnelli-pr-35e138-v1',
@@ -5700,6 +5704,7 @@ const additionalAnswers: Record<string, string[]> = {
     'branco-salaires-enseignants-debut-carriere-v1',
   ],
   'education-acces-etudes': [
+    'polony-evaluations-nationales-certifications-anonymes-v4',
     'franck-mesure-345-v1',
     'agnelli-pr-bf5af5-v1',
     'labib-npar-supprimer-parcoursup-et-mon-master-v1',
@@ -5736,6 +5741,7 @@ const additionalAnswers: Record<string, string[]> = {
     'place-publique-abroger-parcoursup-etats-generaux-orientation-v1',
   ],
   'institutions-ecrire-constitution': [
+    'retailleau-calendrier-revision-constitutionnelle-v1',
     'agnelli-pr-3a91a5-v1',
     'egger-initiative-texte-detaille-v1',
     'mathieu-citoyens-saisine-conventions-v1',
@@ -6613,6 +6619,7 @@ const additionalAnswers: Record<string, string[]> = {
     'dubuisson-ressources-competences-transferees-v1',
   ],
   'institutions-controle-constitutionnel': [
+    'retailleau-anciens-presidents-conseil-constitutionnel-v1',
     'agnelli-pr-4c43b4-v1',
     'lisnard-figaro-envisager-referendum-article-11-malgre-opposition-v1',
     'melenchon-programme-faire-primer-protection-biens-communs-v1',
@@ -6974,6 +6981,8 @@ const additionalAnswers: Record<string, string[]> = {
     'melenchon-doubler-budget-entretien-monuments-v1',
   ],
   'travail-industrie-et-innovation': [
+    'polony-recherche-developpement-trois-pour-cent-v1',
+    'polony-navires-marchands-propulsion-nucleaire-v1',
     'agnelli-pr-7d2e4d-v1',
     'agnelli-pr-4c1dd2-v1',
     'agnelli-pr-4efe32-v1',
@@ -6986,7 +6995,7 @@ const additionalAnswers: Record<string, string[]> = {
     'agnelli-pr-b45007-v1',
     'agnelli-pr-bb28cf-v1',
     'agnelli-pr-0a02ec-v1',
-    'polony-orienter-epargne-fonds-souverain-v3',
+    'polony-orienter-epargne-fonds-souverain-v4',
     'glucksmann-viser-12-pourcent-poids-industrie-v1',
     'polony-travail-etat-stratege-v2',
     'dupont-aignan-20261112-cibler-part-manufacturiere-pib-v1',
@@ -7056,6 +7065,7 @@ const additionalAnswers: Record<string, string[]> = {
     'lepen-outremer-attirer-concurrents-monopoles-v1',
   ],
   'climat-mobilite-collective': [
+    'polony-soutenir-fret-ferroviaire-dessertes-territoires-v2',
     'agnelli-pr-9a5e7e-v1',
     'agnelli-pr-cc5329-v1',
     'melenchon-programme-relier-les-reseaux-train-bus-velo-v1',
@@ -7343,6 +7353,9 @@ const additionalAnswers: Record<string, string[]> = {
     'lepen-reponse-proportionnee-operations-hostiles-v1',
   ],
   'climat-sources-electricite': [
+    'polony-monopole-public-edf-v1',
+    'roussel-pcf-puissance-nucleaire-2050-v1',
+    'roussel-pcf-solaire-eolien-2050-v1',
     'agnelli-pr-a69011-v1',
     'agnelli-pr-35e138-v1',
     'agnelli-pr-b129ab-v1',
@@ -7573,6 +7586,7 @@ const additionalAnswers: Record<string, string[]> = {
     'lepen-mayotte-reconstruction-indemnisation-chido-v1',
   ],
   'climat-transports-marchandises': [
+    'polony-soutenir-fret-ferroviaire-dessertes-territoires-v2',
     'agnelli-pr-d06228-v1',
     'agnelli-pr-70964f-v1',
     'agnelli-pr-b35989-v1',
@@ -8968,6 +8982,7 @@ const additionalAnswers: Record<string, string[]> = {
     'retailleau-exonerer-cfe-part-industrielle-v1',
   ],
   'fiscalite-patrimoine-et-revenus': [
+    'polony-ajouter-tranches-impot-revenu-v1',
     'franck-mesure-100-v1',
     'franck-mesure-369-v1',
     'agnelli-pr-d14c87-v1',
@@ -9038,6 +9053,7 @@ const additionalAnswers: Record<string, string[]> = {
     'zemmour-objectif-deux-millions-etrangers-en-moins-v1',
   ],
   'fiscalite-commerce': [
+    'polony-taxe-carbone-importations-produits-finis-v1',
     'lisnard-outre-mer-normes-materiaux-voisins-v1',
     'glucksmann-taxer-petits-colis-chinois-v1',
     'melenchon-programme-mesures-antidumping-industries-strategiques-v1',
@@ -9077,8 +9093,9 @@ const additionalAnswers: Record<string, string[]> = {
     'zemmour-maintenir-libre-echange-loyal-etats-unis-v1',
   ],
   'immigration-nationalite': [
+    'philippe-refuser-extension-decheance-nationalite-v1',
     'philippe-supprimer-lautomaticite-de-lacquisition-de-la-nationalite-v1',
-    'lisnard-figaro-reexaminer-decheance-binationaux-auteurs-delits-v3',
+    'lisnard-figaro-reexaminer-decheance-binationaux-auteurs-delits-v4',
     'retailleau-nov29-conserver-double-nationalite-v1',
     'zemmour-decheance-nationalite-binationaux-crimes-v1',
     'lepen-renoncer-interdiction-binationalite-v1',
@@ -9351,6 +9368,7 @@ const additionalAnswers: Record<string, string[]> = {
     'melenchon-credit-acquisition-clauses-antispeculatives-v1',
   ],
   'fiscalite-ecologique': [
+    'polony-taxe-carbone-importations-produits-finis-v1',
     'agnelli-pr-f75023-v1',
     'agnelli-pr-e1a4a2-v1',
     'agnelli-pr-b8216c-v1',
@@ -9486,7 +9504,7 @@ const additionalAnswers: Record<string, string[]> = {
   'education-evaluation-diplomes': [
     'agnelli-pr-dc9af9-v1',
     'agnelli-pr-bf5af5-v1',
-    'polony-evaluations-nationales-certifications-anonymes-v3',
+    'polony-evaluations-nationales-certifications-anonymes-v4',
     'lisnard-instance-independante-evaluation-ecoles-v1',
     'lisnard-rendre-accessibles-evaluations-ecoles-trois-criteres-v1',
     'lisnard-evaluations-cm2-sixieme-troisieme-v2',
@@ -9874,7 +9892,7 @@ const additionalAnswers: Record<string, string[]> = {
     'agnelli-pr-da3cd9-v1',
     'agnelli-pr-6b1448-v1',
     'agnelli-pr-a43725-v1',
-    'polony-orienter-epargne-fonds-souverain-v3',
+    'polony-orienter-epargne-fonds-souverain-v4',
     'melenchon-pole-bancaire-centraliser-80-pour-cent-epargne-reglementee-v1',
     'melenchon-pole-bancaire-porter-plafond-livret-a-a-30000-v1',
     'melenchon-pole-bancaire-garantir-remuneration-livrets-pas-sous-inflation-v1',
@@ -10034,6 +10052,7 @@ const additionalAnswers: Record<string, string[]> = {
     'lisnard-services-environnementaux-agriculteurs-v2',
   ],
   'climat-transport-maritime': [
+    'polony-navires-marchands-propulsion-nucleaire-v1',
     'tondelier-livret-moderniser-electrifier-quais-climat-v1',
     'tondelier-livret-filiere-transport-propulsion-vent-v1',
     'branco-voie-interdire-pavillons-complaisance-v1',
@@ -10094,7 +10113,7 @@ const additionalAnswers: Record<string, string[]> = {
   'education-inclusion-scolaire': [
     'agnelli-pr-3536b6-v1',
     'lisnard-agrement-ecoles-cahier-charges-ulis-v1',
-    'lisnard-specialise-enfants-handicapes-departements-v1',
+    'lisnard-specialise-enfants-handicapes-departements-v2',
     'attal-corps-professionnel-aesh-v1',
     'philippe-loi-ecole-inclusive-coordonner-medico-social-v1',
     'melenchon-livre-developper-supports-adaptes-handicap-ecole-v1',
@@ -10595,6 +10614,8 @@ const additionalAnswers: Record<string, string[]> = {
     'tondelier-referents-numeriques-educatifs-v1',
   ],
   'fiscalite-regulation-bancaire-financiere': [
+    'polony-banque-publique-sans-frais-de-gestion-v1',
+    'polony-separer-banques-depot-investissement-v1',
     'agnelli-pr-75625c-v1',
     'villepin-chronique-supervision-financiere-partagee-avec-aemf-v1',
     'tondelier-unifier-marches-europeens-capitaux-v1',
@@ -11170,6 +11191,8 @@ const additionalAnswers: Record<string, string[]> = {
     'tinland-supprimer-49-3-v1',
   ],
   'climat-stockage-electricite': [
+    'roussel-pcf-stockage-pompage-v1',
+    'roussel-pcf-stockage-batteries-v1',
     'agnelli-pr-36c023-v1',
     'agnelli-pr-898fae-v1',
     'retailleau-nov29-augmenter-stockage-pompage-montezic-v1',
@@ -11514,6 +11537,7 @@ const additionalAnswers: Record<string, string[]> = {
     'roussel-pole-public-bancaire-prets-bonifies-v1',
   ],
   'climat-responsabilite-pollution': [
+    'melenchon-lancer-plan-depollution-regions-durablement-polluees-v2',
     'melenchon-renforcer-justice-penale-environnementale-v1',
     'melenchon-creer-fonds-victimes-pollutions-lanceurs-alerte-v1',
   ],
@@ -11952,8 +11976,6 @@ const scopedComplements: Record<string, Record<string, string>> = {
       'La mesure change les conditions financières d’accès aux études. Elle ne prévoit pas de règle d’admission.',
     'labib-sopposer-selection-parcoursup-v1':
       'Selma Labib s’oppose à la sélection dans Parcoursup. Elle ne précise pas quelles règles d’admission lui succéderaient.',
-    'polony-evaluations-nationales-certifications-anonymes-v3':
-      'Les niveaux atteints serviraient de repères à l’entrée dans le supérieur. Le livret ne précise pas leur poids dans les admissions.',
     'polony-reorganiser-filieres-insertion-v2':
       'La proposition porte sur l’offre de formations. Les règles de sélection des candidats sont traitées dans sa proposition sur Parcoursup.',
   },
@@ -12222,8 +12244,8 @@ const scopedComplements: Record<string, Record<string, string>> = {
       'Cette position vise deux territoires ultramarins. Le passage ne fixe ni dessertes ni modalités de financement.',
     'saforcada-plafonner-tarifs-continuite-territoriale-outre-mer-v1':
       'Les liaisons entre îles et communes isolées sont visées dans le cadre ultramarin.',
-    'polony-soutenir-fret-ferroviaire-dessertes-territoires-v1':
-      'Cette prise de parole souligne la dégradation des liaisons ferroviaires avec Paris et du fret. Aucun nouveau service local n’est annoncé.',
+    'polony-soutenir-fret-ferroviaire-dessertes-territoires-v2':
+      'Elle souhaite développer les dessertes régionales et étudier la réouverture de lignes. Elle ne précise pas les communes concernées.',
     'batho-reduire-dependance-voiture-v1':
       'La candidate prévoit des investissements pour réduire la dépendance à la voiture. Le volet ne choisit pas de service local de transport à développer.',
   },
@@ -12240,6 +12262,8 @@ const scopedComplements: Record<string, Record<string, string>> = {
       'La proposition concerne le partage des informations entre les professionnels qui interviennent dans les soins.',
   },
   'institutions-declenchement-referendum': {
+    'glucksmann-proportionnelle-avant-dissolution-v2':
+      'Raphaël Glucksmann envisage un référendum sur la proportionnelle si le Parlement ne parvient pas à un accord.',
     'philippe-bfmtv-referendums-lois-cadres-v1':
       'Le vote porterait sur le cadre de la loi. Le Parlement en préciserait les dispositions.',
     'philippe-bfmtv-votations-article-11-bis-v1':
@@ -12864,6 +12888,8 @@ const scopedComplements: Record<string, Record<string, string>> = {
       'Le transfert vise les ménages déjà emprunteurs qui déménagent.',
   },
   'travail-industrie-et-innovation': {
+    'polony-banque-publique-sans-frais-de-gestion-v1':
+      'La banque publique proposée par la candidate contribuerait au fonds souverain destiné à l’industrie.',
     'darboux-plan-numerique-souverainete-europe-v1':
       'Le texte place le plan numérique européen dans un ensemble de mesures sur la défense et l’autonomie stratégique.',
     'becht-livre-rayonnement-jeu-video-animation-v1':
@@ -13070,6 +13096,8 @@ const scopedComplements: Record<string, Record<string, string>> = {
       'Cette mesure concerne la vie quotidienne pendant la grossesse.',
   },
   'fiscalite-commerce': {
+    'polony-equilibre-balance-commerciale-2035-v1':
+      'La candidate fixe un objectif de solde commercial. Elle détaille séparément la taxe carbone sur les importations.',
     'darboux-exiger-normes-sociales-et-environnementales-commerce-europe-v1':
       'Le livret donne les objectifs commerciaux, sans spécifier de régime de taxation ou de contrôle.',
     'melenchon-programme-appliquer-clause-sauvegarde-et-prix-minimum-aux-importations-v1':
@@ -13092,6 +13120,8 @@ const scopedComplements: Record<string, Record<string, string>> = {
       'Cette revendication concerne le cadre légal de la prostitution dans le programme contre les violences patriarcales.',
   },
   'institutions-associations-et-libertes': {
+    'roussel-amnistie-jeunes-responsables-syndicaux-v1':
+      'La proposition d’amnistie concerne des jeunes et des responsables syndicaux poursuivis après des manifestations.',
     'labib-sopposer-assimilation-antisionisme-antisemitisme-v1':
       'La déclaration porte sur la liberté d’expression et de mobilisation.',
   },
@@ -13250,6 +13280,8 @@ const scopedComplements: Record<string, Record<string, string>> = {
       'Le texte parle d’Europe de l’Est et n’indique pas le contenu d’une éventuelle aide à l’Ukraine.',
   },
   'education-recherche': {
+    'polony-recherche-developpement-trois-pour-cent-v1':
+      'L’objectif porte sur l’effort national de recherche et développement. La part consacrée à la recherche publique reste à préciser.',
     'place-publique-doubler-budget-horizon-europe-v1':
       'L’Acte I propose de doubler le budget du programme européen de recherche Horizon Europe.',
     'darboux-financer-recherche-nouvelles-technologies-agricoles-v1':

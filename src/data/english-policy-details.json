@@ -1349,12 +1349,13 @@
     }
   },
   "glucksmann-proportionnelle-avant-dissolution": {
-    "from": "08efd7011045184f77a1a9179114eeb855b88748883e8c586cd40afb110dbaca",
-    "edition": "Rally at La Villette · 6 December 2026",
+    "from": "f368c5ce50553ef479b969477eb00dc50e0901c22ad9f8ef4c105d4a6710c28d",
+    "edition": "Interview with Le Grand Continent on 18 December 2026 and campaign statement",
     "locators": [
+      "Discussion of subregional constituencies, Article 11 and the time allowed for Parliament to act.",
       "2:13:56–2:14:21, proposed sequence of reforms and parliamentary elections."
     ],
-    "timing": "Upon election, before dissolving the National Assembly and holding new parliamentary elections."
+    "timing": "If elected, he would give Parliament a few weeks. He wants Parliament or voters to decide by the end of the summer, before a new legislative election."
   },
   "glucksmann-revaloriser-smic-1700-net": {
     "from": "26f665dd5a3077945878a56b36cde59fd6ff67892c50c5954be7ad4313da3fb8",
@@ -2268,16 +2269,18 @@
     ]
   },
   "lisnard-figaro-reexaminer-decheance-binationaux-auteurs-delits": {
-    "from": "3d6101c3d70174bff03962ea28bd576ce85ccc639d8097c91ab8dab803a3dcfc",
-    "edition": "David Lisnard’s RTL interview on 15 December 2026",
-    "beneficiaries": "Recently naturalised dual nationals who commit serious, repeated crimes or misdemeanours, according to the candidate.",
+    "from": "9da866cccef0d79e8c0a6eccfe6eacaef0e8e5a8c1615d88ea035fb079d0576c",
+    "edition": "David Lisnard · Interview with Valeurs actuelles republished by Nouvelle Énergie on 18 December 2026",
+    "beneficiaries": "Recently naturalised dual nationals. He expressly excludes French citizens by birth who later acquire another nationality.",
     "locators": [
+      "Answer on recently naturalised dual nationals and a possible five-year time limit.",
       "Reply on regularisation, paragraph discussing revocation of citizenship.",
       "Broadcast on 10 December 2026 · Discussion of immigration and stripping people of citizenship.",
       "Account of the proposal concerning recently naturalised dual nationals.",
       "9:23 to 10:40 · Extending loss of citizenship and the role of Parliament",
       "Reply on Article 25 and discussion of the list of offences."
-    ]
+    ],
+    "timing": "He suggests five years after naturalisation. The duration is still open."
   },
   "lisnard-places-prison": {
     "from": "a2bccebbf59fa15b19009a996d7ded0c417e7674b4c74fc042129b84d356a8f7",
@@ -3959,32 +3962,39 @@
     "timing": "Proposed planning law for 2027–37."
   },
   "polony-orienter-epargne-fonds-souverain": {
-    "from": "e2941a7c40b63be5229de38c02d2884321ca8a43528bce7fe4bdfbc01ff66250",
-    "edition": "Natacha Polony · 15 proposals for France",
+    "from": "addf26bac65901e466556a2e75e33b4aff6761c75d86aadade4d894668425a25",
+    "edition": "Natacha Polony · 15 proposals for France, version 1.0, and rally on 12 December 2026",
     "locators": [
       "Page 5 · Measure 2",
       "05:30–05:52 · Household savings, industrial sectors and a sovereign wealth fund",
-      "22:31–22:45, French household savings and equity funding."
+      "22:31–22:45, French household savings and equity funding.",
+      "Part 19 · Fund size, timeline, jobs and the role of the public bank",
+      "1:05:21 to 1:06:14 · Fund, public bank and research"
     ],
-    "timing": "Investment over 15 years. Jobs target for 2040.",
-    "financing": "Tax incentives to attract funds, including French household savings.",
+    "timing": "Booklet, proposal 2 · 15 years, jobs target in 2040. Rally on 12 December · ten years, target in 2037. These are alternative schedules for the same fund.",
+    "financing": "On 6 December, Polony proposed providing companies with equity financing. The booklet proposes tax incentives for French savers. At the rally, Polony added a contribution from a proposed public bank. Neither text specifies the split between public and private funding or who would manage the fund.",
     "metrics": {
       "dotation": {
         "label": "Minimum fund size",
         "unit": "billion euros",
-        "condition": "Capital held by the fund, distinct from annual investment."
+        "condition": "Fund capital, also announced at the 12 December rally."
       },
       "emplois": {
         "label": "Industrial jobs target",
         "unit": "direct jobs",
-        "condition": "By 2040."
+        "condition": "The booklet sets a 2040 target. The speech on 12 December gives 2037."
       }
     },
     "amounts": [
       {
-        "label": "Annual investment",
+        "label": "Annual investment in the booklet",
         "unit": "euros",
-        "condition": "Over 15 years across seven strategic sectors."
+        "condition": "For 15 years. The rally gives a different schedule for the same fund."
+      },
+      {
+        "label": "Annual investment at the rally",
+        "unit": "euros",
+        "condition": "For ten years. This amount is an alternative to the €27 billion in the booklet."
       }
     ]
   },
@@ -5857,14 +5867,16 @@
     }
   },
   "polony-evaluations-nationales-certifications-anonymes": {
-    "from": "8c3e31bac22477987519641c69cb2b235b2b6242b26d4ea2ff8295b6fe6471f5",
-    "edition": "Natacha Polony · 15 proposals for France",
+    "from": "b7460c50f2d18ea8a75f392d4677930e9d73014a84bf3259cf4a30bdbd3dda48",
+    "edition": "Natacha Polony · Proposal 7 and interviews on 16 and 17 December 2026",
     "locators": [
       "Page 10 · Measure 7",
       "19:32–19:43 · Anonymous assessments and certifications",
-      "37:37–37:49 · Anonymously marked assessments to gauge pupils’ progress"
+      "37:37–37:49 · Anonymously marked assessments to gauge pupils’ progress",
+      "16:35 to 17:45 · Replacing the baccalauréat and organising the tests",
+      "9:58 to 10:30, 11:58 to 12:26 and 13:28 to 13:40 · Timetable and admission to higher education"
     ],
-    "timing": "Throughout secondary school, at each student’s own pace."
+    "timing": "Throughout secondary school. If elected in May, Polony envisages replacing the baccalauréat the next school year, with training for teachers and information for parents."
   },
   "polony-ouvrir-disciplines-technologiques-lycee": {
     "from": "e8fceb1798d6c088a8b5b0e7028f555d23018ed9d88858892c6c2333bf25593b",
@@ -15571,5 +15583,226 @@
       "2:15 to 3:57 · The referendum, the three sectors concerned and the traditional headscarf in Mayotte",
       "Excerpt on the initial scope of the ban."
     ]
+  },
+  "polony-banque-publique-sans-frais-de-gestion": {
+    "from": "36104d58586a4ebb349e7e3a0a7aad68d349e6205a279236b9d834da36b476db",
+    "locators": ["Part 19 · Public bank and management fees"],
+    "edition": "Natacha Polony · First rally in Paris, 12 December 2026",
+    "beneficiaries": "All French citizens."
+  },
+  "polony-separer-banques-depot-investissement": {
+    "from": "eff4187f24ecfdf16e8cb94fa25ea1ad72c8390c685a602cb5136fae33cc3c6e",
+    "locators": [
+      "Part 19 · Bank separation, following the public bank proposal"
+    ],
+    "edition": "Natacha Polony · First rally in Paris, 12 December 2026"
+  },
+  "polony-recherche-developpement-trois-pour-cent": {
+    "from": "3ad861f66fb99e5d0b9780c83081914fcd04e54f0a2c3d415f73836f89bd7806",
+    "locators": ["Part 19 · Research and development and the list of sectors"],
+    "edition": "Natacha Polony · First rally in Paris, 12 December 2026",
+    "timing": "During the five-year presidential term.",
+    "metrics": {
+      "recherche-pib": {
+        "label": "National research and development spending",
+        "unit": "% of GDP",
+        "condition": "National target during the five-year term. The government’s share is unspecified."
+      }
+    }
+  },
+  "polony-navires-marchands-propulsion-nucleaire": {
+    "from": "1cdb97132c400ae7b63ac30110f7c243de620cffc6f2182232e5f31abefacf33",
+    "locators": ["Part 19 · Shipbuilding plans at the end of the section"],
+    "edition": "Natacha Polony · First rally in Paris, 12 December 2026"
+  },
+  "polony-ajouter-tranches-impot-revenu": {
+    "from": "b0873a47d273aaabbda855423488b285c26d55ff87a00c949ed90e8109505a01",
+    "locators": ["Part 7 · Income tax following the discussion of inheritance"],
+    "edition": "Natacha Polony · First rally in Paris, 12 December 2026"
+  },
+  "polony-monopole-public-edf": {
+    "from": "61d6c9233dcfc00bea1a6690d9b5de4ff1098db332a527ebeb3148a526d95bba",
+    "locators": ["Part 17 · EDF’s status at the end of the section"],
+    "edition": "Natacha Polony · First rally in Paris, 12 December 2026"
+  },
+  "polony-recherche-astrid-thorium-fusion": {
+    "from": "e20995e86101565e65557751979dd755fc983a67c508b11ab3e616715ab1bdb2",
+    "locators": ["Part 17 · Nuclear research following the EDF proposal"],
+    "edition": "Natacha Polony · First rally in Paris, 12 December 2026"
+  },
+  "polony-taxe-carbone-importations-produits-finis": {
+    "from": "aea7ead3936c9f04f192cdb9e81a9ebfbb03fb5a9f54e0cb2c8e6ff145227d77",
+    "locators": ["Part 21 · Trade reciprocity and carbon tax"],
+    "edition": "Natacha Polony · First rally in Paris, 12 December 2026"
+  },
+  "polony-equilibre-balance-commerciale-2035": {
+    "from": "0d9ce66a6322b821bb8f354ca89a0d6a931a48cc7ad4574c7c39d228ca3d63e4",
+    "locators": ["Part 22 · The two deadlines at the end of the section"],
+    "edition": "Natacha Polony · First rally in Paris, 12 December 2026",
+    "timing": "By 2035 for the trade balance."
+  },
+  "polony-soutenir-fret-ferroviaire-dessertes-territoires": {
+    "from": "89304c81940d9240099543144d5999326343e07b6a9e54247d7e470ddbc7a318",
+    "locators": [
+      "Part 20 · Rail planning and possible line reopenings",
+      "Video description for the remarks of 17 November"
+    ],
+    "edition": "Natacha Polony · First rally in Paris, 12 December 2026"
+  },
+  "retailleau-calendrier-revision-constitutionnelle": {
+    "from": "65fd32b5d332759444cf80f6d264810aaf4c42b99b178d7dd8a84d99884eb9be",
+    "locators": [
+      "Timetable after the presidential election and discussion of Articles 89 and 11."
+    ],
+    "edition": "Bruno Retailleau · Interview with Le Grand Continent on 14 December 2026",
+    "timing": "The candidate proposes submitting the bill to the Senate on 25 May 2027 and holding a referendum on 3 October 2027. Both dates are conditional."
+  },
+  "retailleau-anciens-presidents-conseil-constitutionnel": {
+    "from": "e9d77f45615aa6d12286e8945aa2cb75bbc1e3c1fa9d2cec529145c1610815d3",
+    "locators": [
+      "Answer on appointments to the Constitutional Council and former presidents’ membership."
+    ],
+    "edition": "Bruno Retailleau · Interview with Le Grand Continent on 14 December 2026"
+  },
+  "lisnard-specialise-enfants-handicapes-departements": {
+    "from": "eac3b9075e8492477a915458c3374f01567764e66d6a6cf2ebcbbf2c6dfa0c25",
+    "locators": [
+      "Sections on inclusion, specialist institutes and savings from declining enrolment.",
+      "53 min 03 s–53 min 40 s · Proposed responsibilities for disability services at departmental level"
+    ],
+    "edition": "David Lisnard · Interview with Valeurs actuelles republished by Nouvelle Énergie on 18 December 2026",
+    "timing": "Over the five-year term.",
+    "financing": "He would allocate around €1 billion to disability provision once the expected savings from falling enrolment fully materialise. He gives no payment frequency or share for specialist facilities.",
+    "metrics": {
+      "enfants": {
+        "label": "Additional support",
+        "unit": "children",
+        "condition": "Over the five-year term. The target is not broken down by type of provision."
+      }
+    }
+  },
+  "philippe-refuser-extension-decheance-nationalite": {
+    "from": "54d268bf56c8c6edfc18d4447f8cc02be34b306e05994adbdf6917d85344278e",
+    "locators": [
+      "27:18 to 29:11 · Answer on dual nationals and criminal penalties."
+    ],
+    "edition": "Édouard Philippe · BFMTV interview, 15 December 2026"
+  },
+  "melenchon-lancer-plan-depollution-regions-durablement-polluees": {
+    "from": "349b1d217c47bcb6ecef952a8142b4e229ab75c980307ced7fedc482cde840db",
+    "locators": [
+      "Tackling toxic pollution worldwide · Proposal 5",
+      "1:38:11 to 1:38:53 · Mapping and decontamination trials at several sites."
+    ],
+    "edition": "Manifesto and rally in Capesterre-Belle-Eau, Guadeloupe",
+    "timing": "He wants trials to start immediately. He gives no completion date for the clean-up."
+  },
+  "roussel-amnistie-jeunes-responsables-syndicaux": {
+    "from": "722b722f49d5fb0fd553558d7d6ba44ada23a9e280df357ae25fe6ce1862fd62",
+    "locators": [
+      "41:53 to 42:03 · Young people. 48:14 to 48:44 and 50:10 to 50:15 · Trade unionists.",
+      "Échirolles meeting, Tuesday 15 December · Answer to high school protesters."
+    ],
+    "edition": "Fabien Roussel · Public meeting in Échirolles, 15 December 2026",
+    "beneficiaries": "Young people protesting for their rights and union leaders defending their workplaces."
+  },
+  "roussel-pcf-puissance-nucleaire-2050": {
+    "from": "291b41d1111d5be0879a3eb22a490c44804c9e5621fd44f3eee641abbf56e6b4",
+    "locators": ["PDF page 12 (printed page 10) · Nuclear fleet in 2050."],
+    "edition": "French Communist Party · Empreinte2050 climate plan presented on 14 December 2026",
+    "timing": "Target for 2050.",
+    "metrics": {
+      "nucleaire": {
+        "label": "Total nuclear capacity",
+        "unit": "GW",
+        "condition": "Installed capacity targeted by the party for 2050."
+      }
+    }
+  },
+  "roussel-pcf-prolonger-centrales-nucleaires": {
+    "from": "7d2a2ccd05903c9f045c595fa04da65b41e895c9d5cc422bcd45010481c6680d",
+    "locators": [
+      "PDF page 12 (printed page 10) · Life extension and adaptation of existing plants."
+    ],
+    "edition": "French Communist Party · Empreinte2050 climate plan presented on 14 December 2026",
+    "metrics": {
+      "duree": {
+        "label": "Target minimum operating life",
+        "unit": "years",
+        "condition": "Subject to oversight by the nuclear safety authority."
+      }
+    }
+  },
+  "roussel-etudier-reacteur-neutrons-rapides": {
+    "from": "7985724dd9297fdb9de7b80ef13fd8e448e8f8959b3e0cead2af57c7e86ab8a8",
+    "locators": [
+      "PDF page 12 (printed page 10) · Closing the fuel cycle and commissioning a demonstration reactor.",
+      "Objective 3 · Energy, climate and food"
+    ],
+    "edition": "French Communist Party · Empreinte2050 climate plan presented on 14 December 2026",
+    "timing": "The demonstration reactor would enter service in the 2040s."
+  },
+  "roussel-pcf-solaire-eolien-2050": {
+    "from": "a9d62699a097f594b533c7e27b342929aa9a513a6ddcf67a4e3d5090fdacceef",
+    "locators": [
+      "PDF page 13 (printed page 11) · Targets for solar and wind power."
+    ],
+    "edition": "French Communist Party · Empreinte2050 climate plan presented on 14 December 2026",
+    "timing": "Targets for 2050.",
+    "metrics": {
+      "solaire": {
+        "label": "Solar PV",
+        "unit": "GW",
+        "condition": "Installed capacity targeted by the party for 2050."
+      },
+      "terrestre": {
+        "label": "Onshore wind",
+        "unit": "GW",
+        "condition": "Installed capacity targeted by the party for 2050."
+      },
+      "mer": {
+        "label": "Offshore wind",
+        "unit": "GW",
+        "condition": "Installed capacity targeted by the party for 2050."
+      }
+    }
+  },
+  "roussel-pcf-stockage-pompage": {
+    "from": "859dbfe04d9196d0f80c3eb68b800cec7611b72d505fe40742da724e90c69bf8",
+    "locators": [
+      "PDF page 13 (printed page 11) · Balancing supply and demand, pumped hydro."
+    ],
+    "edition": "French Communist Party · Empreinte2050 climate plan presented on 14 December 2026",
+    "metrics": {
+      "puissance": {
+        "label": "Total power",
+        "unit": "GW",
+        "condition": "Across all pumped hydro stations after expansion."
+      },
+      "capacite": {
+        "label": "Energy storage capacity",
+        "unit": "GWh",
+        "condition": "Across all pumped hydro stations after expansion."
+      }
+    }
+  },
+  "roussel-pcf-stockage-batteries": {
+    "from": "359474c2926167e0e92c37b67c7d64ef49e60ff568069bcbf98215ac62ced6a3",
+    "locators": [
+      "PDF page 13 (printed page 11) · Balancing supply and demand, stationary batteries."
+    ],
+    "edition": "French Communist Party · Empreinte2050 climate plan presented on 14 December 2026",
+    "metrics": {
+      "puissance": {
+        "label": "Total power",
+        "unit": "GW",
+        "condition": "Once approved projects are complete."
+      },
+      "capacite": {
+        "label": "Energy storage capacity",
+        "unit": "GWh",
+        "condition": "Once approved projects are complete."
+      }
+    }
   }
 }

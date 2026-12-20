@@ -1,0 +1,61 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://www.npolony.fr/discours/premier-meeting/un-new-deal-productif",
+  "sha256Original": "3f1a4e1dc063d62f61862cb35c76c8e594b854238af62231ff12153804481324",
+  "passages": [
+    {
+      "texte": "40 milliards d’euros par an pendant dix ans",
+      "repere": "Partie 19 · Dotation, calendrier, emplois et rôle de la banque publique",
+      "fragment": ":~:text=40%20milliards%20d%E2%80%99euros%20par%20an%20pendant%20dix%20ans"
+    },
+    {
+      "texte": "banque publique ouverte à tous les Français, sans frais de gestion",
+      "repere": "Partie 19 · Banque publique et frais de gestion",
+      "fragment": ":~:text=banque%20publique%20ouverte%20%C3%A0%20tous%20les%20Fran%C3%A7ais%2C%20sans%20frais%20de%20gestion"
+    },
+    {
+      "texte": "navires marchands à propulsion nucléaire",
+      "repere": "Partie 19 · Projet de construction navale en fin de séquence",
+      "fragment": ":~:text=navires%20marchands%20%C3%A0%20propulsion%20nucl%C3%A9aire"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "polony-orienter-epargne-fonds-souverain",
+      "version": 4,
+      "repere": "Partie 19 · Dotation, calendrier, emplois et rôle de la banque publique",
+      "ancreFiche": "",
+      "fragment": ":~:text=40%20milliards%20d%E2%80%99euros%20par%20an%20pendant%20dix%20ans",
+      "empreinte": "bb9e67ca599e6704095baefe1306347984cc6aa9e0980fb205d5482ea991077b",
+      "termes": ["ans", "dix", "euros", "milliards", "pendant"]
+    },
+    {
+      "fiche": "polony-banque-publique-sans-frais-de-gestion",
+      "version": 1,
+      "repere": "Partie 19 · Banque publique et frais de gestion",
+      "ancreFiche": "",
+      "fragment": ":~:text=banque%20publique%20ouverte%20%C3%A0%20tous%20les%20Fran%C3%A7ais%2C%20sans%20frais%20de%20gestion",
+      "empreinte": "bc94da3bdc67ad1c4d1825a8eb1a49e9ebffd474911a2d7189204106d231a422",
+      "termes": [
+        "banque",
+        "frais",
+        "français",
+        "gestion",
+        "ouverte",
+        "publique",
+        "sans",
+        "tous"
+      ]
+    },
+    {
+      "fiche": "polony-navires-marchands-propulsion-nucleaire",
+      "version": 1,
+      "repere": "Partie 19 · Projet de construction navale en fin de séquence",
+      "ancreFiche": "",
+      "fragment": ":~:text=navires%20marchands%20%C3%A0%20propulsion%20nucl%C3%A9aire",
+      "empreinte": "82a632e43a8caf2f5e503bea78edd7f7001878bdfedc5f007089b5211ee50579",
+      "termes": ["marchands", "navires", "nucléaire", "propulsion"]
+    }
+  ]
+}

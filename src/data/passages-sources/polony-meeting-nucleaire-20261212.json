@@ -1,0 +1,54 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://www.npolony.fr/discours/premier-meeting/l-energie-et-le-nucleaire",
+  "sha256Original": "52038589652b589d31e4d12ab2ca3850213f3e37257848cd8e06927c4de2172e",
+  "passages": [
+    {
+      "texte": "Je rendrai à EDF sa vocation de grand service public national monopolistique",
+      "repere": "Partie 17 · Statut d’EDF en fin de séquence",
+      "fragment": ":~:text=Je%20rendrai%20%C3%A0%20EDF%20sa%20vocation%20de%20grand%20service%20public%20national%20monopolistique"
+    },
+    {
+      "texte": "réacteurs de quatrième génération, ASTRID, le thorium et la fusion",
+      "repere": "Partie 17 · Recherches nucléaires après la proposition sur EDF",
+      "fragment": ":~:text=r%C3%A9acteurs%20de%20quatri%C3%A8me%20g%C3%A9n%C3%A9ration%2C%20ASTRID%2C%20le%20thorium%20et%20la%20fusion"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "polony-monopole-public-edf",
+      "version": 1,
+      "repere": "Partie 17 · Statut d’EDF en fin de séquence",
+      "ancreFiche": "",
+      "fragment": ":~:text=Je%20rendrai%20%C3%A0%20EDF%20sa%20vocation%20de%20grand%20service%20public%20national%20monopolistique",
+      "empreinte": "2d102f55481db83a1eb71a902d3379d617a9195e78ae62a6c9ad3ef8b138b547",
+      "termes": [
+        "edf",
+        "grand",
+        "monopolistique",
+        "national",
+        "public",
+        "rendrai",
+        "service",
+        "vocation"
+      ]
+    },
+    {
+      "fiche": "polony-recherche-astrid-thorium-fusion",
+      "version": 1,
+      "repere": "Partie 17 · Recherches nucléaires après la proposition sur EDF",
+      "ancreFiche": "",
+      "fragment": ":~:text=r%C3%A9acteurs%20de%20quatri%C3%A8me%20g%C3%A9n%C3%A9ration%2C%20ASTRID%2C%20le%20thorium%20et%20la%20fusion",
+      "empreinte": "d1097282e0dbe7c2613c2fb4c738b8d9cb65936fa30e784f1d61c8246ccb7d6e",
+      "termes": [
+        "astrid",
+        "fusion",
+        "génération",
+        "quatrième",
+        "réacteurs",
+        "thorium"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://revue-progressistes.org/wp-content/uploads/2026/12/resume_plan_climat-2026.pdf",
+  "sha256Original": "376de6f60e06efe353027a87beb612b18ef0d5d58f9a7c5379714ed7e3474e7d",
+  "passages": [
+    {
+      "texte": "capacité nucléaire de 84 GW en 2050",
+      "repere": "Page 12 du PDF (p. 10 imprimée) · Composition du parc nucléaire en 2050.",
+      "fragment": "page=12"
+    },
+    {
+      "texte": "démonstrateur dans la décennie 2040",
+      "repere": "Page 12 du PDF (p. 10 imprimée) · Fermeture du cycle et mise en service d’un démonstrateur.",
+      "fragment": "page=12"
+    },
+    {
+      "texte": "82 GW de panneaux photovoltaïques, 53 GW d’éolien terrestre",
+      "repere": "Page 13 du PDF (p. 11 imprimée) · Objectifs pour le photovoltaïque et l’éolien.",
+      "fragment": "page=13"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "roussel-pcf-puissance-nucleaire-2050",
+      "version": 1,
+      "repere": "Page 12 du PDF (p. 10 imprimée) · Composition du parc nucléaire en 2050.",
+      "ancreFiche": "page=12",
+      "fragment": "page=12",
+      "empreinte": "b691c43d903b039fce88f58603865e2b180832f3e9c224a295dedf83bf4b6e50",
+      "termes": ["2050", "capacité", "nucléaire"]
+    },
+    {
+      "fiche": "roussel-etudier-reacteur-neutrons-rapides",
+      "version": 2,
+      "repere": "Page 12 du PDF (p. 10 imprimée) · Fermeture du cycle et mise en service d’un démonstrateur.",
+      "ancreFiche": "page=12",
+      "fragment": "page=12",
+      "empreinte": "45fea22cdacb6fb56e2b2567b6a423bbfce080cc481437393bd17eaa15faad50",
+      "termes": ["2040", "décennie", "démonstrateur"]
+    },
+    {
+      "fiche": "roussel-pcf-solaire-eolien-2050",
+      "version": 1,
+      "repere": "Page 13 du PDF (p. 11 imprimée) · Objectifs pour le photovoltaïque et l’éolien.",
+      "ancreFiche": "page=13",
+      "fragment": "page=13",
+      "empreinte": "a2270d4198711faa221b53a42c5a1ff65501af5f7286cb6619919502c3dbfe38",
+      "termes": ["panneaux", "photovoltaïques", "terrestre", "éolien"]
+    }
+  ]
+}
