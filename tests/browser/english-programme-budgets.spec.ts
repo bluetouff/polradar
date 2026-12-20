@@ -59,7 +59,9 @@ test('English programme budgets retain the full ledger and source chart proporti
       ),
     ).toEqual(bars);
     await expect(fund.locator('.budget-number')).toContainText('€27bn');
-    await expect(fund).toContainText('15 years in the booklet');
+    await expect(fund).toContainText(
+      'The booklet sets out a 15-year investment plan',
+    );
     await expect(fund).toContainText('€40 billion a year for ten years');
     await expect(fund).toContainText('The rally scenario is an alternative');
     expect(

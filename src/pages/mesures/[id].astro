@@ -10,6 +10,7 @@ import DocumentaryRepers from '../../components/DocumentaryRepers.astro';
 import { documentaryRepers } from '../../lib/documentary-indicators';
 import { comparisonPath } from '../../lib/selection-links.mjs';
 import ArticleAside from '../../components/ArticleAside.astro';
+import MeasureCosting from '../../components/MeasureCosting.astro';
 import MeasureFigures from '../../components/MeasureFigures.astro';
 import Icon from '../../components/Icon.astro';
 import FollowButton from '../../components/FollowButton.astro';
@@ -20,8 +21,6 @@ import EvidenceLinks from '../../components/EvidenceLinks.astro';
 import MeasureLegalPath from '../../components/MeasureLegalPath.astro';
 import { versionFields } from '../../lib/radar/changes.mjs';
 import { relationsFor } from '../../lib/documentary-relations';
-import { budgetById, budgetIdsByMeasure } from '../../lib/visual-data';
-import { formatBudgetAmount } from '../../lib/campaign-visuals-view.mjs';
 import { questionsForMeasure } from '../../lib/questions';
 import { retirementPath } from '../../lib/retirement-comparison.mjs';
 import { digitalTopicByMeasure, digitalTopics } from '../../lib/digital-data';
@@ -131,9 +130,6 @@ const figures = [
   })),
 ];
 const linkedScenarios = scenariosForMeasure(measure.id);
-const linkedBudgets = (budgetIdsByMeasure.get(measure.id) ?? []).map((id) =>
-  budgetById.get(id)!,
-);
 const fields = [
   {
     key: 'beneficiaries',
@@ -357,6 +353,7 @@ const related = [
         )}
       </div>
       <MeasureFigures figures={figures} />
+      <MeasureCosting measureId={measure.id} />
       {reviewedIndicator && <DocumentaryRepers indicator={reviewedIndicator} />}
       {voteRecords.length > 0 && (
         <MeasureVotes records={voteRecords} revision={measure.revision} />
@@ -393,38 +390,6 @@ const related = [
                 </li>
               );
             })}
-          </ul>
-        </section>
-      )}
-      {linkedBudgets.length > 0 && (
-        <section class="measure-panel measure-budget">
-          <div class="register-heading">
-            <h2>Chiffrage documenté</h2>
-            <Icon name="euro" />
-          </div>
-          <ul class="precise-sources">
-            {linkedBudgets.map((b) => (
-              <li>
-                <a href={`/budget-programmes/#${b.id}`}>
-                  {b.label} · {formatBudgetAmount(b)}
-                </a>
-                <p>
-                  {b.estimator} · {b.horizon}
-                </p>
-                {b.targets
-                  .filter((t) => t.measureId === measure.id)
-                  .map((t) => (
-                    <p>
-                      Version {t.number} ·{' '}
-                      {t.allocationPart && (
-                        <>Poste « {t.allocationPart} » dans l’enveloppe. </>
-                      )}
-                      {t.locator}
-                    </p>
-                  ))}
-                <p>{b.assumptions}</p>
-              </li>
-            ))}
           </ul>
         </section>
       )}

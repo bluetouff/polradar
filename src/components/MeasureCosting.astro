@@ -1,0 +1,329 @@
+---
+import Icon from './Icon.astro';
+import { budgetById, budgetIdsByMeasure } from '../lib/visual-data';
+import { formatBudgetAmount } from '../lib/campaign-visuals-view.mjs';
+import { measureVersions, sourceById } from '../lib/data';
+import { readingNote } from '../lib/english-reference';
+import { sourceTitle } from '../lib/english-source-titles';
+
+interface Props {
+  measureId: string;
+  language?: 'fr' | 'en';
+}
+
+const { measureId, language = 'fr' } = Astro.props;
+const english = language === 'en';
+const t = (fr: string, en: string) => (english ? en : fr);
+const copy = (original: string) =>
+  english ? readingNote(original) : { text: original, lang: 'fr' };
+const versions = new Map(
+  measureVersions(measureId).map((version) => [version.id, version]),
+);
+const registry = t('/budget-programmes/', '/en/programme-budgets/');
+const periods = {
+  annuel: t('Montant annuel', 'Annual amount'),
+  ponctuel: t('Montant ponctuel', 'One-off amount'),
+  pluriannuel: t('Montant pluriannuel', 'Multi-year amount'),
+  horizon: t('Objectif à terme', 'Target by a stated date'),
+  'non-precise': t('Période non précisée', 'Period unspecified'),
+};
+const origins = {
+  annonce: t('Chiffrage annoncé', 'Published estimate'),
+  'estimation-externe': t('Estimation extérieure', 'External estimate'),
+  'calcul-polradar': t('Calcul de Polradar', 'Polradar calculation'),
+};
+
+const entries = (budgetIdsByMeasure.get(measureId) ?? []).map((id) => {
+  const entry = budgetById.get(id)!;
+  const targets = entry.targets.filter(
+    (target) => target.measureId === measureId,
+  );
+  const refs = targets.flatMap(
+    (target) => versions.get(target.versionId)?.snapshot.sourceRefs ?? [],
+  );
+  const refsBySource = Map.groupBy(refs, ({ sourceId }) => sourceId);
+  const documents = [entry.source, ...(entry.additionalSources ?? [])].map(
+    (sourceId) => {
+      const source = sourceById(sourceId);
+      const url = new URL(source.url);
+      const fragments = new Set(
+        (refsBySource.get(sourceId) ?? []).flatMap(({ fragment }) =>
+          fragment ? [fragment] : [],
+        ),
+      );
+      if (fragments.size === 1) url.hash = [...fragments][0];
+      if (
+        sourceId === entry.source &&
+        !url.hash &&
+        url.pathname.endsWith('.pdf')
+      ) {
+        const page = /^PDF, pages? ([1-9]\d{0,3})\b/.exec(entry.locator)?.[1];
+        if (page) url.hash = 'page=' + page;
+      }
+      if (
+        sourceId === 'rn-retraites-17-novembre-2026' &&
+        url.origin === 'https://www.youtube.com' &&
+        url.searchParams.get('v') === 'zKjV6bmKSF8' &&
+        entry.locator ===
+          'Conférence du 17 novembre, chapitre Chiffrage à 31:34'
+      )
+        url.searchParams.set('t', '1894s');
+      return {
+        id: sourceId,
+        title: sourceTitle(source.title, language),
+        url: url.href,
+      };
+    },
+  );
+  return {
+    entry,
+    title: copy(entry.label),
+    estimator: entry.estimator && copy(entry.estimator),
+    horizon: copy(entry.horizon),
+    assumptions: entry.assumptions && copy(entry.assumptions),
+    locator: copy(entry.locator),
+    documents,
+    targets: targets.map((target) => ({
+      ...target,
+      locator: target.locator === entry.locator ? null : copy(target.locator),
+      part: target.allocationPart && copy(target.allocationPart),
+      href: english ? '#' + target.versionId : target.href,
+    })),
+  };
+});
+---
+
+{entries.length > 0 && (
+  <section class="measure-costing" aria-labelledby="measure-costing-title">
+    <header>
+      <h2 id="measure-costing-title">
+        {t('Chiffrage documenté', 'Documented estimates')}
+      </h2>
+    </header>
+    {entries.map(
+      ({
+        entry,
+        title,
+        estimator,
+        horizon,
+        assumptions,
+        locator,
+        documents,
+        targets,
+      }) => (
+        <article class="costing-entry" data-costing-id={entry.id}>
+          <div class="costing-overview">
+            <h3 lang={title.lang}>{title.text}</h3>
+            <p class="costing-amount">
+              <data value={entry.euros} data-upper-euros={entry.eurosMax}>
+                {formatBudgetAmount(entry, language)}
+              </data>
+              <span class="costing-period">{periods[entry.period]}</span>
+              {entry.grossNet && (
+                <span class="costing-period">
+                  {entry.grossNet === 'brut' ? t('Brut', 'Gross') : 'Net'}
+                </span>
+              )}
+            </p>
+            <p class="costing-horizon" lang={horizon.lang}>
+              {horizon.text}
+            </p>
+            {estimator && entry.origin && (
+              <p class="costing-estimator">
+                {origins[entry.origin]} ·{' '}
+                <span lang={estimator.lang}>{estimator.text}</span>
+              </p>
+            )}
+            {assumptions && (
+              <div class="costing-assumptions">
+                <h4>{t('Hypothèses', 'Assumptions')}</h4>
+                <p lang={assumptions.lang}>{assumptions.text}</p>
+              </div>
+            )}
+          </div>
+          <div class="costing-evidence">
+            <h4>{t('Sources du chiffrage', 'Sources for this estimate')}</h4>
+            <p class="costing-locator" lang={locator.lang}>
+              {locator.text}
+            </p>
+            <ul class="costing-sources">
+              {documents.map((document) => (
+                <li data-source-id={document.id}>
+                  <a
+                    href={document.url}
+                    lang={document.title.lang}
+                    rel="noreferrer"
+                  >
+                    <Icon name="source" /> <span>{document.title.text}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <ul class="costing-versions">
+              {targets.map((target) => (
+                <li>
+                  <a href={target.href}>
+                    {t('Version citée', 'Cited version')} {target.number}
+                  </a>
+                  {target.part && (
+                    <>
+                      {' '}
+                      · {t('Poste', 'Line item')}{' '}
+                      <span lang={target.part.lang}>{target.part.text}</span>
+                    </>
+                  )}
+                  {target.locator && (
+                    <span lang={target.locator.lang}>
+                      {' '}
+                      · {target.locator.text}
+                    </span>
+                  )}
+                </li>
+              ))}
+            </ul>
+            <a class="costing-register" href={registry + '#' + entry.id}>
+              {t(
+                'Voir dans le registre des chiffrages',
+                'Open in the programme budget register',
+              )}
+            </a>
+          </div>
+        </article>
+      ),
+    )}
+  </section>
+)}
+
+<style>
+  .measure-costing {
+    container: measure-costing / inline-size;
+    min-inline-size: 0;
+    border: 1px solid var(--line);
+    border-radius: var(--surface-radius);
+    background: var(--sheet);
+    color: var(--ink);
+    overflow-wrap: anywhere;
+  }
+  header {
+    padding: 0.85rem clamp(1rem, 3cqi, 1.4rem);
+    border-radius: calc(var(--surface-radius) - 1px)
+      calc(var(--surface-radius) - 1px) 0 0;
+    background: color-mix(in srgb, var(--sheet), var(--accent) 6%);
+  }
+  h2 {
+    margin: 0;
+    font: 600 1.2rem/1.3 var(--serif);
+  }
+  .costing-entry {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    border-block-start: 1px solid var(--line);
+  }
+  .costing-overview,
+  .costing-evidence {
+    display: grid;
+    justify-items: start;
+    align-content: start;
+    min-inline-size: 0;
+    gap: 0.62rem;
+    padding: clamp(1rem, 2.45cqi, 1.4rem);
+  }
+  .costing-evidence {
+    border-block-start: 1px solid var(--line);
+  }
+  @container measure-costing (min-width: 39rem) {
+    .costing-entry {
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    }
+    .costing-evidence {
+      border-block-start: 0;
+      border-inline-start: 1px solid var(--line);
+    }
+  }
+  h3,
+  h4,
+  p,
+  ul {
+    margin: 0;
+  }
+  h3 {
+    font-size: 1rem;
+    line-height: 1.35;
+  }
+  h4 {
+    font-size: 0.87rem;
+    line-height: 1.3;
+  }
+  p,
+  ul {
+    font-size: 0.85rem;
+    line-height: 1.55;
+  }
+  .costing-amount {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.22rem 0.7rem;
+    padding-block: 0.15rem;
+  }
+  data {
+    font: 710 clamp(1.7rem, 7cqi, 2.8rem)/1.07 var(--sans);
+    font-variant-numeric: lining-nums tabular-nums;
+    letter-spacing: -0.045em;
+    overflow-wrap: normal;
+  }
+  .costing-period,
+  .costing-horizon {
+    font-weight: 580;
+  }
+  .costing-estimator,
+  .costing-locator,
+  .costing-versions,
+  .costing-assumptions p {
+    color: var(--muted);
+  }
+  .costing-assumptions {
+    margin-block-start: 0.25rem;
+    padding-inline-start: 0.7rem;
+    border-inline-start: 2px solid var(--line);
+  }
+  .costing-assumptions p {
+    margin-block-start: 0.25rem;
+  }
+  .costing-sources,
+  .costing-versions {
+    inline-size: 100%;
+    padding: 0;
+    list-style: none;
+  }
+  .costing-sources a {
+    display: flex;
+    align-items: center;
+    min-block-size: var(--target-size);
+    gap: 0.45rem;
+    padding-block: 0.2rem;
+  }
+  .costing-sources a :global(.icon) {
+    flex: none;
+    inline-size: 0.9rem;
+    block-size: 0.9rem;
+  }
+  .costing-versions {
+    padding-block-start: 0.55rem;
+    border-block-start: 1px solid var(--line);
+  }
+  .costing-versions li + li {
+    margin-block-start: 0.45rem;
+  }
+  .costing-evidence a {
+    color: var(--blue);
+    font-weight: 620;
+    text-underline-offset: 0.19em;
+  }
+  .costing-register {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: var(--target-size);
+    font-size: 0.85rem;
+  }
+</style>

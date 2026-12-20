@@ -3,6 +3,7 @@ import { recordsToRender } from '../../../../scripts/measure-cache.mjs';
 import { englishDocumentAuthor } from '../../../lib/english-document-author.mjs';
 import EvidenceLinks from '../../../components/EvidenceLinks.astro';
 import MeasureLegalPath from '../../../components/MeasureLegalPath.astro';
+import MeasureCosting from '../../../components/MeasureCosting.astro';
 import MeasureFigures from '../../../components/MeasureFigures.astro';
 import { relationsFor } from '../../../lib/documentary-relations';
 import Base from '../../../layouts/Base.astro';
@@ -202,6 +203,7 @@ const edition = detail
       </p>
     )}
     <MeasureFigures figures={figures} language="en" />
+    <MeasureCosting measureId={measure.id} language="en" />
     {facts.length > 0 && (
       <section class="en-panel en-stack" aria-labelledby="record-details">
         <h2 id="record-details">Proposal details</h2>
