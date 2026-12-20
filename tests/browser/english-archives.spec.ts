@@ -236,8 +236,8 @@ test('English registers keep pagination, reciprocal links and official records w
     const rollCall = (await archived.json()).scrutins.find(
       (row: { id: string }) => row.id === 'MTG-PL-2026-10-21-DEC-199339',
     );
-    expect(rollCall.objetEn).toBe(
-      await vote.getByRole('heading', { level: 2 }).textContent(),
+    await expect(vote.getByRole('heading', { level: 2 })).toHaveText(
+      rollCall.objetEn,
     );
     await expect(
       page
@@ -262,6 +262,92 @@ test('English registers keep pagination, reciprocal links and official records w
     await expect(
       page.locator('.parl-card details[open] [lang="fr"]').first(),
     ).toBeVisible();
+  } finally {
+    await context.close();
+  }
+});
+
+test('French and English archives share card layouts, totals and official sources', async ({
+  browser,
+  baseURL,
+}) => {
+  const context = await browser.newContext({
+    baseURL,
+    javaScriptEnabled: false,
+    viewport: { width: 320, height: 640 },
+  });
+  try {
+    const french = await context.newPage();
+    const english = await context.newPage();
+    const routes = [
+      ['/votes/registre/2/', '/en/votes/register/2/', '.parl-card'],
+      [
+        '/votes/archives/senat-2023/',
+        '/en/votes/archives/senat-2023/',
+        '#senat-2023-205',
+      ],
+      [
+        '/votes/archives/europe-2026-10-21/',
+        '/en/votes/archives/europe-2026-10-21/',
+        '.parl-card',
+      ],
+      [
+        '/votes/textes-senat/propositions-de-loi/',
+        '/en/votes/senate-documents/propositions-de-loi/',
+        '.parl-card',
+      ],
+    ];
+    for (const [fr, en, selector] of routes) {
+      await Promise.all([french.goto(fr), english.goto(en)]);
+      const first = french.locator(selector).first();
+      const second = english.locator(selector).first();
+      const structure = (card: typeof first) =>
+        card.evaluate((node) =>
+          Array.from(
+            node.children,
+            (child) => child.tagName + '.' + child.className,
+          ),
+        );
+      expect(await structure(second)).toEqual(await structure(first));
+      const official = (card: typeof first) =>
+        card
+          .locator('a.parl-source[href^="https://"]')
+          .evaluateAll((links) =>
+            links.map((link) => link.getAttribute('href')),
+          );
+      expect(await official(second)).toEqual(await official(first));
+      const totals = (card: typeof first) =>
+        card
+          .locator('.parl-result')
+          .evaluateAll((rows) =>
+            rows.map((row) => row.textContent?.match(/\d+/g)),
+          );
+      expect(await totals(second)).toEqual(await totals(first));
+      await first.getByText('Titre en anglais', { exact: true }).press('Enter');
+      await expect(
+        first.locator('.parl-original[open] [lang="en"]'),
+      ).toHaveText(await second.locator('h2').innerText());
+      expect(
+        await english.locator('html').evaluate((node) => node.scrollWidth),
+      ).toBe(320);
+    }
+
+    await english.goto('/en/votes/archives/senat-2023/#senat-2023-205');
+    const vote = english.locator('#senat-2023-205');
+    const clarifications = vote.locator(
+      'details:not(.parl-original) > summary',
+    );
+    await expect(clarifications).toContainText('Voting clarifications');
+    await clarifications.press('Enter');
+    await expect(vote.locator('details[open] span[lang="en"]')).toHaveText(
+      'At the sitting on Thursday, 30 May 2024, Clément Pernot said they had intended to vote in favour.',
+    );
+    await expect(
+      vote.getByRole('link', { name: 'Record of the sitting' }),
+    ).toHaveAttribute(
+      'href',
+      'https://www.senat.fr/cra/s20240530/s20240530_mono.html#par_9',
+    );
   } finally {
     await context.close();
   }

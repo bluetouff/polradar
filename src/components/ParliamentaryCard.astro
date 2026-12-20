@@ -1,5 +1,6 @@
 ---
 import type { ParliamentaryBallot } from '../lib/parliamentary-register';
+import ParliamentaryTitle from './ParliamentaryTitle.astro';
 import { register, registerIndex } from '../lib/parliamentary-register';
 import { choiceLabel, termLabel } from '../lib/parliamentary-labels';
 import { formatDate } from '../lib/data';
@@ -15,7 +16,6 @@ interface Props {
 }
 const { ballot: b, language = 'fr' } = Astro.props;
 const en = language === 'en';
-const heading = en ? b.objetEn : undefined;
 const displayChoice = (vote: string | null) =>
   en ? englishRecordedChoice(vote) : choiceLabel(vote);
 ---
@@ -31,13 +31,7 @@ const displayChoice = (vote: string | null) =>
       : termLabel(b.legislature) + ' législature · n°'}{' '}
     {b.numero}
   </div>
-  <h2 lang={heading ? 'en' : 'fr'}>{heading ?? b.objet}</h2>
-  {heading && (
-    <details class="parl-original">
-      <summary>Original French title</summary>
-      <p lang="fr">{b.objet}</p>
-    </details>
-  )}
+  <ParliamentaryTitle original={b.objet} translation={b.objetEn} {language} />
   <p class="parl-result">
     <strong>
       {en
@@ -58,7 +52,12 @@ const displayChoice = (vote: string | null) =>
         <strong>{registerIndex.personnes[p.candidat].nom}</strong> ·{' '}
         {displayChoice(p.vote)}
         {p.delegation && (en ? ' (by proxy)' : ' (par délégation)')}
-        {p.groupe && <small lang="fr">{register.groupes[p.groupe].nom}</small>}
+        {p.groupe &&
+          (en && register.groupes[p.groupe].nom === 'Non inscrit' ? (
+            <small>Unaffiliated</small>
+          ) : (
+            <small lang="fr">{register.groupes[p.groupe].nom}</small>
+          ))}
         {p.misesAuPoint.map((m) => (
           <small>
             {en ? 'Voting clarification' : 'Mise au point'} ·{' '}

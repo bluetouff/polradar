@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { englishRollCallTitle } from '../src/lib/english-roll-call-headings.mjs';
+import archives from '../src/data/parlement/senat-europe.json' with { type: 'json' };
+import votingNotes from '../src/data/english-senate-voting-notes.json' with { type: 'json' };
 
 test('a roll call keeps the amendment, sponsor, article and reading in English', () => {
   const title =
@@ -49,4 +51,41 @@ test('European Parliament references and split votes keep their official identif
     englishRollCallTitle('parlement-europeen', title + ' - nouvelle réserve'),
     undefined,
   );
+});
+
+test('the three reviewed Senate sessions retain translations of their voting notes', () => {
+  const sessions = new Set(['2006-2007', '2022-2023', '2023-2024']);
+  for (const ballot of archives.scrutins) {
+    if (ballot.institution !== 'senat' || !sessions.has(ballot.periode))
+      continue;
+    for (const note of ballot.misesAuPoint) {
+      assert.ok(votingNotes[note.notice], ballot.id);
+    }
+  }
+});
+
+test('Senate titles identify the amendments and articles in the official roll calls', () => {
+  const expected = new Map([
+    [
+      'senat-2022-27',
+      /Subamendment No\. 652 by Patrick Chauvet .* amendment No\. 12 .* Article 19 bis/,
+    ],
+    [
+      'senat-2022-26',
+      /Government subamendment No\. 677 .* amendment No\. 12 .* Article 19 bis/,
+    ],
+    [
+      'senat-2006-125',
+      /Government subamendment No\. 278 .* Philippe Adnot’s amendment No\. 235 .* Article 6/,
+    ],
+    [
+      'senat-2006-123',
+      /Amendment No\. 81 .* amendment No\. 128 .* amendment No\. 205 .* Article 5/,
+    ],
+  ]);
+  for (const [id, title] of expected) {
+    const ballot = archives.scrutins.find((row) => row.id === id);
+    assert.ok(ballot, id);
+    assert.match(englishRollCallTitle(ballot.institution, ballot.objet), title);
+  }
 });

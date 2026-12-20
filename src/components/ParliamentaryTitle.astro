@@ -1,0 +1,19 @@
+---
+interface Props {
+  original: string;
+  translation?: string;
+  language: 'en' | 'fr';
+}
+const { original, translation, language } = Astro.props;
+const en = language === 'en';
+---
+
+<h2 lang={en && translation ? 'en' : 'fr'}>
+  {(en && translation) || original}
+</h2>
+{translation && (
+  <details class="parl-original">
+    <summary>{en ? 'Original French title' : 'Titre en anglais'}</summary>
+    <p lang={en ? 'fr' : 'en'}>{en ? original : translation}</p>
+  </details>
+)}

@@ -84,8 +84,10 @@ function ballotCard(b: ParliamentaryBallot, register: Register) {
       ` · ${displayChoice(p.vote)}${p.delegation ? (en ? ' (by proxy)' : ' (par délégation)') : ''}`,
     );
     if (p.groupe) {
-      const group = element('small', register.groupes[p.groupe].nom);
-      group.lang = 'fr';
+      const name = register.groupes[p.groupe].nom;
+      const unaffiliated = en && name === 'Non inscrit';
+      const group = element('small', unaffiliated ? 'Unaffiliated' : name);
+      group.lang = unaffiliated ? 'en' : 'fr';
       row.append(group);
     }
     for (const m of p.misesAuPoint)
@@ -108,11 +110,14 @@ function ballotCard(b: ParliamentaryBallot, register: Register) {
   const heading = element('h2', reviewed ?? b.objet);
   heading.lang = reviewed ? 'en' : 'fr';
   card.append(meta, heading);
-  if (reviewed) {
+  if (b.objetEn) {
     const details = element('details', '', 'parl-original');
-    const original = element('p', b.objet);
-    original.lang = 'fr';
-    details.append(element('summary', 'Original French title'), original);
+    const alternate = element('p', en ? b.objet : b.objetEn);
+    alternate.lang = en ? 'fr' : 'en';
+    details.append(
+      element('summary', en ? 'Original French title' : 'Titre en anglais'),
+      alternate,
+    );
     card.append(details);
   }
   card.append(result, list, link);

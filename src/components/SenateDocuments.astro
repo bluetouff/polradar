@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import ParliamentaryTitle from './ParliamentaryTitle.astro';
 import { formatDate } from '../lib/data';
 import { senateDocumentTitle } from '../lib/senate-document-titles';
 import { englishDate, englishCandidatePath } from '../lib/english';
@@ -155,9 +156,7 @@ const title = current
     >
       <div class="parl-grid senate-documents">
         {rows.map((doc) => {
-          const reviewed = en
-            ? senateDocumentTitle(doc.id, doc.titre)
-            : undefined;
+          const reviewed = senateDocumentTitle(doc.id, doc.titre);
           const original =
             doc.titre.charAt(0).toLocaleUpperCase('fr') + doc.titre.slice(1);
           return (
@@ -168,13 +167,11 @@ const title = current
                   {en ? (types[doc.nature] ?? doc.nature) : doc.nature}
                 </span>
               </div>
-              <h2 lang={reviewed ? 'en' : 'fr'}>{reviewed ?? original}</h2>
-              {reviewed && (
-                <details>
-                  <summary>Original French title</summary>
-                  <p lang="fr">{original}</p>
-                </details>
-              )}
+              <ParliamentaryTitle
+                {original}
+                translation={reviewed}
+                {language}
+              />
               <ul>
                 {doc.signatures.map((s) => (
                   <li>
@@ -228,11 +225,11 @@ const title = current
     <h2>{en ? 'Register sources' : 'Sources du registre'}</h2>
     <p>
       {en
-        ? 'The Senate links each signature to the member’s official ID. The register gives their role and term of office when the text was tabled. The database is missing the documents for'
+        ? 'The Senate links each signature to the senator’s official ID. The register gives their role and term of office when the text was tabled. The source database contains'
         : 'Le Sénat rattache chaque signature au matricule de son auteur. Le registre donne son rôle et son mandat au dépôt. Le relevé compte'}{' '}
       {senateRegister.signaturesSansDocument.length}{' '}
       {en
-        ? 'signatures. Presidential campaign commitments are listed in the'
+        ? 'signatures whose documents are missing. Presidential campaign commitments are listed in the'
         : 'signatures dont le document manque dans la base. Les engagements de la campagne présidentielle figurent dans'}{' '}
       <a href={en ? '/en/proposals/' : '/mesures/'}>
         {en ? 'campaign programmes' : 'les programmes'}
