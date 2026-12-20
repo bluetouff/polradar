@@ -4,6 +4,7 @@ import { rankedResults } from '../src/lib/radar/exploration.mjs';
 import { buildUnderstanding } from '../src/lib/radar/understand.mjs';
 import {
   switchPairs,
+  singleChange,
   readSwitch,
   switchView,
 } from '../src/lib/radar/switch.mjs';
@@ -130,4 +131,28 @@ test('Un troisième ex æquo, une borne non décisive, une liste ou un terrain i
   assert.equal(switchPairs(doc).length, 3);
   doc.comparaisons.forEach((c) => (c.etat = 'impossible'));
   assert.equal(switchPairs(doc).length, 0);
+});
+
+test('L’ouverture avec et sans un seul nom conserve le sens des listes et exclut les autres bases', () => {
+  const doc = register();
+  const pair = doc.comparaisons.find((c) => c.a === 'a' && c.b === 'b');
+  assert.equal(singleChange(doc).pivot, 'p');
+  assert.deepEqual(
+    singleChange(doc).sides.map((s) => s.proof.id),
+    ['a', 'b'],
+  );
+  [pair.a, pair.b] = [pair.b, pair.a];
+  [pair.retires, pair.ajoutes] = [pair.ajoutes, pair.retires];
+  assert.deepEqual(
+    singleChange(doc).sides.map((s) => s.proof.id),
+    ['a', 'b'],
+  );
+  for (const field of ['base', 'question', 'population', 'recueil']) {
+    pair.differences = ['scenario', field];
+    assert.equal(singleChange(doc), null);
+  }
+  pair.differences = ['scenario'];
+  doc.preuves.find((p) => p.id === 'a').dansFenetre = false;
+  assert.equal(singleChange(doc), null);
+  assert.equal(singleChange({ preuves: [], comparaisons: [] }), null);
 });

@@ -221,7 +221,7 @@
   padding-block: 0.8rem;
 }
 .radar-coverage dl,
-.radar-intro .radar-edition-counts,
+.radar-scope .radar-edition-counts,
 .radar-reading {
   display: flex;
   flex-wrap: wrap;
@@ -237,6 +237,11 @@
   margin: 0;
   font-size: 1.25rem;
   font-weight: 720;
+}
+.radar-scope .radar-intro-description {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin: 0.4rem 0 0;
 }
 .radar-edition-counts {
   grid-column: 1 / -1;
@@ -490,6 +495,7 @@
   margin-bottom: 0.7rem;
 }
 .radar-catalogue {
+  overflow-wrap: anywhere;
   border-bottom: 1px solid var(--radar-hairline);
 }
 .radar-catalogue > :not(summary) {

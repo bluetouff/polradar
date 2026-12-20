@@ -72,6 +72,20 @@ export function switchPairs(doc) {
   );
 }
 
+// The front page may say “with / without” only if a single name
+// differs and the documented survey conditions match as well.
+export function singleChange(doc) {
+  const pair = switchPairs(doc).find(
+    ({ changes, comparison }) =>
+      changes === 1 &&
+      comparison.differences.every((field) => field === 'scenario'),
+  );
+  if (!pair) return null;
+  const { retires, ajoutes } = pair.comparison;
+  const sides = retires.length ? [pair.a, pair.b] : [pair.b, pair.a];
+  return { sides, pivot: retires[0] ?? ajoutes[0] };
+}
+
 export function readSwitch(hash, edition, pairs) {
   if (!hash.startsWith('#bascule=')) return undefined;
   if (hash.length > 150) return null;

@@ -100,51 +100,48 @@ test('isoler un scénario du Radar montre les scores exacts et ouvre le sondage 
   const data = await (await request.get('/api/radar/explorer.json')).json();
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/radar/');
-  const select = page.locator('.rb-scenario select');
-  if (!(await select.count())) {
-    await expect(page.locator('.rb-question')).toContainText('une seule liste');
-    return;
-  }
-  const link = page.locator('.rb-first a');
-  const original = await link.getAttribute('href');
-  const options = await select
-    .locator('option[data-href]')
+  const select = page.locator('.rf-picker select');
+  const ids = await page
+    .locator('#rf-lists > div:not([data-scenario="all"])')
     .evaluateAll((nodes) =>
-      nodes.map((node) => node.getAttribute('data-href')),
+      nodes.map((el) => el.getAttribute('data-scenario')!),
     );
-  for (const [index, url] of options.entries()) {
-    const row = data.rows.find((r: { url: string }) => r.url === url);
-    await select.selectOption(String(index));
-    await expect(link).toHaveAttribute('href', url!);
-    const places = page.locator('.rb-finish:visible');
-    await expect(places).toHaveCount(2);
-    for (const rank of [1, 2]) {
-      const group = row.results.filter(
-        (r: { rank: number | null }) => r.rank === rank,
+  expect(ids.length).toBeGreaterThan(0);
+  await expect(select).toHaveCount(ids.length > 1 ? 1 : 0);
+  for (const id of ids) {
+    if (ids.length > 1) await select.selectOption(id);
+    const row = data.rows.find((r: { id: string }) => r.id === id);
+    const list = page.locator('#rf-lists > div:visible');
+    await expect(list).toHaveAttribute('data-scenario', id);
+    await expect(list.locator('a').first()).toHaveAttribute('href', row.url);
+    await expect(list.locator('a').last()).toHaveAttribute('href', row.source);
+    const entries = list.locator('li');
+    const ranked = row.results.filter(
+      (r: { rank: number | null }) => r.rank != null && r.rank <= 4,
+    );
+    await expect(entries).toHaveCount(ranked.length);
+    for (const [index, result] of ranked.entries()) {
+      const entry = entries.nth(index);
+      await expect(entry).toHaveAttribute('data-person', result.id);
+      await expect(entry.locator('strong')).toHaveText(
+        result.value.toLocaleString('fr-FR') + ' %',
       );
-      const entry = places.nth(rank - 1);
-      const tie =
-        group.length > 1 ||
-        (rank === 2 &&
-          row.results.filter((r: { rank: number | null }) => r.rank === 1)
-            .length > 1);
-      if (tie || !group.length) {
-        await expect(entry).toContainText(tie ? 'Égalité' : 'Rang indéterminé');
-        await expect(entry.locator('.rb-score')).toBeHidden();
-      } else {
-        const name = data.people.find(
-          (p: { id: string }) => p.id === group[0].id,
-        ).name;
-        await expect(entry.locator('strong')).toHaveText(name);
-        await expect(entry.locator('.rb-score')).toHaveText(
-          group[0].value.toLocaleString('fr-FR') + ' %',
-        );
-      }
+      await expect(entry.locator('rect').last()).toHaveAttribute(
+        'width',
+        String(result.value),
+      );
+      if (
+        ranked.filter((r: { rank: number }) => r.rank === result.rank).length >
+        1
+      )
+        await expect(entry.locator('small')).toContainText('ex æquo');
     }
   }
-  await select.selectOption('');
-  await expect(link).toHaveAttribute('href', original!);
-  await expect(page.locator('.rb-count').first()).toBeVisible();
+  if (ids.length > 1) {
+    await select.selectOption('all');
+    await expect(page.locator('.rf-counts')).toHaveCount(2);
+    await expect(page.locator('.rf-first .rf-all')).toBeVisible();
+  }
 });
 
 test('les huit entrées tiennent sur un écran étroit avec le texte doublé', async ({

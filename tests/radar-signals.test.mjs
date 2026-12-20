@@ -6,6 +6,7 @@ import {
   cellText,
   uncertainText,
   cellReading,
+  candidateReading,
   firstRoundPlaces,
   qualificationMap,
   selectRows,
@@ -322,4 +323,29 @@ test('English signals keep the original evidence, IDs, units and ranking uncerta
     englishRank({ rank: null, topTwo: false }),
     'outside the top two',
   );
+});
+
+test('La phrase par candidat ne décrit une liste par une absence que si cette absence est distinctive', () => {
+  const name = (id) => id.toUpperCase();
+  const withPivot = row('with', two.end, { a: 34, b: 21, c: 24, d: 4 });
+  const absent = row('absent', two.end, { a: 38, c: 26, d: 6 });
+  const lists = [withPivot, one, absent];
+  assert.equal(
+    candidateReading(lists, 'b', 'd', name),
+    'B arrive deuxième uniquement dans la liste sans D.',
+  );
+  assert.equal(
+    candidateReading(lists.toReversed(), 'b', 'd', name, true),
+    'B comes second only in the scenario without D.',
+  );
+  assert.equal(
+    candidateReading(lists, 'a', 'd', name),
+    'A arrive en tête dans les 3 listes où son nom figure.',
+  );
+  assert.match(
+    candidateReading([...lists, two], 'b', 'd', name),
+    /1 fois sur 3/,
+  );
+  assert.match(candidateReading([...lists, tied], 'b', 'd', name), /incertain/);
+  assert.match(candidateReading(lists, 'd', 'd', name), /2 scénarios, jamais/);
 });

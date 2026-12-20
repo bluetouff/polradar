@@ -9,17 +9,12 @@ test('Les deux rubriques du Radar restent lisibles sur mobile et la case est par
   for (const width of [320, 390, 1366]) {
     await page.setViewportSize({ width, height: 844 });
     await page.goto('/radar/');
-    await expect(
-      page.getByRole('heading', {
-        name: 'Qui arrive en tête au premier tour ?',
-      }),
-    ).toBeInViewport();
-    await expect(page.locator('.rb-places dt')).toHaveText([
-      '1ʳᵉ place',
-      '2ᵉ place',
-    ]);
-    await expect(page.locator('.rb-places dd').last()).toBeInViewport();
-    await expect(page.locator('.rb-first a')).toBeInViewport();
+    await expect(page.locator('.rf h2').first()).toBeInViewport();
+    await expect(page.locator('.rf-jumps a[href="#sondage"]')).toBeInViewport();
+    if (await page.locator('.rf-opening').count()) {
+      await expect(page.locator('.rf-second').first()).toBeInViewport();
+      await expect(page.locator('.rf-second').last()).toBeInViewport();
+    }
     const cell = page.locator('.rb-table tbody a.rb-cell').first();
     await cell.scrollIntoViewIfNeeded();
     await expect(cell).toBeInViewport();
@@ -92,32 +87,55 @@ test('Les deux rangs correspondent au dernier sondage de premier tour pour tous 
     );
   const rows = recent.filter((r) => r.survey === recent[0].survey);
   await page.goto('/radar/');
-  await expect(page.locator('.rb-first time')).toHaveAttribute(
+  await expect(page.locator('.rf-poll time')).toHaveAttribute(
     'datetime',
     recent[0].end,
   );
-  for (const rank of [1, 2]) {
-    const results = page.locator('.rb-places dd').nth(rank - 1);
-    const counts = new Map<string, number>();
-    for (const row of rows) {
-      const winners = row.results.filter((r) => r.rank === rank);
-      if (winners.length === 1)
-        counts.set(winners[0].id, (counts.get(winners[0].id) ?? 0) + 1);
-    }
-    await expect(results.locator('.rb-track .filled')).toHaveCount(rows.length);
-    for (const [id, n] of counts) {
-      const name = doc.people.find((p) => p.id === id)!.name;
-      const line = results
-        .locator('.rb-finish')
-        .filter({ has: page.getByText(name, { exact: true }) });
-      await expect(line.locator('.rb-count')).toHaveText(
-        n + ' fois sur ' + rows.length,
-      );
-      await expect(line.locator('.rb-track i')).toHaveCount(rows.length);
-      await expect(line.locator('.filled')).toHaveCount(n);
+  const select = page.locator('.rf-picker select');
+  await expect(
+    page.locator('#rf-lists > div:not([data-scenario="all"])'),
+  ).toHaveCount(rows.length);
+  for (const row of rows) {
+    if (rows.length > 1) await select.selectOption(row.id);
+    const list = page.locator('#rf-lists [data-scenario="' + row.id + '"]');
+    await expect(list).toBeVisible();
+    const leaders = row.results.filter((s) => s.rank != null && s.rank <= 4);
+    await expect(list.locator('li')).toHaveCount(leaders.length);
+    for (const result of leaders) {
+      const item = list.locator('[data-person="' + result.id + '"]');
+      const name = doc.people.find((p) => p.id === result.id)!.name;
+      await expect(item.locator('b')).toContainText(name);
+      await expect(item.locator('span')).toHaveText(String(result.rank));
     }
   }
-  await page.locator('.rb-first a').press('Enter');
+  if (rows.length > 1) {
+    await select.selectOption('all');
+    for (const rank of [1, 2]) {
+      const group = page.locator('.rf-counts').nth(rank - 1);
+      const counts = new Map<string, number>();
+      for (const row of rows) {
+        const winners = row.results.filter((r) => r.rank === rank);
+        const tie =
+          winners.length > 1 ||
+          (rank === 2 && row.results.filter((r) => r.rank === 1).length > 1);
+        const label = tie
+          ? 'Égalité'
+          : (doc.people.find((p) => p.id === winners[0]?.id)?.name ??
+            'Rang indéterminé');
+        counts.set(label, (counts.get(label) ?? 0) + 1);
+      }
+      await expect(group.locator('p')).toHaveCount(counts.size);
+      for (const [label, n] of counts)
+        await expect(
+          group.locator('p').filter({ hasText: label }).locator('b'),
+        ).toHaveText(n + ' sur ' + rows.length);
+    }
+    await select.selectOption(rows[0].id);
+  }
+  await page
+    .locator('#rf-lists [data-scenario]:visible a')
+    .first()
+    .press('Enter');
   await expect(page).toHaveURL(/\/(radar\/enquetes|sondages)\//);
 });
 
@@ -229,7 +247,22 @@ test('Sans JavaScript la lecture des résultats et les liens de preuves restent 
     viewport: { width: 320, height: 740 },
   });
   await page.goto('/radar/');
-  await expect(page.locator('.rb-places')).toBeInViewport();
+  await expect(page.locator('.rf h2').first()).toBeInViewport();
+  if (await page.locator('.rf-opening').count()) {
+    await page.locator('.rf-opening summary').press('Enter');
+    await expect(page.locator('.rf-opening table')).toBeVisible();
+    await expect(page.locator('.rf-opening a').first()).toHaveAttribute(
+      'href',
+      /^https:.*#page=\d+$/,
+    );
+  }
+  await expect(
+    page.locator('#rf-lists [data-scenario]:visible a').first(),
+  ).toBeVisible();
+  if (await page.locator('.rf-toggle').count()) {
+    await page.locator('.rf-toggle input').first().press('ArrowRight');
+    await expect(page.locator('.rf-duel').first()).toBeVisible();
+  }
   await expect(page.locator('.rb-table')).toBeVisible();
   await expect(page.locator('#radar-question')).toBeHidden();
   await page.locator('[data-rb-days="30"]').click();

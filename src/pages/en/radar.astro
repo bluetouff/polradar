@@ -80,13 +80,21 @@ const paths = [
   description="Explore first-round scenarios and run-off matchups in the polls for France’s 2027 presidential election. Read the official notices filed by pollsters."
   mainClass="radar en-shell"
 >
-  <header class="radar-intro">
-    <h1>Polling Radar</h1>
+  <header class="radar-intro radar-overview radar-mast">
+    <div class="radar-edition">
+      <h1>Polling Radar</h1>
+      <span>2027 French presidential election</span>
+    </div>
     <p class="radar-cutoff">
-      Through <time datetime={asOf}>{englishDate(asOf)}</time>
-    </p>
-    <p class="radar-intro-description">
-      French presidential polls and the official notices filed by pollsters.
+      As of{' '}
+      <time datetime={asOf}>
+        {new Intl.DateTimeFormat('en-GB', {
+          day: 'numeric',
+          month: 'short',
+          year: 'numeric',
+          timeZone: 'UTC',
+        }).format(new Date(asOf))}
+      </time>
     </p>
   </header>
   <RadarSignals language="en" />

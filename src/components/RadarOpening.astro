@@ -1,0 +1,198 @@
+---
+import CandidatePortrait from './CandidatePortrait.astro';
+import type { Language, Copy, Row, Score } from '../lib/radar/front';
+import { scoreOf, points } from '../lib/radar/exploration.mjs';
+
+interface Props {
+  rows: Row[];
+  pivot: string;
+  copy: Copy;
+  language: Language;
+}
+const { rows, pivot, copy, language } = Astro.props;
+const { t, name, surname, percent, info, portraits, gap } = copy;
+const sides = rows.map((row, i) => {
+  const results: Score[] = row.results;
+  const [first, second, third] = [1, 2, 3].map((rank) =>
+    results.find((s) => s.rank === rank)!,
+  );
+  return {
+    ...info(row),
+    results,
+    first,
+    second,
+    third,
+    label: i ? t('Sans', 'Without') : t('Avec', 'With'),
+    difference: gap(points(third.value, second.value)),
+  };
+});
+const [a, b] = sides;
+const flip = a.second.id !== b.second.id;
+const left = surname(a.second.id);
+const right = surname(b.second.id);
+const leader = name(a.first.id);
+const title = flip
+  ? t(
+      left + ' ou ' + right + ', qui arrive deuxième ?',
+      'Who comes second, ' + left + ' or ' + right + '?',
+    )
+  : t(
+      'Qui garde la deuxième place dans les deux listes ?',
+      'Who comes second in both scenarios?',
+    );
+---
+
+<section class="rf-opening" id="avec-sans" aria-labelledby="rf-head">
+  <div class="rf-meta">
+    <strong>{t('Premier tour', 'First round')}</strong>
+    <span>
+      {a.row.institute} · {a.dates}
+    </span>
+  </div>
+  <h2 id="rf-head">{title}</h2>
+  <p class="rf-deck">
+    {t(
+      'Un seul nom change entre les listes. ' +
+        leader +
+        ' arrive en tête dans les deux cas.',
+      'Only one name changes between two lists in the same poll. ' +
+        leader +
+        ' leads in both.',
+    )}
+  </p>
+  <div class="rf-spread">
+    {sides.map((side) => (
+      <div class="rf-side" data-list={side.row.id}>
+        <h3>
+          {side.label} {name(pivot)}{' '}
+          <small>
+            {side.results.length} {t('noms', 'names')}
+          </small>
+        </h3>
+        {[side.second, side.third].map((score, j) => {
+          const person = portraits.get(score.id);
+          return (
+            <div
+              class:list={[
+                'rf-place',
+                j ? 'rf-third' : 'rf-second',
+                { 'rf-alt': score.id === a.third.id },
+              ]}
+            >
+              {person && (
+                <CandidatePortrait
+                  candidate={person}
+                  compact={!!j}
+                  eager={!j}
+                  {language}
+                />
+              )}
+              <div class="rf-person">
+                <small>
+                  {j ? t('3ᵉ place', '3rd place') : t('2ᵉ place', '2nd place')}
+                </small>
+                <b>{name(score.id)}</b>
+              </div>
+              <strong>{percent(score)}</strong>
+            </div>
+          );
+        })}
+        <div class="rf-gap">
+          <span>{t('Écart entre les deux', 'Gap between them')}</span>
+          <b>{side.difference}</b>
+        </div>
+      </div>
+    ))}
+    <svg
+      class="rf-lines"
+      viewBox="0 0 200 200"
+      preserveAspectRatio="none"
+      aria-hidden="true"
+    >
+      <path d={flip ? 'M6 50 C90 50 110 150 194 150' : 'M6 50 H194'} />
+      {[0, 1].map(() => (
+        <path d={flip ? 'M6 150 C90 150 110 50 194 50' : 'M6 150 H194'} />
+      ))}
+      <path
+        class="rf-ends"
+        d={flip ? 'M6 50 h.01 M194 150 h-.01' : 'M6 50 h.01 M194 50 h-.01'}
+      />
+      <path
+        class="rf-ends"
+        d={flip ? 'M6 150 h.01 M194 50 h-.01' : 'M6 150 h.01 M194 150 h-.01'}
+      />
+    </svg>
+  </div>
+  <p class="rf-note">
+    {t(
+      'Intentions exprimées. Un faible écart laisse le rang incertain. On ne peut pas en déduire de transferts de voix.',
+      'Shares of expressed preferences. Close rankings are uncertain. These lists do not track individual votes.',
+    )}
+  </p>
+  <div class="rf-links">
+    <details>
+      <summary>{t('Comparer tous les scores', 'Compare all scores')}</summary>
+      <table>
+        <caption>
+          {t(
+            'Intentions de vote exprimées',
+            'Shares of expressed voting intentions',
+          )}
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col">{t('Candidat', 'Candidate')}</th>
+            {sides.map((side) => (
+              <th scope="col">
+                {side.label} {surname(pivot)}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {a.results.map((s) => (
+            <tr>
+              <th scope="row">{name(s.id)}</th>
+              <td>{percent(s)}</td>
+              <td>{percent(scoreOf(b.row, s.id))}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p lang={a.base.language}>{a.base.text}</p>
+      {sides.map((side) => (
+        <p>
+          <b>
+            {side.label} {surname(pivot)}
+          </b>{' '}
+          · {side.count}
+          {side.noChoice && (
+            <>
+              {' '}
+              · {side.noChoice}{' '}
+              {t('sans intention exprimée', 'expressed no preference')}
+              {side.note && (
+                <>
+                  . <span lang={side.note.language}>{side.note.text}</span>
+                </>
+              )}
+            </>
+          )}
+        </p>
+      ))}
+    </details>
+    <div class="rf-source">
+      <span>{a.credit}</span>
+      {sides.map((side) => (
+        <a
+          href={side.row.source}
+          rel="noreferrer"
+          aria-label={side.label + ' ' + name(pivot) + ', page ' + side.page}
+        >
+          {side.label}, p. {side.page} ↗
+        </a>
+      ))}
+      <a href={t('#methode', '#method')}>{t('Méthode', 'Method')}</a>
+    </div>
+  </div>
+</section>

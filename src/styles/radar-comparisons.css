@@ -472,6 +472,13 @@
     max-width: 7.5rem;
   }
 }
+@container (max-width: 17rem) {
+  .radar-hypothesis-table {
+    display: block;
+    overflow-x: auto;
+    table-layout: auto;
+  }
+}
 .radar .radar-duel-group {
   border: none;
   border-radius: 0;
@@ -526,21 +533,6 @@
   font-weight: 730;
   letter-spacing: -0.035em;
   line-height: 1;
-}
-.radar-duel-split {
-  display: block;
-  inline-size: 100%;
-  block-size: 0.9rem;
-  margin-block: 0.48rem;
-  fill: var(--duel-end);
-}
-.radar-duel-split rect + rect {
-  fill: var(--duel-start);
-}
-.radar-duel-split line {
-  stroke: var(--ink);
-  stroke-width: 1.5;
-  vector-effect: non-scaling-stroke;
 }
 .radar-duel-base,
 .radar-duel-references {

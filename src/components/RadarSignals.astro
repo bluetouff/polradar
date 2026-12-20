@@ -12,6 +12,11 @@ import {
   types as frTypes,
 } from '../lib/radar/signal-model.mjs';
 import { formatDate as frDate, candidates } from '../lib/data';
+import RadarOpening from './RadarOpening.astro';
+import RadarByCandidate from './RadarByCandidate.astro';
+import { singleChange } from '../lib/radar/switch.mjs';
+import { frontCopy, type Row } from '../lib/radar/front';
+import '../styles/radar-front.css';
 import RadarFirstRound from './RadarFirstRound.astro';
 import RadarSearch from './RadarSearch.astro';
 import CandidatePortrait from './CandidatePortrait.astro';
@@ -45,6 +50,27 @@ const matrix = qualificationMap(
   explorer.people,
 );
 const latest = matrix.surveys.slice(0, 5);
+const copy = frontCopy(language, explorer.people);
+const change = singleChange(understanding);
+const current: Row[] = latest[0]?.rows ?? [];
+const runoffs = explorer.rows.filter(
+  (row) =>
+    row.round === 'second' &&
+    row.results.length === 2 &&
+    row.survey === current[0]?.survey &&
+    row.institute === current[0].institute &&
+    row.start === current[0].start &&
+    row.end === current[0].end,
+);
+const spotlight: Row[] =
+  change?.sides.map(({ proof }) =>
+    explorer.rows.find((row) => row.id === proof.id)!,
+  ) ?? [];
+const scenarios: Row[] =
+  (change
+    ? matrix.surveys.find((s) => s.id === spotlight[0].survey)
+    : matrix.surveys.find((s) => s.rows.length > 1)
+  )?.rows ?? [];
 const people = new Map(candidates.map((p) => [p.id, p]));
 const venues = new Map([
   ['Toluna Harris Interactive', 'Harris'],
@@ -114,14 +140,39 @@ const menu = [
 ] as const;
 ---
 
-<div class="rb" id="qualifications">
-  {latest[0] && (
-    <RadarFirstRound
-      rows={latest[0].rows}
-      people={explorer.people}
-      {language}
-    />
+<div class="rf" id="lectures">
+  {current.length > 0 && (
+    <nav
+      class="rf-jumps"
+      aria-label={t('Accès rapides du Radar', 'Polling Radar shortcuts')}
+    >
+      <a href="#sondage">{t('Le sondage', 'Latest poll')} ↓</a>
+      {scenarios.length > 1 && (
+        <a href="#candidat-radar">{t('Par candidat', 'By candidate')} ↓</a>
+      )}
+      <a href="#qualifications">{t('Les outils', 'Explore')} ↓</a>
+    </nav>
   )}
+  {change && (
+    <RadarOpening rows={spotlight} pivot={change.pivot} {copy} {language} />
+  )}
+  {current.length > 0 && (
+    <div class="rf-columns">
+      <RadarFirstRound rows={current} {runoffs} {copy} {language} />
+      {scenarios.length > 1 && (
+        <RadarByCandidate
+          rows={scenarios}
+          selected={change?.sides[1].top[1].id}
+          pivot={change?.pivot}
+          {copy}
+          {language}
+        />
+      )}
+    </div>
+  )}
+</div>
+<slot name="scope" />
+<div class="rb" id="qualifications">
   <RadarSearch home {language} />
   <section aria-labelledby="rb-title" class="rb-map">
     <div class="rb-heading">

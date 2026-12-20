@@ -1,0 +1,160 @@
+---
+import CandidatePortrait from './CandidatePortrait.astro';
+import { scoreOf, combined } from '../lib/radar/exploration.mjs';
+import { candidateReading } from '../lib/radar/signal-model.mjs';
+import type { Language, Copy, Row, Score } from '../lib/radar/front';
+import { comparisonSurveys } from '../lib/radar/data';
+interface Props {
+  rows: Row[];
+  selected?: string;
+  pivot?: string;
+  language: Language;
+  copy: Copy;
+}
+const { rows, selected, pivot, language, copy } = Astro.props;
+const { t, name, percent, portraits, info } = copy;
+const lists = rows.map(info).sort((a, b) => a.page - b.page);
+const first = lists[0];
+const survey = first.row.survey;
+const identifiers = [
+  ...new Set<string>(
+    rows.flatMap((row) => row.results.map((s: Score) => s.id)),
+  ),
+].filter((id) => id !== combined);
+const initial =
+  selected && identifiers.includes(selected) ? selected : identifiers[0];
+const href = comparisonSurveys.some(
+  (s) => s.id === survey && s.firstRoundPairs.length,
+)
+  ? t('/radar/enquetes/', '/en/radar/surveys/') + survey + '/'
+  : first.row.url;
+const options = identifiers
+  .sort((a, b) => name(a).localeCompare(name(b), language))
+  .map((id) => {
+    const results = lists.map(({ row }) => {
+      const result: Score | undefined = scoreOf(row, id);
+      if (!result) return { rank: '', value: percent(), top: false };
+      const tied =
+        result.rank != null &&
+        row.results.some((s: Score) => s.id !== id && s.rank === result.rank);
+      const rank =
+        result.rank == null
+          ? t('Incertain', 'Unclear')
+          : String(result.rank) + (tied ? t(' ex æquo', ' (tie)') : '');
+      return { rank, value: percent(result), top: result.topTwo === true };
+    });
+    const summary = candidateReading(rows, id, pivot, name, language === 'en');
+    return { id, person: portraits.get(id), summary, results };
+  });
+const active = options.find((o) => o.id === initial)!;
+---
+
+<section class="rf-candidate" id="candidat-radar" aria-labelledby="rf-rank">
+  <div class="rf-meta">
+    <strong>{t('Par candidat', 'By candidate')}</strong>
+    <time datetime={first.row.end}>{first.dates}</time>
+  </div>
+  <h2 id="rf-rank">
+    {t('Quelle place selon la liste ?', 'Where does each candidate rank?')}
+  </h2>
+  <p class="rf-credit">
+    {first.credit} · {t('Premier tour', 'First round')}
+  </p>
+  <div class="rf-select">
+    {options.map(
+      (o) =>
+        o.person && (
+          <div data-rf-face={o.id} hidden={o.id !== initial}>
+            <CandidatePortrait candidate={o.person} compact {language} />
+          </div>
+        ),
+    )}
+    <label>
+      {t('Choisir un candidat', 'Choose a candidate')}
+      <select disabled aria-controls="rf-result">
+        {options.map((o) => (
+          <option
+            value={o.id}
+            selected={o.id === initial}
+            data-summary={o.summary}
+            data-results={JSON.stringify(o.results)}
+          >
+            {name(o.id)}
+          </option>
+        ))}
+      </select>
+    </label>
+  </div>
+  <div id="rf-result" aria-live="polite" aria-atomic="true">
+    <p class="rf-fact">{active.summary}</p>
+    <table>
+      <caption class="rb-sr">
+        {t('Classement au premier tour', 'First-round ranking')}
+      </caption>
+      <thead>
+        <tr>
+          <th scope="col">
+            {t('Listes testées par ', 'Lists tested by ')}
+            {first.row.institute}
+          </th>
+          <th scope="col">{t('Rang', 'Rank')}</th>
+          <th scope="col">{t('Score', 'Share')}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {lists.map((list, i) => {
+          const result = active.results[i];
+          return (
+            <tr
+              data-scenario={list.row.id}
+              class:list={{ 'rf-top': result.top }}
+            >
+              <th scope="row">
+                <a href={list.row.source} rel="noreferrer">
+                  {list.title} <small>p. {list.page} ↗</small>
+                </a>
+              </th>
+              <td>{result.rank}</td>
+              <td>{result.value}</td>
+            </tr>
+          );
+        })}
+      </tbody>
+    </table>
+  </div>
+  <p class="rf-base">
+    {t(
+      'Chaque ligne correspond à une liste proposée dans le même sondage. Les rangs suivent les scores publiés, même si les écarts sont faibles.',
+      'Each row is a different list in the same poll. Ranks follow the published scores, even when the gaps are small.',
+    )}
+  </p>
+  <a class="rf-all" href={href}>
+    {t('Toutes les listes et les scores', 'All lists and scores')} →
+  </a>
+</section>
+<script>
+  const select = document.querySelector<HTMLSelectElement>('.rf-select select');
+  if (select) {
+    const region = document.querySelector<HTMLElement>('#rf-result')!;
+    const show = () => {
+      const option = select.selectedOptions[0];
+      const results = JSON.parse(option.dataset.results!);
+      for (const image of document.querySelectorAll<HTMLElement>(
+        '[data-rf-face]',
+      )) {
+        image.hidden = image.dataset.rfFace !== option.value;
+      }
+      region.querySelector('p')!.textContent = option.dataset.summary!;
+      region.querySelectorAll('tbody tr').forEach((row, i) => {
+        const { rank, value, top } = results[i];
+        const [place, score] = row.querySelectorAll('td');
+        place.textContent = rank;
+        score.textContent = value;
+        row.classList.toggle('rf-top', top);
+      });
+    };
+    select.addEventListener('change', show);
+    select.disabled = false;
+    show();
+  }
+</script>

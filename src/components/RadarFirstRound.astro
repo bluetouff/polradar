@@ -1,185 +1,311 @@
 ---
-import { candidates, formatDate } from '../lib/data';
-import { englishDate } from '../lib/english';
-import { comparisonSurveys } from '../lib/radar/data';
-import type { Explorer } from '../lib/radar/explorer-data';
-import { firstRoundPlaces } from '../lib/radar/signal-model.mjs';
 import CandidatePortrait from './CandidatePortrait.astro';
-
+import RadarSplit from './RadarSplit.astro';
+import { comparisonSurveys } from '../lib/radar/data';
+import { points } from '../lib/radar/exploration.mjs';
+import { firstRoundPlaces } from '../lib/radar/signal-model.mjs';
+import type { Language, Copy, Row, Score } from '../lib/radar/front';
 interface Props {
-  rows: Explorer['rows'];
-  people: Explorer['people'];
-  language: 'fr' | 'en';
+  rows: Row[];
+  runoffs: Row[];
+  language: Language;
+  copy: Copy;
 }
-const { rows, people, language } = Astro.props;
-const en = language === 'en';
-const t = (fr: string, english: string) => (en ? english : fr);
-const poll = rows[0];
-const names = new Map(people.map(({ id, name }) => [id, name]));
-const portraits = new Map(candidates.map((p) => [p.id, p]));
-const places = firstRoundPlaces(rows);
-const survey = comparisonSurveys.find(
-  (s) => s.id === poll.survey && s.firstRoundPairs.length,
-);
-const href = survey
+const { rows, runoffs, language, copy } = Astro.props;
+const { t, name, gap, surname, percent, portraits, info } = copy;
+const lists = rows.map(info).sort((a, b) => a.page - b.page);
+const poll = lists[0];
+const survey = comparisonSurveys.find((s) => s.id === poll.row.survey);
+const href = survey?.firstRoundPairs.length
   ? t('/radar/enquetes/', '/en/radar/surveys/') + survey.id + '/'
-  : poll.url;
-const count = rows.length;
-const scenarios = rows.map((row) => firstRoundPlaces([row]));
-const gallery =
-  !en &&
-  places[0].length === 1 &&
-  places[1].length <= 2 &&
-  places.flat().every(({ id }) => id && portraits.has(id));
+  : poll.row.url;
+const multiple = lists.length > 1;
+const places = firstRoundPlaces(rows);
+const scale = Math.max(
+  10,
+  ...rows.flatMap((row) =>
+    row.results.map((s: Score) => Math.ceil((s.value ?? 0) / 10) * 10),
+  ),
+);
+const duels = runoffs.map(info).sort((a, b) => a.page - b.page);
+const common: Score | undefined =
+  duels.length > 1 &&
+  duels[0].row.results.find((s: Score) =>
+    duels.every(({ row }) => row.results.some((r: Score) => r.id === s.id)),
+  );
+const sharedNote = duels[0]?.note;
+const sameNote =
+  sharedNote && duels.every((d) => d.note?.text === sharedNote.text);
 ---
 
-<section
-  class:list={['rb-first', { 'rb-gallery': gallery }]}
-  aria-labelledby="rb-first-title"
->
-  <div class="rb-question">
-    <p>
-      <strong>{poll.institute}</strong>
-      <span>
-        {t('Sondage terminé le', 'Fieldwork ended')}{' '}
-        <time datetime={poll.end}>
-          {(en ? englishDate : formatDate)(poll.end)}
-        </time>
-      </span>
-    </p>
-    <h2 id="rb-first-title">
-      {t(
-        'Qui arrive en tête au premier tour ?',
-        'Who leads in the first round?',
-      )}
-    </h2>
-    <p>
-      {count === 1
-        ? t(
-            'L’institut a proposé une seule liste de candidats.',
-            'The pollster tested one first-round scenario.',
-          )
-        : t(
-            `L’institut a testé ${count} scénarios. Chacun correspond à une liste de candidats proposée aux personnes interrogées.`,
-            `The pollster tested ${count} first-round scenarios. Each scenario puts a list of candidates to voters.`,
-          )}
-    </p>
-    {!en && count > 1 && (
-      <label class="rb-scenario">
-        Isoler un scénario
-        <select disabled aria-controls="rb-podium">
-          <option value="">Tous les scénarios ({count})</option>
-          {rows.map((row, index) => (
-            <option value={index} data-href={row.url}>
-              {row.title}
+<section class="rf-poll" id="sondage" aria-labelledby="rf-votes">
+  <div class="rf-meta">
+    <strong>{t('Le sondage', 'Latest poll')}</strong>
+    <time datetime={poll.row.end}>{poll.dates}</time>
+  </div>
+  <h2 id="rf-votes">{t('Les intentions de vote', 'Voting intentions')}</h2>
+  <p class="rf-credit">{poll.credit}</p>
+  {duels.length > 0 && (
+    <fieldset class="rf-toggle">
+      <legend class="rb-sr">{t('Tour de scrutin', 'Round of voting')}</legend>
+      <label>
+        <input type="radio" name="rf-round" value="first" checked />
+        {t('Premier tour', 'First round')}
+      </label>
+      <label>
+        <input type="radio" name="rf-round" value="second" />
+        {t('Second tour', 'Run-offs')}
+      </label>
+    </fieldset>
+  )}
+  <div class="rf-first">
+    {multiple && (
+      <label class="rf-picker" hidden>
+        {t('Listes du premier tour', 'First-round scenarios')}
+        <select aria-controls="rf-lists">
+          {lists.map((list, i) => (
+            <option value={list.row.id}>
+              {i + 1} · {list.title}
             </option>
           ))}
+          <option value="all">
+            {t('Toutes les listes', 'All lists')} ({lists.length})
+          </option>
         </select>
-        <span hidden class="rb-selection"></span>
       </label>
     )}
-  </div>
-  <dl class="rb-places" id="rb-podium" aria-live="polite">
-    {places.map((group, i) => (
-      <div>
-        <dt>{i ? t('2ᵉ place', '2nd place') : t('1ʳᵉ place', '1st place')}</dt>
-        <dd>
-          {group.map(({ id, tied, count: n }) => {
-            const person = portraits.get(id);
-            return (
-              <div class:list={['rb-finish', { 'rb-undecided': !id }]}>
-                {person && (
-                  <CandidatePortrait
-                    candidate={person}
-                    compact={!gallery}
-                    {language}
-                  />
+    <div id="rf-lists" aria-live="polite">
+      {lists.map((list, i) => {
+        const results: Score[] = list.row.results;
+        const top = results.filter((s) => s.rank != null && s.rank <= 4);
+        const [leader, second, third, fourth] = top;
+        const strict =
+          leader?.rank === 1 &&
+          second?.rank === 2 &&
+          third?.rank === 3 &&
+          fourth?.rank !== 3;
+        const diff = strict && gap(points(third.value, second.value));
+        return (
+          <div data-scenario={list.row.id} hidden={i > 0}>
+            {multiple && <h3>{list.title}</h3>}
+            {strict && (
+              <p class="rf-fact">
+                {t(
+                  diff === '1 point'
+                    ? 'Un point sépare ' +
+                        surname(second.id) +
+                        ' et ' +
+                        surname(third.id) +
+                        '.'
+                    : 'Entre ' +
+                        surname(second.id) +
+                        ' et ' +
+                        surname(third.id) +
+                        ', l’écart est de ' +
+                        diff +
+                        '.',
+                  surname(second.id) +
+                    ' and ' +
+                    surname(third.id) +
+                    ' are ' +
+                    diff +
+                    ' apart.',
                 )}
-                <strong>
-                  {tied
-                    ? t('Égalité', 'Tie')
-                    : (names.get(id) ?? t('Rang indéterminé', 'Rank unknown'))}
-                </strong>
-                <span class="rb-track" aria-hidden="true">
-                  {scenarios.map((scenario, j) => {
-                    const place = scenario[i][0];
-                    const filled = en
-                      ? j < n
-                      : place.id === id && place.tied === tied;
-                    const score =
-                      filled && id
-                        ? rows[j].results.find(
-                            (r: { id: string }) => r.id === id,
-                          )?.value
-                        : null;
-                    return (
-                      <i
-                        class:list={{ filled }}
-                        data-score={
-                          en || score == null
-                            ? undefined
-                            : score.toLocaleString('fr-FR') + ' %'
-                        }
-                      />
-                    );
-                  })}
-                </span>
-                {!en && <span class="rb-score" hidden></span>}
-                <span class="rb-count">
-                  {n} {t('fois', n === 1 ? 'time' : 'times')}{' '}
-                  <span>
-                    {t('sur', 'out of')} {count}
-                  </span>
-                </span>
-              </div>
-            );
-          })}
-        </dd>
-      </div>
-    ))}
-  </dl>
-  <a href={href}>
-    {survey
-      ? t('Voir les listes et les scores', 'See the lists and scores')
-      : t('Consulter les résultats', 'See the results')}{' '}
-    →
-  </a>
+              </p>
+            )}
+            {top.length > 0 ? (
+              <ol class="rf-bars" role="list">
+                {top.map((s) => {
+                  const person = portraits.get(s.id);
+                  return (
+                    <li data-person={s.id}>
+                      <span>{s.rank}</span>
+                      {person && (
+                        <CandidatePortrait
+                          candidate={person}
+                          compact
+                          {language}
+                        />
+                      )}
+                      <b>
+                        {name(s.id)}
+                        {top.some(
+                          (other) => other !== s && other.rank === s.rank,
+                        ) && <small> · {t('ex æquo', 'tied')}</small>}
+                      </b>
+                      <svg
+                        aria-hidden="true"
+                        viewBox={'0 0 ' + scale + ' 6'}
+                        preserveAspectRatio="none"
+                      >
+                        <rect width={scale} height="6" />
+                        <rect width={s.value!} height="6" />
+                      </svg>
+                      <strong>{percent(s)}</strong>
+                    </li>
+                  );
+                })}
+              </ol>
+            ) : (
+              <p>
+                {t(
+                  'Les scores ne permettent pas de classer les candidats.',
+                  'The reported figures do not establish the rankings.',
+                )}
+              </p>
+            )}
+            {top.length > 0 && (
+              <p class="rf-scale">
+                {t(
+                  top.length +
+                    ' noms sur ' +
+                    results.length +
+                    ' · Échelle de 0 à ' +
+                    scale +
+                    ' %',
+                  top.length +
+                    ' of ' +
+                    results.length +
+                    ' names · Scale from 0 to ' +
+                    scale +
+                    '%',
+                )}
+              </p>
+            )}
+            <p class="rf-base">
+              <b>{list.count}.</b>{' '}
+              <span lang={list.base.language}>{list.base.text}</span>
+            </p>
+            <div class="rf-source">
+              <a href={list.row.url}>{t('Tous les scores', 'All scores')} →</a>
+              <a href={list.row.source} rel="noreferrer">
+                {t('Résultats', 'Results')}, p. {list.page} ↗
+              </a>
+            </div>
+          </div>
+        );
+      })}
+      {multiple && (
+        <div data-scenario="all" hidden>
+          <p>
+            {t(
+              'Nombre de fois à chaque place sur ' + lists.length + ' listes.',
+              'Number of finishes at each rank across ' +
+                lists.length +
+                ' lists.',
+            )}
+          </p>
+          {places.map((group, i) => (
+            <div class="rf-counts">
+              <h3>
+                {i ? t('2ᵉ place', '2nd place') : t('1ʳᵉ place', '1st place')}
+              </h3>
+              {group.map(({ id, count, tied }) => (
+                <p>
+                  {id
+                    ? name(id)
+                    : tied
+                      ? t('Égalité', 'Tie')
+                      : t('Rang indéterminé', 'Rank unclear')}{' '}
+                  <b>
+                    {count} {t('sur', 'of')} {lists.length}
+                  </b>
+                </p>
+              ))}
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+    {multiple && (
+      <a class="rf-all" href={href}>
+        {t('Comparer les listes', 'Compare the lists')} →
+      </a>
+    )}
+  </div>
+  {duels.length > 0 && (
+    <div class="rf-duels">
+      <h3>{t('Duels du second tour', 'Head-to-head voting intentions')}</h3>
+      {duels.map((d) => {
+        const scores: Score[] = d.row.results;
+        const pair =
+          common && scores[1].id === common.id
+            ? [scores[1], scores[0]]
+            : scores;
+        return (
+          <div class="rf-duel" data-scenario={d.row.id}>
+            <dl>
+              {pair.map((score) => (
+                <div>
+                  <dt>{name(score.id)}</dt>
+                  <dd>{percent(score)}</dd>
+                </div>
+              ))}
+            </dl>
+            <RadarSplit left={pair[0].value} right={pair[1].value} />
+            <p>
+              {d.count}
+              {d.noChoice && (
+                <>
+                  {' '}
+                  · {d.noChoice}{' '}
+                  {t('sans intention exprimée', 'expressed no preference')}
+                  {!sameNote && d.note && (
+                    <>
+                      . <span lang={d.note.language}>{d.note.text}</span>
+                    </>
+                  )}
+                </>
+              )}{' '}
+              <a
+                href={d.row.source}
+                rel="noreferrer"
+                aria-label={
+                  pair.map((s) => name(s.id)).join(' / ') + ', page ' + d.page
+                }
+              >
+                p. {d.page} ↗
+              </a>
+            </p>
+          </div>
+        );
+      })}
+      <p class="rf-base">
+        {t(
+          'Scores parmi les personnes ayant exprimé un choix.',
+          'Scores are shares of expressed preferences.',
+        )}{' '}
+        {sameNote && (
+          <>
+            <b>
+              {t(
+                'Part sans intention exprimée',
+                'Share expressing no preference',
+              )}
+            </b>{' '}
+            · <span lang={sharedNote.language}>{sharedNote.text}</span>
+          </>
+        )}
+      </p>
+      <a class="rf-all" href={t('#duels', '#run-offs')}>
+        {t('Tous les duels', 'All run-offs')} →
+      </a>
+    </div>
+  )}
 </section>
 <script>
-  const prompt = document.querySelector<HTMLLabelElement>('.rb-scenario');
-  if (prompt) {
-    const select = prompt.querySelector('select')!;
-    const section = prompt.closest('section')!;
-    const link = section.querySelector('a')!;
-    const all = link.href;
-    const text = link.textContent;
-    const description = prompt.querySelector<HTMLElement>('.rb-selection')!;
-    function showScenario() {
-      const option = select.selectedOptions[0];
-      const single = !!option?.dataset.href;
-      description.hidden = !single;
-      description.textContent = single
-        ? option.textContent + ' · Intentions de vote exprimées'
-        : '';
-      section.classList.toggle('rb-single', single);
-      for (const entry of section.querySelectorAll<HTMLElement>('.rb-finish')) {
-        const mark =
-          entry.querySelectorAll<HTMLElement>('.rb-track i')[
-            select.selectedIndex - 1
-          ];
-        entry.hidden = single && !mark?.classList.contains('filled');
-        entry.querySelector<HTMLElement>('.rb-count')!.hidden = single;
-        const score = entry.querySelector<HTMLElement>('.rb-score')!;
-        score.textContent = single ? (mark?.dataset.score ?? '') : '';
-        score.hidden = !score.textContent;
+  const picker = document.querySelector<HTMLLabelElement>('.rf-picker');
+  if (picker) {
+    const select = picker.querySelector('select')!;
+    const show = () => {
+      for (const list of document.querySelectorAll<HTMLElement>(
+        '#rf-lists [data-scenario]',
+      )) {
+        list.hidden = list.dataset.scenario !== select.value;
       }
-      link.href = option?.dataset.href || all;
-      link.textContent = single
-        ? 'Voir tous les scores de cette liste →'
-        : text;
-    }
-    select.disabled = false;
-    select.addEventListener('change', showScenario);
-    showScenario();
+    };
+    select.addEventListener('change', show);
+    picker.hidden = false;
+    show();
   }
 </script>

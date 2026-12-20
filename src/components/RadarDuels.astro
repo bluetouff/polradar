@@ -1,5 +1,6 @@
 ---
 import { documentedPolls, formatDate } from '../lib/data';
+import RadarSplit from './RadarSplit.astro';
 import RadarChooser from './RadarChooser.astro';
 import { comparisonSurveys, evidenceFor } from '../lib/radar/data';
 import { percent, reading } from '../lib/radar/graphics.mjs';
@@ -62,12 +63,6 @@ const choose = !survey && groups.length > 1;
                   common && rows[1].id === common.id
                     ? [rows[1], rows[0]]
                     : rows;
-                const exactSplit =
-                  left.percentage !== null &&
-                  right.percentage !== null &&
-                  left.below === undefined &&
-                  right.below === undefined &&
-                  Math.abs(left.percentage + right.percentage - 100) < 1e-8;
                 const noIntentionNote =
                   noIntention === null
                     ? null
@@ -89,18 +84,10 @@ const choose = !survey && groups.length > 1;
                         </div>
                       ))}
                     </dl>
-                    {exactSplit && (
-                      <svg
-                        class="radar-duel-split"
-                        aria-hidden="true"
-                        viewBox="0 0 100 14"
-                        preserveAspectRatio="none"
-                      >
-                        <rect width="100" y="3" height="8" />
-                        <rect width={left.percentage} y="3" height="8" />
-                        <line x1="50" x2="50" y1="0" y2="14" />
-                      </svg>
-                    )}
+                    <RadarSplit
+                      left={left.below == null ? left.percentage : null}
+                      right={right.below == null ? right.percentage : null}
+                    />
                     <p class="radar-duel-base">
                       {usefulSample === null ? (
                         'Scores parmi les personnes ayant exprimé un choix. Le nombre de personnes est inconnu.'

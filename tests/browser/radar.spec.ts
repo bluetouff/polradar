@@ -10,6 +10,8 @@ test('le Radar explique les scénarios hors de son arrêté avec les mêmes comp
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/radar/');
   const counts = page.locator('.radar-edition-counts');
+  await expect(page.locator('.rf h2').first()).toBeInViewport();
+  await counts.scrollIntoViewIfNeeded();
   await expect(counts).toBeInViewport({ ratio: 1 });
   await expect(counts.locator('dd')).toHaveText(
     [edition.counts.surveys, coverage.reviewed, edition.counts.institutes].map(
@@ -52,7 +54,7 @@ test('le Radar explique les scénarios hors de son arrêté avec les mêmes comp
   }
   const link = status.getByRole('link').first();
   if (await link.count()) {
-    await page.locator('.radar-cutoff a').focus();
+    await page.locator('.rf a:visible').last().focus();
     await page.keyboard.press('Tab');
     await expect(link).toBeFocused();
   }
@@ -231,7 +233,10 @@ test('le sélecteur limite les listes à une enquête et ouvre la paire dans son
   const target = pairs.find((p) => p.aNumber === 1 && p.bNumber === 4)!;
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/radar/');
-  await expect(page.locator('#qualifications .rb-first a')).toBeInViewport();
+  const tools = page.locator('.rf-jumps a[href="#qualifications"]');
+  await expect(tools).toBeInViewport();
+  await tools.press('Enter');
+  await expect(page.locator('#radar-question')).toBeInViewport();
   await page
     .getByRole('link', { name: 'Comparer le premier tour', exact: true })
     .press('Enter');

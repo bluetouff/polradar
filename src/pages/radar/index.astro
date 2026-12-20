@@ -80,7 +80,7 @@ const previous = radarCore.archives.find(
     href="/radar/rss.xml"
   />
   <div class="radar">
-    <header class="radar-intro radar-overview">
+    <header class="radar-intro radar-overview radar-mast">
       <div class="radar-edition">
         <h1>Le Radar</h1>
         <span>Présidentielle 2027</span>
@@ -90,48 +90,6 @@ const previous = radarCore.archives.find(
           Au <time datetime={asOf}>{formatDate(asOf)}</time>
         </a>
       </p>
-      <dl class="radar-edition-counts" aria-label="Périmètre de l’édition">
-        <div>
-          <dt>Enquêtes publiées</dt>
-          <dd>{n.format(edition.counts.surveys)}</dd>
-        </div>
-        <div>
-          <dt>Scénarios analysés</dt>
-          <dd>{n.format(edition.counts.observations)}</dd>
-        </div>
-        <div>
-          <dt>Instituts</dt>
-          <dd>{n.format(edition.counts.institutes)}</dd>
-        </div>
-      </dl>
-      {(afterCutoff || awaitingQuestion || reviewedAfterCutoff) > 0 && (
-        <p class="radar-intro-description" id="perimetre-sondages-radar">
-          {afterCutoff > 0 && (
-            <span data-motif="publication-apres-arret">
-              {n.format(afterCutoff)}{' '}
-              {afterCutoff === 1
-                ? 'scénario a été publié'
-                : 'scénarios ont été publiés'}{' '}
-              après la date d’arrêt. <a href="/sondages/">Voir les sondages</a>
-              .{' '}
-            </span>
-          )}
-          {awaitingQuestion > 0 && (
-            <span data-motif="question-a-relire">
-              La question reste à vérifier pour {n.format(awaitingQuestion)}{' '}
-              {awaitingQuestion === 1 ? 'scénario' : 'scénarios'}.{' '}
-              <a href="/sondages/notices/">Consulter les notices</a>.{' '}
-            </span>
-          )}
-          {reviewedAfterCutoff > 0 && (
-            <span data-motif="relecture-apres-arret">
-              La question a été vérifiée après la date d’arrêt pour{' '}
-              {n.format(reviewedAfterCutoff)}{' '}
-              {reviewedAfterCutoff === 1 ? 'scénario' : 'scénarios'}.
-            </span>
-          )}
-        </p>
-      )}
     </header>
     <section
       id="bilan-radar"
@@ -144,6 +102,50 @@ const previous = radarCore.archives.find(
       hidden
     ></section>
     <RadarSignals>
+      <div slot="scope" class="radar-scope">
+        <dl class="radar-edition-counts" aria-label="Périmètre de l’édition">
+          <div>
+            <dt>Enquêtes publiées</dt>
+            <dd>{n.format(edition.counts.surveys)}</dd>
+          </div>
+          <div>
+            <dt>Scénarios analysés</dt>
+            <dd>{n.format(edition.counts.observations)}</dd>
+          </div>
+          <div>
+            <dt>Instituts</dt>
+            <dd>{n.format(edition.counts.institutes)}</dd>
+          </div>
+        </dl>
+        {(afterCutoff || awaitingQuestion || reviewedAfterCutoff) > 0 && (
+          <p class="radar-intro-description" id="perimetre-sondages-radar">
+            {afterCutoff > 0 && (
+              <span data-motif="publication-apres-arret">
+                {n.format(afterCutoff)}{' '}
+                {afterCutoff === 1
+                  ? 'scénario a été publié'
+                  : 'scénarios ont été publiés'}{' '}
+                après la date d’arrêt.{' '}
+                <a href="/sondages/">Voir les sondages</a>.{' '}
+              </span>
+            )}
+            {awaitingQuestion > 0 && (
+              <span data-motif="question-a-relire">
+                La question reste à vérifier pour {n.format(awaitingQuestion)}{' '}
+                {awaitingQuestion === 1 ? 'scénario' : 'scénarios'}.{' '}
+                <a href="/sondages/notices/">Consulter les notices</a>.{' '}
+              </span>
+            )}
+            {reviewedAfterCutoff > 0 && (
+              <span data-motif="relecture-apres-arret">
+                La question a été vérifiée après la date d’arrêt pour{' '}
+                {n.format(reviewedAfterCutoff)}{' '}
+                {reviewedAfterCutoff === 1 ? 'scénario' : 'scénarios'}.
+              </span>
+            )}
+          </p>
+        )}
+      </div>
       <RadarVariationLink />
       <RadarSwitch />
     </RadarSignals>

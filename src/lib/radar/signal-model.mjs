@@ -109,6 +109,43 @@ export function cellReading(cell, en = false) {
   );
 }
 
+// A unique list can be described by a missing name only if that description
+// singles it out among every scenario in which the candidate was tested.
+export function candidateReading(rows, id, pivot, name, en = false) {
+  const tested = rows.filter((r) => scoreOf(r, id));
+  const cell = classify(tested, id);
+  const unique = (row, rank) =>
+    scoreOf(row, id)?.rank === rank &&
+    row.results.filter((s) => s.rank === rank).length === 1;
+  if (cell.total > 1 && !cell.unresolved) {
+    if (tested.every((r) => unique(r, 1))) {
+      return en
+        ? name(id) +
+            ' leads in all ' +
+            cell.total +
+            ' scenarios that include this candidate.'
+        : name(id) +
+            ' arrive en tête dans les ' +
+            cell.total +
+            ' listes où son nom figure.';
+    }
+    const without =
+      pivot && pivot !== id && tested.filter((r) => !scoreOf(r, pivot));
+    if (cell.yes === 1 && without?.length === 1 && unique(without[0], 2)) {
+      return en
+        ? name(id) +
+            ' comes second only in the scenario without ' +
+            name(pivot) +
+            '.'
+        : name(id) +
+            ' arrive deuxième uniquement dans la liste sans ' +
+            name(pivot) +
+            '.';
+    }
+  }
+  return cellReading(cell, en);
+}
+
 export function selectRows(data, days, basis = 'published') {
   const start = periodStart(data.asOf, days);
   return data.rows
