@@ -2852,7 +2852,8 @@
     "candidates": ["attal", "lepen"],
     "sources": [
       "assemblee-scrutin-10426-titres-restaurant",
-      "assemblee-ta-405-titres-restaurant"
+      "assemblee-ta-405-titres-restaurant",
+      "lcp-scrutin-10426-replay-20261220"
     ],
     "title": "L’Assemblée adopte le compromis sur les titres-restaurant",
     "description": "Les députés approuvent le texte par 220 voix pour, aucune contre et 76 abstentions. Il prévoit des plafonds distincts au restaurant et dans les commerces alimentaires."
@@ -2866,7 +2867,8 @@
     "candidates": ["attal", "lepen"],
     "sources": [
       "assemblee-scrutin-10427-cybersecurite",
-      "assemblee-ta-406-cybersecurite"
+      "assemblee-ta-406-cybersecurite",
+      "lcp-scrutin-10427-replay-20261220"
     ],
     "title": "L’Assemblée adopte le compromis sur la cybersécurité",
     "description": "Les députés adoptent le projet sur les infrastructures critiques et la cybersécurité par 230 voix pour, 58 contre et 4 abstentions."
@@ -3432,5 +3434,30 @@
     ],
     "title": "À Toulouse, Teddy Riner soutient la relance du Cachou Lajaunie",
     "description": "Le candidat assiste à la présentation du projet de reprise de la marque. Son équipe demande un meilleur accompagnement des entrepreneurs qui reprennent une activité industrielle, sans détailler de dispositif d’aide."
+  },
+  {
+    "id": "jacobelli-lci-choix-budget-20261220",
+    "date": "2026-12-20",
+    "kind": "past",
+    "category": "calendrier",
+    "dateKind": "evenement",
+    "candidates": ["lepen"],
+    "sources": [
+      "jacobelli-lci-non-censure-budget-20261220",
+      "tf1-info-jacobelli-budget-20261220"
+    ],
+    "title": "Laurent Jacobelli explique le choix du RN après les votes sur le budget",
+    "description": "Sur LCI, le porte-parole de la campagne de Marine Le Pen dit avoir voulu éviter une crise politique et la reconduction du budget de 2026. Il évoque une révision du budget 2027 si la candidate remporte l’élection."
+  },
+  {
+    "id": "lepen-conversation-francaise-lcp-20261219",
+    "date": "2026-12-19",
+    "kind": "past",
+    "category": "calendrier",
+    "dateKind": "publication",
+    "candidates": ["lepen"],
+    "sources": ["lcp-lepen-marc-levy-conversation-20261219"],
+    "title": "Marine Le Pen et Marc Lévy dans Conversation française",
+    "description": "LCP publie l’échange animé par Anna Cabana sur l’éducation, l’impartialité de la justice et la guerre en Ukraine."
   }
 ]

@@ -10,4 +10,4 @@ Un salarié pourrait dépenser davantage avec ses titres-restaurant en déjeunan
 
 Le texte prévoit aussi de pouvoir payer avec ses titres le dimanche et les jours fériés. Son [calendrier](https://www.assemblee-nationale.fr/dyn/17/textes/l17t0405_texte-adopte-provisoire.pdf#page=10) fixe l’entrée en vigueur générale au **1er janvier 2028** pour les titres émis au titre de 2028 et des années suivantes. Certaines dispositions ont un calendrier distinct.
 
-À l’Assemblée, **220 députés ont voté pour, aucun contre et 76 se sont abstenus**. [Gabriel Attal](/votes/#an17-10426--attal) et [Marine Le Pen](/votes/#an17-10426--lepen) ont voté pour l’ensemble du compromis. [Consulter le scrutin nominatif](https://www.assemblee-nationale.fr/dyn/17/scrutins/10426).
+À l’Assemblée, **220 députés ont voté pour, aucun contre et 76 se sont abstenus**. [Gabriel Attal](/votes/#an17-10426--attal) et [Marine Le Pen](/votes/#an17-10426--lepen) ont voté pour l’ensemble du compromis. [Consulter le scrutin nominatif](https://www.assemblee-nationale.fr/dyn/17/scrutins/10426). [Annonce du résultat sur LCP à 1 h 05 min 08 s](https://www.youtube.com/watch?v=aQZ3vQnyHeM&t=3908s).

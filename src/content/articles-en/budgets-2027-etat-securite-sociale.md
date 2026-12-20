@@ -1,5 +1,5 @@
 ---
-from: fbd2e9bec2803fab3bece5ba05c548ab30c600a74cf896367bd649197f0ee712
+from: b01710e6dcab0c8f8ec01e8aa72af4e83e7f5177c812d9a9f6f50dde8f832318
 title: 'France’s 2027 state and social security budgets in Parliament'
 description: 'On 18 December, the National Assembly rejected all four no-confidence motions. The state and social security budgets for 2027 were deemed adopted at final reading.'
 ---
@@ -7,6 +7,8 @@ description: 'On 18 December, the National Assembly rejected all four no-confide
 On **18 December**, the National Assembly rejected all four no-confidence motions filed after the government invoked Article 49.3. Each motion needed **288 votes**. Both bills were therefore deemed adopted at final reading in the National Assembly. [Official record of the sitting](https://www.assemblee-nationale.fr/dyn/17/comptes-rendus/seance/session-ordinaire-de-2026-2027/seance-du-vendredi-18-decembre-2026).
 
 On **social security**, the motion filed by Mathilde Panot, Cyrielle Chatelain and Stéphane Peu received **[119 votes](/en/votes/#an17-10503)**. Boris Vallaud’s received **[149](/en/votes/#an17-10504)**. On the **state budget**, their motions received **[120 votes](/en/votes/#an17-10505)** and **[142](/en/votes/#an17-10506)**, respectively. MPs voted on confidence in the government. [18 December sitting, National Assembly](https://videos.assemblee-nationale.fr/video.19890317_6b2547172cabb.1ere-seance--motions-de-censure-sur-le-plfss--2027-et-sur-le-plf-2027-18-decembre-2026) · [LCP broadcast](https://www.youtube.com/watch?v=EE9Hpirpveo).
+
+On **20 December**, Marine Le Pen’s campaign spokesperson Laurent Jacobelli told LCI that National Rally had sought to avoid a political crisis and a rollover of the 2026 budget. He raised the possibility of revising the 2027 budget if Le Pen wins the election. [Interview replay](https://www.youtube.com/watch?v=9lyRPbHKFrE&t=57s) · [TF1 Info report](https://www.tf1info.fr/politique/elections/presidentielle/en-direct-presidentielle-2027-sondages-candidats-le-pen-melenchon-lisnard-philippe-polony-les-dernieres-informations-du-dimanche-20-decembre-2026-2483712.html).
 
 On **16 December**, MPs rejected four no-confidence motions. The [social security budget](https://www.assemblee-nationale.fr/dyn/actualites-accueil-hub/adoption-en-nouvelle-lecture-du-projet-de-loi-de-financement-de-la-securite-sociale-pour-2027-apres-engagements-de-la-responsabilite-du-gouverneme) and [state budget](https://www.assemblee-nationale.fr/dyn/actualites-accueil-hub/adoption-en-nouvelle-lecture-du-projet-de-loi-de-finances-pour-2027-apres-engagements-de-la-responsabilite-du-gouvernement-et-rejets-des-motions-d) for 2027 were therefore deemed adopted at a further reading in the National Assembly. MPs voted on whether to bring down the government, without voting directly on the bills.
 

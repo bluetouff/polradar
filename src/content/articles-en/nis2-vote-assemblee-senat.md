@@ -1,5 +1,5 @@
 ---
-from: d77e5f0f0596e7cbe607946b48940f7cb94ff18cc7356a9026211db1c81e31b2
+from: 4ebe84203b5fbfb0a090924285b3da81415bd8ae8fec4c5f52c034ee5ec03799
 title: 'NIS 2 and encryption in France, why Parliament dropped Article 16 bis'
 description: 'The government asked MPs to remove Article 16 bis. On 15 December, the Senate passed the cybersecurity bill without that protection.'
 ---
@@ -51,7 +51,7 @@ The Senate passed the entire compromise by **342 votes to one, with one abstenti
 
 [Assembly vote on removal](https://www.assemblee-nationale.fr/dyn/17/scrutins/9794) · [Senate vote on the entire bill](https://www.senat.fr/scrutin-public/2026/scr2026-263.html) · [Encryption law and proposals](/en/digital/law/acces-communications/)
 
-On 14 December the National Assembly backed the compromise on cybersecurity and critical infrastructure by **230 votes to 58, with four abstentions**. [Gabriel Attal](/votes/#an17-10427--attal) and [Marine Le Pen](/votes/#an17-10427--lepen) voted in favour. [Vote 10427](https://www.assemblee-nationale.fr/dyn/17/scrutins/10427) covered the whole bill.
+On 14 December the National Assembly backed the compromise on cybersecurity and critical infrastructure by **230 votes to 58, with four abstentions**. [Gabriel Attal](/votes/#an17-10427--attal) and [Marine Le Pen](/votes/#an17-10427--lepen) voted in favour. [Vote 10427](https://www.assemblee-nationale.fr/dyn/17/scrutins/10427) covered the whole bill. [LCP replay of the result at 1:06:43](https://www.youtube.com/watch?v=3EjLXoAf5pk&t=4003s).
 
 ## Who gets an alert within 24 hours?
 

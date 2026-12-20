@@ -3,9 +3,11 @@ title: Budgets 2027 de l’État et de la Sécurité sociale au Parlement
 description: 'Le 18 décembre, l’Assemblée a rejeté les quatre motions de censure. Les budgets 2027 de l’État et de la Sécurité sociale sont considérés comme adoptés en lecture définitive.'
 category: Économie
 published: '2026-12-09'
-updated: '2026-12-19'
+updated: '2026-12-20'
 sources:
   [
+    jacobelli-lci-non-censure-budget-20261220,
+    tf1-info-jacobelli-budget-20261220,
     assemblee-compte-rendu-budgets-2027-1812,
     assemblee-scrutin-10503-censure-budget-2027,
     assemblee-scrutin-10504-censure-budget-2027,
@@ -80,6 +82,8 @@ themes: [fiscalite, institutions, sante, retraites]
 Le **18 décembre**, l’Assemblée nationale a rejeté les quatre motions de censure déposées après le recours au 49.3. Aucune motion n’a atteint les **288 voix requises**. Les deux projets sont donc considérés comme adoptés en lecture définitive à l’Assemblée nationale. [Compte rendu de la séance](https://www.assemblee-nationale.fr/dyn/17/comptes-rendus/seance/session-ordinaire-de-2026-2027/seance-du-vendredi-18-decembre-2026).
 
 Sur le **budget de la Sécurité sociale**, la motion de Mathilde Panot, Cyrielle Chatelain et Stéphane Peu a recueilli **[119 voix](/votes/#scrutin-an17-10503)**, celle de Boris Vallaud **[149](/votes/#scrutin-an17-10504)**. Sur le **budget de l’État**, leurs motions ont recueilli respectivement **[120 voix](/votes/#scrutin-an17-10505)** et **[142](/votes/#scrutin-an17-10506)**. Le scrutin porte sur la censure du gouvernement. [Séance du 18 décembre, Assemblée nationale](https://videos.assemblee-nationale.fr/video.19890317_6b2547172cabb.1ere-seance--motions-de-censure-sur-le-plfss--2027-et-sur-le-plf-2027-18-decembre-2026) · [Retransmission de LCP](https://www.youtube.com/watch?v=EE9Hpirpveo).
+
+Le **20 décembre**, Laurent Jacobelli, porte-parole de la campagne de Marine Le Pen, a expliqué sur LCI que le RN avait voulu éviter une crise politique et la reconduction du budget de 2026. Il a évoqué une révision du budget 2027 en cas de victoire de la candidate. [Replay de l’entretien](https://www.youtube.com/watch?v=9lyRPbHKFrE&t=57s) · [Compte rendu de TF1 Info](https://www.tf1info.fr/politique/elections/presidentielle/en-direct-presidentielle-2027-sondages-candidats-le-pen-melenchon-lisnard-philippe-polony-les-dernieres-informations-du-dimanche-20-decembre-2026-2483712.html).
 
 Le **16 décembre**, les députés ont rejeté quatre motions de censure. Le [budget de la Sécurité sociale](https://www.assemblee-nationale.fr/dyn/actualites-accueil-hub/adoption-en-nouvelle-lecture-du-projet-de-loi-de-financement-de-la-securite-sociale-pour-2027-apres-engagements-de-la-responsabilite-du-gouverneme) et le [budget de l’État](https://www.assemblee-nationale.fr/dyn/actualites-accueil-hub/adoption-en-nouvelle-lecture-du-projet-de-loi-de-finances-pour-2027-apres-engagements-de-la-responsabilite-du-gouvernement-et-rejets-des-motions-d) pour 2027 sont donc considérés comme adoptés à l’Assemblée en nouvelle lecture. Les députés se sont prononcés sur la censure du gouvernement, sans voter directement sur les budgets.
 

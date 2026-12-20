@@ -3,9 +3,10 @@ title: 'NIS 2, pourquoi le Parlement a écarté une garantie sur le chiffrement'
 description: 'Le Gouvernement a demandé le retrait de l’article 16 bis. Le 15 décembre, le Sénat a adopté le projet de loi sur la cybersécurité sans cette garantie.'
 category: Comprendre
 published: '2026-11-25'
-updated: '2026-12-16'
+updated: '2026-12-20'
 sources:
   [
+    lcp-scrutin-10427-replay-20261220,
     senat-cyber-scrutin-263-20261215,
     senat-cyber-texte-45-20261215,
     senat-cyber-seance-20261215,
@@ -75,7 +76,7 @@ Le Sénat a approuvé l’ensemble du compromis par **342 voix pour, une contre 
 
 [Vote des députés sur la suppression](/votes/#scrutin-an17-9794) · [Vote des sénateurs sur l’ensemble](/votes/#scrutin-senat-2026-263) · [Le droit en vigueur et les propositions sur le chiffrement](/numerique/ce-qui-changerait/acces-communications/)
 
-Le 14 décembre, l’Assemblée nationale a adopté le compromis sur la cybersécurité et les infrastructures critiques par **230 voix pour, 58 contre et 4 abstentions**. [Gabriel Attal](/votes/#an17-10427--attal) et [Marine Le Pen](/votes/#an17-10427--lepen) ont voté pour. Le [scrutin n° 10427](https://www.assemblee-nationale.fr/dyn/17/scrutins/10427) porte sur l’ensemble du texte.
+Le 14 décembre, l’Assemblée nationale a adopté le compromis sur la cybersécurité et les infrastructures critiques par **230 voix pour, 58 contre et 4 abstentions**. [Gabriel Attal](/votes/#an17-10427--attal) et [Marine Le Pen](/votes/#an17-10427--lepen) ont voté pour. Le [scrutin n° 10427](https://www.assemblee-nationale.fr/dyn/17/scrutins/10427) porte sur l’ensemble du texte. [Annonce du résultat sur LCP à 1 h 06 min 43 s](https://www.youtube.com/watch?v=3EjLXoAf5pk&t=4003s).
 
 ## Une première alerte en 24 heures, pour qui ?
 
