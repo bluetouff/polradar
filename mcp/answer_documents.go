@@ -309,6 +309,9 @@ func (c *snapshot) answerProposals(result *documentaryAnswer, question, topic st
 				return nil
 			}
 		}
+		if len(people) == 1 && c.answerProgrammeAnnualSchedule(result, people[0], topic) {
+			return nil
+		}
 	}
 	if person.ID != "" && qualifier != "parti" && c.answerRetirementTerms(result, person, topic) {
 		return nil

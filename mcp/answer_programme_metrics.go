@@ -334,6 +334,9 @@ func (c *snapshot) answerRetirementTerms(result *documentaryAnswer, person candi
 // Require all terms of each question, exactly one match, and a source for the
 // requested measure. The ordinary search still handles other formulations.
 func (c *snapshot) answerProgrammeMetrics(result *documentaryAnswer, person candidate, topic string) {
+	if c.answerProgrammeAnnualSchedule(result, person, topic) {
+		return
+	}
 	requests := programmeMetricRequests(topic)
 	if person.WithdrawnOn != "" || len(requests) == 0 {
 		return
