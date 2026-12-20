@@ -1,4 +1,5 @@
 import { attributionLabel } from './attribution.mjs';
+import { debateSourceLink } from './debate-source-links';
 import {
   candidateById,
   events,
@@ -92,8 +93,9 @@ export const debateEvidence = measures
         entry.sourceId === ref.sourceId &&
         entry.locator === ref.locator &&
         entry.fragment === ref.fragment;
-      // Relier le passage du replay à la version disponible avant les sources ultérieures.
-      const published = replay && (source.published ?? replay.date);
+      const event = replay ?? identified.get(source.id);
+      // Un compte rendu daté doit citer la version de la proposition qu’il documente.
+      const published = event && (source.published ?? event.date);
       const version = published
         ? (measureVersions(measure.id).findLast(
             ({ snapshot }) =>
@@ -112,10 +114,11 @@ export const debateEvidence = measures
         version.snapshot,
         candidateById(measure.candidate).name,
       );
-      const event = replay ?? identified.get(source.id);
       return [
         {
-          id: `${version.id}--${source.id}--${index + 1}`,
+          // Conserver les liens déjà diffusés pour les comptes rendus historiques.
+          id: `${replay ? version.id : current.id}--${source.id}--${(replay ? index : currentIndex) + 1}`,
+          referenceIndex: index,
           title: version.snapshot.title,
           description: version.snapshot.description,
           theme: measure.theme,
@@ -137,10 +140,7 @@ export const debateEvidence = measures
           source: {
             id: source.id,
             title: source.title,
-            url: ref.fragment
-              ? source.url.split('#')[0] + '#' + ref.fragment
-              : source.url,
-            passage: ref.locator,
+            ...debateSourceLink(source, ref),
             published: source.published,
             checked: source.checked,
           },

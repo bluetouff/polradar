@@ -163,7 +163,7 @@ test('l’observatoire filtre par auteur et garde les dates d’intervention et 
   );
   const passages = data.items.filter(
     (row: { version: string; source: { id: string } }) =>
-      row.version === 'glucksmann-construction-sociale-v3' &&
+      row.version === 'glucksmann-construction-sociale-v2' &&
       row.source.id === 'lci-restos-debat-16-novembre',
   );
   expect(passages).toHaveLength(2);

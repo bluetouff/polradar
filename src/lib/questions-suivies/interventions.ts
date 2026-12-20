@@ -29,10 +29,12 @@ export const interventionLinks = new Map(
     const v = versionsById.get(row.version)!;
     const programme = v.snapshot.sourceRefs.flatMap((r) => {
       const s = sourceById(r.sourceId);
+      const url = new URL(s.url);
+      if (r.fragment) url.hash = r.fragment;
       return r.sourceId !== row.source.id &&
         s.kind === 'campagne' &&
         !s.originalFormat
-        ? [{ title: s.title, url: s.url, passage: r.locator }]
+        ? [{ title: s.title, url: url.href, passage: r.locator }]
         : [];
     });
     const linkedQuestions = questionsForMeasureVersion(v.measureId, v.id);

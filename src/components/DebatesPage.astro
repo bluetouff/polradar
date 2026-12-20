@@ -1,10 +1,14 @@
 ---
 import PagedResults from './PagedResults.astro';
-import EnglishReference from './EnglishReference.astro';
 import Base from '../layouts/Base.astro';
 import { campaignReplaySources, debateEvidence } from '../lib/debate-evidence';
 import { interventionLinks } from '../lib/questions-suivies/interventions';
+import { readingNote } from '../lib/english-reference';
 import { sourceTitle } from '../lib/english-source-titles';
+import { englishQuestions } from '../lib/english-questions';
+import { englishVoteCases } from '../lib/english-votes';
+import { englishEconomicStatementPresentations } from '../lib/english-economic-statements';
+import { voteCasePath } from '../lib/legislative-votes.mjs';
 import {
   formatDate,
   measures,
@@ -35,6 +39,77 @@ const date = english ? englishDate : formatDate;
 const topicsById = new Map(englishTopics.map((topic) => [topic.id, topic]));
 const versionsById = new Map(versions.map((version) => [version.id, version]));
 const measuresById = new Map(measures.map((measure) => [measure.id, measure]));
+const comparisonsByUrl = new Map(
+  englishQuestions.map((question) => [question.original.href, question]),
+);
+const votesByUrl = new Map(
+  englishVoteCases.map((vote) => [voteCasePath(vote.id), vote]),
+);
+const figuresByUrl = new Map(
+  englishEconomicStatementPresentations().map((figure) => [
+    '/economie/declarations/#' + figure.id,
+    figure,
+  ]),
+);
+const documentFilters = [
+  ['programme', 'Texte de campagne', 'Campaign publication'],
+  ['comparisons', 'Comparaison de programmes', 'Policy comparison'],
+  ['votes', 'Vote documenté', 'Recorded vote'],
+  [
+    'figures',
+    'Chiffre vérifié dans la même source',
+    'Fact-check from the same source',
+  ],
+  ['follow', 'Question suivie', 'Tracked question'],
+] as const;
+const relatedDocuments = (
+  links: NonNullable<ReturnType<typeof interventionLinks.get>>,
+) => ({
+  follow: links.follow.map((link) => ({
+    ...link,
+    title: sourceTitle(link.title, language),
+  })),
+  programme: links.programme.map((link) => ({
+    url: link.url,
+    title: sourceTitle(link.title, language),
+    passage: english
+      ? readingNote(link.passage)
+      : { text: link.passage, lang: 'fr' },
+  })),
+  comparisons: links.comparisons.map((link) => {
+    const copy = english && comparisonsByUrl.get(link.url);
+    return copy
+      ? { title: copy.title, url: copy.url, lang: 'en' }
+      : { ...link, lang: 'fr' };
+  }),
+  votes: links.votes.map((link) => {
+    const copy = english && votesByUrl.get(link.url);
+    return copy
+      ? {
+          title: copy.copy.title,
+          url: copy.href,
+          scope: copy.copy.note,
+          lang: 'en',
+        }
+      : { ...link, lang: 'fr' };
+  }),
+  figures: links.figures.map((link) => {
+    const copy = english && figuresByUrl.get(link.url);
+    return copy
+      ? {
+          ...link,
+          title: copy.title,
+          speaker: copy.speaker,
+          quote: copy.quote,
+          period: copy.period,
+          context: copy.context,
+          label: copy.result.label,
+          lang: 'en',
+          url: copy.url,
+        }
+      : { ...link, lang: 'fr' };
+  }),
+});
 const eventTitles: Record<string, string> = {
   'bfmtv-ia-2026-12-04': 'BFMTV presidential debate on AI',
   'lci-restos-2026-11-16': 'LCI debate with Les Restos du Cœur',
@@ -65,19 +140,20 @@ function presentation(row: (typeof debateEvidence)[number]) {
     english && measure && version
       ? englishPolicyVersion(measure, version)
       : undefined;
-  const index =
-    version?.snapshot.sourceRefs.findIndex(
-      (ref) =>
-        ref.sourceId === row.source.id && ref.locator === row.source.passage,
-    ) ?? -1;
   const locator =
-    english && measure && version && index >= 0
-      ? englishPolicyVersionDetail(measure, version)?.locators[index]
+    english &&
+    measure &&
+    version &&
+    version.snapshot.sourceRefs[row.referenceIndex]?.locator ===
+      row.source.passage
+      ? englishPolicyVersionDetail(measure, version)?.locators[
+          row.referenceIndex
+        ]
       : undefined;
   return {
     title: policy?.title ?? row.title,
     summary: policy?.summary ?? row.description,
-    language: policy?.lang,
+    language: policy?.lang ?? language,
     href:
       policy?.lang === 'en' && topic
         ? (policy.detailHref ??
@@ -93,7 +169,11 @@ function presentation(row: (typeof debateEvidence)[number]) {
             href: '/themes/' + row.theme + '/',
             label: themeById(row.theme).label,
           },
-    locator,
+    locator: locator
+      ? { text: locator, lang: 'en' }
+      : english
+        ? readingNote(row.source.passage)
+        : { text: row.source.passage, lang: 'fr' },
   };
 }
 const authors = [...new Set(debateEvidence.map((row) => row.author))].sort(
@@ -134,14 +214,18 @@ const evidenceGroups = Map.groupBy(
       )}
     </p>
   </header>
-  {!english && (
-    <p>
-      <a href="/questions-suivies/">Questions suivies</a> ·{' '}
-      <a href="/api/interventions.json">
-        Passages avec documents associés (JSON)
-      </a>
-    </p>
-  )}
+  <p>
+    <a href="/questions-suivies/" hreflang="fr">
+      {t('Questions suivies', 'Tracked questions (in French)')}
+    </a>{' '}
+    ·{' '}
+    <a href="/api/interventions.json" hreflang="fr">
+      {t(
+        'Passages avec documents associés (JSON)',
+        'Passages with related documents (JSON, in French)',
+      )}
+    </a>
+  </p>
   <p>
     <a href={t('/consultations/', '/en/consultations/')}>
       {t(
@@ -181,19 +265,15 @@ const evidenceGroups = Map.groupBy(
         ))}
       </select>
     </label>
-    {!english && (
-      <label>
-        Documents associés
-        <select name="document">
-          <option value="">Tous les passages</option>
-          <option value="programme">Texte de campagne</option>
-          <option value="comparisons">Comparaison de programmes</option>
-          <option value="votes">Vote documenté</option>
-          <option value="figures">Chiffre vérifié dans la même source</option>
-          <option value="follow">Question suivie</option>
-        </select>
-      </label>
-    )}
+    <label>
+      {t('Documents associés', 'Related documents')}
+      <select name="document">
+        <option value="">{t('Tous les passages', 'All passages')}</option>
+        {documentFilters.map(([value, french, translated]) => (
+          <option value={value}>{t(french, translated)}</option>
+        ))}
+      </select>
+    </label>
     <button class="button small" type="reset">
       {t('Effacer les filtres', 'Clear filters')}
     </button>
@@ -203,15 +283,18 @@ const evidenceGroups = Map.groupBy(
       <p id="debate-count" role="status">
         {debateEvidence.length} {t('passages reliés', 'sourced passages')}
       </p>
-      <a href="/api/debats.json" download="polradar-debats.json">
-        {t('Tous les passages (JSON)', 'Download original records (JSON)')}
+      <a href="/api/debats.json" hreflang="fr" download="polradar-debats.json">
+        {t(
+          'Tous les passages (JSON)',
+          'Download all passages (JSON, in French)',
+        )}
       </a>
     </div>
     <PagedResults
       id="interventions"
       total={evidenceGroups.size}
       language={language}
-      label={t('Pages des interventions', 'Event pages')}
+      label={t('Pages des interventions', 'Pages of interventions')}
     >
       {[...evidenceGroups.values()].map((rows) => {
         const first = rows[0];
@@ -262,7 +345,7 @@ const evidenceGroups = Map.groupBy(
               {first.date && (
                 <p>
                   {first.dateType === 'intervention'
-                    ? t('Intervention du', 'Appearance on')
+                    ? t('Intervention du', 'On')
                     : t('Publication du', 'Published on')}{' '}
                   <time datetime={first.date}>{date(first.date)}</time>
                 </p>
@@ -279,12 +362,18 @@ const evidenceGroups = Map.groupBy(
             <ul>
               {rows.map((row) => {
                 const record = presentation(row);
-                const links = english ? null : interventionLinks.get(row.id);
+                const links = interventionLinks.get(row.id)!;
+                const documents = relatedDocuments(links);
+                const source = new URL(row.source.url);
+                const opensPassage =
+                  source.hash ||
+                  source.searchParams.has('t') ||
+                  source.searchParams.has('start');
                 return (
                   <li
                     class="debate-row"
-                    id={english ? undefined : row.id}
-                    data-documents={links?.types.join(' ')}
+                    id={row.id}
+                    data-documents={links.types.join(' ')}
                     data-author={row.author}
                     data-theme={row.theme}
                   >
@@ -300,69 +389,112 @@ const evidenceGroups = Map.groupBy(
                     </h3>
                     <p lang={record.language}>{record.summary}</p>
                     <p>
-                      <a href={row.source.url} rel="noreferrer">
-                        {t(
-                          'Ouvrir le passage dans la source',
-                          'Open the original passage',
-                        )}{' '}
+                      <a
+                        class="debate-source"
+                        href={row.source.url}
+                        hreflang="fr"
+                        rel="noreferrer"
+                      >
+                        {opensPassage
+                          ? t(
+                              'Ouvrir le passage dans la source',
+                              'Open the original passage',
+                            )
+                          : t(
+                              'Ouvrir la source',
+                              'Open the original source',
+                            )}{' '}
                         ↗
                       </a>{' '}
-                      {(!english || record.locator) && (
-                        <> · {record.locator ?? row.source.passage}</>
-                      )}
+                      ·{' '}
+                      <span class="debate-locator" lang={record.locator.lang}>
+                        {record.locator.text}
+                      </span>
                     </p>
-                    {english && !record.locator && (
-                      <EnglishReference original={row.source.passage} />
-                    )}
-                    {links && links.types.length > 0 && (
+                    {links.types.length > 0 && (
                       <details class="debate-documents">
-                        <summary>Retrouver les documents associés</summary>
-                        {links.follow.map((l) => (
+                        <summary>
+                          {t(
+                            'Retrouver les documents associés',
+                            'Related documents',
+                          )}
+                        </summary>
+                        {documents.follow.map((l) => (
                           <p>
-                            Question suivie · <a href={l.url}>{l.title}</a>
+                            {t('Question suivie', 'Tracked question')} ·{' '}
+                            <a href={l.url} lang={l.title.lang} hreflang="fr">
+                              {l.title.text}
+                            </a>
+                            {english && ' (in French)'}
                           </p>
                         ))}
-                        {links.programme.map((l) => (
+                        {documents.programme.map((l) => (
                           <p>
-                            Texte de campagne ·{' '}
-                            <a href={l.url} rel="noreferrer">
-                              {l.title} ↗
+                            {t('Texte de campagne', 'Campaign publication')} ·{' '}
+                            <a
+                              href={l.url}
+                              lang={l.title.lang}
+                              hreflang="fr"
+                              rel="noreferrer"
+                            >
+                              {l.title.text} ↗
                             </a>
                             <br />
-                            {l.passage}
+                            <span lang={l.passage.lang}>{l.passage.text}</span>
                           </p>
                         ))}
-                        {links.comparisons.map((l) => (
+                        {documents.comparisons.map((l) => (
                           <p>
-                            Comparer · <a href={l.url}>{l.title}</a>
-                          </p>
-                        ))}
-                        {links.votes.map((l) => (
-                          <p>
-                            Vote · <a href={l.url}>{l.title}</a>
-                            <br />
-                            {l.scope}
-                          </p>
-                        ))}
-                        {links.figures.map((l) => (
-                          <div>
-                            <p>
-                              Dans le même entretien, {l.speaker} évoque «{' '}
-                              {l.quote} ».
-                            </p>
-                            <p>
-                              <strong>
-                                {l.label} · {l.period}
-                              </strong>
-                              <br />
-                              {l.context}
-                            </p>
-                            <a href={l.url}>{l.title}</a> ·{' '}
-                            <a href={l.reference.url} rel="noreferrer">
-                              {l.reference.title} ↗
+                            {t('Comparer', 'Compare policies')} ·{' '}
+                            <a href={l.url} lang={l.lang} hreflang={l.lang}>
+                              {l.title}
                             </a>
-                          </div>
+                          </p>
                         ))}
+                        {documents.votes.map((l) => (
+                          <p>
+                            {t('Vote', 'Recorded vote')} ·{' '}
+                            <a href={l.url} lang={l.lang} hreflang={l.lang}>
+                              {l.title}
+                            </a>
+                            <br />
+                            <span lang={l.lang}>{l.scope}</span>
+                          </p>
+                        ))}
+                        {documents.figures.map((l) => {
+                          const reference = sourceTitle(
+                            l.reference.title,
+                            language,
+                          );
+                          return (
+                            <div lang={l.lang}>
+                              <p>
+                                {l.lang === 'en'
+                                  ? `In the same interview, ${l.speaker} said “${l.quote}”.`
+                                  : `Dans le même entretien, ${l.speaker} évoque « ${l.quote} ».`}
+                              </p>
+                              <p>
+                                <strong>
+                                  {l.label} · {l.period}
+                                </strong>
+                                <br />
+                                {l.context}
+                              </p>
+                              <a href={l.url} hreflang={l.lang}>
+                                {l.title}
+                              </a>{' '}
+                              ·{' '}
+                              <a
+                                href={l.reference.url}
+                                lang={reference.lang}
+                                hreflang="fr"
+                                rel="noreferrer"
+                              >
+                                {reference.text} ↗
+                              </a>
+                            </div>
+                          );
+                        })}
                       </details>
                     )}
                   </li>
@@ -448,7 +580,7 @@ const evidenceGroups = Map.groupBy(
     count.textContent +=
       ' · ' +
       matches.length +
-      (english ? ' event' : ' intervention') +
+      (english ? ' source' : ' intervention') +
       (matches.length > 1 ? 's' : '');
     if (!passages)
       count.textContent = english
