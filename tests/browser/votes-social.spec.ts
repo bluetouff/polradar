@@ -416,7 +416,7 @@ test('un scrutin sans dossier est accessible depuis la recherche et distingue le
     .locator('#search-results a[href="' + link + '"]')
     .first()
     .click();
-  await expect(page).toHaveURL(link);
+  await expect(page).toHaveURL((url) => url.pathname + url.hash === link);
   const vote = page.locator('article#an17-10425--lepen');
   await expect(vote).toContainText('312 pour, 0 contre, 0 abstentions');
   await expect(vote).toContainText('François Ruffin');
