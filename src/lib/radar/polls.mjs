@@ -126,11 +126,11 @@ export function leadScope(poll, reviewedThrough) {
 }
 
 /** @param {Poll} poll */
-function admission(poll, asOf) {
+function admission(poll, asOf, reviewedThrough) {
   if (!poll.published) return 'publication-inconnue';
   if (poll.published > asOf) return 'publication-apres-arret';
   if (poll.question?.status !== 'verifiee') return 'question-a-relire';
-  if (poll.question.checked > asOf) return 'relecture-apres-arret';
+  if (poll.question.checked > reviewedThrough) return 'relecture-apres-arret';
   if (
     !poll.surveyId ||
     !poll.fieldworkStart ||
@@ -250,18 +250,15 @@ function numericMeasures(rows, candidate) {
 }
 
 /** @param {ReviewedPoll[]} rows @param {Result} candidate */
-function seriesPoint(rows, candidate, asOf) {
-  const numerics = numericMeasures(
-    rows.filter(
-      (poll) => poll.published <= asOf && poll.question.checked <= asOf,
-    ),
-    candidate,
+function seriesPoint(rows, candidate, asOf, reviewedThrough) {
+  const available = rows.filter(
+    (poll) =>
+      poll.published <= asOf && poll.question.checked <= reviewedThrough,
   );
+  const numerics = numericMeasures(available, candidate);
   const latest = latestTerrains(
-    rows.filter(
+    available.filter(
       (poll) =>
-        poll.published <= asOf &&
-        poll.question.checked <= asOf &&
         dayDifference(poll.fieldworkEnd, asOf) >= 0 &&
         dayDifference(poll.fieldworkEnd, asOf) < recentDays,
     ),
@@ -413,7 +410,7 @@ export function analysedPolls(polls, asOf, reviewedThrough = asOf) {
     (poll) => poll.published && poll.published <= asOf,
   );
   for (const poll of polls) {
-    const reason = admission(poll, asOf);
+    const reason = admission(poll, asOf, reviewedThrough);
     if (reason) exclusions[reason] = (exclusions[reason] ?? 0) + 1;
     else reviewed.push(/** @type {ReviewedPoll} */ (poll));
   }
@@ -498,10 +495,16 @@ export function analysedPolls(polls, asOf, reviewedThrough = asOf) {
         asOf,
         history: [-35, -28, -21, -14, -7, 0].map((days) => {
           const date = shiftDay(asOf, days);
-          const point = seriesPoint(rows, candidate, date).variation;
+          const reviewDate = days === 0 ? reviewedThrough : date;
+          const point = seriesPoint(
+            rows,
+            candidate,
+            date,
+            reviewDate,
+          ).variation;
           return { date, median: point.median, institutes: point.count };
         }),
-        ...seriesPoint(rows, candidate, asOf),
+        ...seriesPoint(rows, candidate, asOf, reviewedThrough),
       }));
     })
     .sort(

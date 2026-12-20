@@ -4,6 +4,8 @@ import RadarSplit from './RadarSplit.astro';
 import { comparisonSurveys } from '../lib/radar/data';
 import { points } from '../lib/radar/exploration.mjs';
 import { firstRoundPlaces } from '../lib/radar/signal-model.mjs';
+import { englishDate } from '../lib/english';
+import { formatDate } from '../lib/data';
 import type { Language, Copy, Row, Score } from '../lib/radar/front';
 interface Props {
   rows: Row[];
@@ -20,6 +22,9 @@ const href = survey?.firstRoundPairs.length
   ? t('/radar/enquetes/', '/en/radar/surveys/') + survey.id + '/'
   : poll.row.url;
 const multiple = lists.length > 1;
+const published = (language === 'en' ? englishDate : formatDate)(
+  poll.row.published,
+);
 const places = firstRoundPlaces(rows);
 const scale = Math.max(
   10,
@@ -40,11 +45,16 @@ const sameNote =
 
 <section class="rf-poll" id="sondage" aria-labelledby="rf-votes">
   <div class="rf-meta">
-    <strong>{t('Le sondage', 'Latest poll')}</strong>
-    <time datetime={poll.row.end}>{poll.dates}</time>
+    <strong>{t('Dernier sondage publié', 'Latest published poll')}</strong>
+    <time datetime={poll.row.published}>{published}</time>
   </div>
   <h2 id="rf-votes">{t('Les intentions de vote', 'Voting intentions')}</h2>
-  <p class="rf-credit">{poll.credit}</p>
+  <p class="rf-credit">
+    {poll.credit} · {t('Terrain', 'Fieldwork')}{' '}
+    <time datetime={poll.row.end} data-rf-fieldwork>
+      {poll.dates}
+    </time>
+  </p>
   {duels.length > 0 && (
     <fieldset class="rf-toggle">
       <legend class="rb-sr">{t('Tour de scrutin', 'Round of voting')}</legend>

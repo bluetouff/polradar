@@ -4473,5 +4473,148 @@
     ],
     "reason": "La colonne « Publié » distingue un premier tour et trois duels. Les scores reposent sur les choix exprimés des inscrits certains de voter. La non-expression est calculée séparément sur l’ensemble des répondants.",
     "evidencePages": [1, 2, 3, 4, 12, 13, 14, 15]
+  },
+  "2467": {
+    "number": "10434",
+    "checked": "2026-12-20",
+    "sha256": "3dd5130c171198620a99d24e8228d189350411ccd48090286a7a2b23b5b7f33e",
+    "pages": [2, 3, 4, 5],
+    "scenarios": [
+      {
+        "id": "ifop-2026-12-16-10434-p2-h1",
+        "page": 2
+      },
+      {
+        "id": "ifop-2026-12-16-10434-p3-h1",
+        "page": 3
+      },
+      {
+        "id": "ifop-2026-12-16-10434-p3-h2",
+        "page": 3
+      },
+      {
+        "id": "ifop-2026-12-16-10434-p4-h1",
+        "page": 4
+      },
+      {
+        "id": "ifop-2026-12-16-10434-p4-h2",
+        "page": 4
+      },
+      {
+        "id": "ifop-2026-12-16-10434-p4-h3",
+        "page": 4
+      },
+      {
+        "id": "ifop-2026-12-16-10434-p5-h1",
+        "page": 5
+      },
+      {
+        "id": "ifop-2026-12-16-10434-p5-h2",
+        "page": 5
+      }
+    ],
+    "reason": "Les huit scénarios des pages 2 à 5 reprennent la colonne des résultats publiés. La notice indique à la fois le nombre d’inscrits exprimant un choix et, parmi eux, celui des inscrits certains de voter. Les marges affichées sont celles que la notice donne par candidat.",
+    "evidencePages": [1, 2, 3, 4, 5]
+  },
+  "2464": {
+    "number": "10436",
+    "checked": "2026-12-20",
+    "sha256": "f58ee4c254d7fb0e791f21258d680746dd5ae5b9cecb83a9fd0929727e096421",
+    "pages": [21, 22, 23, 24, 25, 26, 28, 29, 30],
+    "scenarios": [
+      {
+        "id": "yougov-2026-12-17-10436-premier-1",
+        "page": 21
+      },
+      {
+        "id": "yougov-2026-12-17-10436-premier-2",
+        "page": 22
+      },
+      {
+        "id": "yougov-2026-12-17-10436-premier-3",
+        "page": 23
+      },
+      {
+        "id": "yougov-2026-12-17-10436-premier-4",
+        "page": 24
+      },
+      {
+        "id": "yougov-2026-12-17-10436-premier-5",
+        "page": 25
+      },
+      {
+        "id": "yougov-2026-12-17-10436-premier-6",
+        "page": 26
+      },
+      {
+        "id": "yougov-2026-12-17-10436-second-1",
+        "page": 28
+      },
+      {
+        "id": "yougov-2026-12-17-10436-second-2",
+        "page": 28
+      },
+      {
+        "id": "yougov-2026-12-17-10436-second-3",
+        "page": 29
+      },
+      {
+        "id": "yougov-2026-12-17-10436-second-4",
+        "page": 29
+      },
+      {
+        "id": "yougov-2026-12-17-10436-second-5",
+        "page": 30
+      },
+      {
+        "id": "yougov-2026-12-17-10436-second-6",
+        "page": 30
+      }
+    ],
+    "reason": "Les six scénarios du premier tour et les six duels suivent le questionnaire. Les scores proviennent de la colonne pondérée et l’effectif utile de la colonne brute. YouGov publie les scores à l’unité.",
+    "evidencePages": [
+      3, 4, 5, 10, 11, 12, 13, 14, 15, 17, 18, 21, 22, 23, 24, 25, 26, 28, 29,
+      30
+    ]
+  },
+  "2465": {
+    "number": "10435",
+    "checked": "2026-12-20",
+    "sha256": "28bb02d1ff1b9ca093a9f2d67117d088caeb9890bba421f33054027eeec846c6",
+    "pages": [],
+    "scenarios": [],
+    "reason": "La question figure page 4. Le résultat redressé à une décimale figure page 7, avec la colonne brute.",
+    "evidencePages": [2, 4, 7],
+    "outsideSeries": true
+  },
+  "2466": {
+    "number": "10438",
+    "checked": "2026-12-20",
+    "sha256": "1822ff50bc2e1b9235c52d6eacbb96491120db5368c94117f4d4858faf6ede5b",
+    "pages": [],
+    "scenarios": [],
+    "reason": "Les huit questions figurent aux pages 2 et 3. Les résultats reprennent la colonne « PUBLIÉ » des pages 6 et 7. La question 2 porte sur 671 personnes.",
+    "evidencePages": [1, 2, 3, 4, 5, 6, 7],
+    "outsideSeries": true
+  },
+  "2469": {
+    "number": "10439",
+    "checked": "2026-12-20",
+    "sha256": "fe8488303ce709596665a8d78dd6d4e756a30327cd0ebda7e52ea9994f633621",
+    "pages": [],
+    "scenarios": [],
+    "reason": "La notice donne le questionnaire pages 2 et 3. Les tableaux d’ensemble figurent aux pages 12, 14, 16, 18, 20 et 22 du rapport Odoxa.",
+    "evidencePages": [1, 2, 3],
+    "outsideSeries": true
+  },
+  "2468": {
+    "number": "10429",
+    "checked": "2026-12-20",
+    "sha256": "5914b8321723202e4d4c3c05979716593bb280461b845d4c8c775a62eef43ddb",
+    "pages": [],
+    "scenarios": [],
+    "reason": "La méthode figure page 2. Les tableaux pondérés des pages 6 à 12 séparent l’ensemble, la base filtrée sur le déclin et les demi-échantillons des expériences de formulation.",
+    "evidencePages": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+    "outsideSeries": true
   }
 }

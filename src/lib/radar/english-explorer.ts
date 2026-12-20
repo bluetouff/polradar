@@ -1,4 +1,8 @@
-import { englishPollScenario, englishPollChoice } from '../english-poll-labels';
+import {
+  englishPollScenario,
+  englishPollChoice,
+  englishPollScenarioTitle,
+} from '../english-poll-labels';
 import { englishPollRecordPath } from '../english-polls';
 import { observations } from './data';
 import { explorer, explorerEvents } from './explorer-data';
@@ -27,7 +31,9 @@ export const englishExplorer = {
   })),
   rows: explorer.rows.map((row) => ({
     ...row,
-    title: englishPollScenario(polls.get(row.id)!),
+    title:
+      englishPollScenarioTitle(row.title) ??
+      englishPollScenario(polls.get(row.id)!),
     url: englishRadarLink(row.url),
   })),
   pairs: explorer.pairs.map((pair) => ({

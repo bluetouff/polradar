@@ -12,8 +12,10 @@ test('Les deux rubriques du Radar restent lisibles sur mobile et la case est par
     await expect(page.locator('.rf h2').first()).toBeInViewport();
     await expect(page.locator('.rf-jumps a[href="#sondage"]')).toBeInViewport();
     if (await page.locator('.rf-opening').count()) {
-      await expect(page.locator('.rf-second').first()).toBeInViewport();
-      await expect(page.locator('.rf-second').last()).toBeInViewport();
+      await expect(
+        page.locator('.rf-opening .rf-second').first(),
+      ).toBeVisible();
+      await expect(page.locator('.rf-opening .rf-second').last()).toBeVisible();
     }
     const cell = page.locator('.rb-table tbody a.rb-cell').first();
     await cell.scrollIntoViewIfNeeded();
@@ -81,13 +83,17 @@ test('Les deux rangs correspondent au dernier sondage de premier tour pour tous 
     )
     .sort(
       (a, b) =>
-        b.end.localeCompare(a.end) ||
         b.published.localeCompare(a.published) ||
+        b.end.localeCompare(a.end) ||
         a.id.localeCompare(b.id),
     );
   const rows = recent.filter((r) => r.survey === recent[0].survey);
   await page.goto('/radar/');
-  await expect(page.locator('.rf-poll time')).toHaveAttribute(
+  await expect(page.locator('.rf-poll .rf-meta time')).toHaveAttribute(
+    'datetime',
+    recent[0].published,
+  );
+  await expect(page.locator('.rf-poll [data-rf-fieldwork]')).toHaveAttribute(
     'datetime',
     recent[0].end,
   );

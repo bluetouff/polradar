@@ -89,12 +89,16 @@ export function pollUncertainty(
       min != null && max != null
         ? `Reported margin of error: ${englishPollMargin(min, max)}. `
         : '';
-    return (
-      range +
-      (confidence === null
+    const note = englishPollCopy(poll.uncertainty, 'uncertainties');
+    return [
+      note.language === 'en' ? note.text : '',
+      range.trim(),
+      confidence === null
         ? 'Confidence level not stated.'
-        : `Reported confidence level: ${confidence}%.`)
-    );
+        : `Reported confidence level: ${confidence}%.`,
+    ]
+      .filter(Boolean)
+      .join(' ');
   }
   return [
     poll.uncertainty,

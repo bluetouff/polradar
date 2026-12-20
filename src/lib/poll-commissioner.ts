@@ -22,6 +22,7 @@ const englishNames = new Map([
   ['LCI et Le Figaro', 'LCI and Le Figaro'],
   ['LCI et Sud Radio', 'LCI and Sud Radio'],
   ['LCI, Le Figaro et Sud Radio', 'LCI, Le Figaro and Sud Radio'],
+  ['LCI, le Figaro et Sud Radio', 'LCI, Le Figaro and Sud Radio'],
   ['Le Figaro Immobilier et Franceinfo', 'Le Figaro Immobilier and Franceinfo'],
   ['Le Figaro Magazine et Sud Radio', 'Le Figaro Magazine and Sud Radio'],
   ['Le Figaro et Backbone', 'Le Figaro and Backbone'],

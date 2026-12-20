@@ -62,6 +62,25 @@ const fixture = (institute, id, date, p, extra = {}) => ({
   ],
   ...extra,
 });
+test('Une relecture du jour admet une publication antérieure sans avancer l’arrêté', () => {
+  const review = '2026-12-06';
+  const recent = fixture('Ifop', 'recent', asOf, 43);
+  recent.question.checked = review;
+  const future = fixture('YouGov', 'future', review, 42);
+  const frozen = analysedPolls([recent, future], asOf);
+  const latest = analysedPolls([recent, future], asOf, review);
+  assert.deepEqual(frozen.observations, []);
+  assert.deepEqual(
+    latest.observations.map(({ id }) => id),
+    ['recent'],
+  );
+  const series = latest.series.find(
+    ({ candidateId }) => candidateId === 'alice',
+  );
+  assert.equal(series.observations[0].value, 43);
+  assert.equal(latest.coverage.exclusions['publication-apres-arret'], 1);
+});
+
 const alice = (rows, day = asOf) =>
   analysedPolls(rows, day).series.find((row) => row.candidateId === 'alice');
 

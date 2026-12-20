@@ -52,7 +52,11 @@ const matrix = qualificationMap(
 const latest = matrix.surveys.slice(0, 5);
 const copy = frontCopy(language, explorer.people);
 const change = singleChange(understanding);
-const current: Row[] = latest[0]?.rows ?? [];
+const publishedRows: Row[] = selectRows(explorer, 30, 'published');
+const byPublication = publishedRows.filter((row) => row.round === 'premier');
+const current = byPublication.filter(
+  (row) => row.survey === byPublication[0]?.survey,
+);
 const runoffs = explorer.rows.filter(
   (row) =>
     row.round === 'second' &&
@@ -66,11 +70,16 @@ const spotlight: Row[] =
   change?.sides.map(({ proof }) =>
     explorer.rows.find((row) => row.id === proof.id)!,
   ) ?? [];
-const scenarios: Row[] =
-  (change
-    ? matrix.surveys.find((s) => s.id === spotlight[0].survey)
-    : matrix.surveys.find((s) => s.rows.length > 1)
-  )?.rows ?? [];
+const scenarios =
+  current.length > 1
+    ? current
+    : ((
+        matrix.surveys.find(
+          (s) => s.id === spotlight[0]?.survey && s.rows.length > 1,
+        ) ?? matrix.surveys.find((s) => s.rows.length > 1)
+      )?.rows ?? []);
+const candidateChange =
+  spotlight[0]?.survey === scenarios[0]?.survey ? change : null;
 const people = new Map(candidates.map((p) => [p.id, p]));
 const venues = new Map([
   ['Toluna Harris Interactive', 'Harris'],
@@ -153,22 +162,22 @@ const menu = [
       <a href="#qualifications">{t('Les outils', 'Explore')} ↓</a>
     </nav>
   )}
-  {change && (
-    <RadarOpening rows={spotlight} pivot={change.pivot} {copy} {language} />
-  )}
   {current.length > 0 && (
     <div class="rf-columns">
       <RadarFirstRound rows={current} {runoffs} {copy} {language} />
       {scenarios.length > 1 && (
         <RadarByCandidate
           rows={scenarios}
-          selected={change?.sides[1].top[1].id}
-          pivot={change?.pivot}
+          selected={candidateChange?.sides[1].top[1].id}
+          pivot={candidateChange?.pivot}
           {copy}
           {language}
         />
       )}
     </div>
+  )}
+  {change && (
+    <RadarOpening rows={spotlight} pivot={change.pivot} {copy} {language} />
   )}
 </div>
 <slot name="scope" />
