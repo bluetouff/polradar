@@ -4616,5 +4616,77 @@
     "reason": "La méthode figure page 2. Les tableaux pondérés des pages 6 à 12 séparent l’ensemble, la base filtrée sur le déclin et les demi-échantillons des expériences de formulation.",
     "evidencePages": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
     "outsideSeries": true
+  },
+  "1642": {
+    "number": "9686",
+    "checked": "2026-12-20",
+    "sha256": "8368c4b95df46d02cee53b81e250624989953773452fabc23a303db8b2d3063d",
+    "pages": [8, 9, 10, 11, 12, 13],
+    "scenarios": [
+      {
+        "id": "ifop-commission-9686-p8",
+        "page": 8
+      },
+      {
+        "id": "ifop-commission-9686-p9",
+        "page": 9
+      },
+      {
+        "id": "ifop-commission-9686-p10",
+        "page": 10
+      },
+      {
+        "id": "ifop-commission-9686-p11",
+        "page": 11
+      },
+      {
+        "id": "ifop-commission-9686-p12",
+        "page": 12
+      },
+      {
+        "id": "ifop-commission-9686-p13",
+        "page": 13
+      }
+    ],
+    "reason": "Les six listes relèvent du premier tour. Aux pages 9 à 13, la question mentionne par erreur le second tour. Les titres, les listes et le questionnaire du rapport Ifop (p. 8, 11, 14, 17, 20 et 23) confirment le premier tour.",
+    "evidencePages": [2, 3, 8, 9, 10, 11, 12, 13]
+  },
+  "2447": {
+    "number": "10419",
+    "checked": "2026-12-20",
+    "sha256": "fe085e121156b980d9aa8249435397f33a912d3d2d7f399538a15c1ee3c9f186",
+    "pages": [1],
+    "scenarios": [
+      {
+        "id": "odoxa-2026-12-02-philippe-lisnard",
+        "page": 1
+      },
+      {
+        "id": "odoxa-2026-12-02-philippe",
+        "page": 1
+      },
+      {
+        "id": "odoxa-2026-12-02-lisnard",
+        "page": 1
+      },
+      {
+        "id": "odoxa-2026-12-02-duel-melenchon",
+        "page": 1
+      },
+      {
+        "id": "odoxa-2026-12-02-duel-lisnard",
+        "page": 1
+      },
+      {
+        "id": "odoxa-2026-12-02-duel-philippe",
+        "page": 1
+      },
+      {
+        "id": "odoxa-2026-12-02-duel-glucksmann",
+        "page": 1
+      }
+    ],
+    "reason": "Odoxa précise les effectifs des trois listes et des quatre duels aux pages 1 et 6, et les questions aux pages 3 à 5. Les résultats figurent aux pages 12, 16, 18, 21, 22, 24 et 25 du rapport.",
+    "evidencePages": [1, 3, 4, 5, 6]
   }
 }
