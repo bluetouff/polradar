@@ -25,14 +25,13 @@ const label = root.querySelector<HTMLLabelElement>(
 )!;
 const opener = root.querySelector<HTMLButtonElement>('#investigation-open')!;
 const submit = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
-if (root.dataset.path === '/studio/') opener.disabled = true;
 const renderChoice = () => {
   title.hidden = label.hidden = Boolean(choice.value);
   title.disabled = title.hidden;
   title.required = !title.hidden;
 };
 choice.addEventListener('change', renderChoice);
-opener.addEventListener('click', () => {
+export function openInvestigation() {
   choice.replaceChildren();
   message.textContent = '';
   title.value = '';
@@ -55,7 +54,8 @@ opener.addEventListener('click', () => {
   }
   renderChoice();
   dialog.showModal();
-});
+}
+opener.addEventListener('click', openInvestigation);
 
 root
   .querySelector('#investigation-cancel')!
@@ -115,4 +115,3 @@ form.addEventListener('submit', async (event) => {
     submit.disabled = false;
   }
 });
-root.hidden = false;

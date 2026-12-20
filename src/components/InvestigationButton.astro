@@ -53,7 +53,30 @@ const t = (fr: string, en: string) => (language === 'en' ? en : fr);
     </form>
   </dialog>
 </div>
-<script src="../scripts/investigation-button.ts"></script>
+<script>
+  const root = document.querySelector<HTMLElement>('#investigation-action');
+  if (root) {
+    const button = root.querySelector<HTMLButtonElement>(
+      '#investigation-open',
+    )!;
+    let loading = false;
+    const load = async () => {
+      if (loading) return;
+      loading = true;
+      try {
+        const { openInvestigation } =
+          await import('../scripts/investigation-button');
+        button.removeEventListener('click', load);
+        openInvestigation();
+      } catch {
+        loading = false;
+      }
+    };
+    root.hidden = false;
+    if (root.dataset.path === '/studio/') button.disabled = true;
+    button.addEventListener('click', load);
+  }
+</script>
 <style>
   .investigation-action {
     margin-block: 1rem;

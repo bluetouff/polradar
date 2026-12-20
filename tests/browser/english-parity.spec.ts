@@ -255,6 +255,7 @@ test('English polls expose selectable scenarios and standalone publication tools
   expect(await feed.text()).toContain('<language>en</language>');
   await page.goto('/en/radar/');
   await expect(page.locator('#series-group')).toBeEnabled();
+  await page.locator('#chronologie').scrollIntoViewIfNeeded();
   await expect(page.locator('#chron-enquete')).toBeEnabled();
   await expect(page.locator('#radar-media-name')).toBeVisible();
 });
@@ -534,7 +535,7 @@ test('the English share card and archive language links stay in context without 
 test('English Radar dates and poll evidence keep their reviewed wording', async ({
   page,
 }) => {
-  await page.goto('/en/radar/');
+  await page.goto('/en/radar/#chronologie');
   const event = 'evenement-parrainages-presidentielle-transmission-en-ligne';
   const title =
     'Elected officials will be able to submit presidential endorsements online';
