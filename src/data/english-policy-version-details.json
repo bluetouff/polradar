@@ -1,0 +1,62 @@
+{
+  "glucksmann-proportionnelle-avant-dissolution-v1": {
+    "from": "08efd7011045184f77a1a9179114eeb855b88748883e8c586cd40afb110dbaca",
+    "edition": "Rally at La Villette · 6 December 2026",
+    "locators": [
+      "2:13:56–2:14:21, proposed sequence of reforms and parliamentary elections."
+    ],
+    "timing": "Upon election, before dissolving the National Assembly and holding new parliamentary elections."
+  },
+  "lisnard-figaro-reexaminer-decheance-binationaux-auteurs-delits-v3": {
+    "from": "3d6101c3d70174bff03962ea28bd576ce85ccc639d8097c91ab8dab803a3dcfc",
+    "edition": "David Lisnard’s RTL interview on 15 December 2026",
+    "beneficiaries": "Recently naturalised dual nationals who commit serious, repeated crimes or misdemeanours, according to the candidate.",
+    "locators": [
+      "Reply on regularisation, paragraph discussing revocation of citizenship.",
+      "Broadcast on 10 December 2026 · Discussion of immigration and stripping people of citizenship.",
+      "Account of the proposal concerning recently naturalised dual nationals.",
+      "9:23 to 10:40 · Extending loss of citizenship and the role of Parliament",
+      "Reply on Article 25 and discussion of the list of offences."
+    ]
+  },
+  "polony-evaluations-nationales-certifications-anonymes-v3": {
+    "from": "8c3e31bac22477987519641c69cb2b235b2b6242b26d4ea2ff8295b6fe6471f5",
+    "edition": "Natacha Polony · 15 proposals for France",
+    "locators": [
+      "Page 10 · Measure 7",
+      "19:32–19:43 · Anonymous assessments and certifications",
+      "37:37–37:49 · Anonymously marked assessments to gauge pupils’ progress"
+    ],
+    "timing": "Throughout secondary school, at each student’s own pace."
+  },
+  "polony-orienter-epargne-fonds-souverain-v3": {
+    "from": "e2941a7c40b63be5229de38c02d2884321ca8a43528bce7fe4bdfbc01ff66250",
+    "edition": "Natacha Polony · 15 proposals for France",
+    "locators": [
+      "Page 5 · Measure 2",
+      "05:30–05:52 · Household savings, industrial sectors and a sovereign wealth fund",
+      "22:31–22:45, French household savings and equity funding."
+    ],
+    "timing": "Investment over 15 years. Jobs target for 2040.",
+    "financing": "Tax incentives to attract funds, including French household savings.",
+    "metrics": {
+      "dotation": {
+        "label": "Minimum fund size",
+        "unit": "billion euros",
+        "condition": "Capital held by the fund, distinct from annual investment."
+      },
+      "emplois": {
+        "label": "Industrial jobs target",
+        "unit": "direct jobs",
+        "condition": "By 2040."
+      }
+    },
+    "amounts": [
+      {
+        "label": "Annual investment",
+        "unit": "euros",
+        "condition": "Over 15 years across seven strategic sectors."
+      }
+    ]
+  }
+}

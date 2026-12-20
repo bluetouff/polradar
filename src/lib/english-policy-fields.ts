@@ -6,6 +6,7 @@ import {
   englishDate,
   englishPolicyDetail,
   englishPolicyVersion,
+  englishPolicyVersionDetail,
   englishScope,
   englishSource,
 } from './english';
@@ -81,7 +82,9 @@ export function englishPolicyFields(
 ) {
   const { snapshot } = version;
   const copy = englishPolicyVersion(measure, version);
-  const detail = englishPolicyDetail(measure);
+  const exact = englishPolicyVersionDetail(measure, version);
+  const detail = exact ?? englishPolicyDetail(measure);
+  const detailSource = exact ? snapshot : measure;
   function value(key: Key): LocalText {
     const raw = snapshot[key];
     if (raw === null || raw === undefined || raw.length === 0)
@@ -98,12 +101,12 @@ export function englishPolicyFields(
       case 'financing': {
         const original = snapshot[key]!;
         const local =
-          (original === measure[key] ? detail?.[key] : undefined) ??
+          (original === detailSource[key] ? detail?.[key] : undefined) ??
           historicalText(original);
         return local ? englishText(local) : originalText(original);
       }
       case 'edition':
-        return snapshot.edition === measure.edition && detail
+        return snapshot.edition === detailSource.edition && detail
           ? englishText(detail.edition)
           : programmeEdition(snapshot.edition, 'en');
       case 'scope':
@@ -133,7 +136,7 @@ export function englishPolicyFields(
         const local =
           key === 'metrics'
             ? snapshot.metrics.map((row) => {
-                const reference = measure.metrics.find(
+                const reference = detailSource.metrics.find(
                   ({ key }) => row.key === key,
                 );
                 const field = detail?.metrics?.[row.key];
@@ -162,7 +165,7 @@ export function englishPolicyFields(
                   .join(' · ');
               })
             : snapshot.amounts.map((row) => {
-                const index = measure.amounts.findIndex(
+                const index = detailSource.amounts.findIndex(
                   (current) => JSON.stringify(current) === JSON.stringify(row),
                 );
                 const field = detail?.amounts?.[index];

@@ -185,6 +185,14 @@ test('l’observatoire filtre par auteur et garde les dates d’intervention et 
   expect(meeting.source.url).toBe(
     'https://www.youtube.com/watch?v=wTTQFMhW0vI&t=8036s',
   );
+  const followup = data.items.find(
+    (row: { version: string; source: { id: string } }) =>
+      row.version === 'glucksmann-proportionnelle-avant-dissolution-v2' &&
+      row.source.id === 'glucksmann-grand-continent-20261218',
+  );
+  expect(followup.event).toBeNull();
+  expect(followup.date).toBe('2026-12-18');
+  expect(meeting.description).not.toContain('article 11');
   await page.goto('/campagne/#glucksmann-meeting-villette-20261206');
   await page
     .locator('#glucksmann-meeting-villette-20261206')
@@ -202,6 +210,15 @@ test('l’observatoire filtre par auteur et garde les dates d’intervention et 
   ).toHaveAttribute(
     'href',
     '/mesures/glucksmann-proportionnelle-avant-dissolution/#version-1',
+  );
+  await page.goto('/en/debates/#glucksmann-meeting-villette-20261206');
+  await expect(
+    page
+      .locator('#glucksmann-meeting-villette-20261206')
+      .getByRole('link', { name: /Introduce proportional representation/ }),
+  ).toHaveAttribute(
+    'href',
+    '/en/records/glucksmann-proportionnelle-avant-dissolution/#glucksmann-proportionnelle-avant-dissolution-v1',
   );
 });
 

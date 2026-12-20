@@ -12,8 +12,19 @@ const translations = data('english-policy-translations.json');
 const measures = data('measures.json');
 
 test('English record details match the parsed source version', () => {
-  const details = data('english-policy-details.json');
+  const current = data('english-policy-details.json');
+  const historical = data('english-policy-version-details.json');
+  const details = { ...current, ...historical };
   const originals = new Map(measures.map((measure) => [measure.id, measure]));
+  for (const { id, measureId, number, snapshot } of data('versions.json')) {
+    if (!Object.hasOwn(historical, id)) continue;
+    assert.ok(number < originals.get(measureId).revision, id);
+    originals.set(id, {
+      ...originals.get(measureId),
+      ...snapshot,
+      revision: number,
+    });
+  }
   const fingerprint = (values) =>
     createHash('sha256').update(JSON.stringify(values)).digest('hex');
   for (const [id, detail] of Object.entries(details)) {

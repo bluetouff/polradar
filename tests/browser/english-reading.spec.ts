@@ -184,6 +184,14 @@ test('English presentations cover every public version and historical field', as
       .map(([key]) => [version, key]),
   );
   expect(missing).toEqual([]);
+  const booklet = historyFields['polony-orienter-epargne-fonds-souverain-v3'];
+  const rally = historyFields['polony-orienter-epargne-fonds-souverain-v4'];
+  expect(booklet.timing.text).toContain('Jobs target for 2040');
+  expect(booklet.amounts.text).toContain('27,000,000,000');
+  expect(booklet.amounts.text).not.toContain('40,000,000,000');
+  expect(rally.timing.text).toContain('2037');
+  expect(rally.amounts.text).toContain('27,000,000,000');
+  expect(rally.amounts.text).toContain('40,000,000,000');
   const previous = historyFields['attal-csg-salaires-v3'];
   const revised = historyFields['attal-csg-salaires-v4'];
   expect(previous.timing.text).toContain('early 2027');

@@ -3,6 +3,7 @@ import translations from '../data/english-v1.json';
 import candidateDetails from '../data/english-candidate-details.json';
 import policyTranslations from '../data/english-policy-translations.json';
 import detailTranslations from '../data/english-policy-details.json';
+import versionDetailTranslations from '../data/english-policy-version-details.json';
 import versionTranslations from '../data/english-policy-versions.json';
 import { matchesComparisonTheme } from './compare-selection';
 import { isCoalitionProjectMeasure } from './coalition-project';
@@ -152,6 +153,9 @@ type PolicyDetail = {
 const policyDetails = new Map<string, PolicyDetail>(
   Object.entries(detailTranslations),
 );
+const policyVersionDetails = new Map<string, PolicyDetail>(
+  Object.entries(versionDetailTranslations),
+);
 const policyOrder = new Map(
   [...policies.keys()].map((id, index) => [id, index]),
 );
@@ -200,8 +204,10 @@ function policyFingerprint(
   ]);
 }
 
-export function englishPolicyDetail(measure: Measure) {
-  const translation = policyDetails.get(measure.id);
+function verifiedPolicyDetail(
+  measure: MeasureVersion['snapshot'] & { revision: number },
+  translation: PolicyDetail | undefined,
+) {
   if (!translation) return undefined;
   const from = fingerprint([
     policyFingerprint(measure),
@@ -214,6 +220,21 @@ export function englishPolicyDetail(measure: Measure) {
     measure.sourceRefs.map(({ fields }) => fields ?? []),
   ]);
   return translation.from === from ? translation : undefined;
+}
+
+export function englishPolicyDetail(measure: Measure) {
+  return verifiedPolicyDetail(measure, policyDetails.get(measure.id));
+}
+
+export function englishPolicyVersionDetail(
+  measure: Measure,
+  version: MeasureVersion,
+) {
+  if (version.number === measure.revision) return englishPolicyDetail(measure);
+  return verifiedPolicyDetail(
+    { ...version.snapshot, revision: version.number },
+    policyVersionDetails.get(version.id),
+  );
 }
 
 export function englishPolicy(measure: Measure) {

@@ -1,5 +1,12 @@
 import { attributionLabel } from './attribution.mjs';
-import { candidateById, events, measures, sourceById, versions } from './data';
+import {
+  candidateById,
+  events,
+  measures,
+  measureVersions,
+  sourceById,
+  versions,
+} from './data';
 
 const editionById = new Map(versions.map((version) => [version.id, version]));
 const debateSources = [
@@ -71,12 +78,8 @@ export const debateEvidence = measures
   .flatMap((measure) => {
     if (measure.scope !== 'campagne' && measure.scope !== 'orientation')
       return [];
-    const version = editionById.get(`${measure.id}-v${measure.revision}`)!;
-    const author = attributionLabel(
-      version.snapshot,
-      candidateById(measure.candidate).name,
-    );
-    return version.snapshot.sourceRefs.flatMap((ref, index) => {
+    const current = editionById.get(`${measure.id}-v${measure.revision}`)!;
+    return current.snapshot.sourceRefs.flatMap((ref, currentIndex) => {
       const source = sourceById(ref.sourceId);
       const replay = replayEventByUrl.get(source.publicationReference ?? '');
       if (
@@ -85,6 +88,30 @@ export const debateEvidence = measures
         !(replay && source.originalFormat === 'declaration')
       )
         return [];
+      const samePassage = (entry: typeof ref) =>
+        entry.sourceId === ref.sourceId &&
+        entry.locator === ref.locator &&
+        entry.fragment === ref.fragment;
+      // Relier le passage du replay à la version disponible avant les sources ultérieures.
+      const published = replay && (source.published ?? replay.date);
+      const version = published
+        ? (measureVersions(measure.id).findLast(
+            ({ snapshot }) =>
+              snapshot.sourceRefs.some(samePassage) &&
+              snapshot.sourceRefs.every(({ sourceId }) => {
+                const day = sourceById(sourceId).published;
+                return !day || day <= published;
+              }),
+          ) ?? current)
+        : current;
+      const index =
+        version === current
+          ? currentIndex
+          : version.snapshot.sourceRefs.findIndex(samePassage);
+      const author = attributionLabel(
+        version.snapshot,
+        candidateById(measure.candidate).name,
+      );
       const event = replay ?? identified.get(source.id);
       return [
         {

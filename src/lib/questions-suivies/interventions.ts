@@ -1,7 +1,7 @@
 import { debateEvidence } from '../debate-evidence';
 import { statements } from '../economy-data';
-import { questionsForMeasureVersion } from '../questions';
-import { sourceById, versions } from '../data';
+import { questionsForMeasure, questionsForMeasureVersion } from '../questions';
+import { measureById, sourceById, versions } from '../data';
 import { voteCases } from '../votes-data';
 import { voteCasePath } from '../legislative-votes.mjs';
 import { dossiers } from './dossiers';
@@ -35,9 +35,12 @@ export const interventionLinks = new Map(
         ? [{ title: s.title, url: s.url, passage: r.locator }]
         : [];
     });
-    const comparisons = questionsForMeasureVersion(v.measureId, v.id).map(
-      (q) => ({ url: q.href, title: q.title }),
-    );
+    const linkedQuestions = questionsForMeasureVersion(v.measureId, v.id);
+    const comparisons = (
+      linkedQuestions.length || v.number === measureById(v.measureId).revision
+        ? linkedQuestions
+        : questionsForMeasure(v.measureId)
+    ).map((q) => ({ url: q.href, title: q.title }));
     const votes = voteCases
       .filter(
         (c) =>
