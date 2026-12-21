@@ -17199,5 +17199,1774 @@
     "from": "340c7232cb7016e581a2f3e4c242873be5fb30b5deb5cf484f439bd8f6067816",
     "edition": "Sophie Alric’s 2027 campaign priorities",
     "locators": ["Statement of 4 July, first paragraph signed by Sophie Alric."]
+  },
+  "baramoto-salaires-300-euros": {
+    "from": "465a6f6c28a6507f6afbe8ef9e64adaabb166d95e464984c2ffd654661fef949",
+    "edition": "Sonni Baramoto’s 2027 presidential programme",
+    "locators": ["Programme section, policy 01."],
+    "metrics": {
+      "hausse-annoncee": {
+        "label": "Proposed pay rise",
+        "unit": "euros"
+      }
+    }
+  },
+  "baramoto-charges-entreprises": {
+    "from": "739a21efb17e39a1111eeb05d3e6504246d9533511b9f9f3b9b8ba0a837389d8",
+    "edition": "Sonni Baramoto’s 2027 presidential programme",
+    "locators": ["Programme section, policy 02."]
+  },
+  "baramoto-logement-abordable": {
+    "from": "cf93ff96d7160f2c82daf3cdd9194906c529bade534cd3552ea17138ca554e29",
+    "edition": "Sonni Baramoto’s 2027 presidential programme",
+    "locators": ["Programme section, policy 03."]
+  },
+  "baramoto-natalite": {
+    "from": "32dca5d32e3decc9477a2b82498805eef7350fbc3ca44c1b0889094ada3026a8",
+    "edition": "Sonni Baramoto’s 2027 presidential programme",
+    "locators": ["Programme section, policy 04."]
+  },
+  "baramoto-instruction-fondamentale": {
+    "from": "6ec02d42fa149315a47de386d02b8f23de1e7c11b9a7c8d449a1c01d2815f169",
+    "edition": "Sonni Baramoto’s 2027 presidential programme",
+    "locators": ["Programme section, policy 05."]
+  },
+  "baramoto-valoriser-enseignants": {
+    "from": "024eac182cf2157c9c87c912c16145d0ced4876f458cf741957de535e555ded0",
+    "edition": "Sonni Baramoto’s 2027 presidential programme",
+    "locators": ["Programme section, policy 05."]
+  },
+  "baramoto-deserts-medicaux": {
+    "from": "bddd3c55725438807da54b234326fcc6f7ba473e3196756859710d6afebb1688",
+    "edition": "Sonni Baramoto’s 2027 presidential programme",
+    "locators": ["Programme section, policy 06."]
+  },
+  "baramoto-prison-haute-securite": {
+    "from": "ba9373539528e85698aa712058977e0396142ebff1cb790a38a50b8bb2ba774a",
+    "edition": "Sonni Baramoto’s 2027 presidential programme",
+    "locators": ["Programme section, policy 07."]
+  },
+  "baramoto-moyens-justice-recidive": {
+    "from": "462e4a95e9bab1b397d18b406f3be4596210b01af966419b03923dd7ce4b1578",
+    "edition": "Sonni Baramoto’s 2027 presidential programme",
+    "locators": ["Programme section, policy 08."]
+  },
+  "baramoto-agence-immigration": {
+    "from": "15a6a6c7e1152dc370ecafb99bd5548118291dd1a09f43c5c3eb89b24dc6c7eb",
+    "edition": "Sonni Baramoto’s 2027 presidential programme",
+    "locators": ["Programme section, policy 09."]
+  },
+  "baramoto-permis-travail-trois-ans": {
+    "from": "c2a1a362bf13ecfc636b2f64e1bfd7be05779a291d94d0f033c580ec8c3583df",
+    "edition": "Sonni Baramoto’s 2027 presidential programme",
+    "locators": ["Programme section, policy 09."],
+    "metrics": {
+      "duree-permis": {
+        "label": "Work permit duration",
+        "unit": "years"
+      }
+    }
+  },
+  "baramoto-lutte-traite": {
+    "from": "fb1c04f2c497e203651af849037d385db259e8c1fe4fc9f5f040d1cbb3b9b01d",
+    "edition": "Sonni Baramoto’s 2027 presidential programme",
+    "locators": ["Programme section, policy 09."]
+  },
+  "baramoto-budget-defense": {
+    "from": "c1016c3450452b2fb9e2c8caf16c97d3b0096d87e52bf7e909c9eb3d20d356d0",
+    "edition": "Sonni Baramoto’s 2027 presidential programme",
+    "locators": ["Programme section, policy 10."],
+    "metrics": {
+      "multiplicateur-budget": {
+        "label": "Multiple of the defence budget",
+        "unit": "times the baseline budget"
+      }
+    }
+  },
+  "baramoto-revoir-traites": {
+    "from": "e61f518c7d6655e416729e343e16048b209d08a23b6cb2f0aba1db667019ff21",
+    "edition": "Sonni Baramoto’s 2027 presidential programme",
+    "locators": ["Programme section, policy 11."]
+  },
+  "baramoto-droits-succession": {
+    "from": "9ff214844bc0309fd24165b389bd3c953c35d5bae7356e21c2b89f3dc10ae75f",
+    "edition": "Sonni Baramoto’s 2027 presidential programme",
+    "locators": ["Programme section, policy 12."]
+  },
+  "baramoto-mercosur": {
+    "from": "d5a898243218d35f43820f38ea3324ce55ec1fd7933ad3fa836ff7905803a595",
+    "edition": "Sonni Baramoto’s 2027 presidential programme",
+    "locators": ["Programme section, policy 13."]
+  },
+  "baramoto-normes-agricoles": {
+    "from": "175280dc00de43c6626cec8e69a190753c70e36df9f3c9ad8f92b31cae35a5e4",
+    "edition": "Sonni Baramoto’s 2027 presidential programme",
+    "locators": ["Programme section, policy 13."]
+  },
+  "baramoto-petrole-francais": {
+    "from": "b3a3ea4175214284f9512a2b497b623643917d3a29d16349a29c24d29264deb6",
+    "edition": "Sonni Baramoto’s 2027 presidential programme",
+    "locators": ["Programme section, policy 14."]
+  },
+  "baramoto-eau-antilles": {
+    "from": "5ad30a4f4a6f99522d43e64b04958774fc25f4881639bad88750923e22fee8aa",
+    "edition": "Sonni Baramoto’s 2027 presidential programme",
+    "locators": ["Programme section, policy 15."]
+  },
+  "baramoto-reduire-depenses-agences": {
+    "from": "eedc4e5da9a04a9cf19dbe827913036b3a812eee1a159580e3002ccf8e16eb8e",
+    "edition": "Sonni Baramoto’s 2027 presidential programme",
+    "locators": ["Programme section, policy 16."]
+  },
+  "baramoto-fraudes-fiscale-sociale": {
+    "from": "0da0ea366cfb107ecf11bc484b82477838184b02c23465f10e7a36d2ccb4fd9b",
+    "edition": "Sonni Baramoto’s 2027 presidential programme",
+    "locators": ["Programme section, policy 16."]
+  },
+  "tranchant-blocage-prix": {
+    "from": "41f2ea364a4fc23b41044da9ecb60a91f1932eda5f3cf94ad909509a0e1e74e9",
+    "edition": "Gabriel Tranchant · Options to put to a referendum",
+    "locators": ["Chapter 1, proposal 1."]
+  },
+  "tranchant-taxes-essentiels": {
+    "from": "9401b79107bd3fb11c7f733d5f9d0fa25b6b534ab0ff0c38d11d242da7427291",
+    "edition": "Gabriel Tranchant · Options to put to a referendum",
+    "locators": ["Chapter 1, proposal 2."]
+  },
+  "tranchant-tarification-eau-electricite-internet": {
+    "from": "df587ef2ee960a7ca2bbe1bdbe1442d3da17bc734a3305d78cf864c4af40535b",
+    "edition": "Gabriel Tranchant · Options to put to a referendum",
+    "locators": ["Chapter 1, proposal 3."]
+  },
+  "tranchant-frais-bancaires": {
+    "from": "7d98df0659b15203b3a7e9973fa60d7c61a6d978a65b79517ba3a3c59c5bf0a2",
+    "edition": "Gabriel Tranchant · Options to put to a referendum",
+    "locators": ["Chapter 1, proposal 4."]
+  },
+  "tranchant-juges-greffiers": {
+    "from": "66c521f8d9c03db40ca8a160bbc8ee57fcc6dd177562fc1ff9637b3cdc3c0ea3",
+    "edition": "Gabriel Tranchant · Options to put to a referendum",
+    "locators": ["Chapter 2, proposal 1."]
+  },
+  "tranchant-places-prison": {
+    "from": "542de9e20f8ebee9ea826600b3555d01160c9ac72f5496f5196c3e9563cc2ac3",
+    "edition": "Gabriel Tranchant · Options to put to a referendum",
+    "locators": ["Chapter 2, proposal 2."]
+  },
+  "tranchant-execution-peines": {
+    "from": "3b37890721c5e06c62c273e5af7416fecc50bc4610f279e478dffcdfcf0327ef",
+    "edition": "Gabriel Tranchant · Options to put to a referendum",
+    "locators": ["Chapter 2, proposal 3."]
+  },
+  "tranchant-corruption-ineligibilite": {
+    "from": "27d1b433f10e6e0583289b1be364d49fe169efb58e4c6a80f14545ea36416145",
+    "edition": "Gabriel Tranchant · Options to put to a referendum",
+    "locators": ["Chapter 2, proposal 4."]
+  },
+  "tranchant-soins-trente-minutes": {
+    "from": "c7a66cce062c0d9b25e24b8f5a7d5583445a34264f834447d110927e0677b519",
+    "edition": "Gabriel Tranchant · Options to put to a referendum",
+    "locators": ["Chapter 3, proposal 1."],
+    "metrics": {
+      "temps-acces": {
+        "label": "Access time threshold",
+        "unit": "minutes"
+      }
+    }
+  },
+  "tranchant-centres-sante-etat": {
+    "from": "0ac6027324b3fda18dfcf5efac8a1329ff569f778dca091cb87860c840dd3cbb",
+    "edition": "Gabriel Tranchant · Options to put to a referendum",
+    "locators": ["Chapter 3, proposal 2."]
+  },
+  "tranchant-lits-soignants": {
+    "from": "9cec1850f711d69e78211528294b94d99783399e88d92baaca1fcfea3e6c898e",
+    "edition": "Gabriel Tranchant · Options to put to a referendum",
+    "locators": ["Chapter 3, proposal 3."]
+  },
+  "tranchant-remboursements-secu": {
+    "from": "71490e1b34cddca177a2bea6c342c1f3753a327f1a181af86fd2e6f54a2338ee",
+    "edition": "Gabriel Tranchant · Options to put to a referendum",
+    "locators": ["Chapter 3, proposal 4."]
+  },
+  "tranchant-effectifs-police-gendarmerie": {
+    "from": "189dd662a4393f2e54273571ce47f6cb95fdf745ec736cbfb7d29a85f2208506",
+    "edition": "Gabriel Tranchant · Options to put to a referendum",
+    "locators": ["Chapter 4, proposal 1."]
+  },
+  "tranchant-presence-intervention": {
+    "from": "6021c2a0bd45ea412152a955fa497c05330e4b8d5298efbd17dd4c6c90d312ef",
+    "edition": "Gabriel Tranchant · Options to put to a referendum",
+    "locators": ["Chapter 4, proposal 2."]
+  },
+  "tranchant-controle-police": {
+    "from": "ac538a7c3971e83e56dc3d7d5234eaaea1755e6ab1d07b575b1a6aef141c2bda",
+    "edition": "Gabriel Tranchant · Options to put to a referendum",
+    "locators": ["Chapter 4, proposal 3."]
+  },
+  "tranchant-salaire-minimum": {
+    "from": "dc62b651def23240e2c71150c926483a6fc1fb0130214a5bdb0ab244a8faca92",
+    "edition": "Gabriel Tranchant · Options to put to a referendum",
+    "locators": ["Chapter 5, proposal 1."]
+  },
+  "tranchant-benefices-avant-dividendes": {
+    "from": "48ff7d1ef4d972164133dd09f60d14022c434efca01bbf42676ddc66973c8d3f",
+    "edition": "Gabriel Tranchant · Options to put to a referendum",
+    "locators": ["Chapter 5, proposal 2."]
+  },
+  "tranchant-emploi-chomage-longue-duree": {
+    "from": "f1def4da547f0b76457ea891c7b0c7c34b3abc8fd9ff0b0f7feca4e17824f478",
+    "edition": "Gabriel Tranchant · Options to put to a referendum",
+    "locators": ["Chapter 5, proposal 3."]
+  },
+  "tranchant-retraite-42-ans": {
+    "from": "2cb93c4b3ed7deff3cd21142a2bc132a9d1775c0149d2ce44deb1e3091c2c18a",
+    "edition": "Gabriel Tranchant · Options to put to a referendum",
+    "locators": ["Chapter 6, proposal 1."],
+    "metrics": {
+      "duree-cotisation": {
+        "label": "Proposed contribution period",
+        "unit": "years"
+      }
+    }
+  },
+  "tranchant-departs-penibilite": {
+    "from": "2524ecca65d97cba87cd61cb25b5babbb3d1be6812a8077e96f3cf969a8e9062",
+    "edition": "Gabriel Tranchant · Options to put to a referendum",
+    "locators": ["Chapter 6, proposal 2."]
+  },
+  "tranchant-minimum-vieillesse": {
+    "from": "006bc14b34687a473a44f38043af0d8b1ba5864c7b40a30fd3fabcfabccb9be0",
+    "edition": "Gabriel Tranchant · Options to put to a referendum",
+    "locators": ["Chapter 6, proposal 3."]
+  },
+  "tranchant-maitrise-fondamentaux": {
+    "from": "639289b0e0d944440a7aca9a37c267a032ebec8d2b548cd7854bd94f293183da",
+    "edition": "Gabriel Tranchant · Options to put to a referendum",
+    "locators": ["Chapter 7, proposal 1."]
+  },
+  "tranchant-soutien-scolaire-precoce": {
+    "from": "8be6d16af760a669dc4d8898491b21cdd43207fc265475e0cc7f697ec194d0ae",
+    "edition": "Gabriel Tranchant · Options to put to a referendum",
+    "locators": ["Chapter 7, proposal 2."]
+  },
+  "tranchant-classes-salaires": {
+    "from": "4893277e724359b4a0911bb295b099d918d6c54f10749612675bd13f39b775e3",
+    "edition": "Gabriel Tranchant · Options to put to a referendum",
+    "locators": ["Chapter 7, proposal 3."]
+  },
+  "tranchant-sport-hebdomadaire": {
+    "from": "d19cb4e23b64f352846d72a0f01323a20a84811bd85351022d69297393967861",
+    "edition": "Gabriel Tranchant · Options to put to a referendum",
+    "locators": ["Chapter 7, proposal 4."]
+  },
+  "tranchant-places-creche": {
+    "from": "382627ff6fc4956fb4f113e10984acbc92765adb54489633e3eaf0d2d255ac8c",
+    "edition": "Gabriel Tranchant · Options to put to a referendum",
+    "locators": ["Chapter 7, proposal 4."]
+  },
+  "tranchant-plans-construction": {
+    "from": "e17f363f888aa28ce6f439d801c27138264412dd1c2edf44c938de9f14f36211",
+    "edition": "Gabriel Tranchant · Options to put to a referendum",
+    "locators": ["Chapter 8, proposal 1."]
+  },
+  "tranchant-vacance-locations-touristiques": {
+    "from": "36061a76f8091c40cfe1068b35a2d8d27ba01e07446ed4d0770e53466077931c",
+    "edition": "Gabriel Tranchant · Options to put to a referendum",
+    "locators": ["Chapter 8, proposal 2."]
+  },
+  "tranchant-passoires-thermiques": {
+    "from": "bfea516cf93fccaac778bb5b09095eb6ecce58e3555e6263fa1ab1f428b45407",
+    "edition": "Gabriel Tranchant · Options to put to a referendum",
+    "locators": ["Chapter 8, proposal 3."]
+  },
+  "tranchant-hebergement-sans-abri": {
+    "from": "1cc7d9f96926c72a29a1030667c54e1f2d7737bd223b75a306448c0de13041cc",
+    "edition": "Gabriel Tranchant · Options to put to a referendum",
+    "locators": ["Chapter 8, proposal 4."]
+  },
+  "tranchant-electricite-cout-production": {
+    "from": "1e2e2784de10da2047aa36b331544482f773b09e5ee499f1506ba12809c83f29",
+    "edition": "Gabriel Tranchant · Options to put to a referendum",
+    "locators": ["Chapter 9, proposal 1."]
+  },
+  "tranchant-nucleaire-barrages-publics": {
+    "from": "4382f678e67a52ed7e1c45b56b6e42019b9d327027289fdef0f072f97211ed20",
+    "edition": "Gabriel Tranchant · Options to put to a referendum",
+    "locators": ["Chapter 9, proposal 2."]
+  },
+  "tranchant-autoroutes-etat": {
+    "from": "5dc98a82b2d4678ce8c643c03f05dd9f830d6b78639648e03bc659bee1e94f62",
+    "edition": "Gabriel Tranchant · Options to put to a referendum",
+    "locators": ["Chapter 10, proposal 1."]
+  },
+  "tranchant-peages-entretien-routes": {
+    "from": "e376dfbda2d897c7de268c586735ba9b99fac9d0800d8664e441895907775ae0",
+    "edition": "Gabriel Tranchant · Options to put to a referendum",
+    "locators": ["Chapter 10, proposal 2."]
+  },
+  "tranchant-transports-quotidiens-gratuits": {
+    "from": "0904a6fe2c80b53f20ddf09a1689439452c140bdddd7b4e6b185e6f2f2d072f9",
+    "edition": "Gabriel Tranchant · Options to put to a referendum",
+    "locators": ["Chapter 10, proposal 3."]
+  },
+  "tranchant-petites-lignes-ferroviaires": {
+    "from": "51aa71e48e34142e3260882ec9d6be923c1a4dd6a5a831d593946c38ae8fac70",
+    "edition": "Gabriel Tranchant · Options to put to a referendum",
+    "locators": ["Chapter 10, proposal 4."]
+  },
+  "tranchant-prix-agricoles-production": {
+    "from": "45efdf5e3f46f98e23dcf89e808c896c34f1375d4e60972659a840fb2159ce14",
+    "edition": "Gabriel Tranchant · Options to put to a referendum",
+    "locators": ["Chapter 11, proposal 1."]
+  },
+  "tranchant-cantines-fermes-locales": {
+    "from": "3c9b1d29e2ee9108719f261196e083c61ebc2908343a7f7bbea8f9259e620db7",
+    "edition": "Gabriel Tranchant · Options to put to a referendum",
+    "locators": ["Chapter 11, proposal 2."]
+  },
+  "tranchant-marches-produits-regionaux": {
+    "from": "1bfe577a4ce587c6ef6f2442b8677029a2ac1ad673660e6209f8969e212a7f45",
+    "edition": "Gabriel Tranchant · Options to put to a referendum",
+    "locators": ["Chapter 11, proposal 3."]
+  },
+  "tranchant-eau-potable": {
+    "from": "49372514efcb03d22b80976bd3bc4cded107709900b6fd764ccee6b4ac1238ec",
+    "edition": "Gabriel Tranchant · Options to put to a referendum",
+    "locators": ["Chapter 11, proposal 4."]
+  },
+  "tranchant-seuil-succession-300000": {
+    "from": "cd0a52bdab56575a5d8cdcf9fc1b8809a86585c96e163d334f39f6dc38843f22",
+    "edition": "Gabriel Tranchant · Options to put to a referendum",
+    "locators": ["Chapter 12, proposal 1."],
+    "metrics": {
+      "exoneration-heriter": {
+        "label": "Tax-free amount per heir",
+        "unit": "euros"
+      }
+    }
+  },
+  "tranchant-taxe-luxe": {
+    "from": "317f30220b2aaace130edd512f28581629d2b8fbf7f98ce30528b538ece8a241",
+    "edition": "Gabriel Tranchant · Options to put to a referendum",
+    "locators": ["Chapter 12, proposal 2."]
+  },
+  "tranchant-impots-avoirs-etranger": {
+    "from": "29edade8e770a976ee373e129cfab9b87bd14bb4fd66557be006534e577277a6",
+    "edition": "Gabriel Tranchant · Options to put to a referendum",
+    "locators": ["Chapter 12, proposal 3."]
+  },
+  "tranchant-referendum-appartenance-ue": {
+    "from": "5f46475dd93dc2543fcfaad8717966e7f5311b319fb8d50f0742dd1bce440db2",
+    "edition": "Gabriel Tranchant · Options to put to a referendum",
+    "locators": ["Chapter 13, proposal 1."]
+  },
+  "tranchant-referendum-conditions-immigration": {
+    "from": "16444cdd9efa1def95d5996e29843a55624fff2736b0a33a22d1a0d12b8fe250",
+    "edition": "Gabriel Tranchant · Options to put to a referendum",
+    "locators": ["Chapter 13, proposal 2."]
+  },
+  "tranchant-referendums-decision": {
+    "from": "a63592c50a5dc41c6e399ae831edc2bf957432bd40ca3fdd08b4baab65380a05",
+    "edition": "Gabriel Tranchant’s 2027 presidential programme",
+    "locators": ["Chapter 14, proposal 1."]
+  },
+  "tranchant-communes-normes": {
+    "from": "de1f211aa6729b010bb5113c57e9a40160f0f090ed4c92e2b10a9bdd1c87d4b8",
+    "edition": "Gabriel Tranchant · Options to put to a referendum",
+    "locators": ["Chapter 14, proposal 2."]
+  },
+  "tranchant-assemblee-proportionnelle": {
+    "from": "7b9d439c77d44bd3d9fa88c9d67057a8b53f39a3721fe4d9bf7a370a5422af99",
+    "edition": "Gabriel Tranchant · Options to put to a referendum",
+    "locators": ["Chapter 14, proposal 3."]
+  },
+  "tranchant-assemblee-citoyens-senat": {
+    "from": "1dc998eb419e82b6256731699afbe9cba00e2bfc80a371781b0dbca0ba8f6f8d",
+    "edition": "Gabriel Tranchant’s 2027 presidential programme",
+    "locators": ["Chapter 14, proposal 4."]
+  },
+  "tranchant-tests-antidrogue-elus": {
+    "from": "97fcc58eb8a1e25095e570051ea52a234ac3845fb33efcaf8a8c5afb9d24f79f",
+    "edition": "Gabriel Tranchant · Options to put to a referendum",
+    "locators": ["Chapter 14, proposal 5."]
+  },
+  "tranchant-proprietaires-medias": {
+    "from": "fc061ab28d77b616be3c67adee367ed1bf73a7683967486c602428b91ea43356",
+    "edition": "Gabriel Tranchant · Options to put to a referendum",
+    "locators": ["Chapter 14, proposal 6."]
+  },
+  "tranchant-referendums-questions-societe": {
+    "from": "28cfdd0af268cbdc29106425cfa28b2fabb904ec93ed7916d98659a0bfd87dac",
+    "edition": "Gabriel Tranchant · Options to put to a referendum",
+    "locators": ["Chapter 14, proposal 7."]
+  },
+  "tranchant-protection-animaux-constitution": {
+    "from": "f3cc756158580935fb013e80fb0e0940232eae326aef76591dda6a836d04bea0",
+    "edition": "Gabriel Tranchant · Options to put to a referendum",
+    "locators": ["Chapter 15, proposal 1."]
+  },
+  "tranchant-service-public-reparation": {
+    "from": "d4c848906c4edf57ae78980a880ef6fc73f53bf7bc1c93157ef3ff609928936e",
+    "edition": "Gabriel Tranchant · Options to put to a referendum",
+    "locators": ["Chapter 15, proposal 2."]
+  },
+  "dupuy-legislation-referendaire": {
+    "from": "51752b3ec98d42350350bd7a92894a9bddc5325837555322a7199cdd1e13a479",
+    "edition": "Répop2027 · Condensed policy platform",
+    "locators": ["Section 1, PDF p. 3."]
+  },
+  "dupuy-plateforme-citoyenne": {
+    "from": "ae10e5c53d832469f37f39f4119e40a9cf47ba485422e7783ac475d1ae62856b",
+    "edition": "Répop2027 · Condensed policy platform",
+    "locators": ["Section 2, PDF p. 3."]
+  },
+  "dupuy-referendum-majorite": {
+    "from": "3a5dee223a14766f83b0ca2d2d04064ba6cf386b4c68ab2ae7eb952cbdc38c72",
+    "edition": "Répop2027 · Condensed policy platform",
+    "locators": ["Section 2, PDF p. 3."]
+  },
+  "dupuy-plateforme-garanties": {
+    "from": "0074a9aa36b77a0b769e3dbed7d194d22ab0e1b99c0b49f2c9a0d4075575389c",
+    "edition": "Répop2027 · Condensed policy platform",
+    "locators": ["Section 2, PDF p. 4."]
+  },
+  "dupuy-accompagnement-vote": {
+    "from": "e285dfeca483f15f9e40791e0dd0645e0da5fc70d4aa4108e64f0e641acbb803",
+    "edition": "Répop2027 · Condensed policy platform",
+    "locators": ["Section 2, PDF p. 4."]
+  },
+  "dupuy-doleances-citoyennes": {
+    "from": "bc845722ba8d6f359dfb4a7f0fec7c3eef0b35d8befb3475a924f7f5129aa283",
+    "edition": "Répop2027 · Condensed policy platform",
+    "locators": ["Section 3, PDF p. 4."]
+  },
+  "dupuy-ministres-elus-condorcet": {
+    "from": "50fb8390af5006c2c2756b880bcb49c272fa4adac07134d66e57af3ef848aeef",
+    "edition": "Répop2027 · Condensed policy platform",
+    "locators": ["Section 4, PDF p. 5."],
+    "metrics": {
+      "duree-mandat-ministeriel": {
+        "label": "Ministerial term",
+        "unit": "years"
+      }
+    }
+  },
+  "dupuy-candidatures-ministerielles": {
+    "from": "0c9146e60b08ffa776d8b12ceaa8fd1e12501b6be05cd4fe721eae1abd5cd963",
+    "edition": "Répop2027 · Condensed policy platform",
+    "locators": ["Section 4, PDF p. 5."]
+  },
+  "dupuy-revocation-ministerielle": {
+    "from": "27093111fdeea2eb70159e8e8461f892a36e9367771b84e7149557ddb3ad19bf",
+    "edition": "Répop2027 · Condensed policy platform",
+    "locators": ["Section 4, PDF p. 5."],
+    "metrics": {
+      "seuil-envisage": {
+        "label": "Provisional threshold over a rolling three-month period",
+        "unit": "signatures"
+      }
+    }
+  },
+  "dupuy-structure-gouvernement": {
+    "from": "ce14854ddf1e428120c10a3adbd7e0b76ebf633c366a20799f80f6eed724ddbc",
+    "edition": "Répop2027 · Condensed policy platform",
+    "locators": ["Section 5, PDF p. 6."]
+  },
+  "dupuy-coordinateur-ministeriel": {
+    "from": "52b700fb84c13d4cb09b6d25e4c3d8c14fd27c860d495db35bcd82acb32d6574",
+    "edition": "Répop2027 · Condensed policy platform",
+    "locators": ["Section 5, PDF p. 6."]
+  },
+  "dupuy-renouvellement-ministeres": {
+    "from": "655578fba4d9da455981684d820e222df95287adf149f17e3ed5d8f817f0e549",
+    "edition": "Répop2027 · Condensed policy platform",
+    "locators": ["Section 6, PDF p. 7."]
+  },
+  "dupuy-composition-autorites": {
+    "from": "b79b04a550973f2bb571ae1f7630d9565ae2df3c7dd34e21cefc88a8fc48b877",
+    "edition": "Répop2027 · Condensed policy platform",
+    "locators": ["Section 7, PDF p. 8."]
+  },
+  "dupuy-enquetes-autorites": {
+    "from": "139551e805dc1a360b6fd234f3cec5235412fde7972744b5d4e1a5783fa1517d",
+    "edition": "Répop2027 · Condensed policy platform",
+    "locators": ["Section 7, PDF p. 8."]
+  },
+  "dupuy-autorite-integrite-information": {
+    "from": "4ed5d3582e322367a332da311616e83c7ccc9a065b5fc02442e40feee6f57766",
+    "edition": "Répop2027 · Condensed policy platform",
+    "locators": ["Section 7, PDF p. 9."]
+  },
+  "dupuy-composition-conseil-constitutionnel": {
+    "from": "4eaa15afd00d42488af8406c774d10f7d3382d2e56ec29d8b7c8848e5e739a84",
+    "edition": "Répop2027 · Condensed policy platform",
+    "locators": ["Section 7, PDF p. 9."]
+  },
+  "dupuy-controle-constitutionnel-prealable": {
+    "from": "a59e0a78efdd9cbaa9e822c20bc001384511f1210ec6a44a44c08cd7c3ab691f",
+    "edition": "Répop2027 · Condensed policy platform",
+    "locators": ["Section 7, PDF p. 9."]
+  },
+  "dupuy-constitution-sixieme-republique": {
+    "from": "f8c9aab0d52961721de1bc8217be3c953ea82f310fbb6e26b1e0b33d82b55c69",
+    "edition": "Répop2027 · Condensed policy platform",
+    "locators": ["Section 8, PDF p. 10."]
+  },
+  "dupuy-revision-constitutionnelle-double-majorite": {
+    "from": "f8831c6a6f22e6d19afed1a679c297be33adc63a49a9bb8c4164af0d21bbe813",
+    "edition": "Répop2027 · Condensed policy platform",
+    "locators": ["Section 8, PDF p. 10."]
+  },
+  "dupuy-regle-or-fonctionnement": {
+    "from": "62edda38bad0859df09aff416d81d8b9047a853d0a3ea8407e2ef2678f08f5f8",
+    "edition": "Répop2027 · Condensed policy platform",
+    "locators": ["Section 9, PDF p. 11."]
+  },
+  "dupuy-trois-budgets-au-vote": {
+    "from": "fddf7f89825b3b404ccb338b95c490fa3b0982d91e6a29be04b4437e2ae345c5",
+    "edition": "Répop2027 · Condensed policy platform",
+    "locators": ["Section 9, PDF p. 11."]
+  },
+  "dupuy-economies-vers-investissement": {
+    "from": "3e1e875c65b1b108595ed6ce1dfe39ab0017e513d2d9557fdb9c4e0ea79cb269",
+    "edition": "Répop2027 · Condensed policy platform",
+    "locators": ["Section 10, PDF p. 12."]
+  },
+  "dupuy-accompagnement-reconversions": {
+    "from": "85161c854f71e1fd89ff77251b87b1e067f3e32011a5f5136266c3eb1c4ebb28",
+    "edition": "Répop2027 · Condensed policy platform",
+    "locators": ["Section 10, PDF p. 12."]
+  },
+  "dupuy-loi-programmation-industrielle-infrastructures": {
+    "from": "3a4326a6dfb51f9223af2adfb1e4e22852425f73831ce6514d4f914ef09f3035",
+    "edition": "Répop2027 · Condensed policy platform",
+    "locators": ["Section 10, PDF p. 12."]
+  },
+  "dupuy-tresorerie-publique": {
+    "from": "e7cb12ca36474cbf796a8696568873e4818709ba460cd505e4919d54a3dc0b02",
+    "edition": "Répop2027 · Condensed policy platform",
+    "locators": ["Section 10, PDF p. 12."]
+  },
+  "dupuy-triumvirat-strategique": {
+    "from": "5a3e520968b0e01f10778dcc1d6e98d3af1a0519eca8f4ff7a96cf9dc04c66cb",
+    "edition": "Répop2027 · Condensed policy platform",
+    "locators": ["Section 11, PDF p. 13."]
+  },
+  "dupuy-etat-urgence-referendum": {
+    "from": "013519346a6ea2d2207516c9082861f762b1ecec8597f52c2650a92bc532d959",
+    "edition": "Répop2027 · Condensed policy platform",
+    "locators": ["Section 11, PDF p. 13."]
+  },
+  "dupuy-operations-exterieures-referendum": {
+    "from": "afc899477d7b2e560595e2b91e701ce76e60ce81dde65f756deda48a50338d52",
+    "edition": "Répop2027 · Condensed policy platform",
+    "locators": ["Section 11, PDF p. 13."]
+  },
+  "dupuy-representation-diplomatique": {
+    "from": "1132a01b903ff5cf6cfeb2597615d5caeb6fbe06304e6f889f575cf560188b32",
+    "edition": "Répop2027 · Condensed policy platform",
+    "locators": ["Section 12, PDF p. 14."]
+  },
+  "dupuy-maintien-ue-otan": {
+    "from": "c04353e1fc4eec95f3777c8c79c950ca7e9ccb6077546d6b5ae70cea2703f51e",
+    "edition": "Répop2027 · Condensed policy platform",
+    "locators": ["Section 12, PDF p. 14."]
+  },
+  "dupuy-renegociation-souverainete-ue": {
+    "from": "c15bc62a8692b89de0b46307b76ef5073b917d10677fe2d9268e3c026127ffce",
+    "edition": "Répop2027 · Condensed policy platform",
+    "locators": ["Section 12, PDF p. 14."]
+  },
+  "dupuy-consultation-actes-europeens": {
+    "from": "a22e052e546aa882d871a6c175ea0057afb951ec689e7e458bb4d76731c9b3ef",
+    "edition": "Répop2027 · Condensed policy platform",
+    "locators": ["Section 12, PDF p. 14."]
+  },
+  "dupuy-constitution-transitoire": {
+    "from": "fe39576da902f12f97e765cdf9b9255dd1fdaf859f465a49cdd9689a6c552616",
+    "edition": "Répop2027 · Condensed policy platform",
+    "locators": ["Section 13, PDF p. 15."]
+  },
+  "dupuy-presidence-fin-transition": {
+    "from": "1fd0edb3f83a1b4dcb189cad1e4d77474a0c5c9debfcf29cc0eaaaa7448dcdba",
+    "edition": "Répop2027 · Condensed policy platform",
+    "locators": ["Section 13, PDF p. 15."]
+  },
+  "dupuy-conference-paix-ukraine": {
+    "from": "6de7c47bdd78f7a689ea57558dfb1b0c3b1b9b6048e44b54368286c175dc5a09",
+    "edition": "Répop2027 · Condensed diplomatic annex",
+    "locators": ["Introduction, PDF p. 1."]
+  },
+  "dupuy-armistice-ukraine": {
+    "from": "7c85c2901756074a3fa22d9d5f6c389d3d518afbe580daa814997cf59e743e3b",
+    "edition": "Répop2027 · Condensed diplomatic annex",
+    "locators": ["Section I, PDF p. 1."]
+  },
+  "dupuy-referendums-territoriaux-ukraine": {
+    "from": "3e57e0dbb8b70e64550bfc23120e2c64c95f6d6c2f1b2c10508e0c4b1db52e2f",
+    "edition": "Répop2027 · Condensed diplomatic annex",
+    "locators": ["Section II, PDF p. 2."]
+  },
+  "dupuy-securite-ukraine-ue-otan": {
+    "from": "4ca2f866499c101f94b604da1e289680a1d7f4f9ffaf343a8092dedea90514f2",
+    "edition": "Répop2027 · Condensed diplomatic annex",
+    "locators": ["Section III, PDF p. 2."]
+  },
+  "dupuy-traite-paix-ukraine": {
+    "from": "ffb3626df0647bbbebd566089e2048faee61ff5c3edf5a6b258e961ce8a5d0d7",
+    "edition": "Répop2027 · Condensed diplomatic annex",
+    "locators": ["Section IV, PDF p. 3."]
+  },
+  "biaut-t01-p279": {
+    "from": "3f7f05a50ead6804ba364c09c7963462a1d6b8a877acd62b642c42384fe5d21b",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T01, proposal P279 (no. 1 in the list)."]
+  },
+  "biaut-t01-p283": {
+    "from": "7ce6b6761ba00c95736332acf76974f96009df0496d07d6835412a705ca1ba42",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T01, proposal P283 (no. 2 in the list)."]
+  },
+  "biaut-t01-p285": {
+    "from": "14bbea2cfc9d92490ee8ade0f4d093b8c3032d1b1c3140e589313b5588d5bdb9",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T01, proposal P285 (no. 3 in the list)."]
+  },
+  "biaut-t01-p410": {
+    "from": "3b282ec5d8182360e2687a03b5e87363d22764ada3e75fcbfc999690e8bbbd5e",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T01, proposal P410 (no. 4 in the list)."]
+  },
+  "biaut-t01-p423": {
+    "from": "ad0cb35f7221097299a23730969b9931247f315084d7d1216315151c719e371d",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T01, proposal P423 (no. 5 in the list)."]
+  },
+  "biaut-t01-p573": {
+    "from": "026d109b7476a8128cf259dae3592b14d17eafe3a420aa3a8b385867ec8b925f",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T01, proposal P573 (no. 6 in the list)."]
+  },
+  "biaut-t01-p574": {
+    "from": "62285254b35338a77664f53649791240c58b7b7ab9c24a3ce6ed42f9adb9f8ca",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T01, proposal P574 (no. 7 in the list)."]
+  },
+  "biaut-t01-p841": {
+    "from": "6c3b1e3a3187f9d111b7d745daa5d795c6d3611434ff6eb800cbc0202c412ac9",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T01, proposal P841 (no. 8 in the list)."]
+  },
+  "biaut-t02-p213": {
+    "from": "07ba934bbd36bd33cded0b337e626f1cc38e8419fe4baf5bbaf19434f1ab101d",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T02, proposal P213 (no. 1 in the list)."]
+  },
+  "biaut-t02-p214": {
+    "from": "0382ea3760f26b822abcc3a7b39a392872c81b2d214071a5dd313020a75af116",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T02, proposal P214 (no. 2 in the list)."]
+  },
+  "biaut-t02-p220": {
+    "from": "fa921a9efeede953bc4108d99ed9fd2503e4ebe29fcdec035b427781568de909",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T02, proposal P220 (no. 3 in the list)."]
+  },
+  "biaut-t02-p588": {
+    "from": "10703f9a05b3d5397c3b78851132657ba62c8be3e47926ced56e88a61f0aaeb3",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T02, proposal P588 (no. 4 in the list)."]
+  },
+  "biaut-t02-p589": {
+    "from": "d7278da782157949165b3f6c96c0f88bdac24645948d7563e59a770574dc5a28",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T02, proposal P589 (no. 5 in the list)."]
+  },
+  "biaut-t03-p305": {
+    "from": "0146bd1bb62f21b54ba43dfbc8dd47de6967c5730332ec36325e23c14b8ce9ad",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T03, proposal P305 (no. 1 in the list)."],
+    "metrics": {
+      "reacteurs-prevus": {
+        "label": "Proposed reactors",
+        "unit": "reactors"
+      }
+    },
+    "amounts": [
+      {
+        "label": "Annual state equity during construction of the eight additional reactors",
+        "unit": "billion euros"
+      }
+    ]
+  },
+  "biaut-t03-p307": {
+    "from": "18295dbebc07ddda6c3dff4ecae24045f4d732b7102ab8e652d34f466857bfd5",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T03, proposal P307 (no. 2 in the list)."]
+  },
+  "biaut-t03-p314": {
+    "from": "5b32387256b7c2dd7d51d609bbbacb46ae5b9ccbbf1824daccfad54b638b3b46",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T03, proposal P314 (no. 3 in the list)."],
+    "amounts": [
+      {
+        "label": "Target MaPrimeRénov’ budget from 1 January 2028",
+        "unit": "billion euros"
+      }
+    ]
+  },
+  "biaut-t03-p591": {
+    "from": "1896dec8581f052e2a7ac8fde46e6d971335aa80c126db27b112667805c1a084",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T03, proposal P591 (no. 4 in the list)."]
+  },
+  "biaut-t03-p592": {
+    "from": "c0acdf8aa310a602ba052bb90f469ff0ac3918c8fc8ba76a65a2a13133d93c75",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T03, proposal P592 (no. 5 in the list)."]
+  },
+  "biaut-t04-p004": {
+    "from": "1904ad5a9624009f26824f3d39997f12c5e639d939c0672908dcca28ac366b99",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T04, proposal P004 (no. 1 in the list)."],
+    "metrics": {
+      "recrutements": {
+        "label": "Additional teachers",
+        "unit": "people"
+      }
+    }
+  },
+  "biaut-t04-p009": {
+    "from": "4bc5e88e8a73f0de248054af94351460b76c2832d1e77cdd42e00cfe3228c451",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T04, proposal P009 (no. 2 in the list)."]
+  },
+  "biaut-t04-p010": {
+    "from": "b5a6105b14ce94be898410329a50abc1f8108438ec8df8edb8fe17799186d6ab",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T04, proposal P010 (no. 3 in the list)."],
+    "metrics": {
+      "hausse-salariale": {
+        "label": "Proposed pay increase",
+        "unit": "%"
+      }
+    }
+  },
+  "biaut-t04-p017": {
+    "from": "7b3500f1ebdfd49be20a1cf47e470bc8112857a005499e944c40c072ad10c75d",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T04, proposal P017 (no. 4 in the list)."]
+  },
+  "biaut-t04-p018": {
+    "from": "7a8e24cc314193d66e4527bd1a073e7328474fd06d7a7d356ad67ea5fc001c9f",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T04, proposal P018 (no. 5 in the list)."]
+  },
+  "biaut-t04-p039": {
+    "from": "f9d906478827f80eb32694906f8dac633bc05fa428d9cd2626e2377fa1057174",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T04, proposal P039 (no. 6 in the list)."]
+  },
+  "biaut-t04-p047": {
+    "from": "d459df21fb0f53ab2deb10d17f669f51ce63046c238c1eac4a896707f87e9f34",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T04, proposal P047 (no. 7 in the list)."],
+    "metrics": {
+      "objectif-rd": {
+        "label": "Minimum R&D target",
+        "unit": "% of GDP"
+      }
+    }
+  },
+  "biaut-t04-p049": {
+    "from": "d0d7a4cd7746ae7ebd74612bb57a849d6248ea81f46b4ea4f7f24f9981e20789",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T04, proposal P049 (no. 8 in the list)."]
+  },
+  "biaut-t04-p406": {
+    "from": "2d5adfff8d6ab93e5ab47c70131b20029d89b72c405bb2930cb41868002f9e79",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T04, proposal P406 (no. 9 in the list)."]
+  },
+  "biaut-t04-p427": {
+    "from": "8c0b8b4acc5ebc9db13195076b06a44211ed1aec8b6dce995c244fda3621b7fa",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T04, proposal P427 (no. 10 in the list)."]
+  },
+  "biaut-t04-p519": {
+    "from": "f6b79739dac3749c8b3bc4c7cd450a9208e54abe82fe692890898de5ffbdf93b",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T04, proposal P519 (no. 11 in the list)."]
+  },
+  "biaut-t04-p638": {
+    "from": "c1dd2aecaf0c0990641d1e023568e270ef9e3302ebb1fc2ba2a2ad55b428e5e0",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T04, proposal P638 (no. 12 in the list)."]
+  },
+  "biaut-t04-p641": {
+    "from": "5fe55c46a5d3bd1c90b842a5024af94d58f33cc52fd6ae78848ac64bb980ff84",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T04, proposal P641 (no. 13 in the list)."]
+  },
+  "biaut-t04-p770": {
+    "from": "a83e42d8b0906ebebab84f7dd54b76a178a47cea7ceda8a2d8570b6807a5dbcf",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T04, proposal P770 (no. 14 in the list)."]
+  },
+  "biaut-t05-p184": {
+    "from": "66feae0972583eda6b4a9dc65f687087a70de94871da2295f2b2732afbc111ad",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T05, proposal P184 (no. 1 in the list)."]
+  },
+  "biaut-t05-p186": {
+    "from": "817109595c52244e09a72599bd439d147f0c8e69922e691323acf2e2638f8df4",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T05, proposal P186 (no. 2 in the list)."]
+  },
+  "biaut-t05-p221": {
+    "from": "364ec74ac02d4328e41bb65b82a5892f487dfde68190eca9f08da9c2dd655d11",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T05, proposal P221 (no. 3 in the list)."]
+  },
+  "biaut-t05-p222": {
+    "from": "1486c9473584bdaf424b22290f6ec0e0793a46437130e84d2147a3ae536dbd02",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T05, proposal P222 (no. 4 in the list)."]
+  },
+  "biaut-t05-p474": {
+    "from": "8f540b09518cb0f84132642e92921716a1c28e7d31a475f9efcdf58f67429f65",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T05, proposal P474 (no. 5 in the list)."],
+    "amounts": [
+      {
+        "label": "Maximum gain at minimum wage level",
+        "unit": "euros"
+      }
+    ]
+  },
+  "biaut-t05-p771": {
+    "from": "b8fd43c9d47315a7459d786c602d496db84829fa53ea4c8fd7b2c80bfa3ada0b",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T05, proposal P771 (no. 6 in the list)."]
+  },
+  "biaut-t05-p796": {
+    "from": "0786cea85492ce3091ece37aab7e071b3ddda4b93cb995bfb8c116f2714eb0cd",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T05, proposal P796 (no. 7 in the list)."],
+    "amounts": [
+      {
+        "label": "Proposed benefit per recipient",
+        "unit": "euros"
+      }
+    ]
+  },
+  "biaut-t05-p848": {
+    "from": "c5e87d82e191619d1217eb7c10ded633f915f622d7624a4aeb45766b2cb3e144",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T05, proposal P848 (no. 8 in the list)."]
+  },
+  "biaut-t05-p852": {
+    "from": "24a70f864d7bedc7502d3045a07041c791962a39b23817bc23b8f556d205ae99",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T05, proposal P852 (no. 9 in the list)."]
+  },
+  "biaut-t06-p261": {
+    "from": "84f0a1a312abd884d3c0370b19350f8b224357d8ac34b0a40c498799897a8582",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T06, proposal P261 (no. 1 in the list)."],
+    "metrics": {
+      "objectif-construction": {
+        "label": "Annual housebuilding target",
+        "unit": "homes a year"
+      }
+    }
+  },
+  "biaut-t06-p262": {
+    "from": "5c9c24fcdd1c9beb56fba49c174cf7c362dfbaa10e281119ea5ca0b9ccb39340",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T06, proposal P262 (no. 2 in the list)."],
+    "metrics": {
+      "objectif-logements-sociaux": {
+        "label": "Annual social housing target",
+        "unit": "homes a year"
+      }
+    }
+  },
+  "biaut-t06-p267": {
+    "from": "80e4af18ff1c5ece41c9e4da663908c39c3484c88c7bdc9ec8d898c7691bf1a3",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T06, proposal P267 (no. 3 in the list)."]
+  },
+  "biaut-t06-p272": {
+    "from": "da56d502d99c7e1299327231210ff56b22524b7cc63019c6b6ff0d486ad9d262",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T06, proposal P272 (no. 4 in the list)."]
+  },
+  "biaut-t06-p405": {
+    "from": "86cb72f3a7647c5ecedcbd3b9c013bb9cfa44670afd3daab3dd4a274e9d718c3",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T06, proposal P405 (no. 5 in the list)."]
+  },
+  "biaut-t06-p430": {
+    "from": "aaa9813838331b1357e9ebcb37169ccfc9986cbcf65246c4c6082ee0f33edc52",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T06, proposal P430 (no. 6 in the list)."]
+  },
+  "biaut-t06-p486": {
+    "from": "a5ef7205b27407328543a37e4a900a7fc834e51774f7779256e92f4c85abb162",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T06, proposal P486 (no. 7 in the list)."]
+  },
+  "biaut-t06-p599": {
+    "from": "27a66936e5a08921693140c463b9db2ae6a07798a8f291bcbc42773c828be51b",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T06, proposal P599 (no. 8 in the list)."]
+  },
+  "biaut-t07-p086": {
+    "from": "8668139fd1cc6c40d4074bfc3736f5ddae3ea9b6b2473cf564858bc55499720a",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T07, proposal P086 (no. 1 in the list)."]
+  },
+  "biaut-t07-p089": {
+    "from": "758261c9f1e70ddbf7c8a5d6b00bf34524fbd80f75e18d5d61ebaaeacb8c9978",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T07, proposal P089 (no. 2 in the list)."]
+  },
+  "biaut-t07-p095": {
+    "from": "222d43838f636efae1b53b427315b61f3ad86ef29fe5ab097c0cac4aa011d69e",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T07, proposal P095 (no. 3 in the list)."]
+  },
+  "biaut-t07-p101": {
+    "from": "ba0614acf0e1e380684819cb89e8cad9c284e2686d364adf8d07fdd0d15b9693",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T07, proposal P101 (no. 4 in the list)."]
+  },
+  "biaut-t07-p103": {
+    "from": "79404960f02b36bf2cac2ff329572916d4740b20196c1fd2f0f9de38725116df",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T07, proposal P103 (no. 5 in the list)."]
+  },
+  "biaut-t07-p407": {
+    "from": "800a07f0ba2e5f4cdab384a7d4508fab2bdecd6d590269be55f5afed4f9c8d08",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T07, proposal P407 (no. 6 in the list)."]
+  },
+  "biaut-t07-p466": {
+    "from": "04ff2bbe6d8cb37aec6a4d7a7b14f9c4d19dba5c5e36209a4a2f5cca42f4eaf5",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T07, proposal P466 (no. 7 in the list)."]
+  },
+  "biaut-t07-p629": {
+    "from": "e7fff0f2ebc68ab85d56623b2dd62ed4a5288789c9974e90d8f855b075f3e009",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T07, proposal P629 (no. 8 in the list)."]
+  },
+  "biaut-t07-p630": {
+    "from": "da25186ce327a603d0e836ca069016b7acd9daaa3e5e7b4d6a39eb00e2cfcf06",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T07, proposal P630 (no. 9 in the list)."]
+  },
+  "biaut-t07-p805": {
+    "from": "13b32437423e6027f657cb76a3bcebbd4c79cbeab0c43090b07a6056564b0995",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T07, proposal P805 (no. 10 in the list)."]
+  },
+  "biaut-t07-p850": {
+    "from": "92e404ecc5e3538a7e14f46acacd72c1ab917a41894f5a3b9da834962885fdfe",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T07, proposal P850 (no. 11 in the list)."]
+  },
+  "biaut-t07-p893": {
+    "from": "1fc16039c75e35e975753692d6b24fb00f2211424ec59a068265e429a5a70987",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T07, proposal P893 (no. 12 in the list)."]
+  },
+  "biaut-t08-p228": {
+    "from": "cdb6271cb9133f8a5705cf0d847595d5932284e776020ccecdaaa5a1904a8b9a",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T08, proposal P228 (no. 1 in the list)."]
+  },
+  "biaut-t08-p229": {
+    "from": "472a0e07ea637f83d2aec0271d5488547759819b0268a2b418ad5fc22ca1420e",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T08, proposal P229 (no. 2 in the list)."]
+  },
+  "biaut-t08-p232": {
+    "from": "65a3323897ed62a2778459f61df70da9b6fd53d95787b80d41d1dcf0e3b15706",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T08, proposal P232 (no. 3 in the list)."]
+  },
+  "biaut-t08-p236": {
+    "from": "df89e6555da692c22fda9f3c64cf2a5b543b10ac3530f30f04604e3b352c44fd",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T08, proposal P236 (no. 4 in the list)."]
+  },
+  "biaut-t08-p241": {
+    "from": "932c58c5aea41a1395487f472a60da8f2056acad2b18fc613d4cb9c0c6f048c2",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T08, proposal P241 (no. 5 in the list)."]
+  },
+  "biaut-t08-p360": {
+    "from": "dc0ee11a78c0ecc1945ab088e73d164a00d1df1764b6a0527d5d6f4042641d4b",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T08, proposal P360 (no. 6 in the list)."]
+  },
+  "biaut-t08-p408": {
+    "from": "5eb78738ba6799c62aea2f330f2067852faa8d2ecbdacb83241c64d513280993",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T08, proposal P408 (no. 7 in the list)."]
+  },
+  "biaut-t08-p409": {
+    "from": "e98efd2cc74ea560d7b8aab2b4b90f54b4e30bcdcb3122e0ec1298a330211688",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T08, proposal P409 (no. 8 in the list)."]
+  },
+  "biaut-t08-p417": {
+    "from": "84498593c78847dae94e44ae2f274cf753d74c8bdb1cbe3e898e557813d76dc2",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T08, proposal P417 (no. 9 in the list)."]
+  },
+  "biaut-t08-p476": {
+    "from": "80005def5e9cd10e496bf5b2f07c05506cd7c4eb22ead39f5317fb3930814ea2",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T08, proposal P476 (no. 10 in the list)."]
+  },
+  "biaut-t08-p601": {
+    "from": "4192c024cd667368be40cfe7188a86991b8624f2f286c7ed7ca82a4205dde198",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T08, proposal P601 (no. 11 in the list)."]
+  },
+  "biaut-t08-p602": {
+    "from": "cc891e4be4424e45bcf2b7dc27ef4271cc7cdecb2ae2ca7deb7a0354fdc62ead",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T08, proposal P602 (no. 12 in the list)."]
+  },
+  "biaut-t08-p706": {
+    "from": "bcb8f457ecf53204ed5710648356903ce0b3e26405b7d9f4f051742032ba2df4",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T08, proposal P706 (no. 13 in the list)."]
+  },
+  "biaut-t08-p707": {
+    "from": "bfa1547733a536961f560f25a16ca8ab940ab97cf8031972c3c7697c37729562",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T08, proposal P707 (no. 14 in the list)."]
+  },
+  "biaut-t08-p740": {
+    "from": "bc613848a5e98ef3b5113de31c0095032130122fc0e5ced444b1327e3d5daf81",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T08, proposal P740 (no. 15 in the list)."]
+  },
+  "biaut-t08-p800": {
+    "from": "a2b2b32e981d7cf9baeff4a6d007d346db61024b6690c6a28ffa99d5e5d53bd9",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T08, proposal P800 (no. 16 in the list)."]
+  },
+  "biaut-t08-p807": {
+    "from": "1d5da3c34f823048f41f46f2fdcb97ec04289f567044f88b72859cce4f7e29bf",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T08, proposal P807 (no. 17 in the list)."]
+  },
+  "biaut-t08-p851": {
+    "from": "e045ae2f3362a40ca96a4b96e44c3cac3a627eeb4b07d300459ce9df29cc669c",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T08, proposal P851 (no. 18 in the list)."]
+  },
+  "biaut-t08-p857": {
+    "from": "7c3b9517ec5137965048b809ae5a334501c4693312d7e458517eedaed667aafd",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T08, proposal P857 (no. 19 in the list)."]
+  },
+  "biaut-t09-p339": {
+    "from": "2e98578b14d60b6f8e9a092d9881b4e08aeea664a72369d73dd87593cfdb67a5",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T09, proposal P339 (no. 1 in the list)."]
+  },
+  "biaut-t09-p342": {
+    "from": "188ad2e3a833eba485edc6aa9fb7c455e1462f97d88dd5ddf0a0bbb06c47fc9b",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T09, proposal P342 (no. 2 in the list)."]
+  },
+  "biaut-t09-p343": {
+    "from": "108fb8caa3034fb8e95cd81c16df4311298e734f8d8e7e13ef928ea659cbb229",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T09, proposal P343 (no. 3 in the list)."]
+  },
+  "biaut-t09-p434": {
+    "from": "bd6a4d4aad9343ce1cb4577c9fec0311f336a75a995483f730409991366ee8d8",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T09, proposal P434 (no. 4 in the list)."]
+  },
+  "biaut-t09-p764": {
+    "from": "03bf6414fe5c4223d1605b1dcc1fb74170214cb8b8095f906386aac21c47698a",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T09, proposal P764 (no. 5 in the list)."]
+  },
+  "biaut-t09-p895": {
+    "from": "c2c2c743ae73558af51c7115e2fef6699a90c8dece5b03424e7471022502ceaa",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T09, proposal P895 (no. 6 in the list)."]
+  },
+  "biaut-t10-p135": {
+    "from": "f281e68808431c27f114e0c67f2fa21a46fe657a47369dfe7b3ffde9e22f5f43",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T10, proposal P135 (no. 1 in the list)."]
+  },
+  "biaut-t10-p336": {
+    "from": "20d680add1ea73da644748ea9e8357b0dd9a971e430569bce4d0dc557fe5a16a",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T10, proposal P336 (no. 2 in the list)."]
+  },
+  "biaut-t10-p421": {
+    "from": "ee9ece90c44298478c7aa405664937ce26d532af8adc9a5fa75d201acc2c496f",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T10, proposal P421 (no. 3 in the list)."]
+  },
+  "biaut-t10-p774": {
+    "from": "4f45fce27d55e7f6ce7edc6308b2af65c9c14e5ea6a8e3577871716cf2d117fc",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T10, proposal P774 (no. 4 in the list)."]
+  },
+  "biaut-t10-p775": {
+    "from": "5c26615a2fccc0db24e8f3d4fef99a649f0fb747dd35df1a9b03902238300b09",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T10, proposal P775 (no. 5 in the list)."]
+  },
+  "biaut-t10-p776": {
+    "from": "c65ea57f43a2fb3752dd828dc9a4f2deef5bc28f8baab9621728944967d138b5",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T10, proposal P776 (no. 6 in the list)."]
+  },
+  "biaut-t10-p787": {
+    "from": "fd36621fd71a4ad190d02cfa0a806c24a4cf09ae7bcab3100ae0175b8e98c6c1",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T10, proposal P787 (no. 7 in the list)."]
+  },
+  "biaut-t10-p790": {
+    "from": "1b9a3be21edb0cd504d6d42e0a3652c27b142a1637b81f20108512d4a2b7787d",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T10, proposal P790 (no. 8 in the list)."]
+  },
+  "biaut-t10-p862": {
+    "from": "dc0f0300644b9608941b5283972aec6931e7f4d218fa1c0a6131ab05f46cdc88",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T10, proposal P862 (no. 9 in the list)."]
+  },
+  "biaut-t11-p361": {
+    "from": "65e6f1b0712b9af0ec5c799e59851d3d4c706fa38a80eda3382cf7fe36de6fc8",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T11, proposal P361 (no. 1 in the list)."]
+  },
+  "biaut-t11-p494": {
+    "from": "4392324fd41104f59ce46ff790f32d6149152bebad84287e266d20c312f5956d",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T11, proposal P494 (no. 2 in the list)."],
+    "metrics": {
+      "taux-propose": {
+        "label": "Proposed digital services tax rate",
+        "unit": "%"
+      }
+    }
+  },
+  "biaut-t11-p607": {
+    "from": "712684ca462d3d8c3caa05806e010cd5eafd86460b8d936137b79870eb468692",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T11, proposal P607 (no. 3 in the list)."]
+  },
+  "biaut-t11-p769": {
+    "from": "ce0c8eb43b4ae2bd306b050d69fea9555bb0b45bceb74b99602441a8e1ed9555",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T11, proposal P769 (no. 4 in the list)."]
+  },
+  "biaut-t12-p327": {
+    "from": "f4fbcfe34a325b50d078c68f5df7131d77526e47234c4a91201b583e27808b72",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T12, proposal P327 (no. 1 in the list)."]
+  },
+  "biaut-t12-p333": {
+    "from": "3a158bfa9fe71cbb8862d10ed5cf4d42a4dae175dbea9a8747bbfd7dc2e59268",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T12, proposal P333 (no. 2 in the list)."]
+  },
+  "biaut-t12-p608": {
+    "from": "ed52c3ff4d185b44788eb8b1b4c91dc0c486dfbb9a558aa7ff0e2d8b09ed2ed6",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T12, proposal P608 (no. 3 in the list)."]
+  },
+  "biaut-t12-p610": {
+    "from": "7a913c3a7ec5a666cc6e53c6509329030866b396b18f9829f75c98afa5edcc24",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T12, proposal P610 (no. 4 in the list)."]
+  },
+  "biaut-t12-p791": {
+    "from": "34a477f0ed154a30a8f10a57a54d17b52914d86f8f4ab5afed62826d0e8676cb",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T12, proposal P791 (no. 5 in the list)."]
+  },
+  "biaut-t12-p795": {
+    "from": "60db09642f3c49519bb445b983a217d6b41bfe5f1e3108aa2e1e7ea863ee6d66",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T12, proposal P795 (no. 6 in the list)."]
+  },
+  "biaut-t13-p190": {
+    "from": "3edbc9b9b2ff87cd97840f70c08ab4beb93dd8d1af86ab657e9e9426d4dbbbc9",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T13, proposal P190 (no. 1 in the list)."]
+  },
+  "biaut-t13-p496": {
+    "from": "ce78d7ffd03647ae04aa89ec2ea62c3d38b128380173a46f954e193b10bad034",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T13, proposal P496 (no. 3 in the list)."],
+    "amounts": [
+      {
+        "label": "Benchmark minimum pension for a full career",
+        "unit": "euros"
+      }
+    ]
+  },
+  "biaut-t13-p613": {
+    "from": "be52457f447996fc1b374451379ae83916305119ad6339adc9bb1af6befd1c0e",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T13, proposal P613 (no. 4 in the list)."]
+  },
+  "biaut-t13-p849": {
+    "from": "85897f08da9fad91f5d4e24e9936b547d62d6da55d5d109aa7ecdcdf5073f0a6",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T13, proposal P849 (no. 5 in the list)."]
+  },
+  "biaut-t13-p853": {
+    "from": "d71ba2ddc24a2f8b0c50c43ce57f982d061ff2837dd8278e0f6894b8c7781888",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T13, proposal P853 (no. 6 in the list)."],
+    "metrics": {
+      "duree-taux-plein": {
+        "label": "Full-rate qualifying period",
+        "unit": "credited years"
+      }
+    }
+  },
+  "biaut-t13-p854": {
+    "from": "6da52db82a67e13b778e318f76b0e6c9f05602ebcbdd01606a482a90f3da1870",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T13, proposal P854 (no. 7 in the list)."]
+  },
+  "biaut-t13-p855": {
+    "from": "bf64ccfce7c54dbf1d59fa09596cbcf2c37b62c2aa06d2d5e562ee8e87cefa05",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T13, proposal P855 (no. 8 in the list)."]
+  },
+  "biaut-t14-p383": {
+    "from": "e7b0f35ec6efce5d1b569a8d51ac260ce86e84d2390b48e55b721963a1fac3eb",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T14, proposal P383 (no. 1 in the list)."]
+  },
+  "biaut-t14-p439": {
+    "from": "6d9edea78fb11706fbbbfee67b41ecb89fb091e34733124bdecb51d1559b71f7",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T14, proposal P439 (no. 2 in the list)."]
+  },
+  "biaut-t14-p498": {
+    "from": "3fa69cdeb2ab4f0d28f5cd549b574d30642b6d378d3966b1cec15094d3c4e509",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T14, proposal P498 (no. 3 in the list)."]
+  },
+  "biaut-t14-p745": {
+    "from": "af50074b9fbc5b6744e70cde84237edf06a59cfc8edcdcc69bfcc1d75ad883a2",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T14, proposal P745 (no. 4 in the list)."]
+  },
+  "biaut-t14-p746": {
+    "from": "0f1528177b717f7846feebfbc06e3ada6f2b596a563daa346063e97b64a47e41",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T14, proposal P746 (no. 5 in the list)."]
+  },
+  "biaut-t15-p391": {
+    "from": "bf8fdfa1cc904ee47bf4ac3a0b817cebeb47071abf8b5546989a3eb73749c772",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T15, proposal P391 (no. 1 in the list)."],
+    "metrics": {
+      "effort-defense": {
+        "label": "Defence spending target for 2035",
+        "unit": "% of GDP"
+      }
+    }
+  },
+  "biaut-t15-p392": {
+    "from": "e564689aa383f7f903da1a4a6cfd81ada31d89ac5961e1a268900217dbf5f5bc",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T15, proposal P392 (no. 2 in the list)."]
+  },
+  "biaut-t15-p579": {
+    "from": "c0e5e1a08f36cb282cbd6e9afd61ede312f3551b88f4f7e5476b2711cbba5fb3",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T15, proposal P579 (no. 3 in the list)."]
+  },
+  "biaut-t15-p584": {
+    "from": "6c6e9bf9b560f3baf1c3761a16eafd35fb1b815e24143b97826bba86932dbbee",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T15, proposal P584 (no. 4 in the list)."]
+  },
+  "biaut-t16-p056": {
+    "from": "db07f4d8f1a8dd56256feff28a623eb85eebbfa6aea994cb9a487f64e31e1d9f",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T16, proposal P056 (no. 1 in the list)."]
+  },
+  "biaut-t16-p110": {
+    "from": "1618c2756e78dcfe49a95a5151144c209ec1801b57c55e12fb578af3bcd0310f",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T16, proposal P110 (no. 2 in the list)."]
+  },
+  "biaut-t16-p112": {
+    "from": "039cfe9fb799856602f9d137a666ab4ab862cec99b154a19cd72bf310b5ce3e4",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T16, proposal P112 (no. 3 in the list)."]
+  },
+  "biaut-t16-p117": {
+    "from": "6b19e548f8e143359bd64f32c2a5f79ecf8df7bb29603400b469a7db2827747e",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T16, proposal P117 (no. 4 in the list)."]
+  },
+  "biaut-t16-p121": {
+    "from": "7fc91c7324096926b072ceae070b7bc475c2cf4338b7bf35a152cb1a3c7d599c",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T16, proposal P121 (no. 5 in the list)."]
+  },
+  "biaut-t16-p129": {
+    "from": "6ca4bd650298382954cb0679dc5fd13b1d2b580e3b8ef7b7a42c5493317fc76b",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T16, proposal P129 (no. 6 in the list)."]
+  },
+  "biaut-t16-p500": {
+    "from": "ffb0bf93f42dd330ef7df7cd8ba1f47c3a6012c02f0e5b533078cb04468ee844",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T16, proposal P500 (no. 7 in the list)."]
+  },
+  "biaut-t17-p353": {
+    "from": "13c42fccc7fae4eb70be3e0e75259997de22f232dcab9994addae770550b0afd",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T17, proposal P353 (no. 1 in the list)."]
+  },
+  "biaut-t17-p357": {
+    "from": "3233f35c1fb091482912cd1ba9c7ff68fa63603dabb6b9de06e2022310208f00",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T17, proposal P357 (no. 2 in the list)."]
+  },
+  "biaut-t17-p614": {
+    "from": "e93b37dd66b983705ed793ba0323376515e0c05c92af7b12d3e32990fd766bb6",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T17, proposal P614 (no. 3 in the list)."]
+  },
+  "biaut-t17-p866": {
+    "from": "798c812caf43f58da3d99c379ae0341e283bf968ffb1712f4c0c9a72cf2513f1",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T17, proposal P866 (no. 4 in the list)."]
+  },
+  "biaut-t18-p414": {
+    "from": "584a19203841c0622180619770e586fd5146599551c3b33fdf10f8d65e3ebb81",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T18, proposal P414 (no. 1 in the list)."]
+  },
+  "biaut-t18-p555": {
+    "from": "ed2608f4f9f16d1b25a0922871307ec942d9d735fb173a74d0bcbf44648cae6d",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T18, proposal P555 (no. 2 in the list)."]
+  },
+  "biaut-t19-p148": {
+    "from": "823f44e635703108c99b4cfa8b6126caf72c5e0378e69118fc2bc94d3e9fbf6d",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T19, proposal P148 (no. 1 in the list)."]
+  },
+  "biaut-t19-p373": {
+    "from": "0f26e68715a8994d1a2815730820e351bcb75c9cd1f83efa8b86cb069d2c4799",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T19, proposal P373 (no. 2 in the list)."]
+  },
+  "biaut-t19-p377": {
+    "from": "992c36c25c7ebbaada55b74298f0826d2301905dd9f335eef3030b0c94f8505e",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T19, proposal P377 (no. 3 in the list)."]
+  },
+  "biaut-t19-p411": {
+    "from": "7d80e93e2d8c38cb07610b8fd7449849aaa1531277a97c263a0c3b59bd3acf3d",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T19, proposal P411 (no. 4 in the list)."]
+  },
+  "biaut-t19-p501": {
+    "from": "b5e34d8a0241407c7b95722d57f96d11cd84406a9d4b08b8bddb9cca5dbeeff4",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T19, proposal P501 (no. 5 in the list)."]
+  },
+  "biaut-t19-p503": {
+    "from": "6120d0ab71aa89743079c3d3ceb5622aa5d97159a07d6ea0e268628e38adcc68",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T19, proposal P503 (no. 6 in the list)."]
+  },
+  "biaut-t20-p031": {
+    "from": "1d9526e09c24606423bd2d26e647616e98d2a4f315f89c1a3b9bc102854e606f",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T20, proposal P031 (no. 1 in the list)."]
+  },
+  "biaut-t20-p035": {
+    "from": "ccb210ab64c548a85bce335cfbf18658f9d805a16515b7520967e82a5480d00b",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T20, proposal P035 (no. 2 in the list)."]
+  },
+  "biaut-t20-p505": {
+    "from": "2f9aa27cf94b77313cf1b5bf3d41f2454c1c2761d08d7a38d0b60648d3080baf",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T20, proposal P505 (no. 3 in the list)."]
+  },
+  "biaut-t20-p633": {
+    "from": "df6268d3ffb8f13600b2ebb759189e8144577efa9bcbba75e5b18fa69b7a403a",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T20, proposal P633 (no. 4 in the list)."]
+  },
+  "biaut-t20-p761": {
+    "from": "afded40627ae6d3ef7191dfac5f5c252df66b946a7af8da5125ae87b0f47cdfa",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T20, proposal P761 (no. 5 in the list)."]
+  },
+  "biaut-t20-p856": {
+    "from": "15e8b5077cef77fd60ad5141488a9ebdb057379ca8a426ab212b20aa68ae641e",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T20, proposal P856 (no. 6 in the list)."]
+  },
+  "biaut-t21-p077": {
+    "from": "92f16b532c5f7ce9b152b3624c06c8afd72941ca162ac2e97466da666460fd90",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T21, proposal P077 (no. 1 in the list)."]
+  },
+  "biaut-t21-p569": {
+    "from": "dc54ea10535ee5b3608eb7ed1576049886e85df41defd7908653f27b77b79385",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T21, proposal P569 (no. 2 in the list)."],
+    "metrics": {
+      "encadrement-cible": {
+        "label": "Staffing target in 2032",
+        "unit": "member of staff per resident"
+      }
+    }
+  },
+  "biaut-t21-p621": {
+    "from": "7787ee1319c7932d9d9d7c1d8465bc300e2930a42e3b80ff79f14ad3a475ee81",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T21, proposal P621 (no. 3 in the list)."]
+  },
+  "biaut-t22-p193": {
+    "from": "22ec47795d3602fcefea1e73f9dc3bd3c98cd1c20c8ede68440c109c8441e362",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T22, proposal P193 (no. 1 in the list)."]
+  },
+  "biaut-t22-p197": {
+    "from": "4eafbfbdaa93fe79f41dfcd756824ce5982b7281612c771b8afcbcdd91474b9c",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T22, proposal P197 (no. 2 in the list)."]
+  },
+  "biaut-t22-p198": {
+    "from": "a42cb7435802839fd936b0b456ba268a1747b04bab0d81bfb081159707e0f25a",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T22, proposal P198 (no. 3 in the list)."]
+  },
+  "biaut-t22-p419": {
+    "from": "6a97e2959e7921829f48879ec885ff21130064fbb3a7f3f89dfd5cc574e95f1c",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T22, proposal P419 (no. 4 in the list)."]
+  },
+  "biaut-t22-p453": {
+    "from": "3f52256ab39adfabbee753b9472fb96cb2775e1e4cc8ee63a9f656106314affe",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T22, proposal P453 (no. 5 in the list)."]
+  },
+  "biaut-t23-p462": {
+    "from": "3b0f60bae5ae3e2322d732a66e556a7a15d66be007ef3b4f1edf32ff65256b0c",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T23, proposal P462 (no. 1 in the list)."]
+  },
+  "biaut-t23-p475": {
+    "from": "de682fa5b7e62cea547ceba5e2d926135c3a910228917b633007050cdb1f13be",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T23, proposal P475 (no. 2 in the list)."]
+  },
+  "biaut-t23-p512": {
+    "from": "a9202e17d9f58aaf61399a36d62cf6b0a99fd6be1263ea7c0e10245cca21cbbb",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T23, proposal P512 (no. 3 in the list)."]
+  },
+  "biaut-t23-p700": {
+    "from": "69f39ac246ecd229444744855cebe6cfff64540f9b0654093d55acfff3e7b3c5",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T23, proposal P700 (no. 4 in the list)."]
+  },
+  "biaut-t23-p809": {
+    "from": "671e6e28712b40a3e7e79eccf3463e6278d2403bb8540911ef168a0022b494f8",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T23, proposal P809 (no. 5 in the list)."]
+  },
+  "biaut-t23-p847": {
+    "from": "d77924ff020a875c64de967eab5e83b0614293a12761389ac989026f39076246",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T23, proposal P847 (no. 6 in the list)."]
+  },
+  "biaut-t24-p778": {
+    "from": "eadec855cbacb422215a3ca4852d883ff8105513439c2c447cf1fdff94d9494b",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T24, proposal P778 (no. 1 in the list)."]
+  },
+  "biaut-t24-p880": {
+    "from": "53877bc8a53451ca058464ece84a1bace7bd65d2652a06881af6558ac6f0569d",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T24, proposal P880 (no. 2 in the list)."]
+  },
+  "biaut-t25-p060": {
+    "from": "f4e91f9a51705b9f3d40f8e72b232cdcd17a81cf12f483860dd9958958f90dd0",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T25, proposal P060 (no. 1 in the list)."]
+  },
+  "biaut-t25-p251": {
+    "from": "23b24ed11b6ae24cd2bd3c6e770de5a7b324fa0813920e18303c4cfc56f6af97",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T25, proposal P251 (no. 2 in the list)."]
+  },
+  "biaut-t25-p743": {
+    "from": "b4804d512a199392a769f0b97296e16da0557a7ae67256f1035381ea5f911b8a",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T25, proposal P743 (no. 3 in the list)."]
+  },
+  "biaut-t26-p396": {
+    "from": "7561a420eac6fc3435447a603da4a974b2032f7f94a17e5fc867229f89d3e6f5",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T26, proposal P396 (no. 1 in the list)."]
+  },
+  "biaut-t03-p306": {
+    "from": "0f29c81b7f7b4e9b01666ba107251bbdf390b7697ff380d5438c043d599f4315",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T03, proposal P306 (no. 9 in the list)."]
+  },
+  "biaut-t03-p309": {
+    "from": "2dc1c2ae81c72668f20f08ed342cdd9fdc01d81b235b9538e0b421cfa6e8ae51",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T03, proposal P309 (no. 11 in the list)."]
+  },
+  "biaut-t03-p318": {
+    "from": "7dd7b668714865069de98f43cf5ef07dddd6c62e9d0b903d64caa8bda0f923d7",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T03, proposal P318 (no. 18 in the list)."]
+  },
+  "biaut-t03-p320": {
+    "from": "820ad3ad13f2a05fb66ff2616fdbc45233d60b44ec0092e806130bedfea09824",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T03, proposal P320 (no. 20 in the list)."]
+  },
+  "biaut-t03-p594": {
+    "from": "f00e03035be64ef31258c95e729d98c718c9ae0f2a73d471fa2ab46bc27c3848",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T03, proposal P594 (no. 32 in the list)."]
+  },
+  "biaut-t03-p595": {
+    "from": "5c561e0736ba09a7a5018c59e6a11df2b2a12d7a1d7bd87eacbea697556f7ba4",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T03, proposal P595 (no. 33 in the list)."]
+  },
+  "biaut-t04-p005": {
+    "from": "60cad381230fde2303d568fb78a9a0657c7b7156e19fdb3a2ac4172a00b20656",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T04, proposal P005 (no. 18 in the list)."]
+  },
+  "biaut-t04-p022": {
+    "from": "5e9fdce32fa9813efd491778f2f732ed72aefe58fa173ef8f55142a504bb8b42",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T04, proposal P022 (no. 30 in the list)."]
+  },
+  "biaut-t04-p578": {
+    "from": "d3ab371a6c6d278306e968e695b059ec881db78444676a674607a2a428869bcd",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T04, proposal P578 (no. 43 in the list)."]
+  },
+  "biaut-t04-p897": {
+    "from": "0681ec5e5f35c1d30426d50ca06f0c474504302ff8e57507eb9f945d7e4796dc",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T04, proposal P897 (no. 53 in the list)."]
+  },
+  "biaut-t05-p169": {
+    "from": "1cc0e54d01da94cf30224dd9a685b53757fb788c11b205204df548cc0ddedf0e",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T05, proposal P169 (no. 12 in the list)."]
+  },
+  "biaut-t05-p172": {
+    "from": "a5b280d9d6f2aec6ca6c9b2351232cf5bcbdd5f8a9e98142a0d8d7a4abe049e9",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T05, proposal P172 (no. 14 in the list)."]
+  },
+  "biaut-t05-p418": {
+    "from": "cc2f1538fd661280ed38220155c601d3354c2e68ab672fce9366fe2729778bd5",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T05, proposal P418 (no. 26 in the list)."]
+  },
+  "biaut-t05-p556": {
+    "from": "a8ad13368db2e85ee2aacdc5e2226271ce31a5a4a94b33f333a5cba6a6c3611b",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T05, proposal P556 (no. 28 in the list)."]
+  },
+  "biaut-t06-p270": {
+    "from": "74ece41925356bd03f28a614d2499e8d3d8ff9743ecaa105c6084872daf1473c",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T06, proposal P270 (no. 14 in the list)."]
+  },
+  "biaut-t06-p598": {
+    "from": "e3cdb002ffa9132458b54612462367a505c5e23d3c794f96f82337766a023618",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T06, proposal P598 (no. 23 in the list)."]
+  },
+  "biaut-t06-p831": {
+    "from": "9c942d9db44a77fcc86db7eaed11596dab8581137b04ce25a9338415a2d2c4e1",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T06, proposal P831 (no. 28 in the list)."]
+  },
+  "biaut-t07-p079": {
+    "from": "c66d1ceae05537f124dd3d0b6822cde197a6026c3d50cd76c2aaf513866a843b",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T07, proposal P079 (no. 13 in the list)."]
+  },
+  "biaut-t07-p088": {
+    "from": "51d7d6160654afae6375ca606c7a5fe1c2c514f09d617337e0323f97ba5f998a",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T07, proposal P088 (no. 21 in the list)."]
+  },
+  "biaut-t07-p090": {
+    "from": "88d24b08c55ae47a4cdcb91b4f2ab77259f2d58fed2dbcb2b1883440f8313be3",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T07, proposal P090 (no. 22 in the list)."]
+  },
+  "biaut-t07-p093": {
+    "from": "eaae49a9694578b5a218870b754f1851fa077c33516eb532d453c602ec992a4f",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T07, proposal P093 (no. 25 in the list)."]
+  },
+  "biaut-t07-p487": {
+    "from": "cdb5b8d2b4e103ff1882b713d622fd85a04bba0d5edc86cfcecbd4ebfdd359f0",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T07, proposal P487 (no. 40 in the list)."]
+  },
+  "biaut-t08-p230": {
+    "from": "e18168d3722665f2fcb1189a1021ff405075dc37d7f58fe0b60ff17f987031bc",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T08, proposal P230 (no. 22 in the list)."],
+    "metrics": {
+      "abattement-cumule": {
+        "label": "Lifetime allowance per child or grandchild",
+        "unit": "euros"
+      }
+    }
+  },
+  "biaut-t08-p708": {
+    "from": "7bf3b5229c051f2d49159e79c0f6dbdd494800ff3cfe47b0223eba4a63fddb33",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T08, proposal P708 (no. 42 in the list)."]
+  },
+  "biaut-t08-p711": {
+    "from": "efbfaef4a1ce4b857d09296748255c5bda7428b69cf0329a9b1f06699e37265a",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T08, proposal P711 (no. 44 in the list)."]
+  },
+  "biaut-t08-p738": {
+    "from": "ea82969fbcf31af9c3bb393d1632c5d99c89d777f651ac0be8f895d4af621411",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T08, proposal P738 (no. 47 in the list)."]
+  },
+  "biaut-t08-p744": {
+    "from": "052e6765a33dcfa3f7fbba367984bb677fbe738630904c32853db7b8ac99372a",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T08, proposal P744 (no. 51 in the list)."]
+  },
+  "biaut-t12-p331": {
+    "from": "83aec297759751531e0a1294420a4064810347fda7b452b81e8869d3e3733ce9",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T12, proposal P331 (no. 11 in the list)."]
+  },
+  "biaut-t12-p332": {
+    "from": "80dad737376ab1ac8fc3818276f8a6ad3e42840e60a76884bc54b83c5ced2d23",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T12, proposal P332 (no. 12 in the list)."]
+  },
+  "biaut-t13-p189": {
+    "from": "c015df11a558f4239ac3a70984655dd3251901e87e02749289153ca96b1c0da1",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T13, proposal P189 (no. 11 in the list)."]
+  },
+  "biaut-t13-p611": {
+    "from": "839bef58eeb3d44f38e4ee2fa52ca838da1d7aeb6d89d6b0d316223f05ea48db",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T13, proposal P611 (no. 12 in the list)."]
+  },
+  "biaut-t13-p859": {
+    "from": "895ecc9de7cb1ae2e151def7b90cedf946f5a976d124c8d524f4b9c0bdb6419d",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T13, proposal P859 (no. 15 in the list)."]
+  },
+  "biaut-t17-p132": {
+    "from": "0a1edef20ff9f98fe40b7de5cb358b8f9b0f9175a6396342bc8b618c2557b465",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T17, proposal P132 (no. 6 in the list)."]
+  },
+  "biaut-t17-p354": {
+    "from": "0e2d20856ca449cdc82ef5399e0ce5521dafae1d30066d06f6985df39270cb25",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T17, proposal P354 (no. 9 in the list)."]
+  },
+  "biaut-t17-p358": {
+    "from": "66d1393b68ebaf04fb46b78a1fa576cb53bcdaa2bb51ae78950423ebd83a14ec",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T17, proposal P358 (no. 12 in the list)."]
+  },
+  "biaut-t17-p615": {
+    "from": "5816c90b03d5dc6d60478e098016ea36c73a2bfeee1b558407e2c59ce3a7d9a8",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T17, proposal P615 (no. 14 in the list)."]
+  },
+  "biaut-t17-p760": {
+    "from": "f1b20ab3570b84910edf2b8318aa3d14d915fd46140d0237cc482c240c160ebb",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T17, proposal P760 (no. 17 in the list)."]
+  },
+  "biaut-t17-p864": {
+    "from": "7d58c49e4d41ad56594b3c87eee2ea64d15f7329c91151fff365a95715203c67",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T17, proposal P864 (no. 19 in the list)."]
+  },
+  "biaut-t17-p865": {
+    "from": "9664063a782de6ce33a5c2fd9db86a20696e6ccf527c6580fa7fff04ed9f1aef",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T17, proposal P865 (no. 20 in the list)."]
+  },
+  "biaut-t18-p413": {
+    "from": "d82a0ed2c3c2efdfc0cfd855f5652d280f4cc178b5eefc8e2e80c082ae60a200",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T18, proposal P413 (no. 3 in the list)."]
+  },
+  "biaut-t18-p415": {
+    "from": "0c54ebb19c9aee536f4134eef152c3b2863268e90a62fe9f370fb965919f13f1",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T18, proposal P415 (no. 4 in the list)."]
+  },
+  "biaut-t18-p616": {
+    "from": "6905d72b52413731ee9c89fe1e05c4508d6a36d364abb54847f5b7704363be53",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T18, proposal P616 (no. 8 in the list)."]
+  },
+  "biaut-t18-p858": {
+    "from": "deeb7443953949cead016aac92897738a2462824884613fa431c4b93a224ba48",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T18, proposal P858 (no. 10 in the list)."]
+  },
+  "biaut-t25-p065": {
+    "from": "d0f471341752bbfc91890ff4e69c232e0e8d5b7b3514a2ec77f593964fc7d691",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T25, proposal P065 (no. 4 in the list)."]
+  },
+  "biaut-t25-p808": {
+    "from": "81277050b0b2660b5b1e1e6ef6483662eab288524036f0e220ae31170a098df8",
+    "edition": "Un Nouvel Espoir’s 2027 presidential programme",
+    "locators": ["Area T25, proposal P808 (no. 30 in the list)."]
   }
 }
