@@ -1605,5 +1605,77 @@
       "checked": "2026-12-21",
       "sources": ["zieba-declaration-2027", "zieba-developpement-programme"]
     }
+  },
+  {
+    "id": "baramoto",
+    "name": "Sonni Baramoto",
+    "party": "Le peuple d’abord",
+    "color": "#8fa7b8",
+    "status": "Déclarée",
+    "note": "Sonni Baramoto se présente à la présidentielle de 2027 dans une vidéo qu’il a publiée sur LinkedIn le 16 novembre 2026. Son association de financement a été déclarée en septembre.",
+    "statusSource": "baramoto-declaration-linkedin",
+    "biography": [
+      {
+        "text": "L’avis de création de son association de financement précise qu’il utilise publiquement le nom de Sonni Baramoto.",
+        "reference": {
+          "sourceId": "baramoto-association-financement-joafe",
+          "locator": "Objet de l’association, annonce nº 2785 du 29 septembre 2026."
+        }
+      }
+    ]
+  },
+  {
+    "id": "biaut",
+    "name": "Patrick Biaut",
+    "party": "Un Nouvel Espoir",
+    "color": "#8fa7b8",
+    "status": "Déclarée",
+    "note": "Patrick Biaut a déclaré sa candidature à la présidentielle le 1er décembre 2026 sous la bannière d’Un Nouvel Espoir. Le mouvement publie son projet et sollicite les parrainages sur son site.",
+    "statusSource": "biaut-declaration-20261201",
+    "biography": [
+      {
+        "text": "Son communiqué de candidature le présente comme entrepreneur et travailleur social, engagé dans le monde associatif.",
+        "reference": {
+          "sourceId": "biaut-declaration-20261201",
+          "locator": "Premier paragraphe après la déclaration citée, p. 1."
+        }
+      }
+    ]
+  },
+  {
+    "id": "dupuy",
+    "name": "Martin Dupuy",
+    "party": "Répop2027",
+    "color": "#8fa7b8",
+    "status": "Déclarée",
+    "note": "Martin Dupuy se présente à la présidentielle sous le nom de Répop2027, sans parti. Il publie un programme centré sur la démocratie directe et détaille sa candidature dans un entretien publié le 14 décembre 2026.",
+    "statusSource": "dupuy-repop-campagne",
+    "biography": [
+      {
+        "text": "Dans son entretien à Nous Autres, Martin Dupuy retrace sa formation et son expérience en médecine.",
+        "reference": {
+          "sourceId": "dupuy-nous-autres-20261214",
+          "locator": "Rubrique « Qui est Martin Dupuy ? » et première réponse de l’entretien."
+        }
+      }
+    ]
+  },
+  {
+    "id": "tranchant",
+    "name": "Gabriel Tranchant",
+    "party": "Parti A",
+    "color": "#8fa7b8",
+    "status": "Déclarée",
+    "note": "Gabriel Tranchant se présente à la présidentielle de 2027 avec le Parti A. Son site de campagne publie un appel aux parrainages et présente le recours aux référendums comme sa proposition centrale.",
+    "statusSource": "tranchant-campagne-2027",
+    "biography": [
+      {
+        "text": "Gabriel Tranchant se présente comme responsable du Parti A et dit ne pas exercer de mandat politique.",
+        "reference": {
+          "sourceId": "tranchant-candidat-2027",
+          "locator": "Rubrique « Notre équipe », présentation de Gabriel Tranchant."
+        }
+      }
+    ]
   }
 ]
