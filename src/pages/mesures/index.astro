@@ -45,7 +45,12 @@ const max = Math.max(
       Recherche détaillée
     </a>
   </header>
-  <form hidden id="measure-filters" class="facet-filters">
+  <form
+    inert
+    data-catalogue-controls
+    id="measure-filters"
+    class="facet-filters"
+  >
     <label>
       Candidat
       <select name="candidate">

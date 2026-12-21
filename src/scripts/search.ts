@@ -399,6 +399,21 @@ const selection = catalogue<SearchEntry>({
       return [];
     return municipalSearch(filters.get('q') ?? '').catch(() => []);
   },
+  facetPage:
+    document.querySelector('meta[name="polradar-filter"]') &&
+    typeof DecompressionStream === 'function'
+      ? async (filters, page) => {
+          const { filterIndex, filterPage, selection } =
+            await import('./filter-data');
+          const index = await filterIndex();
+          const result = await filterPage<{ fr: SearchEntry }>(
+            index,
+            selection(index, filters),
+            page,
+          );
+          return { ...result, rows: result.rows.map((row) => row.fr) };
+        }
+      : undefined,
   loadPage: compactSearch(),
   select: (entries, params) =>
     filterEntries(entries, {

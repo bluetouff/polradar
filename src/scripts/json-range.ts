@@ -9,29 +9,35 @@ export async function readRange(
   path:
     | '/api/corpus.json'
     | '/api/presentations-en.json'
-    | `/data/${'comparateur' | 'historique'}/${string}.json`,
+    | `/data/${'comparateur' | 'historique' | 'filtres'}/${string}.json`,
   pack: ComparisonPack | null,
   [offset, length, digest]: ComparisonRange,
-  signal: AbortSignal,
+  signal?: AbortSignal,
 ) {
   const end = offset + length - 1;
   const response = await fetch(path, {
     headers: { Range: `bytes=${offset}-${end}` },
-    cache: pack ? 'default' : 'no-store',
+    // A later full-text search may request the same file in full. Keep
+    // partial blocks in the verified memory cache, outside the HTTP cache.
+    cache: pack && !path.startsWith('/data/filtres/') ? 'default' : 'no-store',
     credentials: 'omit',
     redirect: 'error',
     referrerPolicy: 'no-referrer',
-    signal: AbortSignal.any([signal, AbortSignal.timeout(20000)]),
+    signal: signal
+      ? AbortSignal.any([signal, AbortSignal.timeout(20000)])
+      : AbortSignal.timeout(20000),
   });
   const partial = response.status === 206;
-  // Development endpoints can serve the entire JSON array. Published history
+  // Development endpoints can serve the entire JSON array. Published history and filters
   // must never fall back to downloading other records.
   if (
     !partial &&
-    (!pack || (import.meta.env.PROD && path.startsWith('/data/historique/')))
+    (!pack ||
+      path.startsWith('/data/filtres/') ||
+      (import.meta.env.PROD && path.startsWith('/data/historique/')))
   ) {
     await response.body?.cancel();
-    throw Error('Lecture partielle de l’historique indisponible');
+    throw Error('Lecture partielle indisponible');
   }
   // The English export gains search terms after its policy rows at build
   // time. Its total size can change, but the verified range cannot.

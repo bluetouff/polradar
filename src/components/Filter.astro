@@ -17,7 +17,7 @@ const {
 } = Astro.props;
 ---
 
-<form hidden class="filter-bar" id={target + '-filters'}>
+<form inert data-catalogue-controls class="filter-bar" id={target + '-filters'}>
   <label>
     {label}
     <input

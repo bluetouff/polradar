@@ -58,7 +58,8 @@ const visible = records.slice(range.start, range.end).map((measure) => {
       data-revision={sourceCommit}
       data-references={referenceDigest}
       role="search"
-      hidden
+      inert
+      data-catalogue-controls
     >
       <label>
         Candidate

@@ -27,6 +27,11 @@
   select {
     font: inherit;
   }
+  @media not (scripting: enabled) {
+    form[data-catalogue-controls][inert] {
+      display: none !important;
+    }
+  }
   [hidden] {
     display: none !important;
   }

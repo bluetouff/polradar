@@ -2,7 +2,7 @@ import { attributionLabel, collectiveLabel } from '../lib/attribution.mjs';
 import { catalogue } from './catalogue';
 import { el, anchor, icon, date, corpus } from './ui';
 import { normalize } from '../lib/features.mjs';
-import { sourceTitle } from '../lib/english-source-titles';
+import { packed, readDirectory } from './filter-data';
 import type { Engagement, Corpus } from '../lib/data';
 import {
   scopes,
@@ -35,7 +35,9 @@ function external(label: string, url: string) {
   return a;
 }
 if (document.getElementById('sources-list')) {
-  type Source = Corpus['sources'][number];
+  type Source = Corpus['sources'][number] & {
+    label?: { text: string; lang: string };
+  };
   const en = document.documentElement.lang === 'en';
   const kinds = en ? sourceKindsEnglish : sourceKinds;
   const labels = en
@@ -61,10 +63,19 @@ if (document.getElementById('sources-list')) {
   });
   directory<Source>(
     'sources-list',
-    async () => (await corpus()).sources,
+    async () => {
+      if (packed) return readDirectory<Source[]>();
+      const { sources } = await corpus();
+      if (!en) return sources;
+      const { sourceTitle } = await import('../lib/english-source-titles');
+      return sources.map((row) => ({
+        ...row,
+        label: sourceTitle(row.title, 'en'),
+      }));
+    },
     (s) =>
       [
-        sourceTitle(s.title, en ? 'en' : 'fr').text,
+        s.label?.text ?? s.title,
         s.title,
         s.url,
         s.previousUrl,
@@ -77,7 +88,7 @@ if (document.getElementById('sources-list')) {
       const sourceLink = external('', s.url);
       const direction = el('span', '↗', 'source-open');
       direction.setAttribute('aria-hidden', 'true');
-      const label = sourceTitle(s.title, en ? 'en' : 'fr');
+      const label = s.label ?? { text: s.title, lang: 'fr' };
       const title = el('span', label.text);
       title.lang = label.lang;
       sourceLink.append(title, direction);
@@ -138,7 +149,12 @@ if (document.getElementById('sources-list')) {
   );
 }
 if (document.getElementById('engagement-list')) {
-  let data: Corpus;
+  type Directory = {
+    candidates: Pick<Corpus['candidates'][number], 'id' | 'name'>[];
+    themes: Pick<Corpus['themes'][number], 'id' | 'label'>[];
+    engagements: Engagement[];
+  };
+  let data: Directory;
   const dossier = (e: Engagement) =>
     data.candidates.find((c) => c.id === e.candidate)!.name;
   const author = (e: Engagement) => attributionLabel(e, dossier(e));
@@ -147,7 +163,7 @@ if (document.getElementById('engagement-list')) {
   directory<Engagement>(
     'engagement-list',
     async () => {
-      data = await corpus();
+      data = packed ? await readDirectory<Directory>() : await corpus();
       return data.engagements.filter((e) => e.scope !== 'archive');
     },
     (e) => [author(e), dossier(e), theme(e), e.title, ...e.bullets].join(' '),

@@ -46,6 +46,10 @@ interface Options<T> {
   load: () => Promise<T[]>;
   select: (rows: T[], filters: URLSearchParams) => T[];
   lookup?: (filters: URLSearchParams) => Promise<T[]>;
+  facetPage?: (
+    filters: URLSearchParams,
+    page: string | number | null,
+  ) => Promise<CataloguePage<T>>;
   loadPage?: (
     filters: URLSearchParams,
     page: string | number | null,
@@ -75,6 +79,7 @@ export function catalogue<T>({
   select,
   lookup,
   loadPage,
+  facetPage,
   card,
   noun,
   empty,
@@ -241,7 +246,10 @@ export function catalogue<T>({
           if (ticket === generation)
             setState(phase, progressMessage[en ? 'en' : 'fr'][phase], true);
         };
-        if (loadPage) {
+        if (facetPage && !filters.get('q')) {
+          progress('searching');
+          compact = await facetPage(filters, page);
+        } else if (loadPage) {
           progress('searching');
           try {
             compact = await loadPage(filters, page, progress);
@@ -403,6 +411,7 @@ export function catalogue<T>({
   }
   restore();
   form.hidden = false;
+  form.inert = false;
   return async () => {
     const filters = read();
     const matches = await lookup?.(filters);

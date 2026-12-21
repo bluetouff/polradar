@@ -26,6 +26,7 @@ const cursorPattern = /^[a-zA-Z0-9_-]{48}$/;
 
 if (form && result && notice && cancel && input && modeField) {
   form.hidden = false;
+  form.inert = false;
   const ask = form.dataset.ask === 'true';
   const facets = form.querySelector<HTMLDetailsElement>('[data-en-facets]');
   const facetFields = englishSearchFacets.flatMap((name) => {

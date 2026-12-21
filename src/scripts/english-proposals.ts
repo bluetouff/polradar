@@ -1,18 +1,22 @@
 import { englishSourceList } from './english-source-list';
-import { englishDocumentAuthor } from '../lib/english-document-author.mjs';
+
 import { catalogue } from './catalogue';
 import { corpus, el, anchor, publicData } from './ui';
 import { filterEntries } from '../lib/features.mjs';
 import { DataEditionError } from './data-edition-error';
-import { isPublicSourceUrl } from '../lib/source-url.mjs';
-import { attributionLabel } from '../lib/attribution.mjs';
+import {
+  proposalEntries,
+  type ProposalEntry,
+  type Copy,
+} from '../lib/catalogue-entries';
+import {
+  packed,
+  filterIndex,
+  filterPage,
+  selection,
+  fullRows,
+} from './filter-data';
 
-type Copy = {
-  versionId: string;
-  title: string;
-  summary: string;
-  detailUrl?: string;
-};
 const form = document.querySelector<HTMLFormElement>('#en-proposal-filters');
 const scopes: Record<string, string> = {
   campagne: 'Campaign proposal',
@@ -22,12 +26,26 @@ const scopes: Record<string, string> = {
 };
 
 if (form)
-  catalogue({
+  catalogue<ProposalEntry>({
     form,
     results: document.querySelector<HTMLElement>('#en-proposal-results')!,
     count: document.querySelector<HTMLElement>('#en-proposal-count')!,
     noun: 'proposal',
+    facetPage: packed
+      ? async (filters, page) => {
+          const index = await filterIndex(form.dataset.revision);
+          return filterPage<ProposalEntry>(
+            index,
+            selection(index, filters),
+            page,
+          );
+        }
+      : undefined,
     async load() {
+      if (packed)
+        return fullRows<ProposalEntry>(
+          await filterIndex(form.dataset.revision),
+        );
       const [data, book] = await Promise.all([
         corpus(),
         publicData<{ sourceCommit: string; policies: Copy[] }>(
@@ -36,38 +54,7 @@ if (form)
       ]);
       if (form.dataset.revision && book.sourceCommit !== form.dataset.revision)
         throw new DataEditionError('Translation edition changed');
-      const copyByVersion = new Map(
-        book.policies.map((row) => [row.versionId, row]),
-      );
-      const sourceById = new Map(data.sources.map((row) => [row.id, row]));
-      const names = new Map(data.candidates.map((row) => [row.id, row.name]));
-      return data.measures.map((measure) => {
-        const local = copyByVersion.get(measure.id + '-v' + measure.revision);
-        const author = attributionLabel(
-          measure,
-          names.get(measure.candidate) ?? measure.candidate,
-        );
-        return {
-          ...measure,
-          type: 'mesure',
-          title: local?.title ?? measure.title,
-          text: local?.summary ?? measure.description,
-          author: englishDocumentAuthor(author),
-          language: local ? 'en' : 'fr',
-          url:
-            local?.detailUrl ??
-            '/mesures/' + measure.id + '/#version-' + measure.revision,
-          sources: measure.sourceRefs.flatMap(
-            ({ sourceId, fragment, locator }) => {
-              const source = sourceById.get(sourceId);
-              if (!source || !isPublicSourceUrl(source.url)) return [];
-              const href = new URL(source.url);
-              if (fragment) href.hash = fragment;
-              return [{ title: source.title, url: href.href, locator }];
-            },
-          ),
-        };
-      });
+      return proposalEntries(data, book);
     },
     select: (records, filters) =>
       filterEntries(records, Object.fromEntries(filters)),

@@ -1,3 +1,4 @@
+import { buildCatalogues } from './catalogue-packs.mjs';
 import { readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { gzipSync } from 'node:zlib';
@@ -92,6 +93,7 @@ execFileSync(
     stdio: 'inherit',
   },
 );
+const catalogues = await buildCatalogues(root);
 const files = await walk(root);
 const known = new Set(files);
 known.add(path.join(root, 'build.json'));
@@ -176,6 +178,16 @@ for (const file of pages) {
       html = stamped;
       await writeFile(file, html);
     }
+  }
+  const filterKey = route.slice(1).replace(/\/(?:page\/\d+\/)?$/, '');
+  if (Object.hasOwn(catalogues, filterKey)) {
+    html = html
+      .replace(/<meta name="polradar-filter" content="[a-f0-9]{64}">/g, '')
+      .replace(
+        '</head>',
+        `<meta name="polradar-filter" content="${catalogues[filterKey]}"></head>`,
+      );
+    await writeFile(file, html);
   }
   const sharedResources = englishResources[route];
   if (!subpage || subpage === 'page' || sharedResources) {

@@ -5,81 +5,90 @@ import type { SearchEntry } from '../lib/search';
 import { download, el, publicData } from './ui';
 import { record, rows, safeAnswerLink, text } from './english-answer-view';
 
-type CatalogueCopy = {
-  id: string;
-  title: string;
-  summary?: string;
-  description?: string;
-  date?: string;
-  url?: string;
-  detailUrl?: string;
-  originalUrl?: string;
-};
-type Book = {
-  sourceCommit: string;
-  policies: CatalogueCopy[];
-  questions: CatalogueCopy[];
-  explainers: CatalogueCopy[];
-  briefs: CatalogueCopy[];
-  simulators: CatalogueCopy[];
-  consultations?: CatalogueCopy[];
-};
-type Entry = Pick<
-  SearchEntry,
-  'id' | 'type' | 'title' | 'summary' | 'url' | 'year' | 'scope'
-> & { language: 'en' | 'fr' };
+import {
+  documentEntries,
+  type Book,
+  type Entry,
+} from '../lib/catalogue-entries';
+import {
+  packed,
+  filterIndex,
+  filterPage,
+  selection,
+  fullRows,
+} from './filter-data';
 
-function exportActions(entries: Entry[], revision: string, label: string) {
+type DocumentRow = { en: Entry };
+function exportActions(
+  source: Entry[] | (() => Promise<Entry[]>),
+  revision: string,
+  label: string,
+) {
   const actions = el('div', undefined, 'en-evidence-actions');
+  const status = el('span');
+  status.setAttribute('role', 'status');
   for (const format of ['CSV', 'JSON'] as const) {
     const button = el('button', label + ' (' + format + ')', 'en-action');
     button.type = 'button';
-    button.addEventListener('click', () => {
-      const content =
-        format === 'JSON'
-          ? JSON.stringify(
-              { sourceCommit: revision || null, results: entries },
-              null,
-              2,
-            ) + '\n'
-          : '\uFEFF' +
-            [
+    button.addEventListener('click', async () => {
+      button.disabled = true;
+      try {
+        if (typeof source === 'function')
+          status.textContent = 'Preparing export…';
+        const entries = typeof source === 'function' ? await source() : source;
+        status.textContent = '';
+        const content =
+          format === 'JSON'
+            ? JSON.stringify(
+                { sourceCommit: revision || null, results: entries },
+                null,
+                2,
+              ) + '\n'
+            : '\uFEFF' +
               [
-                'ID',
-                'Type',
-                'Title',
-                'Summary',
-                'URL',
-                'Year',
-                'Scope',
-                'Language',
-                'Edition',
-              ],
-              ...entries.map((entry) => [
-                entry.id,
-                entry.type,
-                entry.title,
-                entry.summary,
-                entry.url,
-                entry.year,
-                entry.scope,
-                entry.language,
-                revision,
-              ]),
-            ]
-              .map((row) => row.map(csvValue).join(','))
-              .join('\r\n') +
-            '\r\n';
-      download(
-        content,
-        format === 'CSV'
-          ? 'text/csv;charset=utf-8'
-          : 'application/json;charset=utf-8',
-        'polradar-search.' + format.toLowerCase(),
-      );
+                [
+                  'ID',
+                  'Type',
+                  'Title',
+                  'Summary',
+                  'URL',
+                  'Year',
+                  'Scope',
+                  'Language',
+                  'Edition',
+                ],
+                ...entries.map((entry) => [
+                  entry.id,
+                  entry.type,
+                  entry.title,
+                  entry.summary,
+                  entry.url,
+                  entry.year,
+                  entry.scope,
+                  entry.language,
+                  revision,
+                ]),
+              ]
+                .map((row) => row.map(csvValue).join(','))
+                .join('\r\n') +
+              '\r\n';
+        download(
+          content,
+          format === 'CSV'
+            ? 'text/csv;charset=utf-8'
+            : 'application/json;charset=utf-8',
+          'polradar-search.' + format.toLowerCase(),
+        );
+      } catch {
+        status.textContent =
+          'The export could not be prepared. Please try again.';
+      } finally {
+        button.disabled = false;
+      }
     });
     actions.append(button);
   }
+  if (typeof source === 'function') actions.append(status);
   return actions;
 }
 
@@ -114,46 +123,42 @@ export async function englishCatalogue(
   filters: URLSearchParams,
   revision: string,
 ) {
-  const [index, book] = await Promise.all([
-    publicData<SearchEntry[]>('/api/recherche.json'),
-    publicData<Book>('/api/presentations-en.json'),
-  ]);
-  if (revision && book.sourceCommit !== revision)
-    throw new Error('Edition changed');
-  const currentPolicies = new Map<string, CatalogueCopy>();
-  for (const copy of book.policies) {
-    if (!currentPolicies.has(copy.id)) currentPolicies.set(copy.id, copy);
+  let total: number;
+  let load: (page: number) => Promise<Entry[]>;
+  let all: () => Promise<Entry[]>;
+  if (packed) {
+    const index = await filterIndex(revision);
+    const matches = selection(index, filters);
+    total = matches.positions.length;
+    revision = index.context.revision ?? revision;
+    load = async (page) =>
+      (await filterPage<DocumentRow>(index, matches, page)).rows.map(
+        (row) => row.en,
+      );
+    all = async () =>
+      (await fullRows<DocumentRow>(index, matches.positions)).map(
+        (row) => row.en,
+      );
+  } else {
+    const [index, book] = await Promise.all([
+      publicData<SearchEntry[]>('/api/recherche.json'),
+      publicData<Book>('/api/presentations-en.json'),
+    ]);
+    if (revision && book.sourceCommit !== revision)
+      throw Error('Edition changed');
+    revision = book.sourceCommit;
+    const options = Object.fromEntries(filters);
+    const entries = documentEntries(
+      index.filter((row) => matchesSearchFilters(row, options)),
+      book,
+    );
+    total = entries.length;
+    load = async (page) => {
+      const { start, end } = pageRange(total, page);
+      return entries.slice(start, end);
+    };
+    all = async () => entries;
   }
-  const byUrl = new Map(
-    [
-      ...book.questions,
-      ...book.explainers,
-      ...book.briefs,
-      ...book.simulators,
-      ...(book.consultations ?? []),
-    ]
-      .filter(({ originalUrl }) => originalUrl)
-      .map((copy) => [copy.originalUrl, copy]),
-  );
-  const selection = Object.fromEntries(filters);
-  const entries = index
-    .filter((entry) => matchesSearchFilters(entry, selection))
-    .map((row): Entry => {
-      const copy =
-        row.type === 'mesure'
-          ? currentPolicies.get(row.id.replace(/^mesure-/, ''))
-          : byUrl.get(row.url);
-      return {
-        id: row.id,
-        type: row.type,
-        title: copy?.title ?? row.title,
-        summary: copy ? (copy.summary ?? copy.description) : row.summary,
-        url: copy?.detailUrl ?? copy?.url ?? row.url,
-        scope: row.scope,
-        year: row.year,
-        language: copy ? 'en' : 'fr',
-      };
-    });
   const content = el('div', undefined, 'en-panel en-stack');
   const heading = el('h2', 'Document catalogue');
   heading.tabIndex = -1;
@@ -165,16 +170,17 @@ export async function englishCatalogue(
   const next = el('button', 'Next page', 'en-action');
   navigation.append(previous, next);
   let page = 1;
-  function show(value: number) {
-    const range = pageRange(entries.length, value);
+  async function show(value: number) {
+    const range = pageRange(total, value);
+    const entries = await load(range.page);
     page = range.page;
-    count.textContent = entries.length
-      ? `${entries.length.toLocaleString('en-GB')} documents · Page ${range.page} of ${range.pages}`
+    count.textContent = total
+      ? `${total.toLocaleString('en-GB')} documents · Page ${range.page} of ${range.pages}`
       : 'No documents match these filters.';
     previous.disabled = page <= 1;
     next.disabled = page >= range.pages;
     list.replaceChildren(
-      ...entries.slice(range.start, range.end).map((entry) => {
+      ...entries.map((entry) => {
         const item = el('li');
         const title =
           safeAnswerLink(entry.title, entry.url) ?? el('span', entry.title);
@@ -199,20 +205,29 @@ export async function englishCatalogue(
     );
   }
   previous.type = next.type = 'button';
-  previous.addEventListener('click', () => {
-    show(page - 1);
-    heading.focus();
-  });
-  next.addEventListener('click', () => {
-    show(page + 1);
-    heading.focus();
-  });
-  show(1);
+  async function move(delta: number) {
+    const before = previous.disabled,
+      after = next.disabled;
+    previous.disabled = next.disabled = true;
+    count.textContent = 'Loading documents…';
+    try {
+      await show(page + delta);
+      heading.focus();
+    } catch {
+      previous.disabled = before;
+      next.disabled = after;
+      count.textContent =
+        'Could not load the requested page. The previous results are still available.';
+    }
+  }
+  previous.addEventListener('click', () => void move(-1));
+  next.addEventListener('click', () => void move(1));
+  await show(1);
   content.append(heading, count, list);
-  if (entries.length)
+  if (total)
     content.append(
       navigation,
-      exportActions(entries, book.sourceCommit, 'Export matching documents'),
+      exportActions(all, revision, 'Export matching documents'),
     );
   return { content, heading };
 }

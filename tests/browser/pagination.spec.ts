@@ -328,7 +328,7 @@ test('la pagination de recherche reste utilisable à 320 px avec le texte doubl�
 test('un index indisponible laisse une pagination HTML fonctionnelle', async ({
   page,
 }) => {
-  await page.route('**/api/corpus.json', (route) => route.abort());
+  await page.route('**/data/filtres/*.json', (route) => route.abort());
   await page.goto('/mesures/#candidate=lassalle');
   const catalogue = page.locator('#resultats');
   await expect(catalogue).toHaveAttribute('data-catalogue-state', 'error');
@@ -349,7 +349,7 @@ test('un index indisponible laisse une pagination HTML fonctionnelle', async ({
     .locator('#measure-filters [name=candidate]')
     .selectOption('lassalle');
   await expect(catalogue).toHaveAttribute('data-catalogue-state', 'error');
-  await page.unroute('**/api/corpus.json');
+  await page.unroute('**/data/filtres/*.json');
   await page.getByRole('button', { name: 'Filtrer', exact: true }).click();
   await expect(page.locator('#measure-count')).toHaveText(
     current.filter((m) => m.candidate === 'lassalle').length + ' résultats',

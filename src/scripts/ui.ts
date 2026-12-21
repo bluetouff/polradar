@@ -77,6 +77,7 @@ export async function publicData<T>(
     | '/en/radar/explorer/data.json'
     | '/api/presentations-en.json'
     | `/data/comparateur/${string}.json`
+    | `/data/filtres/${string}.json`
     | `/data/historique/${string}.json`,
   expectedDigest?: string,
 ): Promise<T> {
