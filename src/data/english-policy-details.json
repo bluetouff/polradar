@@ -15804,5 +15804,1400 @@
         "condition": "Once approved projects are complete."
       }
     }
+  },
+  "petit-pouvoir-legislatif-regions": {
+    "from": "02593dc6e2b4f2e9e346aed10d130d262d60b73652f156109e89a401c4cfa613",
+    "edition": "Philippe Petit’s 27 presidential proposals",
+    "locators": ["Proposal 1 · Give regions lawmaking powers."]
+  },
+  "petit-reconnaissance-territoires": {
+    "from": "f908adfd19b6fe91600402990e5e626414308601c0eed6d88d768b82bd4f34fd",
+    "edition": "Philippe Petit’s 27 presidential proposals",
+    "locators": ["Proposal 1, Articles 1 and 72-3."]
+  },
+  "petit-dotation-regionale": {
+    "from": "65f295c56bb6947edb90f7153767226cfe3e1f81f2ded51050efbafa0c4c6c11",
+    "edition": "Philippe Petit’s 27 presidential proposals",
+    "locators": [
+      "Proposal 2 · Adjust per-capita grants for territorial circumstances."
+    ]
+  },
+  "petit-reduire-agences-etat": {
+    "from": "f58344d7f52576d78541f67d50d2748880100cd73a227297aa5e82bcaf530a28",
+    "edition": "Philippe Petit’s 27 presidential proposals",
+    "locators": ["Proposal 3 · Reduce state agency numbers and staffing."]
+  },
+  "petit-statut-fonction-publique-territoriale": {
+    "from": "25bb819d680b1930f7a093b7f14ba8a6004d597c85aaed8a2cffd6d45fbfbc7a",
+    "edition": "Philippe Petit’s 27 presidential proposals",
+    "locators": [
+      "Proposal 3 · Make private-law contracts the default in local government."
+    ]
+  },
+  "petit-revaloriser-enseignants": {
+    "from": "14edfdcbda27358bf1f3a1f25bec7139dc40820c1672feb32f67b3cd3434d08e",
+    "edition": "Philippe Petit’s 27 presidential proposals",
+    "locators": ["Proposal 4 · Raise teacher pay."]
+  },
+  "petit-protection-scolaire": {
+    "from": "1a2b2eb62cf94d31eec1388b4506b8a5d4b3986e3f93196fba8669db0c058f65",
+    "edition": "Philippe Petit’s 27 presidential proposals",
+    "locators": [
+      "Proposal 4 · Create a school protection unit in every regional education authority."
+    ]
+  },
+  "petit-certificat-cm2": {
+    "from": "293632b97eca731212b96c173092808ee4b6e7aab196d9391a45080e41523fa3",
+    "edition": "Philippe Petit’s 27 presidential proposals",
+    "locators": [
+      "Proposal 5 · Reintroduce a primary school leaving certificate."
+    ]
+  },
+  "petit-lutter-decrochage": {
+    "from": "9fd68c0c5c40cf5783d023e7b9e067bc564f93ded6b88f786c4320954f152b01",
+    "edition": "Philippe Petit’s 27 presidential proposals",
+    "locators": ["Proposal 5, measures to prevent dropout."]
+  },
+  "petit-service-national": {
+    "from": "b138966604ab558e0ee0f69d50b4646bc28b429c3f81bd1c110241e156738412",
+    "edition": "Philippe Petit’s 27 presidential proposals",
+    "locators": ["Proposal 6 · Create a six- to nine-month national service."]
+  },
+  "petit-renovation-logements": {
+    "from": "3b897f903ebbd2a185f1690a549e742095bf520bdb350b64e71ba531df834598",
+    "edition": "Philippe Petit’s 27 presidential proposals",
+    "locators": ["Proposal 7, renovation target and fiscal measures."]
+  },
+  "petit-deblocage-indivision": {
+    "from": "d2836846b68b0504297ef5cd3761d790cdadcaa7cbcb5b396a14fbc59710148f",
+    "edition": "Philippe Petit’s 27 presidential proposals",
+    "locators": [
+      "Proposal 7 · Arrange sales of properties still held jointly by heirs."
+    ]
+  },
+  "petit-train-tram": {
+    "from": "36eafec65e5cb365c87ff7d246e5bc1c13ed6e1b4a33ce43d365f9db6950df2a",
+    "edition": "Philippe Petit’s 27 presidential proposals",
+    "locators": ["Proposal 8, network and regional plans."]
+  },
+  "petit-pret-jeunes-entrepreneurs": {
+    "from": "701c88282a7240213b4c2e830302666e42dc55e5acaa7a660d132bc30981bab9",
+    "edition": "Philippe Petit’s 27 presidential proposals",
+    "locators": ["Proposal 9, loan and eligibility conditions."]
+  },
+  "petit-revenu-minimum-universel": {
+    "from": "c39dcb5b26a9a140c95a2967dcc06aea611604ed643b36fc0da043d65f559414",
+    "edition": "Philippe Petit’s 27 presidential proposals",
+    "locators": ["Proposal 10, payment, adjustments and conditions."],
+    "amounts": [
+      {
+        "label": "Proposed basic universal minimum income",
+        "unit": "euros"
+      },
+      {
+        "label": "Proposed overseas rate",
+        "unit": "euros"
+      }
+    ]
+  },
+  "petit-smic-rmu": {
+    "from": "752b6c0f2c3cffb72876017bbad29a581e788ab7328ed041115a4534cdc78dde",
+    "edition": "Philippe Petit’s 27 presidential proposals",
+    "locators": ["Proposal 10, the proposed calculation for the minimum wage."],
+    "amounts": [
+      {
+        "label": "Minimum wage under the proposed income scheme",
+        "unit": "€",
+        "condition": "The programme pairs this wage with payment of the universal minimum income."
+      }
+    ]
+  },
+  "petit-deux-options-retraite": {
+    "from": "d1276e97fdcbe3ee44974c24131ee24000143b8abe85190cc48b963616e4f38b",
+    "edition": "Philippe Petit’s 27 presidential proposals",
+    "locators": [
+      "Proposal 11 · Tie pension age and contribution years to two working-time options."
+    ]
+  },
+  "petit-cumul-emploi-retraite": {
+    "from": "fa2752d26051818be9c7ebb5787ae569ce6b4681872d7804d1cfdd1155be3bdb",
+    "edition": "Philippe Petit’s 27 presidential proposals",
+    "locators": [
+      "Proposal 11 · Remove restrictions on working while drawing a pension."
+    ]
+  },
+  "petit-maisons-sante": {
+    "from": "04c260b2899b9cf8bf26abb0a494da859d9299737a8cff48ffb1c0654bf9f843",
+    "edition": "Philippe Petit’s 27 presidential proposals",
+    "locators": ["Proposal 12, target and location of doctors."]
+  },
+  "petit-economie-bleue": {
+    "from": "f2db50cff94ead957415b4b7c4e66f4980c1e14e8dfc7b2edbc21fb9bf8e9c2c",
+    "edition": "Philippe Petit’s 27 presidential proposals",
+    "locators": ["Proposal 13, Blue Economy 2030 plan."]
+  },
+  "petit-otan-dissuasion": {
+    "from": "82910b3aefc89220f265d8664bdade10cfd2cb36ce6be7eb49d86503f1ceb14c",
+    "edition": "Philippe Petit’s 27 presidential proposals",
+    "locators": [
+      "Proposal 14 · Remain an active NATO member with independent deterrence."
+    ]
+  },
+  "petit-palestine-diplomatie": {
+    "from": "91a148503b54b1fb28c7b44eecdfe50743e5197672560547c7b81fca4ab77719",
+    "edition": "Philippe Petit’s 27 presidential proposals",
+    "locators": [
+      "Proposal 15 · Support a two-state solution and a French embassy in the West Bank."
+    ]
+  },
+  "petit-peines-forces-ordre": {
+    "from": "5db3a96ee76461939c685dc1922053060caefd7915548eef2dd6ea4a5d7752e6",
+    "edition": "Philippe Petit’s 27 presidential proposals",
+    "locators": [
+      "Proposal 16 · Create minimum penalties for specified offences against police."
+    ]
+  },
+  "petit-encadrement-manifestations": {
+    "from": "bef71d5b7f4399fa84efb6e5f38155dd1d938f838f26d7edf533b3446d4a84ef",
+    "edition": "Philippe Petit’s 27 presidential proposals",
+    "locators": [
+      "Proposal 17 · Tighten protest rules and compensate businesses promptly."
+    ]
+  },
+  "petit-revoir-execution-provisoire": {
+    "from": "32fa1c736206a191202e33f0370d3647326ffad4ad90842632e90a94aef76e23",
+    "edition": "Philippe Petit’s 27 presidential proposals",
+    "locators": [
+      "Proposal 18 · Require fuller reasons and faster review of provisional enforcement."
+    ]
+  },
+  "petit-execution-oqtf": {
+    "from": "88899a8d2e0f6751c9b8034bef2afcb86d41c7ee78db2c2a8ac396638f318d87",
+    "edition": "Philippe Petit’s 27 presidential proposals",
+    "locators": [
+      "Proposal 19 · Speed up enforcement of orders to leave France."
+    ]
+  },
+  "petit-quotas-immigration": {
+    "from": "c32efcab87e7be94b4860d72479c0cc4418742a968ad43fecfccaa002a77b81b",
+    "edition": "Philippe Petit’s 27 presidential proposals",
+    "locators": [
+      "Proposal 20 · Set annual entry quotas and integration conditions."
+    ]
+  },
+  "petit-asile-delai-travail": {
+    "from": "3dd849fb23bd54db5e022ec2704790641e1b2545f07ef4c6547d8fd8727f877d",
+    "edition": "Philippe Petit’s 27 presidential proposals",
+    "locators": [
+      "Proposal 21 · Process asylum claims within three months and allow work on arrival."
+    ]
+  },
+  "petit-taxation-logements-vides": {
+    "from": "8cd27b107057b4db1ae04fe9595dd18f93816ffd93c462fb2e03a90ab10c9bc4",
+    "edition": "Philippe Petit’s 27 presidential proposals",
+    "locators": ["Proposal 22 · Tax vacant homes at increasing rates."]
+  },
+  "petit-squat-expulsion": {
+    "from": "31c884cc07d07abf7e2e5b829935a957d4bad3e0cbd3a93b0a2c15552912112f",
+    "edition": "Philippe Petit’s 27 presidential proposals",
+    "locators": ["Proposal 23, eviction and protection for owners."]
+  },
+  "petit-construction-300000": {
+    "from": "830fa3356c37d73a947507387951e3f14db932ce64f8b278b7a9e74dac09df7f",
+    "edition": "Philippe Petit’s 27 presidential proposals",
+    "locators": ["Proposal 24, construction target and options."]
+  },
+  "petit-traite-reforestation": {
+    "from": "20476ed4d0eaf8b7b3d60ef99f61e0e379d920730c3d9cf6069ed93b81b0149a",
+    "edition": "Philippe Petit’s 27 presidential proposals",
+    "locators": ["Proposal 25 · Propose a binding global reforestation treaty."]
+  },
+  "petit-depollution-chlordecone": {
+    "from": "85da0e4947c4b254488f3e19ee3bc706fba399cbf44ee97071aa537a3c460fd5",
+    "edition": "Philippe Petit’s 27 presidential proposals",
+    "locators": [
+      "Proposal 26 · Create a sector to remediate contaminated soils."
+    ]
+  },
+  "petit-pollution-marine-plastiques": {
+    "from": "506c98155b4e1f3dd04341ba7b0127a53d8b9b6501c3e47d947fc2d201149271",
+    "edition": "Philippe Petit’s 27 presidential proposals",
+    "locators": [
+      "Proposal 27 · Intercept plastic waste in rivers and expand collection at ports."
+    ]
+  },
+  "petit-gestion-sargasses": {
+    "from": "87beccb4aa093ec5c4e1299a74a02935da6b75025a039f28022ed822fe17b1c5",
+    "edition": "Philippe Petit’s 27 presidential proposals",
+    "locators": [
+      "Proposal 27 · Coordinate sargassum monitoring and collection in the Caribbean."
+    ]
+  },
+  "petit-plan-financement": {
+    "from": "5d4310f912d7ccc9df7efaa384698026d57ecec6528f3f2ab81acd8640aef5f0",
+    "edition": "Philippe Petit’s 27 presidential proposals",
+    "locators": [
+      "Programme section · Use the programme’s projected surplus to reduce debt."
+    ],
+    "amounts": [
+      {
+        "label": "Projected savings",
+        "unit": "billion euros"
+      },
+      {
+        "label": "Projected extra revenue",
+        "unit": "billion euros"
+      },
+      {
+        "label": "Projected cost",
+        "unit": "billion euros"
+      },
+      {
+        "label": "Projected balance for debt reduction",
+        "unit": "billion euros"
+      }
+    ]
+  },
+  "brant-assemblees-citoyennes": {
+    "from": "9ae39a1d30e79a88a6a51409c41bd8823086150b49c964eb5a7a68f338ce70e9",
+    "edition": "Za Charia, July 2024 version 1.0, presented by Thomas Brant for 2027",
+    "locators": ["PDF page 21, section 1.3.1 · Create citizens’ assemblies."]
+  },
+  "brant-proportionnelle": {
+    "from": "fad36af5a43cdf2c1dc8cde8a1366c19fe3321603cc5278c2bd7693b2170f84b",
+    "edition": "Za Charia, July 2024 version 1.0, presented by Thomas Brant for 2027",
+    "locators": [
+      "PDF page 21, section 1.3.2 · Expand proportional representation."
+    ]
+  },
+  "brant-conseil-constitutionnel": {
+    "from": "919c72a8c32dc864ddcca3ae61788debb344745e6004682d4d83ce6e5c58d8fe",
+    "edition": "Za Charia, July 2024 version 1.0, presented by Thomas Brant for 2027",
+    "locators": [
+      "PDF page 22, section 1.3.5 · Reform the Constitutional Council."
+    ]
+  },
+  "brant-plateforme-candidatures": {
+    "from": "7800375b5fe00a540e2956291039c76d746086f42ddb241e9da2ed067ada8f03",
+    "edition": "Za Charia, July 2024 version 1.0, presented by Thomas Brant for 2027",
+    "locators": [
+      "PDF page 22, section 1.4.1 · Open pre-candidacies on a public platform."
+    ]
+  },
+  "brant-parrainages-citoyens": {
+    "from": "08f250ea9e92b4ed653a46e349e1f00f65aac2466f83877c0d13b0125fab8059",
+    "edition": "Za Charia, July 2024 version 1.0, presented by Thomas Brant for 2027",
+    "locators": ["Campaign website, section on opening up candidacy."]
+  },
+  "brant-livret-electoral": {
+    "from": "3be71747dd8dbb9c8027e31438f5cf6346764675b36519446c34c615a8ec53fc",
+    "edition": "Za Charia, July 2024 version 1.0, presented by Thomas Brant for 2027",
+    "locators": [
+      "PDF page 23, section 1.4.3 · Publish a common election booklet for all candidates."
+    ]
+  },
+  "brant-vote-notation": {
+    "from": "a8dd86c18b41adaf9bd1744ef86c9ffbf79d21c62f18e6b9e58b2299ebecd166",
+    "edition": "Za Charia, July 2024 version 1.0, presented by Thomas Brant for 2027",
+    "locators": [
+      "PDF page 25, section 1.4.6 · Let voters score multiple candidates."
+    ]
+  },
+  "brant-revocation-elus": {
+    "from": "7318ebf81196d8604eea2a8e93d4c9c4fdbeebe0ec196dbdc7102e9cac892f20",
+    "edition": "Za Charia, July 2024 version 1.0, presented by Thomas Brant for 2027",
+    "locators": [
+      "Campaign website, democracy subsection of the programme summary."
+    ]
+  },
+  "brant-conseils-frontaliers": {
+    "from": "8988b6c60f519af51a840b83e4bc84d95b578ec2db6df70b44bdc2de90577d44",
+    "edition": "Za Charia, July 2024 version 1.0, presented by Thomas Brant for 2027",
+    "locators": [
+      "PDF page 30, section 1.6.1 · Create cross-border councils for shared policies."
+    ]
+  },
+  "brant-loi-racine": {
+    "from": "28eefcc8d9645ea3bedd9d051c7fcb2dfb488567cef69697496f7fa93ed375bc",
+    "edition": "Za Charia, July 2024 version 1.0, presented by Thomas Brant for 2027",
+    "locators": ["PDF page 33, section 1.8, with the procedure on page 34."]
+  },
+  "brant-transition-scic": {
+    "from": "6ee5668d27c3e33841e19bec74506f33f9f26369e959cbb4cc2e998505d091aa",
+    "edition": "Za Charia, July 2024 version 1.0, presented by Thomas Brant for 2027",
+    "locators": [
+      "PDF page 39, section 2.2 · Promote the conversion of businesses to public-interest cooperatives."
+    ]
+  },
+  "brant-constitution-enfance": {
+    "from": "c549e1a7490d2ca2d7f4f22d41a7ce937ba1fc0e0446b8a3b63da5c1474f7210",
+    "edition": "Za Charia, July 2024 version 1.0, presented by Thomas Brant for 2027",
+    "locators": [
+      "PDF page 41, section 3.1 · Make child protection a constitutional priority."
+    ]
+  },
+  "brant-sejours-parentaux": {
+    "from": "12d9607791c51b74c8809c6161ad126e13223b2552c99a5672896c854e11f9c4",
+    "edition": "Za Charia, July 2024 version 1.0, presented by Thomas Brant for 2027",
+    "locators": ["PDF page 42, sections 3.2.1 and 3.2.2."]
+  },
+  "brant-ministere-enfance": {
+    "from": "fdd0ba6224c3d0934e4b6120434c7f4faffde73fafe4d6922fb98c7b2e490f4f",
+    "edition": "Za Charia, July 2024 version 1.0, presented by Thomas Brant for 2027",
+    "locators": ["PDF page 43, sections 3.3.1 and 3.3.2."]
+  },
+  "brant-information-enfants": {
+    "from": "3254c8c56166cb7186df354806abaa856ba464e4ba2b0233a050c82eb74bedc9",
+    "edition": "Za Charia, July 2024 version 1.0, presented by Thomas Brant for 2027",
+    "locators": ["PDF page 45, sections 3.4.1 and 3.4.2."]
+  },
+  "brant-pharmacie-cooperative": {
+    "from": "4ab5686c7117f8cb3de25db4b32d9b80d0e3dbed439ec55a26ad1134d3b6a05a",
+    "edition": "Za Charia, July 2024 version 1.0, presented by Thomas Brant for 2027",
+    "locators": [
+      "PDF page 46, section 3.5 · Organise the pharmaceutical sector as a cooperative network."
+    ]
+  },
+  "brant-deserts-medicaux": {
+    "from": "133403fd8c080e97a9f5348a90915bf4aad2569ac56c0afd29a8d24397b4ab5f",
+    "edition": "Za Charia, July 2024 version 1.0, presented by Thomas Brant for 2027",
+    "locators": ["PDF page 46, section 3.6, with details on page 47."]
+  },
+  "brant-prevention-addictions": {
+    "from": "536050b482127c1173d05b8bd9bc1c7dd7b979eb54f472195e83983659ad0603",
+    "edition": "Za Charia, July 2024 version 1.0, presented by Thomas Brant for 2027",
+    "locators": [
+      "PDF page 47, section 3.7 · Expand prevention and support for addictions."
+    ]
+  },
+  "brant-cannabis-cooperative": {
+    "from": "1495bb54f39b881c5927e929670a6ae43abbf58d36009be03844d397ca4445c5",
+    "edition": "Za Charia, July 2024 version 1.0, presented by Thomas Brant for 2027",
+    "locators": [
+      "PDF page 56, section 3.9 · Create a cooperative to grow and sell cannabis."
+    ]
+  },
+  "brant-fin-de-vie": {
+    "from": "774f482950e9950e4cf6d8ffc70425375111d9d3961bd3d20dd29a2e72989db4",
+    "edition": "Za Charia, July 2024 version 1.0, presented by Thomas Brant for 2027",
+    "locators": ["PDF page 58, sections 4.2.1 and 4.2.2."]
+  },
+  "brant-identite-genre": {
+    "from": "e982367b9bfd96e07b8831e7bd30ae5c7cfef2e3babf338fc241e1799c52c9ba",
+    "edition": "Za Charia, July 2024 version 1.0, presented by Thomas Brant for 2027",
+    "locators": ["PDF page 60, section 4.3, point 1."]
+  },
+  "brant-classes-college-lycee": {
+    "from": "552d82e92c0d5ef7e142c62481ae63ca0179d4fa20f6055ca2a6d0f3151163fe",
+    "edition": "Za Charia, July 2024 version 1.0, presented by Thomas Brant for 2027",
+    "locators": ["PDF page 68, section 5.1, class sizes."],
+    "metrics": {
+      "taille-classe-college": {
+        "label": "Proposed lower secondary cap",
+        "unit": "pupils"
+      },
+      "taille-classe-lycee": {
+        "label": "Proposed upper secondary cap",
+        "unit": "pupils"
+      }
+    }
+  },
+  "brant-internats": {
+    "from": "787a006fa7aa5d991d0703aa53ee6320707a87753741bce4678c37ec7915a81e",
+    "edition": "Za Charia, July 2024 version 1.0, presented by Thomas Brant for 2027",
+    "locators": ["PDF page 69, section 5.3 · Expand school boarding provision."]
+  },
+  "brant-voyages-scolaires": {
+    "from": "f97c4d8e827571e14508493c2da5022f8f4b4032a74432128ec570d1d09cd7cd",
+    "edition": "Za Charia, July 2024 version 1.0, presented by Thomas Brant for 2027",
+    "locators": [
+      "PDF page 70, section 5.5 · Provide one school trip per class each year."
+    ]
+  },
+  "brant-civisme-medias-securite-routiere": {
+    "from": "e82996478943048561e96060b62ff67cb1899003276fa9e7eb95e018a9b381f0",
+    "edition": "Za Charia, July 2024 version 1.0, presented by Thomas Brant for 2027",
+    "locators": ["PDF page 72, section 5.7, continued on page 73."]
+  },
+  "brant-histoire-regionale": {
+    "from": "230a6e8288b8441a86d5e6fbcef1b59172506bed67a295e6fd418fb1c90c03e0",
+    "edition": "Za Charia, July 2024 version 1.0, presented by Thomas Brant for 2027",
+    "locators": [
+      "PDF page 73, section 5.8.1 · Create a regional history and culture module."
+    ]
+  },
+  "brant-cuisine-jardinage": {
+    "from": "ee20392c863d68aa80c9e6892b6ab491a6704a818c9dae5e21b44f075dffb797",
+    "edition": "Za Charia, July 2024 version 1.0, presented by Thomas Brant for 2027",
+    "locators": [
+      "PDF page 75, section 5.9 · Teach cooking and gardening in lower secondary school."
+    ]
+  },
+  "brant-cantine-gratuite": {
+    "from": "44b8f468af573264233160555cbd237086cf5c9dae00e33d1119166c72e9ca2d",
+    "edition": "Za Charia, July 2024 version 1.0, presented by Thomas Brant for 2027",
+    "locators": [
+      "PDF page 76, section 5.10.1 · Make school meals free for all pupils."
+    ]
+  },
+  "brant-service-agricole-artisanal": {
+    "from": "2a3a806cb12b44e2d00afced5fe1ef5229efdb8ed05130fec396549c4ae582b3",
+    "edition": "Za Charia, July 2024 version 1.0, presented by Thomas Brant for 2027",
+    "locators": [
+      "PDF page 78, section 5.12 · Create a mandatory agricultural and craft service."
+    ]
+  },
+  "brant-bourses-regionales": {
+    "from": "166cf1a3f0bc35a4517f1bd999c2b0ba3b79afa27a064b4a5707440ffcb04a5e",
+    "edition": "Za Charia, July 2024 version 1.0, presented by Thomas Brant for 2027",
+    "locators": ["PDF page 80, section 6.1 · Create regional stock exchanges."]
+  },
+  "brant-foncieres-commerce": {
+    "from": "0a1fb773915ce8d51c3facdd6c39a786ca596d71ac03be769ef9b9525b8ce311",
+    "edition": "Za Charia, July 2024 version 1.0, presented by Thomas Brant for 2027",
+    "locators": [
+      "PDF page 81, section 6.2 · Create property organisations for local retailers."
+    ]
+  },
+  "brant-fonciere-logements": {
+    "from": "435f8c87156e02635f90af3663505be132f0dfe44458b1c5f37714822b19d150",
+    "edition": "Za Charia, July 2024 version 1.0, presented by Thomas Brant for 2027",
+    "locators": [
+      "PDF page 82, section 6.3 · Create housing property cooperatives."
+    ]
+  },
+  "brant-reservation-touristique": {
+    "from": "b657744b881fe3f34642d338545a4351b3bb320e2bdd32e1c8c3426a4d0b9d57",
+    "edition": "Za Charia, July 2024 version 1.0, presented by Thomas Brant for 2027",
+    "locators": [
+      "PDF page 83, section 6.4 · Create a cooperative tourism booking platform."
+    ]
+  },
+  "brant-fermes-publiques-scic": {
+    "from": "b8301416bcf300dce891a753fe30ee9c74ed14360e021a2ea56d40d69839033d",
+    "edition": "Za Charia, July 2024 version 1.0, presented by Thomas Brant for 2027",
+    "locators": [
+      "PDF page 84, section 6.5 · Create public farms as public-interest cooperatives."
+    ]
+  },
+  "brant-plafond-patrimoine": {
+    "from": "e36cfc1caacd4021f5e3633e6fffe0a0b1e99b26e0974602542f36a526856f2b",
+    "edition": "Za Charia, July 2024 version 1.0, presented by Thomas Brant for 2027",
+    "locators": ["PDF page 85, section 6.6, point 4, continued on page 86."]
+  },
+  "brant-retraite-soixante": {
+    "from": "e12ac5afbbc2abd907116e50d736bf8dbea144535843da799aa1a5c6e4595980",
+    "edition": "Za Charia, July 2024 version 1.0, presented by Thomas Brant for 2027",
+    "locators": ["PDF page 86, section 6.7, point 1."],
+    "metrics": {
+      "age-depart": {
+        "label": "Target retirement age",
+        "unit": "years"
+      }
+    }
+  },
+  "brant-revenu-minimum-retraite": {
+    "from": "75fb79b1b20754eb57ab07081f2ceb2c0c93d13362236a01bd99a4409036e78e",
+    "edition": "Za Charia, July 2024 version 1.0, presented by Thomas Brant for 2027",
+    "locators": ["PDF page 87, section 6.7, points 2 and 3."]
+  },
+  "brant-lieux-vacants": {
+    "from": "f130b3e4cf1ea931faf72a3ae0ba19fd186879290ee25c2b154f06edf054e696",
+    "edition": "Za Charia, July 2024 version 1.0, presented by Thomas Brant for 2027",
+    "locators": ["PDF page 89, section 7.1, continued on page 90."]
+  },
+  "brant-hebergement-nature": {
+    "from": "424810d3f9abacfae0630ca46bd0488d76a3484f34038bf16fcb5ce0f1cf1625",
+    "edition": "Za Charia, July 2024 version 1.0, presented by Thomas Brant for 2027",
+    "locators": [
+      "PDF page 90, section 7.2 · Create accommodation in natural settings."
+    ]
+  },
+  "brant-art-therapie": {
+    "from": "8a2f1fc8806aa0549d07845e4dd6a3ec9d04c17d39c1b8d57c65789ee9aa1140",
+    "edition": "Za Charia, July 2024 version 1.0, presented by Thomas Brant for 2027",
+    "locators": ["PDF page 93, section 8.3 · Expand arts therapy."]
+  },
+  "brant-echange-migratoire": {
+    "from": "f80bf22b90e22975bb5f6886afe8350a027773557aef710407e3aaf40069982c",
+    "edition": "Za Charia, July 2024 version 1.0, presented by Thomas Brant for 2027",
+    "locators": ["PDF page 95, section 9.1, continued on pages 96–97."]
+  },
+  "brant-sejours-integration": {
+    "from": "3247bad284c79099f73b819bd8cff916c7fd442534d28c7b8a78dda911a83fe5",
+    "edition": "Za Charia, July 2024 version 1.0, presented by Thomas Brant for 2027",
+    "locators": ["PDF page 97, section 9.2, continued on pages 98–99."]
+  },
+  "brant-ia-justice-police": {
+    "from": "677c4164cfef50ff651ef321e9ff0a68da137d2437ba03e80a8e1384bb057db3",
+    "edition": "Za Charia, July 2024 version 1.0, presented by Thomas Brant for 2027",
+    "locators": [
+      "PDF page 100, section 10.1 · Introduce AI tools in policing and justice."
+    ]
+  },
+  "brant-avocats-service-public": {
+    "from": "8ab7f026a66ceaf78649a3309aef66299092b397d18fc3b86f19de7004049bc5",
+    "edition": "Za Charia, July 2024 version 1.0, presented by Thomas Brant for 2027",
+    "locators": [
+      "PDF page 101, section 10.2 · Create a public service of salaried lawyers."
+    ]
+  },
+  "brant-fusion-forces-securite": {
+    "from": "62a209c58c7bfcdecc8af0e0df90b5f1c74e24cc2b9c9ce322b3ce6ec531fd97",
+    "edition": "Za Charia, July 2024 version 1.0, presented by Thomas Brant for 2027",
+    "locators": ["PDF page 102, section 10.3 · Unify security forces."]
+  },
+  "brant-pompiers-equipements": {
+    "from": "4edb5c7129a47aa33204af70ca19f5f6d9be2ad267dbfb9ffc38a5d0b35cf360",
+    "edition": "Za Charia, July 2024 version 1.0, presented by Thomas Brant for 2027",
+    "locators": [
+      "PDF page 104, section 10.4 · Improve equipment for emergency services."
+    ]
+  },
+  "brant-recycleries-cooperatives": {
+    "from": "0d815d632d99292104e64718e9a4fc30f42e50ca27b1758e7fe8cc834b150548",
+    "edition": "Za Charia, July 2024 version 1.0, presented by Thomas Brant for 2027",
+    "locators": [
+      "PDF page 105, section 11.1 · Create public recycling and reuse cooperatives."
+    ]
+  },
+  "brant-petits-reacteurs": {
+    "from": "8bea2e92b58f294018fda9b758f55f285e09f91cff4a858ee88e3a6f4909e77b",
+    "edition": "Za Charia, July 2024 version 1.0, presented by Thomas Brant for 2027",
+    "locators": [
+      "PDF page 107, section 11.2 · Develop small modular nuclear reactors."
+    ]
+  },
+  "brant-solaire-concentration": {
+    "from": "9971cd65d743320fcc89d763c6bb785d482543c58700d3f86ff7f9d08ec31a91",
+    "edition": "Za Charia, July 2024 version 1.0, presented by Thomas Brant for 2027",
+    "locators": [
+      "PDF page 109, section 11.3 · Develop concentrated solar power plants."
+    ]
+  },
+  "brant-protection-oceans": {
+    "from": "c5ae59755d7cd1db90c4a863111e98106a2a77705466257cee21352277f19c09",
+    "edition": "Za Charia, July 2024 version 1.0, presented by Thomas Brant for 2027",
+    "locators": [
+      "PDF page 111, section 11.4 · Expand protection for marine ecosystems."
+    ]
+  },
+  "brant-telepheriques-urbains": {
+    "from": "2b62a9e967b3fee7fdb6bbee118abf095d55195ef9515e39c1cc3105718694af",
+    "edition": "Za Charia, July 2024 version 1.0, presented by Thomas Brant for 2027",
+    "locators": [
+      "PDF page 120, section 12.4 · Build cable car lines in underserved areas."
+    ]
+  },
+  "brant-autonomie-outre-mer": {
+    "from": "9a99b99881d371d15fb8db67ea386ca596c29e4e8cb9f3d1c03937647a564df6",
+    "edition": "Za Charia, July 2024 version 1.0, presented by Thomas Brant for 2027",
+    "locators": [
+      "PDF page 122, section 13.1 · Increase the autonomy of overseas territories."
+    ]
+  },
+  "brant-fiscalite-travailleurs-mobiles": {
+    "from": "bc81c1889ff7b3779eef8dbc823cc038c67a1e83a26c3f5c96bc939889cf340c",
+    "edition": "Za Charia, July 2024 version 1.0, presented by Thomas Brant for 2027",
+    "locators": [
+      "PDF page 123, section 14.1 · Apportion tax on mobile workers across EU countries."
+    ]
+  },
+  "brant-diplomes-europeens": {
+    "from": "2eee2fe10cdee0187c814b7ddc77d77e5c530d33b541ca4c4bc75295a465f7ee",
+    "edition": "Za Charia, July 2024 version 1.0, presented by Thomas Brant for 2027",
+    "locators": ["PDF page 123, section 14.2, continued on page 124."]
+  },
+  "brant-redistribuer-impots-education": {
+    "from": "d1aad60549e673889b17a8617abba079bf95a54345ab05e20b00d092ccb8bfd0",
+    "edition": "Za Charia, July 2024 version 1.0, presented by Thomas Brant for 2027",
+    "locators": ["PDF page 124, section 14.3, continued on page 125."]
+  },
+  "brant-sortie-otan-defense-europeenne": {
+    "from": "00e5173e8c41e3accbc7d7f895c06ffc4a7d03b4d8691be33557251d77dcdb7f",
+    "edition": "Za Charia, July 2024 version 1.0, presented by Thomas Brant for 2027",
+    "locators": ["PDF page 125, section 14.4, continued on page 126."]
+  },
+  "brant-industrie-strategique-europe": {
+    "from": "54421dac5a025fae1b027e05c03c7d157c2d981f2c0fccc6f853da8015bc641d",
+    "edition": "Za Charia, July 2024 version 1.0, presented by Thomas Brant for 2027",
+    "locators": [
+      "PDF page 126, section 14.5 · Coordinate strategic industrial investment in Europe."
+    ]
+  },
+  "brant-cooperation-afrique": {
+    "from": "aec12aa90c67f94c3d9403062c4fca4861343acbf16e6e37c627f58772c1e417",
+    "edition": "Za Charia, July 2024 version 1.0, presented by Thomas Brant for 2027",
+    "locators": [
+      "PDF page 128, section 15.1 · Develop partnerships with African countries."
+    ]
+  },
+  "brant-cooperation-moyen-orient": {
+    "from": "42c151b94852affd7f58fa132aa6c9dbf2165590b2775f61f2749b409c15e476",
+    "edition": "Za Charia, July 2024 version 1.0, presented by Thomas Brant for 2027",
+    "locators": [
+      "PDF page 129, section 15.2 · Support dialogue and conflict resolution initiatives in the Middle East."
+    ]
+  },
+  "brant-cooperation-educative-asie": {
+    "from": "c9c0c852e8a09b2a29b5c0f5375bb1599a6607d2b75c3727782e11b3928204fb",
+    "edition": "Za Charia, July 2024 version 1.0, presented by Thomas Brant for 2027",
+    "locators": [
+      "PDF page 130, section 15.3 · Create bilateral educational exchanges with Asian countries."
+    ]
+  },
+  "brant-moderniser-defense": {
+    "from": "b2cb4113266f5971bdd5b1b976e9f633dc1cd1e18b6c49c303bb08e055eccf38",
+    "edition": "Za Charia, July 2024 version 1.0, presented by Thomas Brant for 2027",
+    "locators": ["PDF page 132, chapter 16, points 1 and 2."]
+  },
+  "raeymaekers-gouvernement-technique": {
+    "from": "2952de2df644b2f7acd248cbcff79d9a6b7a26b4bb69e71535afaa044594dabd",
+    "edition": "Guido Raeymaekers’s 2027 presidential programme",
+    "locators": ["Programme section · Appoint a government of specialists."]
+  },
+  "raeymaekers-referendums-societaux": {
+    "from": "8c0288f4b819e37ef6f710c3070f79dbbfc3db1b3f56ae66a9f8670d2f8b7d62",
+    "edition": "Guido Raeymaekers’s 2027 presidential programme",
+    "locators": ["Programme section · Put social issues to a referendum."]
+  },
+  "raeymaekers-diplome-elus": {
+    "from": "a5a1d4d1e45f3cfac67eaf650c0e483ca0c6266c10f23dd4c96b30cc3d66df08",
+    "edition": "Guido Raeymaekers’s 2027 presidential programme",
+    "locators": [
+      "Programme section · Require a master’s-level qualification to serve in assemblies."
+    ]
+  },
+  "raeymaekers-bureaux-suggestions": {
+    "from": "a43084b58dd058d7f4de65bdccfae4a089bee8cae5eada3d95de982d0d10e4e5",
+    "edition": "Guido Raeymaekers’s 2027 presidential programme",
+    "locators": [
+      "Programme section · Create offices to collect suggestions and reports."
+    ]
+  },
+  "raeymaekers-revision-lois": {
+    "from": "849d556f0101ef58f983c7044c450e421039ff979e01231c7e126f7076edf415",
+    "edition": "Guido Raeymaekers’s 2027 presidential programme",
+    "locators": [
+      "Programme section · Prioritise repealing, simplifying and implementing existing laws."
+    ]
+  },
+  "raeymaekers-aides-degressives": {
+    "from": "8e2df22698fc05a53137d1bb45d1228ee7917069bc7edf6e8630b2b30787f78d",
+    "edition": "Guido Raeymaekers’s 2027 presidential programme",
+    "locators": [
+      "Programme section · Time-limit and taper the benefits mentioned."
+    ]
+  },
+  "raeymaekers-classes-niveau": {
+    "from": "22de8b5adbe32f8a918b2efe38c78fb3d6ed7118df5e9c873178648c5e252540",
+    "edition": "Guido Raeymaekers’s 2027 presidential programme",
+    "locators": ["Programme section · Group pupils into ability-based classes."]
+  },
+  "raeymaekers-production-protectionnisme": {
+    "from": "cb8a6fe6b1b52259d17d957492714bb6215486b6478556d55caaef7b895d3435",
+    "edition": "Guido Raeymaekers’s 2027 presidential programme",
+    "locators": ["Programme section · Support targeted economic protectionism."]
+  },
+  "raeymaekers-federation-europeenne": {
+    "from": "673f32bb055c893a2310693df7a428a1891587380d004459eda2ccee0774a23f",
+    "edition": "Guido Raeymaekers’s 2027 presidential programme",
+    "locators": [
+      "Programme section · Give shared competences to a European federation.",
+      "Movement’s index, Europe section."
+    ]
+  },
+  "raeymaekers-reduire-depenses": {
+    "from": "71f071b7a32089032fafb58aeef2618ed25505aec4a53e0c6c68f41721afa903",
+    "edition": "Guido Raeymaekers’s 2027 presidential programme",
+    "locators": [
+      "Programme section · Reduce public spending the candidate considers wasteful."
+    ]
+  },
+  "raeymaekers-socle-soins": {
+    "from": "09c4aee066f0f90a88d744fa16462ef7f2b768abb69eba6e826ff0aee113f589",
+    "edition": "Guido Raeymaekers’s 2027 presidential programme",
+    "locators": ["Programme section · Narrow the range of reimbursable care."]
+  },
+  "raeymaekers-ticket-moderateur": {
+    "from": "2e1d4ff5e184d101230c539d2e790ea9c286bcbd96628e3d734d9cf87be045c7",
+    "edition": "Guido Raeymaekers’s 2027 presidential programme",
+    "locators": ["Programme section · Restore a non-reimbursable copayment."]
+  },
+  "raeymaekers-conciliation": {
+    "from": "6120cd8148837f8534a39b5d6df362cd8cf26e93380cd1501c5ef939aae844ac",
+    "edition": "Guido Raeymaekers’s 2027 presidential programme",
+    "locators": ["Programme section · Expand the use of conciliation."]
+  },
+  "raeymaekers-reste-charge-aide-juridictionnelle": {
+    "from": "c71b906423de80853347ecc3b2f433e725cf0029c84dbbd003a6b564da7cbb23",
+    "edition": "Guido Raeymaekers’s 2027 presidential programme",
+    "locators": [
+      "Programme section · Require legal aid recipients to cover part of their costs."
+    ]
+  },
+  "raeymaekers-magistrats-quarante-ans": {
+    "from": "c5173f3afe8d2b5646cbc3351fbe9bf0f6789dc1f43dade0187112e474f38f45",
+    "edition": "Guido Raeymaekers’s 2027 presidential programme",
+    "locators": ["Sections on justice and the cursus honorum."],
+    "metrics": {
+      "age-concours": {
+        "label": "Proposed minimum age for the examination",
+        "unit": "years"
+      }
+    }
+  },
+  "raeymaekers-asile-politique": {
+    "from": "1bd41c697495ce2166418a6f6f9c25183e20f64d18c14520057ce646ae3df3ea",
+    "edition": "Guido Raeymaekers’s 2027 presidential programme",
+    "locators": ["Programme section · Reserve asylum for political grounds."]
+  },
+  "raeymaekers-sejour-engagement-armee": {
+    "from": "f253f640117b7e3d8dcfe143b18112ea44da12823e2b561067fba6c953a83c75",
+    "edition": "Guido Raeymaekers’s 2027 presidential programme",
+    "locators": [
+      "Programme section · Offer a residence permit after one year of military service."
+    ]
+  },
+  "zieba-priorite-dette": {
+    "from": "d88718938bd9f5f97a7ada4862c67ee3681488b625c1ccb7b3498bd682b6a20d",
+    "edition": "Pierre-Frédéric Zieba’s 2027 campaign documents",
+    "locators": [
+      "Public profile, paragraphs on debt and new spending.",
+      "PDF page 1, exception for disability policy."
+    ]
+  },
+  "zieba-fiscalite-remboursement": {
+    "from": "7437a00ba2d62c20c071f1030059960327d6b6f2704595ea4fa7c0c571610eef",
+    "edition": "Pierre-Frédéric Zieba’s 2027 campaign documents",
+    "locators": ["Public profile, paragraphs on tax revenue and repayments."]
+  },
+  "zieba-accessibilite-handicap": {
+    "from": "e17caa1ed6bbccc164e1746a30a1da163ba0861b64e33a35d4916b2530fcca17",
+    "edition": "Pierre-Frédéric Zieba’s 2027 campaign documents",
+    "locators": [
+      "PDF page 1 · Use the five-year term to bring accessibility facilities into compliance."
+    ]
+  },
+  "alric-protection-enfance": {
+    "from": "8b872a72bc01d88efc47aeec9ea7554c9c830ad5e138d4f3af65b9ef89e1ecf5",
+    "edition": "Sophie Alric’s 2027 campaign priorities",
+    "locators": ["Public profile, paragraph on her campaign priorities."]
+  },
+  "alric-participation-citoyenne": {
+    "from": "3655b9044902acaf9fd939f4ef8e402003feba51fc54b11d2119cceca0faaecf",
+    "edition": "Sophie Alric’s 2027 campaign priorities",
+    "locators": ["Public profile, paragraph on institutional reform."]
+  },
+  "barthassarady-baisser-impots-classes-moyennes": {
+    "from": "34738840489fb75ffe382b059521b97790a791fb3a2ce93548ecd2e837fae338",
+    "edition": "Gilbert Barthassarady’s 2027 presidential programme",
+    "locators": [
+      "PDF page 5, chapter 1 · Reduce taxation on middle-income earnings."
+    ]
+  },
+  "barthassarady-defiscaliser-heures-supplementaires": {
+    "from": "9af9c44f6c332fce7552d1969ef76f6118541dfe4f0076dbd405e3ba507674a4",
+    "edition": "Gilbert Barthassarady’s 2027 presidential programme",
+    "locators": ["PDF page 5, chapter 1 · Exempt overtime pay from tax."]
+  },
+  "barthassarady-prix-produits-quotidiens": {
+    "from": "075a99b4612b9d8707f110cae5e23a802559b19343b199ccf5381c8b2430b493",
+    "edition": "Gilbert Barthassarady’s 2027 presidential programme",
+    "locators": [
+      "PDF page 5, chapter 1 · Strengthen oversight of prices for everyday goods."
+    ]
+  },
+  "barthassarady-cotisations-petites-entreprises": {
+    "from": "2da24271ff7bc4e3bb425ad5402386e826172692fd6e9c66d3d88d3ed6f5b38f",
+    "edition": "Gilbert Barthassarady’s 2027 presidential programme",
+    "locators": [
+      "PDF page 5, chapter 1 · Reduce contributions for small businesses."
+    ]
+  },
+  "barthassarady-tva-energie": {
+    "from": "6078425e121396f8d2f1d133acea3fe94d584a814847688a90e1667af183b077",
+    "edition": "Gilbert Barthassarady’s 2027 presidential programme",
+    "locators": [
+      "PDF page 5, chapter 1 · Cut energy VAT and stabilise tariffs."
+    ]
+  },
+  "barthassarady-prime-activite": {
+    "from": "444854663acb66df80a6e530189799e0ba1f347f4525ebb41c313e25ec5d498b",
+    "edition": "Gilbert Barthassarady’s 2027 presidential programme",
+    "locators": ["PDF page 5, chapter 1 · Raise the in-work benefit."]
+  },
+  "barthassarady-allocations-familiales": {
+    "from": "c90c6dcf8201d10b3a193d2b29bd0316fd3a55603d564677f5a2ad3fa5137b5d",
+    "edition": "Gilbert Barthassarady’s 2027 presidential programme",
+    "locators": [
+      "PDF page 5, chapter 1 · Uprate family allowances in line with inflation."
+    ]
+  },
+  "barthassarady-plafond-credit-consommation": {
+    "from": "a8815e47e540ce4343aa25e492729704a841c3913d27f52a0cc920450256d092",
+    "edition": "Gilbert Barthassarady’s 2027 presidential programme",
+    "locators": [
+      "PDF page 5, chapter 1, revolving credit and the annual percentage rate cap."
+    ],
+    "metrics": {
+      "plafond-taeg": {
+        "label": "Annual percentage rate cap",
+        "unit": "%"
+      }
+    }
+  },
+  "barthassarady-rendez-vous-sept-jours": {
+    "from": "691fd4aa23c6e31cd21dac703ab1d2f051af99d999d552924f4c5a13218e2abc",
+    "edition": "Gilbert Barthassarady’s 2027 presidential programme",
+    "locators": [
+      "PDF page 8, chapter 2 · Guarantee a medical appointment within seven days."
+    ],
+    "metrics": {
+      "delai-rendez-vous": {
+        "label": "Proposed maximum wait",
+        "unit": "days"
+      }
+    }
+  },
+  "barthassarady-telemedecine-donnees": {
+    "from": "d7e96e5b2bd5478af1512bd3c3d45e6b5aa426205caf5d622d971e82c8b4f4ca",
+    "edition": "Gilbert Barthassarady’s 2027 presidential programme",
+    "locators": [
+      "PDF page 8, chapter 2 · Expand telemedicine and secure data sharing."
+    ]
+  },
+  "barthassarady-hopitaux-proximite": {
+    "from": "718ca78f27a5cce27156aa4957f03d9757fcfa154d4868ba73cfaa220d777d82",
+    "edition": "Gilbert Barthassarady’s 2027 presidential programme",
+    "locators": [
+      "PDF page 8, chapter 2 · Invest in local hospitals and emergency departments."
+    ]
+  },
+  "barthassarady-salaires-soignants": {
+    "from": "841f4d3f78f0d5dd7732f4bc0b1d7cd9b3513d3e34ab4774faff94ac1752d974",
+    "edition": "Gilbert Barthassarady’s 2027 presidential programme",
+    "locators": ["PDF page 8, chapter 2 · Raise healthcare workers’ pay."]
+  },
+  "barthassarady-medicaments-essentiels": {
+    "from": "b17b0ca2484949fba962d3b3996c602fda1c7c1464d5c484f9aa35bce06e0648",
+    "edition": "Gilbert Barthassarady’s 2027 presidential programme",
+    "locators": [
+      "PDF page 8, chapter 2 · Address medicine shortages and regulate prices for essential treatments."
+    ]
+  },
+  "barthassarady-bilans-prevention": {
+    "from": "fe6bb3943fc0e4594b52f33618cc81f44bd95c5bbcefbcf6fa8a2a9cdfa10d1e",
+    "edition": "Gilbert Barthassarady’s 2027 presidential programme",
+    "locators": [
+      "PDF page 8, chapter 2 · Make health checks and screening more widely available."
+    ]
+  },
+  "barthassarady-dependance-handicap": {
+    "from": "c0fbad35b7631e356795f4755e8c86b30c6b312391a86db21d3435ab85749a99",
+    "edition": "Gilbert Barthassarady’s 2027 presidential programme",
+    "locators": [
+      "PDF page 8, chapter 2 · Expand home support and help informal carers."
+    ]
+  },
+  "barthassarady-remuneration-education": {
+    "from": "3c59bf21d8649968fb3d6cbb2a8843fa9ccf11b5d3156f5cc8c15ac302235ad8",
+    "edition": "Gilbert Barthassarady’s 2027 presidential programme",
+    "locators": [
+      "PDF page 11, chapter 3 · Increase the pay of education staff."
+    ]
+  },
+  "barthassarady-renover-ecoles-colleges": {
+    "from": "80b3e37296ff31588890c11cde79074e8e0be7a59197e481a92772d0786ccebf",
+    "edition": "Gilbert Barthassarady’s 2027 presidential programme",
+    "locators": [
+      "PDF page 11, chapter 3 · Renovate and equip primary and lower secondary schools."
+    ]
+  },
+  "barthassarady-reduire-effectifs-classes": {
+    "from": "ea65a943eec2a2dff31e8b5c4568c8f74faad496f958c381db5b4c627d5255ac",
+    "edition": "Gilbert Barthassarady’s 2027 presidential programme",
+    "locators": ["PDF page 11, chapter 3 · Reduce class sizes."]
+  },
+  "barthassarady-orientation-college": {
+    "from": "bd26eafef05078731780994216aaa83a7cb484d7a943f48996cb012a28181d11",
+    "edition": "Gilbert Barthassarady’s 2027 presidential programme",
+    "locators": [
+      "PDF page 11, chapter 3 · Expand guidance from lower secondary school."
+    ]
+  },
+  "barthassarady-apprentissage-college": {
+    "from": "59793ce29272489fd9384685c068122d46e19230c8170003733eea9839c03b5a",
+    "edition": "Gilbert Barthassarady’s 2027 presidential programme",
+    "locators": [
+      "PDF page 11, chapter 3 · Offer apprenticeships from lower secondary school."
+    ]
+  },
+  "barthassarady-jumelages-scolaires": {
+    "from": "349ca411298172e0994670f12b53c310c251a46896737994745b9580d8cf63dc",
+    "edition": "Gilbert Barthassarady’s 2027 presidential programme",
+    "locators": [
+      "PDF page 11, chapter 3 · Expand international school partnerships."
+    ]
+  },
+  "barthassarady-agents-services-publics": {
+    "from": "648ca92aa076f9949a181a4630507e9394376423f4bff81aa5e8873a6ffd2b10",
+    "edition": "Gilbert Barthassarady’s 2027 presidential programme",
+    "locators": [
+      "PDF page 14, chapter 4 · Increase staffing in local public services."
+    ]
+  },
+  "barthassarady-service-public-domicile": {
+    "from": "80afc8435e3c9859a13274c950db57cbc91b2396bacd04855c56a092edd8e96a",
+    "edition": "Gilbert Barthassarady’s 2027 presidential programme",
+    "locators": [
+      "PDF page 14, chapter 4 · Offer home visits for public services and administrative support."
+    ]
+  },
+  "barthassarady-recruter-police-gendarmerie": {
+    "from": "e0332bd1634fcfbc4bffca2063a7f9bfd1f0f5bce3dcfde548bc9c594984a728",
+    "edition": "Gilbert Barthassarady’s 2027 presidential programme",
+    "locators": ["PDF page 17, chapter 5, staffing in the field."],
+    "metrics": {
+      "effectifs-supplementaires": {
+        "label": "Additional police officers and gendarmes",
+        "unit": "people",
+        "condition": "Over the presidential term."
+      }
+    }
+  },
+  "barthassarady-videoprotection": {
+    "from": "0492e8c10cb1b9187dbce6c027f5ddf43829e523be52b654a6489439af38b771",
+    "edition": "Gilbert Barthassarady’s 2027 presidential programme",
+    "locators": [
+      "PDF page 17, chapter 5 · Expand video surveillance in public places."
+    ]
+  },
+  "barthassarady-prevention-delinquance": {
+    "from": "3e8da8dc887636cb5a2950911513092b3e958c42acd808f7580a014a0eeda8ad",
+    "edition": "Gilbert Barthassarady’s 2027 presidential programme",
+    "locators": ["PDF page 17, chapter 5 · Strengthen youth crime prevention."]
+  },
+  "barthassarady-places-prison": {
+    "from": "d76f2d6a490facf95fad408a0e43bd77cb883cac5efa300f933a51ed6f263bbc",
+    "edition": "Gilbert Barthassarady’s 2027 presidential programme",
+    "locators": [
+      "PDF page 20, chapter 6 · Build and renovate prisons to increase capacity."
+    ]
+  },
+  "barthassarady-recruter-magistrats": {
+    "from": "50baa55d71b89b449ae08ac06b5fc70dcdbb94ea3cc5ea3708927fed27aa9a5c",
+    "edition": "Gilbert Barthassarady’s 2027 presidential programme",
+    "locators": [
+      "PDF page 20, chapter 6 · Recruit more judges and prosecutors."
+    ]
+  },
+  "barthassarady-proteger-victimes": {
+    "from": "8e0497f798ab17bfe14929b4f25dd3f8f678255613a833e9d21ad323d38c7f35",
+    "edition": "Gilbert Barthassarady’s 2027 presidential programme",
+    "locators": [
+      "PDF page 20, chapter 6 · Strengthen victim support and rights."
+    ]
+  },
+  "barthassarady-alternatives-incarceration": {
+    "from": "40941350d0bd533936d307d2a81c2c705eeaedb6158f92e490809984e76a5190",
+    "edition": "Gilbert Barthassarady’s 2027 presidential programme",
+    "locators": [
+      "PDF page 20, chapter 6 · Expand alternatives to imprisonment to reduce reoffending."
+    ]
+  },
+  "barthassarady-formation-professionnelle": {
+    "from": "3993e8dcea8131fe62baa8cd4a65a71f717a01d32eb796791e3a6f98fb161b32",
+    "edition": "Gilbert Barthassarady’s 2027 presidential programme",
+    "locators": [
+      "PDF page 23, chapter 7 · Expand apprenticeships and lifelong learning."
+    ]
+  },
+  "barthassarady-accompagner-tpe-pme": {
+    "from": "a5dda32c3196d1eda1b291696d408f6242d3368c8cf01d8a8274baeabc9faba6",
+    "edition": "Gilbert Barthassarady’s 2027 presidential programme",
+    "locators": [
+      "PDF page 23, chapter 7 · Improve small businesses’ access to finance."
+    ]
+  },
+  "barthassarady-moderniser-france-travail": {
+    "from": "447c4a49f71f43cec38d2541b47760d353de429c95c0029045c2b1426130981c",
+    "edition": "Gilbert Barthassarady’s 2027 presidential programme",
+    "locators": [
+      "PDF page 23, chapter 7 · Modernise France Travail and tailor employment support."
+    ]
+  },
+  "barthassarady-charges-embauche-ages": {
+    "from": "341684f0adeaf2f0e480c0db8548842232f72ff7594f0403d039b9e92d0b0810",
+    "edition": "Gilbert Barthassarady’s 2027 presidential programme",
+    "locators": [
+      "PDF page 23, chapter 7 · Exempt employers from contributions for some hires based on age."
+    ]
+  },
+  "barthassarady-rd-trois-pib": {
+    "from": "bc2fa710e6734b6766b2633b63c8b94b15f8ef556304c72175dc60e956eb8e3f",
+    "edition": "Gilbert Barthassarady’s 2027 presidential programme",
+    "locators": ["PDF page 26, chapter 8, research and development spending."]
+  },
+  "barthassarady-reindustrialiser-territoires": {
+    "from": "1efb625fcc583f29d8a96ca27f47ba1acc4b53b662bce9d5067a6375cd3ed435",
+    "edition": "Gilbert Barthassarady’s 2027 presidential programme",
+    "locators": [
+      "PDF page 26, chapter 8 · Develop industrial production sites in France."
+    ]
+  },
+  "barthassarady-tres-haut-debit": {
+    "from": "1f7a37b3ec37733f87f49e7bf92a44628fa7871151e064af7f66f56bddbd6403",
+    "edition": "Gilbert Barthassarady’s 2027 presidential programme",
+    "locators": [
+      "PDF page 26, chapter 8 · Guarantee very high-speed broadband across the country."
+    ]
+  },
+  "barthassarady-foncier-logements-vacants": {
+    "from": "c6532274eb1c8e332cb8d6e5dcec1d764a811306f71beb6e692b1d5739f35352",
+    "edition": "Gilbert Barthassarady’s 2027 presidential programme",
+    "locators": [
+      "PDF page 29, chapter 9 · Free up land and rent out vacant state-owned homes."
+    ]
+  },
+  "barthassarady-logement-social-loyers": {
+    "from": "c7dfe67a02321f643a027dd306944d9893e7a683c27f3efb6a2f7df5f1ccd6d0",
+    "edition": "Gilbert Barthassarady’s 2027 presidential programme",
+    "locators": [
+      "PDF page 29, chapter 9 · Expand social and intermediate housing and regulate rents in high-demand areas."
+    ]
+  },
+  "barthassarady-garanties-logement-jeunes": {
+    "from": "036f0c2076fb3fe1ab537f22b72b0bdff90c526d3a995219ce5e2d0e2fac5b6e",
+    "edition": "Gilbert Barthassarady’s 2027 presidential programme",
+    "locators": [
+      "PDF page 29, chapter 9 · Expand rental guarantees and housing options for young people."
+    ]
+  },
+  "barthassarady-renovation-energetique": {
+    "from": "28402c461e9904c4cccc8350505fab23bb1704b70d68ead2e13aa2b85d0318a8",
+    "edition": "Gilbert Barthassarady’s 2027 presidential programme",
+    "locators": [
+      "PDF page 29, chapter 9, energy renovation, and chapter 12, page 38."
+    ]
+  },
+  "barthassarady-hebergement-urgence": {
+    "from": "cc4a77d8a411bfd753570e94e6c41056fa75079e820bd8a04166085fba44e5ea",
+    "edition": "Gilbert Barthassarady’s 2027 presidential programme",
+    "locators": [
+      "PDF page 29, chapter 9 · Expand emergency accommodation and supported housing."
+    ]
+  },
+  "barthassarady-indexer-pensions": {
+    "from": "ec1ba4a9f8bbfd9cfef32c4afe1d90843dda0323b0b14da00ab58e32c3574338",
+    "edition": "Gilbert Barthassarady’s 2027 presidential programme",
+    "locators": [
+      "PDF page 32, chapter 10 · Uprate pensions annually with inflation."
+    ]
+  },
+  "barthassarady-repartition": {
+    "from": "2b17457f31fa49872d7c9cac041028ad6e9d8b7f766489635c8c95e2927c2dc6",
+    "edition": "Gilbert Barthassarady’s 2027 presidential programme",
+    "locators": [
+      "PDF page 32, chapter 10 · Maintain the pay-as-you-go pension system."
+    ]
+  },
+  "barthassarady-penibilite-carrieres": {
+    "from": "dca58a6d54b0ab82fcbedbb1fe76094d20310db8880978232d9a82900579b701",
+    "edition": "Gilbert Barthassarady’s 2027 presidential programme",
+    "locators": [
+      "PDF page 32, chapter 10 · Adjust the end of careers for arduous work."
+    ]
+  },
+  "barthassarady-retraite-425-annuites": {
+    "from": "bd481b8c044b5126b21dfb0a6341cfc6008b537e5b923e330df6dee428d96812",
+    "edition": "Gilbert Barthassarady’s 2027 presidential programme",
+    "locators": ["PDF page 32, chapter 10, removal of the retirement age."],
+    "metrics": {
+      "annuites-cotisees": {
+        "label": "Contribution years required for retirement",
+        "unit": "years"
+      }
+    }
+  },
+  "barthassarady-mois-report-retraite": {
+    "from": "7343f7c6786c33f8374c50c508ef1dbb561a71ffd2d226a95dc26df09783bb22",
+    "edition": "Gilbert Barthassarady’s 2027 presidential programme",
+    "locators": [
+      "PDF page 32, chapter 10 · Pay two additional months of pension for each year of delayed retirement."
+    ]
+  },
+  "barthassarady-supprimer-crds-retraites": {
+    "from": "7fd41c974288558dbe9b7f630545f96969c14ba2434483b7fb7a3206adf9288f",
+    "edition": "Gilbert Barthassarady’s 2027 presidential programme",
+    "locators": [
+      "PDF page 32, chapter 10 · Exempt pensioners from the social debt repayment contribution."
+    ]
+  },
+  "barthassarady-revenu-agriculteurs": {
+    "from": "dcab402ae5fea0b7fa98fb47cd53962c582d73e1265136682aa38c75e15d90de",
+    "edition": "Gilbert Barthassarady’s 2027 presidential programme",
+    "locators": [
+      "PDF page 35, chapter 11 · Guarantee farmers monthly income of at least the minimum wage."
+    ]
+  },
+  "barthassarady-agroecologie-circuits-courts": {
+    "from": "0d29beb673d3c6c48c19e88591103835182bfac2325835b5a604db92a0a57cbd",
+    "edition": "Gilbert Barthassarady’s 2027 presidential programme",
+    "locators": [
+      "PDF page 35, chapter 11 · Reduce agricultural inputs and expand short supply chains."
+    ]
+  },
+  "barthassarady-installation-transmission-agricole": {
+    "from": "51b5795fbca84bad003fe668a5a0d8bfd18e2ab7b6bfd88f1c27260e62456498",
+    "edition": "Gilbert Barthassarady’s 2027 presidential programme",
+    "locators": [
+      "PDF page 35, chapter 11 · Help farmers establish and transfer farms."
+    ]
+  },
+  "barthassarady-aide-formulaires-agricoles": {
+    "from": "351b0e1c7f98945a0a69feca3eb242820b035174960bba69df345fc91f67343a",
+    "edition": "Gilbert Barthassarady’s 2027 presidential programme",
+    "locators": [
+      "PDF page 35, chapter 11 · Create a service to help farmers apply for EU subsidies."
+    ]
+  },
+  "barthassarady-transport-collectif": {
+    "from": "0002c1e1a67491b495d47e93c4ac0ebc2465d629a56bc0d1d9bd6e69fbc0cee3",
+    "edition": "Gilbert Barthassarady’s 2027 presidential programme",
+    "locators": ["PDF page 38, chapter 12 · Expand public transport and rail."]
+  },
+  "barthassarady-energies-renouvelables": {
+    "from": "53cfb97efac392a1eb5c1f9f2e0fa6925d00fb0a470e80f14b5a1f8cb47dee8e",
+    "edition": "Gilbert Barthassarady’s 2027 presidential programme",
+    "locators": [
+      "PDF page 38, chapter 12 · Accelerate renewable energy development."
+    ]
+  },
+  "barthassarady-nucleaire-trois-centrales": {
+    "from": "b46b57b2f84600208ca205a3e7f0da5b703499393c517f14733f9949814c7b52",
+    "edition": "Gilbert Barthassarady’s 2027 presidential programme",
+    "locators": [
+      "PDF page 38, chapter 12 · Renovate the nuclear fleet and build three new plants."
+    ]
+  },
+  "barthassarady-arbres-et-ilots-frais": {
+    "from": "0d19038ed46d280e1042fc442ffd518340eb52dd6719d3817ae458e36c77e778",
+    "edition": "Gilbert Barthassarady’s 2027 presidential programme",
+    "locators": [
+      "PDF page 38, chapter 12 · Plant trees and create cool public spaces."
+    ]
+  },
+  "barthassarady-avions-lutte-incendies": {
+    "from": "dd599105465b4e9914fb30c5683be59b52acb495df045d0fd2e8dfc2df81685c",
+    "edition": "Gilbert Barthassarady’s 2027 presidential programme",
+    "locators": [
+      "PDF page 38, chapter 12 · Acquire and produce firefighting aircraft in France."
+    ]
+  },
+  "barthassarady-cooperation-europeenne": {
+    "from": "76ce39457191be759e85a1d369b987bdc27e161ddf1982c120d2b9ccf6a3b239",
+    "edition": "Gilbert Barthassarady’s 2027 presidential programme",
+    "locators": [
+      "PDF page 41, chapter 13 · Deepen European cooperation in five areas."
+    ]
+  },
+  "barthassarady-aide-developpement": {
+    "from": "8e4a25c749c5184d1eb3843acc874f878db5557c56e64e18d243fb6d49768bc8",
+    "edition": "Gilbert Barthassarady’s 2027 presidential programme",
+    "locators": ["PDF page 41, chapter 13 · Increase development aid."]
+  },
+  "barthassarady-objectifs-immigration-economique": {
+    "from": "4f5bf601662c2d3679794afe4cdae5681831095b75ec7a4b60d89b0cc0fbdc26",
+    "edition": "Gilbert Barthassarady’s 2027 presidential programme",
+    "locators": [
+      "PDF page 44, chapter 14 · Set annual targets for economic migration."
+    ]
+  },
+  "barthassarady-integration-francais": {
+    "from": "faf3906b348e23c66a51f10c1208ed9939222c1000adb35a9a059c93d1615bc0",
+    "edition": "Gilbert Barthassarady’s 2027 presidential programme",
+    "locators": [
+      "PDF page 44, chapter 14, integration, and the timetable on page 46."
+    ]
+  },
+  "barthassarady-integration-acces-services": {
+    "from": "c76bd91ae08950a1bfabe8629b934cd3f63ceeabff07b752bb321fdff5191cac",
+    "edition": "Gilbert Barthassarady’s 2027 presidential programme",
+    "locators": [
+      "PDF page 44, chapter 14 · Improve access to employment, housing, training and healthcare."
+    ]
+  },
+  "barthassarady-eloignements-frontieres": {
+    "from": "0adc7af8d2b912035e58143bd055b48481b06dfab9a6da1c1f8ca7a74aaba42f",
+    "edition": "Gilbert Barthassarady’s 2027 presidential programme",
+    "locators": [
+      "PDF page 44, chapter 14 · Strengthen border checks and speed up removals."
+    ]
+  },
+  "barthassarady-partenariats-pays-origine": {
+    "from": "f99c73e88ca6bbb52f7ddcec60069c29cf32c3b19449dd985819fcf0e39b9799",
+    "edition": "Gilbert Barthassarady’s 2027 presidential programme",
+    "locators": [
+      "PDF page 44, chapter 14 · Build migration partnerships with origin countries."
+    ]
+  },
+  "barthassarady-defense-reallocation": {
+    "from": "0a5f20b3eb451eb5b5261a2c4200fb15089488b7c8dd9ced18bab9cc3d77c139",
+    "edition": "Gilbert Barthassarady’s 2027 presidential programme",
+    "locators": [
+      "PDF page 47, chapter 15 · Reallocate defence resources towards priority missions."
+    ]
+  },
+  "barthassarady-defense-allies": {
+    "from": "9a9980b4ef0b415c156225884692fd8131997a32065f81143e759c6042a308b2",
+    "edition": "Gilbert Barthassarady’s 2027 presidential programme",
+    "locators": [
+      "PDF page 47, chapter 15 · Continue commitments to NATO and the European Union."
+    ]
+  },
+  "barthassarady-equipements-culturels": {
+    "from": "720203efa8663be60e164a0fc5d3a9fc05ee5243f3e036ef89d6f0f72bfb3803",
+    "edition": "Gilbert Barthassarady’s 2027 presidential programme",
+    "locators": [
+      "PDF page 50, chapter 16 · Support local cultural venues and arts education."
+    ]
+  },
+  "barthassarady-sport-scolaire": {
+    "from": "b27322233781448c46d3fd82428bbd1b077b4b362f9ccb1c79abc31967826597",
+    "edition": "Gilbert Barthassarady’s 2027 presidential programme",
+    "locators": [
+      "PDF page 50, chapter 16 · Expand sports facilities and school sport."
+    ]
+  },
+  "barthassarady-financement-associations": {
+    "from": "e0d56eed9f8551410bef1ec9c3d186041098d6cf23cc79b4453411e4162b11fd",
+    "edition": "Gilbert Barthassarady’s 2027 presidential programme",
+    "locators": [
+      "PDF page 50, chapter 16 · Secure funding for associations and make volunteering easier."
+    ]
+  },
+  "barthassarady-brigades-maltraitance-animale": {
+    "from": "ea4e30108b0e402ce91478d39548e89692c56965a18ae72ccabd52df19111b34",
+    "edition": "Gilbert Barthassarady’s 2027 presidential programme",
+    "locators": [
+      "PDF page 53, chapter 17 · Create departmental units against animal abuse."
+    ]
+  },
+  "barthassarady-permis-animaux-compagnie": {
+    "from": "7e43c7ae672e31b569424570208cc3349e78be905663f8dfcc9ae6b987c597f3",
+    "edition": "Gilbert Barthassarady’s 2027 presidential programme",
+    "locators": ["PDF page 53, chapter 17 · Require a permit to keep pets."]
+  },
+  "barthassarady-spectacles-animaux-sauvages": {
+    "from": "59a607949c15f662abc67af4fbbf3b6d22e42941690fd2f756f73becd82a7385",
+    "edition": "Gilbert Barthassarady’s 2027 presidential programme",
+    "locators": [
+      "PDF page 53, chapter 17 · Phase out shows using wild animals."
+    ]
+  },
+  "barthassarady-ministere-bien-etre-animal": {
+    "from": "8681929b1cdb2b663158a66016c2f803acf5bb251020882f7d54c5e4105124e7",
+    "edition": "Gilbert Barthassarady’s 2027 presidential programme",
+    "locators": [
+      "PDF page 53, chapter 17 · Create a ministry for animal welfare."
+    ]
+  },
+  "barthassarady-participation-referendum": {
+    "from": "1bcdc1089d5d60914718611f2371843a9262b7d46dc145737027f661558dadf6",
+    "edition": "Gilbert Barthassarady’s 2027 presidential programme",
+    "locators": [
+      "PDF page 56, chapter 18 · Expand the use of referendums and public consultations."
+    ]
+  },
+  "barthassarady-conflits-interets": {
+    "from": "eb151ae988b388a857f467330aa177508d53f281357c52aa6ea13e0e99b29b36",
+    "edition": "Gilbert Barthassarady’s 2027 presidential programme",
+    "locators": [
+      "PDF page 56, chapter 18 · Strengthen ethics and prevention of conflicts of interest."
+    ]
+  },
+  "barthassarady-controle-depenses": {
+    "from": "225a0e1a8f26964140bab88726bb91a00dfc1aae1ef6fc1e3304396a3e3e3407",
+    "edition": "Gilbert Barthassarady’s 2027 presidential programme",
+    "locators": [
+      "PDF page 56, chapter 18 · Strengthen independent oversight of public spending."
+    ]
+  },
+  "barthassarady-experimentation-locale": {
+    "from": "fdc740785a8a07eb049975511c8df5c4e7bec11c22760ebc951d7e4554cc6fd3",
+    "edition": "Gilbert Barthassarady’s 2027 presidential programme",
+    "locators": [
+      "PDF page 56, chapter 18 · Make it easier for local authorities to experiment."
+    ]
+  },
+  "barthassarady-coordination-etat-agences": {
+    "from": "67059ba5f6b0549c8fbf46baee2a4ded9fad5fac2839f8221eff141ace3b45e8",
+    "edition": "Gilbert Barthassarady’s 2027 presidential programme",
+    "locators": [
+      "PDF page 59, chapter 19 · Clarify government and agency responsibilities and simplify procedures."
+    ]
+  },
+  "barthassarady-revaloriser-agents": {
+    "from": "b72184b263e6faad5c79ffa03c4f551809ea584fab2e289018ae5424b60b8f06",
+    "edition": "Gilbert Barthassarady’s 2027 presidential programme",
+    "locators": [
+      "PDF page 59, chapter 19 · Improve pay and careers for public employees."
+    ]
+  },
+  "barthassarady-plans-prevention-risques": {
+    "from": "6c3da49b1cb0c6100fb5bbb3f00e169e0c70fd09736ac9a80697a285228eed4a",
+    "edition": "Gilbert Barthassarady’s 2027 presidential programme",
+    "locators": [
+      "PDF page 62, chapter 20 · Make risk prevention plans standard across the country."
+    ]
+  },
+  "barthassarady-resilience-approvisionnements": {
+    "from": "791885994e112140ae70eed563a99636bcf512fb96da695ab2956f36d00bae47",
+    "edition": "Gilbert Barthassarady’s 2027 presidential programme",
+    "locators": [
+      "PDF page 62, chapter 20 · Secure essential supplies and modernise critical infrastructure."
+    ]
+  },
+  "barthassarady-coordonner-crises": {
+    "from": "55104de8f4e3dd4e9f37e96a566e7272ccef21c2442259419bb3f227ff8ee17f",
+    "edition": "Gilbert Barthassarady’s 2027 presidential programme",
+    "locators": [
+      "PDF page 62, chapter 20 · Simplify emergency coordination among government, local authorities and other actors."
+    ]
+  },
+  "barthassarady-aides-hebergement-crises": {
+    "from": "455bcb362a3cbfd0fedacbdbca6cee54f2ce727402216a6df452df9abdcb496f",
+    "edition": "Gilbert Barthassarady’s 2027 presidential programme",
+    "locators": [
+      "PDF page 62, chapter 20 · Adapt aid and shelter for vulnerable people during emergencies."
+    ]
+  },
+  "barthassarady-enveloppe-et-financement": {
+    "from": "e85b3988b0466f9e49f4fec8490af6cc7fc561b243c08c38c0a32fc033c0e203",
+    "edition": "Gilbert Barthassarady’s 2027 presidential programme",
+    "locators": ["PDF page 1, funding summary and key to the categories."],
+    "amounts": [
+      {
+        "label": "Stated total budget",
+        "unit": "billion euros",
+        "condition": "Campaign estimate for 2027–2032."
+      },
+      {
+        "label": "European financing",
+        "unit": "billion euros",
+        "condition": "Financing still to be secured according to the campaign."
+      },
+      {
+        "label": "Borrowing and other financing",
+        "unit": "billion euros",
+        "condition": "Financing still to be secured according to the campaign."
+      }
+    ]
+  },
+  "alric-legiferer-controle-coercitif": {
+    "from": "340c7232cb7016e581a2f3e4c242873be5fb30b5deb5cf484f439bd8f6067816",
+    "edition": "Sophie Alric’s 2027 campaign priorities",
+    "locators": ["Statement of 4 July, first paragraph signed by Sophie Alric."]
   }
 }

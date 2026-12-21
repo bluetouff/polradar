@@ -1432,5 +1432,178 @@
         "franck-bilan"
       ]
     }
+  },
+  {
+    "id": "barthassarady",
+    "name": "Gilbert Barthassarady",
+    "party": "France, L’Avenir Solidaire",
+    "color": "#8fa7b8",
+    "status": "Déclarée",
+    "note": "Gilbert Barthassarady se présente avec France, L’Avenir Solidaire. Le Dauphiné libéré rend compte de sa candidature le 5 août 2026.",
+    "statusSource": "barthassarady-campagne",
+    "biography": [
+      {
+        "text": "Gilbert Barthassarady est conseiller municipal d’opposition à Sin-le-Noble (Nord).",
+        "reference": {
+          "sourceId": "barthassarady-dauphine-20260805",
+          "locator": "Chapeau et premier paragraphe."
+        }
+      }
+    ],
+    "programmeReview": {
+      "checked": "2026-12-21",
+      "sources": [
+        "barthassarady-programme-2027",
+        "barthassarady-va-infos-20260902",
+        "barthassarady-financement-2027"
+      ]
+    }
+  },
+  {
+    "id": "brant",
+    "name": "Thomas Brant",
+    "party": "Sans étiquette",
+    "color": "#8fa7b8",
+    "status": "Déclarée",
+    "note": "Thomas Brant se déclare candidat sur son site. Il y présente comme programme un livre assemblé en juillet 2024, accompagné d’une synthèse pour sa campagne.",
+    "statusSource": "brant-campagne-2027",
+    "biography": [
+      {
+        "text": "Thomas Brant a été candidat aux législatives de 2024 à Strasbourg.",
+        "reference": {
+          "sourceId": "brant-profession-foi-2024",
+          "locator": "Profession de foi, première page."
+        }
+      },
+      {
+        "text": "Il se présente comme conseiller principal d’éducation et ingénieur de formation.",
+        "reference": {
+          "sourceId": "brant-campagne-2027",
+          "locator": "Rubrique « Pourquoi je me présente »."
+        }
+      }
+    ],
+    "programmeReview": {
+      "checked": "2026-12-21",
+      "sources": ["brant-campagne-2027", "brant-za-charia-2024"]
+    }
+  },
+  {
+    "id": "raeymaekers",
+    "name": "Guido Raeymaekers",
+    "party": "Union cincinnatiste",
+    "color": "#8fa7b8",
+    "status": "Déclarée",
+    "note": "Guido Raeymaekers a annoncé sa candidature dans un communiqué publié le 2 juillet 2026. L’Union cincinnatiste le présente comme son candidat.",
+    "statusSource": "raeymaekers-declaration-20260702",
+    "biography": [
+      {
+        "text": "Guido Raeymaekers exerce comme chirurgien-dentiste à Caen, selon son communiqué.",
+        "reference": {
+          "sourceId": "raeymaekers-declaration-20260702",
+          "locator": "Premier paragraphe du communiqué."
+        }
+      }
+    ],
+    "programmeReview": {
+      "checked": "2026-12-21",
+      "sources": [
+        "raeymaekers-programme-2027",
+        "raeymaekers-lettre-maires",
+        "raeymaekers-union-cincinnatiste"
+      ]
+    }
+  },
+  {
+    "id": "petit",
+    "name": "Philippe Petit",
+    "party": "Union des démocrates et écologistes de Martinique (UDEM)",
+    "color": "#8fa7b8",
+    "status": "Déclarée",
+    "note": "Philippe Petit se présente pour l’UDEM. Il a confirmé sa démarche lors de la rentrée politique du mouvement le 20 septembre 2026, selon RCI Martinique.",
+    "statusSource": "petit-campagne-2027",
+    "biography": [
+      {
+        "text": "Philippe Petit est pharmacien de profession et préside l’UDEM depuis 1992, selon RCI Martinique.",
+        "reference": {
+          "sourceId": "petit-rci-20260920",
+          "locator": "Présentation de la rentrée et légende du portrait."
+        }
+      }
+    ],
+    "programmeReview": {
+      "checked": "2026-12-21",
+      "sources": ["petit-programme-27-propositions", "petit-rci-20260920"]
+    }
+  },
+  {
+    "id": "alric",
+    "name": "Sophie Alric",
+    "party": "Sans étiquette",
+    "color": "#8fa7b8",
+    "status": "Déclarée",
+    "note": "Sophie Alric se présente comme candidate dans les vidéos qu’elle publie. Elle a diffusé des lectures de son programme et met notamment en avant la protection de l’enfance.",
+    "statusSource": "alric-annonce-20260112",
+    "biography": [
+      {
+        "text": "Sophie Alric est l’auteure d’un ouvrage et intervient sur les violences intrafamiliales, selon sa présentation publique.",
+        "reference": {
+          "sourceId": "alric-presentation-2027",
+          "locator": "Deux premiers paragraphes du parcours."
+        }
+      }
+    ],
+    "programmeReview": {
+      "checked": "2026-12-21",
+      "sources": [
+        "alric-programme-partie-2",
+        "alric-presentation-2027",
+        "alric-controle-coercitif-20250704"
+      ]
+    }
+  },
+  {
+    "id": "henin",
+    "name": "Eymeric Hénin",
+    "party": "Sans étiquette",
+    "color": "#8fa7b8",
+    "status": "Déclarée",
+    "note": "Eymeric Hénin revendique une candidature pour 2027 dans un texte transmis à 2027Presidentielle.fr. Cette présentation ne détaille aucune mesure de campagne.",
+    "statusSource": "henin-presentation-2027",
+    "biography": [
+      {
+        "text": "Il se présente comme fondateur de DSGNT et ancien conseiller municipal de Saulchery.",
+        "reference": {
+          "sourceId": "henin-presentation-2027",
+          "locator": "Texte de présentation transmis par le candidat ou son équipe."
+        }
+      }
+    ],
+    "programmeReview": {
+      "checked": "2026-12-21",
+      "sources": ["henin-presentation-2027", "henin-site-personnel"]
+    }
+  },
+  {
+    "id": "zieba",
+    "name": "Pierre-Frédéric Zieba",
+    "party": "Sans étiquette",
+    "color": "#8fa7b8",
+    "status": "Déclarée",
+    "note": "Pierre-Frédéric Zieba dit être candidat depuis le 17 novembre 2026 dans sa présentation publique. Il y fait du remboursement de la dette une priorité.",
+    "statusSource": "zieba-declaration-2027",
+    "biography": [
+      {
+        "text": "Il présente son engagement associatif comme tourné vers l’accessibilité des transports publics.",
+        "reference": {
+          "sourceId": "zieba-declaration-2027",
+          "locator": "Premiers paragraphes du texte de présentation."
+        }
+      }
+    ],
+    "programmeReview": {
+      "checked": "2026-12-21",
+      "sources": ["zieba-declaration-2027", "zieba-developpement-programme"]
+    }
   }
 ]

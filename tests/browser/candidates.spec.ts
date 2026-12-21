@@ -209,7 +209,11 @@ test('la carte distingue les conditions et conserve les chiffres lors des change
   await page.goto('/divergences/#retraites-age-depart');
   const age = page.locator('#retraites-age-depart');
   await expect(age).toBeVisible();
-  await expect(age.locator('[data-divergence-point]')).toHaveCount(7);
+  await expect(age.locator('[data-divergence-point]')).toHaveCount(8);
+  await expect(age.locator('[data-candidate="brant"]')).toHaveAttribute(
+    'data-value',
+    '60',
+  );
   await expect(age).toContainText('62 ans et 9 mois');
   await expect(age.locator('[data-candidate="kazib"]')).toHaveAttribute(
     'data-value',
