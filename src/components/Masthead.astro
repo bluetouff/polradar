@@ -113,6 +113,7 @@ const date = new Intl.DateTimeFormat(en ? 'en-GB' : 'fr-FR', {
     <button
       type="button"
       class="appearance-toggle"
+      disabled
       aria-label={en ? 'Carbon dark mode' : 'Mode sombre Carbone'}
       aria-pressed="false"
     >
@@ -140,8 +141,8 @@ const date = new Intl.DateTimeFormat(en ? 'en-GB' : 'fr-FR', {
   </div>
 </div>
 
-<style>
-  .masthead-languages {
+<style is:global>
+  .masthead .masthead-languages {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -158,7 +159,7 @@ const date = new Intl.DateTimeFormat(en ? 'en-GB' : 'fr-FR', {
     white-space: nowrap;
   }
 
-  .masthead-languages a {
+  .masthead .masthead-languages a {
     display: grid;
     place-items: center;
     min-inline-size: 44px;
@@ -167,11 +168,11 @@ const date = new Intl.DateTimeFormat(en ? 'en-GB' : 'fr-FR', {
     text-decoration: none;
   }
 
-  .masthead-languages a:focus-visible {
+  .masthead .masthead-languages a:focus-visible {
     outline-offset: -3px;
   }
 
-  .masthead-languages [aria-current] {
+  .masthead .masthead-languages [aria-current] {
     display: grid;
     place-items: center;
     align-self: stretch;
@@ -183,13 +184,13 @@ const date = new Intl.DateTimeFormat(en ? 'en-GB' : 'fr-FR', {
   }
 
   @media (forced-colors: active) {
-    .masthead-languages [aria-current] {
+    .masthead .masthead-languages [aria-current] {
       outline: 1px solid CanvasText;
     }
   }
 
   @media print {
-    .masthead-languages {
+    .masthead .masthead-languages {
       display: none;
     }
   }

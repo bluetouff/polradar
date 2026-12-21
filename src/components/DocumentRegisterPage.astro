@@ -427,7 +427,7 @@ const names = new Map(
     }
   </script>
 </Base>
-<style>
+<style is:global>
   .document-facets {
     display: flex;
     flex-wrap: wrap;
@@ -442,7 +442,8 @@ const names = new Map(
     background: var(--surface, var(--carbon-surface, #fff));
   }
   .document-facets summary,
-  .document-card summary {
+  .document-card > details > summary,
+  .document-card .doc-passages > details > summary {
     cursor: pointer;
     font-weight: 650;
   }
@@ -503,16 +504,18 @@ const names = new Map(
   }
   .doc-candidates,
   .document-card dl,
-  .document-card details {
+  .document-card > details,
+  .document-card .doc-passages > details {
     font-size: 0.87rem;
   }
-  .document-card details {
+  .document-card > details,
+  .document-card .doc-passages > details {
     margin-top: 0.8rem;
   }
-  .document-card li {
+  .doc-coverage li {
     margin: 0.35rem 0;
   }
-  .document-card li a + a {
+  .doc-coverage li a + a {
     margin-left: 0.5rem;
   }
   .doc-coverage {

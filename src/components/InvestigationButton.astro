@@ -77,11 +77,11 @@ const t = (fr: string, en: string) => (language === 'en' ? en : fr);
     button.addEventListener('click', load);
   }
 </script>
-<style>
+<style is:global>
   .investigation-action {
     margin-block: 1rem;
   }
-  dialog {
+  .investigation-action dialog {
     inline-size: min(28rem, calc(100% - 1.5rem));
     max-block-size: calc(100% - 1.5rem);
     padding: 1rem;
@@ -90,20 +90,20 @@ const t = (fr: string, en: string) => (language === 'en' ? en : fr);
     background: var(--sheet);
     color: var(--ink);
   }
-  dialog::backdrop {
+  .investigation-action dialog::backdrop {
     background: var(--carbon-raised, #1425309c);
   }
-  dialog :is(label, input, select) {
+  .investigation-action dialog :is(label, input, select) {
     display: block;
     inline-size: 100%;
   }
-  dialog label {
+  .investigation-action dialog label {
     margin-block-start: 0.5rem;
   }
-  dialog :is(input, select, button) {
+  .investigation-action dialog :is(input, select, button) {
     min-block-size: 44px;
   }
-  .investigation-controls {
+  .investigation-action .investigation-controls {
     display: flex;
     align-items: center;
     flex-wrap: wrap;

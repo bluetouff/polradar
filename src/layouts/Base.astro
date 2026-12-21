@@ -7,7 +7,7 @@ import '../styles/cards.css';
 import '../styles/reading.css';
 import '../styles/carbon.css';
 import { createHash } from 'node:crypto';
-import appearance from '../scripts/appearance.js?raw';
+import appearance from '../scripts/appearance-init.js?raw';
 import { navigationFor } from '../lib/navigation';
 import SiteFooter from '../components/SiteFooter.astro';
 import CompactFooter from '../components/CompactFooter.astro';
@@ -332,6 +332,7 @@ const structuredData =
       </div>
     </div>
     <script>
+      import '../scripts/appearance';
       import '../scripts/site-navigation';
       import '../scripts/footer-links';
       if (document.querySelector('[data-follow-kind], #follow-app'))
@@ -340,15 +341,15 @@ const structuredData =
   </body>
 </html>
 
-<style>
-  .translation-note {
+<style is:global>
+  .page-column .translation-note {
     margin-block: 1.25rem 0;
     color: var(--muted);
     font-size: 0.86rem;
     line-height: 1.5;
     max-width: 85ch;
   }
-  .english-edition-link {
+  .page-column .english-edition-link {
     display: inline-flex;
     align-items: center;
     min-block-size: 44px;

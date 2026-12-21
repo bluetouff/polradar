@@ -1,4 +1,4 @@
-// Classic, same-origin script in the head. Set the palette before first paint.
+// Deferred with navigation. Recheck preferences in case they changed during loading.
 (() => {
   const key = 'polradar.appearance.v1';
   const root = document.documentElement;
@@ -7,7 +7,7 @@
   const scheme = document.querySelector('meta[name="color-scheme"]');
   const en = root.lang === 'en';
   let preference;
-  let button;
+  const button = document.querySelector('.appearance-toggle');
 
   function apply() {
     const dark = preference ? preference === 'dark' : system.matches;
@@ -44,18 +44,14 @@
   window.addEventListener('pageshow', (event) => {
     if (event.persisted) restore();
   });
-  document.addEventListener('DOMContentLoaded', () => {
-    button = document.querySelector('.appearance-toggle');
-    if (!button) return;
+  if (button) button.disabled = false;
+  button?.addEventListener('click', () => {
+    preference = root.dataset.appearance === 'dark' ? 'light' : 'dark';
     apply();
-    button.addEventListener('click', () => {
-      preference = root.dataset.appearance === 'dark' ? 'light' : 'dark';
-      apply();
-      try {
-        localStorage.setItem(key, preference);
-      } catch {
-        // The switch also works with private storage blocked.
-      }
-    });
+    try {
+      localStorage.setItem(key, preference);
+    } catch {
+      // The switch also works with private storage blocked.
+    }
   });
 })();

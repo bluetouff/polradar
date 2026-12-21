@@ -697,6 +697,50 @@ test('le logo reste centré entre les commandes quand le texte double', async ({
   }
 });
 
+test('le thème s’applique avant les modules partagés et reste cohérent après leur chargement', async ({
+  page,
+}) => {
+  await page.emulateMedia({ colorScheme: 'light' });
+  await page.addInitScript(() =>
+    localStorage.setItem('polradar.appearance.v1', 'dark'),
+  );
+  let release!: () => void;
+  const ready = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  await page.route('**/_astro/*.js', async (route) => {
+    await ready;
+    await route.continue();
+  });
+  const button = page.locator('.appearance-toggle');
+  try {
+    await page.goto('/en/documents/', { waitUntil: 'commit' });
+    await expect(button).toBeVisible();
+    await expect(button).toBeDisabled();
+    await expect(page.locator('html')).toHaveAttribute(
+      'data-appearance',
+      'dark',
+    );
+    await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute(
+      'content',
+      '#000000',
+    );
+    await expect(page.locator('meta[name="color-scheme"]')).toHaveAttribute(
+      'content',
+      'dark',
+    );
+  } finally {
+    release();
+  }
+  await expect(button).toBeEnabled();
+  await expect(button).toHaveAttribute('aria-pressed', 'true');
+  await button.press('Enter');
+  await expect(page.locator('html')).toHaveAttribute(
+    'data-appearance',
+    'light',
+  );
+});
+
 test('Carbone suit le système puis conserve le choix au clavier entre les pages', async ({
   page,
 }) => {
