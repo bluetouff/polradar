@@ -1,3 +1,4 @@
+import { historyPath } from './selection-links.mjs';
 import { collectiveLabel } from './attribution.mjs';
 import { snapshotChanges } from './features.mjs';
 import { agendaDateLabel } from './campaign-visuals-view.mjs';
@@ -110,12 +111,7 @@ export function measureChanges({ measures, versions, sources }) {
         title: current.title,
         context: scopeLabels[current.scope] + ' · ' + current.edition,
         href: before
-          ? '/historique/?mesure=' +
-            m.id +
-            '&avant=' +
-            (v.number - 1) +
-            '&apres=' +
-            v.number
+          ? historyPath({ mesure: m.id, avant: v.number - 1, apres: v.number })
           : '/mesures/' + m.id + '/#version-' + v.number,
         before: before ? state(before) : null,
         after: state(current),

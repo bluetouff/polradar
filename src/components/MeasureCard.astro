@@ -1,4 +1,5 @@
 ---
+import { historyPath } from '../lib/selection-links.mjs';
 import { collectiveLabel } from '../lib/attribution.mjs';
 import { sameSentence, sourceCountLabel } from '../lib/measure-text';
 import Icon from './Icon.astro';
@@ -91,7 +92,7 @@ const portrait = showAuthor && !collective;
         <Icon name="source" />
         {sourceCountLabel(measure.sourceRefs)}
       </a>
-      <a href={`/historique/?mesure=${measure.id}`}>
+      <a href={historyPath({ mesure: measure.id })}>
         <Icon name="historique" />
         {measure.revision} version{measure.revision > 1 ? 's' : ''}
       </a>

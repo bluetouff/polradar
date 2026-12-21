@@ -1,4 +1,5 @@
 ---
+import { historyPath } from '../../lib/selection-links.mjs';
 import { recordsToRender } from '../../../scripts/measure-cache.mjs';
 import {
   collectiveLabel,
@@ -524,7 +525,7 @@ const related = [
         <div class="register-heading">
           <h2>Versions de la fiche</h2>
           <a
-            href={`/historique/?mesure=${measure.id}&mode=dates#comparaison-historique`}
+            href={historyPath({ mesure: measure.id, mode: 'dates' })}
             class="inline-action"
           >
             Comparer à deux dates ↗
@@ -576,7 +577,11 @@ const related = [
                         ))}
                     </dl>
                     <a
-                      href={`/historique/?mesure=${measure.id}&avant=${version.number - 1}&apres=${version.number}#comparaison-historique`}
+                      href={historyPath({
+                        mesure: measure.id,
+                        avant: version.number - 1,
+                        apres: version.number,
+                      })}
                     >
                       Ouvrir les deux versions
                     </a>
@@ -584,7 +589,10 @@ const related = [
                 )}
               </div>
               <a
-                href={`/historique/?mesure=${measure.id}&apres=${version.number}`}
+                href={historyPath({
+                  mesure: measure.id,
+                  apres: version.number,
+                })}
                 aria-label={`Voir la version ${version.number}`}
               >
                 <Icon name="arrow" />

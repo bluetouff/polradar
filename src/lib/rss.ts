@@ -1,3 +1,4 @@
+import { historyPath } from './selection-links.mjs';
 import { attributionLabel } from './attribution.mjs';
 import { campaignBriefs } from './briefs';
 import { rssDocuments } from './rss-xml.mjs';
@@ -54,7 +55,9 @@ async function frenchItems(filter?: FeedFilter) {
       const measure = byMeasure.get(version.measureId)!;
       return {
         title: `${kind[version.kind]} · ${attributionLabel(version.snapshot, candidateById(measure.candidate).name)} · ${version.snapshot.title}`,
-        url: `https://polradar.fr/historique/?mesure=${measure.id}&apres=${version.number}`,
+        url:
+          'https://polradar.fr' +
+          historyPath({ mesure: measure.id, apres: version.number }),
         guid: `https://polradar.fr/mesures/${measure.id}/#version-${version.number}`,
         description: `${version.summary}\n${version.snapshot.description}\n${themeById(measure.theme).label} · date de suivi : ${formatDate(version.observedOn)}`,
         day: version.observedOn,

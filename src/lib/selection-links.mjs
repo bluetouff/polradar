@@ -35,3 +35,31 @@ export function comparisonPath(parameters, path = '/comparer/') {
 export function searchSelectionPath(parameters) {
   return '/recherche/' + (parameters.size ? '#' + parameters.toString() : '');
 }
+
+export const historyFragment = '#comparaison-historique?';
+export const historyKeys = [
+  'mesure',
+  'mode',
+  'avant',
+  'apres',
+  'dateAvant',
+  'dateApres',
+  'revision',
+];
+
+export function historyParameters(address) {
+  return new URLSearchParams(
+    address.hash.startsWith(historyFragment)
+      ? address.hash.slice(historyFragment.length)
+      : address.search,
+  );
+}
+
+/** @param {Record<string, string | number>} selection */
+export function historyPath(selection, path = '/historique/') {
+  const values = new URLSearchParams();
+  for (const key of historyKeys) {
+    if (selection[key] !== undefined) values.set(key, String(selection[key]));
+  }
+  return path + historyFragment + values;
+}

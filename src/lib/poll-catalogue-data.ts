@@ -38,8 +38,11 @@ export const specialStudies = documentedSpecialStudies(
 export function pollNoticePaths() {
   return noticeViews.flatMap((v) => {
     const pages = pagesFor(v.rows.length);
-    // Keep the address of the former results page while the filter is shorter.
-    if (v.path === 'identifiee' && pages.length < 8) pages.push(8);
+    // The identified-notice filter formerly reached page 8. Keep its old
+    // addresses available when the current results fit on fewer pages.
+    if (v.path === 'identifiee') {
+      while (pages.length < 8) pages.push(pages.length + 1);
+    }
     return pages.map((page) => ({
       params: {
         path:

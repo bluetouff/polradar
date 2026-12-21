@@ -1,4 +1,5 @@
 ---
+import { historyPath } from '../lib/selection-links.mjs';
 import PagedResults from './PagedResults.astro';
 import { readingNote } from '../lib/english-reference';
 import { sourceTitle } from '../lib/english-source-titles';
@@ -321,7 +322,14 @@ const documents = new Map(
                 <div class="journal-links">
                   {version.number > 1 && (
                     <a
-                      href={`${base}?mesure=${measure.id}&avant=${version.number - 1}&apres=${version.number}#comparaison-historique`}
+                      href={historyPath(
+                        {
+                          mesure: measure.id,
+                          avant: version.number - 1,
+                          apres: version.number,
+                        },
+                        base,
+                      )}
                     >
                       {t('Comparer les versions', 'Compare versions')}{' '}
                       {version.number - 1} {t('et', 'and')} {version.number}

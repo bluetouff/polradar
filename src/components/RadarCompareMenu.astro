@@ -21,13 +21,7 @@ const surveys = comparisonSurveys.filter(
   <div class="radar-selector" hidden>
     <div>
       <label for="radar-survey">Enquête et fin du terrain</label>
-      <select id="radar-survey">
-        {surveys.map((survey) => (
-          <option value={survey.id} selected={survey.id === selected.surveyId}>
-            {survey.institute} · {formatDate(survey.end)}
-          </option>
-        ))}
-      </select>
+      <select id="radar-survey"></select>
     </div>
     <div>
       <label for="radar-first">Liste à tester</label>
@@ -51,7 +45,6 @@ const surveys = comparisonSurveys.filter(
               <a
                 href={'/radar/enquetes/' + survey.id + '/#' + pair.id}
                 data-current={pair.id === selected.id || undefined}
-                data-label={`Comparer ${pair.aNumber} et ${pair.bNumber}`}
               >
                 <span data-choice={pair.aId}>
                   {pair.aNumber} · {hypothesisName(pair.aId)}
@@ -84,7 +77,19 @@ const surveys = comparisonSurveys.filter(
             const [a, b] = link.querySelectorAll<HTMLElement>('[data-choice]');
             return { link, a, b };
           });
-          return [group.dataset.survey!, pairs] as const;
+          const id = group.dataset.survey!;
+          const selected = pairs.some(({ link }) =>
+            link.hasAttribute('data-current'),
+          );
+          survey.add(
+            new Option(
+              group.querySelector(':scope > summary')!.textContent!.trim(),
+              id,
+              selected,
+              selected,
+            ),
+          );
+          return [id, pairs] as const;
         },
       ),
     );
@@ -116,7 +121,10 @@ const surveys = comparisonSurveys.filter(
         const choice = option(other);
         choice.selected = choice.value === preferred;
         choice.dataset.href = link.href;
-        choice.dataset.label = link.dataset.label;
+        const numbers = [a, b].map(
+          (node) => node.textContent!.trim().split(' · ', 1)[0],
+        );
+        choice.dataset.label = 'Comparer ' + numbers.join(' et ');
         return [choice];
       });
       second.replaceChildren(...options);

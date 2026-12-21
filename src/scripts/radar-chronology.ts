@@ -157,7 +157,12 @@ export function enhanceChronology(chronology: HTMLElement) {
     const [survey, event] = chosen;
     if (event && titlesDigest && !loadingTitles)
       void addSourceTitles(titlesDigest);
-    const { start, end, published } = survey?.dataset ?? {};
+    const [start, end, published] = Array.from(
+      survey?.querySelectorAll<HTMLTimeElement>(
+        '[data-chron-source-date] time',
+      ) ?? [],
+      (time) => time.dateTime,
+    );
     if (
       !start ||
       !end ||

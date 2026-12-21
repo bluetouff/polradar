@@ -1,3 +1,4 @@
+import { historyPath } from '../lib/selection-links.mjs';
 import { collectiveLabel } from '../lib/attribution.mjs';
 import { sameSentence, sourceCountLabel } from '../lib/measure-text';
 import { iconPaths } from '../lib/icons.mjs';
@@ -204,7 +205,7 @@ export function measureCard(
     ),
     history = anchor(
       `${measure.revision} version${measure.revision > 1 ? 's' : ''}`,
-      `/historique/?mesure=${measure.id}`,
+      historyPath({ mesure: measure.id }),
     );
   source.prepend(icon('source'));
   history.prepend(icon('historique'));

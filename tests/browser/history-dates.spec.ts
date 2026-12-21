@@ -41,7 +41,11 @@ test('une comparaison par date conserve ses valeurs, sa révision et ses liens �
     'href',
     new RegExp(`site-${sourceCommit}/corpus-v1.tar.gz$`),
   );
-  expect(new URL(page.url()).searchParams.get('revision')).toBe(sourceCommit);
+  const shared = new URL(page.url());
+  expect(shared.search).toBe('');
+  expect(new URLSearchParams(shared.hash.split('?')[1]).get('revision')).toBe(
+    sourceCommit,
+  );
   await page.reload();
   await expect(page.locator('#history-status')).toContainText(
     'versions 3 et 4',
@@ -212,4 +216,28 @@ test('le journal sépare les modifications de programme des corrections et conse
   await expect(journal.locator('[data-kind="programme"]:visible')).toHaveCount(
     0,
   );
+});
+
+test('les anciennes sélections réouvrent les bonnes fiches en FR et EN sans paramètres HTTP', async ({
+  page,
+}) => {
+  const first =
+    'patriotes-reorienter-le-budget-culturel-vers-les-edifices-menaces';
+  const next = 'tondelier-livret-augmenter-budget-culture';
+  await page.setViewportSize({ width: 320, height: 700 });
+  for (const root of ['/historique/', '/en/history/']) {
+    await page.goto(root + '#comparaison-historique?mesure=' + first);
+    await expect(page.locator('#history-measure')).toHaveValue(first);
+    await expect(
+      page.locator('#history-result .version-pill').first(),
+    ).toBeVisible();
+    await page.goto(root + '#comparaison-historique?mesure=' + next);
+    await expect(page.locator('#history-measure')).toHaveValue(next);
+    await expect(
+      page.locator('#history-result .version-pill').first(),
+    ).toBeVisible();
+    await page.reload();
+    await expect(page.locator('#history-measure')).toHaveValue(next);
+    expect(new URL(page.url()).search).toBe('');
+  }
 });

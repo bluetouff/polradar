@@ -1,3 +1,9 @@
+import {
+  historyFragment,
+  historyKeys,
+  historyParameters,
+  historyPath,
+} from '../lib/selection-links.mjs';
 import { corpus, el, anchor, date, icon, publicData } from './ui';
 import type { LocalText } from '../lib/english-policy-fields';
 import { snapshotChanges, lineDiff } from '../lib/features.mjs';
@@ -91,8 +97,10 @@ const timestamp = new Intl.DateTimeFormat(locale, {
   timeStyle: 'short',
   timeZone: 'Europe/Paris',
 });
-const revision = document.querySelector<HTMLElement>('#comparaison-historique')!
-  .dataset.sourceCommit;
+const comparison = document.querySelector<HTMLElement>(
+  '#comparaison-historique',
+)!;
+const revision = comparison.dataset.sourceCommit;
 const validRevision = /^[a-f0-9]{40}$/;
 type State = { version: MeasureVersion | null; day?: string };
 
@@ -290,12 +298,8 @@ async function start() {
     }
     historyFields = book.historyFields ?? {};
   }
-  const params = new URLSearchParams(location.search);
-  if (data.measures.some((measure) => measure.id === params.get('mesure')))
-    choice.value = params.get('mesure')!;
-  mode.value = params.get('mode') === 'dates' ? 'dates' : 'versions';
   let rows: MeasureVersion[] = [];
-  let requestedRevision = params.get('revision');
+  let requestedRevision: string | null = null;
 
   function options(requestedBefore?: number, requestedAfter?: number) {
     rows = data.versions
@@ -368,17 +372,7 @@ async function start() {
       return;
     }
     const measure = data.measures.find((item) => item.id === choice.value)!;
-    const url = new URL(location.href);
-    for (const key of [
-      'mode',
-      'avant',
-      'apres',
-      'dateAvant',
-      'dateApres',
-      'revision',
-    ])
-      url.searchParams.delete(key);
-    url.searchParams.set('mesure', measure.id);
+    const selection: Record<string, string | number> = { mesure: measure.id };
     if (dated) {
       if (!validHistoryDate(first.value) || !validHistoryDate(last.value)) {
         status.textContent = t(
@@ -426,10 +420,10 @@ async function start() {
             'notice',
           ),
         );
-      url.searchParams.set('mode', 'dates');
-      url.searchParams.set('dateAvant', first.value);
-      url.searchParams.set('dateApres', last.value);
-      if (revision) url.searchParams.set('revision', revision);
+      selection.mode = 'dates';
+      selection.dateAvant = first.value;
+      selection.dateApres = last.value;
+      if (revision) selection.revision = revision;
     } else {
       const low = Math.min(Number(before.value), Number(after.value));
       const high = Math.max(Number(before.value), Number(after.value));
@@ -445,9 +439,12 @@ async function start() {
       before.value = String(low);
       after.value = String(high);
       renderComparison(measure, [{ version: a }, { version: b }]);
-      url.searchParams.set('avant', String(low));
-      url.searchParams.set('apres', String(high));
+      selection.avant = low;
+      selection.apres = high;
     }
+    const url = new URL(location.href);
+    for (const key of historyKeys) url.searchParams.delete(key);
+    url.hash = historyPath(selection, '');
     history.replaceState(null, '', url);
   }
 
@@ -466,11 +463,26 @@ async function start() {
     requestedRevision = null;
     render();
   });
-  options(Number(params.get('avant')), Number(params.get('apres')));
-  if (params.has('dateAvant')) first.value = params.get('dateAvant')!;
-  if (params.has('dateApres')) last.value = params.get('dateApres')!;
-  render();
+  function restore() {
+    const linked = location.hash.startsWith(historyFragment);
+    const params = historyParameters(location);
+    const measure = params.get('mesure');
+    choice.value = data.measures.some(({ id }) => id === measure)
+      ? measure!
+      : '';
+    mode.value = params.get('mode') === 'dates' ? 'dates' : 'versions';
+    requestedRevision = params.get('revision');
+    options(Number(params.get('avant')), Number(params.get('apres')));
+    if (params.has('dateAvant')) first.value = params.get('dateAvant')!;
+    if (params.has('dateApres')) last.value = params.get('dateApres')!;
+    render();
+    if (linked) comparison.scrollIntoView();
+  }
   form.hidden = false;
+  restore();
+  window.addEventListener('hashchange', () => {
+    if (location.hash.startsWith(historyFragment)) restore();
+  });
 }
 start().catch(() => {
   status.textContent = t(

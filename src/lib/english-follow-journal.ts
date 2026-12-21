@@ -1,3 +1,4 @@
+import { historyPath } from './selection-links.mjs';
 import { englishDocumentAuthor } from './english-document-author.mjs';
 import agendaCopy from '../data/english-agenda.json';
 import { agendaDateLabel } from './campaign-visuals-view.mjs';
@@ -188,7 +189,10 @@ function policyChange(row: Change): Change {
     context: englishScope[version.snapshot.scope] + ' · ' + edition.text,
     contextLang: edition.lang,
     href: before
-      ? `/en/history/?mesure=${measure.id}&avant=${before.number}&apres=${version.number}#comparaison-historique`
+      ? historyPath(
+          { mesure: measure.id, avant: before.number, apres: version.number },
+          '/en/history/',
+        )
       : (copy.recordHref ?? '/en/history/'),
     before: state(row.before, before),
     after: state(row.after, version),

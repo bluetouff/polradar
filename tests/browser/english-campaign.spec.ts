@@ -379,7 +379,7 @@ test('the English dossier export, record and journal refer to the same source ve
   ).toHaveAttribute('href', dossier.url);
 
   await page.goto(
-    '/en/history/?mesure=lisnard-age-legal-retraite-65-ans#comparaison-historique',
+    '/en/history/#comparaison-historique?mesure=lisnard-age-legal-retraite-65-ans',
   );
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(
     'Policy record history',

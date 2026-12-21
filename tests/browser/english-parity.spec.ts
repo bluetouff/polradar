@@ -60,7 +60,7 @@ test('a historical record, version comparison and export use the same reviewed c
     earlier.getByRole('link', { name: 'Version 1 (French)' }),
   ).toHaveAttribute('href', '/mesures/' + id + '/#version-1');
   await page.goto(
-    '/en/history/?mesure=' + id + '&avant=1&apres=2#comparaison-historique',
+    '/en/history/#comparaison-historique?mesure=' + id + '&avant=1&apres=2',
   );
   await expect(
     page

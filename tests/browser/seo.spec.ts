@@ -290,31 +290,37 @@ test('les flux éditoriaux français et anglais renvoient à des articles origin
   }
 });
 
-test('l’ancienne page de notices renvoie vers une page existante lorsqu’elle a disparu', async ({
+test('les anciennes pages de notices renvoient à une page existante lorsqu’elles ont disparu', async ({
   request,
 }) => {
-  const previous = '/sondages/notices/identifiee/page/8/';
-  const response = await request.get(previous);
-  expect(response.ok()).toBe(true);
-  const body = await response.text();
-  const refresh = body.match(/http-equiv="refresh" content="0;url=([^"]+)"/);
   const map = await (await request.get('/sitemap.xml')).text();
-  if (refresh) {
-    const destination = refresh[1];
-    expect(destination).toMatch(
-      /^\/sondages\/notices\/identifiee\/(?:page\/[2-7]\/)?$/,
-    );
-    expect(body).toContain(
-      'rel="canonical" href="https://polradar.fr' + destination + '"',
-    );
-    expect((await request.get(destination)).ok()).toBe(true);
-    expect(map).not.toContain('<loc>https://polradar.fr' + previous + '</loc>');
-    expect(map).toContain('<loc>https://polradar.fr' + destination + '</loc>');
-  } else {
-    expect(body).toContain(
-      'rel="canonical" href="https://polradar.fr' + previous + '"',
-    );
-    expect(map).toContain('<loc>https://polradar.fr' + previous + '</loc>');
+  for (const base of ['/sondages/notices/', '/en/polls/notices/']) {
+    for (let page = 2; page <= 8; page++) {
+      const previous = base + 'identifiee/page/' + page + '/';
+      const response = await request.get(previous);
+      expect(response.ok()).toBe(true);
+      const body = await response.text();
+      const refresh = body.match(
+        /http-equiv="refresh" content="0;url=([^"]+)"/,
+      );
+      const destination = refresh?.[1] ?? previous;
+      expect(destination.startsWith(base + 'identifiee/')).toBe(true);
+      expect(body).toContain(
+        'rel="canonical" href="https://polradar.fr' + destination + '"',
+      );
+      if (refresh) {
+        expect((await request.get(destination)).ok()).toBe(true);
+        expect(map).not.toContain(
+          '<loc>https://polradar.fr' + previous + '</loc>',
+        );
+        expect(body).toContain('name="robots" content="noindex');
+      } else {
+        expect(map).toContain('<loc>https://polradar.fr' + previous + '</loc>');
+      }
+      expect(map).toContain(
+        '<loc>https://polradar.fr' + destination + '</loc>',
+      );
+    }
   }
 });
 
