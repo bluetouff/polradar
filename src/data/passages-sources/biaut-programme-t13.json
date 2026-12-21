@@ -1,0 +1,63 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://unnouvelespoir.fr/programme/t13-retraites-et-penibilite",
+  "sha256Original": "f26177f414740564d1bd8abc1351042046a7b504e9c0597cb4c310cecbd35759",
+  "passages": [
+    {
+      "texte": "sur le niveau de vie médian",
+      "repere": "Thématique T13, proposition P496 (nº 3 dans la liste).",
+      "fragment": "view-programme"
+    },
+    {
+      "texte": "qui a demandé par écrit un temps plein",
+      "repere": "Thématique T13, proposition P613 (nº 4 dans la liste).",
+      "fragment": "view-programme"
+    },
+    {
+      "texte": "Accorder un trimestre de retraite pour cinq années d’engagement civique, dans la limite de quatre trimestres.",
+      "repere": "Thématique T13, proposition P189 (nº 11 dans la liste).",
+      "fragment": "view-programme"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "biaut-t13-p496",
+      "version": 1,
+      "repere": "Thématique T13, proposition P496 (nº 3 dans la liste).",
+      "ancreFiche": "",
+      "fragment": "view-programme",
+      "empreinte": "71f819031b4c98beb27f0eb48fc0163ef678c79f9104a929d8decde92713b99a",
+      "termes": ["médian", "niveau", "vie"]
+    },
+    {
+      "fiche": "biaut-t13-p613",
+      "version": 1,
+      "repere": "Thématique T13, proposition P613 (nº 4 dans la liste).",
+      "ancreFiche": "",
+      "fragment": "view-programme",
+      "empreinte": "58cb5f995b25506690dd72bf6669614b84a94d0fea4ae106a0c5e9885c5fbb2c",
+      "termes": ["demandé", "plein", "qui", "temps", "écrit"]
+    },
+    {
+      "fiche": "biaut-t13-p189",
+      "version": 1,
+      "repere": "Thématique T13, proposition P189 (nº 11 dans la liste).",
+      "ancreFiche": "",
+      "fragment": "view-programme",
+      "empreinte": "e9ad389f44704a06c1fb1ae17d9fbeed46fd5b57e485932a414afbdf59d329b4",
+      "termes": [
+        "accorder",
+        "années",
+        "cinq",
+        "civique",
+        "engagement",
+        "limite",
+        "quatre",
+        "retraite",
+        "trimestre",
+        "trimestres"
+      ]
+    }
+  ]
+}

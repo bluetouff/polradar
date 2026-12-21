@@ -1,0 +1,65 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://unnouvelespoir.fr/programme/t10-securite-et-police",
+  "sha256Original": "a24b6b64cfbe2eea06a9f98c6bbbb9e2569bb8b791f33c88785e0595d3b1a0fa",
+  "passages": [
+    {
+      "texte": "Renforcer la lutte contre les gangs, les mafias et les trafics.",
+      "repere": "Thématique T10, proposition P336 (nº 2 dans la liste).",
+      "fragment": "view-programme"
+    },
+    {
+      "texte": "taxe sur les contrats d’assurance",
+      "repere": "Thématique T10, proposition P776 (nº 6 dans la liste).",
+      "fragment": "view-programme"
+    },
+    {
+      "texte": "Mise en œuvre : Amendes des plateformes pour contenus terroristes non retirés, affectées à la prévention auprès des jeunes.",
+      "repere": "Thématique T10, proposition P862 (nº 9 dans la liste).",
+      "fragment": "view-programme"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "biaut-t10-p336",
+      "version": 1,
+      "repere": "Thématique T10, proposition P336 (nº 2 dans la liste).",
+      "ancreFiche": "",
+      "fragment": "view-programme",
+      "empreinte": "526b1450c179d403e6eb805e3f81d34905e8131c731adbcc8c364521ddf5a55b",
+      "termes": ["contre", "gangs", "lutte", "mafias", "renforcer", "trafics"]
+    },
+    {
+      "fiche": "biaut-t10-p776",
+      "version": 1,
+      "repere": "Thématique T10, proposition P776 (nº 6 dans la liste).",
+      "ancreFiche": "",
+      "fragment": "view-programme",
+      "empreinte": "9926cd39c79d537c136665a94a3616c78fda41d6ef11ca07f7bc860816e67f77",
+      "termes": ["assurance", "contrats", "taxe"]
+    },
+    {
+      "fiche": "biaut-t10-p862",
+      "version": 1,
+      "repere": "Thématique T10, proposition P862 (nº 9 dans la liste).",
+      "ancreFiche": "",
+      "fragment": "view-programme",
+      "empreinte": "c2bd9d213e86b1bd550b1326a719b3d9a7c60735ccd2b79c13b82a6121b081fb",
+      "termes": [
+        "affectées",
+        "amendes",
+        "auprès",
+        "contenus",
+        "jeunes",
+        "mise",
+        "non",
+        "plateformes",
+        "prévention",
+        "retirés",
+        "terroristes",
+        "œuvre"
+      ]
+    }
+  ]
+}

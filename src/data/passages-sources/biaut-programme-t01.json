@@ -1,0 +1,45 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://unnouvelespoir.fr/programme/t01-agriculture-peche-alimentation-eau",
+  "sha256Original": "a9d09b764c01d8716a6a02acfa5a9146f035b4872d98d5996277b5b2e1e2199d",
+  "passages": [
+    {
+      "texte": "des agriculteurs installés depuis moins de cinq ans",
+      "repere": "Thématique T01, proposition P410 (nº 4 dans la liste).",
+      "fragment": "view-programme"
+    },
+    {
+      "texte": "Mise en œuvre : Droit à l’approvisionnement alimentaire dans la Constitution ;",
+      "repere": "Thématique T01, proposition P573 (nº 6 dans la liste).",
+      "fragment": "view-programme"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "biaut-t01-p410",
+      "version": 1,
+      "repere": "Thématique T01, proposition P410 (nº 4 dans la liste).",
+      "ancreFiche": "",
+      "fragment": "view-programme",
+      "empreinte": "fc497c68b89ae679e1b34987917701387957bcb34b9d720655fccc4a862962a9",
+      "termes": ["agriculteurs", "ans", "cinq", "depuis", "installés", "moins"]
+    },
+    {
+      "fiche": "biaut-t01-p573",
+      "version": 1,
+      "repere": "Thématique T01, proposition P573 (nº 6 dans la liste).",
+      "ancreFiche": "",
+      "fragment": "view-programme",
+      "empreinte": "55377e0ed190d9f26e7f36d52cd7b4e5fcdf62fa59a6b72f3501e21b664a108c",
+      "termes": [
+        "alimentaire",
+        "approvisionnement",
+        "constitution",
+        "droit",
+        "mise",
+        "œuvre"
+      ]
+    }
+  ]
+}

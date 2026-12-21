@@ -1,0 +1,79 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://unnouvelespoir.fr/programme/t12-transports-et-mobilites",
+  "sha256Original": "79d0a3eaa682841853aa28a2f7885e4563293851db72190e090e7810c361bcb6",
+  "passages": [
+    {
+      "texte": "L’aide en gare se réserve jusqu’à une heure avant le départ, et tout bus, car, tram ou train neuf est accessible.",
+      "repere": "Thématique T12, proposition P327 (nº 1 dans la liste).",
+      "fragment": "view-programme"
+    },
+    {
+      "texte": "Supprimer les zones à faibles émissions",
+      "repere": "Thématique T12, proposition P610 (nº 4 dans la liste).",
+      "fragment": "view-programme"
+    },
+    {
+      "texte": "Essayé en 2027 dans des communes volontaires, étendu à la voirie de 2028 à 2030 et aux parkings jusqu’en 2032 ;",
+      "repere": "Thématique T12, proposition P791 (nº 5 dans la liste).",
+      "fragment": "view-programme"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "biaut-t12-p327",
+      "version": 1,
+      "repere": "Thématique T12, proposition P327 (nº 1 dans la liste).",
+      "ancreFiche": "",
+      "fragment": "view-programme",
+      "empreinte": "79f061ddf2ed7229690705c04374ebc275c614e0d12e50bd0b8f7259e02507ff",
+      "termes": [
+        "accessible",
+        "aide",
+        "avant",
+        "bus",
+        "car",
+        "départ",
+        "gare",
+        "heure",
+        "jusqu",
+        "neuf",
+        "réserve",
+        "tout",
+        "train",
+        "tram"
+      ]
+    },
+    {
+      "fiche": "biaut-t12-p610",
+      "version": 1,
+      "repere": "Thématique T12, proposition P610 (nº 4 dans la liste).",
+      "ancreFiche": "",
+      "fragment": "view-programme",
+      "empreinte": "8c652b85fd0d38ad6fb91d8d0fc08dffe6674544e1e914aa56a01e2cee0b333c",
+      "termes": ["faibles", "supprimer", "zones", "émissions"]
+    },
+    {
+      "fiche": "biaut-t12-p791",
+      "version": 1,
+      "repere": "Thématique T12, proposition P791 (nº 5 dans la liste).",
+      "ancreFiche": "",
+      "fragment": "view-programme",
+      "empreinte": "a29ab2e409d57ba91c0d909491cc8c8a716d28a7e985873e45d98f24c2cc0ca1",
+      "termes": [
+        "2027",
+        "2028",
+        "2030",
+        "2032",
+        "communes",
+        "essayé",
+        "jusqu",
+        "parkings",
+        "voirie",
+        "volontaires",
+        "étendu"
+      ]
+    }
+  ]
+}
