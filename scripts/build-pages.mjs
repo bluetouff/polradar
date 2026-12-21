@@ -13,6 +13,7 @@ import {
   unlinkSync,
 } from 'node:fs';
 import path from 'node:path';
+import { gzipSync } from 'node:zlib';
 import { radarCutoff } from '../src/lib/radar/time.mjs';
 import {
   portraitInput,
@@ -206,6 +207,36 @@ function assets() {
 }
 const startedAt = new Date();
 const radarDay = radarCutoff(startedAt);
+function bundleRadarStyles() {
+  const page = 'dist/radar/index.html';
+  const html = readFileSync(page, 'utf8');
+  const head = html.slice(0, html.indexOf('</head>'));
+  // Keep the site-wide stylesheets separate for navigation from other pages.
+  // This block is emitted by Astro after the metadata, in cascade order.
+  const block = head.match(
+    /(?:<link rel="stylesheet" href="\/_astro\/[A-Za-z0-9._-]+\.css">\s*){2,}/,
+  )?.[0];
+  if (!block) return;
+  const styles = Array.from(
+    block.matchAll(/href="\/_astro\/([A-Za-z0-9._-]+\.css)"/g),
+    ([, file]) => readFileSync(path.join('dist/_astro', file), 'utf8'),
+  );
+  // These rules can change meaning when a stylesheet boundary is removed.
+  if (styles.some((css) => /@(charset|import|namespace)\b/i.test(css))) return;
+  const bundled = styles.join('\n');
+  if (
+    gzipSync(bundled).byteLength >=
+    styles.reduce((sum, css) => sum + gzipSync(css).byteLength, 0)
+  )
+    return;
+  const name = `radar-styles.${hash(bundled)}.css`;
+  atomic(path.join('dist/_astro', name), bundled);
+  atomic(
+    page,
+    head.replace(block, `<link rel="stylesheet" href="/_astro/${name}">`) +
+      html.slice(head.length),
+  );
+}
 function build(subset) {
   const env = {
     ...process.env,
@@ -222,6 +253,7 @@ function build(subset) {
     ['node_modules/astro/bin/astro.mjs', 'build'],
     { env, stdio: 'inherit' },
   );
+  bundleRadarStyles();
 }
 const folders = ['mesures', 'en/records'];
 const targetFor = (id, folder = 'mesures') =>
