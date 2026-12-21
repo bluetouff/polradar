@@ -101,13 +101,7 @@ test('les candidatures distinguent les fiches récentes et les archives', async 
   const withoutPersonalMaterial = candidates.filter(
     (candidate) => !withPersonalMaterial.has(candidate.id),
   );
-  expect(withoutPersonalMaterial.map(({ id }) => id)).toEqual([
-    'henin',
-    'baramoto',
-    'biaut',
-    'dupuy',
-    'tranchant',
-  ]);
+  expect(withoutPersonalMaterial.map(({ id }) => id)).toEqual(['henin']);
   for (const candidate of withoutPersonalMaterial) {
     const source = sources.find(({ id }) => id === candidate.statusSource)!;
     await page.goto(`/candidats/${candidate.id}/`);
@@ -210,6 +204,90 @@ test('les candidatures distinguent les fiches récentes et les archives', async 
   await expect(
     page.locator('.precise-sources a[href*="pleinchamp.com"]'),
   ).toBeVisible();
+});
+test('les quatre nouveaux programmes et leurs références figurent dans les comparateurs bilingues', async ({
+  page,
+}) => {
+  const comparisons = [
+    {
+      theme: 'fiscalite',
+      topic: 'budget',
+      first: 'baramoto',
+      second: 'dupuy',
+      policies: [
+        [
+          'baramoto-droits-succession',
+          'Abolish inheritance tax',
+          'https://baramoto2027.fr/#programme',
+        ],
+        [
+          'dupuy-regle-or-fonctionnement',
+          'Ban an operating deficit in the state budget',
+          'https://repop2027.fr/documents/programme-repop2027.pdf#page=11',
+        ],
+      ],
+    },
+    {
+      theme: 'retraites',
+      topic: 'pensions',
+      first: 'biaut',
+      second: 'tranchant',
+      policies: [
+        [
+          'biaut-t13-p853',
+          'Introduce a three-tier points pension for rights earned from 2031',
+          'https://unnouvelespoir.fr/programme/t13-retraites-et-penibilite',
+        ],
+        [
+          'tranchant-retraite-42-ans',
+          'Allow retirement after 42 years of contributions',
+          'https://tranchant2027.fr/programme/#chapitre-6',
+        ],
+      ],
+    },
+  ];
+  const recordPage = await page.context().newPage();
+  for (const { theme, topic, first, second, policies } of comparisons) {
+    await page.goto(
+      `/comparer/?theme=${theme}&c=${first},${second}&archives=0`,
+    );
+    for (const [id, , source] of policies) {
+      const path = `/mesures/${id}/`;
+      const card = page.locator('.comparison-card .measure-row').filter({
+        has: page.locator(`h4 a[href="${path}"]`),
+      });
+      await expect(card).toBeVisible();
+      await expect(
+        card.getByRole('link', { name: '1 source' }),
+      ).toHaveAttribute('href', path + '#sources');
+      await recordPage.goto(path + '#sources');
+      await expect(
+        recordPage.locator(`.precise-sources a[href="${source}"]`),
+      ).toBeVisible();
+    }
+    await page.goto(
+      `/en/compare/?topic=${topic}&left=${first}&right=${second}`,
+    );
+    for (const [index, [id, title, source]] of policies.entries()) {
+      const panel = page.locator('[data-compare-panel]').nth(index);
+      const candidate = candidates.find(
+        ({ id }) => id === [first, second][index],
+      )!;
+      await expect(
+        panel.getByRole('link', { name: candidate.name, exact: true }),
+      ).toBeVisible();
+      await panel.getByRole('link', { name: 'Show more policies' }).click();
+      const card = panel.locator('article').filter({
+        has: page.getByRole('heading', { name: title, exact: true }),
+      });
+      await expect(
+        card.getByRole('heading', { name: title, exact: true }),
+      ).toHaveAttribute('lang', 'en');
+      await expect(card.locator(`a[href="/en/records/${id}/"]`)).toBeVisible();
+      await expect(card.locator(`details a[href="${source}"]`)).toHaveCount(1);
+    }
+  }
+  await recordPage.close();
 });
 test('l’export porte sur tous les résultats de la recherche même depuis la deuxième page', async ({
   page,

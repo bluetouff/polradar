@@ -1622,7 +1622,11 @@
           "locator": "Objet de l’association, annonce nº 2785 du 29 septembre 2026."
         }
       }
-    ]
+    ],
+    "programmeReview": {
+      "checked": "2026-12-21",
+      "sources": ["baramoto-programme-2027"]
+    }
   },
   {
     "id": "biaut",
@@ -1640,7 +1644,11 @@
           "locator": "Premier paragraphe après la déclaration citée, p. 1."
         }
       }
-    ]
+    ],
+    "programmeReview": {
+      "checked": "2026-12-21",
+      "sources": ["biaut-programme-2027", "biaut-ambition-2026"]
+    }
   },
   {
     "id": "dupuy",
@@ -1658,7 +1666,11 @@
           "locator": "Rubrique « Qui est Martin Dupuy ? » et première réponse de l’entretien."
         }
       }
-    ]
+    ],
+    "programmeReview": {
+      "checked": "2026-12-21",
+      "sources": ["dupuy-programme-2027", "dupuy-annexe-diplomatique-2027"]
+    }
   },
   {
     "id": "tranchant",
@@ -1676,6 +1688,10 @@
           "locator": "Rubrique « Notre équipe », présentation de Gabriel Tranchant."
         }
       }
-    ]
+    ],
+    "programmeReview": {
+      "checked": "2026-12-21",
+      "sources": ["tranchant-programme-2027"]
+    }
   }
 ]
