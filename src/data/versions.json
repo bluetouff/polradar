@@ -423698,5 +423698,519 @@
       "edition": "Programme présidentiel 2027 d’Un Nouvel Espoir",
       "checked": "2026-12-21"
     }
+  },
+  {
+    "id": "dupuy-dotation-debats-communaux-v1",
+    "measureId": "dupuy-dotation-debats-communaux",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-21",
+    "recordedAt": "2026-12-21T17:44:35.839Z",
+    "summary": "Ajout après lecture de la source citée.",
+    "snapshot": {
+      "title": "Créer une dotation pour organiser des débats dans les communes",
+      "description": "Dans sa réponse écrite à Nous Autres, Martin Dupuy annonce une dotation communale pour faire émerger des propositions et faciliter les échanges locaux sur les décisions. Il ne chiffre pas la dotation.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "dupuy-nous-autres-20261214",
+          "locator": "Réponse écrite nº 9, annonce de la Dotation d’Organisation de Débats."
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Martin Dupuy · Entretien écrit dans Nous Autres",
+      "checked": "2026-12-21"
+    }
+  },
+  {
+    "id": "tranchant-propositions-citoyennes-referendum-v1",
+    "measureId": "tranchant-propositions-citoyennes-referendum",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-21",
+    "recordedAt": "2026-12-21T17:44:35.839Z",
+    "summary": "Ajout après lecture de la source citée.",
+    "snapshot": {
+      "title": "Permettre aux citoyens de proposer des sujets de référendum",
+      "description": "Le Parti A ouvre la proposition de sujets ou de mesures aux citoyens et prévoit de présenter les arguments pour et contre avant le vote. Le site de campagne recueille les suggestions par courrier. Les critères de sélection des sujets ne sont pas détaillés.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "tranchant-parti-a-referendum",
+          "locator": "« Une méthode en trois temps », étapes Écouter et Soumettre au vote."
+        },
+        {
+          "sourceId": "tranchant-programme-2027",
+          "locator": "Fin du programme, « Il en manque un ? Vous avez une idée ? Écrivez-nous. »"
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Gabriel Tranchant · Méthode référendaire du Parti A",
+      "checked": "2026-12-21"
+    }
+  },
+  {
+    "id": "tranchant-transparence-comptes-publics-v1",
+    "measureId": "tranchant-transparence-comptes-publics",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-21",
+    "recordedAt": "2026-12-21T17:44:35.839Z",
+    "summary": "Ajout après lecture de la source citée.",
+    "snapshot": {
+      "title": "Publier les comptes publics jusqu’au dernier euro",
+      "description": "Dans la présentation de sa méthode de contrôle, Gabriel Tranchant étend au pays son objectif de transparence des comptes. Il ne détaille ni les administrations couvertes ni le calendrier ou le format de publication.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "tranchant-candidat-2027",
+          "locator": "Encadré « Le contre-pouvoir », proposition de comptes publics pour le pays."
+        }
+      ],
+      "scope": "orientation",
+      "edition": "Gabriel Tranchant · Engagements de campagne",
+      "checked": "2026-12-21"
+    }
+  },
+  {
+    "id": "baramoto-electricite-la-moins-chere-europe-v1",
+    "measureId": "baramoto-electricite-la-moins-chere-europe",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-21",
+    "recordedAt": "2026-12-21T17:44:35.839Z",
+    "summary": "Ajout après lecture de la source citée.",
+    "snapshot": {
+      "title": "Viser l’électricité la moins chère d’Europe",
+      "description": "Dans sa vidéo de candidature, Sonni Baramoto présente ce niveau de prix comme un objectif. Il ne précise ni tarif cible ni dispositif pour l’atteindre.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "baramoto-annonce-video-2027",
+          "locator": "Vidéo, 1 min 00 à 1 min 02, point 01 sur l’électricité."
+        }
+      ],
+      "scope": "orientation",
+      "edition": "Sonni Baramoto · Annonce de candidature à la présidentielle 2027",
+      "checked": "2026-12-21"
+    }
+  },
+  {
+    "id": "baramoto-prix-magasins-antilles-v1",
+    "measureId": "baramoto-prix-magasins-antilles",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-21",
+    "recordedAt": "2026-12-21T17:44:35.839Z",
+    "summary": "Ajout après lecture de la source citée.",
+    "snapshot": {
+      "title": "Rendre les prix en magasin plus abordables aux Antilles",
+      "description": "L’annonce de candidature fixe un objectif de prix plus accessibles dans les commerces des Antilles. Les produits concernés et le mécanisme de baisse ne sont pas précisés.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "baramoto-annonce-video-2027",
+          "locator": "Vidéo, 1 min 08 à 1 min 10, point 04 sur les prix aux Antilles."
+        }
+      ],
+      "scope": "orientation",
+      "edition": "Sonni Baramoto · Annonce de candidature à la présidentielle 2027",
+      "checked": "2026-12-21"
+    }
+  },
+  {
+    "id": "dupuy-plateforme-citoyenne-v2",
+    "measureId": "dupuy-plateforme-citoyenne",
+    "number": 2,
+    "kind": "enrichissement",
+    "observedOn": "2026-12-21",
+    "recordedAt": "2026-12-21T17:44:35.839Z",
+    "summary": "Précisions sourcées après relecture de la proposition.",
+    "snapshot": {
+      "title": "Créer une plateforme numérique citoyenne",
+      "description": "La plateforme réunirait consultations législatives, élections ministérielles, parrainages, demandes de révocation, doléances et suivi des décisions publiques. Elle donnerait aussi accès à un portail de libre expression des ministères.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "dupuy-programme-2027",
+          "locator": "Section 2, PDF p. 3.",
+          "fragment": "page=3"
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Répop2027 · Programme politique simplifié",
+      "checked": "2026-12-21"
+    }
+  },
+  {
+    "id": "dupuy-accompagnement-vote-v2",
+    "measureId": "dupuy-accompagnement-vote",
+    "number": 2,
+    "kind": "enrichissement",
+    "observedOn": "2026-12-21",
+    "recordedAt": "2026-12-21T17:44:35.839Z",
+    "summary": "Précisions sourcées après relecture de la proposition.",
+    "snapshot": {
+      "title": "Installer des bornes et un accompagnement pour la participation civique",
+      "description": "Le programme prévoit des bornes et un accompagnement humain accessibles sans condition dans les mairies et les espaces France Services. Dans son entretien écrit, Dupuy cite aussi les bureaux de poste pour l’enregistrement anonyme des doléances et des votes, des bornes fabriquées en France et un renforcement de France Services selon les besoins locaux.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "dupuy-programme-2027",
+          "locator": "Section 2, PDF p. 4.",
+          "fragment": "page=4"
+        },
+        {
+          "sourceId": "dupuy-nous-autres-20261214",
+          "locator": "Réponse écrite nº 5, enregistrement de proximité et bornes de vote."
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Répop2027 · Programme politique simplifié",
+      "checked": "2026-12-21"
+    }
+  },
+  {
+    "id": "dupuy-doleances-citoyennes-v2",
+    "measureId": "dupuy-doleances-citoyennes",
+    "number": 2,
+    "kind": "enrichissement",
+    "observedOn": "2026-12-21",
+    "recordedAt": "2026-12-21T17:44:35.839Z",
+    "summary": "Précisions sourcées après relecture de la proposition.",
+    "snapshot": {
+      "title": "Ouvrir un registre anonyme de doléances citoyennes",
+      "description": "Chaque électeur pourrait déposer jusqu’à dix demandes actives. Les demandes seraient regroupées et classées publiquement chaque mois, sans effet juridique direct sur les ministères. Les dépôts effectués avec l’accompagnement en personne devraient être renouvelés chaque mois. Le dépôt d’une doléance ne pourrait à lui seul donner lieu à des poursuites.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "dupuy-programme-2027",
+          "locator": "Section 3, PDF p. 4.",
+          "fragment": "page=4"
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Répop2027 · Programme politique simplifié",
+      "checked": "2026-12-21"
+    }
+  },
+  {
+    "id": "dupuy-ministres-elus-condorcet-v2",
+    "measureId": "dupuy-ministres-elus-condorcet",
+    "number": 2,
+    "kind": "enrichissement",
+    "observedOn": "2026-12-21",
+    "recordedAt": "2026-12-21T17:44:35.839Z",
+    "summary": "Précisions sourcées après relecture de la proposition.",
+    "snapshot": {
+      "title": "Élire directement les ministres pour cinq ans",
+      "description": "Les ministres répondraient directement aux citoyens, sans tutelle politique supérieure, pour des mandats de cinq ans renouvelables sans limite. Le programme prévoit un scrutin de Condorcet. Dans son entretien écrit, Dupuy précise qu’un dépouillement par points selon la méthode de Borda départagerait les candidats si aucun ne l’emporte dans tous ses duels.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [
+        {
+          "key": "duree-mandat-ministeriel",
+          "label": "Durée du mandat ministériel",
+          "value": 5,
+          "unit": "ans",
+          "sourceId": "dupuy-programme-2027"
+        }
+      ],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "dupuy-programme-2027",
+          "locator": "Section 4, PDF p. 5.",
+          "fragment": "page=5"
+        },
+        {
+          "sourceId": "dupuy-nous-autres-20261214",
+          "locator": "Réponse écrite nº 6, dépouillement de Borda en l’absence de vainqueur de Condorcet."
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Répop2027 · Programme politique simplifié",
+      "checked": "2026-12-21"
+    }
+  },
+  {
+    "id": "dupuy-candidatures-ministerielles-v2",
+    "measureId": "dupuy-candidatures-ministerielles",
+    "number": 2,
+    "kind": "enrichissement",
+    "observedOn": "2026-12-21",
+    "recordedAt": "2026-12-21T17:44:35.839Z",
+    "summary": "Précisions sourcées après relecture de la proposition.",
+    "snapshot": {
+      "title": "Conditionner les candidatures ministérielles à l’expérience et aux parrainages",
+      "description": "Il faudrait notamment dix ans d’expérience dans le secteur, un casier vierge et des parrainages authentifiés. Les candidats se présenteraient avec un suppléant, qui désignerait à son tour un suppléant en cas de prise de fonction. Le projet prévoit à titre révisable cinq candidatures par scrutin, classées au nombre de parrainages parmi celles qui remplissent les autres conditions.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "dupuy-programme-2027",
+          "locator": "Section 4, PDF p. 5.",
+          "fragment": "page=5"
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Répop2027 · Programme politique simplifié",
+      "checked": "2026-12-21"
+    }
+  },
+  {
+    "id": "dupuy-revocation-ministerielle-v2",
+    "measureId": "dupuy-revocation-ministerielle",
+    "number": 2,
+    "kind": "enrichissement",
+    "observedOn": "2026-12-21",
+    "recordedAt": "2026-12-21T17:44:35.839Z",
+    "summary": "Précisions sourcées après relecture de la proposition.",
+    "snapshot": {
+      "title": "Permettre la révocation d’un ministre par référendum",
+      "description": "Le seuil envisagé, encore révisable, est de trois millions de signatures sur trois mois glissants. La révocation serait votée à la majorité absolue sans quorum. Elle mettrait immédiatement fin aux avantages de la fonction et ferait entrer le suppléant en poste. Le ministère de l’Administration de l’État organiserait le scrutin, sauf s’il vise son propre ministre. La CNIL en aurait alors la charge. Après un vote défavorable à la révocation, une nouvelle demande serait exclue pendant 365 jours.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [
+        {
+          "key": "seuil-envisage",
+          "label": "Seuil provisoire en trois mois glissants",
+          "value": 3000000,
+          "unit": "signatures",
+          "sourceId": "dupuy-programme-2027"
+        }
+      ],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "dupuy-programme-2027",
+          "locator": "Section 4, PDF p. 5.",
+          "fragment": "page=5"
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Répop2027 · Programme politique simplifié",
+      "checked": "2026-12-21"
+    }
+  },
+  {
+    "id": "dupuy-composition-autorites-v2",
+    "measureId": "dupuy-composition-autorites",
+    "number": 2,
+    "kind": "enrichissement",
+    "observedOn": "2026-12-21",
+    "recordedAt": "2026-12-21T17:44:35.839Z",
+    "summary": "Précisions sourcées après relecture de la proposition.",
+    "snapshot": {
+      "title": "Recomposer les autorités indépendantes autour de neuf membres",
+      "description": "Le modèle commun prévoit trois professionnels et trois universitaires ou chercheurs avec au moins dix ans d’expérience, deux représentants de la société civile avec cinq ans d’engagement associatif et un magistrat. Les membres seraient recrutés par concours pour six ans et renouvelés par tiers tous les deux ans. Ils éliraient leur présidence parmi eux, hors magistrat-contrôleur.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "dupuy-programme-2027",
+          "locator": "Section 7, PDF p. 8.",
+          "fragment": "page=8"
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Répop2027 · Programme politique simplifié",
+      "checked": "2026-12-21"
+    }
+  },
+  {
+    "id": "dupuy-composition-conseil-constitutionnel-v2",
+    "measureId": "dupuy-composition-conseil-constitutionnel",
+    "number": 2,
+    "kind": "enrichissement",
+    "observedOn": "2026-12-21",
+    "recordedAt": "2026-12-21T17:44:35.839Z",
+    "summary": "Précisions sourcées après relecture de la proposition.",
+    "snapshot": {
+      "title": "Réformer la composition du Conseil constitutionnel",
+      "description": "Neuf membres votants seraient répartis à parts égales entre magistrats des hautes juridictions, universitaires ou chercheurs en droit public ou constitutionnel et avocats inscrits au barreau depuis au moins quinze ans avec une pratique pertinente. Les mandats suivraient les règles des autres autorités indépendantes. Les anciens présidents resteraient membres honoraires sans droit de vote.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "dupuy-programme-2027",
+          "locator": "Section 7, PDF p. 9.",
+          "fragment": "page=9"
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Répop2027 · Programme politique simplifié",
+      "checked": "2026-12-21"
+    }
+  },
+  {
+    "id": "dupuy-trois-budgets-au-vote-v2",
+    "measureId": "dupuy-trois-budgets-au-vote",
+    "number": 2,
+    "kind": "enrichissement",
+    "observedOn": "2026-12-21",
+    "recordedAt": "2026-12-21T17:44:35.839Z",
+    "summary": "Précisions sourcées après relecture de la proposition.",
+    "snapshot": {
+      "title": "Soumettre trois projets de budget au vote chaque année",
+      "description": "Le ministère des Finances préparerait trois scénarios équilibrés en fonctionnement, d’orientation sociale, équilibrée ou libérale. Les trois intégreraient les réformes économiques adoptées par référendum durant l’année. Le scrutin durerait un mois, pendant lequel les sondages sur ces projets ne pourraient être publiés.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "dupuy-programme-2027",
+          "locator": "Section 9, PDF p. 11.",
+          "fragment": "page=11"
+        },
+        {
+          "sourceId": "dupuy-programme-2027",
+          "locator": "Section 10, PDF p. 12, intégration des réformes votées durant l’année.",
+          "fragment": "page=12"
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Répop2027 · Programme politique simplifié",
+      "checked": "2026-12-21"
+    }
+  },
+  {
+    "id": "dupuy-referendums-territoriaux-ukraine-v2",
+    "measureId": "dupuy-referendums-territoriaux-ukraine",
+    "number": 2,
+    "kind": "enrichissement",
+    "observedOn": "2026-12-21",
+    "recordedAt": "2026-12-21T17:44:35.839Z",
+    "summary": "Précisions sourcées après relecture de la proposition.",
+    "snapshot": {
+      "title": "Proposer des référendums territoriaux encadrés en Ukraine",
+      "description": "Les parties conviendraient des territoires et des conditions du vote, y compris pour les déplacés. Chaque scrutin opposerait le maintien en Ukraine et le rattachement à la Russie, sous supervision internationale et avec reconnaissance des résultats convenue au préalable. Dans son entretien écrit, Dupuy précise que la procédure devrait respecter le cadre constitutionnel ukrainien et garantir la liberté d’information et de campagne.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "dupuy-annexe-diplomatique-2027",
+          "locator": "Section II, PDF p. 2.",
+          "fragment": "page=2"
+        },
+        {
+          "sourceId": "dupuy-nous-autres-20261214",
+          "locator": "Réponse écrite nº 8, libertés du scrutin et cadre constitutionnel ukrainien."
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Répop2027 · Annexe diplomatique simplifiée",
+      "checked": "2026-12-21"
+    }
+  },
+  {
+    "id": "baramoto-eau-antilles-v2",
+    "measureId": "baramoto-eau-antilles",
+    "number": 2,
+    "kind": "enrichissement",
+    "observedOn": "2026-12-21",
+    "recordedAt": "2026-12-21T17:44:35.839Z",
+    "summary": "Précisions sourcées après relecture de la proposition.",
+    "snapshot": {
+      "title": "Garantir un accès continu à l’eau potable aux Antilles",
+      "description": "Le programme vise un accès continu à l’eau potable pour les habitants des territoires antillais. Dans la vidéo de candidature, Sonni Baramoto cite en particulier la Guadeloupe. Aucun calendrier de travaux n’est indiqué.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "baramoto-programme-2027",
+          "locator": "Rubrique « Programme », mesure 15."
+        },
+        {
+          "sourceId": "baramoto-annonce-video-2027",
+          "locator": "Vidéo, 1 min 04 à 1 min 08, point 03 sur l’eau en Guadeloupe."
+        }
+      ],
+      "scope": "orientation",
+      "edition": "Programme présidentiel 2027 de Sonni Baramoto",
+      "checked": "2026-12-21"
+    }
+  },
+  {
+    "id": "baramoto-prison-haute-securite-v2",
+    "measureId": "baramoto-prison-haute-securite",
+    "number": 2,
+    "kind": "enrichissement",
+    "observedOn": "2026-12-21",
+    "recordedAt": "2026-12-21T17:44:35.839Z",
+    "summary": "Précisions sourcées après relecture de la proposition.",
+    "snapshot": {
+      "title": "Construire un grand établissement pénitentiaire de haute sécurité",
+      "description": "Le programme écrit propose un grand établissement pénitentiaire de haute sécurité. Dans sa vidéo de candidature, Sonni Baramoto cite le Salvador comme référence pour la sécurité et appelle à incarcérer les criminels. Il ne précise ni la capacité de l’établissement ni les dispositions du modèle salvadorien qu’il entend reprendre.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "baramoto-programme-2027",
+          "locator": "Rubrique « Programme », mesure 07."
+        },
+        {
+          "sourceId": "baramoto-annonce-video-2027",
+          "locator": "Vidéo, 1 min 13 à 1 min 18, point 06 sur la sécurité."
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Programme présidentiel 2027 de Sonni Baramoto",
+      "checked": "2026-12-21"
+    }
   }
 ]

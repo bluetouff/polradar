@@ -17242,9 +17242,12 @@
     "locators": ["Programme section, policy 06."]
   },
   "baramoto-prison-haute-securite": {
-    "from": "ba9373539528e85698aa712058977e0396142ebff1cb790a38a50b8bb2ba774a",
+    "from": "c19faf0dcb10d8440fe8a0597ed923d80c76a32d59c2e03050d09b4464850a0b",
     "edition": "Sonni Baramoto’s 2027 presidential programme",
-    "locators": ["Programme section, policy 07."]
+    "locators": [
+      "Programme section, policy 07.",
+      "Video, 1:13–1:18, point 06 on public safety."
+    ]
   },
   "baramoto-moyens-justice-recidive": {
     "from": "462e4a95e9bab1b397d18b406f3be4596210b01af966419b03923dd7ce4b1578",
@@ -17309,9 +17312,12 @@
     "locators": ["Programme section, policy 14."]
   },
   "baramoto-eau-antilles": {
-    "from": "5ad30a4f4a6f99522d43e64b04958774fc25f4881639bad88750923e22fee8aa",
+    "from": "50225f64f75d6aeda6fee3b6708820fc1a88a1b45826994af3290d2b0acb42e2",
     "edition": "Sonni Baramoto’s 2027 presidential programme",
-    "locators": ["Programme section, policy 15."]
+    "locators": [
+      "Programme section, policy 15.",
+      "Video, 1:04–1:08, point 03 on water in Guadeloupe."
+    ]
   },
   "baramoto-reduire-depenses-agences": {
     "from": "eedc4e5da9a04a9cf19dbe827913036b3a812eee1a159580e3002ccf8e16eb8e",
@@ -17617,7 +17623,7 @@
     "locators": ["Section 1, PDF p. 3."]
   },
   "dupuy-plateforme-citoyenne": {
-    "from": "ae10e5c53d832469f37f39f4119e40a9cf47ba485422e7783ac475d1ae62856b",
+    "from": "7639a57ac5c59ccb2ceb69678ab9874a18eb19f7eea84319a7ae652522542528",
     "edition": "Répop2027 · Condensed policy platform",
     "locators": ["Section 2, PDF p. 3."]
   },
@@ -17632,19 +17638,25 @@
     "locators": ["Section 2, PDF p. 4."]
   },
   "dupuy-accompagnement-vote": {
-    "from": "e285dfeca483f15f9e40791e0dd0645e0da5fc70d4aa4108e64f0e641acbb803",
+    "from": "1efcf5b96db89656c1217c5c473209f7e604bcedf06cabb98c9ceea32d170178",
     "edition": "Répop2027 · Condensed policy platform",
-    "locators": ["Section 2, PDF p. 4."]
+    "locators": [
+      "Section 2, PDF p. 4.",
+      "Written answer 5, local submissions and voting kiosks."
+    ]
   },
   "dupuy-doleances-citoyennes": {
-    "from": "bc845722ba8d6f359dfb4a7f0fec7c3eef0b35d8befb3475a924f7f5129aa283",
+    "from": "914d4c49471f51493e367c37bd4dc454829c5dbdcecdb9f330d336459910b6ce",
     "edition": "Répop2027 · Condensed policy platform",
     "locators": ["Section 3, PDF p. 4."]
   },
   "dupuy-ministres-elus-condorcet": {
-    "from": "50fb8390af5006c2c2756b880bcb49c272fa4adac07134d66e57af3ef848aeef",
+    "from": "f7e9ab2022e00cc987c6c4a079a09d9121b503d86bc850742d54f15522be1d0c",
     "edition": "Répop2027 · Condensed policy platform",
-    "locators": ["Section 4, PDF p. 5."],
+    "locators": [
+      "Section 4, PDF p. 5.",
+      "Written answer 6, Borda count when there is no Condorcet winner."
+    ],
     "metrics": {
       "duree-mandat-ministeriel": {
         "label": "Ministerial term",
@@ -17653,12 +17665,12 @@
     }
   },
   "dupuy-candidatures-ministerielles": {
-    "from": "0c9146e60b08ffa776d8b12ceaa8fd1e12501b6be05cd4fe721eae1abd5cd963",
+    "from": "b29de3340490560d3f609b39f53c51ef5add5db1c32ff2e8a5f89abfa6386528",
     "edition": "Répop2027 · Condensed policy platform",
     "locators": ["Section 4, PDF p. 5."]
   },
   "dupuy-revocation-ministerielle": {
-    "from": "27093111fdeea2eb70159e8e8461f892a36e9367771b84e7149557ddb3ad19bf",
+    "from": "9281eaf7e7f1ffe50012abe9123e95389bd5b106ce2594dabb38cafbd265dbd8",
     "edition": "Répop2027 · Condensed policy platform",
     "locators": ["Section 4, PDF p. 5."],
     "metrics": {
@@ -17684,7 +17696,7 @@
     "locators": ["Section 6, PDF p. 7."]
   },
   "dupuy-composition-autorites": {
-    "from": "b79b04a550973f2bb571ae1f7630d9565ae2df3c7dd34e21cefc88a8fc48b877",
+    "from": "3bf6631713710fb4dc8c4d6ef10f5868a781d641b8c0bd8f3c35ec3dadfa4371",
     "edition": "Répop2027 · Condensed policy platform",
     "locators": ["Section 7, PDF p. 8."]
   },
@@ -17699,7 +17711,7 @@
     "locators": ["Section 7, PDF p. 9."]
   },
   "dupuy-composition-conseil-constitutionnel": {
-    "from": "4eaa15afd00d42488af8406c774d10f7d3382d2e56ec29d8b7c8848e5e739a84",
+    "from": "2c3a7835f971c7829324bb8074b9736274f8900130243cdaecd89fe9f73d4e5c",
     "edition": "Répop2027 · Condensed policy platform",
     "locators": ["Section 7, PDF p. 9."]
   },
@@ -17724,9 +17736,12 @@
     "locators": ["Section 9, PDF p. 11."]
   },
   "dupuy-trois-budgets-au-vote": {
-    "from": "fddf7f89825b3b404ccb338b95c490fa3b0982d91e6a29be04b4437e2ae345c5",
+    "from": "0045f9f1e37888c18c082b69b6f2ba094853aee547cdcff64092911f6d866512",
     "edition": "Répop2027 · Condensed policy platform",
-    "locators": ["Section 9, PDF p. 11."]
+    "locators": [
+      "Section 9, PDF p. 11.",
+      "Section 10, PDF p. 12, inclusion of reforms approved during the year."
+    ]
   },
   "dupuy-economies-vers-investissement": {
     "from": "3e1e875c65b1b108595ed6ce1dfe39ab0017e513d2d9557fdb9c4e0ea79cb269",
@@ -17804,9 +17819,12 @@
     "locators": ["Section I, PDF p. 1."]
   },
   "dupuy-referendums-territoriaux-ukraine": {
-    "from": "3e57e0dbb8b70e64550bfc23120e2c64c95f6d6c2f1b2c10508e0c4b1db52e2f",
+    "from": "0e9d06edab7fba319bc602f2d3510dbef1829cd3acae8ef4a4ba44303a252a28",
     "edition": "Répop2027 · Condensed diplomatic annex",
-    "locators": ["Section II, PDF p. 2."]
+    "locators": [
+      "Section II, PDF p. 2.",
+      "Written answer 8, voting freedoms and Ukraine’s constitutional framework."
+    ]
   },
   "dupuy-securite-ukraine-ue-otan": {
     "from": "4ca2f866499c101f94b604da1e289680a1d7f4f9ffaf343a8092dedea90514f2",
@@ -21256,5 +21274,35 @@
     "from": "b8dd49261ede90cd34463cd9f9b0289222ee411ae5531da7d9e68b5817052d88",
     "edition": "Un Nouvel Espoir’s 2027 presidential programme",
     "locators": ["Area T26, proposal P821 (no. 17 in the list)."]
+  },
+  "dupuy-dotation-debats-communaux": {
+    "from": "74c0d51b3253bfbf95cb5d87f04c3b9634706b919a211e885761aaef657c3c47",
+    "edition": "Martin Dupuy · Written interview with Nous Autres",
+    "locators": ["Written answer 9, proposed grant for organising debates."]
+  },
+  "tranchant-propositions-citoyennes-referendum": {
+    "from": "490a23e4214680c0ccb02b48a91b4af8a1ca86114826c656032ec6ea76049fea",
+    "edition": "Gabriel Tranchant · Parti A’s referendum process",
+    "locators": [
+      "Three-step method, Listening and Putting the question to a vote.",
+      "End of the programme, invitation to submit ideas by post."
+    ]
+  },
+  "tranchant-transparence-comptes-publics": {
+    "from": "475eef9ca6cfb11ce6c3901c10b003433501dedc542e4523fa4110635955c33a",
+    "edition": "Gabriel Tranchant · Campaign commitments",
+    "locators": [
+      "Checks and balances section, proposal to publish the country’s accounts."
+    ]
+  },
+  "baramoto-electricite-la-moins-chere-europe": {
+    "from": "f149658d2ab3b641e99dd9f04c2f18e2e1a83cfce79a100b8d38bd5dbb2c13c7",
+    "edition": "Sonni Baramoto · Announcement of candidacy for the 2027 presidential election",
+    "locators": ["Video, 1:00–1:02, point 01 on electricity."]
+  },
+  "baramoto-prix-magasins-antilles": {
+    "from": "5bafd716e109427111c5731b8f4a3f625c20172d8271bc9f9c7c338ee0d2bc32",
+    "edition": "Sonni Baramoto · Announcement of candidacy for the 2027 presidential election",
+    "locators": ["Video, 1:08–1:10, point 04 on prices in the French Antilles."]
   }
 }
