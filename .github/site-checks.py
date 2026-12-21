@@ -1,6 +1,8 @@
-"""Run independent checks on the same runner, stopping both on failure."""
+"""Run both checks locally or verify one suite on a dedicated CI runner."""
 import argparse
 import os
+from pathlib import Path
+import runpy
 import signal
 import subprocess
 import time
@@ -49,7 +51,7 @@ def stop(signum, _frame):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("stage", choices=("build", "archive"))
+    parser.add_argument("stage", choices=("build", "archive", "browser", "mcp"))
     parser.add_argument("--no-race", action="store_true")
     args = parser.parse_args()
     if args.stage == "build":
@@ -61,14 +63,22 @@ def main():
     archive = "artifacts/site-segments.json"
     if not os.path.isfile(archive):
         archive = "artifacts/site.tar.gz"
-    options = ["--no-race"] if args.no_race else []
-    run_checks([
-        [("navigateur", "npm", "run", "test:e2e", "--", "--workers=2")],
-        [
+    # In the split job Chromium tests the artifact, never a second build.
+    if args.stage == "browser":
+        deploy = runpy.run_path("deploy/pull-release.py")
+        target = Path("dist")
+        target.mkdir()
+        deploy["extract_release"](Path(archive), target, os.environ["GITHUB_SHA"])
+    groups = []
+    if args.stage in ("archive", "browser"):
+        groups.append([("navigateur", "npm", "run", "test:e2e", "--", "--workers=2")])
+    if args.stage in ("archive", "mcp"):
+        options = ["--no-race"] if args.no_race else []
+        groups.append([
             ("MCP", "python3", "scripts/test-mcp-release.py", *options, archive),
             ("compatibilité", "python3", "scripts/test-mcp-compatibility.py", archive),
-        ],
-    ])
+        ])
+    run_checks(groups)
 
 
 if __name__ == "__main__":

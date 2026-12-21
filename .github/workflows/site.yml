@@ -122,20 +122,8 @@ jobs:
           cp dist/api/radar/v1.json artifacts/radar-v1.json
           node scripts/preparer-datagouv.mjs > artifacts/datagouv-documents.json
       - name: Vérifier le navigateur et le contrat des données sur cette archive
-        env:
-          BASE_REVISION: ${{ github.event.before || '' }}
-        run: |
-          set -euo pipefail
-          options=()
-          # Les publications de contenu gardent tous les tests documentaires.
-          # Les changements de code et les bases inconnues gardent aussi la détection des courses.
-          if [[ "$GITHUB_EVENT_NAME" == push && "$BASE_REVISION" =~ ^[0-9a-f]{40}$ ]] &&
-             git merge-base --is-ancestor "$BASE_REVISION" "$GITHUB_SHA" &&
-             git diff --quiet --no-renames "$BASE_REVISION" "$GITHUB_SHA" -- . \
-               ':(exclude,glob)src/content/**/*.md' ':(exclude,glob)src/data/**/*.json'; then
-            options=(--no-race)
-          fi
-          python3 .github/site-checks.py archive "${options[@]}"
+        if: github.event_name != 'push' || github.ref != 'refs/heads/main'
+        run: python3 .github/site-checks.py archive
       - name: Conserver les rendus validés de main
         if: github.event_name == 'push' && github.ref == 'refs/heads/main' && steps.renders.outputs.cache-hit != 'true'
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
@@ -163,10 +151,70 @@ jobs:
           if-no-files-found: error
           retention-days: 1
 
+  verify_archive:
+    name: Vérification ${{ matrix.suite }}
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: validate
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: true
+      max-parallel: 2
+      matrix:
+        suite: [navigateur, mcp]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: ${{ matrix.suite == 'mcp' && '0' || '1' }}
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .github/node-version
+          package-manager-cache: false
+      - name: Vérifier la fenêtre sur toute la durée des tests
+        run: node scripts/check-poll-publication.mjs 35
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: validated-site
+          path: artifacts
+          digest-mismatch: error
+      - name: Préparer le navigateur
+        if: matrix.suite == 'navigateur'
+        run: |
+          set -euo pipefail
+          npm ci --ignore-scripts
+          npx --no-install playwright install --with-deps chromium
+      - name: Tester la version extraite par le déployeur
+        if: matrix.suite == 'navigateur'
+        run: python3 .github/site-checks.py browser
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        if: matrix.suite == 'mcp'
+        with:
+          go-version-file: mcp/go.mod
+          cache: false
+      - name: Vérifier les contrats MCP
+        if: matrix.suite == 'mcp'
+        env:
+          BASE_REVISION: ${{ github.event.before || '' }}
+        run: |
+          set -euo pipefail
+          options=()
+          # Les publications de contenu gardent tous les tests documentaires.
+          # Les changements de code et les bases inconnues gardent aussi la détection des courses.
+          if [[ "$GITHUB_EVENT_NAME" == push && "$BASE_REVISION" =~ ^[0-9a-f]{40}$ ]] &&
+             git merge-base --is-ancestor "$BASE_REVISION" "$GITHUB_SHA" &&
+             git diff --quiet --no-renames "$BASE_REVISION" "$GITHUB_SHA" -- . \
+               ':(exclude,glob)src/content/**/*.md' ':(exclude,glob)src/data/**/*.json'; then
+            options=(--no-race)
+          fi
+          python3 .github/site-checks.py mcp "${options[@]}"
+
   publish:
     name: Publish static release
-    needs: validate
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: [validate, verify_archive]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && needs.verify_archive.result == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:

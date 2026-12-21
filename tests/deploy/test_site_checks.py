@@ -33,6 +33,31 @@ class SiteChecks(unittest.TestCase):
             ('python3', 'scripts/test-mcp-compatibility.py', 'artifacts/site.tar.gz'),
         ])
 
+    def test_split_suites_match_the_combined_checks_without_building(self):
+        for segmented in (True, False):
+            with self.subTest(segmented=segmented):
+                browser, mcp = self.plan('archive', segmented=segmented)
+                extract = Mock()
+                with patch('runpy.run_path', return_value={'extract_release': extract}), \
+                     patch('pathlib.Path.mkdir') as mkdir, \
+                     patch.dict('os.environ', GITHUB_SHA='a' * 40):
+                    self.assertEqual(self.plan('browser', segmented=segmented), [browser])
+                mkdir.assert_called_once_with()
+                extract.assert_called_once_with(Path(mcp[0][-1]), Path('dist'), 'a' * 40)
+                self.assertEqual(self.plan('mcp', segmented=segmented), [mcp])
+                content = self.plan('archive', '--no-race', segmented=segmented)
+                self.assertEqual(self.plan('mcp', '--no-race', segmented=segmented), content[1:])
+
+    def test_invalid_archive_blocks_browser_before_any_test_starts(self):
+        extract = Mock(side_effect=ValueError('wrong revision'))
+        with patch('runpy.run_path', return_value={'extract_release': extract}), \
+             patch('pathlib.Path.mkdir'), patch.dict('os.environ', GITHUB_SHA='b' * 40), \
+             patch('sys.argv', ['site-checks.py', 'browser']), \
+             patch('subprocess.Popen') as spawn:
+            with self.assertRaisesRegex(ValueError, 'wrong revision'):
+                CHECKS['main']()
+            spawn.assert_not_called()
+
     def test_success_waits_for_both_suites_and_orders_compatibility(self):
         browser, contract, compatible = Mock(), Mock(), Mock()
         browser.poll.side_effect = [None, None, 0]
