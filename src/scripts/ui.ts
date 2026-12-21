@@ -76,7 +76,8 @@ export async function publicData<T>(
     | '/api/radar/explorer.json'
     | '/en/radar/explorer/data.json'
     | '/api/presentations-en.json'
-    | `/data/comparateur/${string}.json`,
+    | `/data/comparateur/${string}.json`
+    | `/data/historique/${string}.json`,
   expectedDigest?: string,
 ): Promise<T> {
   const response = await fetch(path, {

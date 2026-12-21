@@ -7,7 +7,8 @@ import type {
 } from '../lib/comparison-data-types';
 import { coalitionProjectDossiers } from '../lib/coalition-project';
 import { DataEditionError } from './data-edition-error';
-import { dataDigest, publicData } from './ui';
+import { publicData } from './ui';
+import { readRange } from './json-range';
 
 type Catalogue = Record<'themes' | 'questions', Record<string, string>>;
 let catalogue: { digest: string; pending: Promise<Catalogue> } | undefined;
@@ -59,30 +60,12 @@ async function readChunk(
 ) {
   const cached = decodedChunks.get(digest);
   if (cached) return cached;
-  const end = offset + length - 1;
-  const response = await fetch(`/data/comparateur/${pack.digest}.json`, {
-    headers: { Range: `bytes=${offset}-${end}` },
-    credentials: 'omit',
-    redirect: 'error',
-    referrerPolicy: 'no-referrer',
-    signal: AbortSignal.any([signal, AbortSignal.timeout(20000)]),
-  });
-  const partial = response.status === 206;
-  if (
-    partial
-      ? response.headers.get('Content-Range') !==
-        `bytes ${offset}-${end}/${pack.length}`
-      : response.status !== 200
-  )
-    throw Error('Données de comparaison indisponibles');
-  const bytes = await response.arrayBuffer();
-  const slice = partial ? bytes : bytes.slice(offset, end + 1);
-  if (
-    bytes.byteLength !== (partial ? length : pack.length) ||
-    (await dataDigest(slice)) !== digest
-  )
-    throw new DataEditionError('Édition des données de comparaison différente');
-  const json = new TextDecoder().decode(slice);
+  const json = await readRange(
+    `/data/comparateur/${pack.digest}.json`,
+    pack,
+    [offset, length, digest],
+    signal,
+  );
   const chunk: ComparisonChunk = compressed
     ? await new Response(
         new Blob([

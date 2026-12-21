@@ -1,4 +1,5 @@
 ---
+import { historyMenus } from '../lib/history-packs';
 import { historyPath } from '../lib/selection-links.mjs';
 import PagedResults from './PagedResults.astro';
 import { readingNote } from '../lib/english-reference';
@@ -6,6 +7,7 @@ import { sourceTitle } from '../lib/english-source-titles';
 import Base from '../layouts/Base.astro';
 import Icon from './Icon.astro';
 import {
+  meta,
   measures,
   versions,
   candidates,
@@ -80,6 +82,9 @@ const documents = new Map(
     id="comparaison-historique"
     class="version-workbench"
     data-source-commit={sourceCommit ?? undefined}
+    data-edition={meta.edition}
+    data-menu={historyMenus[language].plain}
+    data-menu-gzip={historyMenus[language].gzip}
   >
     <div class="register-heading">
       <h2 id="history-heading">
@@ -101,20 +106,6 @@ const documents = new Map(
         {t('Fiche', 'Record')}
         <select id="history-measure" name="mesure" required>
           <option value="">{t('Choisir une fiche', 'Choose a record')}</option>
-          {measures.map((measure) => {
-            const local = english ? englishPolicy(measure) : undefined;
-            return (
-              <option
-                value={measure.id}
-                data-title={local?.title}
-                data-language={local?.lang}
-                lang={local?.lang}
-              >
-                {candidateById(measure.candidate).name} ·{' '}
-                {local?.title ?? measure.title}
-              </option>
-            );
-          })}
         </select>
       </label>
       <label for="history-mode">

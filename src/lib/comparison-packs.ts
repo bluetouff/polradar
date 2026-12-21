@@ -1,11 +1,10 @@
-import { createHash } from 'node:crypto';
+import { jsonPacks } from './json-packs';
 import { gzipSync } from 'node:zlib';
 import { isCoalitionProjectMeasure } from './coalition-project';
 import { matchesComparisonTheme } from './compare-selection';
 import type {
   ComparisonChunk,
   ComparisonManifest,
-  ComparisonRange,
   ComparisonSlice,
 } from './comparison-data-types';
 import { comparisonReading } from './comparison-readings';
@@ -13,33 +12,8 @@ import { dataset, type Measure, type MeasureVersion } from './data';
 import { publicMeasure, publicVersion } from './public-corpus-records';
 import { questions, questionThemes } from './questions';
 
-const digest = (body: string) =>
-  createHash('sha256').update(body).digest('hex');
-export const comparisonResources = new Map<string, string>();
-
-function publish(body: string) {
-  const hash = digest(body);
-  const length = Buffer.byteLength(body);
-  if (length > 10 * 1024 * 1024)
-    throw Error('Ressource du comparateur trop volumineuse');
-  comparisonResources.set(hash, body);
-  return { digest: hash, length };
-}
-
-function pack() {
-  const values: string[] = [];
-  let offset = 1; // The opening bracket of the JSON array.
-  return {
-    add(body: string): ComparisonRange {
-      const length = Buffer.byteLength(body);
-      const slice: ComparisonRange = [offset, length, digest(body)];
-      values.push(body);
-      offset += length + 1;
-      return slice;
-    },
-    finish: () => publish('[' + values.join(',') + ']'),
-  };
-}
+const { resources, publish, pack } = jsonPacks();
+export { resources as comparisonResources };
 
 function packs() {
   const gzip = pack();

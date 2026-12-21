@@ -121,13 +121,11 @@ const corpusPath = 'api/corpus.json';
 const corpusRoutes = new Set([
   'comparer',
   'evolution',
-  'historique',
   'mesures',
   'sources',
   'suivi',
 ]);
 const englishResources = {
-  '/en/history/': [corpusPath, 'api/presentations-en.json'],
   '/en/search/': ['api/recherche.json', 'api/presentations-en.json'],
   '/en/polls/': ['data/enquetes.json'],
   '/en/watchlist/': [

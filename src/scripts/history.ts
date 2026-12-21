@@ -4,7 +4,9 @@ import {
   historyParameters,
   historyPath,
 } from '../lib/selection-links.mjs';
-import { corpus, el, anchor, date, icon, publicData } from './ui';
+import { el, anchor, date, icon } from './ui';
+import { loadMenu, loadVersions } from './history-data';
+import type { HistoryVersion } from '../lib/history-packs';
 import type { LocalText } from '../lib/english-policy-fields';
 import { snapshotChanges, lineDiff } from '../lib/features.mjs';
 import {
@@ -12,7 +14,6 @@ import {
   recordedVersionAt,
   validHistoryDate,
 } from '../lib/history-dates.mjs';
-import type { Measure, MeasureVersion } from '../lib/data';
 import { versionKinds } from '../lib/labels';
 import {
   englishVersionKinds,
@@ -24,12 +25,6 @@ const english = language === 'en';
 const t = (fr: string, en: string) => (english ? en : fr);
 const kinds = english ? englishVersionKinds : versionKinds;
 const locale = t('fr-FR', 'en-GB');
-const translations = new Map<
-  string,
-  { versionId: string; title: string; summary: string; detailUrl?: string }
->();
-const recordLinks = new Map<string, string>();
-let historyFields: Record<string, Record<string, LocalText>> = {};
 const dayFormatter = new Intl.DateTimeFormat(locale, {
   dateStyle: 'long',
   timeZone: 'Europe/Paris',
@@ -102,7 +97,7 @@ const comparison = document.querySelector<HTMLElement>(
 )!;
 const revision = comparison.dataset.sourceCommit;
 const validRevision = /^[a-f0-9]{40}$/;
-type State = { version: MeasureVersion | null; day?: string };
+type State = { version: HistoryVersion | null; day?: string };
 
 function versionColumn(state: State, path: string, showValue: boolean) {
   const side = el('div');
@@ -147,13 +142,12 @@ function versionColumn(state: State, path: string, showValue: boolean) {
       `${path}#version-${version.number}`,
     ),
   );
-  const translation = translations.get(version.id);
-  const recordLink = recordLinks.get(version.measureId);
-  if (english && translation && recordLink) {
+  const translation = english ? version.english : undefined;
+  if (translation?.href) {
     side.append(
       anchor(
         'Read version ' + version.number + ' in English',
-        translation.detailUrl ?? recordLink + '#' + version.id,
+        translation.href,
       ),
     );
   }
@@ -167,14 +161,15 @@ function versionColumn(state: State, path: string, showValue: boolean) {
   return side;
 }
 
-function renderComparison(measure: Measure, states: [State, State]) {
-  const path = `/mesures/${measure.id}/`;
+function renderComparison(current: HistoryVersion, states: [State, State]) {
+  const path = `/mesures/${current.measureId}/`;
+  const headingCopy = english ? current.english : undefined;
   const heading = el('div', undefined, 'history-heading');
   heading.append(
     icon('historique'),
     sourceText(
-      el('h3', choice.selectedOptions[0]?.dataset.title ?? measure.title),
-      choice.selectedOptions[0]?.dataset.language === 'en' ? 'en' : 'fr',
+      el('h3', headingCopy?.title ?? current.snapshot.title),
+      headingCopy ? 'en' : 'fr',
     ),
     originalLink(t('Voir la fiche ↗', 'Open the original record ↗'), path),
   );
@@ -209,14 +204,14 @@ function renderComparison(measure: Measure, states: [State, State]) {
     const columns = el('div', undefined, 'diff-columns');
     const left = el('div', undefined, 'diff-before'),
       right = el('div', undefined, 'diff-after');
-    function wording(version: MeasureVersion, raw: unknown): LocalText {
-      const copy = translations.get(version.id);
+    function wording(version: HistoryVersion, raw: unknown): LocalText {
+      const copy = english ? version.english : undefined;
       if (copy && change.key === 'title')
         return { text: copy.title, lang: 'en' };
       if (copy && change.key === 'description')
         return { text: copy.summary, lang: 'en' };
       return (
-        historyFields[version.id]?.[change.key] ?? {
+        (english ? version.fields?.[change.key] : undefined) ?? {
           text: value(change.key, raw),
           lang:
             change.key === 'checked' ||
@@ -272,39 +267,27 @@ function archiveLink(sha: string) {
 
 async function start() {
   status.textContent = t(
-    'Chargement des versions…',
-    'Loading record versions…',
+    'Chargement de la liste des fiches…',
+    'Loading the list of records…',
   );
-  const [data, book] = await Promise.all([
-    corpus(),
-    english
-      ? publicData<{
-          sourceCommit: string;
-          policies: Array<{
-            id: string;
-            versionId: string;
-            title: string;
-            summary: string;
-            detailUrl?: string;
-          }>;
-          historyFields?: Record<string, Record<string, LocalText>>;
-        }>('/api/presentations-en.json').catch(() => undefined)
-      : undefined,
-  ]);
-  if (book && book.sourceCommit === revision) {
-    for (const copy of book.policies) {
-      translations.set(copy.versionId, copy);
-      if (copy.detailUrl) recordLinks.set(copy.id, copy.detailUrl);
+  const menu = await loadMenu(comparison);
+  const records = new Map<string, string>();
+  const entries = document.createDocumentFragment();
+  for (const { manifest, choices } of menu) {
+    for (const { id, label, lang } of choices) {
+      records.set(id, manifest);
+      const option = new Option(label, id);
+      option.lang = lang;
+      entries.append(option);
     }
-    historyFields = book.historyFields ?? {};
   }
-  let rows: MeasureVersion[] = [];
+  choice.append(entries);
+  const submit = form.querySelector('button')!;
+  let active: AbortController | undefined;
+  let rows: HistoryVersion[] = [];
   let requestedRevision: string | null = null;
 
   function options(requestedBefore?: number, requestedAfter?: number) {
-    rows = data.versions
-      .filter((version) => version.measureId === choice.value)
-      .sort((a, b) => a.number - b.number);
     for (const select of [before, after])
       select.replaceChildren(
         ...rows.map((version) => {
@@ -340,7 +323,7 @@ async function start() {
     for (const field of [first, last, before, after]) {
       const show = dated === field instanceof HTMLInputElement;
       field.closest('label')!.hidden = !show;
-      field.disabled = !show || !choice.value;
+      field.disabled = !show || !rows.length;
       field.required = show;
       field.removeAttribute('aria-invalid');
     }
@@ -350,8 +333,16 @@ async function start() {
         'L’édition demandée diffère de celle servie actuellement.',
         'This link refers to a different edition.',
       );
-      if (validRevision.test(requestedRevision))
+      if (validRevision.test(requestedRevision)) {
         result.append(archiveLink(requestedRevision));
+        updateLinks({
+          mesure: choice.value,
+          mode: 'dates',
+          dateAvant: first.value,
+          dateApres: last.value,
+          revision: requestedRevision,
+        });
+      }
       if (choice.value)
         result.append(
           el(
@@ -365,14 +356,17 @@ async function start() {
       return;
     }
     if (!choice.value) {
+      updateLinks();
       status.textContent = t(
         'Choisissez une fiche pour comparer ses versions.',
         'Choose a record to compare its versions.',
       );
       return;
     }
-    const measure = data.measures.find((item) => item.id === choice.value)!;
-    const selection: Record<string, string | number> = { mesure: measure.id };
+    const current = rows.at(-1)!;
+    const selection: Record<string, string | number> = {
+      mesure: current.measureId,
+    };
     if (dated) {
       if (!validHistoryDate(first.value) || !validHistoryDate(last.value)) {
         status.textContent = t(
@@ -392,7 +386,7 @@ async function start() {
       }
       const a = recordedVersionAt(rows, first.value);
       const b = recordedVersionAt(rows, last.value);
-      renderComparison(measure, [
+      renderComparison(current, [
         { version: a, day: first.value },
         { version: b, day: last.value },
       ]);
@@ -404,7 +398,7 @@ async function start() {
       const undated = rows.filter((version) => !version.recordedAt).length;
       const edition = el(
         'p',
-        `${t('Édition du', 'Edition of')} ${dayLabel(data.meta.edition)}`,
+        `${t('Édition du', 'Edition of')} ${dayLabel(comparison.dataset.edition!)}`,
         'results-meta',
       );
       if (revision)
@@ -438,55 +432,104 @@ async function start() {
       }
       before.value = String(low);
       after.value = String(high);
-      renderComparison(measure, [{ version: a }, { version: b }]);
+      renderComparison(current, [{ version: a }, { version: b }]);
       selection.avant = low;
       selection.apres = high;
     }
+    updateLinks(selection);
+  }
+
+  function updateLinks(selection?: Record<string, string | number>) {
     const url = new URL(location.href);
     for (const key of historyKeys) url.searchParams.delete(key);
-    url.hash = historyPath(selection, '');
+    if (selection) url.hash = historyPath(selection, '');
+    else if (url.hash.startsWith(historyFragment)) url.hash = '';
     history.replaceState(null, '', url);
+    for (const link of document.querySelectorAll<HTMLAnchorElement>(
+      '.language-switch, .english-edition-link',
+    ))
+      link.hash = selection ? url.hash : '';
+  }
+
+  async function selectRecord(params = new URLSearchParams()) {
+    active?.abort();
+    const id = choice.value;
+    const manifest = records.get(id);
+    requestedRevision = params.get('revision');
+    if (rows.at(-1)?.measureId !== id) rows = [];
+    result.replaceChildren();
+    if (manifest && !rows.length) {
+      const controller = new AbortController();
+      active = controller;
+      options();
+      mode.disabled = submit.disabled = true;
+      for (const field of [before, after, first, last]) field.disabled = true;
+      status.textContent = t(
+        'Chargement des versions…',
+        'Loading record versions…',
+      );
+      try {
+        const versions = await loadVersions(
+          manifest,
+          id,
+          controller.signal,
+          english,
+        );
+        if (controller.signal.aborted) return;
+        rows = versions;
+      } catch {
+        if (controller.signal.aborted) return;
+        status.textContent = t(
+          'La comparaison des versions n’a pas pu être chargée. Réessayez avec le bouton Comparer.',
+          'Could not load these versions. Select Compare to try again.',
+        );
+        mode.disabled = submit.disabled = false;
+        return;
+      }
+    }
+    mode.disabled = submit.disabled = false;
+    options(Number(params.get('avant')), Number(params.get('apres')));
+    if (params.has('dateAvant')) first.value = params.get('dateAvant')!;
+    if (params.has('dateApres')) last.value = params.get('dateApres')!;
+    render();
   }
 
   choice.addEventListener('change', () => {
-    requestedRevision = null;
-    options();
-    render();
+    updateLinks(
+      choice.value ? { mesure: choice.value, mode: mode.value } : undefined,
+    );
+    void selectRecord();
   });
   mode.addEventListener('change', () => {
     requestedRevision = null;
+    if (choice.value && !rows.length) return;
     render();
   });
   for (const field of [before, after]) field.addEventListener('change', render);
   form.addEventListener('submit', (event) => {
     event.preventDefault();
+    if (choice.value && !rows.length) {
+      void selectRecord(historyParameters(location));
+      return;
+    }
     requestedRevision = null;
     render();
   });
   function restore() {
-    const linked = location.hash.startsWith(historyFragment);
     const params = historyParameters(location);
     const measure = params.get('mesure');
-    choice.value = data.measures.some(({ id }) => id === measure)
-      ? measure!
-      : '';
+    choice.value = measure && records.has(measure) ? measure : '';
     mode.value = params.get('mode') === 'dates' ? 'dates' : 'versions';
-    requestedRevision = params.get('revision');
-    options(Number(params.get('avant')), Number(params.get('apres')));
-    if (params.has('dateAvant')) first.value = params.get('dateAvant')!;
-    if (params.has('dateApres')) last.value = params.get('dateApres')!;
-    render();
-    if (linked) comparison.scrollIntoView();
+    void selectRecord(params);
+    if (location.hash.startsWith(historyFragment)) comparison.scrollIntoView();
   }
   form.hidden = false;
   restore();
-  window.addEventListener('hashchange', () => {
-    if (location.hash.startsWith(historyFragment)) restore();
-  });
+  window.addEventListener('hashchange', restore);
 }
 start().catch(() => {
   status.textContent = t(
-    'La comparaison des versions n’a pas pu être chargée. Le journal ci-dessous reste consultable.',
-    'The version comparison could not be loaded. The change log is still available below.',
+    'La liste des fiches n’a pas pu être chargée. Le journal ci-dessous reste consultable.',
+    'Could not load the list of records. The change log is still available below.',
   );
 });

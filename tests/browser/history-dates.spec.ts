@@ -107,12 +107,12 @@ test('une URL rattachée à une ancienne révision mène à l’archive exacte',
 test('l’historique conserve son journal si l’export ne correspond pas à la page', async ({
   page,
 }) => {
-  await page.route('**/api/corpus.json', (route) =>
-    route.fulfill({ json: { versions: [] } }),
+  await page.route('**/data/historique/*.json', (route) =>
+    route.fulfill({ json: [] }),
   );
   await page.goto(`/historique/?mesure=${measure}&mode=dates`);
   await expect(page.locator('#history-status')).toContainText(
-    'La comparaison des versions n’a pas pu être chargée',
+    'La liste des fiches n’a pas pu être chargée',
   );
   await expect(page.locator('#history-form')).toBeHidden();
   await expect(
@@ -240,4 +240,160 @@ test('les anciennes sélections réouvrent les bonnes fiches en FR et EN sans pa
     await expect(page.locator('#history-measure')).toHaveValue(next);
     expect(new URL(page.url()).search).toBe('');
   }
+});
+
+test('le sélecteur charge uniquement les versions demandées et conserve la sélection en anglais', async ({
+  page,
+}) => {
+  const transfers: string[] = [];
+  const exports: string[] = [];
+  page.on('request', (req) => {
+    const path = new URL(req.url()).pathname;
+    if (path === '/api/corpus.json' || path === '/api/presentations-en.json')
+      exports.push(path);
+    if (path.startsWith('/data/historique/') && req.headers().range)
+      transfers.push(req.headers().range);
+  });
+  await page.goto('/historique/');
+  const choice = page.locator('#history-measure');
+  await expect(choice).toBeVisible();
+  expect(transfers).toEqual([]);
+  await choice.selectOption(measure);
+  const versions = page.locator('#history-result .version-pill');
+  const latest = historical.toSorted((a, b) => a.number - b.number).slice(-2);
+  await expect(versions).toHaveText(latest.map((row) => 'V' + row.number));
+  await page.locator('#history-before').selectOption('1');
+  await page.locator('#history-after').selectOption('4');
+  await expect(versions).toHaveText(['V1', 'V4']);
+  expect(transfers).toHaveLength(1);
+  await page.locator('.language-switch').click();
+  await expect(page).toHaveURL(
+    /\/en\/history\/#comparaison-historique\?mesure=philippe-retraites-2&avant=1&apres=4/,
+  );
+  await expect(versions).toHaveText(['V1', 'V4']);
+  await expect(page.locator('.language-switch')).toHaveAttribute(
+    'href',
+    /\/historique\/#comparaison-historique\?mesure=philippe-retraites-2&avant=1&apres=4/,
+  );
+  expect(transfers).toHaveLength(2);
+  expect(transfers[1]).toBe(transfers[0]);
+  expect(exports).toEqual([]);
+});
+
+test('une réponse altérée est refusée et la même fiche peut être rechargée', async ({
+  page,
+}) => {
+  let corrupt = true;
+  await page.route('**/data/historique/*.json', async (route) => {
+    if (!corrupt || !route.request().headers().range) return route.continue();
+    corrupt = false;
+    const response = await route.fetch();
+    const body = await response.body();
+    body[0] ^= 1;
+    await route.fulfill({ response, body });
+  });
+  await page.goto(
+    '/historique/#comparaison-historique?mesure=' +
+      measure +
+      '&avant=1&apres=3',
+  );
+  await expect(page.locator('#history-status')).toContainText('Réessayez');
+  await expect(page.locator('#history-result .version-pill')).toHaveCount(0);
+  await expect(page.locator('#journal-des-fiches')).toBeVisible();
+  await page.locator('#history-form button').click();
+  await expect(page.locator('#history-result .version-pill')).toHaveText([
+    'V1',
+    'V3',
+  ]);
+});
+
+test('un changement de fiche annule la lecture précédente et écarte les identifiants inconnus', async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(globalThis, 'DecompressionStream', {
+      value: undefined,
+    });
+  });
+  let unblock!: () => void;
+  const blocked = new Promise<void>((resolve) => {
+    unblock = resolve;
+  });
+  let requests = 0;
+  await page.route('**/data/historique/*.json', async (route) => {
+    if (route.request().headers().range && ++requests === 1) await blocked;
+    await route.continue();
+  });
+  await page.goto('/historique/#comparaison-historique?mesure=..%2Finconnu');
+  const choice = page.locator('#history-measure');
+  await expect(choice).toBeVisible();
+  expect(requests).toBe(0);
+  const initial = page.waitForRequest(
+    (req) =>
+      Boolean(req.headers().range) && req.url().includes('/data/historique/'),
+  );
+  await choice.selectOption(measure);
+  await initial;
+  try {
+    await choice.selectOption('melenchon-retraites-1');
+    await expect(
+      page.locator('#history-result .history-heading a'),
+    ).toHaveAttribute('href', '/mesures/melenchon-retraites-1/');
+  } finally {
+    unblock();
+  }
+  await expect(choice).toHaveValue('melenchon-retraites-1');
+  expect(requests).toBe(2);
+});
+
+test('une fiche sans révision ne transfère que son texte et, en anglais, sa traduction', async ({
+  page,
+}) => {
+  const id = 'tondelier-livret-augmenter-budget-culture';
+  for (const root of ['/historique/', '/en/history/']) {
+    const calls: import('@playwright/test').Response[] = [];
+    const collect = (response: import('@playwright/test').Response) => {
+      if (
+        ['/api/corpus.json', '/api/presentations-en.json'].includes(
+          new URL(response.url()).pathname,
+        )
+      )
+        calls.push(response);
+    };
+    page.on('response', collect);
+    await page.goto(root + '#comparaison-historique?mesure=' + id);
+    await expect(page.locator('#history-result .version-pill')).toHaveText([
+      'V1',
+      'V1',
+    ]);
+    page.off('response', collect);
+    expect(calls).toHaveLength(root.startsWith('/en/') ? 2 : 1);
+    for (const response of calls) {
+      expect(response.status()).toBe(206);
+      const row = await response.json();
+      expect(row.measureId ?? row.id).toBe(id);
+    }
+  }
+});
+
+test('la lecture d’une fiche refuse un export complet et une plage incorrecte', async ({
+  page,
+}) => {
+  const id = 'tondelier-livret-augmenter-budget-culture';
+  let attempt = 0;
+  await page.route('**/api/corpus.json', async (route) => {
+    const response = await route.fetch();
+    const headers = { ...response.headers(), 'content-range': 'bytes 0-1/2' };
+    await route.fulfill({
+      response,
+      status: ++attempt === 1 ? 200 : 206,
+      headers,
+    });
+  });
+  await page.goto('/historique/#comparaison-historique?mesure=' + id);
+  await expect(page.locator('#history-status')).toContainText('Réessayez');
+  await page.locator('#history-form button').click();
+  await expect.poll(() => attempt).toBe(2);
+  await expect(page.locator('#history-status')).toContainText('Réessayez');
+  await expect(page.locator('#history-result .version-pill')).toHaveCount(0);
 });
