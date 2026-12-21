@@ -62085,5 +62085,596 @@
         "measureIds": ["lisnard-specialise-enfants-handicapes-departements"]
       }
     ]
+  },
+  {
+    "sourceId": "barthassarady-programme-2027",
+    "perimeter": "Les 20 chapitres du livret de campagne. Sélection de propositions localisées dans le PDF et les tableaux associés.",
+    "unit": "chapitre",
+    "checked": "2026-12-21",
+    "units": [
+      {
+        "id": "chapitre-1",
+        "title": "Chapitre 1 · Pouvoir d’achat",
+        "measureIds": [
+          "barthassarady-baisser-impots-classes-moyennes",
+          "barthassarady-defiscaliser-heures-supplementaires",
+          "barthassarady-prix-produits-quotidiens",
+          "barthassarady-cotisations-petites-entreprises",
+          "barthassarady-tva-energie",
+          "barthassarady-prime-activite",
+          "barthassarady-allocations-familiales",
+          "barthassarady-plafond-credit-consommation"
+        ],
+        "review": "a-completer"
+      },
+      {
+        "id": "chapitre-2",
+        "title": "Chapitre 2 · Santé pour tous",
+        "measureIds": [
+          "barthassarady-rendez-vous-sept-jours",
+          "barthassarady-telemedecine-donnees",
+          "barthassarady-hopitaux-proximite",
+          "barthassarady-salaires-soignants",
+          "barthassarady-medicaments-essentiels",
+          "barthassarady-bilans-prevention",
+          "barthassarady-dependance-handicap"
+        ],
+        "review": "a-completer"
+      },
+      {
+        "id": "chapitre-3",
+        "title": "Chapitre 3 · Éducation et jeunesse",
+        "measureIds": [
+          "barthassarady-remuneration-education",
+          "barthassarady-renover-ecoles-colleges",
+          "barthassarady-reduire-effectifs-classes",
+          "barthassarady-orientation-college",
+          "barthassarady-apprentissage-college",
+          "barthassarady-jumelages-scolaires"
+        ],
+        "review": "a-completer"
+      },
+      {
+        "id": "chapitre-4",
+        "title": "Chapitre 4 · Services publics",
+        "measureIds": [
+          "barthassarady-agents-services-publics",
+          "barthassarady-service-public-domicile"
+        ],
+        "review": "a-completer"
+      },
+      {
+        "id": "chapitre-5",
+        "title": "Chapitre 5 · Sécurité pour tous",
+        "measureIds": [
+          "barthassarady-recruter-police-gendarmerie",
+          "barthassarady-videoprotection",
+          "barthassarady-prevention-delinquance"
+        ],
+        "review": "a-completer"
+      },
+      {
+        "id": "chapitre-6",
+        "title": "Chapitre 6 · Justice",
+        "measureIds": [
+          "barthassarady-places-prison",
+          "barthassarady-recruter-magistrats",
+          "barthassarady-proteger-victimes",
+          "barthassarady-alternatives-incarceration"
+        ],
+        "review": "a-completer"
+      },
+      {
+        "id": "chapitre-7",
+        "title": "Chapitre 7 · Emploi",
+        "measureIds": [
+          "barthassarady-formation-professionnelle",
+          "barthassarady-accompagner-tpe-pme",
+          "barthassarady-moderniser-france-travail",
+          "barthassarady-charges-embauche-ages"
+        ],
+        "review": "a-completer"
+      },
+      {
+        "id": "chapitre-8",
+        "title": "Chapitre 8 · Industrie · France Tech 2032",
+        "measureIds": [
+          "barthassarady-rd-trois-pib",
+          "barthassarady-reindustrialiser-territoires",
+          "barthassarady-tres-haut-debit"
+        ],
+        "review": "a-completer"
+      },
+      {
+        "id": "chapitre-9",
+        "title": "Chapitre 9 · Logement",
+        "measureIds": [
+          "barthassarady-foncier-logements-vacants",
+          "barthassarady-logement-social-loyers",
+          "barthassarady-garanties-logement-jeunes",
+          "barthassarady-renovation-energetique",
+          "barthassarady-hebergement-urgence"
+        ],
+        "review": "a-completer"
+      },
+      {
+        "id": "chapitre-10",
+        "title": "Chapitre 10 · Retraite",
+        "measureIds": [
+          "barthassarady-indexer-pensions",
+          "barthassarady-repartition",
+          "barthassarady-penibilite-carrieres",
+          "barthassarady-retraite-425-annuites",
+          "barthassarady-mois-report-retraite",
+          "barthassarady-supprimer-crds-retraites"
+        ],
+        "review": "a-completer"
+      },
+      {
+        "id": "chapitre-11",
+        "title": "Chapitre 11 · Agriculture",
+        "measureIds": [
+          "barthassarady-revenu-agriculteurs",
+          "barthassarady-agroecologie-circuits-courts",
+          "barthassarady-installation-transmission-agricole",
+          "barthassarady-aide-formulaires-agricoles"
+        ],
+        "review": "a-completer"
+      },
+      {
+        "id": "chapitre-12",
+        "title": "Chapitre 12 · Souveraineté énergétique et écologique",
+        "measureIds": [
+          "barthassarady-transport-collectif",
+          "barthassarady-energies-renouvelables",
+          "barthassarady-nucleaire-trois-centrales",
+          "barthassarady-arbres-et-ilots-frais",
+          "barthassarady-avions-lutte-incendies"
+        ],
+        "review": "a-completer"
+      },
+      {
+        "id": "chapitre-13",
+        "title": "Chapitre 13 · France et Europe dans le monde",
+        "measureIds": [
+          "barthassarady-cooperation-europeenne",
+          "barthassarady-aide-developpement"
+        ],
+        "review": "a-completer"
+      },
+      {
+        "id": "chapitre-14",
+        "title": "Chapitre 14 · Immigration",
+        "measureIds": [
+          "barthassarady-objectifs-immigration-economique",
+          "barthassarady-integration-francais",
+          "barthassarady-integration-acces-services",
+          "barthassarady-eloignements-frontieres",
+          "barthassarady-partenariats-pays-origine"
+        ],
+        "review": "a-completer"
+      },
+      {
+        "id": "chapitre-15",
+        "title": "Chapitre 15 · Défense",
+        "measureIds": [
+          "barthassarady-defense-reallocation",
+          "barthassarady-defense-allies"
+        ],
+        "review": "a-completer"
+      },
+      {
+        "id": "chapitre-16",
+        "title": "Chapitre 16 · Culture, sport et vie associative",
+        "measureIds": [
+          "barthassarady-equipements-culturels",
+          "barthassarady-sport-scolaire",
+          "barthassarady-financement-associations"
+        ],
+        "review": "a-completer"
+      },
+      {
+        "id": "chapitre-17",
+        "title": "Chapitre 17 · Protection des animaux",
+        "measureIds": [
+          "barthassarady-brigades-maltraitance-animale",
+          "barthassarady-permis-animaux-compagnie",
+          "barthassarady-spectacles-animaux-sauvages",
+          "barthassarady-ministere-bien-etre-animal"
+        ],
+        "review": "a-completer"
+      },
+      {
+        "id": "chapitre-18",
+        "title": "Chapitre 18 · Institutions",
+        "measureIds": [
+          "barthassarady-participation-referendum",
+          "barthassarady-conflits-interets",
+          "barthassarady-controle-depenses",
+          "barthassarady-experimentation-locale"
+        ],
+        "review": "a-completer"
+      },
+      {
+        "id": "chapitre-19",
+        "title": "Chapitre 19 · Réforme de l’État et fonction publique",
+        "measureIds": [
+          "barthassarady-coordination-etat-agences",
+          "barthassarady-revaloriser-agents"
+        ],
+        "review": "a-completer"
+      },
+      {
+        "id": "chapitre-20",
+        "title": "Chapitre 20 · Protection des Français face aux crises",
+        "measureIds": [
+          "barthassarady-plans-prevention-risques",
+          "barthassarady-resilience-approvisionnements",
+          "barthassarady-coordonner-crises",
+          "barthassarady-aides-hebergement-crises"
+        ],
+        "review": "a-completer"
+      }
+    ]
+  },
+  {
+    "sourceId": "brant-za-charia-2024",
+    "perimeter": "Sélection dans les chapitres programmatiques du livre de juillet 2024 repris sur le site de campagne. Le parcours et les textes annexés sont hors de ce relevé.",
+    "unit": "chapitre",
+    "checked": "2026-12-21",
+    "units": [
+      {
+        "id": "chapitre-1",
+        "title": "Za Charia § 1 · Démocratie",
+        "measureIds": [
+          "brant-assemblees-citoyennes",
+          "brant-proportionnelle",
+          "brant-conseil-constitutionnel",
+          "brant-plateforme-candidatures",
+          "brant-livret-electoral",
+          "brant-vote-notation",
+          "brant-conseils-frontaliers",
+          "brant-loi-racine"
+        ],
+        "review": "a-completer"
+      },
+      {
+        "id": "chapitre-2",
+        "title": "Za Charia § 2 · Sociétés coopératives d’intérêt collectif",
+        "measureIds": ["brant-transition-scic"],
+        "review": "a-completer"
+      },
+      {
+        "id": "chapitre-3",
+        "title": "Za Charia § 3 · Santé",
+        "measureIds": [
+          "brant-constitution-enfance",
+          "brant-sejours-parentaux",
+          "brant-ministere-enfance",
+          "brant-information-enfants",
+          "brant-pharmacie-cooperative",
+          "brant-deserts-medicaux",
+          "brant-prevention-addictions",
+          "brant-cannabis-cooperative"
+        ],
+        "review": "a-completer"
+      },
+      {
+        "id": "chapitre-4",
+        "title": "Za Charia § 4 · Questions de société",
+        "measureIds": ["brant-fin-de-vie", "brant-identite-genre"],
+        "review": "a-completer"
+      },
+      {
+        "id": "chapitre-5",
+        "title": "Za Charia § 5 · Éducation",
+        "measureIds": [
+          "brant-classes-college-lycee",
+          "brant-internats",
+          "brant-voyages-scolaires",
+          "brant-civisme-medias-securite-routiere",
+          "brant-histoire-regionale",
+          "brant-cuisine-jardinage",
+          "brant-cantine-gratuite",
+          "brant-service-agricole-artisanal"
+        ],
+        "review": "a-completer"
+      },
+      {
+        "id": "chapitre-6",
+        "title": "Za Charia § 6 · Économie",
+        "measureIds": [
+          "brant-bourses-regionales",
+          "brant-foncieres-commerce",
+          "brant-fonciere-logements",
+          "brant-reservation-touristique",
+          "brant-fermes-publiques-scic",
+          "brant-plafond-patrimoine",
+          "brant-retraite-soixante",
+          "brant-revenu-minimum-retraite"
+        ],
+        "review": "a-completer"
+      },
+      {
+        "id": "chapitre-7",
+        "title": "Za Charia § 7 · Logement",
+        "measureIds": ["brant-lieux-vacants", "brant-hebergement-nature"],
+        "review": "a-completer"
+      },
+      {
+        "id": "chapitre-8",
+        "title": "Za Charia § 8 · Arts et culture",
+        "measureIds": ["brant-art-therapie"],
+        "review": "a-completer"
+      },
+      {
+        "id": "chapitre-9",
+        "title": "Za Charia § 9 · Immigration",
+        "measureIds": ["brant-echange-migratoire", "brant-sejours-integration"],
+        "review": "a-completer"
+      },
+      {
+        "id": "chapitre-10",
+        "title": "Za Charia § 10 · Justice et sécurité",
+        "measureIds": [
+          "brant-ia-justice-police",
+          "brant-avocats-service-public",
+          "brant-fusion-forces-securite",
+          "brant-pompiers-equipements"
+        ],
+        "review": "a-completer"
+      },
+      {
+        "id": "chapitre-11",
+        "title": "Za Charia § 11 · Environnement et énergie",
+        "measureIds": [
+          "brant-recycleries-cooperatives",
+          "brant-petits-reacteurs",
+          "brant-solaire-concentration",
+          "brant-protection-oceans"
+        ],
+        "review": "a-completer"
+      },
+      {
+        "id": "chapitre-12",
+        "title": "Za Charia § 12 · Transports",
+        "measureIds": ["brant-telepheriques-urbains"],
+        "review": "a-completer"
+      },
+      {
+        "id": "chapitre-13",
+        "title": "Za Charia § 13 · Territoires ultramarins",
+        "measureIds": ["brant-autonomie-outre-mer"],
+        "review": "a-completer"
+      },
+      {
+        "id": "chapitre-14",
+        "title": "Za Charia § 14 · Europe",
+        "measureIds": [
+          "brant-fiscalite-travailleurs-mobiles",
+          "brant-diplomes-europeens",
+          "brant-redistribuer-impots-education",
+          "brant-sortie-otan-defense-europeenne",
+          "brant-industrie-strategique-europe"
+        ],
+        "review": "a-completer"
+      },
+      {
+        "id": "chapitre-15",
+        "title": "Za Charia § 15 · Politique internationale",
+        "measureIds": [
+          "brant-cooperation-afrique",
+          "brant-cooperation-moyen-orient",
+          "brant-cooperation-educative-asie"
+        ],
+        "review": "a-completer"
+      },
+      {
+        "id": "chapitre-16",
+        "title": "Za Charia § 16 · Défense",
+        "measureIds": ["brant-moderniser-defense"],
+        "review": "a-completer"
+      },
+      {
+        "id": "chapitre-17",
+        "title": "Za Charia § 17 · Espace",
+        "measureIds": [],
+        "review": "a-examiner"
+      }
+    ]
+  },
+  {
+    "sourceId": "petit-programme-27-propositions",
+    "perimeter": "Les 27 rubriques numérotées et le financement publiés par la campagne. Chaque rubrique est reliée aux propositions reprises dans Polradar.",
+    "unit": "rubrique",
+    "checked": "2026-12-21",
+    "units": [
+      {
+        "id": "proposition-1",
+        "title": "Proposition 1 · Constitution régionalisée",
+        "measureIds": [
+          "petit-pouvoir-legislatif-regions",
+          "petit-reconnaissance-territoires"
+        ],
+        "review": "a-completer"
+      },
+      {
+        "id": "proposition-2",
+        "title": "Proposition 2 · Dotation par habitant",
+        "measureIds": ["petit-dotation-regionale"],
+        "review": "a-completer"
+      },
+      {
+        "id": "proposition-3",
+        "title": "Proposition 3 · Organisation administrative",
+        "measureIds": [
+          "petit-reduire-agences-etat",
+          "petit-statut-fonction-publique-territoriale"
+        ],
+        "review": "a-completer"
+      },
+      {
+        "id": "proposition-4",
+        "title": "Proposition 4 · Rémunération et protection des enseignants",
+        "measureIds": [
+          "petit-revaloriser-enseignants",
+          "petit-protection-scolaire"
+        ],
+        "review": "a-completer"
+      },
+      {
+        "id": "proposition-5",
+        "title": "Proposition 5 · Savoirs fondamentaux",
+        "measureIds": ["petit-certificat-cm2", "petit-lutter-decrochage"],
+        "review": "a-completer"
+      },
+      {
+        "id": "proposition-6",
+        "title": "Proposition 6 · Service national",
+        "measureIds": ["petit-service-national"],
+        "review": "a-completer"
+      },
+      {
+        "id": "proposition-7",
+        "title": "Proposition 7 · Rénovation et indivision",
+        "measureIds": [
+          "petit-renovation-logements",
+          "petit-deblocage-indivision"
+        ],
+        "review": "a-completer"
+      },
+      {
+        "id": "proposition-8",
+        "title": "Proposition 8 · Train-tramway",
+        "measureIds": ["petit-train-tram"],
+        "review": "a-completer"
+      },
+      {
+        "id": "proposition-9",
+        "title": "Proposition 9 · Prêt aux jeunes entrepreneurs",
+        "measureIds": ["petit-pret-jeunes-entrepreneurs"],
+        "review": "a-completer"
+      },
+      {
+        "id": "proposition-10",
+        "title": "Proposition 10 · Revenu minimum universel",
+        "measureIds": ["petit-revenu-minimum-universel", "petit-smic-rmu"],
+        "review": "a-completer"
+      },
+      {
+        "id": "proposition-11",
+        "title": "Proposition 11 · Retraite",
+        "measureIds": [
+          "petit-deux-options-retraite",
+          "petit-cumul-emploi-retraite"
+        ],
+        "review": "a-completer"
+      },
+      {
+        "id": "proposition-12",
+        "title": "Proposition 12 · Maisons de santé",
+        "measureIds": ["petit-maisons-sante"],
+        "review": "a-completer"
+      },
+      {
+        "id": "proposition-13",
+        "title": "Proposition 13 · Économie maritime",
+        "measureIds": ["petit-economie-bleue"],
+        "review": "a-completer"
+      },
+      {
+        "id": "proposition-14",
+        "title": "Proposition 14 · Alliances",
+        "measureIds": ["petit-otan-dissuasion"],
+        "review": "a-completer"
+      },
+      {
+        "id": "proposition-15",
+        "title": "Proposition 15 · Diplomatie",
+        "measureIds": ["petit-palestine-diplomatie"],
+        "review": "a-completer"
+      },
+      {
+        "id": "proposition-16",
+        "title": "Proposition 16 · Forces de l’ordre",
+        "measureIds": ["petit-peines-forces-ordre"],
+        "review": "a-completer"
+      },
+      {
+        "id": "proposition-17",
+        "title": "Proposition 17 · Manifestations et dégradations",
+        "measureIds": ["petit-encadrement-manifestations"],
+        "review": "a-completer"
+      },
+      {
+        "id": "proposition-18",
+        "title": "Proposition 18 · Exécution provisoire",
+        "measureIds": ["petit-revoir-execution-provisoire"],
+        "review": "a-completer"
+      },
+      {
+        "id": "proposition-19",
+        "title": "Proposition 19 · Exécution des OQTF",
+        "measureIds": ["petit-execution-oqtf"],
+        "review": "a-completer"
+      },
+      {
+        "id": "proposition-20",
+        "title": "Proposition 20 · Immigration choisie",
+        "measureIds": ["petit-quotas-immigration"],
+        "review": "a-completer"
+      },
+      {
+        "id": "proposition-21",
+        "title": "Proposition 21 · Asile",
+        "measureIds": ["petit-asile-delai-travail"],
+        "review": "a-completer"
+      },
+      {
+        "id": "proposition-22",
+        "title": "Proposition 22 · Logements vacants",
+        "measureIds": ["petit-taxation-logements-vides"],
+        "review": "a-completer"
+      },
+      {
+        "id": "proposition-23",
+        "title": "Proposition 23 · Occupation illicite",
+        "measureIds": ["petit-squat-expulsion"],
+        "review": "a-completer"
+      },
+      {
+        "id": "proposition-24",
+        "title": "Proposition 24 · Construction de logements",
+        "measureIds": ["petit-construction-300000"],
+        "review": "a-completer"
+      },
+      {
+        "id": "proposition-25",
+        "title": "Proposition 25 · Reforestation",
+        "measureIds": ["petit-traite-reforestation"],
+        "review": "a-completer"
+      },
+      {
+        "id": "proposition-26",
+        "title": "Proposition 26 · Sols pollués",
+        "measureIds": ["petit-depollution-chlordecone"],
+        "review": "a-completer"
+      },
+      {
+        "id": "proposition-27",
+        "title": "Proposition 27 · Pollution marine",
+        "measureIds": [
+          "petit-pollution-marine-plastiques",
+          "petit-gestion-sargasses"
+        ],
+        "review": "a-completer"
+      },
+      {
+        "id": "financement",
+        "title": "Philippe Petit · Financement du programme",
+        "measureIds": ["petit-plan-financement"],
+        "review": "a-completer"
+      }
+    ]
   }
 ]

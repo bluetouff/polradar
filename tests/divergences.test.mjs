@@ -80,7 +80,8 @@ test('les axes reprennent les chiffres et leurs fiches, sans archives ni mélang
     ],
   );
   const age = groups.find((group) => group.id === 'retraites-age-depart');
-  assert.equal(age.values.length, 7);
+  assert.equal(age.values.length, 8);
+  assert.equal(age.values.find((row) => row.candidate === 'brant').value, 60);
   assert.equal(
     age.values.find((row) => row.name === 'Parti socialiste').value,
     62,

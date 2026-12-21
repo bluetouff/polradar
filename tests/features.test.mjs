@@ -482,7 +482,7 @@ test('les paramètres comparés partagent une unité et excluent les archives', 
     groups.some(
       (group) =>
         group.key === 'age-depart' &&
-        group.values.length === 6 &&
+        group.values.length === 7 &&
         group.unit === 'ans',
     ),
   );

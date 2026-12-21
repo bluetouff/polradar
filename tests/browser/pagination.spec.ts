@@ -99,7 +99,16 @@ test('les candidatures distinguent les fiches récentes et les archives', async 
   );
   expect(
     candidates.filter((c) => !withPersonalMaterial.has(c.id)).map((c) => c.id),
-  ).toEqual([]);
+  ).toEqual(['henin']);
+  await page.goto('/candidats/henin/');
+  await expect(
+    page.getByRole('heading', { name: 'Eymeric Hénin' }),
+  ).toBeVisible();
+  await expect(
+    page.getByText(
+      'Aucune proposition récente documentée pour cette candidature.',
+    ),
+  ).toBeVisible();
   await page.goto('/candidats/fauvergue/');
   await expect(
     page.getByRole('heading', { name: 'Jean-Michel Fauvergue' }),
