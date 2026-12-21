@@ -1,0 +1,73 @@
+import runpy
+import signal
+import unittest
+from pathlib import Path
+from unittest.mock import Mock, call, patch
+
+CHECKS = runpy.run_path(str(Path(__file__).resolve().parents[2] / '.github/site-checks.py'))
+RUN = CHECKS['run_checks']
+
+
+class SiteChecks(unittest.TestCase):
+    def plan(self, *args, segmented=True):
+        with patch.dict(CHECKS['main'].__globals__, run_checks=Mock()) as env:
+            with patch('sys.argv', ['site-checks.py', *args]), patch('os.path.isfile', return_value=segmented):
+                CHECKS['main']()
+            return env['run_checks'].call_args.args[0]
+
+    def test_existing_build_and_browser_suites_are_complete(self):
+        build = self.plan('build')
+        self.assertEqual([group[0][1:] for group in build],
+                         [('npm', 'run', 'format:check'), ('npm', 'run', 'validate')])
+        browser, checks = self.plan('archive')
+        self.assertEqual(browser[0][1:], ('npm', 'run', 'test:e2e', '--', '--workers=2'))
+        self.assertEqual([command[1:] for command in checks], [
+            ('python3', 'scripts/test-mcp-release.py', 'artifacts/site-segments.json'),
+            ('python3', 'scripts/test-mcp-compatibility.py', 'artifacts/site-segments.json'),
+        ])
+
+    def test_content_keeps_both_checks_on_the_same_legacy_archive(self):
+        _, checks = self.plan('archive', '--no-race', segmented=False)
+        self.assertEqual([command[1:] for command in checks], [
+            ('python3', 'scripts/test-mcp-release.py', '--no-race', 'artifacts/site.tar.gz'),
+            ('python3', 'scripts/test-mcp-compatibility.py', 'artifacts/site.tar.gz'),
+        ])
+
+    def test_success_waits_for_both_suites_and_orders_compatibility(self):
+        browser, contract, compatible = Mock(), Mock(), Mock()
+        browser.poll.side_effect = [None, None, 0]
+        contract.poll.side_effect = [None, 0]
+        compatible.poll.return_value = 0
+
+        def start(argv, **kwargs):
+            if argv[0] == 'compatibility':
+                self.assertEqual(contract.poll.call_count, 2)
+            return {'browser': browser, 'contract': contract, 'compatibility': compatible}[argv[0]]
+
+        with patch('subprocess.Popen', side_effect=start) as spawn, patch('time.sleep'):
+            RUN([[('A', 'browser')], [('B', 'contract'), ('C', 'compatibility')]])
+        self.assertEqual(spawn.call_count, 3)
+        self.assertEqual(browser.poll.call_count, 3)
+        compatible.poll.assert_called_once()
+
+    def test_either_failure_blocks_publication_and_stops_the_other_group(self):
+        for failing in (0, 1):
+            with self.subTest(failing=failing):
+                children = [Mock(pid=i) for i in (101, 102)]
+                children[failing].poll.return_value = 1
+                children[1-failing].poll.return_value = None
+                with patch('subprocess.Popen', side_effect=children) as spawn, \
+                     patch('os.killpg') as stop, patch('time.sleep'):
+                    with self.assertRaises(SystemExit):
+                        RUN([[('A', 'browser')], [('B', 'contract'), ('C', 'compatibility')]])
+                self.assertEqual(spawn.call_count, 2)
+                self.assertIn(call(children[1-failing].pid, signal.SIGTERM), stop.call_args_list)
+                children[1-failing].wait.assert_called_once()
+
+    def test_failed_compatibility_is_fatal(self):
+        children = [Mock() for _ in range(3)]
+        for proc, code in zip(children, (0, 0, 2)):
+            proc.poll.return_value = code
+        with patch('subprocess.Popen', side_effect=children), patch('os.killpg'), patch('time.sleep'):
+            with self.assertRaisesRegex(SystemExit, 'compatibility'):
+                RUN([[('A', 'browser')], [('B', 'contract'), ('compatibility', 'legacy')]])

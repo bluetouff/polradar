@@ -268,6 +268,11 @@ test('la recherche de candidatures accepte les accents et une faute puis appliqu
   const input = dialog.getByRole('searchbox', { name: 'Prénom ou nom' });
   const choices = dialog.getByRole('list').getByRole('button');
   const people = page.locator('.compare-person select');
+  // Let the gallery start its lazy image requests before observing the picker.
+  // Keep the entire interaction, including focus and opening, under observation.
+  const portrait = page.locator('#portrait-strip img').first();
+  await portrait.scrollIntoViewIfNeeded();
+  await portrait.evaluate((image: HTMLImageElement) => image.decode());
   const requests: string[] = [];
   page.on('request', (request) => requests.push(request.url()));
 
