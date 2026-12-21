@@ -4,6 +4,7 @@ import { readFile } from 'node:fs/promises';
 import { pageSize } from '../../src/lib/pagination';
 import measures from '../../src/data/measures.json' with { type: 'json' };
 import candidates from '../../src/data/candidates.json' with { type: 'json' };
+import sources from '../../src/data/sources.json' with { type: 'json' };
 const current = measures.filter((m) => m.scope !== 'archive');
 const pager = '[data-pager]';
 test('le catalogue statique se parcourt sans JavaScript, y compris sa dernière page', async ({
@@ -97,18 +98,49 @@ test('les candidatures distinguent les fiches récentes et les archives', async 
   const withPersonalMaterial = new Set(
     current.filter((m) => m.scope !== 'parti').map((m) => m.candidate),
   );
-  expect(
-    candidates.filter((c) => !withPersonalMaterial.has(c.id)).map((c) => c.id),
-  ).toEqual(['henin']);
-  await page.goto('/candidats/henin/');
-  await expect(
-    page.getByRole('heading', { name: 'Eymeric Hénin' }),
-  ).toBeVisible();
-  await expect(
-    page.getByText(
-      'Aucune proposition récente documentée pour cette candidature.',
-    ),
-  ).toBeVisible();
+  const withoutPersonalMaterial = candidates.filter(
+    (candidate) => !withPersonalMaterial.has(candidate.id),
+  );
+  expect(withoutPersonalMaterial.map(({ id }) => id)).toEqual([
+    'henin',
+    'baramoto',
+    'biaut',
+    'dupuy',
+    'tranchant',
+  ]);
+  for (const candidate of withoutPersonalMaterial) {
+    const source = sources.find(({ id }) => id === candidate.statusSource)!;
+    await page.goto(`/candidats/${candidate.id}/`);
+    await expect(
+      page.getByRole('heading', { name: candidate.name, exact: true }),
+    ).toBeVisible();
+    await expect(
+      page.getByText(
+        'Aucune proposition récente documentée pour cette candidature.',
+      ),
+    ).toBeVisible();
+    await expect(
+      page
+        .locator('#source-du-statut')
+        .getByRole('link', { name: source.title }),
+    ).toHaveAttribute('href', source.url);
+    await page.goto(`/en/candidates/${candidate.id}/`);
+    await expect(
+      page.getByRole('heading', { name: candidate.name, exact: true }),
+    ).toBeVisible();
+    await expect(
+      page.getByText(
+        'No current policies or positions are documented in the corpus for this candidate.',
+      ),
+    ).toBeVisible();
+    await expect(
+      page
+        .locator('section')
+        .filter({ has: page.locator('#candidacy-status') })
+        .locator('a')
+        .first(),
+    ).toHaveAttribute('href', source.url);
+  }
   await page.goto('/candidats/fauvergue/');
   await expect(
     page.getByRole('heading', { name: 'Jean-Michel Fauvergue' }),
