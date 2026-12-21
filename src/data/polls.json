@@ -45220,5 +45220,395 @@
     ],
     "uncertainty": "La notice indique 1026 intentions exprimées, dont 821 personnes certaines d’aller voter. Les bornes reprennent les marges par candidat indiquées dans le tableau. La notice distingue Ne sait pas 11,0 %, Abstention 6,0 %, Blanc ou nul 19,1 %.",
     "surveyId": "ifop-2026-12-16"
+  },
+  {
+    "id": "harris-2026-12-20-10442-p37",
+    "surveyId": "harris-2026-12-15",
+    "institute": "Toluna Harris Interactive",
+    "commissioner": "M6, RTL et L’Express",
+    "published": "2026-12-20",
+    "fieldworkStart": "2026-12-15",
+    "fieldworkEnd": "2026-12-17",
+    "sampleSize": 2388,
+    "registeredSample": 2059,
+    "usefulSample": 1347,
+    "population": "Inscrits certains d’aller voter et exprimant une intention de vote dans ce scénario.",
+    "method": "En ligne. Quotas et redressement sur le sexe, l’âge, la catégorie socioprofessionnelle, la région de résidence et le vote antérieur.",
+    "round": "premier",
+    "questionKey": "intention-vote-presidentielle-2027",
+    "scenario": "Premier tour · Gabriel Attal et Édouard Philippe",
+    "noticeSource": "notice-commission-10442",
+    "noticePage": 37,
+    "noIntention": null,
+    "margin": {
+      "min": 1.4,
+      "max": 2.9,
+      "confidence": 95
+    },
+    "rounding": "unite",
+    "results": [
+      {
+        "id": "arthaud",
+        "name": "Nathalie Arthaud",
+        "percentage": 1
+      },
+      {
+        "id": "melenchon",
+        "name": "Jean-Luc Mélenchon",
+        "percentage": 19
+      },
+      {
+        "id": "roussel",
+        "name": "Fabien Roussel",
+        "percentage": 1
+      },
+      {
+        "id": "glucksmann",
+        "name": "Raphaël Glucksmann",
+        "percentage": 10
+      },
+      {
+        "id": "attal",
+        "name": "Gabriel Attal",
+        "percentage": 5
+      },
+      {
+        "id": "philippe",
+        "name": "Édouard Philippe",
+        "percentage": 6
+      },
+      {
+        "id": "villepin",
+        "name": "Dominique de Villepin",
+        "percentage": 2
+      },
+      {
+        "id": "lisnard",
+        "name": "David Lisnard",
+        "percentage": 17
+      },
+      {
+        "id": "retailleau",
+        "name": "Bruno Retailleau",
+        "percentage": 3
+      },
+      {
+        "id": "dupont-aignan",
+        "name": "Nicolas Dupont-Aignan",
+        "percentage": 1
+      },
+      {
+        "id": "lepen",
+        "name": "Marine Le Pen",
+        "percentage": 31
+      },
+      {
+        "id": "zemmour",
+        "name": "Éric Zemmour",
+        "percentage": 3
+      },
+      {
+        "id": "riner",
+        "name": "Teddy Riner",
+        "percentage": 1
+      }
+    ],
+    "uncertainty": "La notice distingue p. 10 le vote blanc ou nul (9 %), l’abstention (3 %) et les sans-réponse (0 %).",
+    "question": {
+      "status": "verifiee",
+      "wording": "Parmi les candidats suivants, pour lequel y aurait-il le plus de chances que vous votiez si le premier tour de l’élection présidentielle avait lieu dimanche prochain ?",
+      "sourceId": "notice-commission-10442",
+      "page": 15,
+      "checked": "2026-12-21",
+      "base": "Inscrits certains d’aller voter ayant exprimé une intention."
+    }
+  },
+  {
+    "id": "harris-2026-12-20-10442-p40",
+    "surveyId": "harris-2026-12-15",
+    "institute": "Toluna Harris Interactive",
+    "commissioner": "M6, RTL et L’Express",
+    "published": "2026-12-20",
+    "fieldworkStart": "2026-12-15",
+    "fieldworkEnd": "2026-12-17",
+    "sampleSize": 2388,
+    "registeredSample": 2059,
+    "usefulSample": 1345,
+    "population": "Inscrits certains d’aller voter et exprimant une intention de vote dans ce scénario.",
+    "method": "En ligne. Quotas et redressement sur le sexe, l’âge, la catégorie socioprofessionnelle, la région de résidence et le vote antérieur.",
+    "round": "premier",
+    "questionKey": "intention-vote-presidentielle-2027",
+    "scenario": "Premier tour · Édouard Philippe sans Gabriel Attal",
+    "noticeSource": "notice-commission-10442",
+    "noticePage": 40,
+    "noIntention": null,
+    "margin": {
+      "min": 1.4,
+      "max": 2.9,
+      "confidence": 95
+    },
+    "rounding": "unite",
+    "results": [
+      {
+        "id": "arthaud",
+        "name": "Nathalie Arthaud",
+        "percentage": 1
+      },
+      {
+        "id": "melenchon",
+        "name": "Jean-Luc Mélenchon",
+        "percentage": 19
+      },
+      {
+        "id": "roussel",
+        "name": "Fabien Roussel",
+        "percentage": 2
+      },
+      {
+        "id": "glucksmann",
+        "name": "Raphaël Glucksmann",
+        "percentage": 10
+      },
+      {
+        "id": "philippe",
+        "name": "Édouard Philippe",
+        "percentage": 8
+      },
+      {
+        "id": "villepin",
+        "name": "Dominique de Villepin",
+        "percentage": 2
+      },
+      {
+        "id": "lisnard",
+        "name": "David Lisnard",
+        "percentage": 18
+      },
+      {
+        "id": "retailleau",
+        "name": "Bruno Retailleau",
+        "percentage": 3
+      },
+      {
+        "id": "dupont-aignan",
+        "name": "Nicolas Dupont-Aignan",
+        "percentage": 1
+      },
+      {
+        "id": "lepen",
+        "name": "Marine Le Pen",
+        "percentage": 31
+      },
+      {
+        "id": "zemmour",
+        "name": "Éric Zemmour",
+        "percentage": 4
+      },
+      {
+        "id": "riner",
+        "name": "Teddy Riner",
+        "percentage": 1
+      }
+    ],
+    "uncertainty": "La notice distingue p. 11 le vote blanc ou nul (9 %), l’abstention (3 %) et les sans-réponse (0 %).",
+    "question": {
+      "status": "verifiee",
+      "wording": "Parmi les candidats suivants, pour lequel y aurait-il le plus de chances que vous votiez si le premier tour de l’élection présidentielle avait lieu dimanche prochain ?",
+      "sourceId": "notice-commission-10442",
+      "page": 16,
+      "checked": "2026-12-21",
+      "base": "Inscrits certains d’aller voter ayant exprimé une intention."
+    }
+  },
+  {
+    "id": "harris-2026-12-20-10442-p43",
+    "surveyId": "harris-2026-12-15",
+    "institute": "Toluna Harris Interactive",
+    "commissioner": "M6, RTL et L’Express",
+    "published": "2026-12-20",
+    "fieldworkStart": "2026-12-15",
+    "fieldworkEnd": "2026-12-17",
+    "sampleSize": 2388,
+    "registeredSample": 2059,
+    "usefulSample": 1341,
+    "population": "Inscrits certains d’aller voter et exprimant une intention de vote dans ce scénario.",
+    "method": "En ligne. Quotas et redressement sur le sexe, l’âge, la catégorie socioprofessionnelle, la région de résidence et le vote antérieur.",
+    "round": "premier",
+    "questionKey": "intention-vote-presidentielle-2027",
+    "scenario": "Premier tour · Gabriel Attal sans Édouard Philippe",
+    "noticeSource": "notice-commission-10442",
+    "noticePage": 43,
+    "noIntention": null,
+    "margin": {
+      "min": 1.4,
+      "max": 2.9,
+      "confidence": 95
+    },
+    "rounding": "unite",
+    "results": [
+      {
+        "id": "arthaud",
+        "name": "Nathalie Arthaud",
+        "percentage": 1
+      },
+      {
+        "id": "melenchon",
+        "name": "Jean-Luc Mélenchon",
+        "percentage": 18
+      },
+      {
+        "id": "roussel",
+        "name": "Fabien Roussel",
+        "percentage": 2
+      },
+      {
+        "id": "glucksmann",
+        "name": "Raphaël Glucksmann",
+        "percentage": 11
+      },
+      {
+        "id": "attal",
+        "name": "Gabriel Attal",
+        "percentage": 6
+      },
+      {
+        "id": "villepin",
+        "name": "Dominique de Villepin",
+        "percentage": 2
+      },
+      {
+        "id": "lisnard",
+        "name": "David Lisnard",
+        "percentage": 18
+      },
+      {
+        "id": "retailleau",
+        "name": "Bruno Retailleau",
+        "percentage": 4
+      },
+      {
+        "id": "dupont-aignan",
+        "name": "Nicolas Dupont-Aignan",
+        "percentage": 1
+      },
+      {
+        "id": "lepen",
+        "name": "Marine Le Pen",
+        "percentage": 32
+      },
+      {
+        "id": "zemmour",
+        "name": "Éric Zemmour",
+        "percentage": 4
+      },
+      {
+        "id": "riner",
+        "name": "Teddy Riner",
+        "percentage": 1
+      }
+    ],
+    "uncertainty": "La notice distingue p. 11 le vote blanc ou nul (9 %), l’abstention (4 %) et les sans-réponse (0 %).",
+    "question": {
+      "status": "verifiee",
+      "wording": "Parmi les candidats suivants, pour lequel y aurait-il le plus de chances que vous votiez si le premier tour de l’élection présidentielle avait lieu dimanche prochain ?",
+      "sourceId": "notice-commission-10442",
+      "page": 17,
+      "checked": "2026-12-21",
+      "base": "Inscrits certains d’aller voter ayant exprimé une intention."
+    }
+  },
+  {
+    "id": "harris-2026-12-20-10442-p51",
+    "surveyId": "harris-2026-12-15",
+    "institute": "Toluna Harris Interactive",
+    "commissioner": "M6, RTL et L’Express",
+    "published": "2026-12-20",
+    "fieldworkStart": "2026-12-15",
+    "fieldworkEnd": "2026-12-17",
+    "sampleSize": 2388,
+    "registeredSample": 2059,
+    "usefulSample": 1135,
+    "population": "Inscrits certains d’aller voter et exprimant une intention de vote dans ce scénario.",
+    "method": "En ligne. Quotas et redressement sur le sexe, l’âge, la catégorie socioprofessionnelle, la région de résidence et le vote antérieur.",
+    "round": "second",
+    "questionKey": "intention-vote-presidentielle-2027",
+    "scenario": "Second tour · Jean-Luc Mélenchon et Marine Le Pen",
+    "noticeSource": "notice-commission-10442",
+    "noticePage": 51,
+    "noIntention": null,
+    "margin": {
+      "min": 2.9,
+      "max": 2.9,
+      "confidence": 95
+    },
+    "rounding": "unite",
+    "results": [
+      {
+        "id": "melenchon",
+        "name": "Jean-Luc Mélenchon",
+        "percentage": 34
+      },
+      {
+        "id": "lepen",
+        "name": "Marine Le Pen",
+        "percentage": 66
+      }
+    ],
+    "uncertainty": "La notice distingue p. 12 le vote blanc ou nul (25 %), l’abstention (5 %) et les sans-réponse (0 %). Le sous-titre « premier tour » du graphique contredit le titre et le questionnaire, qui décrivent ce duel de second tour.",
+    "question": {
+      "status": "verifiee",
+      "wording": "Parmi les candidats suivants, pour lequel y aurait-il le plus de chances que vous votiez si le second tour de l’élection présidentielle avait lieu dimanche prochain ?",
+      "sourceId": "notice-commission-10442",
+      "page": 21,
+      "checked": "2026-12-21",
+      "base": "Inscrits certains d’aller voter ayant exprimé une intention."
+    }
+  },
+  {
+    "id": "harris-2026-12-20-10442-p54",
+    "surveyId": "harris-2026-12-15",
+    "institute": "Toluna Harris Interactive",
+    "commissioner": "M6, RTL et L’Express",
+    "published": "2026-12-20",
+    "fieldworkStart": "2026-12-15",
+    "fieldworkEnd": "2026-12-17",
+    "sampleSize": 2388,
+    "registeredSample": 2059,
+    "usefulSample": 1103,
+    "population": "Inscrits certains d’aller voter et exprimant une intention de vote dans ce scénario.",
+    "method": "En ligne. Quotas et redressement sur le sexe, l’âge, la catégorie socioprofessionnelle, la région de résidence et le vote antérieur.",
+    "round": "second",
+    "questionKey": "intention-vote-presidentielle-2027",
+    "scenario": "Second tour · David Lisnard et Marine Le Pen",
+    "noticeSource": "notice-commission-10442",
+    "noticePage": 54,
+    "noIntention": null,
+    "margin": {
+      "min": 3.1,
+      "max": 3.1,
+      "confidence": 95
+    },
+    "rounding": "unite",
+    "results": [
+      {
+        "id": "lisnard",
+        "name": "David Lisnard",
+        "percentage": 50
+      },
+      {
+        "id": "lepen",
+        "name": "Marine Le Pen",
+        "percentage": 50
+      }
+    ],
+    "uncertainty": "La notice distingue p. 12 le vote blanc ou nul (25 %), l’abstention (7 %) et les sans-réponse (0 %). Le sous-titre « premier tour » du graphique contredit le titre et le questionnaire, qui décrivent ce duel de second tour.",
+    "question": {
+      "status": "verifiee",
+      "wording": "Parmi les candidats suivants, pour lequel y aurait-il le plus de chances que vous votiez si le second tour de l’élection présidentielle avait lieu dimanche prochain ?",
+      "sourceId": "notice-commission-10442",
+      "page": 23,
+      "checked": "2026-12-21",
+      "base": "Inscrits certains d’aller voter ayant exprimé une intention."
+    }
   }
 ]
