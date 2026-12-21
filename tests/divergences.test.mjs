@@ -81,7 +81,14 @@ test('les axes reprennent les chiffres et leurs fiches, sans archives ni mélang
   );
   const age = groups.find((group) => group.id === 'retraites-age-depart');
   assert.equal(age.values.length, 8);
-  assert.equal(age.values.find((row) => row.candidate === 'brant').value, 60);
+  const brant = age.values.find((row) => row.candidate === 'brant');
+  assert.equal(brant.value, 64);
+  assert.match(brant.condition, /France 2057/);
+  assert.equal(
+    brant.measure.metrics.find((metric) => metric.key === 'age-depart')
+      .sourceId,
+    'brant-france-2057',
+  );
   assert.equal(
     age.values.find((row) => row.name === 'Parti socialiste').value,
     62,

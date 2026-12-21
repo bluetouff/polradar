@@ -140,5 +140,175 @@
     "from": "ba9373539528e85698aa712058977e0396142ebff1cb790a38a50b8bb2ba774a",
     "edition": "Sonni Baramoto’s 2027 presidential programme",
     "locators": ["Programme section, policy 07."]
+  },
+  "brant-parrainages-citoyens-v1": {
+    "from": "08f250ea9e92b4ed653a46e349e1f00f65aac2466f83877c0d13b0125fab8059",
+    "edition": "Za Charia, July 2024 version 1.0, presented by Thomas Brant for 2027",
+    "locators": ["Campaign website, section on opening up candidacy."]
+  },
+  "brant-assemblees-citoyennes-v1": {
+    "from": "9ae39a1d30e79a88a6a51409c41bd8823086150b49c964eb5a7a68f338ce70e9",
+    "edition": "Za Charia, July 2024 version 1.0, presented by Thomas Brant for 2027",
+    "locators": ["PDF page 21, section 1.3.1 · Create citizens’ assemblies."]
+  },
+  "brant-revocation-elus-v1": {
+    "from": "7318ebf81196d8604eea2a8e93d4c9c4fdbeebe0ec196dbdc7102e9cac892f20",
+    "edition": "Za Charia, July 2024 version 1.0, presented by Thomas Brant for 2027",
+    "locators": [
+      "Campaign website, democracy subsection of the programme summary."
+    ]
+  },
+  "brant-vote-notation-v1": {
+    "from": "a8dd86c18b41adaf9bd1744ef86c9ffbf79d21c62f18e6b9e58b2299ebecd166",
+    "edition": "Za Charia, July 2024 version 1.0, presented by Thomas Brant for 2027",
+    "locators": [
+      "PDF page 25, section 1.4.6 · Let voters score multiple candidates."
+    ]
+  },
+  "brant-loi-racine-v1": {
+    "from": "28eefcc8d9645ea3bedd9d051c7fcb2dfb488567cef69697496f7fa93ed375bc",
+    "edition": "Za Charia, July 2024 version 1.0, presented by Thomas Brant for 2027",
+    "locators": ["PDF page 33, section 1.8, with the procedure on page 34."]
+  },
+  "brant-conseil-constitutionnel-v1": {
+    "from": "919c72a8c32dc864ddcca3ae61788debb344745e6004682d4d83ce6e5c58d8fe",
+    "edition": "Za Charia, July 2024 version 1.0, presented by Thomas Brant for 2027",
+    "locators": [
+      "PDF page 22, section 1.3.5 · Reform the Constitutional Council."
+    ]
+  },
+  "brant-transition-scic-v1": {
+    "from": "6ee5668d27c3e33841e19bec74506f33f9f26369e959cbb4cc2e998505d091aa",
+    "edition": "Za Charia, July 2024 version 1.0, presented by Thomas Brant for 2027",
+    "locators": [
+      "PDF page 39, section 2.2 · Promote the conversion of businesses to public-interest cooperatives."
+    ]
+  },
+  "brant-reservation-touristique-v1": {
+    "from": "b657744b881fe3f34642d338545a4351b3bb320e2bdd32e1c8c3426a4d0b9d57",
+    "edition": "Za Charia, July 2024 version 1.0, presented by Thomas Brant for 2027",
+    "locators": [
+      "PDF page 83, section 6.4 · Create a cooperative tourism booking platform."
+    ]
+  },
+  "brant-lieux-vacants-v1": {
+    "from": "f130b3e4cf1ea931faf72a3ae0ba19fd186879290ee25c2b154f06edf054e696",
+    "edition": "Za Charia, July 2024 version 1.0, presented by Thomas Brant for 2027",
+    "locators": ["PDF page 89, section 7.1, continued on page 90."]
+  },
+  "brant-deserts-medicaux-v1": {
+    "from": "133403fd8c080e97a9f5348a90915bf4aad2569ac56c0afd29a8d24397b4ab5f",
+    "edition": "Za Charia, July 2024 version 1.0, presented by Thomas Brant for 2027",
+    "locators": ["PDF page 46, section 3.6, with details on page 47."]
+  },
+  "brant-cantine-gratuite-v1": {
+    "from": "44b8f468af573264233160555cbd237086cf5c9dae00e33d1119166c72e9ca2d",
+    "edition": "Za Charia, July 2024 version 1.0, presented by Thomas Brant for 2027",
+    "locators": [
+      "PDF page 76, section 5.10.1 · Make school meals free for all pupils."
+    ]
+  },
+  "brant-classes-college-lycee-v1": {
+    "from": "552d82e92c0d5ef7e142c62481ae63ca0179d4fa20f6055ca2a6d0f3151163fe",
+    "edition": "Za Charia, July 2024 version 1.0, presented by Thomas Brant for 2027",
+    "locators": ["PDF page 68, section 5.1, class sizes."],
+    "metrics": {
+      "taille-classe-college": {
+        "label": "Proposed lower secondary cap",
+        "unit": "pupils"
+      },
+      "taille-classe-lycee": {
+        "label": "Proposed upper secondary cap",
+        "unit": "pupils"
+      }
+    }
+  },
+  "brant-service-agricole-artisanal-v1": {
+    "from": "2a3a806cb12b44e2d00afced5fe1ef5229efdb8ed05130fec396549c4ae582b3",
+    "edition": "Za Charia, July 2024 version 1.0, presented by Thomas Brant for 2027",
+    "locators": [
+      "PDF page 78, section 5.12 · Create a mandatory agricultural and craft service."
+    ]
+  },
+  "brant-retraite-soixante-v1": {
+    "from": "e12ac5afbbc2abd907116e50d736bf8dbea144535843da799aa1a5c6e4595980",
+    "edition": "Za Charia, July 2024 version 1.0, presented by Thomas Brant for 2027",
+    "locators": ["PDF page 86, section 6.7, point 1."],
+    "metrics": {
+      "age-depart": {
+        "label": "Target retirement age",
+        "unit": "years"
+      }
+    }
+  },
+  "brant-revenu-minimum-retraite-v1": {
+    "from": "75fb79b1b20754eb57ab07081f2ceb2c0c93d13362236a01bd99a4409036e78e",
+    "edition": "Za Charia, July 2024 version 1.0, presented by Thomas Brant for 2027",
+    "locators": ["PDF page 87, section 6.7, points 2 and 3."]
+  },
+  "brant-ia-justice-police-v1": {
+    "from": "677c4164cfef50ff651ef321e9ff0a68da137d2437ba03e80a8e1384bb057db3",
+    "edition": "Za Charia, July 2024 version 1.0, presented by Thomas Brant for 2027",
+    "locators": [
+      "PDF page 100, section 10.1 · Introduce AI tools in policing and justice."
+    ]
+  },
+  "brant-avocats-service-public-v1": {
+    "from": "8ab7f026a66ceaf78649a3309aef66299092b397d18fc3b86f19de7004049bc5",
+    "edition": "Za Charia, July 2024 version 1.0, presented by Thomas Brant for 2027",
+    "locators": [
+      "PDF page 101, section 10.2 · Create a public service of salaried lawyers."
+    ]
+  },
+  "brant-sortie-otan-defense-europeenne-v1": {
+    "from": "00e5173e8c41e3accbc7d7f895c06ffc4a7d03b4d8691be33557251d77dcdb7f",
+    "edition": "Za Charia, July 2024 version 1.0, presented by Thomas Brant for 2027",
+    "locators": ["PDF page 125, section 14.4, continued on page 126."]
+  },
+  "brant-echange-migratoire-v1": {
+    "from": "f80bf22b90e22975bb5f6886afe8350a027773557aef710407e3aaf40069982c",
+    "edition": "Za Charia, July 2024 version 1.0, presented by Thomas Brant for 2027",
+    "locators": ["PDF page 95, section 9.1, continued on pages 96–97."]
+  },
+  "brant-sejours-integration-v1": {
+    "from": "3247bad284c79099f73b819bd8cff916c7fd442534d28c7b8a78dda911a83fe5",
+    "edition": "Za Charia, July 2024 version 1.0, presented by Thomas Brant for 2027",
+    "locators": ["PDF page 97, section 9.2, continued on pages 98–99."]
+  },
+  "brant-telepheriques-urbains-v1": {
+    "from": "2b62a9e967b3fee7fdb6bbee118abf095d55195ef9515e39c1cc3105718694af",
+    "edition": "Za Charia, July 2024 version 1.0, presented by Thomas Brant for 2027",
+    "locators": [
+      "PDF page 120, section 12.4 · Build cable car lines in underserved areas."
+    ]
+  },
+  "barthassarady-nucleaire-trois-centrales-v1": {
+    "from": "b46b57b2f84600208ca205a3e7f0da5b703499393c517f14733f9949814c7b52",
+    "edition": "Gilbert Barthassarady’s 2027 presidential programme",
+    "locators": [
+      "PDF page 38, chapter 12 · Renovate the nuclear fleet and build three new plants."
+    ]
+  },
+  "raeymaekers-diplome-elus-v1": {
+    "from": "a5a1d4d1e45f3cfac67eaf650c0e483ca0c6266c10f23dd4c96b30cc3d66df08",
+    "edition": "Guido Raeymaekers’s 2027 presidential programme",
+    "locators": [
+      "Programme section · Require a master’s-level qualification to serve in assemblies."
+    ]
+  },
+  "raeymaekers-aides-degressives-v1": {
+    "from": "8e2df22698fc05a53137d1bb45d1228ee7917069bc7edf6e8630b2b30787f78d",
+    "edition": "Guido Raeymaekers’s 2027 presidential programme",
+    "locators": [
+      "Programme section · Time-limit and taper the benefits mentioned."
+    ]
+  },
+  "raeymaekers-federation-europeenne-v1": {
+    "from": "673f32bb055c893a2310693df7a428a1891587380d004459eda2ccee0774a23f",
+    "edition": "Guido Raeymaekers’s 2027 presidential programme",
+    "locators": [
+      "Programme section · Give shared competences to a European federation.",
+      "Movement’s index, Europe section."
+    ]
   }
 }

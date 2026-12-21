@@ -212,9 +212,12 @@ test('la carte distingue les conditions et conserve les chiffres lors des change
   await expect(age.locator('[data-divergence-point]')).toHaveCount(8);
   await expect(age.locator('[data-candidate="brant"]')).toHaveAttribute(
     'data-value',
-    '60',
+    '64',
   );
   await expect(age).toContainText('62 ans et 9 mois');
+  await expect(age).toContainText(
+    'Za Charia propose 60 ans. France 2057 retient un âge légal de 64 ans',
+  );
   await expect(age.locator('[data-candidate="kazib"]')).toHaveAttribute(
     'data-value',
     '60',
