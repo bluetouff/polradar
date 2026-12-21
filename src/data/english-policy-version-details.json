@@ -68,5 +68,77 @@
     "from": "d77924ff020a875c64de967eab5e83b0614293a12761389ac989026f39076246",
     "edition": "Un Nouvel Espoir’s 2027 presidential programme",
     "locators": ["Area T23, proposal P847 (no. 6 in the list)."]
+  },
+  "dupuy-plateforme-citoyenne-v1": {
+    "from": "ae10e5c53d832469f37f39f4119e40a9cf47ba485422e7783ac475d1ae62856b",
+    "edition": "Répop2027 · Condensed policy platform",
+    "locators": ["Section 2, PDF p. 3."]
+  },
+  "dupuy-accompagnement-vote-v1": {
+    "from": "e285dfeca483f15f9e40791e0dd0645e0da5fc70d4aa4108e64f0e641acbb803",
+    "edition": "Répop2027 · Condensed policy platform",
+    "locators": ["Section 2, PDF p. 4."]
+  },
+  "dupuy-doleances-citoyennes-v1": {
+    "from": "bc845722ba8d6f359dfb4a7f0fec7c3eef0b35d8befb3475a924f7f5129aa283",
+    "edition": "Répop2027 · Condensed policy platform",
+    "locators": ["Section 3, PDF p. 4."]
+  },
+  "dupuy-ministres-elus-condorcet-v1": {
+    "from": "50fb8390af5006c2c2756b880bcb49c272fa4adac07134d66e57af3ef848aeef",
+    "edition": "Répop2027 · Condensed policy platform",
+    "locators": ["Section 4, PDF p. 5."],
+    "metrics": {
+      "duree-mandat-ministeriel": {
+        "label": "Ministerial term",
+        "unit": "years"
+      }
+    }
+  },
+  "dupuy-candidatures-ministerielles-v1": {
+    "from": "0c9146e60b08ffa776d8b12ceaa8fd1e12501b6be05cd4fe721eae1abd5cd963",
+    "edition": "Répop2027 · Condensed policy platform",
+    "locators": ["Section 4, PDF p. 5."]
+  },
+  "dupuy-revocation-ministerielle-v1": {
+    "from": "27093111fdeea2eb70159e8e8461f892a36e9367771b84e7149557ddb3ad19bf",
+    "edition": "Répop2027 · Condensed policy platform",
+    "locators": ["Section 4, PDF p. 5."],
+    "metrics": {
+      "seuil-envisage": {
+        "label": "Provisional threshold over a rolling three-month period",
+        "unit": "signatures"
+      }
+    }
+  },
+  "dupuy-composition-autorites-v1": {
+    "from": "b79b04a550973f2bb571ae1f7630d9565ae2df3c7dd34e21cefc88a8fc48b877",
+    "edition": "Répop2027 · Condensed policy platform",
+    "locators": ["Section 7, PDF p. 8."]
+  },
+  "dupuy-composition-conseil-constitutionnel-v1": {
+    "from": "4eaa15afd00d42488af8406c774d10f7d3382d2e56ec29d8b7c8848e5e739a84",
+    "edition": "Répop2027 · Condensed policy platform",
+    "locators": ["Section 7, PDF p. 9."]
+  },
+  "dupuy-trois-budgets-au-vote-v1": {
+    "from": "fddf7f89825b3b404ccb338b95c490fa3b0982d91e6a29be04b4437e2ae345c5",
+    "edition": "Répop2027 · Condensed policy platform",
+    "locators": ["Section 9, PDF p. 11."]
+  },
+  "dupuy-referendums-territoriaux-ukraine-v1": {
+    "from": "3e57e0dbb8b70e64550bfc23120e2c64c95f6d6c2f1b2c10508e0c4b1db52e2f",
+    "edition": "Répop2027 · Condensed diplomatic annex",
+    "locators": ["Section II, PDF p. 2."]
+  },
+  "baramoto-eau-antilles-v1": {
+    "from": "5ad30a4f4a6f99522d43e64b04958774fc25f4881639bad88750923e22fee8aa",
+    "edition": "Sonni Baramoto’s 2027 presidential programme",
+    "locators": ["Programme section, policy 15."]
+  },
+  "baramoto-prison-haute-securite-v1": {
+    "from": "ba9373539528e85698aa712058977e0396142ebff1cb790a38a50b8bb2ba774a",
+    "edition": "Sonni Baramoto’s 2027 presidential programme",
+    "locators": ["Programme section, policy 07."]
   }
 }
