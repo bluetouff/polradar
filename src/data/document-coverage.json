@@ -62538,7 +62538,7 @@
     "sourceId": "petit-programme-27-propositions",
     "perimeter": "Les 27 rubriques numérotées et le financement publiés par la campagne. Chaque rubrique est reliée aux propositions reprises dans Polradar.",
     "unit": "rubrique",
-    "checked": "2026-12-21",
+    "checked": "2026-12-22",
     "units": [
       {
         "id": "proposition-1",
@@ -62576,7 +62576,13 @@
       {
         "id": "proposition-5",
         "title": "Proposition 5 · Savoirs fondamentaux",
-        "measureIds": ["petit-certificat-cm2", "petit-lutter-decrochage"],
+        "measureIds": [
+          "petit-certificat-cm2",
+          "petit-lutter-decrochage",
+          "petit-priorite-francais-maths",
+          "petit-sport-scolaire-quatre-heures",
+          "petit-arts-traditions-ecole"
+        ],
         "review": "a-completer"
       },
       {
@@ -62603,7 +62609,10 @@
       {
         "id": "proposition-9",
         "title": "Proposition 9 · Prêt aux jeunes entrepreneurs",
-        "measureIds": ["petit-pret-jeunes-entrepreneurs"],
+        "measureIds": [
+          "petit-pret-jeunes-entrepreneurs",
+          "petit-guichet-creation-entreprise"
+        ],
         "review": "a-completer"
       },
       {
@@ -62617,38 +62626,58 @@
         "title": "Proposition 11 · Retraite",
         "measureIds": [
           "petit-deux-options-retraite",
-          "petit-cumul-emploi-retraite"
+          "petit-cumul-emploi-retraite",
+          "petit-maintien-aspa",
+          "petit-prime-retraite-secteur-primaire"
         ],
         "review": "a-completer"
       },
       {
         "id": "proposition-12",
         "title": "Proposition 12 · Maisons de santé",
-        "measureIds": ["petit-maisons-sante"],
+        "measureIds": [
+          "petit-maisons-sante",
+          "petit-outils-numeriques-maisons-sante",
+          "petit-services-associes-maisons-sante"
+        ],
         "review": "a-completer"
       },
       {
         "id": "proposition-13",
         "title": "Proposition 13 · Économie maritime",
-        "measureIds": ["petit-economie-bleue"],
+        "measureIds": [
+          "petit-economie-bleue",
+          "petit-projets-economie-maritime"
+        ],
         "review": "a-completer"
       },
       {
         "id": "proposition-14",
         "title": "Proposition 14 · Alliances",
-        "measureIds": ["petit-otan-dissuasion"],
+        "measureIds": [
+          "petit-otan-dissuasion",
+          "petit-cooperation-spatiale-etats-unis"
+        ],
         "review": "a-completer"
       },
       {
         "id": "proposition-15",
         "title": "Proposition 15 · Diplomatie",
-        "measureIds": ["petit-palestine-diplomatie"],
+        "measureIds": [
+          "petit-palestine-diplomatie",
+          "petit-dialogue-russie",
+          "petit-partenariats-africains"
+        ],
         "review": "a-completer"
       },
       {
         "id": "proposition-16",
         "title": "Proposition 16 · Forces de l’ordre",
-        "measureIds": ["petit-peines-forces-ordre"],
+        "measureIds": [
+          "petit-peines-forces-ordre",
+          "petit-conditions-policiers-zones-difficiles",
+          "petit-retraite-policiers-57-ans"
+        ],
         "review": "a-completer"
       },
       {
@@ -62666,7 +62695,10 @@
       {
         "id": "proposition-19",
         "title": "Proposition 19 · Exécution des OQTF",
-        "measureIds": ["petit-execution-oqtf"],
+        "measureIds": [
+          "petit-execution-oqtf",
+          "petit-aide-developpement-readmission"
+        ],
         "review": "a-completer"
       },
       {
@@ -62678,7 +62710,7 @@
       {
         "id": "proposition-21",
         "title": "Proposition 21 · Asile",
-        "measureIds": ["petit-asile-delai-travail"],
+        "measureIds": ["petit-asile-delai-travail", "petit-aide-retour-asile"],
         "review": "a-completer"
       },
       {
@@ -62696,13 +62728,19 @@
       {
         "id": "proposition-24",
         "title": "Proposition 24 · Construction de logements",
-        "measureIds": ["petit-construction-300000"],
+        "measureIds": [
+          "petit-construction-300000",
+          "petit-reconvertir-bureaux-zones-commerciales"
+        ],
         "review": "a-completer"
       },
       {
         "id": "proposition-25",
         "title": "Proposition 25 · Reforestation",
-        "measureIds": ["petit-traite-reforestation"],
+        "measureIds": [
+          "petit-traite-reforestation",
+          "petit-aide-exploitants-forets-fmi"
+        ],
         "review": "a-completer"
       },
       {
@@ -62716,14 +62754,20 @@
         "title": "Proposition 27 · Pollution marine",
         "measureIds": [
           "petit-pollution-marine-plastiques",
-          "petit-gestion-sargasses"
+          "petit-gestion-sargasses",
+          "petit-nettoyage-plages-bimestriel"
         ],
         "review": "a-completer"
       },
       {
         "id": "financement",
         "title": "Philippe Petit · Financement du programme",
-        "measureIds": ["petit-plan-financement"],
+        "measureIds": [
+          "petit-plan-financement",
+          "petit-taxe-robots-ia",
+          "petit-fiscalite-grandes-plateformes",
+          "petit-recettes-transactions-financieres"
+        ],
         "review": "a-completer"
       }
     ]
