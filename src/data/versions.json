@@ -397284,6 +397284,627 @@
     }
   },
   {
+    "id": "petit-priorite-francais-maths-v1",
+    "measureId": "petit-priorite-francais-maths",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-22",
+    "recordedAt": "2026-12-22T07:28:45.189Z",
+    "summary": "Ajout après lecture de la source citée.",
+    "snapshot": {
+      "title": "Consacrer la moitié du temps scolaire au français et aux mathématiques jusqu’en sixième",
+      "description": "Philippe Petit propose de consacrer 50 % du temps d’enseignement à ces deux matières jusqu’en sixième et de faire étudier à la fois l’histoire de France et celle des territoires.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "petit-programme-27-propositions",
+          "locator": "Proposition 5, nouveau programme, part du français et des mathématiques et histoire."
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Les 27 propositions présidentielles de Philippe Petit",
+      "checked": "2026-12-22"
+    }
+  },
+  {
+    "id": "petit-sport-scolaire-quatre-heures-v1",
+    "measureId": "petit-sport-scolaire-quatre-heures",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-22",
+    "recordedAt": "2026-12-22T07:28:45.189Z",
+    "summary": "Ajout après lecture de la source citée.",
+    "snapshot": {
+      "title": "Rendre obligatoires quatre heures de sport scolaire par semaine",
+      "description": "Le programme fixe quatre heures hebdomadaires de sport obligatoire dans son volet de refonte des enseignements.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "petit-programme-27-propositions",
+          "locator": "Proposition 5, nouveau programme, sport."
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Les 27 propositions présidentielles de Philippe Petit",
+      "checked": "2026-12-22"
+    }
+  },
+  {
+    "id": "petit-arts-traditions-ecole-v1",
+    "measureId": "petit-arts-traditions-ecole",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-22",
+    "recordedAt": "2026-12-22T07:28:45.189Z",
+    "summary": "Ajout après lecture de la source citée.",
+    "snapshot": {
+      "title": "Réserver deux après-midi par mois aux arts, à la musique et aux traditions locales",
+      "description": "Le candidat inscrit ces activités dans le nouveau programme scolaire, à raison de deux après-midi par mois.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "petit-programme-27-propositions",
+          "locator": "Proposition 5, nouveau programme, arts et traditions locales."
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Les 27 propositions présidentielles de Philippe Petit",
+      "checked": "2026-12-22"
+    }
+  },
+  {
+    "id": "petit-guichet-creation-entreprise-v1",
+    "measureId": "petit-guichet-creation-entreprise",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-22",
+    "recordedAt": "2026-12-22T07:28:45.189Z",
+    "summary": "Ajout après lecture de la source citée.",
+    "snapshot": {
+      "title": "Ramener à une journée la création d’une entreprise",
+      "description": "Le volet sur la création d’entreprise propose un interlocuteur et un numéro uniques, ainsi qu’une première année sans charges. Le texte ne détaille pas les charges visées.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "petit-programme-27-propositions",
+          "locator": "Proposition 9, volet sur la simplification de la création d’entreprise."
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Les 27 propositions présidentielles de Philippe Petit",
+      "checked": "2026-12-22"
+    }
+  },
+  {
+    "id": "petit-maintien-aspa-v1",
+    "measureId": "petit-maintien-aspa",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-22",
+    "recordedAt": "2026-12-22T07:28:45.189Z",
+    "summary": "Ajout après lecture de la source citée.",
+    "snapshot": {
+      "title": "Maintenir l’allocation de solidarité aux personnes âgées",
+      "description": "Philippe Petit propose de conserver l’ASPA et de préserver la spécificité ultramarine. Le programme ne précise pas les dispositions ultramarines que la mesure couvrirait.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "petit-programme-27-propositions",
+          "locator": "Proposition 11, passage sur le maintien de l’ASPA."
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Les 27 propositions présidentielles de Philippe Petit",
+      "checked": "2026-12-22"
+    }
+  },
+  {
+    "id": "petit-prime-retraite-secteur-primaire-v1",
+    "measureId": "petit-prime-retraite-secteur-primaire",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-22",
+    "recordedAt": "2026-12-22T07:28:45.189Z",
+    "summary": "Ajout après lecture de la source citée.",
+    "snapshot": {
+      "title": "Créer une prime de retraite mensuelle pour le secteur primaire",
+      "description": "Le programme cite les agriculteurs et les marins pêcheurs. Il renvoie le calcul de la prime à une négociation.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "petit-programme-27-propositions",
+          "locator": "Proposition 11, passage sur les agriculteurs et les marins pêcheurs."
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Les 27 propositions présidentielles de Philippe Petit",
+      "checked": "2026-12-22"
+    }
+  },
+  {
+    "id": "petit-outils-numeriques-maisons-sante-v1",
+    "measureId": "petit-outils-numeriques-maisons-sante",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-22",
+    "recordedAt": "2026-12-22T07:28:45.189Z",
+    "summary": "Ajout après lecture de la source citée.",
+    "snapshot": {
+      "title": "Généraliser la télémédecine dans les maisons de santé",
+      "description": "Le programme associe l’usage systématique de la télémédecine à un dossier médical unique et à l’ordonnance électronique dans son projet de maisons de santé.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "petit-programme-27-propositions",
+          "locator": "Proposition 12, technologies prévues pour les maisons de santé."
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Les 27 propositions présidentielles de Philippe Petit",
+      "checked": "2026-12-22"
+    }
+  },
+  {
+    "id": "petit-services-associes-maisons-sante-v1",
+    "measureId": "petit-services-associes-maisons-sante",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-22",
+    "recordedAt": "2026-12-22T07:28:45.189Z",
+    "summary": "Ajout après lecture de la source citée.",
+    "snapshot": {
+      "title": "Prévoir des avantages fiscaux pour des services associés aux maisons de santé",
+      "description": "Le projet cite un hébergement de sept jours au plus pour les malades et leurs accompagnants, des espaces de détente, une salle de sport et des permanences de services publics. Le régime fiscal reste à préciser.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "petit-programme-27-propositions",
+          "locator": "Proposition 12, services associés aux maisons de santé."
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Les 27 propositions présidentielles de Philippe Petit",
+      "checked": "2026-12-22"
+    }
+  },
+  {
+    "id": "petit-projets-economie-maritime-v1",
+    "measureId": "petit-projets-economie-maritime",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-22",
+    "recordedAt": "2026-12-22T07:28:45.189Z",
+    "summary": "Ajout après lecture de la source citée.",
+    "snapshot": {
+      "title": "Développer quatre projets maritimes et énergétiques en outre-mer",
+      "description": "Le plan cite de grandes fermes aquacoles en Polynésie, la géothermie aux Antilles, la recherche pharmaceutique marine en Guyane et un pôle maritime indopacifique en Nouvelle-Calédonie.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "petit-programme-27-propositions",
+          "locator": "Proposition 13, projets territoriaux du plan Économie bleue 2030."
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Les 27 propositions présidentielles de Philippe Petit",
+      "checked": "2026-12-22"
+    }
+  },
+  {
+    "id": "petit-cooperation-spatiale-etats-unis-v1",
+    "measureId": "petit-cooperation-spatiale-etats-unis",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-22",
+    "recordedAt": "2026-12-22T07:28:45.189Z",
+    "summary": "Ajout après lecture de la source citée.",
+    "snapshot": {
+      "title": "Renforcer la coopération spatiale avec les États-Unis en Guyane",
+      "description": "Le programme prévoit de renforcer cette coopération spatiale dans le volet consacré à l’alliance avec les États-Unis. Il ne précise ni mission ni financement.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "petit-programme-27-propositions",
+          "locator": "Proposition 14, coopération spatiale en Guyane."
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Les 27 propositions présidentielles de Philippe Petit",
+      "checked": "2026-12-22"
+    }
+  },
+  {
+    "id": "petit-dialogue-russie-v1",
+    "measureId": "petit-dialogue-russie",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-22",
+    "recordedAt": "2026-12-22T07:28:45.189Z",
+    "summary": "Ajout après lecture de la source citée.",
+    "snapshot": {
+      "title": "Maintenir le dialogue diplomatique avec la Russie",
+      "description": "Le candidat entend garder un canal de dialogue et maintenir les sanctions si nécessaire. Il évoque une ouverture en cas d’évolution, sans en fixer les conditions.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "petit-programme-27-propositions",
+          "locator": "Proposition 15, volet Russie."
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Les 27 propositions présidentielles de Philippe Petit",
+      "checked": "2026-12-22"
+    }
+  },
+  {
+    "id": "petit-partenariats-africains-v1",
+    "measureId": "petit-partenariats-africains",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-22",
+    "recordedAt": "2026-12-22T07:28:45.189Z",
+    "summary": "Ajout après lecture de la source citée.",
+    "snapshot": {
+      "title": "Revoir les partenariats de la France avec les pays africains",
+      "description": "Philippe Petit propose de mettre fin à la Françafrique, de négocier des partenariats sur un pied d’égalité et de favoriser la formation de cadres en France ainsi que l’investissement privé.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "petit-programme-27-propositions",
+          "locator": "Proposition 15, volet Afrique."
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Les 27 propositions présidentielles de Philippe Petit",
+      "checked": "2026-12-22"
+    }
+  },
+  {
+    "id": "petit-conditions-policiers-zones-difficiles-v1",
+    "measureId": "petit-conditions-policiers-zones-difficiles",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-22",
+    "recordedAt": "2026-12-22T07:28:45.189Z",
+    "summary": "Ajout après lecture de la source citée.",
+    "snapshot": {
+      "title": "Prévoir une prime de 1 000 € par mois pour les policiers en zone difficile",
+      "description": "Le volet consacré aux policiers propose aussi un logement de fonction et une protection juridique. Il ne précise pas les critères retenus pour définir les zones difficiles.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "petit-programme-27-propositions",
+          "locator": "Proposition 16, volet destiné aux policiers, prime, logement et protection juridique."
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Les 27 propositions présidentielles de Philippe Petit",
+      "checked": "2026-12-22"
+    }
+  },
+  {
+    "id": "petit-retraite-policiers-57-ans-v1",
+    "measureId": "petit-retraite-policiers-57-ans",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-22",
+    "recordedAt": "2026-12-22T07:28:45.189Z",
+    "summary": "Ajout après lecture de la source citée.",
+    "snapshot": {
+      "title": "Fixer à 57 ans le départ anticipé à la retraite des policiers",
+      "description": "Le programme de Philippe Petit fixe cet âge dans le volet consacré aux policiers, sans préciser les conditions de service ou de cotisation.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "petit-programme-27-propositions",
+          "locator": "Proposition 16, volet destiné aux policiers, retraite anticipée."
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Les 27 propositions présidentielles de Philippe Petit",
+      "checked": "2026-12-22"
+    }
+  },
+  {
+    "id": "petit-aide-developpement-readmission-v1",
+    "measureId": "petit-aide-developpement-readmission",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-22",
+    "recordedAt": "2026-12-22T07:28:45.189Z",
+    "summary": "Ajout après lecture de la source citée.",
+    "snapshot": {
+      "title": "Suspendre l’aide au développement en cas de refus des pays d’origine",
+      "description": "Dans son plan d’exécution des obligations de quitter le territoire, le candidat propose des accords avec les pays d’origine et la suspension de l’aide si ceux-ci refusent de coopérer.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "petit-programme-27-propositions",
+          "locator": "Proposition 19, accords avec les pays d’origine et aide au développement."
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Les 27 propositions présidentielles de Philippe Petit",
+      "checked": "2026-12-22"
+    }
+  },
+  {
+    "id": "petit-aide-retour-asile-v1",
+    "measureId": "petit-aide-retour-asile",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-22",
+    "recordedAt": "2026-12-22T07:28:45.189Z",
+    "summary": "Ajout après lecture de la source citée.",
+    "snapshot": {
+      "title": "Prévoir une aide au retour de 1 500 € dans le volet asile",
+      "description": "Le texte inscrit cette aide au retour dans le passage consacré aux personnes dont la demande d’asile est rejetée. Il ne détaille pas les critères de versement.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "petit-programme-27-propositions",
+          "locator": "Proposition 21, aide au retour dans le volet consacré aux rejets."
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Les 27 propositions présidentielles de Philippe Petit",
+      "checked": "2026-12-22"
+    }
+  },
+  {
+    "id": "petit-reconvertir-bureaux-zones-commerciales-v1",
+    "measureId": "petit-reconvertir-bureaux-zones-commerciales",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-22",
+    "recordedAt": "2026-12-22T07:28:45.189Z",
+    "summary": "Ajout après lecture de la source citée.",
+    "snapshot": {
+      "title": "Mobiliser le bâti existant pour créer des logements",
+      "description": "Le programme propose de transformer des bureaux vacants et des zones commerciales, de densifier les centres-villes et les bourgs et d’autoriser les surélévations au cas par cas.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "petit-programme-27-propositions",
+          "locator": "Proposition 24, choix des sites et modes de construction."
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Les 27 propositions présidentielles de Philippe Petit",
+      "checked": "2026-12-22"
+    }
+  },
+  {
+    "id": "petit-aide-exploitants-forets-fmi-v1",
+    "measureId": "petit-aide-exploitants-forets-fmi",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-22",
+    "recordedAt": "2026-12-22T07:28:45.189Z",
+    "summary": "Ajout après lecture de la source citée.",
+    "snapshot": {
+      "title": "Créer un mécanisme d’aide financière aux exploitants forestiers lié au FMI",
+      "description": "Le mécanisme figure dans le volet consacré à la reforestation. Le programme le rattache au Fonds monétaire international et ne donne ni montant ni modalités de versement.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "petit-programme-27-propositions",
+          "locator": "Proposition 25, mécanisme d’aide financière aux exploitants forestiers."
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Les 27 propositions présidentielles de Philippe Petit",
+      "checked": "2026-12-22"
+    }
+  },
+  {
+    "id": "petit-nettoyage-plages-bimestriel-v1",
+    "measureId": "petit-nettoyage-plages-bimestriel",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-22",
+    "recordedAt": "2026-12-22T07:28:45.189Z",
+    "summary": "Ajout après lecture de la source citée.",
+    "snapshot": {
+      "title": "Organiser une collecte manuelle des déchets sur les plages tous les deux mois",
+      "description": "Le texte prévoit une journée de ramassage et une compensation à déterminer par la collectivité concernée, sous l’égide du ministère chargé de la mer et de l’écologie.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "petit-programme-27-propositions",
+          "locator": "Proposition 27, déchets plastiques, ramassage manuel bimestriel."
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Les 27 propositions présidentielles de Philippe Petit",
+      "checked": "2026-12-22"
+    }
+  },
+  {
+    "id": "petit-taxe-robots-ia-v1",
+    "measureId": "petit-taxe-robots-ia",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-22",
+    "recordedAt": "2026-12-22T07:28:45.189Z",
+    "summary": "Ajout après lecture de la source citée.",
+    "snapshot": {
+      "title": "Instaurer une taxe sur les robots et l’intelligence artificielle",
+      "description": "Le plan de financement de campagne compte sur 2,5 milliards d’euros de recettes annuelles. Le texte ne donne ni assiette ni taux.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "petit-programme-27-propositions",
+          "locator": "Rubrique financement, nouvelles recettes, robots et IA."
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Les 27 propositions présidentielles de Philippe Petit",
+      "checked": "2026-12-22"
+    }
+  },
+  {
+    "id": "petit-fiscalite-grandes-plateformes-v1",
+    "measureId": "petit-fiscalite-grandes-plateformes",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-22",
+    "recordedAt": "2026-12-22T07:28:45.189Z",
+    "summary": "Ajout après lecture de la source citée.",
+    "snapshot": {
+      "title": "Accroître l’imposition des grandes plateformes numériques",
+      "description": "Le volet financement vise les entreprises désignées comme les GAFAM et inscrit 2,5 milliards d’euros de recettes annuelles. Le mécanisme fiscal reste à préciser.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "petit-programme-27-propositions",
+          "locator": "Rubrique financement, nouvelles recettes, imposition des GAFAM."
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Les 27 propositions présidentielles de Philippe Petit",
+      "checked": "2026-12-22"
+    }
+  },
+  {
+    "id": "petit-recettes-transactions-financieres-v1",
+    "measureId": "petit-recettes-transactions-financieres",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-22",
+    "recordedAt": "2026-12-22T07:28:45.189Z",
+    "summary": "Ajout après lecture de la source citée.",
+    "snapshot": {
+      "title": "Tirer des recettes supplémentaires des transactions financières",
+      "description": "Le plan de financement inscrit 2,5 milliards d’euros de recettes annuelles nouvelles au titre des transactions financières. Le texte ne précise ni les transactions visées ni le taux.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "petit-programme-27-propositions",
+          "locator": "Rubrique financement, nouvelles recettes, transactions financières."
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Les 27 propositions présidentielles de Philippe Petit",
+      "checked": "2026-12-22"
+    }
+  },
+  {
+    "id": "petit-concertation-fret-outre-mer-v1",
+    "measureId": "petit-concertation-fret-outre-mer",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-22",
+    "recordedAt": "2026-12-22T07:28:45.189Z",
+    "summary": "Ajout après lecture de la source citée.",
+    "snapshot": {
+      "title": "Ouvrir une concertation avec l’État sur le coût du fret",
+      "description": "Interrogé sur la vie chère en Martinique, Philippe Petit avance l’idée d’une concertation plus étroite avec l’État pour voir s’il est possible de réduire le coût du fret. Il ne propose pas de mécanisme tarifaire dans cet entretien.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "petit-rci-20260920",
+          "locator": "Rubrique « Égalité territoriale », déclaration sur le coût du fret."
+        }
+      ],
+      "scope": "orientation",
+      "edition": "Entretien de Philippe Petit avec RCI Martinique, septembre 2026",
+      "checked": "2026-12-22"
+    }
+  },
+  {
     "id": "petit-reconnaissance-territoires-v1",
     "measureId": "petit-reconnaissance-territoires",
     "number": 1,
@@ -397392,6 +398013,33 @@
     }
   },
   {
+    "id": "petit-statut-fonction-publique-territoriale-v2",
+    "measureId": "petit-statut-fonction-publique-territoriale",
+    "number": 2,
+    "kind": "enrichissement",
+    "observedOn": "2026-12-22",
+    "recordedAt": "2026-12-22T07:28:45.189Z",
+    "summary": "Fiche enrichie après relecture de la source citée.",
+    "snapshot": {
+      "title": "Privilégier les contrats de droit privé dans la fonction publique territoriale",
+      "description": "Le programme privilégie les contrats de droit privé, avec une convention collective unique, des salaires alignés sur le privé et une mobilité facilitée. Il ne détaille pas les nouvelles règles de mobilité.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "petit-programme-27-propositions",
+          "locator": "Proposition 3, fonction publique territoriale."
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Les 27 propositions présidentielles de Philippe Petit",
+      "checked": "2026-12-22"
+    }
+  },
+  {
     "id": "petit-revaloriser-enseignants-v1",
     "measureId": "petit-revaloriser-enseignants",
     "number": 1,
@@ -397419,6 +398067,33 @@
     }
   },
   {
+    "id": "petit-revaloriser-enseignants-v2",
+    "measureId": "petit-revaloriser-enseignants",
+    "number": 2,
+    "kind": "enrichissement",
+    "observedOn": "2026-12-22",
+    "recordedAt": "2026-12-22T07:28:45.189Z",
+    "summary": "Fiche enrichie après relecture de la source citée.",
+    "snapshot": {
+      "title": "Revaloriser la rémunération des enseignants",
+      "description": "Le programme fixe le salaire de base à 2 300 € nets et celui de fin de carrière à 4 500 € nets. Il propose un complément de 20 % pour sept heures de soutien scolaire par semaine et une prime de 40 % pour l’exercice en outre-mer ou en zone rurale.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "petit-programme-27-propositions",
+          "locator": "Proposition 4, revalorisation."
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Les 27 propositions présidentielles de Philippe Petit",
+      "checked": "2026-12-22"
+    }
+  },
+  {
     "id": "petit-protection-scolaire-v1",
     "measureId": "petit-protection-scolaire",
     "number": 1,
@@ -397443,6 +398118,33 @@
       "scope": "campagne",
       "edition": "Les 27 propositions présidentielles de Philippe Petit",
       "checked": "2026-12-21"
+    }
+  },
+  {
+    "id": "petit-protection-scolaire-v2",
+    "measureId": "petit-protection-scolaire",
+    "number": 2,
+    "kind": "enrichissement",
+    "observedOn": "2026-12-22",
+    "recordedAt": "2026-12-22T07:28:45.189Z",
+    "summary": "Fiche enrichie après relecture de la source citée.",
+    "snapshot": {
+      "title": "Créer une brigade de protection scolaire dans chaque académie-région",
+      "description": "Outre une brigade par académie-région, le programme prévoit un mois de prison ferme au minimum en cas d’agression, une amende immédiate de 1 500 € pour les parents auteurs d’injures et la comparution immédiate pour les mineurs de plus de 16 ans.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "petit-programme-27-propositions",
+          "locator": "Proposition 4, protection et brigades scolaires."
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Les 27 propositions présidentielles de Philippe Petit",
+      "checked": "2026-12-22"
     }
   },
   {
@@ -397527,6 +398229,33 @@
     }
   },
   {
+    "id": "petit-service-national-v2",
+    "measureId": "petit-service-national",
+    "number": 2,
+    "kind": "enrichissement",
+    "observedOn": "2026-12-22",
+    "recordedAt": "2026-12-22T07:28:45.189Z",
+    "summary": "Fiche enrichie après relecture de la source citée.",
+    "snapshot": {
+      "title": "Créer un service national de six à neuf mois",
+      "description": "Destiné aux 18–23 ans, le service combinerait trois mois de formation militaire, deux de service civil et un à quatre de formation professionnelle. Le programme prévoit 220 000 jeunes par an, une solde de 600 € par mois, le logement, les repas et un permis de conduire offert.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "petit-programme-27-propositions",
+          "locator": "Proposition 6, durée, âge, séquence et solde."
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Les 27 propositions présidentielles de Philippe Petit",
+      "checked": "2026-12-22"
+    }
+  },
+  {
     "id": "petit-renovation-logements-v1",
     "measureId": "petit-renovation-logements",
     "number": 1,
@@ -397608,6 +398337,33 @@
     }
   },
   {
+    "id": "petit-train-tram-v2",
+    "measureId": "petit-train-tram",
+    "number": 2,
+    "kind": "enrichissement",
+    "observedOn": "2026-12-22",
+    "recordedAt": "2026-12-22T07:28:45.189Z",
+    "summary": "Fiche enrichie après relecture de la source citée.",
+    "snapshot": {
+      "title": "Développer 1 000 km de tramway ferroviaire léger",
+      "description": "Le programme vise 1 000 km de lignes, des rames électriques de 50 places et une gare à 15 minutes au plus de chaque village. Les régions dessineraient leurs réseaux et le financement serait réparti entre l’État, l’Europe et les régions à hauteur de 50 %, 30 % et 20 %. Le coût affiché est de 20 millions d’euros par kilomètre.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "petit-programme-27-propositions",
+          "locator": "Proposition 8, réseau et plan régional."
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Les 27 propositions présidentielles de Philippe Petit",
+      "checked": "2026-12-22"
+    }
+  },
+  {
     "id": "petit-pret-jeunes-entrepreneurs-v1",
     "measureId": "petit-pret-jeunes-entrepreneurs",
     "number": 1,
@@ -397632,6 +398388,33 @@
       "scope": "campagne",
       "edition": "Les 27 propositions présidentielles de Philippe Petit",
       "checked": "2026-12-21"
+    }
+  },
+  {
+    "id": "petit-pret-jeunes-entrepreneurs-v2",
+    "measureId": "petit-pret-jeunes-entrepreneurs",
+    "number": 2,
+    "kind": "enrichissement",
+    "observedOn": "2026-12-22",
+    "recordedAt": "2026-12-22T07:28:45.189Z",
+    "summary": "Fiche enrichie après relecture de la source citée.",
+    "snapshot": {
+      "title": "Accorder un prêt sans intérêt aux entrepreneurs de moins de trente ans",
+      "description": "Le prêt de 10 000 € à taux zéro pour les moins de 30 ans serait garanti par l’État et remboursé sur cinq ans, à partir d’un an d’activité. Le candidat demande un dossier succinct, prévoit cinq jours de formation gratuite et un an de suivi par un bénévole expérimenté.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "petit-programme-27-propositions",
+          "locator": "Proposition 9, prêt et conditions."
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Les 27 propositions présidentielles de Philippe Petit",
+      "checked": "2026-12-22"
     }
   },
   {
@@ -397676,6 +398459,50 @@
       "scope": "campagne",
       "edition": "Les 27 propositions présidentielles de Philippe Petit",
       "checked": "2026-12-21"
+    }
+  },
+  {
+    "id": "petit-revenu-minimum-universel-v2",
+    "measureId": "petit-revenu-minimum-universel",
+    "number": 2,
+    "kind": "enrichissement",
+    "observedOn": "2026-12-22",
+    "recordedAt": "2026-12-22T07:28:45.189Z",
+    "summary": "Fiche enrichie après relecture de la source citée.",
+    "snapshot": {
+      "title": "Instaurer un revenu minimum universel de 650 € par mois",
+      "description": "Le projet vise les 23 ans jusqu’à la retraite, prévoit 845 € en outre-mer et une dégressivité de 1 650 à 2 300 € de revenu. Le programme maintient l’APL. Pour les chômeurs, le versement suppose au moins quinze heures hebdomadaires de formation ou d’études et serait suspendu en cas de refus.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [
+        {
+          "label": "RMU de base proposé",
+          "value": 650,
+          "unit": "euros",
+          "period": "mois",
+          "basis": "non-applicable",
+          "sourceId": "petit-programme-27-propositions"
+        },
+        {
+          "label": "Montant proposé en outre-mer",
+          "value": 845,
+          "unit": "euros",
+          "period": "mois",
+          "basis": "non-applicable",
+          "sourceId": "petit-programme-27-propositions"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "petit-programme-27-propositions",
+          "locator": "Proposition 10, montant, ajustements et contrepartie."
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Les 27 propositions présidentielles de Philippe Petit",
+      "checked": "2026-12-22"
     }
   },
   {
@@ -397797,6 +398624,33 @@
     }
   },
   {
+    "id": "petit-maisons-sante-v2",
+    "measureId": "petit-maisons-sante",
+    "number": 2,
+    "kind": "enrichissement",
+    "observedOn": "2026-12-22",
+    "recordedAt": "2026-12-22T07:28:45.189Z",
+    "summary": "Fiche enrichie après relecture de la source citée.",
+    "snapshot": {
+      "title": "Viser 4 000 maisons de santé",
+      "description": "Le candidat vise 4 000 maisons de santé et un médecin à 30 minutes au plus. Il propose un financement public-privé du bâti, un secrétariat partagé et un logement de fonction gratuit. Les médecins bénéficieraient d’une prime d’installation de 25 000 € pour un engagement d’au moins trois ans, avec une première année sans charges non précisées.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "petit-programme-27-propositions",
+          "locator": "Proposition 12, objectif et implantation des médecins."
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Les 27 propositions présidentielles de Philippe Petit",
+      "checked": "2026-12-22"
+    }
+  },
+  {
     "id": "petit-economie-bleue-v1",
     "measureId": "petit-economie-bleue",
     "number": 1,
@@ -397824,6 +398678,33 @@
     }
   },
   {
+    "id": "petit-economie-bleue-v2",
+    "measureId": "petit-economie-bleue",
+    "number": 2,
+    "kind": "enrichissement",
+    "observedOn": "2026-12-22",
+    "recordedAt": "2026-12-22T07:28:45.189Z",
+    "summary": "Fiche enrichie après relecture de la source citée.",
+    "snapshot": {
+      "title": "Développer les formations maritimes et la protection des océans",
+      "description": "Le plan propose de spécialiser dans la mer cinq universités ultramarines, de former 10 000 ingénieurs maritimes et de développer les énergies marines. Il fixe un objectif de protection de 30 % des océans visés par le plan, sans préciser la base géographique de cet objectif.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "petit-programme-27-propositions",
+          "locator": "Proposition 13, plan Économie bleue 2030."
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Les 27 propositions présidentielles de Philippe Petit",
+      "checked": "2026-12-22"
+    }
+  },
+  {
     "id": "petit-otan-dissuasion-v1",
     "measureId": "petit-otan-dissuasion",
     "number": 1,
@@ -397848,6 +398729,33 @@
       "scope": "campagne",
       "edition": "Les 27 propositions présidentielles de Philippe Petit",
       "checked": "2026-12-21"
+    }
+  },
+  {
+    "id": "petit-otan-dissuasion-v2",
+    "measureId": "petit-otan-dissuasion",
+    "number": 2,
+    "kind": "enrichissement",
+    "observedOn": "2026-12-22",
+    "recordedAt": "2026-12-22T07:28:45.189Z",
+    "summary": "Fiche enrichie après relecture de la source citée.",
+    "snapshot": {
+      "title": "Rester un membre actif de l’OTAN avec une dissuasion autonome",
+      "description": "Le programme maintient l’engagement actif dans l’OTAN et les bases militaires, prévoit le partage de technologies de défense et réaffirme une dissuasion autonome, des décisions souveraines et une voix propre à l’ONU. Il envisage aussi un rôle de médiation.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "petit-programme-27-propositions",
+          "locator": "Proposition 14, alliance et indépendance."
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Les 27 propositions présidentielles de Philippe Petit",
+      "checked": "2026-12-22"
     }
   },
   {
@@ -397905,6 +398813,33 @@
     }
   },
   {
+    "id": "petit-peines-forces-ordre-v2",
+    "measureId": "petit-peines-forces-ordre",
+    "number": 2,
+    "kind": "enrichissement",
+    "observedOn": "2026-12-22",
+    "recordedAt": "2026-12-22T07:28:45.189Z",
+    "summary": "Fiche enrichie après relecture de la source citée.",
+    "snapshot": {
+      "title": "Créer des peines minimales pour les infractions visées contre les forces de l’ordre",
+      "description": "Le programme prévoit 1 500 € et des travaux d’intérêt général pour l’insulte, un mois ferme pour la menace, trois mois au minimum pour l’agression et un an au minimum pour l’agression en groupe. Le volet accéléré prévoit une comparution sous 24 heures, l’absence de sursis en cas de violence et l’expulsion des personnes étrangères visées.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "petit-programme-27-propositions",
+          "locator": "Proposition 16, peines planchers et comparution."
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Les 27 propositions présidentielles de Philippe Petit",
+      "checked": "2026-12-22"
+    }
+  },
+  {
     "id": "petit-encadrement-manifestations-v1",
     "measureId": "petit-encadrement-manifestations",
     "number": 1,
@@ -397929,6 +398864,33 @@
       "scope": "campagne",
       "edition": "Les 27 propositions présidentielles de Philippe Petit",
       "checked": "2026-12-21"
+    }
+  },
+  {
+    "id": "petit-encadrement-manifestations-v2",
+    "measureId": "petit-encadrement-manifestations",
+    "number": 2,
+    "kind": "enrichissement",
+    "observedOn": "2026-12-22",
+    "recordedAt": "2026-12-22T07:28:45.189Z",
+    "summary": "Fiche enrichie après relecture de la source citée.",
+    "snapshot": {
+      "title": "Durcir les règles des manifestations et indemniser rapidement les commerçants",
+      "description": "Le texte exige une déclaration 72 heures auparavant et un parcours imposé. Il prévoit un mois de prison ferme au minimum pour les auteurs de dégradations et la responsabilité des parents pour les mineurs. L’État indemniserait les commerçants sous 48 heures puis pourrait recouvrer les sommes sur les salaires ou les allocations. Le texte prévoit aussi des travaux d’intérêt général.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "petit-programme-27-propositions",
+          "locator": "Proposition 17, déclaration, parcours et indemnisation."
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Les 27 propositions présidentielles de Philippe Petit",
+      "checked": "2026-12-22"
     }
   },
   {
@@ -397959,6 +398921,33 @@
     }
   },
   {
+    "id": "petit-revoir-execution-provisoire-v2",
+    "measureId": "petit-revoir-execution-provisoire",
+    "number": 2,
+    "kind": "enrichissement",
+    "observedOn": "2026-12-22",
+    "recordedAt": "2026-12-22T07:28:45.189Z",
+    "summary": "Fiche enrichie après relecture de la source citée.",
+    "snapshot": {
+      "title": "Renforcer la motivation et le contrôle de l’exécution provisoire",
+      "description": "Le projet exige des motifs plus circonstanciés, limite le motif de trouble à l’ordre public et prévoit un contrôle rapide par la cour d’appel. Pour les affaires d’association de malfaiteurs, il demande un élément probant au-delà de l’intime conviction du juge.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "petit-programme-27-propositions",
+          "locator": "Proposition 18, motifs et contrôle de l’appel."
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Les 27 propositions présidentielles de Philippe Petit",
+      "checked": "2026-12-22"
+    }
+  },
+  {
     "id": "petit-execution-oqtf-v1",
     "measureId": "petit-execution-oqtf",
     "number": 1,
@@ -397983,6 +398972,33 @@
       "scope": "campagne",
       "edition": "Les 27 propositions présidentielles de Philippe Petit",
       "checked": "2026-12-21"
+    }
+  },
+  {
+    "id": "petit-execution-oqtf-v2",
+    "measureId": "petit-execution-oqtf",
+    "number": 2,
+    "kind": "enrichissement",
+    "observedOn": "2026-12-22",
+    "recordedAt": "2026-12-22T07:28:45.189Z",
+    "summary": "Fiche enrichie après relecture de la source citée.",
+    "snapshot": {
+      "title": "Accélérer l’exécution des obligations de quitter le territoire",
+      "description": "Le texte vise 70 % d’exécution en six mois et prévoit 20 centres et 2 000 places de rétention, des accords avec les pays d’origine, un jugement sous 15 jours et un appel non suspensif. Il prévoit une expulsion sous 30 jours et une interdiction de retour de dix ans.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "petit-programme-27-propositions",
+          "locator": "Proposition 19, objectifs et procédure."
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Les 27 propositions présidentielles de Philippe Petit",
+      "checked": "2026-12-22"
     }
   },
   {
@@ -398013,6 +399029,33 @@
     }
   },
   {
+    "id": "petit-quotas-immigration-v2",
+    "measureId": "petit-quotas-immigration",
+    "number": 2,
+    "kind": "enrichissement",
+    "observedOn": "2026-12-22",
+    "recordedAt": "2026-12-22T07:28:45.189Z",
+    "summary": "Fiche enrichie après relecture de la source citée.",
+    "snapshot": {
+      "title": "Fixer des quotas annuels d’entrée et des conditions d’intégration",
+      "description": "Le projet fixe des quotas annuels de 2 000 médecins, 5 000 ingénieurs, 15 000 personnes pour les métiers en tension et 20 000 étudiants. Il prévoit 400 heures de français, un examen, un contrat républicain et un stage civique d’un mois.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "petit-programme-27-propositions",
+          "locator": "Proposition 20, quotas annuels et intégration."
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Les 27 propositions présidentielles de Philippe Petit",
+      "checked": "2026-12-22"
+    }
+  },
+  {
     "id": "petit-asile-delai-travail-v1",
     "measureId": "petit-asile-delai-travail",
     "number": 1,
@@ -398037,6 +399080,33 @@
       "scope": "campagne",
       "edition": "Les 27 propositions présidentielles de Philippe Petit",
       "checked": "2026-12-21"
+    }
+  },
+  {
+    "id": "petit-asile-delai-travail-v2",
+    "measureId": "petit-asile-delai-travail",
+    "number": 2,
+    "kind": "enrichissement",
+    "observedOn": "2026-12-22",
+    "recordedAt": "2026-12-22T07:28:45.189Z",
+    "summary": "Fiche enrichie après relecture de la source citée.",
+    "snapshot": {
+      "title": "Instruire les demandes d’asile en trois mois et autoriser le travail dès l’accueil",
+      "description": "Le programme prévoit une décision sous trois mois, un hébergement, l’accès immédiat à la formation et l’autorisation de travailler dès l’accueil. Il prévoit un rejet automatique pour les pays considérés comme sûrs, une expulsion des déboutés sous un mois et l’impossibilité de présenter ensuite une nouvelle demande.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "petit-programme-27-propositions",
+          "locator": "Proposition 21, procédure et accueil."
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Les 27 propositions présidentielles de Philippe Petit",
+      "checked": "2026-12-22"
     }
   },
   {
@@ -398067,6 +399137,33 @@
     }
   },
   {
+    "id": "petit-taxation-logements-vides-v2",
+    "measureId": "petit-taxation-logements-vides",
+    "number": 2,
+    "kind": "enrichissement",
+    "observedOn": "2026-12-22",
+    "recordedAt": "2026-12-22T07:28:45.189Z",
+    "summary": "Fiche enrichie après relecture de la source citée.",
+    "snapshot": {
+      "title": "Taxer progressivement les logements vacants",
+      "description": "Le barème prévoit une première année exonérée, puis 2,5 % la deuxième et 5 % la troisième. Le texte ne précise pas l’assiette du taux. Il exempte les travaux justifiés, les ventes avec compromis signé et mentionne jusqu’à deux résidences secondaires au titre des exceptions.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "petit-programme-27-propositions",
+          "locator": "Proposition 22, barème et exceptions."
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Les 27 propositions présidentielles de Philippe Petit",
+      "checked": "2026-12-22"
+    }
+  },
+  {
     "id": "petit-squat-expulsion-v1",
     "measureId": "petit-squat-expulsion",
     "number": 1,
@@ -398091,6 +399188,33 @@
       "scope": "campagne",
       "edition": "Les 27 propositions présidentielles de Philippe Petit",
       "checked": "2026-12-21"
+    }
+  },
+  {
+    "id": "petit-squat-expulsion-v2",
+    "measureId": "petit-squat-expulsion",
+    "number": 2,
+    "kind": "enrichissement",
+    "observedOn": "2026-12-22",
+    "recordedAt": "2026-12-22T07:28:45.189Z",
+    "summary": "Fiche enrichie après relecture de la source citée.",
+    "snapshot": {
+      "title": "Prévoir l’expulsion des squatteurs sous 48 heures",
+      "description": "Le texte prévoit une intervention immédiate de la police, l’écartement de la trêve hivernale, une procédure gratuite et le relogement du propriétaire si nécessaire. Il demande une peine de prison ferme en cas de récidive.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "petit-programme-27-propositions",
+          "locator": "Proposition 23, expulsion et protection du propriétaire."
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Les 27 propositions présidentielles de Philippe Petit",
+      "checked": "2026-12-22"
     }
   },
   {
@@ -398145,6 +399269,33 @@
       "scope": "campagne",
       "edition": "Les 27 propositions présidentielles de Philippe Petit",
       "checked": "2026-12-21"
+    }
+  },
+  {
+    "id": "petit-traite-reforestation-v2",
+    "measureId": "petit-traite-reforestation",
+    "number": 2,
+    "kind": "enrichissement",
+    "observedOn": "2026-12-22",
+    "recordedAt": "2026-12-22T07:28:45.189Z",
+    "summary": "Fiche enrichie après relecture de la source citée.",
+    "snapshot": {
+      "title": "Proposer un traité mondial contraignant sur la reforestation",
+      "description": "Le traité imposerait des obligations de restauration, de transparence et d’évaluation, assorties de sanctions. Le candidat propose des exigences de non-déforestation dans les chaînes d’approvisionnement et des mesures de suivi satellitaire et de transparence des concessions forestières, notamment à propos de l’Amazonie et de l’Indonésie.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "petit-programme-27-propositions",
+          "locator": "Proposition 25, traité, filières et aide."
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Les 27 propositions présidentielles de Philippe Petit",
+      "checked": "2026-12-22"
     }
   },
   {
@@ -398226,6 +399377,33 @@
       "scope": "campagne",
       "edition": "Les 27 propositions présidentielles de Philippe Petit",
       "checked": "2026-12-21"
+    }
+  },
+  {
+    "id": "petit-gestion-sargasses-v2",
+    "measureId": "petit-gestion-sargasses",
+    "number": 2,
+    "kind": "enrichissement",
+    "observedOn": "2026-12-22",
+    "recordedAt": "2026-12-22T07:28:45.189Z",
+    "summary": "Fiche enrichie après relecture de la source citée.",
+    "snapshot": {
+      "title": "Coordonner la surveillance et la collecte des sargasses dans la Caraïbe",
+      "description": "Le texte prévoit d’harmoniser le suivi satellitaire dans la Caraïbe, de privilégier des engins légers sur les plages, de ménager un arrière de plage végétalisé et d’étudier les courants d’évacuation dans la conception des ports.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "petit-programme-27-propositions",
+          "locator": "Proposition 27, sargasses."
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Les 27 propositions présidentielles de Philippe Petit",
+      "checked": "2026-12-22"
     }
   },
   {
@@ -400600,6 +401778,33 @@
       "scope": "orientation",
       "edition": "Orientations de campagne de Sophie Alric pour 2027",
       "checked": "2026-12-21"
+    }
+  },
+  {
+    "id": "alric-changer-constitution-v1",
+    "measureId": "alric-changer-constitution",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-22",
+    "recordedAt": "2026-12-22T07:28:45.189Z",
+    "summary": "Ajout après lecture de la source citée.",
+    "snapshot": {
+      "title": "Faire du changement de Constitution sa première mesure",
+      "description": "Sophie Alric présente le changement de Constitution comme sa première mesure si elle est élue. Elle critique la concentration du pouvoir présidentiel et le régime de responsabilité du chef de l’État. Sa publication ne précise ni procédure ni nouveau texte.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "alric-revision-constitution-20251002",
+          "locator": "Publication du 2 octobre 2025, passage présentant le changement de Constitution comme première mesure."
+        }
+      ],
+      "scope": "orientation",
+      "edition": "Orientations de campagne de Sophie Alric pour 2027",
+      "checked": "2026-12-22"
     }
   },
   {
@@ -403067,6 +404272,37 @@
       "scope": "orientation",
       "edition": "Orientations de campagne de Sophie Alric pour 2027",
       "checked": "2026-12-21"
+    }
+  },
+  {
+    "id": "alric-legiferer-controle-coercitif-v2",
+    "measureId": "alric-legiferer-controle-coercitif",
+    "number": 2,
+    "kind": "enrichissement",
+    "observedOn": "2026-12-22",
+    "recordedAt": "2026-12-22T07:28:45.189Z",
+    "summary": "Fiche enrichie après relecture de la source citée.",
+    "snapshot": {
+      "title": "Légiférer spécifiquement sur le contrôle coercitif",
+      "description": "Sophie Alric demande une loi sur le contrôle coercitif dans sa publication du 4 juillet 2025. Elle réitère cette demande le 20 octobre et y associe la lutte contre les sectes. Ces publications ne détaillent pas le dispositif législatif.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "alric-controle-coercitif-20250704",
+          "locator": "Publication du 4 juillet, premier paragraphe signé par Sophie Alric."
+        },
+        {
+          "sourceId": "alric-constitution-controle-coercitif-20251020",
+          "locator": "Publication du 20 octobre 2025, passage demandant une loi contre le contrôle coercitif et les sectes."
+        }
+      ],
+      "scope": "orientation",
+      "edition": "Orientations de campagne de Sophie Alric pour 2027",
+      "checked": "2026-12-22"
     }
   },
   {
@@ -429475,610 +430711,16 @@
     }
   },
   {
-    "id": "petit-priorite-francais-maths-v1",
-    "measureId": "petit-priorite-francais-maths",
-    "number": 1,
-    "kind": "import",
-    "observedOn": "2026-12-22",
-    "recordedAt": "2026-12-22T07:28:45.189Z",
-    "summary": "Ajout après lecture de la source citée.",
-    "snapshot": {
-      "title": "Consacrer la moitié du temps scolaire au français et aux mathématiques jusqu’en sixième",
-      "description": "Philippe Petit propose de consacrer 50 % du temps d’enseignement à ces deux matières jusqu’en sixième et de faire étudier à la fois l’histoire de France et celle des territoires.",
-      "beneficiaries": null,
-      "timing": null,
-      "financing": null,
-      "metrics": [],
-      "amounts": [],
-      "sourceRefs": [
-        {
-          "sourceId": "petit-programme-27-propositions",
-          "locator": "Proposition 5, nouveau programme, part du français et des mathématiques et histoire."
-        }
-      ],
-      "scope": "campagne",
-      "edition": "Les 27 propositions présidentielles de Philippe Petit",
-      "checked": "2026-12-22"
-    }
-  },
-  {
-    "id": "petit-sport-scolaire-quatre-heures-v1",
-    "measureId": "petit-sport-scolaire-quatre-heures",
-    "number": 1,
-    "kind": "import",
-    "observedOn": "2026-12-22",
-    "recordedAt": "2026-12-22T07:28:45.189Z",
-    "summary": "Ajout après lecture de la source citée.",
-    "snapshot": {
-      "title": "Rendre obligatoires quatre heures de sport scolaire par semaine",
-      "description": "Le programme fixe quatre heures hebdomadaires de sport obligatoire dans son volet de refonte des enseignements.",
-      "beneficiaries": null,
-      "timing": null,
-      "financing": null,
-      "metrics": [],
-      "amounts": [],
-      "sourceRefs": [
-        {
-          "sourceId": "petit-programme-27-propositions",
-          "locator": "Proposition 5, nouveau programme, sport."
-        }
-      ],
-      "scope": "campagne",
-      "edition": "Les 27 propositions présidentielles de Philippe Petit",
-      "checked": "2026-12-22"
-    }
-  },
-  {
-    "id": "petit-arts-traditions-ecole-v1",
-    "measureId": "petit-arts-traditions-ecole",
-    "number": 1,
-    "kind": "import",
-    "observedOn": "2026-12-22",
-    "recordedAt": "2026-12-22T07:28:45.189Z",
-    "summary": "Ajout après lecture de la source citée.",
-    "snapshot": {
-      "title": "Réserver deux après-midi par mois aux arts, à la musique et aux traditions locales",
-      "description": "Le candidat inscrit ces activités dans le nouveau programme scolaire, à raison de deux après-midi par mois.",
-      "beneficiaries": null,
-      "timing": null,
-      "financing": null,
-      "metrics": [],
-      "amounts": [],
-      "sourceRefs": [
-        {
-          "sourceId": "petit-programme-27-propositions",
-          "locator": "Proposition 5, nouveau programme, arts et traditions locales."
-        }
-      ],
-      "scope": "campagne",
-      "edition": "Les 27 propositions présidentielles de Philippe Petit",
-      "checked": "2026-12-22"
-    }
-  },
-  {
-    "id": "petit-guichet-creation-entreprise-v1",
-    "measureId": "petit-guichet-creation-entreprise",
-    "number": 1,
-    "kind": "import",
-    "observedOn": "2026-12-22",
-    "recordedAt": "2026-12-22T07:28:45.189Z",
-    "summary": "Ajout après lecture de la source citée.",
-    "snapshot": {
-      "title": "Ramener à une journée la création d’une entreprise",
-      "description": "Le volet sur la création d’entreprise propose un interlocuteur et un numéro uniques, ainsi qu’une première année sans charges. Le texte ne détaille pas les charges visées.",
-      "beneficiaries": null,
-      "timing": null,
-      "financing": null,
-      "metrics": [],
-      "amounts": [],
-      "sourceRefs": [
-        {
-          "sourceId": "petit-programme-27-propositions",
-          "locator": "Proposition 9, volet sur la simplification de la création d’entreprise."
-        }
-      ],
-      "scope": "campagne",
-      "edition": "Les 27 propositions présidentielles de Philippe Petit",
-      "checked": "2026-12-22"
-    }
-  },
-  {
-    "id": "petit-maintien-aspa-v1",
-    "measureId": "petit-maintien-aspa",
-    "number": 1,
-    "kind": "import",
-    "observedOn": "2026-12-22",
-    "recordedAt": "2026-12-22T07:28:45.189Z",
-    "summary": "Ajout après lecture de la source citée.",
-    "snapshot": {
-      "title": "Maintenir l’allocation de solidarité aux personnes âgées",
-      "description": "Philippe Petit propose de conserver l’ASPA et de préserver la spécificité ultramarine. Le programme ne précise pas les dispositions ultramarines que la mesure couvrirait.",
-      "beneficiaries": null,
-      "timing": null,
-      "financing": null,
-      "metrics": [],
-      "amounts": [],
-      "sourceRefs": [
-        {
-          "sourceId": "petit-programme-27-propositions",
-          "locator": "Proposition 11, passage sur le maintien de l’ASPA."
-        }
-      ],
-      "scope": "campagne",
-      "edition": "Les 27 propositions présidentielles de Philippe Petit",
-      "checked": "2026-12-22"
-    }
-  },
-  {
-    "id": "petit-prime-retraite-secteur-primaire-v1",
-    "measureId": "petit-prime-retraite-secteur-primaire",
-    "number": 1,
-    "kind": "import",
-    "observedOn": "2026-12-22",
-    "recordedAt": "2026-12-22T07:28:45.189Z",
-    "summary": "Ajout après lecture de la source citée.",
-    "snapshot": {
-      "title": "Créer une prime de retraite mensuelle pour le secteur primaire",
-      "description": "Le programme cite les agriculteurs et les marins pêcheurs. Il renvoie le calcul de la prime à une négociation.",
-      "beneficiaries": null,
-      "timing": null,
-      "financing": null,
-      "metrics": [],
-      "amounts": [],
-      "sourceRefs": [
-        {
-          "sourceId": "petit-programme-27-propositions",
-          "locator": "Proposition 11, passage sur les agriculteurs et les marins pêcheurs."
-        }
-      ],
-      "scope": "campagne",
-      "edition": "Les 27 propositions présidentielles de Philippe Petit",
-      "checked": "2026-12-22"
-    }
-  },
-  {
-    "id": "petit-outils-numeriques-maisons-sante-v1",
-    "measureId": "petit-outils-numeriques-maisons-sante",
-    "number": 1,
-    "kind": "import",
-    "observedOn": "2026-12-22",
-    "recordedAt": "2026-12-22T07:28:45.189Z",
-    "summary": "Ajout après lecture de la source citée.",
-    "snapshot": {
-      "title": "Généraliser la télémédecine dans les maisons de santé",
-      "description": "Le programme associe l’usage systématique de la télémédecine à un dossier médical unique et à l’ordonnance électronique dans son projet de maisons de santé.",
-      "beneficiaries": null,
-      "timing": null,
-      "financing": null,
-      "metrics": [],
-      "amounts": [],
-      "sourceRefs": [
-        {
-          "sourceId": "petit-programme-27-propositions",
-          "locator": "Proposition 12, technologies prévues pour les maisons de santé."
-        }
-      ],
-      "scope": "campagne",
-      "edition": "Les 27 propositions présidentielles de Philippe Petit",
-      "checked": "2026-12-22"
-    }
-  },
-  {
-    "id": "petit-services-associes-maisons-sante-v1",
-    "measureId": "petit-services-associes-maisons-sante",
-    "number": 1,
-    "kind": "import",
-    "observedOn": "2026-12-22",
-    "recordedAt": "2026-12-22T07:28:45.189Z",
-    "summary": "Ajout après lecture de la source citée.",
-    "snapshot": {
-      "title": "Prévoir des avantages fiscaux pour des services associés aux maisons de santé",
-      "description": "Le projet cite un hébergement de sept jours au plus pour les malades et leurs accompagnants, des espaces de détente, une salle de sport et des permanences de services publics. Le régime fiscal reste à préciser.",
-      "beneficiaries": null,
-      "timing": null,
-      "financing": null,
-      "metrics": [],
-      "amounts": [],
-      "sourceRefs": [
-        {
-          "sourceId": "petit-programme-27-propositions",
-          "locator": "Proposition 12, services associés aux maisons de santé."
-        }
-      ],
-      "scope": "campagne",
-      "edition": "Les 27 propositions présidentielles de Philippe Petit",
-      "checked": "2026-12-22"
-    }
-  },
-  {
-    "id": "petit-projets-economie-maritime-v1",
-    "measureId": "petit-projets-economie-maritime",
-    "number": 1,
-    "kind": "import",
-    "observedOn": "2026-12-22",
-    "recordedAt": "2026-12-22T07:28:45.189Z",
-    "summary": "Ajout après lecture de la source citée.",
-    "snapshot": {
-      "title": "Développer quatre projets maritimes et énergétiques en outre-mer",
-      "description": "Le plan cite de grandes fermes aquacoles en Polynésie, la géothermie aux Antilles, la recherche pharmaceutique marine en Guyane et un pôle maritime indopacifique en Nouvelle-Calédonie.",
-      "beneficiaries": null,
-      "timing": null,
-      "financing": null,
-      "metrics": [],
-      "amounts": [],
-      "sourceRefs": [
-        {
-          "sourceId": "petit-programme-27-propositions",
-          "locator": "Proposition 13, projets territoriaux du plan Économie bleue 2030."
-        }
-      ],
-      "scope": "campagne",
-      "edition": "Les 27 propositions présidentielles de Philippe Petit",
-      "checked": "2026-12-22"
-    }
-  },
-  {
-    "id": "petit-cooperation-spatiale-etats-unis-v1",
-    "measureId": "petit-cooperation-spatiale-etats-unis",
-    "number": 1,
-    "kind": "import",
-    "observedOn": "2026-12-22",
-    "recordedAt": "2026-12-22T07:28:45.189Z",
-    "summary": "Ajout après lecture de la source citée.",
-    "snapshot": {
-      "title": "Renforcer la coopération spatiale avec les États-Unis en Guyane",
-      "description": "Le programme prévoit de renforcer cette coopération spatiale dans le volet consacré à l’alliance avec les États-Unis. Il ne précise ni mission ni financement.",
-      "beneficiaries": null,
-      "timing": null,
-      "financing": null,
-      "metrics": [],
-      "amounts": [],
-      "sourceRefs": [
-        {
-          "sourceId": "petit-programme-27-propositions",
-          "locator": "Proposition 14, coopération spatiale en Guyane."
-        }
-      ],
-      "scope": "campagne",
-      "edition": "Les 27 propositions présidentielles de Philippe Petit",
-      "checked": "2026-12-22"
-    }
-  },
-  {
-    "id": "petit-dialogue-russie-v1",
-    "measureId": "petit-dialogue-russie",
-    "number": 1,
-    "kind": "import",
-    "observedOn": "2026-12-22",
-    "recordedAt": "2026-12-22T07:28:45.189Z",
-    "summary": "Ajout après lecture de la source citée.",
-    "snapshot": {
-      "title": "Maintenir le dialogue diplomatique avec la Russie",
-      "description": "Le candidat entend garder un canal de dialogue et maintenir les sanctions si nécessaire. Il évoque une ouverture en cas d’évolution, sans en fixer les conditions.",
-      "beneficiaries": null,
-      "timing": null,
-      "financing": null,
-      "metrics": [],
-      "amounts": [],
-      "sourceRefs": [
-        {
-          "sourceId": "petit-programme-27-propositions",
-          "locator": "Proposition 15, volet Russie."
-        }
-      ],
-      "scope": "campagne",
-      "edition": "Les 27 propositions présidentielles de Philippe Petit",
-      "checked": "2026-12-22"
-    }
-  },
-  {
-    "id": "petit-partenariats-africains-v1",
-    "measureId": "petit-partenariats-africains",
-    "number": 1,
-    "kind": "import",
-    "observedOn": "2026-12-22",
-    "recordedAt": "2026-12-22T07:28:45.189Z",
-    "summary": "Ajout après lecture de la source citée.",
-    "snapshot": {
-      "title": "Revoir les partenariats de la France avec les pays africains",
-      "description": "Philippe Petit propose de mettre fin à la Françafrique, de négocier des partenariats sur un pied d’égalité et de favoriser la formation de cadres en France ainsi que l’investissement privé.",
-      "beneficiaries": null,
-      "timing": null,
-      "financing": null,
-      "metrics": [],
-      "amounts": [],
-      "sourceRefs": [
-        {
-          "sourceId": "petit-programme-27-propositions",
-          "locator": "Proposition 15, volet Afrique."
-        }
-      ],
-      "scope": "campagne",
-      "edition": "Les 27 propositions présidentielles de Philippe Petit",
-      "checked": "2026-12-22"
-    }
-  },
-  {
-    "id": "petit-conditions-policiers-zones-difficiles-v1",
-    "measureId": "petit-conditions-policiers-zones-difficiles",
-    "number": 1,
-    "kind": "import",
-    "observedOn": "2026-12-22",
-    "recordedAt": "2026-12-22T07:28:45.189Z",
-    "summary": "Ajout après lecture de la source citée.",
-    "snapshot": {
-      "title": "Prévoir une prime de 1 000 € par mois pour les policiers en zone difficile",
-      "description": "Le volet consacré aux policiers propose aussi un logement de fonction et une protection juridique. Il ne précise pas les critères retenus pour définir les zones difficiles.",
-      "beneficiaries": null,
-      "timing": null,
-      "financing": null,
-      "metrics": [],
-      "amounts": [],
-      "sourceRefs": [
-        {
-          "sourceId": "petit-programme-27-propositions",
-          "locator": "Proposition 16, volet destiné aux policiers, prime, logement et protection juridique."
-        }
-      ],
-      "scope": "campagne",
-      "edition": "Les 27 propositions présidentielles de Philippe Petit",
-      "checked": "2026-12-22"
-    }
-  },
-  {
-    "id": "petit-retraite-policiers-57-ans-v1",
-    "measureId": "petit-retraite-policiers-57-ans",
-    "number": 1,
-    "kind": "import",
-    "observedOn": "2026-12-22",
-    "recordedAt": "2026-12-22T07:28:45.189Z",
-    "summary": "Ajout après lecture de la source citée.",
-    "snapshot": {
-      "title": "Fixer à 57 ans le départ anticipé à la retraite des policiers",
-      "description": "Le programme de Philippe Petit fixe cet âge dans le volet consacré aux policiers, sans préciser les conditions de service ou de cotisation.",
-      "beneficiaries": null,
-      "timing": null,
-      "financing": null,
-      "metrics": [],
-      "amounts": [],
-      "sourceRefs": [
-        {
-          "sourceId": "petit-programme-27-propositions",
-          "locator": "Proposition 16, volet destiné aux policiers, retraite anticipée."
-        }
-      ],
-      "scope": "campagne",
-      "edition": "Les 27 propositions présidentielles de Philippe Petit",
-      "checked": "2026-12-22"
-    }
-  },
-  {
-    "id": "petit-aide-developpement-readmission-v1",
-    "measureId": "petit-aide-developpement-readmission",
-    "number": 1,
-    "kind": "import",
-    "observedOn": "2026-12-22",
-    "recordedAt": "2026-12-22T07:28:45.189Z",
-    "summary": "Ajout après lecture de la source citée.",
-    "snapshot": {
-      "title": "Suspendre l’aide au développement en cas de refus des pays d’origine",
-      "description": "Dans son plan d’exécution des obligations de quitter le territoire, le candidat propose des accords avec les pays d’origine et la suspension de l’aide si ceux-ci refusent de coopérer.",
-      "beneficiaries": null,
-      "timing": null,
-      "financing": null,
-      "metrics": [],
-      "amounts": [],
-      "sourceRefs": [
-        {
-          "sourceId": "petit-programme-27-propositions",
-          "locator": "Proposition 19, accords avec les pays d’origine et aide au développement."
-        }
-      ],
-      "scope": "campagne",
-      "edition": "Les 27 propositions présidentielles de Philippe Petit",
-      "checked": "2026-12-22"
-    }
-  },
-  {
-    "id": "petit-aide-retour-asile-v1",
-    "measureId": "petit-aide-retour-asile",
-    "number": 1,
-    "kind": "import",
-    "observedOn": "2026-12-22",
-    "recordedAt": "2026-12-22T07:28:45.189Z",
-    "summary": "Ajout après lecture de la source citée.",
-    "snapshot": {
-      "title": "Prévoir une aide au retour de 1 500 € dans le volet asile",
-      "description": "Le texte inscrit cette aide au retour dans le passage consacré aux personnes dont la demande d’asile est rejetée. Il ne détaille pas les critères de versement.",
-      "beneficiaries": null,
-      "timing": null,
-      "financing": null,
-      "metrics": [],
-      "amounts": [],
-      "sourceRefs": [
-        {
-          "sourceId": "petit-programme-27-propositions",
-          "locator": "Proposition 21, aide au retour dans le volet consacré aux rejets."
-        }
-      ],
-      "scope": "campagne",
-      "edition": "Les 27 propositions présidentielles de Philippe Petit",
-      "checked": "2026-12-22"
-    }
-  },
-  {
-    "id": "petit-reconvertir-bureaux-zones-commerciales-v1",
-    "measureId": "petit-reconvertir-bureaux-zones-commerciales",
-    "number": 1,
-    "kind": "import",
-    "observedOn": "2026-12-22",
-    "recordedAt": "2026-12-22T07:28:45.189Z",
-    "summary": "Ajout après lecture de la source citée.",
-    "snapshot": {
-      "title": "Mobiliser le bâti existant pour créer des logements",
-      "description": "Le programme propose de transformer des bureaux vacants et des zones commerciales, de densifier les centres-villes et les bourgs et d’autoriser les surélévations au cas par cas.",
-      "beneficiaries": null,
-      "timing": null,
-      "financing": null,
-      "metrics": [],
-      "amounts": [],
-      "sourceRefs": [
-        {
-          "sourceId": "petit-programme-27-propositions",
-          "locator": "Proposition 24, choix des sites et modes de construction."
-        }
-      ],
-      "scope": "campagne",
-      "edition": "Les 27 propositions présidentielles de Philippe Petit",
-      "checked": "2026-12-22"
-    }
-  },
-  {
-    "id": "petit-aide-exploitants-forets-fmi-v1",
-    "measureId": "petit-aide-exploitants-forets-fmi",
-    "number": 1,
-    "kind": "import",
-    "observedOn": "2026-12-22",
-    "recordedAt": "2026-12-22T07:28:45.189Z",
-    "summary": "Ajout après lecture de la source citée.",
-    "snapshot": {
-      "title": "Créer un mécanisme d’aide financière aux exploitants forestiers lié au FMI",
-      "description": "Le mécanisme figure dans le volet consacré à la reforestation. Le programme le rattache au Fonds monétaire international et ne donne ni montant ni modalités de versement.",
-      "beneficiaries": null,
-      "timing": null,
-      "financing": null,
-      "metrics": [],
-      "amounts": [],
-      "sourceRefs": [
-        {
-          "sourceId": "petit-programme-27-propositions",
-          "locator": "Proposition 25, mécanisme d’aide financière aux exploitants forestiers."
-        }
-      ],
-      "scope": "campagne",
-      "edition": "Les 27 propositions présidentielles de Philippe Petit",
-      "checked": "2026-12-22"
-    }
-  },
-  {
-    "id": "petit-nettoyage-plages-bimestriel-v1",
-    "measureId": "petit-nettoyage-plages-bimestriel",
-    "number": 1,
-    "kind": "import",
-    "observedOn": "2026-12-22",
-    "recordedAt": "2026-12-22T07:28:45.189Z",
-    "summary": "Ajout après lecture de la source citée.",
-    "snapshot": {
-      "title": "Organiser une collecte manuelle des déchets sur les plages tous les deux mois",
-      "description": "Le texte prévoit une journée de ramassage et une compensation à déterminer par la collectivité concernée, sous l’égide du ministère chargé de la mer et de l’écologie.",
-      "beneficiaries": null,
-      "timing": null,
-      "financing": null,
-      "metrics": [],
-      "amounts": [],
-      "sourceRefs": [
-        {
-          "sourceId": "petit-programme-27-propositions",
-          "locator": "Proposition 27, déchets plastiques, ramassage manuel bimestriel."
-        }
-      ],
-      "scope": "campagne",
-      "edition": "Les 27 propositions présidentielles de Philippe Petit",
-      "checked": "2026-12-22"
-    }
-  },
-  {
-    "id": "petit-taxe-robots-ia-v1",
-    "measureId": "petit-taxe-robots-ia",
-    "number": 1,
-    "kind": "import",
-    "observedOn": "2026-12-22",
-    "recordedAt": "2026-12-22T07:28:45.189Z",
-    "summary": "Ajout après lecture de la source citée.",
-    "snapshot": {
-      "title": "Instaurer une taxe sur les robots et l’intelligence artificielle",
-      "description": "Le plan de financement de campagne compte sur 2,5 milliards d’euros de recettes annuelles. Le texte ne donne ni assiette ni taux.",
-      "beneficiaries": null,
-      "timing": null,
-      "financing": null,
-      "metrics": [],
-      "amounts": [],
-      "sourceRefs": [
-        {
-          "sourceId": "petit-programme-27-propositions",
-          "locator": "Rubrique financement, nouvelles recettes, robots et IA."
-        }
-      ],
-      "scope": "campagne",
-      "edition": "Les 27 propositions présidentielles de Philippe Petit",
-      "checked": "2026-12-22"
-    }
-  },
-  {
-    "id": "petit-fiscalite-grandes-plateformes-v1",
-    "measureId": "petit-fiscalite-grandes-plateformes",
-    "number": 1,
-    "kind": "import",
-    "observedOn": "2026-12-22",
-    "recordedAt": "2026-12-22T07:28:45.189Z",
-    "summary": "Ajout après lecture de la source citée.",
-    "snapshot": {
-      "title": "Accroître l’imposition des grandes plateformes numériques",
-      "description": "Le volet financement vise les entreprises désignées comme les GAFAM et inscrit 2,5 milliards d’euros de recettes annuelles. Le mécanisme fiscal reste à préciser.",
-      "beneficiaries": null,
-      "timing": null,
-      "financing": null,
-      "metrics": [],
-      "amounts": [],
-      "sourceRefs": [
-        {
-          "sourceId": "petit-programme-27-propositions",
-          "locator": "Rubrique financement, nouvelles recettes, imposition des GAFAM."
-        }
-      ],
-      "scope": "campagne",
-      "edition": "Les 27 propositions présidentielles de Philippe Petit",
-      "checked": "2026-12-22"
-    }
-  },
-  {
-    "id": "petit-recettes-transactions-financieres-v1",
-    "measureId": "petit-recettes-transactions-financieres",
-    "number": 1,
-    "kind": "import",
-    "observedOn": "2026-12-22",
-    "recordedAt": "2026-12-22T07:28:45.189Z",
-    "summary": "Ajout après lecture de la source citée.",
-    "snapshot": {
-      "title": "Tirer des recettes supplémentaires des transactions financières",
-      "description": "Le plan de financement inscrit 2,5 milliards d’euros de recettes annuelles nouvelles au titre des transactions financières. Le texte ne précise ni les transactions visées ni le taux.",
-      "beneficiaries": null,
-      "timing": null,
-      "financing": null,
-      "metrics": [],
-      "amounts": [],
-      "sourceRefs": [
-        {
-          "sourceId": "petit-programme-27-propositions",
-          "locator": "Rubrique financement, nouvelles recettes, transactions financières."
-        }
-      ],
-      "scope": "campagne",
-      "edition": "Les 27 propositions présidentielles de Philippe Petit",
-      "checked": "2026-12-22"
-    }
-  },
-  {
-    "id": "petit-statut-fonction-publique-territoriale-v2",
-    "measureId": "petit-statut-fonction-publique-territoriale",
+    "id": "lepen-poursuivre-formation-soldats-ukrainiens-materiel-francais-v2",
+    "measureId": "lepen-poursuivre-formation-soldats-ukrainiens-materiel-francais",
     "number": 2,
     "kind": "enrichissement",
     "observedOn": "2026-12-22",
-    "recordedAt": "2026-12-22T07:28:45.189Z",
-    "summary": "Fiche enrichie après relecture de la source citée.",
+    "recordedAt": "2026-12-22T17:38:51.460Z",
+    "summary": "Ajout de l’entretien de LCP qui distingue le maintien des engagements envers l’Ukraine et la possibilité de tranches financières supplémentaires.",
     "snapshot": {
-      "title": "Privilégier les contrats de droit privé dans la fonction publique territoriale",
-      "description": "Le programme privilégie les contrats de droit privé, avec une convention collective unique, des salaires alignés sur le privé et une mobilité facilitée. Il ne détaille pas les nouvelles règles de mobilité.",
+      "title": "Maintenir les engagements français envers l’Ukraine et la formation de ses soldats",
+      "description": "En novembre, Marine Le Pen soutient la formation des soldats ukrainiens au matériel livré par la France. Sur LCP le 19 décembre, elle dit qu’elle maintiendrait les engagements financiers déjà pris ainsi que les livraisons d’armes, l’aide humanitaire et la formation. Elle dit que la France aurait du mal à financer des tranches supplémentaires et ne prend pas de nouvel engagement financier.",
       "beneficiaries": null,
       "timing": null,
       "financing": null,
@@ -430086,627 +430728,16 @@
       "amounts": [],
       "sourceRefs": [
         {
-          "sourceId": "petit-programme-27-propositions",
-          "locator": "Proposition 3, fonction publique territoriale."
-        }
-      ],
-      "scope": "campagne",
-      "edition": "Les 27 propositions présidentielles de Philippe Petit",
-      "checked": "2026-12-22"
-    }
-  },
-  {
-    "id": "petit-revaloriser-enseignants-v2",
-    "measureId": "petit-revaloriser-enseignants",
-    "number": 2,
-    "kind": "enrichissement",
-    "observedOn": "2026-12-22",
-    "recordedAt": "2026-12-22T07:28:45.189Z",
-    "summary": "Fiche enrichie après relecture de la source citée.",
-    "snapshot": {
-      "title": "Revaloriser la rémunération des enseignants",
-      "description": "Le programme fixe le salaire de base à 2 300 € nets et celui de fin de carrière à 4 500 € nets. Il propose un complément de 20 % pour sept heures de soutien scolaire par semaine et une prime de 40 % pour l’exercice en outre-mer ou en zone rurale.",
-      "beneficiaries": null,
-      "timing": null,
-      "financing": null,
-      "metrics": [],
-      "amounts": [],
-      "sourceRefs": [
-        {
-          "sourceId": "petit-programme-27-propositions",
-          "locator": "Proposition 4, revalorisation."
-        }
-      ],
-      "scope": "campagne",
-      "edition": "Les 27 propositions présidentielles de Philippe Petit",
-      "checked": "2026-12-22"
-    }
-  },
-  {
-    "id": "petit-protection-scolaire-v2",
-    "measureId": "petit-protection-scolaire",
-    "number": 2,
-    "kind": "enrichissement",
-    "observedOn": "2026-12-22",
-    "recordedAt": "2026-12-22T07:28:45.189Z",
-    "summary": "Fiche enrichie après relecture de la source citée.",
-    "snapshot": {
-      "title": "Créer une brigade de protection scolaire dans chaque académie-région",
-      "description": "Outre une brigade par académie-région, le programme prévoit un mois de prison ferme au minimum en cas d’agression, une amende immédiate de 1 500 € pour les parents auteurs d’injures et la comparution immédiate pour les mineurs de plus de 16 ans.",
-      "beneficiaries": null,
-      "timing": null,
-      "financing": null,
-      "metrics": [],
-      "amounts": [],
-      "sourceRefs": [
-        {
-          "sourceId": "petit-programme-27-propositions",
-          "locator": "Proposition 4, protection et brigades scolaires."
-        }
-      ],
-      "scope": "campagne",
-      "edition": "Les 27 propositions présidentielles de Philippe Petit",
-      "checked": "2026-12-22"
-    }
-  },
-  {
-    "id": "petit-service-national-v2",
-    "measureId": "petit-service-national",
-    "number": 2,
-    "kind": "enrichissement",
-    "observedOn": "2026-12-22",
-    "recordedAt": "2026-12-22T07:28:45.189Z",
-    "summary": "Fiche enrichie après relecture de la source citée.",
-    "snapshot": {
-      "title": "Créer un service national de six à neuf mois",
-      "description": "Destiné aux 18–23 ans, le service combinerait trois mois de formation militaire, deux de service civil et un à quatre de formation professionnelle. Le programme prévoit 220 000 jeunes par an, une solde de 600 € par mois, le logement, les repas et un permis de conduire offert.",
-      "beneficiaries": null,
-      "timing": null,
-      "financing": null,
-      "metrics": [],
-      "amounts": [],
-      "sourceRefs": [
-        {
-          "sourceId": "petit-programme-27-propositions",
-          "locator": "Proposition 6, durée, âge, séquence et solde."
-        }
-      ],
-      "scope": "campagne",
-      "edition": "Les 27 propositions présidentielles de Philippe Petit",
-      "checked": "2026-12-22"
-    }
-  },
-  {
-    "id": "petit-train-tram-v2",
-    "measureId": "petit-train-tram",
-    "number": 2,
-    "kind": "enrichissement",
-    "observedOn": "2026-12-22",
-    "recordedAt": "2026-12-22T07:28:45.189Z",
-    "summary": "Fiche enrichie après relecture de la source citée.",
-    "snapshot": {
-      "title": "Développer 1 000 km de tramway ferroviaire léger",
-      "description": "Le programme vise 1 000 km de lignes, des rames électriques de 50 places et une gare à 15 minutes au plus de chaque village. Les régions dessineraient leurs réseaux et le financement serait réparti entre l’État, l’Europe et les régions à hauteur de 50 %, 30 % et 20 %. Le coût affiché est de 20 millions d’euros par kilomètre.",
-      "beneficiaries": null,
-      "timing": null,
-      "financing": null,
-      "metrics": [],
-      "amounts": [],
-      "sourceRefs": [
-        {
-          "sourceId": "petit-programme-27-propositions",
-          "locator": "Proposition 8, réseau et plan régional."
-        }
-      ],
-      "scope": "campagne",
-      "edition": "Les 27 propositions présidentielles de Philippe Petit",
-      "checked": "2026-12-22"
-    }
-  },
-  {
-    "id": "petit-pret-jeunes-entrepreneurs-v2",
-    "measureId": "petit-pret-jeunes-entrepreneurs",
-    "number": 2,
-    "kind": "enrichissement",
-    "observedOn": "2026-12-22",
-    "recordedAt": "2026-12-22T07:28:45.189Z",
-    "summary": "Fiche enrichie après relecture de la source citée.",
-    "snapshot": {
-      "title": "Accorder un prêt sans intérêt aux entrepreneurs de moins de trente ans",
-      "description": "Le prêt de 10 000 € à taux zéro pour les moins de 30 ans serait garanti par l’État et remboursé sur cinq ans, à partir d’un an d’activité. Le candidat demande un dossier succinct, prévoit cinq jours de formation gratuite et un an de suivi par un bénévole expérimenté.",
-      "beneficiaries": null,
-      "timing": null,
-      "financing": null,
-      "metrics": [],
-      "amounts": [],
-      "sourceRefs": [
-        {
-          "sourceId": "petit-programme-27-propositions",
-          "locator": "Proposition 9, prêt et conditions."
-        }
-      ],
-      "scope": "campagne",
-      "edition": "Les 27 propositions présidentielles de Philippe Petit",
-      "checked": "2026-12-22"
-    }
-  },
-  {
-    "id": "petit-revenu-minimum-universel-v2",
-    "measureId": "petit-revenu-minimum-universel",
-    "number": 2,
-    "kind": "enrichissement",
-    "observedOn": "2026-12-22",
-    "recordedAt": "2026-12-22T07:28:45.189Z",
-    "summary": "Fiche enrichie après relecture de la source citée.",
-    "snapshot": {
-      "title": "Instaurer un revenu minimum universel de 650 € par mois",
-      "description": "Le projet vise les 23 ans jusqu’à la retraite, prévoit 845 € en outre-mer et une dégressivité de 1 650 à 2 300 € de revenu. Le programme maintient l’APL. Pour les chômeurs, le versement suppose au moins quinze heures hebdomadaires de formation ou d’études et serait suspendu en cas de refus.",
-      "beneficiaries": null,
-      "timing": null,
-      "financing": null,
-      "metrics": [],
-      "amounts": [
-        {
-          "label": "RMU de base proposé",
-          "value": 650,
-          "unit": "euros",
-          "period": "mois",
-          "basis": "non-applicable",
-          "sourceId": "petit-programme-27-propositions"
+          "sourceId": "lepen-arxus9i-dhc-1457s",
+          "locator": "24:17 à 24:31 · Marine Le Pen, passage sur la formation des soldats ukrainiens et les livraisons françaises."
         },
         {
-          "label": "Montant proposé en outre-mer",
-          "value": 845,
-          "unit": "euros",
-          "period": "mois",
-          "basis": "non-applicable",
-          "sourceId": "petit-programme-27-propositions"
-        }
-      ],
-      "sourceRefs": [
-        {
-          "sourceId": "petit-programme-27-propositions",
-          "locator": "Proposition 10, montant, ajustements et contrepartie."
+          "sourceId": "lcp-lepen-aide-ukraine-extrait-20261222",
+          "locator": "22:06 à 22:31 et 23:44 à 24:00 du replay intégral · engagements existants, livraisons, aide humanitaire, formation et réserves sur les tranches supplémentaires."
         }
       ],
       "scope": "campagne",
-      "edition": "Les 27 propositions présidentielles de Philippe Petit",
-      "checked": "2026-12-22"
-    }
-  },
-  {
-    "id": "petit-maisons-sante-v2",
-    "measureId": "petit-maisons-sante",
-    "number": 2,
-    "kind": "enrichissement",
-    "observedOn": "2026-12-22",
-    "recordedAt": "2026-12-22T07:28:45.189Z",
-    "summary": "Fiche enrichie après relecture de la source citée.",
-    "snapshot": {
-      "title": "Viser 4 000 maisons de santé",
-      "description": "Le candidat vise 4 000 maisons de santé et un médecin à 30 minutes au plus. Il propose un financement public-privé du bâti, un secrétariat partagé et un logement de fonction gratuit. Les médecins bénéficieraient d’une prime d’installation de 25 000 € pour un engagement d’au moins trois ans, avec une première année sans charges non précisées.",
-      "beneficiaries": null,
-      "timing": null,
-      "financing": null,
-      "metrics": [],
-      "amounts": [],
-      "sourceRefs": [
-        {
-          "sourceId": "petit-programme-27-propositions",
-          "locator": "Proposition 12, objectif et implantation des médecins."
-        }
-      ],
-      "scope": "campagne",
-      "edition": "Les 27 propositions présidentielles de Philippe Petit",
-      "checked": "2026-12-22"
-    }
-  },
-  {
-    "id": "petit-economie-bleue-v2",
-    "measureId": "petit-economie-bleue",
-    "number": 2,
-    "kind": "enrichissement",
-    "observedOn": "2026-12-22",
-    "recordedAt": "2026-12-22T07:28:45.189Z",
-    "summary": "Fiche enrichie après relecture de la source citée.",
-    "snapshot": {
-      "title": "Développer les formations maritimes et la protection des océans",
-      "description": "Le plan propose de spécialiser dans la mer cinq universités ultramarines, de former 10 000 ingénieurs maritimes et de développer les énergies marines. Il fixe un objectif de protection de 30 % des océans visés par le plan, sans préciser la base géographique de cet objectif.",
-      "beneficiaries": null,
-      "timing": null,
-      "financing": null,
-      "metrics": [],
-      "amounts": [],
-      "sourceRefs": [
-        {
-          "sourceId": "petit-programme-27-propositions",
-          "locator": "Proposition 13, plan Économie bleue 2030."
-        }
-      ],
-      "scope": "campagne",
-      "edition": "Les 27 propositions présidentielles de Philippe Petit",
-      "checked": "2026-12-22"
-    }
-  },
-  {
-    "id": "petit-otan-dissuasion-v2",
-    "measureId": "petit-otan-dissuasion",
-    "number": 2,
-    "kind": "enrichissement",
-    "observedOn": "2026-12-22",
-    "recordedAt": "2026-12-22T07:28:45.189Z",
-    "summary": "Fiche enrichie après relecture de la source citée.",
-    "snapshot": {
-      "title": "Rester un membre actif de l’OTAN avec une dissuasion autonome",
-      "description": "Le programme maintient l’engagement actif dans l’OTAN et les bases militaires, prévoit le partage de technologies de défense et réaffirme une dissuasion autonome, des décisions souveraines et une voix propre à l’ONU. Il envisage aussi un rôle de médiation.",
-      "beneficiaries": null,
-      "timing": null,
-      "financing": null,
-      "metrics": [],
-      "amounts": [],
-      "sourceRefs": [
-        {
-          "sourceId": "petit-programme-27-propositions",
-          "locator": "Proposition 14, alliance et indépendance."
-        }
-      ],
-      "scope": "campagne",
-      "edition": "Les 27 propositions présidentielles de Philippe Petit",
-      "checked": "2026-12-22"
-    }
-  },
-  {
-    "id": "petit-peines-forces-ordre-v2",
-    "measureId": "petit-peines-forces-ordre",
-    "number": 2,
-    "kind": "enrichissement",
-    "observedOn": "2026-12-22",
-    "recordedAt": "2026-12-22T07:28:45.189Z",
-    "summary": "Fiche enrichie après relecture de la source citée.",
-    "snapshot": {
-      "title": "Créer des peines minimales pour les infractions visées contre les forces de l’ordre",
-      "description": "Le programme prévoit 1 500 € et des travaux d’intérêt général pour l’insulte, un mois ferme pour la menace, trois mois au minimum pour l’agression et un an au minimum pour l’agression en groupe. Le volet accéléré prévoit une comparution sous 24 heures, l’absence de sursis en cas de violence et l’expulsion des personnes étrangères visées.",
-      "beneficiaries": null,
-      "timing": null,
-      "financing": null,
-      "metrics": [],
-      "amounts": [],
-      "sourceRefs": [
-        {
-          "sourceId": "petit-programme-27-propositions",
-          "locator": "Proposition 16, peines planchers et comparution."
-        }
-      ],
-      "scope": "campagne",
-      "edition": "Les 27 propositions présidentielles de Philippe Petit",
-      "checked": "2026-12-22"
-    }
-  },
-  {
-    "id": "petit-encadrement-manifestations-v2",
-    "measureId": "petit-encadrement-manifestations",
-    "number": 2,
-    "kind": "enrichissement",
-    "observedOn": "2026-12-22",
-    "recordedAt": "2026-12-22T07:28:45.189Z",
-    "summary": "Fiche enrichie après relecture de la source citée.",
-    "snapshot": {
-      "title": "Durcir les règles des manifestations et indemniser rapidement les commerçants",
-      "description": "Le texte exige une déclaration 72 heures auparavant et un parcours imposé. Il prévoit un mois de prison ferme au minimum pour les auteurs de dégradations et la responsabilité des parents pour les mineurs. L’État indemniserait les commerçants sous 48 heures puis pourrait recouvrer les sommes sur les salaires ou les allocations. Le texte prévoit aussi des travaux d’intérêt général.",
-      "beneficiaries": null,
-      "timing": null,
-      "financing": null,
-      "metrics": [],
-      "amounts": [],
-      "sourceRefs": [
-        {
-          "sourceId": "petit-programme-27-propositions",
-          "locator": "Proposition 17, déclaration, parcours et indemnisation."
-        }
-      ],
-      "scope": "campagne",
-      "edition": "Les 27 propositions présidentielles de Philippe Petit",
-      "checked": "2026-12-22"
-    }
-  },
-  {
-    "id": "petit-revoir-execution-provisoire-v2",
-    "measureId": "petit-revoir-execution-provisoire",
-    "number": 2,
-    "kind": "enrichissement",
-    "observedOn": "2026-12-22",
-    "recordedAt": "2026-12-22T07:28:45.189Z",
-    "summary": "Fiche enrichie après relecture de la source citée.",
-    "snapshot": {
-      "title": "Renforcer la motivation et le contrôle de l’exécution provisoire",
-      "description": "Le projet exige des motifs plus circonstanciés, limite le motif de trouble à l’ordre public et prévoit un contrôle rapide par la cour d’appel. Pour les affaires d’association de malfaiteurs, il demande un élément probant au-delà de l’intime conviction du juge.",
-      "beneficiaries": null,
-      "timing": null,
-      "financing": null,
-      "metrics": [],
-      "amounts": [],
-      "sourceRefs": [
-        {
-          "sourceId": "petit-programme-27-propositions",
-          "locator": "Proposition 18, motifs et contrôle de l’appel."
-        }
-      ],
-      "scope": "campagne",
-      "edition": "Les 27 propositions présidentielles de Philippe Petit",
-      "checked": "2026-12-22"
-    }
-  },
-  {
-    "id": "petit-execution-oqtf-v2",
-    "measureId": "petit-execution-oqtf",
-    "number": 2,
-    "kind": "enrichissement",
-    "observedOn": "2026-12-22",
-    "recordedAt": "2026-12-22T07:28:45.189Z",
-    "summary": "Fiche enrichie après relecture de la source citée.",
-    "snapshot": {
-      "title": "Accélérer l’exécution des obligations de quitter le territoire",
-      "description": "Le texte vise 70 % d’exécution en six mois et prévoit 20 centres et 2 000 places de rétention, des accords avec les pays d’origine, un jugement sous 15 jours et un appel non suspensif. Il prévoit une expulsion sous 30 jours et une interdiction de retour de dix ans.",
-      "beneficiaries": null,
-      "timing": null,
-      "financing": null,
-      "metrics": [],
-      "amounts": [],
-      "sourceRefs": [
-        {
-          "sourceId": "petit-programme-27-propositions",
-          "locator": "Proposition 19, objectifs et procédure."
-        }
-      ],
-      "scope": "campagne",
-      "edition": "Les 27 propositions présidentielles de Philippe Petit",
-      "checked": "2026-12-22"
-    }
-  },
-  {
-    "id": "petit-quotas-immigration-v2",
-    "measureId": "petit-quotas-immigration",
-    "number": 2,
-    "kind": "enrichissement",
-    "observedOn": "2026-12-22",
-    "recordedAt": "2026-12-22T07:28:45.189Z",
-    "summary": "Fiche enrichie après relecture de la source citée.",
-    "snapshot": {
-      "title": "Fixer des quotas annuels d’entrée et des conditions d’intégration",
-      "description": "Le projet fixe des quotas annuels de 2 000 médecins, 5 000 ingénieurs, 15 000 personnes pour les métiers en tension et 20 000 étudiants. Il prévoit 400 heures de français, un examen, un contrat républicain et un stage civique d’un mois.",
-      "beneficiaries": null,
-      "timing": null,
-      "financing": null,
-      "metrics": [],
-      "amounts": [],
-      "sourceRefs": [
-        {
-          "sourceId": "petit-programme-27-propositions",
-          "locator": "Proposition 20, quotas annuels et intégration."
-        }
-      ],
-      "scope": "campagne",
-      "edition": "Les 27 propositions présidentielles de Philippe Petit",
-      "checked": "2026-12-22"
-    }
-  },
-  {
-    "id": "petit-asile-delai-travail-v2",
-    "measureId": "petit-asile-delai-travail",
-    "number": 2,
-    "kind": "enrichissement",
-    "observedOn": "2026-12-22",
-    "recordedAt": "2026-12-22T07:28:45.189Z",
-    "summary": "Fiche enrichie après relecture de la source citée.",
-    "snapshot": {
-      "title": "Instruire les demandes d’asile en trois mois et autoriser le travail dès l’accueil",
-      "description": "Le programme prévoit une décision sous trois mois, un hébergement, l’accès immédiat à la formation et l’autorisation de travailler dès l’accueil. Il prévoit un rejet automatique pour les pays considérés comme sûrs, une expulsion des déboutés sous un mois et l’impossibilité de présenter ensuite une nouvelle demande.",
-      "beneficiaries": null,
-      "timing": null,
-      "financing": null,
-      "metrics": [],
-      "amounts": [],
-      "sourceRefs": [
-        {
-          "sourceId": "petit-programme-27-propositions",
-          "locator": "Proposition 21, procédure et accueil."
-        }
-      ],
-      "scope": "campagne",
-      "edition": "Les 27 propositions présidentielles de Philippe Petit",
-      "checked": "2026-12-22"
-    }
-  },
-  {
-    "id": "petit-taxation-logements-vides-v2",
-    "measureId": "petit-taxation-logements-vides",
-    "number": 2,
-    "kind": "enrichissement",
-    "observedOn": "2026-12-22",
-    "recordedAt": "2026-12-22T07:28:45.189Z",
-    "summary": "Fiche enrichie après relecture de la source citée.",
-    "snapshot": {
-      "title": "Taxer progressivement les logements vacants",
-      "description": "Le barème prévoit une première année exonérée, puis 2,5 % la deuxième et 5 % la troisième. Le texte ne précise pas l’assiette du taux. Il exempte les travaux justifiés, les ventes avec compromis signé et mentionne jusqu’à deux résidences secondaires au titre des exceptions.",
-      "beneficiaries": null,
-      "timing": null,
-      "financing": null,
-      "metrics": [],
-      "amounts": [],
-      "sourceRefs": [
-        {
-          "sourceId": "petit-programme-27-propositions",
-          "locator": "Proposition 22, barème et exceptions."
-        }
-      ],
-      "scope": "campagne",
-      "edition": "Les 27 propositions présidentielles de Philippe Petit",
-      "checked": "2026-12-22"
-    }
-  },
-  {
-    "id": "petit-squat-expulsion-v2",
-    "measureId": "petit-squat-expulsion",
-    "number": 2,
-    "kind": "enrichissement",
-    "observedOn": "2026-12-22",
-    "recordedAt": "2026-12-22T07:28:45.189Z",
-    "summary": "Fiche enrichie après relecture de la source citée.",
-    "snapshot": {
-      "title": "Prévoir l’expulsion des squatteurs sous 48 heures",
-      "description": "Le texte prévoit une intervention immédiate de la police, l’écartement de la trêve hivernale, une procédure gratuite et le relogement du propriétaire si nécessaire. Il demande une peine de prison ferme en cas de récidive.",
-      "beneficiaries": null,
-      "timing": null,
-      "financing": null,
-      "metrics": [],
-      "amounts": [],
-      "sourceRefs": [
-        {
-          "sourceId": "petit-programme-27-propositions",
-          "locator": "Proposition 23, expulsion et protection du propriétaire."
-        }
-      ],
-      "scope": "campagne",
-      "edition": "Les 27 propositions présidentielles de Philippe Petit",
-      "checked": "2026-12-22"
-    }
-  },
-  {
-    "id": "petit-traite-reforestation-v2",
-    "measureId": "petit-traite-reforestation",
-    "number": 2,
-    "kind": "enrichissement",
-    "observedOn": "2026-12-22",
-    "recordedAt": "2026-12-22T07:28:45.189Z",
-    "summary": "Fiche enrichie après relecture de la source citée.",
-    "snapshot": {
-      "title": "Proposer un traité mondial contraignant sur la reforestation",
-      "description": "Le traité imposerait des obligations de restauration, de transparence et d’évaluation, assorties de sanctions. Le candidat propose des exigences de non-déforestation dans les chaînes d’approvisionnement et des mesures de suivi satellitaire et de transparence des concessions forestières, notamment à propos de l’Amazonie et de l’Indonésie.",
-      "beneficiaries": null,
-      "timing": null,
-      "financing": null,
-      "metrics": [],
-      "amounts": [],
-      "sourceRefs": [
-        {
-          "sourceId": "petit-programme-27-propositions",
-          "locator": "Proposition 25, traité, filières et aide."
-        }
-      ],
-      "scope": "campagne",
-      "edition": "Les 27 propositions présidentielles de Philippe Petit",
-      "checked": "2026-12-22"
-    }
-  },
-  {
-    "id": "petit-gestion-sargasses-v2",
-    "measureId": "petit-gestion-sargasses",
-    "number": 2,
-    "kind": "enrichissement",
-    "observedOn": "2026-12-22",
-    "recordedAt": "2026-12-22T07:28:45.189Z",
-    "summary": "Fiche enrichie après relecture de la source citée.",
-    "snapshot": {
-      "title": "Coordonner la surveillance et la collecte des sargasses dans la Caraïbe",
-      "description": "Le texte prévoit d’harmoniser le suivi satellitaire dans la Caraïbe, de privilégier des engins légers sur les plages, de ménager un arrière de plage végétalisé et d’étudier les courants d’évacuation dans la conception des ports.",
-      "beneficiaries": null,
-      "timing": null,
-      "financing": null,
-      "metrics": [],
-      "amounts": [],
-      "sourceRefs": [
-        {
-          "sourceId": "petit-programme-27-propositions",
-          "locator": "Proposition 27, sargasses."
-        }
-      ],
-      "scope": "campagne",
-      "edition": "Les 27 propositions présidentielles de Philippe Petit",
-      "checked": "2026-12-22"
-    }
-  },
-  {
-    "id": "petit-concertation-fret-outre-mer-v1",
-    "measureId": "petit-concertation-fret-outre-mer",
-    "number": 1,
-    "kind": "import",
-    "observedOn": "2026-12-22",
-    "recordedAt": "2026-12-22T07:28:45.189Z",
-    "summary": "Ajout après lecture de la source citée.",
-    "snapshot": {
-      "title": "Ouvrir une concertation avec l’État sur le coût du fret",
-      "description": "Interrogé sur la vie chère en Martinique, Philippe Petit avance l’idée d’une concertation plus étroite avec l’État pour voir s’il est possible de réduire le coût du fret. Il ne propose pas de mécanisme tarifaire dans cet entretien.",
-      "beneficiaries": null,
-      "timing": null,
-      "financing": null,
-      "metrics": [],
-      "amounts": [],
-      "sourceRefs": [
-        {
-          "sourceId": "petit-rci-20260920",
-          "locator": "Rubrique « Égalité territoriale », déclaration sur le coût du fret."
-        }
-      ],
-      "scope": "orientation",
-      "edition": "Entretien de Philippe Petit avec RCI Martinique, septembre 2026",
-      "checked": "2026-12-22"
-    }
-  },
-  {
-    "id": "alric-changer-constitution-v1",
-    "measureId": "alric-changer-constitution",
-    "number": 1,
-    "kind": "import",
-    "observedOn": "2026-12-22",
-    "recordedAt": "2026-12-22T07:28:45.189Z",
-    "summary": "Ajout après lecture de la source citée.",
-    "snapshot": {
-      "title": "Faire du changement de Constitution sa première mesure",
-      "description": "Sophie Alric présente le changement de Constitution comme sa première mesure si elle est élue. Elle critique la concentration du pouvoir présidentiel et le régime de responsabilité du chef de l’État. Sa publication ne précise ni procédure ni nouveau texte.",
-      "beneficiaries": null,
-      "timing": null,
-      "financing": null,
-      "metrics": [],
-      "amounts": [],
-      "sourceRefs": [
-        {
-          "sourceId": "alric-revision-constitution-20251002",
-          "locator": "Publication du 2 octobre 2025, passage présentant le changement de Constitution comme première mesure."
-        }
-      ],
-      "scope": "orientation",
-      "edition": "Orientations de campagne de Sophie Alric pour 2027",
-      "checked": "2026-12-22"
-    }
-  },
-  {
-    "id": "alric-legiferer-controle-coercitif-v2",
-    "measureId": "alric-legiferer-controle-coercitif",
-    "number": 2,
-    "kind": "enrichissement",
-    "observedOn": "2026-12-22",
-    "recordedAt": "2026-12-22T07:28:45.189Z",
-    "summary": "Fiche enrichie après relecture de la source citée.",
-    "snapshot": {
-      "title": "Légiférer spécifiquement sur le contrôle coercitif",
-      "description": "Sophie Alric demande une loi sur le contrôle coercitif dans sa publication du 4 juillet 2025. Elle réitère cette demande le 20 octobre et y associe la lutte contre les sectes. Ces publications ne détaillent pas le dispositif législatif.",
-      "beneficiaries": null,
-      "timing": null,
-      "financing": null,
-      "metrics": [],
-      "amounts": [],
-      "sourceRefs": [
-        {
-          "sourceId": "alric-controle-coercitif-20250704",
-          "locator": "Publication du 4 juillet, premier paragraphe signé par Sophie Alric."
-        },
-        {
-          "sourceId": "alric-constitution-controle-coercitif-20251020",
-          "locator": "Publication du 20 octobre 2025, passage demandant une loi contre le contrôle coercitif et les sectes."
-        }
-      ],
-      "scope": "orientation",
-      "edition": "Orientations de campagne de Sophie Alric pour 2027",
+      "edition": "Franc-Jeu, 22 novembre 2026 · LCP, 19 décembre 2026, extrait publié le 22 décembre",
       "checked": "2026-12-22"
     }
   }

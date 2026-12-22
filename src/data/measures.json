@@ -270290,9 +270290,9 @@
     "candidate": "lepen",
     "theme": "europe",
     "parentId": "lepen-europe",
-    "revision": 1,
-    "title": "Poursuivre la formation de soldats ukrainiens au matériel que la France leur livre",
-    "description": "Marine Le Pen se dit favorable à poursuivre la formation de soldats ukrainiens au matériel livré par la France. Dans le même entretien, elle défend aussi le maintien de l’aide humanitaire et distingue ces formes de soutien de sa position sur les nouveaux engagements financiers.",
+    "revision": 2,
+    "title": "Maintenir les engagements français envers l’Ukraine et la formation de ses soldats",
+    "description": "En novembre, Marine Le Pen soutient la formation des soldats ukrainiens au matériel livré par la France. Sur LCP le 19 décembre, elle dit qu’elle maintiendrait les engagements financiers déjà pris ainsi que les livraisons d’armes, l’aide humanitaire et la formation. Elle dit que la France aurait du mal à financer des tranches supplémentaires et ne prend pas de nouvel engagement financier.",
     "beneficiaries": null,
     "timing": null,
     "financing": null,
@@ -270302,11 +270302,15 @@
       {
         "sourceId": "lepen-arxus9i-dhc-1457s",
         "locator": "24:17 à 24:31 · Marine Le Pen, passage sur la formation des soldats ukrainiens et les livraisons françaises."
+      },
+      {
+        "sourceId": "lcp-lepen-aide-ukraine-extrait-20261222",
+        "locator": "22:06 à 22:31 et 23:44 à 24:00 du replay intégral · engagements existants, livraisons, aide humanitaire, formation et réserves sur les tranches supplémentaires."
       }
     ],
     "scope": "campagne",
-    "edition": "Franc-Jeu · entretien diffusé le 22 novembre 2026",
-    "checked": "2026-11-29"
+    "edition": "Franc-Jeu, 22 novembre 2026 · LCP, 19 décembre 2026, extrait publié le 22 décembre",
+    "checked": "2026-12-22"
   },
   {
     "id": "melenchon-reexaminer-relation-franco-allemande",
@@ -324062,6 +324066,535 @@
     "checked": "2026-12-21"
   },
   {
+    "id": "petit-priorite-francais-maths",
+    "parentId": "petit-2027-education",
+    "candidate": "petit",
+    "theme": "education",
+    "revision": 1,
+    "title": "Consacrer la moitié du temps scolaire au français et aux mathématiques jusqu’en sixième",
+    "description": "Philippe Petit propose de consacrer 50 % du temps d’enseignement à ces deux matières jusqu’en sixième et de faire étudier à la fois l’histoire de France et celle des territoires.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "petit-programme-27-propositions",
+        "locator": "Proposition 5, nouveau programme, part du français et des mathématiques et histoire."
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Les 27 propositions présidentielles de Philippe Petit",
+    "checked": "2026-12-22"
+  },
+  {
+    "id": "petit-sport-scolaire-quatre-heures",
+    "parentId": "petit-2027-education",
+    "candidate": "petit",
+    "theme": "education",
+    "revision": 1,
+    "title": "Rendre obligatoires quatre heures de sport scolaire par semaine",
+    "description": "Le programme fixe quatre heures hebdomadaires de sport obligatoire dans son volet de refonte des enseignements.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "petit-programme-27-propositions",
+        "locator": "Proposition 5, nouveau programme, sport."
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Les 27 propositions présidentielles de Philippe Petit",
+    "checked": "2026-12-22"
+  },
+  {
+    "id": "petit-arts-traditions-ecole",
+    "parentId": "petit-2027-education",
+    "candidate": "petit",
+    "theme": "education",
+    "revision": 1,
+    "title": "Réserver deux après-midi par mois aux arts, à la musique et aux traditions locales",
+    "description": "Le candidat inscrit ces activités dans le nouveau programme scolaire, à raison de deux après-midi par mois.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "petit-programme-27-propositions",
+        "locator": "Proposition 5, nouveau programme, arts et traditions locales."
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Les 27 propositions présidentielles de Philippe Petit",
+    "checked": "2026-12-22"
+  },
+  {
+    "id": "petit-guichet-creation-entreprise",
+    "parentId": "petit-2027-travail",
+    "candidate": "petit",
+    "theme": "travail",
+    "revision": 1,
+    "title": "Ramener à une journée la création d’une entreprise",
+    "description": "Le volet sur la création d’entreprise propose un interlocuteur et un numéro uniques, ainsi qu’une première année sans charges. Le texte ne détaille pas les charges visées.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "petit-programme-27-propositions",
+        "locator": "Proposition 9, volet sur la simplification de la création d’entreprise."
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Les 27 propositions présidentielles de Philippe Petit",
+    "checked": "2026-12-22"
+  },
+  {
+    "id": "petit-maintien-aspa",
+    "parentId": "petit-2027-retraites",
+    "candidate": "petit",
+    "theme": "retraites",
+    "revision": 1,
+    "title": "Maintenir l’allocation de solidarité aux personnes âgées",
+    "description": "Philippe Petit propose de conserver l’ASPA et de préserver la spécificité ultramarine. Le programme ne précise pas les dispositions ultramarines que la mesure couvrirait.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "petit-programme-27-propositions",
+        "locator": "Proposition 11, passage sur le maintien de l’ASPA."
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Les 27 propositions présidentielles de Philippe Petit",
+    "checked": "2026-12-22"
+  },
+  {
+    "id": "petit-prime-retraite-secteur-primaire",
+    "parentId": "petit-2027-retraites",
+    "candidate": "petit",
+    "theme": "retraites",
+    "revision": 1,
+    "title": "Créer une prime de retraite mensuelle pour le secteur primaire",
+    "description": "Le programme cite les agriculteurs et les marins pêcheurs. Il renvoie le calcul de la prime à une négociation.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "petit-programme-27-propositions",
+        "locator": "Proposition 11, passage sur les agriculteurs et les marins pêcheurs."
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Les 27 propositions présidentielles de Philippe Petit",
+    "checked": "2026-12-22"
+  },
+  {
+    "id": "petit-outils-numeriques-maisons-sante",
+    "parentId": "petit-2027-sante",
+    "candidate": "petit",
+    "theme": "sante",
+    "revision": 1,
+    "title": "Généraliser la télémédecine dans les maisons de santé",
+    "description": "Le programme associe l’usage systématique de la télémédecine à un dossier médical unique et à l’ordonnance électronique dans son projet de maisons de santé.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "petit-programme-27-propositions",
+        "locator": "Proposition 12, technologies prévues pour les maisons de santé."
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Les 27 propositions présidentielles de Philippe Petit",
+    "checked": "2026-12-22"
+  },
+  {
+    "id": "petit-services-associes-maisons-sante",
+    "parentId": "petit-2027-sante",
+    "candidate": "petit",
+    "theme": "sante",
+    "revision": 1,
+    "title": "Prévoir des avantages fiscaux pour des services associés aux maisons de santé",
+    "description": "Le projet cite un hébergement de sept jours au plus pour les malades et leurs accompagnants, des espaces de détente, une salle de sport et des permanences de services publics. Le régime fiscal reste à préciser.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "petit-programme-27-propositions",
+        "locator": "Proposition 12, services associés aux maisons de santé."
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Les 27 propositions présidentielles de Philippe Petit",
+    "checked": "2026-12-22"
+  },
+  {
+    "id": "petit-projets-economie-maritime",
+    "parentId": "petit-2027-climat",
+    "candidate": "petit",
+    "theme": "climat",
+    "revision": 1,
+    "title": "Développer quatre projets maritimes et énergétiques en outre-mer",
+    "description": "Le plan cite de grandes fermes aquacoles en Polynésie, la géothermie aux Antilles, la recherche pharmaceutique marine en Guyane et un pôle maritime indopacifique en Nouvelle-Calédonie.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "petit-programme-27-propositions",
+        "locator": "Proposition 13, projets territoriaux du plan Économie bleue 2030."
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Les 27 propositions présidentielles de Philippe Petit",
+    "checked": "2026-12-22"
+  },
+  {
+    "id": "petit-cooperation-spatiale-etats-unis",
+    "parentId": "petit-2027-europe",
+    "candidate": "petit",
+    "theme": "europe",
+    "revision": 1,
+    "title": "Renforcer la coopération spatiale avec les États-Unis en Guyane",
+    "description": "Le programme prévoit de renforcer cette coopération spatiale dans le volet consacré à l’alliance avec les États-Unis. Il ne précise ni mission ni financement.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "petit-programme-27-propositions",
+        "locator": "Proposition 14, coopération spatiale en Guyane."
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Les 27 propositions présidentielles de Philippe Petit",
+    "checked": "2026-12-22"
+  },
+  {
+    "id": "petit-dialogue-russie",
+    "parentId": "petit-2027-europe",
+    "candidate": "petit",
+    "theme": "europe",
+    "revision": 1,
+    "title": "Maintenir le dialogue diplomatique avec la Russie",
+    "description": "Le candidat entend garder un canal de dialogue et maintenir les sanctions si nécessaire. Il évoque une ouverture en cas d’évolution, sans en fixer les conditions.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "petit-programme-27-propositions",
+        "locator": "Proposition 15, volet Russie."
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Les 27 propositions présidentielles de Philippe Petit",
+    "checked": "2026-12-22"
+  },
+  {
+    "id": "petit-partenariats-africains",
+    "parentId": "petit-2027-europe",
+    "candidate": "petit",
+    "theme": "europe",
+    "revision": 1,
+    "title": "Revoir les partenariats de la France avec les pays africains",
+    "description": "Philippe Petit propose de mettre fin à la Françafrique, de négocier des partenariats sur un pied d’égalité et de favoriser la formation de cadres en France ainsi que l’investissement privé.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "petit-programme-27-propositions",
+        "locator": "Proposition 15, volet Afrique."
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Les 27 propositions présidentielles de Philippe Petit",
+    "checked": "2026-12-22"
+  },
+  {
+    "id": "petit-conditions-policiers-zones-difficiles",
+    "parentId": "petit-2027-securite",
+    "candidate": "petit",
+    "theme": "securite",
+    "revision": 1,
+    "title": "Prévoir une prime de 1 000 € par mois pour les policiers en zone difficile",
+    "description": "Le volet consacré aux policiers propose aussi un logement de fonction et une protection juridique. Il ne précise pas les critères retenus pour définir les zones difficiles.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "petit-programme-27-propositions",
+        "locator": "Proposition 16, volet destiné aux policiers, prime, logement et protection juridique."
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Les 27 propositions présidentielles de Philippe Petit",
+    "checked": "2026-12-22"
+  },
+  {
+    "id": "petit-retraite-policiers-57-ans",
+    "parentId": "petit-2027-retraites",
+    "candidate": "petit",
+    "theme": "retraites",
+    "revision": 1,
+    "title": "Fixer à 57 ans le départ anticipé à la retraite des policiers",
+    "description": "Le programme de Philippe Petit fixe cet âge dans le volet consacré aux policiers, sans préciser les conditions de service ou de cotisation.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "petit-programme-27-propositions",
+        "locator": "Proposition 16, volet destiné aux policiers, retraite anticipée."
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Les 27 propositions présidentielles de Philippe Petit",
+    "checked": "2026-12-22"
+  },
+  {
+    "id": "petit-aide-developpement-readmission",
+    "parentId": "petit-2027-europe",
+    "candidate": "petit",
+    "theme": "europe",
+    "revision": 1,
+    "title": "Suspendre l’aide au développement en cas de refus des pays d’origine",
+    "description": "Dans son plan d’exécution des obligations de quitter le territoire, le candidat propose des accords avec les pays d’origine et la suspension de l’aide si ceux-ci refusent de coopérer.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "petit-programme-27-propositions",
+        "locator": "Proposition 19, accords avec les pays d’origine et aide au développement."
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Les 27 propositions présidentielles de Philippe Petit",
+    "checked": "2026-12-22"
+  },
+  {
+    "id": "petit-aide-retour-asile",
+    "parentId": "petit-2027-immigration",
+    "candidate": "petit",
+    "theme": "immigration",
+    "revision": 1,
+    "title": "Prévoir une aide au retour de 1 500 € dans le volet asile",
+    "description": "Le texte inscrit cette aide au retour dans le passage consacré aux personnes dont la demande d’asile est rejetée. Il ne détaille pas les critères de versement.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "petit-programme-27-propositions",
+        "locator": "Proposition 21, aide au retour dans le volet consacré aux rejets."
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Les 27 propositions présidentielles de Philippe Petit",
+    "checked": "2026-12-22"
+  },
+  {
+    "id": "petit-reconvertir-bureaux-zones-commerciales",
+    "parentId": "petit-2027-logement",
+    "candidate": "petit",
+    "theme": "logement",
+    "revision": 1,
+    "title": "Mobiliser le bâti existant pour créer des logements",
+    "description": "Le programme propose de transformer des bureaux vacants et des zones commerciales, de densifier les centres-villes et les bourgs et d’autoriser les surélévations au cas par cas.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "petit-programme-27-propositions",
+        "locator": "Proposition 24, choix des sites et modes de construction."
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Les 27 propositions présidentielles de Philippe Petit",
+    "checked": "2026-12-22"
+  },
+  {
+    "id": "petit-aide-exploitants-forets-fmi",
+    "parentId": "petit-2027-climat",
+    "candidate": "petit",
+    "theme": "climat",
+    "revision": 1,
+    "title": "Créer un mécanisme d’aide financière aux exploitants forestiers lié au FMI",
+    "description": "Le mécanisme figure dans le volet consacré à la reforestation. Le programme le rattache au Fonds monétaire international et ne donne ni montant ni modalités de versement.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "petit-programme-27-propositions",
+        "locator": "Proposition 25, mécanisme d’aide financière aux exploitants forestiers."
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Les 27 propositions présidentielles de Philippe Petit",
+    "checked": "2026-12-22"
+  },
+  {
+    "id": "petit-nettoyage-plages-bimestriel",
+    "parentId": "petit-2027-climat",
+    "candidate": "petit",
+    "theme": "climat",
+    "revision": 1,
+    "title": "Organiser une collecte manuelle des déchets sur les plages tous les deux mois",
+    "description": "Le texte prévoit une journée de ramassage et une compensation à déterminer par la collectivité concernée, sous l’égide du ministère chargé de la mer et de l’écologie.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "petit-programme-27-propositions",
+        "locator": "Proposition 27, déchets plastiques, ramassage manuel bimestriel."
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Les 27 propositions présidentielles de Philippe Petit",
+    "checked": "2026-12-22"
+  },
+  {
+    "id": "petit-taxe-robots-ia",
+    "parentId": "petit-2027-fiscalite",
+    "candidate": "petit",
+    "theme": "fiscalite",
+    "revision": 1,
+    "title": "Instaurer une taxe sur les robots et l’intelligence artificielle",
+    "description": "Le plan de financement de campagne compte sur 2,5 milliards d’euros de recettes annuelles. Le texte ne donne ni assiette ni taux.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "petit-programme-27-propositions",
+        "locator": "Rubrique financement, nouvelles recettes, robots et IA."
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Les 27 propositions présidentielles de Philippe Petit",
+    "checked": "2026-12-22"
+  },
+  {
+    "id": "petit-fiscalite-grandes-plateformes",
+    "parentId": "petit-2027-fiscalite",
+    "candidate": "petit",
+    "theme": "fiscalite",
+    "revision": 1,
+    "title": "Accroître l’imposition des grandes plateformes numériques",
+    "description": "Le volet financement vise les entreprises désignées comme les GAFAM et inscrit 2,5 milliards d’euros de recettes annuelles. Le mécanisme fiscal reste à préciser.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "petit-programme-27-propositions",
+        "locator": "Rubrique financement, nouvelles recettes, imposition des GAFAM."
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Les 27 propositions présidentielles de Philippe Petit",
+    "checked": "2026-12-22"
+  },
+  {
+    "id": "petit-recettes-transactions-financieres",
+    "parentId": "petit-2027-fiscalite",
+    "candidate": "petit",
+    "theme": "fiscalite",
+    "revision": 1,
+    "title": "Tirer des recettes supplémentaires des transactions financières",
+    "description": "Le plan de financement inscrit 2,5 milliards d’euros de recettes annuelles nouvelles au titre des transactions financières. Le texte ne précise ni les transactions visées ni le taux.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "petit-programme-27-propositions",
+        "locator": "Rubrique financement, nouvelles recettes, transactions financières."
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Les 27 propositions présidentielles de Philippe Petit",
+    "checked": "2026-12-22"
+  },
+  {
+    "id": "petit-concertation-fret-outre-mer",
+    "parentId": "petit-2027-fiscalite",
+    "candidate": "petit",
+    "theme": "fiscalite",
+    "revision": 1,
+    "title": "Ouvrir une concertation avec l’État sur le coût du fret",
+    "description": "Interrogé sur la vie chère en Martinique, Philippe Petit avance l’idée d’une concertation plus étroite avec l’État pour voir s’il est possible de réduire le coût du fret. Il ne propose pas de mécanisme tarifaire dans cet entretien.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "petit-rci-20260920",
+        "locator": "Rubrique « Égalité territoriale », déclaration sur le coût du fret."
+      }
+    ],
+    "scope": "orientation",
+    "edition": "Entretien de Philippe Petit avec RCI Martinique, septembre 2026",
+    "checked": "2026-12-22"
+  },
+  {
     "id": "petit-reconnaissance-territoires",
     "parentId": "petit-2027-institutions",
     "candidate": "petit",
@@ -327060,6 +327593,29 @@
     "scope": "orientation",
     "edition": "Orientations de campagne de Sophie Alric pour 2027",
     "checked": "2026-12-21"
+  },
+  {
+    "id": "alric-changer-constitution",
+    "parentId": "alric-2027-institutions",
+    "candidate": "alric",
+    "theme": "institutions",
+    "revision": 1,
+    "title": "Faire du changement de Constitution sa première mesure",
+    "description": "Sophie Alric présente le changement de Constitution comme sa première mesure si elle est élue. Elle critique la concentration du pouvoir présidentiel et le régime de responsabilité du chef de l’État. Sa publication ne précise ni procédure ni nouveau texte.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "alric-revision-constitution-20251002",
+        "locator": "Publication du 2 octobre 2025, passage présentant le changement de Constitution comme première mesure."
+      }
+    ],
+    "scope": "orientation",
+    "edition": "Orientations de campagne de Sophie Alric pour 2027",
+    "checked": "2026-12-22"
   },
   {
     "id": "alric-participation-citoyenne",
@@ -350669,557 +351225,5 @@
     "scope": "campagne",
     "edition": "Programme présidentiel 2027 de Guido Raeymaekers",
     "checked": "2026-12-21"
-  },
-  {
-    "id": "petit-priorite-francais-maths",
-    "parentId": "petit-2027-education",
-    "candidate": "petit",
-    "theme": "education",
-    "revision": 1,
-    "title": "Consacrer la moitié du temps scolaire au français et aux mathématiques jusqu’en sixième",
-    "description": "Philippe Petit propose de consacrer 50 % du temps d’enseignement à ces deux matières jusqu’en sixième et de faire étudier à la fois l’histoire de France et celle des territoires.",
-    "beneficiaries": null,
-    "timing": null,
-    "financing": null,
-    "metrics": [],
-    "amounts": [],
-    "sourceRefs": [
-      {
-        "sourceId": "petit-programme-27-propositions",
-        "locator": "Proposition 5, nouveau programme, part du français et des mathématiques et histoire."
-      }
-    ],
-    "scope": "campagne",
-    "edition": "Les 27 propositions présidentielles de Philippe Petit",
-    "checked": "2026-12-22"
-  },
-  {
-    "id": "petit-sport-scolaire-quatre-heures",
-    "parentId": "petit-2027-education",
-    "candidate": "petit",
-    "theme": "education",
-    "revision": 1,
-    "title": "Rendre obligatoires quatre heures de sport scolaire par semaine",
-    "description": "Le programme fixe quatre heures hebdomadaires de sport obligatoire dans son volet de refonte des enseignements.",
-    "beneficiaries": null,
-    "timing": null,
-    "financing": null,
-    "metrics": [],
-    "amounts": [],
-    "sourceRefs": [
-      {
-        "sourceId": "petit-programme-27-propositions",
-        "locator": "Proposition 5, nouveau programme, sport."
-      }
-    ],
-    "scope": "campagne",
-    "edition": "Les 27 propositions présidentielles de Philippe Petit",
-    "checked": "2026-12-22"
-  },
-  {
-    "id": "petit-arts-traditions-ecole",
-    "parentId": "petit-2027-education",
-    "candidate": "petit",
-    "theme": "education",
-    "revision": 1,
-    "title": "Réserver deux après-midi par mois aux arts, à la musique et aux traditions locales",
-    "description": "Le candidat inscrit ces activités dans le nouveau programme scolaire, à raison de deux après-midi par mois.",
-    "beneficiaries": null,
-    "timing": null,
-    "financing": null,
-    "metrics": [],
-    "amounts": [],
-    "sourceRefs": [
-      {
-        "sourceId": "petit-programme-27-propositions",
-        "locator": "Proposition 5, nouveau programme, arts et traditions locales."
-      }
-    ],
-    "scope": "campagne",
-    "edition": "Les 27 propositions présidentielles de Philippe Petit",
-    "checked": "2026-12-22"
-  },
-  {
-    "id": "petit-guichet-creation-entreprise",
-    "parentId": "petit-2027-travail",
-    "candidate": "petit",
-    "theme": "travail",
-    "revision": 1,
-    "title": "Ramener à une journée la création d’une entreprise",
-    "description": "Le volet sur la création d’entreprise propose un interlocuteur et un numéro uniques, ainsi qu’une première année sans charges. Le texte ne détaille pas les charges visées.",
-    "beneficiaries": null,
-    "timing": null,
-    "financing": null,
-    "metrics": [],
-    "amounts": [],
-    "sourceRefs": [
-      {
-        "sourceId": "petit-programme-27-propositions",
-        "locator": "Proposition 9, volet sur la simplification de la création d’entreprise."
-      }
-    ],
-    "scope": "campagne",
-    "edition": "Les 27 propositions présidentielles de Philippe Petit",
-    "checked": "2026-12-22"
-  },
-  {
-    "id": "petit-maintien-aspa",
-    "parentId": "petit-2027-retraites",
-    "candidate": "petit",
-    "theme": "retraites",
-    "revision": 1,
-    "title": "Maintenir l’allocation de solidarité aux personnes âgées",
-    "description": "Philippe Petit propose de conserver l’ASPA et de préserver la spécificité ultramarine. Le programme ne précise pas les dispositions ultramarines que la mesure couvrirait.",
-    "beneficiaries": null,
-    "timing": null,
-    "financing": null,
-    "metrics": [],
-    "amounts": [],
-    "sourceRefs": [
-      {
-        "sourceId": "petit-programme-27-propositions",
-        "locator": "Proposition 11, passage sur le maintien de l’ASPA."
-      }
-    ],
-    "scope": "campagne",
-    "edition": "Les 27 propositions présidentielles de Philippe Petit",
-    "checked": "2026-12-22"
-  },
-  {
-    "id": "petit-prime-retraite-secteur-primaire",
-    "parentId": "petit-2027-retraites",
-    "candidate": "petit",
-    "theme": "retraites",
-    "revision": 1,
-    "title": "Créer une prime de retraite mensuelle pour le secteur primaire",
-    "description": "Le programme cite les agriculteurs et les marins pêcheurs. Il renvoie le calcul de la prime à une négociation.",
-    "beneficiaries": null,
-    "timing": null,
-    "financing": null,
-    "metrics": [],
-    "amounts": [],
-    "sourceRefs": [
-      {
-        "sourceId": "petit-programme-27-propositions",
-        "locator": "Proposition 11, passage sur les agriculteurs et les marins pêcheurs."
-      }
-    ],
-    "scope": "campagne",
-    "edition": "Les 27 propositions présidentielles de Philippe Petit",
-    "checked": "2026-12-22"
-  },
-  {
-    "id": "petit-outils-numeriques-maisons-sante",
-    "parentId": "petit-2027-sante",
-    "candidate": "petit",
-    "theme": "sante",
-    "revision": 1,
-    "title": "Généraliser la télémédecine dans les maisons de santé",
-    "description": "Le programme associe l’usage systématique de la télémédecine à un dossier médical unique et à l’ordonnance électronique dans son projet de maisons de santé.",
-    "beneficiaries": null,
-    "timing": null,
-    "financing": null,
-    "metrics": [],
-    "amounts": [],
-    "sourceRefs": [
-      {
-        "sourceId": "petit-programme-27-propositions",
-        "locator": "Proposition 12, technologies prévues pour les maisons de santé."
-      }
-    ],
-    "scope": "campagne",
-    "edition": "Les 27 propositions présidentielles de Philippe Petit",
-    "checked": "2026-12-22"
-  },
-  {
-    "id": "petit-services-associes-maisons-sante",
-    "parentId": "petit-2027-sante",
-    "candidate": "petit",
-    "theme": "sante",
-    "revision": 1,
-    "title": "Prévoir des avantages fiscaux pour des services associés aux maisons de santé",
-    "description": "Le projet cite un hébergement de sept jours au plus pour les malades et leurs accompagnants, des espaces de détente, une salle de sport et des permanences de services publics. Le régime fiscal reste à préciser.",
-    "beneficiaries": null,
-    "timing": null,
-    "financing": null,
-    "metrics": [],
-    "amounts": [],
-    "sourceRefs": [
-      {
-        "sourceId": "petit-programme-27-propositions",
-        "locator": "Proposition 12, services associés aux maisons de santé."
-      }
-    ],
-    "scope": "campagne",
-    "edition": "Les 27 propositions présidentielles de Philippe Petit",
-    "checked": "2026-12-22"
-  },
-  {
-    "id": "petit-projets-economie-maritime",
-    "parentId": "petit-2027-climat",
-    "candidate": "petit",
-    "theme": "climat",
-    "revision": 1,
-    "title": "Développer quatre projets maritimes et énergétiques en outre-mer",
-    "description": "Le plan cite de grandes fermes aquacoles en Polynésie, la géothermie aux Antilles, la recherche pharmaceutique marine en Guyane et un pôle maritime indopacifique en Nouvelle-Calédonie.",
-    "beneficiaries": null,
-    "timing": null,
-    "financing": null,
-    "metrics": [],
-    "amounts": [],
-    "sourceRefs": [
-      {
-        "sourceId": "petit-programme-27-propositions",
-        "locator": "Proposition 13, projets territoriaux du plan Économie bleue 2030."
-      }
-    ],
-    "scope": "campagne",
-    "edition": "Les 27 propositions présidentielles de Philippe Petit",
-    "checked": "2026-12-22"
-  },
-  {
-    "id": "petit-cooperation-spatiale-etats-unis",
-    "parentId": "petit-2027-europe",
-    "candidate": "petit",
-    "theme": "europe",
-    "revision": 1,
-    "title": "Renforcer la coopération spatiale avec les États-Unis en Guyane",
-    "description": "Le programme prévoit de renforcer cette coopération spatiale dans le volet consacré à l’alliance avec les États-Unis. Il ne précise ni mission ni financement.",
-    "beneficiaries": null,
-    "timing": null,
-    "financing": null,
-    "metrics": [],
-    "amounts": [],
-    "sourceRefs": [
-      {
-        "sourceId": "petit-programme-27-propositions",
-        "locator": "Proposition 14, coopération spatiale en Guyane."
-      }
-    ],
-    "scope": "campagne",
-    "edition": "Les 27 propositions présidentielles de Philippe Petit",
-    "checked": "2026-12-22"
-  },
-  {
-    "id": "petit-dialogue-russie",
-    "parentId": "petit-2027-europe",
-    "candidate": "petit",
-    "theme": "europe",
-    "revision": 1,
-    "title": "Maintenir le dialogue diplomatique avec la Russie",
-    "description": "Le candidat entend garder un canal de dialogue et maintenir les sanctions si nécessaire. Il évoque une ouverture en cas d’évolution, sans en fixer les conditions.",
-    "beneficiaries": null,
-    "timing": null,
-    "financing": null,
-    "metrics": [],
-    "amounts": [],
-    "sourceRefs": [
-      {
-        "sourceId": "petit-programme-27-propositions",
-        "locator": "Proposition 15, volet Russie."
-      }
-    ],
-    "scope": "campagne",
-    "edition": "Les 27 propositions présidentielles de Philippe Petit",
-    "checked": "2026-12-22"
-  },
-  {
-    "id": "petit-partenariats-africains",
-    "parentId": "petit-2027-europe",
-    "candidate": "petit",
-    "theme": "europe",
-    "revision": 1,
-    "title": "Revoir les partenariats de la France avec les pays africains",
-    "description": "Philippe Petit propose de mettre fin à la Françafrique, de négocier des partenariats sur un pied d’égalité et de favoriser la formation de cadres en France ainsi que l’investissement privé.",
-    "beneficiaries": null,
-    "timing": null,
-    "financing": null,
-    "metrics": [],
-    "amounts": [],
-    "sourceRefs": [
-      {
-        "sourceId": "petit-programme-27-propositions",
-        "locator": "Proposition 15, volet Afrique."
-      }
-    ],
-    "scope": "campagne",
-    "edition": "Les 27 propositions présidentielles de Philippe Petit",
-    "checked": "2026-12-22"
-  },
-  {
-    "id": "petit-conditions-policiers-zones-difficiles",
-    "parentId": "petit-2027-securite",
-    "candidate": "petit",
-    "theme": "securite",
-    "revision": 1,
-    "title": "Prévoir une prime de 1 000 € par mois pour les policiers en zone difficile",
-    "description": "Le volet consacré aux policiers propose aussi un logement de fonction et une protection juridique. Il ne précise pas les critères retenus pour définir les zones difficiles.",
-    "beneficiaries": null,
-    "timing": null,
-    "financing": null,
-    "metrics": [],
-    "amounts": [],
-    "sourceRefs": [
-      {
-        "sourceId": "petit-programme-27-propositions",
-        "locator": "Proposition 16, volet destiné aux policiers, prime, logement et protection juridique."
-      }
-    ],
-    "scope": "campagne",
-    "edition": "Les 27 propositions présidentielles de Philippe Petit",
-    "checked": "2026-12-22"
-  },
-  {
-    "id": "petit-retraite-policiers-57-ans",
-    "parentId": "petit-2027-retraites",
-    "candidate": "petit",
-    "theme": "retraites",
-    "revision": 1,
-    "title": "Fixer à 57 ans le départ anticipé à la retraite des policiers",
-    "description": "Le programme de Philippe Petit fixe cet âge dans le volet consacré aux policiers, sans préciser les conditions de service ou de cotisation.",
-    "beneficiaries": null,
-    "timing": null,
-    "financing": null,
-    "metrics": [],
-    "amounts": [],
-    "sourceRefs": [
-      {
-        "sourceId": "petit-programme-27-propositions",
-        "locator": "Proposition 16, volet destiné aux policiers, retraite anticipée."
-      }
-    ],
-    "scope": "campagne",
-    "edition": "Les 27 propositions présidentielles de Philippe Petit",
-    "checked": "2026-12-22"
-  },
-  {
-    "id": "petit-aide-developpement-readmission",
-    "parentId": "petit-2027-europe",
-    "candidate": "petit",
-    "theme": "europe",
-    "revision": 1,
-    "title": "Suspendre l’aide au développement en cas de refus des pays d’origine",
-    "description": "Dans son plan d’exécution des obligations de quitter le territoire, le candidat propose des accords avec les pays d’origine et la suspension de l’aide si ceux-ci refusent de coopérer.",
-    "beneficiaries": null,
-    "timing": null,
-    "financing": null,
-    "metrics": [],
-    "amounts": [],
-    "sourceRefs": [
-      {
-        "sourceId": "petit-programme-27-propositions",
-        "locator": "Proposition 19, accords avec les pays d’origine et aide au développement."
-      }
-    ],
-    "scope": "campagne",
-    "edition": "Les 27 propositions présidentielles de Philippe Petit",
-    "checked": "2026-12-22"
-  },
-  {
-    "id": "petit-aide-retour-asile",
-    "parentId": "petit-2027-immigration",
-    "candidate": "petit",
-    "theme": "immigration",
-    "revision": 1,
-    "title": "Prévoir une aide au retour de 1 500 € dans le volet asile",
-    "description": "Le texte inscrit cette aide au retour dans le passage consacré aux personnes dont la demande d’asile est rejetée. Il ne détaille pas les critères de versement.",
-    "beneficiaries": null,
-    "timing": null,
-    "financing": null,
-    "metrics": [],
-    "amounts": [],
-    "sourceRefs": [
-      {
-        "sourceId": "petit-programme-27-propositions",
-        "locator": "Proposition 21, aide au retour dans le volet consacré aux rejets."
-      }
-    ],
-    "scope": "campagne",
-    "edition": "Les 27 propositions présidentielles de Philippe Petit",
-    "checked": "2026-12-22"
-  },
-  {
-    "id": "petit-reconvertir-bureaux-zones-commerciales",
-    "parentId": "petit-2027-logement",
-    "candidate": "petit",
-    "theme": "logement",
-    "revision": 1,
-    "title": "Mobiliser le bâti existant pour créer des logements",
-    "description": "Le programme propose de transformer des bureaux vacants et des zones commerciales, de densifier les centres-villes et les bourgs et d’autoriser les surélévations au cas par cas.",
-    "beneficiaries": null,
-    "timing": null,
-    "financing": null,
-    "metrics": [],
-    "amounts": [],
-    "sourceRefs": [
-      {
-        "sourceId": "petit-programme-27-propositions",
-        "locator": "Proposition 24, choix des sites et modes de construction."
-      }
-    ],
-    "scope": "campagne",
-    "edition": "Les 27 propositions présidentielles de Philippe Petit",
-    "checked": "2026-12-22"
-  },
-  {
-    "id": "petit-aide-exploitants-forets-fmi",
-    "parentId": "petit-2027-climat",
-    "candidate": "petit",
-    "theme": "climat",
-    "revision": 1,
-    "title": "Créer un mécanisme d’aide financière aux exploitants forestiers lié au FMI",
-    "description": "Le mécanisme figure dans le volet consacré à la reforestation. Le programme le rattache au Fonds monétaire international et ne donne ni montant ni modalités de versement.",
-    "beneficiaries": null,
-    "timing": null,
-    "financing": null,
-    "metrics": [],
-    "amounts": [],
-    "sourceRefs": [
-      {
-        "sourceId": "petit-programme-27-propositions",
-        "locator": "Proposition 25, mécanisme d’aide financière aux exploitants forestiers."
-      }
-    ],
-    "scope": "campagne",
-    "edition": "Les 27 propositions présidentielles de Philippe Petit",
-    "checked": "2026-12-22"
-  },
-  {
-    "id": "petit-nettoyage-plages-bimestriel",
-    "parentId": "petit-2027-climat",
-    "candidate": "petit",
-    "theme": "climat",
-    "revision": 1,
-    "title": "Organiser une collecte manuelle des déchets sur les plages tous les deux mois",
-    "description": "Le texte prévoit une journée de ramassage et une compensation à déterminer par la collectivité concernée, sous l’égide du ministère chargé de la mer et de l’écologie.",
-    "beneficiaries": null,
-    "timing": null,
-    "financing": null,
-    "metrics": [],
-    "amounts": [],
-    "sourceRefs": [
-      {
-        "sourceId": "petit-programme-27-propositions",
-        "locator": "Proposition 27, déchets plastiques, ramassage manuel bimestriel."
-      }
-    ],
-    "scope": "campagne",
-    "edition": "Les 27 propositions présidentielles de Philippe Petit",
-    "checked": "2026-12-22"
-  },
-  {
-    "id": "petit-taxe-robots-ia",
-    "parentId": "petit-2027-fiscalite",
-    "candidate": "petit",
-    "theme": "fiscalite",
-    "revision": 1,
-    "title": "Instaurer une taxe sur les robots et l’intelligence artificielle",
-    "description": "Le plan de financement de campagne compte sur 2,5 milliards d’euros de recettes annuelles. Le texte ne donne ni assiette ni taux.",
-    "beneficiaries": null,
-    "timing": null,
-    "financing": null,
-    "metrics": [],
-    "amounts": [],
-    "sourceRefs": [
-      {
-        "sourceId": "petit-programme-27-propositions",
-        "locator": "Rubrique financement, nouvelles recettes, robots et IA."
-      }
-    ],
-    "scope": "campagne",
-    "edition": "Les 27 propositions présidentielles de Philippe Petit",
-    "checked": "2026-12-22"
-  },
-  {
-    "id": "petit-fiscalite-grandes-plateformes",
-    "parentId": "petit-2027-fiscalite",
-    "candidate": "petit",
-    "theme": "fiscalite",
-    "revision": 1,
-    "title": "Accroître l’imposition des grandes plateformes numériques",
-    "description": "Le volet financement vise les entreprises désignées comme les GAFAM et inscrit 2,5 milliards d’euros de recettes annuelles. Le mécanisme fiscal reste à préciser.",
-    "beneficiaries": null,
-    "timing": null,
-    "financing": null,
-    "metrics": [],
-    "amounts": [],
-    "sourceRefs": [
-      {
-        "sourceId": "petit-programme-27-propositions",
-        "locator": "Rubrique financement, nouvelles recettes, imposition des GAFAM."
-      }
-    ],
-    "scope": "campagne",
-    "edition": "Les 27 propositions présidentielles de Philippe Petit",
-    "checked": "2026-12-22"
-  },
-  {
-    "id": "petit-recettes-transactions-financieres",
-    "parentId": "petit-2027-fiscalite",
-    "candidate": "petit",
-    "theme": "fiscalite",
-    "revision": 1,
-    "title": "Tirer des recettes supplémentaires des transactions financières",
-    "description": "Le plan de financement inscrit 2,5 milliards d’euros de recettes annuelles nouvelles au titre des transactions financières. Le texte ne précise ni les transactions visées ni le taux.",
-    "beneficiaries": null,
-    "timing": null,
-    "financing": null,
-    "metrics": [],
-    "amounts": [],
-    "sourceRefs": [
-      {
-        "sourceId": "petit-programme-27-propositions",
-        "locator": "Rubrique financement, nouvelles recettes, transactions financières."
-      }
-    ],
-    "scope": "campagne",
-    "edition": "Les 27 propositions présidentielles de Philippe Petit",
-    "checked": "2026-12-22"
-  },
-  {
-    "id": "petit-concertation-fret-outre-mer",
-    "parentId": "petit-2027-fiscalite",
-    "candidate": "petit",
-    "theme": "fiscalite",
-    "revision": 1,
-    "title": "Ouvrir une concertation avec l’État sur le coût du fret",
-    "description": "Interrogé sur la vie chère en Martinique, Philippe Petit avance l’idée d’une concertation plus étroite avec l’État pour voir s’il est possible de réduire le coût du fret. Il ne propose pas de mécanisme tarifaire dans cet entretien.",
-    "beneficiaries": null,
-    "timing": null,
-    "financing": null,
-    "metrics": [],
-    "amounts": [],
-    "sourceRefs": [
-      {
-        "sourceId": "petit-rci-20260920",
-        "locator": "Rubrique « Égalité territoriale », déclaration sur le coût du fret."
-      }
-    ],
-    "scope": "orientation",
-    "edition": "Entretien de Philippe Petit avec RCI Martinique, septembre 2026",
-    "checked": "2026-12-22"
-  },
-  {
-    "id": "alric-changer-constitution",
-    "parentId": "alric-2027-institutions",
-    "candidate": "alric",
-    "theme": "institutions",
-    "revision": 1,
-    "title": "Faire du changement de Constitution sa première mesure",
-    "description": "Sophie Alric présente le changement de Constitution comme sa première mesure si elle est élue. Elle critique la concentration du pouvoir présidentiel et le régime de responsabilité du chef de l’État. Sa publication ne précise ni procédure ni nouveau texte.",
-    "beneficiaries": null,
-    "timing": null,
-    "financing": null,
-    "metrics": [],
-    "amounts": [],
-    "sourceRefs": [
-      {
-        "sourceId": "alric-revision-constitution-20251002",
-        "locator": "Publication du 2 octobre 2025, passage présentant le changement de Constitution comme première mesure."
-      }
-    ],
-    "scope": "orientation",
-    "edition": "Orientations de campagne de Sophie Alric pour 2027",
-    "checked": "2026-12-22"
   }
 ]

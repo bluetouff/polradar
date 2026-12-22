@@ -3456,9 +3456,12 @@
     "category": "calendrier",
     "dateKind": "publication",
     "candidates": ["lepen"],
-    "sources": ["lcp-lepen-marc-levy-conversation-20261219"],
+    "sources": [
+      "lcp-lepen-marc-levy-conversation-20261219",
+      "lcp-lepen-aide-ukraine-extrait-20261222"
+    ],
     "title": "Marine Le Pen et Marc Lévy dans Conversation française",
-    "description": "LCP publie l’échange animé par Anna Cabana sur l’éducation, l’impartialité de la justice et la guerre en Ukraine."
+    "description": "Dans l’émission du 19 décembre, Marine Le Pen dit vouloir maintenir les engagements français envers l’Ukraine, dont les livraisons d’armes, l’aide humanitaire et la formation. L’extrait diffusé le 22 décembre précise sa réserve sur de nouveaux engagements financiers."
   },
   {
     "id": "attal-lettre-medecins-soignants-20-decembre",
@@ -3679,5 +3682,37 @@
       "ecologistes-communique-coalition-20261213"
     ],
     "publicationBrief": "2026-12-22"
+  },
+  {
+    "id": "budget-2027-reserve-precaution-bercy",
+    "date": "2026-12-22",
+    "title": "Budget 2027 : Bercy relève la réserve avant la présidentielle",
+    "description": "La circulaire du 21 décembre porte de 5,5 % à 6,5 % le taux de réserve de droit commun hors dépenses de personnel. Elle demande de reporter les engagements structurants après l’élection.",
+    "kind": "past",
+    "category": "calendrier",
+    "dateKind": "publication",
+    "eventDate": "2026-12-21",
+    "briefProposedOn": "2026-12-22",
+    "candidates": [],
+    "sources": [
+      "budget-gouv-circulaire-reserve-2027",
+      "le-monde-circulaire-reserve-2027-20261222"
+    ],
+    "publicationBrief": "2026-12-22"
+  },
+  {
+    "id": "conseil-constitutionnel-saisines-budgets-2027",
+    "date": "2026-12-21",
+    "title": "Le Conseil constitutionnel enregistre neuf saisines sur les budgets 2027",
+    "description": "Six saisines concernent le budget de l’État, dont celle du Premier ministre sur les indemnités de rupture du contrat de travail. Trois concernent le budget de la Sécurité sociale.",
+    "kind": "past",
+    "category": "calendrier",
+    "dateKind": "evenement",
+    "candidates": [],
+    "sources": [
+      "conseil-constitutionnel-budgets-2027-saisines",
+      "conseil-constitutionnel-plf-2027-saisine-premier-ministre",
+      "conseil-constitutionnel-plfss-2027-saisine-deputes-socialistes"
+    ]
   }
 ]

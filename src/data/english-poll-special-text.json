@@ -60,7 +60,9 @@
     "1 522 personnes représentatives de la population française âgée de 18 ans et plus.": "1,522 people representative of France’s population aged 18 and over.",
     "1 010 adultes représentatifs de la population française.": "1,010 adults representative of the French population.",
     "1 002 adultes représentatifs des résidents de France métropolitaine.": "1,002 adults representative of residents of metropolitan France.",
-    "2 000 adultes représentatifs des résidents de France métropolitaine.": "2,000 adults representative of residents of metropolitan France."
+    "2 000 adultes représentatifs des résidents de France métropolitaine.": "2,000 adults representative of residents of metropolitan France.",
+    "1 000 personnes représentatives de la population française âgée de 18 ans et plus.": "1,000 people representative of the French population aged 18 and over.",
+    "1 967 personnes représentatives de la population française âgée de 18 ans et plus.": "1,967 people representative of the French population aged 18 and over."
   },
   "method": {
     "En ligne, quotas et redressement sur le sexe, l’âge, la catégorie socioprofessionnelle et la région. La notice annonce une marge d’erreur de ±1,4 à ±3,1 points pour les résultats d’ensemble.": "Online survey with quotas and weighting by sex, age, occupational group and region. The notice reports margins of error of ±1.4 to ±3.1 percentage points for the overall results.",
@@ -112,7 +114,9 @@
     "Panel en ligne CSA. Quotas de sexe, d’âge et de profession après stratification géographique. Redressement selon des critères sociodémographiques et le vote au premier tour de 2022.": "CSA online panel. Sex, age and occupation quotas after geographical stratification. Results were weighted by sociodemographic characteristics and first-round vote in 2022.",
     "Enquête par Internet. Quotas de sexe, d’âge, de catégorie socioprofessionnelle, de région et de catégorie d’agglomération. La notice indique une marge d’erreur de 1,4 à 3,1 points pour l’échantillon complet.": "Online survey. Quotas for sex, age, occupation, region and type of urban area. The notice reports a margin of error of 1.4 to 3.1 percentage points for the full sample.",
     "Enquête en ligne, avec quotas de sexe, d’âge et de profession après stratification par région et catégorie d’agglomération. Redressement selon ces critères et le vote aux deux tours de la présidentielle de 2022.": "Online survey with quotas for sex, age and occupation, after stratification by region and type of urban area. Results were weighted using those characteristics and voting in both rounds of the 2022 presidential election.",
-    "Questionnaire en ligne sur le panel Bilendi. Quotas de sexe, d’âge, de région et de catégorie socioprofessionnelle. Pour les formulations alternatives, répartition aléatoire en deux groupes de 1 000.": "Online questionnaire using the Bilendi panel. Quotas for sex, age, region and occupation. For alternative wordings, respondents were randomly assigned to two groups of 1,000."
+    "Questionnaire en ligne sur le panel Bilendi. Quotas de sexe, d’âge, de région et de catégorie socioprofessionnelle. Pour les formulations alternatives, répartition aléatoire en deux groupes de 1 000.": "Online questionnaire using the Bilendi panel. Quotas for sex, age, region and occupation. For alternative wordings, respondents were randomly assigned to two groups of 1,000.",
+    "Enquête en ligne par quotas de sexe, d’âge, de profession, de catégorie d’agglomération et de région.": "Online quota survey by sex, age, occupation, size of urban area and region.",
+    "Questionnaire auto-administré en ligne, avec quotas de sexe, d’âge, de profession, de région et de taille d’unité urbaine.": "Self-administered online questionnaire with quotas by sex, age, occupation, region and size of urban area."
   },
   "publication": {
     "Baromètre publié par Linternaute.com": "Tracker published by Linternaute.com",
@@ -148,7 +152,8 @@
     "Publication des résultats par Europe 1": "Results published by Europe 1",
     "Publication de l’enquête par Elabe": "Survey published by Elabe",
     "Publication de l’enquête par Odoxa": "Survey published by Odoxa",
-    "Présentation de l’enquête par Le Grand Continent": "Survey presented by Le Grand Continent"
+    "Présentation de l’enquête par Le Grand Continent": "Survey presented by Le Grand Continent",
+    "Baromètre publié par Ipsos bva": "Ipsos bva’s published barometer"
   },
   "title": {
     "% de réponses favorables par mesure": "Share in favour of each measure",
@@ -422,7 +427,11 @@
     "Usine à proximité, version A": "A factory nearby, version A",
     "Usine à proximité, version B": "A factory nearby, version B",
     "Réacteur nucléaire à proximité, version A": "A nuclear reactor nearby, version A",
-    "Réacteur nucléaire à proximité, version B": "A nuclear reactor nearby, version B"
+    "Réacteur nucléaire à proximité, version B": "A nuclear reactor nearby, version B",
+    "Personnes satisfaites si la personnalité accédait à la présidence": "Satisfied if the politician became president",
+    "Les trois préoccupations les plus citées": "The three most frequently cited concerns",
+    "Emmanuel Macron comme président de la République": "Emmanuel Macron as president of the republic",
+    "Sébastien Lecornu comme Premier ministre": "Sébastien Lecornu as prime minister"
   },
   "question": {
     "Approuveriez-vous la tenue de cette primaire ?": "Would you support holding this primary?",
@@ -643,7 +652,11 @@
     "Accepteriez-vous une grande usine à moins de 5 kilomètres de chez vous ?": "Would you accept a large factory within five kilometres of your home?",
     "Accepteriez-vous une grande usine à moins de 5 kilomètres de chez vous si elle créait plusieurs centaines d’emplois dans le secteur ?": "Would you accept a large factory within five kilometres of your home if it brought several hundred jobs to the local area?",
     "Accepteriez-vous un réacteur nucléaire à moins de 20 kilomètres de chez vous ?": "Would you accept a nuclear reactor within 20 kilometres of your home?",
-    "Accepteriez-vous un réacteur nucléaire à moins de 20 kilomètres de chez vous en échange d’une réduction sur votre facture d’électricité ?": "Would you accept a nuclear reactor within 20 kilometres of your home in return for a reduction in your electricity bill?"
+    "Accepteriez-vous un réacteur nucléaire à moins de 20 kilomètres de chez vous en échange d’une réduction sur votre facture d’électricité ?": "Would you accept a nuclear reactor within 20 kilometres of your home in return for a reduction in your electricity bill?",
+    "Pour chaque personnalité testée, les répondants indiquent s’ils seraient satisfaits ou mécontents de la voir devenir présidente ou président en 2027.": "For each politician, respondents say whether they would be satisfied or dissatisfied if that person became president in 2027.",
+    "Les personnes interrogées désignent les trois enjeux qui les préoccupent le plus à titre personnel.": "Respondents identify the three issues that concern them most personally.",
+    "Êtes-vous satisfait ou mécontent d’Emmanuel Macron comme président de la République ?": "Are you satisfied or dissatisfied with Emmanuel Macron as president of the republic?",
+    "Êtes-vous satisfait ou mécontent de Sébastien Lecornu comme Premier ministre ?": "Are you satisfied or dissatisfied with Sébastien Lecornu as prime minister?"
   },
   "base": {
     "1 030 répondants à cette question, sur les 1 033 de l’enquête. Pourcentages redressés.": "1,030 of the 1,033 survey participants answered this question. Percentages are weighted.",
@@ -733,7 +746,9 @@
     "Ensemble des 2 000 personnes interrogées.": "All 2,000 respondents.",
     "1 552 personnes qui jugent la France en déclin.": "1,552 respondents who believe France is in decline.",
     "Demi-échantillon A de 1 000 personnes.": "Random half-sample A of 1,000 respondents.",
-    "Demi-échantillon B de 1 000 personnes.": "Random half-sample B of 1,000 respondents."
+    "Demi-échantillon B de 1 000 personnes.": "Random half-sample B of 1,000 respondents.",
+    "Ensemble des 1 000 personnes interrogées.": "All 1,000 respondents.",
+    "Ensemble des 1 967 personnes interrogées.": "All 1,967 respondents."
   },
   "note": {
     "21 % ne se prononcent pas.": "21% gave no opinion.",
@@ -808,7 +823,10 @@
     "Parts déclarant avoir vécu chaque situation au moins une fois. Les réponses se recoupent.": "Shares saying they experienced each situation at least once. Respondents can appear in more than one category.",
     "Chaque situation est évaluée séparément. Les parts ne s’additionnent pas.": "Each experience was assessed separately. The percentages do not add up to a total.",
     "Le questionnaire donne aux répondants le contexte du vote sur l’IVG au Sénat et le passage sur la présidentielle.": "The questionnaire gives respondents the context of the Senate vote on abortion and the passage about the presidential election.",
-    "Plusieurs réponses possibles, jusqu’à trois. Les pourcentages sont calculés par réponse.": "Up to three answers per person. Percentages are calculated separately for each option."
+    "Plusieurs réponses possibles, jusqu’à trois. Les pourcentages sont calculés par réponse.": "Up to three answers per person. Percentages are calculated separately for each option.",
+    "Somme des réponses « très satisfait » et « plutôt satisfait ». Par rapport à novembre, David Lisnard passe de 20 % à 24 %, Raphaël Glucksmann de 17 % à 21 %.": "Combines the very and fairly satisfied responses. Compared with November, David Lisnard rose from 20% to 24% and Raphaël Glucksmann from 17% to 21%.",
+    "Trois réponses étaient possibles. La somme des pourcentages sur l’ensemble des choix peut dépasser 100 %.": "Respondents could select three issues. Percentages can sum to more than 100% across all options.",
+    "Les parts redressées de la notice sont arrondies. Leur somme peut dépasser 100 % de 0,1 point.": "The survey notice rounds the weighted shares. Their sum may exceed 100% by 0.1 percentage points."
   },
   "label": {
     "A raison de refuser": "Is right to refuse",
@@ -1380,6 +1398,10 @@
     "Certainement oui": "Definitely yes",
     "Probablement oui": "Probably yes",
     "Probablement non": "Probably not",
-    "Certainement non": "Definitely not"
+    "Certainement non": "Definitely not",
+    "Difficultés liées au pouvoir d’achat": "Pressure on purchasing power",
+    "Niveau de la dette et des déficits": "Level of debt and deficits",
+    "Satisfait": "Satisfied",
+    "Mécontent": "Dissatisfied"
   }
 }

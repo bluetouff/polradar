@@ -1,7 +1,2366 @@
 {
   "version": 1,
-  "checked": "2026-12-14",
+  "checked": "2026-12-22",
   "months": [
+    {
+      "month": "2026-10",
+      "sourceUrl": "https://www.arcom.fr/sites/default/files/tphe/files/speaking_time_files/Export_web_Personnalites_avec_seuil_01-10-2026_31-10-2026.csv",
+      "sha256": "8cc58ab4d76661aec856301924c651f07fbb81cfd20982a0aef72369bc303b26",
+      "services": [
+        {
+          "name": "TF1",
+          "kind": "television",
+          "totalSeconds": 13706,
+          "publishedCells": 37,
+          "observations": [
+            {
+              "candidate": "arthaud",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "asselineau",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "attal",
+              "seconds": 623,
+              "publishedCells": 1
+            },
+            {
+              "candidate": "dupont-aignan",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "glucksmann",
+              "seconds": 670,
+              "publishedCells": 1
+            },
+            {
+              "candidate": "lassalle",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "lepen",
+              "seconds": 64,
+              "publishedCells": 1
+            },
+            {
+              "candidate": "lisnard",
+              "seconds": 293,
+              "publishedCells": 1
+            },
+            {
+              "candidate": "melenchon",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "mlekuz",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "philippe",
+              "seconds": 1204,
+              "publishedCells": 2
+            },
+            {
+              "candidate": "philippot",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "polony",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "retailleau",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "roussel",
+              "seconds": 556,
+              "publishedCells": 1
+            },
+            {
+              "candidate": "ruffin",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "tondelier",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "zemmour",
+              "seconds": null,
+              "publishedCells": 0
+            }
+          ]
+        },
+        {
+          "name": "France 2",
+          "kind": "television",
+          "totalSeconds": 42345,
+          "publishedCells": 65,
+          "observations": [
+            {
+              "candidate": "arthaud",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "asselineau",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "attal",
+              "seconds": 877,
+              "publishedCells": 2
+            },
+            {
+              "candidate": "dupont-aignan",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "glucksmann",
+              "seconds": 2708,
+              "publishedCells": 2
+            },
+            {
+              "candidate": "lassalle",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "lepen",
+              "seconds": 268,
+              "publishedCells": 2
+            },
+            {
+              "candidate": "lisnard",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "melenchon",
+              "seconds": 147,
+              "publishedCells": 2
+            },
+            {
+              "candidate": "mlekuz",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "philippe",
+              "seconds": 6832,
+              "publishedCells": 2
+            },
+            {
+              "candidate": "philippot",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "polony",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "retailleau",
+              "seconds": 1896,
+              "publishedCells": 1
+            },
+            {
+              "candidate": "roussel",
+              "seconds": 145,
+              "publishedCells": 1
+            },
+            {
+              "candidate": "ruffin",
+              "seconds": 374,
+              "publishedCells": 1
+            },
+            {
+              "candidate": "tondelier",
+              "seconds": 1777,
+              "publishedCells": 2
+            },
+            {
+              "candidate": "zemmour",
+              "seconds": 79,
+              "publishedCells": 1
+            }
+          ]
+        },
+        {
+          "name": "France 3",
+          "kind": "television",
+          "totalSeconds": 2478,
+          "publishedCells": 10,
+          "observations": [
+            {
+              "candidate": "arthaud",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "asselineau",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "attal",
+              "seconds": 1288,
+              "publishedCells": 1
+            },
+            {
+              "candidate": "dupont-aignan",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "glucksmann",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "lassalle",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "lepen",
+              "seconds": 171,
+              "publishedCells": 1
+            },
+            {
+              "candidate": "lisnard",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "melenchon",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "mlekuz",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "philippe",
+              "seconds": 64,
+              "publishedCells": 1
+            },
+            {
+              "candidate": "philippot",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "polony",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "retailleau",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "roussel",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "ruffin",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "tondelier",
+              "seconds": 120,
+              "publishedCells": 1
+            },
+            {
+              "candidate": "zemmour",
+              "seconds": null,
+              "publishedCells": 0
+            }
+          ]
+        },
+        {
+          "name": "France 5",
+          "kind": "television",
+          "totalSeconds": 49807,
+          "publishedCells": 96,
+          "observations": [
+            {
+              "candidate": "arthaud",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "asselineau",
+              "seconds": 194,
+              "publishedCells": 1
+            },
+            {
+              "candidate": "attal",
+              "seconds": 1116,
+              "publishedCells": 2
+            },
+            {
+              "candidate": "dupont-aignan",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "glucksmann",
+              "seconds": 2905,
+              "publishedCells": 2
+            },
+            {
+              "candidate": "lassalle",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "lepen",
+              "seconds": 882,
+              "publishedCells": 2
+            },
+            {
+              "candidate": "lisnard",
+              "seconds": 227,
+              "publishedCells": 2
+            },
+            {
+              "candidate": "melenchon",
+              "seconds": 620,
+              "publishedCells": 2
+            },
+            {
+              "candidate": "mlekuz",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "philippe",
+              "seconds": 254,
+              "publishedCells": 2
+            },
+            {
+              "candidate": "philippot",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "polony",
+              "seconds": 844,
+              "publishedCells": 2
+            },
+            {
+              "candidate": "retailleau",
+              "seconds": 3530,
+              "publishedCells": 2
+            },
+            {
+              "candidate": "roussel",
+              "seconds": 94,
+              "publishedCells": 1
+            },
+            {
+              "candidate": "ruffin",
+              "seconds": 105,
+              "publishedCells": 1
+            },
+            {
+              "candidate": "tondelier",
+              "seconds": 164,
+              "publishedCells": 1
+            },
+            {
+              "candidate": "zemmour",
+              "seconds": 166,
+              "publishedCells": 1
+            }
+          ]
+        },
+        {
+          "name": "M6",
+          "kind": "television",
+          "totalSeconds": 1983,
+          "publishedCells": 9,
+          "observations": [
+            {
+              "candidate": "arthaud",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "asselineau",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "attal",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "dupont-aignan",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "glucksmann",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "lassalle",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "lepen",
+              "seconds": 113,
+              "publishedCells": 1
+            },
+            {
+              "candidate": "lisnard",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "melenchon",
+              "seconds": 67,
+              "publishedCells": 1
+            },
+            {
+              "candidate": "mlekuz",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "philippe",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "philippot",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "polony",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "retailleau",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "roussel",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "ruffin",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "tondelier",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "zemmour",
+              "seconds": null,
+              "publishedCells": 0
+            }
+          ]
+        },
+        {
+          "name": "TMC",
+          "kind": "television",
+          "totalSeconds": 5252,
+          "publishedCells": 28,
+          "observations": [
+            {
+              "candidate": "arthaud",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "asselineau",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "attal",
+              "seconds": 205,
+              "publishedCells": 1
+            },
+            {
+              "candidate": "dupont-aignan",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "glucksmann",
+              "seconds": 231,
+              "publishedCells": 1
+            },
+            {
+              "candidate": "lassalle",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "lepen",
+              "seconds": 338,
+              "publishedCells": 1
+            },
+            {
+              "candidate": "lisnard",
+              "seconds": 63,
+              "publishedCells": 1
+            },
+            {
+              "candidate": "melenchon",
+              "seconds": 439,
+              "publishedCells": 1
+            },
+            {
+              "candidate": "mlekuz",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "philippe",
+              "seconds": 148,
+              "publishedCells": 1
+            },
+            {
+              "candidate": "philippot",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "polony",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "retailleau",
+              "seconds": 415,
+              "publishedCells": 1
+            },
+            {
+              "candidate": "roussel",
+              "seconds": 111,
+              "publishedCells": 1
+            },
+            {
+              "candidate": "ruffin",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "tondelier",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "zemmour",
+              "seconds": 160,
+              "publishedCells": 1
+            }
+          ]
+        },
+        {
+          "name": "BFMTV",
+          "kind": "television",
+          "totalSeconds": 666769,
+          "publishedCells": 425,
+          "observations": [
+            {
+              "candidate": "arthaud",
+              "seconds": 5606,
+              "publishedCells": 2
+            },
+            {
+              "candidate": "asselineau",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "attal",
+              "seconds": 5614,
+              "publishedCells": 2
+            },
+            {
+              "candidate": "dupont-aignan",
+              "seconds": 3311,
+              "publishedCells": 2
+            },
+            {
+              "candidate": "glucksmann",
+              "seconds": 6060,
+              "publishedCells": 2
+            },
+            {
+              "candidate": "lassalle",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "lepen",
+              "seconds": 6388,
+              "publishedCells": 2
+            },
+            {
+              "candidate": "lisnard",
+              "seconds": 2807,
+              "publishedCells": 1
+            },
+            {
+              "candidate": "melenchon",
+              "seconds": 8207,
+              "publishedCells": 2
+            },
+            {
+              "candidate": "mlekuz",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "philippe",
+              "seconds": 3597,
+              "publishedCells": 2
+            },
+            {
+              "candidate": "philippot",
+              "seconds": 502,
+              "publishedCells": 1
+            },
+            {
+              "candidate": "polony",
+              "seconds": 3878,
+              "publishedCells": 1
+            },
+            {
+              "candidate": "retailleau",
+              "seconds": 4470,
+              "publishedCells": 2
+            },
+            {
+              "candidate": "roussel",
+              "seconds": 5017,
+              "publishedCells": 2
+            },
+            {
+              "candidate": "ruffin",
+              "seconds": 6644,
+              "publishedCells": 2
+            },
+            {
+              "candidate": "tondelier",
+              "seconds": 11171,
+              "publishedCells": 2
+            },
+            {
+              "candidate": "zemmour",
+              "seconds": 3852,
+              "publishedCells": 1
+            }
+          ]
+        },
+        {
+          "name": "CNews",
+          "kind": "television",
+          "totalSeconds": 267623,
+          "publishedCells": 198,
+          "observations": [
+            {
+              "candidate": "arthaud",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "asselineau",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "attal",
+              "seconds": 4074,
+              "publishedCells": 1
+            },
+            {
+              "candidate": "dupont-aignan",
+              "seconds": 2653,
+              "publishedCells": 1
+            },
+            {
+              "candidate": "glucksmann",
+              "seconds": 530,
+              "publishedCells": 1
+            },
+            {
+              "candidate": "lassalle",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "lepen",
+              "seconds": 15029,
+              "publishedCells": 2
+            },
+            {
+              "candidate": "lisnard",
+              "seconds": 6630,
+              "publishedCells": 1
+            },
+            {
+              "candidate": "melenchon",
+              "seconds": 9768,
+              "publishedCells": 2
+            },
+            {
+              "candidate": "mlekuz",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "philippe",
+              "seconds": 436,
+              "publishedCells": 1
+            },
+            {
+              "candidate": "philippot",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "polony",
+              "seconds": 752,
+              "publishedCells": 1
+            },
+            {
+              "candidate": "retailleau",
+              "seconds": 6049,
+              "publishedCells": 1
+            },
+            {
+              "candidate": "roussel",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "ruffin",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "tondelier",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "zemmour",
+              "seconds": 2548,
+              "publishedCells": 1
+            }
+          ]
+        },
+        {
+          "name": "T18",
+          "kind": "television",
+          "totalSeconds": 2283,
+          "publishedCells": 11,
+          "observations": [
+            {
+              "candidate": "arthaud",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "asselineau",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "attal",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "dupont-aignan",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "glucksmann",
+              "seconds": 144,
+              "publishedCells": 1
+            },
+            {
+              "candidate": "lassalle",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "lepen",
+              "seconds": 599,
+              "publishedCells": 1
+            },
+            {
+              "candidate": "lisnard",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "melenchon",
+              "seconds": 133,
+              "publishedCells": 1
+            },
+            {
+              "candidate": "mlekuz",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "philippe",
+              "seconds": 108,
+              "publishedCells": 1
+            },
+            {
+              "candidate": "philippot",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "polony",
+              "seconds": 175,
+              "publishedCells": 1
+            },
+            {
+              "candidate": "retailleau",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "roussel",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "ruffin",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "tondelier",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "zemmour",
+              "seconds": null,
+              "publishedCells": 0
+            }
+          ]
+        },
+        {
+          "name": "Novo19",
+          "kind": "television",
+          "totalSeconds": 470,
+          "publishedCells": 6,
+          "observations": [
+            {
+              "candidate": "arthaud",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "asselineau",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "attal",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "dupont-aignan",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "glucksmann",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "lassalle",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "lepen",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "lisnard",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "melenchon",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "mlekuz",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "philippe",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "philippot",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "polony",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "retailleau",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "roussel",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "ruffin",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "tondelier",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "zemmour",
+              "seconds": null,
+              "publishedCells": 0
+            }
+          ]
+        },
+        {
+          "name": "RMC Life",
+          "kind": "television",
+          "totalSeconds": 887,
+          "publishedCells": 8,
+          "observations": [
+            {
+              "candidate": "arthaud",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "asselineau",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "attal",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "dupont-aignan",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "glucksmann",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "lassalle",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "lepen",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "lisnard",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "melenchon",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "mlekuz",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "philippe",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "philippot",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "polony",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "retailleau",
+              "seconds": 80,
+              "publishedCells": 1
+            },
+            {
+              "candidate": "roussel",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "ruffin",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "tondelier",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "zemmour",
+              "seconds": null,
+              "publishedCells": 0
+            }
+          ]
+        },
+        {
+          "name": "RMC Decouverte",
+          "kind": "television",
+          "totalSeconds": null,
+          "publishedCells": 0,
+          "observations": [
+            {
+              "candidate": "arthaud",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "asselineau",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "attal",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "dupont-aignan",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "glucksmann",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "lassalle",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "lepen",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "lisnard",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "melenchon",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "mlekuz",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "philippe",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "philippot",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "polony",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "retailleau",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "roussel",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "ruffin",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "tondelier",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "zemmour",
+              "seconds": null,
+              "publishedCells": 0
+            }
+          ]
+        },
+        {
+          "name": "RMC Story",
+          "kind": "television",
+          "totalSeconds": 42442,
+          "publishedCells": 61,
+          "observations": [
+            {
+              "candidate": "arthaud",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "asselineau",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "attal",
+              "seconds": 71,
+              "publishedCells": 1
+            },
+            {
+              "candidate": "dupont-aignan",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "glucksmann",
+              "seconds": 1850,
+              "publishedCells": 1
+            },
+            {
+              "candidate": "lassalle",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "lepen",
+              "seconds": 93,
+              "publishedCells": 1
+            },
+            {
+              "candidate": "lisnard",
+              "seconds": 87,
+              "publishedCells": 1
+            },
+            {
+              "candidate": "melenchon",
+              "seconds": 280,
+              "publishedCells": 2
+            },
+            {
+              "candidate": "mlekuz",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "philippe",
+              "seconds": 65,
+              "publishedCells": 1
+            },
+            {
+              "candidate": "philippot",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "polony",
+              "seconds": 1047,
+              "publishedCells": 1
+            },
+            {
+              "candidate": "retailleau",
+              "seconds": 1651,
+              "publishedCells": 1
+            },
+            {
+              "candidate": "roussel",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "ruffin",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "tondelier",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "zemmour",
+              "seconds": 1024,
+              "publishedCells": 1
+            }
+          ]
+        },
+        {
+          "name": "LCI",
+          "kind": "television",
+          "totalSeconds": 380138,
+          "publishedCells": 226,
+          "observations": [
+            {
+              "candidate": "arthaud",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "asselineau",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "attal",
+              "seconds": 4867,
+              "publishedCells": 2
+            },
+            {
+              "candidate": "dupont-aignan",
+              "seconds": 1423,
+              "publishedCells": 1
+            },
+            {
+              "candidate": "glucksmann",
+              "seconds": 945,
+              "publishedCells": 2
+            },
+            {
+              "candidate": "lassalle",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "lepen",
+              "seconds": 9217,
+              "publishedCells": 2
+            },
+            {
+              "candidate": "lisnard",
+              "seconds": 2650,
+              "publishedCells": 1
+            },
+            {
+              "candidate": "melenchon",
+              "seconds": 9817,
+              "publishedCells": 2
+            },
+            {
+              "candidate": "mlekuz",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "philippe",
+              "seconds": 1176,
+              "publishedCells": 2
+            },
+            {
+              "candidate": "philippot",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "polony",
+              "seconds": 1363,
+              "publishedCells": 1
+            },
+            {
+              "candidate": "retailleau",
+              "seconds": 7639,
+              "publishedCells": 2
+            },
+            {
+              "candidate": "roussel",
+              "seconds": 1364,
+              "publishedCells": 1
+            },
+            {
+              "candidate": "ruffin",
+              "seconds": 3425,
+              "publishedCells": 1
+            },
+            {
+              "candidate": "tondelier",
+              "seconds": 5435,
+              "publishedCells": 2
+            },
+            {
+              "candidate": "zemmour",
+              "seconds": 1913,
+              "publishedCells": 1
+            }
+          ]
+        },
+        {
+          "name": "franceinfo:",
+          "kind": "television",
+          "totalSeconds": 309233,
+          "publishedCells": 331,
+          "observations": [
+            {
+              "candidate": "arthaud",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "asselineau",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "attal",
+              "seconds": 7370,
+              "publishedCells": 2
+            },
+            {
+              "candidate": "dupont-aignan",
+              "seconds": 669,
+              "publishedCells": 1
+            },
+            {
+              "candidate": "glucksmann",
+              "seconds": 4513,
+              "publishedCells": 2
+            },
+            {
+              "candidate": "lassalle",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "lepen",
+              "seconds": 11517,
+              "publishedCells": 2
+            },
+            {
+              "candidate": "lisnard",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "melenchon",
+              "seconds": 5700,
+              "publishedCells": 2
+            },
+            {
+              "candidate": "mlekuz",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "philippe",
+              "seconds": 1078,
+              "publishedCells": 2
+            },
+            {
+              "candidate": "philippot",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "polony",
+              "seconds": 2632,
+              "publishedCells": 1
+            },
+            {
+              "candidate": "retailleau",
+              "seconds": 1535,
+              "publishedCells": 2
+            },
+            {
+              "candidate": "roussel",
+              "seconds": 291,
+              "publishedCells": 1
+            },
+            {
+              "candidate": "ruffin",
+              "seconds": 1053,
+              "publishedCells": 1
+            },
+            {
+              "candidate": "tondelier",
+              "seconds": 1885,
+              "publishedCells": 2
+            },
+            {
+              "candidate": "zemmour",
+              "seconds": null,
+              "publishedCells": 0
+            }
+          ]
+        },
+        {
+          "name": "France Info",
+          "kind": "radio",
+          "totalSeconds": 153712,
+          "publishedCells": 163,
+          "observations": [
+            {
+              "candidate": "arthaud",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "asselineau",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "attal",
+              "seconds": 2011,
+              "publishedCells": 2
+            },
+            {
+              "candidate": "dupont-aignan",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "glucksmann",
+              "seconds": 1857,
+              "publishedCells": 1
+            },
+            {
+              "candidate": "lassalle",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "lepen",
+              "seconds": 4721,
+              "publishedCells": 2
+            },
+            {
+              "candidate": "lisnard",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "melenchon",
+              "seconds": 1050,
+              "publishedCells": 1
+            },
+            {
+              "candidate": "mlekuz",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "philippe",
+              "seconds": 208,
+              "publishedCells": 1
+            },
+            {
+              "candidate": "philippot",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "polony",
+              "seconds": 202,
+              "publishedCells": 1
+            },
+            {
+              "candidate": "retailleau",
+              "seconds": 590,
+              "publishedCells": 1
+            },
+            {
+              "candidate": "roussel",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "ruffin",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "tondelier",
+              "seconds": 240,
+              "publishedCells": 1
+            },
+            {
+              "candidate": "zemmour",
+              "seconds": null,
+              "publishedCells": 0
+            }
+          ]
+        },
+        {
+          "name": "France Culture",
+          "kind": "radio",
+          "totalSeconds": 4252,
+          "publishedCells": 27,
+          "observations": [
+            {
+              "candidate": "arthaud",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "asselineau",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "attal",
+              "seconds": 71,
+              "publishedCells": 1
+            },
+            {
+              "candidate": "dupont-aignan",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "glucksmann",
+              "seconds": 80,
+              "publishedCells": 1
+            },
+            {
+              "candidate": "lassalle",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "lepen",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "lisnard",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "melenchon",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "mlekuz",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "philippe",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "philippot",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "polony",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "retailleau",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "roussel",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "ruffin",
+              "seconds": 81,
+              "publishedCells": 1
+            },
+            {
+              "candidate": "tondelier",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "zemmour",
+              "seconds": null,
+              "publishedCells": 0
+            }
+          ]
+        },
+        {
+          "name": "France Inter",
+          "kind": "radio",
+          "totalSeconds": 38708,
+          "publishedCells": 87,
+          "observations": [
+            {
+              "candidate": "arthaud",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "asselineau",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "attal",
+              "seconds": 71,
+              "publishedCells": 1
+            },
+            {
+              "candidate": "dupont-aignan",
+              "seconds": 105,
+              "publishedCells": 1
+            },
+            {
+              "candidate": "glucksmann",
+              "seconds": 2933,
+              "publishedCells": 2
+            },
+            {
+              "candidate": "lassalle",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "lepen",
+              "seconds": 278,
+              "publishedCells": 1
+            },
+            {
+              "candidate": "lisnard",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "melenchon",
+              "seconds": 412,
+              "publishedCells": 1
+            },
+            {
+              "candidate": "mlekuz",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "philippe",
+              "seconds": 131,
+              "publishedCells": 1
+            },
+            {
+              "candidate": "philippot",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "polony",
+              "seconds": 481,
+              "publishedCells": 1
+            },
+            {
+              "candidate": "retailleau",
+              "seconds": 1244,
+              "publishedCells": 2
+            },
+            {
+              "candidate": "roussel",
+              "seconds": 272,
+              "publishedCells": 1
+            },
+            {
+              "candidate": "ruffin",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "tondelier",
+              "seconds": 727,
+              "publishedCells": 2
+            },
+            {
+              "candidate": "zemmour",
+              "seconds": null,
+              "publishedCells": 0
+            }
+          ]
+        },
+        {
+          "name": "Radio Classique",
+          "kind": "radio",
+          "totalSeconds": 1134,
+          "publishedCells": 11,
+          "observations": [
+            {
+              "candidate": "arthaud",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "asselineau",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "attal",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "dupont-aignan",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "glucksmann",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "lassalle",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "lepen",
+              "seconds": 169,
+              "publishedCells": 1
+            },
+            {
+              "candidate": "lisnard",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "melenchon",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "mlekuz",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "philippe",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "philippot",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "polony",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "retailleau",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "roussel",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "ruffin",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "tondelier",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "zemmour",
+              "seconds": null,
+              "publishedCells": 0
+            }
+          ]
+        },
+        {
+          "name": "BFM Business",
+          "kind": "radio",
+          "totalSeconds": 18755,
+          "publishedCells": 37,
+          "observations": [
+            {
+              "candidate": "arthaud",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "asselineau",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "attal",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "dupont-aignan",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "glucksmann",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "lassalle",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "lepen",
+              "seconds": 90,
+              "publishedCells": 1
+            },
+            {
+              "candidate": "lisnard",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "melenchon",
+              "seconds": 86,
+              "publishedCells": 1
+            },
+            {
+              "candidate": "mlekuz",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "philippe",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "philippot",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "polony",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "retailleau",
+              "seconds": 80,
+              "publishedCells": 1
+            },
+            {
+              "candidate": "roussel",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "ruffin",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "tondelier",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "zemmour",
+              "seconds": null,
+              "publishedCells": 0
+            }
+          ]
+        },
+        {
+          "name": "RMC",
+          "kind": "radio",
+          "totalSeconds": 77600,
+          "publishedCells": 96,
+          "observations": [
+            {
+              "candidate": "arthaud",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "asselineau",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "attal",
+              "seconds": 166,
+              "publishedCells": 1
+            },
+            {
+              "candidate": "dupont-aignan",
+              "seconds": 1226,
+              "publishedCells": 1
+            },
+            {
+              "candidate": "glucksmann",
+              "seconds": 3846,
+              "publishedCells": 2
+            },
+            {
+              "candidate": "lassalle",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "lepen",
+              "seconds": 245,
+              "publishedCells": 2
+            },
+            {
+              "candidate": "lisnard",
+              "seconds": 1296,
+              "publishedCells": 1
+            },
+            {
+              "candidate": "melenchon",
+              "seconds": 506,
+              "publishedCells": 2
+            },
+            {
+              "candidate": "mlekuz",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "philippe",
+              "seconds": 94,
+              "publishedCells": 1
+            },
+            {
+              "candidate": "philippot",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "polony",
+              "seconds": 1095,
+              "publishedCells": 1
+            },
+            {
+              "candidate": "retailleau",
+              "seconds": 3117,
+              "publishedCells": 1
+            },
+            {
+              "candidate": "roussel",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "ruffin",
+              "seconds": 1304,
+              "publishedCells": 1
+            },
+            {
+              "candidate": "tondelier",
+              "seconds": 64,
+              "publishedCells": 1
+            },
+            {
+              "candidate": "zemmour",
+              "seconds": 1054,
+              "publishedCells": 1
+            }
+          ]
+        },
+        {
+          "name": "RTL",
+          "kind": "radio",
+          "totalSeconds": 40332,
+          "publishedCells": 87,
+          "observations": [
+            {
+              "candidate": "arthaud",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "asselineau",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "attal",
+              "seconds": 807,
+              "publishedCells": 1
+            },
+            {
+              "candidate": "dupont-aignan",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "glucksmann",
+              "seconds": 1309,
+              "publishedCells": 2
+            },
+            {
+              "candidate": "lassalle",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "lepen",
+              "seconds": 296,
+              "publishedCells": 2
+            },
+            {
+              "candidate": "lisnard",
+              "seconds": 502,
+              "publishedCells": 1
+            },
+            {
+              "candidate": "melenchon",
+              "seconds": 249,
+              "publishedCells": 1
+            },
+            {
+              "candidate": "mlekuz",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "philippe",
+              "seconds": 223,
+              "publishedCells": 1
+            },
+            {
+              "candidate": "philippot",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "polony",
+              "seconds": 62,
+              "publishedCells": 1
+            },
+            {
+              "candidate": "retailleau",
+              "seconds": 597,
+              "publishedCells": 1
+            },
+            {
+              "candidate": "roussel",
+              "seconds": 469,
+              "publishedCells": 1
+            },
+            {
+              "candidate": "ruffin",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "tondelier",
+              "seconds": 591,
+              "publishedCells": 1
+            },
+            {
+              "candidate": "zemmour",
+              "seconds": 409,
+              "publishedCells": 1
+            }
+          ]
+        },
+        {
+          "name": "Europe 1",
+          "kind": "radio",
+          "totalSeconds": 152467,
+          "publishedCells": 180,
+          "observations": [
+            {
+              "candidate": "arthaud",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "asselineau",
+              "seconds": 79,
+              "publishedCells": 1
+            },
+            {
+              "candidate": "attal",
+              "seconds": 2255,
+              "publishedCells": 2
+            },
+            {
+              "candidate": "dupont-aignan",
+              "seconds": 2051,
+              "publishedCells": 1
+            },
+            {
+              "candidate": "glucksmann",
+              "seconds": 515,
+              "publishedCells": 3
+            },
+            {
+              "candidate": "lassalle",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "lepen",
+              "seconds": 8917,
+              "publishedCells": 3
+            },
+            {
+              "candidate": "lisnard",
+              "seconds": 4530,
+              "publishedCells": 3
+            },
+            {
+              "candidate": "melenchon",
+              "seconds": 8304,
+              "publishedCells": 3
+            },
+            {
+              "candidate": "mlekuz",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "philippe",
+              "seconds": 256,
+              "publishedCells": 1
+            },
+            {
+              "candidate": "philippot",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "polony",
+              "seconds": 734,
+              "publishedCells": 2
+            },
+            {
+              "candidate": "retailleau",
+              "seconds": 3924,
+              "publishedCells": 3
+            },
+            {
+              "candidate": "roussel",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "ruffin",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "tondelier",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "zemmour",
+              "seconds": 854,
+              "publishedCells": 2
+            }
+          ]
+        },
+        {
+          "name": "Sud Radio",
+          "kind": "radio",
+          "totalSeconds": 140528,
+          "publishedCells": 70,
+          "observations": [
+            {
+              "candidate": "arthaud",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "asselineau",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "attal",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "dupont-aignan",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "glucksmann",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "lassalle",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "lepen",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "lisnard",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "melenchon",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "mlekuz",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "philippe",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "philippot",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "polony",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "retailleau",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "roussel",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "ruffin",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "tondelier",
+              "seconds": null,
+              "publishedCells": 0
+            },
+            {
+              "candidate": "zemmour",
+              "seconds": null,
+              "publishedCells": 0
+            }
+          ]
+        }
+      ]
+    },
     {
       "month": "2026-09",
       "sourceUrl": "https://www.arcom.fr/sites/default/files/tphe/files/speaking_time_files/Export_web_Personnalites_avec_seuil_01-09-2026_30-09-2026.csv",
