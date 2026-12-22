@@ -1,0 +1,45 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://repop2027.fr/documents/annexe-diplomatique-repop2027.pdf",
+  "sha256Original": "9376413251014df2dcb8c2655c9f5890aaec781c4018377bd151a3d3973d7756",
+  "passages": [
+    {
+      "texte": "de l'Union européenne et le Royaume-Uni",
+      "repere": "Introduction, PDF p. 1.",
+      "fragment": "page=1"
+    },
+    {
+      "texte": "Elle conserverait en revanche sa perspective d'adhésion à l'Union européenne.",
+      "repere": "Section III, PDF p. 2.",
+      "fragment": "page=2"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "dupuy-conference-paix-ukraine",
+      "version": 1,
+      "repere": "Introduction, PDF p. 1.",
+      "ancreFiche": "page=1",
+      "fragment": "page=1",
+      "empreinte": "b993a9bb128dccd51bc11954fdb02b1151cc8c1ca1df0985250a15f0e941832f",
+      "termes": ["européenne", "royaume", "uni", "union"]
+    },
+    {
+      "fiche": "dupuy-securite-ukraine-ue-otan",
+      "version": 1,
+      "repere": "Section III, PDF p. 2.",
+      "ancreFiche": "page=2",
+      "fragment": "page=2",
+      "empreinte": "cd5d50c72834c28dc75fe9748c22a3a5d86af015433780a9b8321a912a471db9",
+      "termes": [
+        "adhésion",
+        "conserverait",
+        "européenne",
+        "perspective",
+        "revanche",
+        "union"
+      ]
+    }
+  ]
+}
