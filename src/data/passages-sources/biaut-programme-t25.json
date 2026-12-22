@@ -1,0 +1,93 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://unnouvelespoir.fr/programme/t25-handicap-et-inclusion",
+  "sha256Original": "a9d4ec872be1d9b7466625c362430498faf5adbaa3c16cadb77ad2fc2b87dd08",
+  "passages": [
+    {
+      "texte": "Faciliter l’accès à l’apprentissage, aux concours et à l’emploi accompagné.",
+      "repere": "Thématique T25, propositions P071 (nº 9 dans la liste), P073 (nº 11 dans la liste).",
+      "fragment": "view-programme"
+    },
+    {
+      "texte": "Renforcer l’accompagnement à la parentalité, à la maternité et à la vie affective des personnes handicapées.",
+      "repere": "Thématique T25, proposition P075 (nº 13 dans la liste).",
+      "fragment": "view-programme"
+    },
+    {
+      "texte": "Construire des parcours de sortie de la pauvreté associant revenu, logement, santé, formation et emploi.",
+      "repere": "Thématique T25, propositions P255 (nº 19 dans la liste), P259 (nº 23 dans la liste), P260 (nº 24 dans la liste).",
+      "fragment": "view-programme"
+    },
+    {
+      "texte": "La prestation de compensation du handicap",
+      "repere": "Thématique T25, proposition P758 (nº 29 dans la liste).",
+      "fragment": "view-programme"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "biaut-t25-p071",
+      "version": 1,
+      "repere": "Thématique T25, propositions P071 (nº 9 dans la liste), P073 (nº 11 dans la liste).",
+      "ancreFiche": "",
+      "fragment": "view-programme",
+      "empreinte": "a306ef4b6049864774bdd1191a3d870653ae88f94a8129a4796c487dced79497",
+      "termes": [
+        "accompagné",
+        "accès",
+        "apprentissage",
+        "concours",
+        "emploi",
+        "faciliter"
+      ]
+    },
+    {
+      "fiche": "biaut-t25-p075",
+      "version": 1,
+      "repere": "Thématique T25, proposition P075 (nº 13 dans la liste).",
+      "ancreFiche": "",
+      "fragment": "view-programme",
+      "empreinte": "3e711a04b8745b8b6b8192da60c7d8811716a605ee3b4033934d2d80b6c2a2d8",
+      "termes": [
+        "accompagnement",
+        "affective",
+        "handicapées",
+        "maternité",
+        "parentalité",
+        "personnes",
+        "renforcer",
+        "vie"
+      ]
+    },
+    {
+      "fiche": "biaut-t25-p255",
+      "version": 1,
+      "repere": "Thématique T25, propositions P255 (nº 19 dans la liste), P259 (nº 23 dans la liste), P260 (nº 24 dans la liste).",
+      "ancreFiche": "",
+      "fragment": "view-programme",
+      "empreinte": "272a7c1ed0758d632452b4688b6dbc1c52eb7bb206c045c4317eb59888070b98",
+      "termes": [
+        "associant",
+        "construire",
+        "emploi",
+        "formation",
+        "logement",
+        "parcours",
+        "pauvreté",
+        "revenu",
+        "santé",
+        "sortie"
+      ]
+    },
+    {
+      "fiche": "biaut-t25-p758",
+      "version": 1,
+      "repere": "Thématique T25, proposition P758 (nº 29 dans la liste).",
+      "ancreFiche": "",
+      "fragment": "view-programme",
+      "empreinte": "f2e6a398b699a96bf263852e355bdf2b45ffd0755455b10d8ef305a7db4271c1",
+      "termes": ["compensation", "handicap", "prestation"]
+    }
+  ]
+}
