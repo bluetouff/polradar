@@ -7,6 +7,141 @@
     ],
     "timing": "Upon election, before dissolving the National Assembly and holding new parliamentary elections."
   },
+  "petit-statut-fonction-publique-territoriale-v1": {
+    "from": "25bb819d680b1930f7a093b7f14ba8a6004d597c85aaed8a2cffd6d45fbfbc7a",
+    "edition": "Philippe Petit’s 27 presidential proposals",
+    "locators": [
+      "Proposal 3 · Make private-law contracts the default in local government."
+    ]
+  },
+  "petit-revaloriser-enseignants-v1": {
+    "from": "14edfdcbda27358bf1f3a1f25bec7139dc40820c1672feb32f67b3cd3434d08e",
+    "edition": "Philippe Petit’s 27 presidential proposals",
+    "locators": ["Proposal 4 · Raise teacher pay."]
+  },
+  "petit-protection-scolaire-v1": {
+    "from": "1a2b2eb62cf94d31eec1388b4506b8a5d4b3986e3f93196fba8669db0c058f65",
+    "edition": "Philippe Petit’s 27 presidential proposals",
+    "locators": [
+      "Proposal 4 · Create a school protection unit in every regional education authority."
+    ]
+  },
+  "petit-service-national-v1": {
+    "from": "b138966604ab558e0ee0f69d50b4646bc28b429c3f81bd1c110241e156738412",
+    "edition": "Philippe Petit’s 27 presidential proposals",
+    "locators": ["Proposal 6 · Create a six- to nine-month national service."]
+  },
+  "petit-train-tram-v1": {
+    "from": "36eafec65e5cb365c87ff7d246e5bc1c13ed6e1b4a33ce43d365f9db6950df2a",
+    "edition": "Philippe Petit’s 27 presidential proposals",
+    "locators": ["Proposal 8, network and regional plans."]
+  },
+  "petit-pret-jeunes-entrepreneurs-v1": {
+    "from": "701c88282a7240213b4c2e830302666e42dc55e5acaa7a660d132bc30981bab9",
+    "edition": "Philippe Petit’s 27 presidential proposals",
+    "locators": ["Proposal 9, loan and eligibility conditions."]
+  },
+  "petit-revenu-minimum-universel-v1": {
+    "from": "c39dcb5b26a9a140c95a2967dcc06aea611604ed643b36fc0da043d65f559414",
+    "edition": "Philippe Petit’s 27 presidential proposals",
+    "locators": ["Proposal 10, payment, adjustments and conditions."],
+    "amounts": [
+      {
+        "label": "Proposed basic universal minimum income",
+        "unit": "euros"
+      },
+      {
+        "label": "Proposed overseas rate",
+        "unit": "euros"
+      }
+    ]
+  },
+  "petit-maisons-sante-v1": {
+    "from": "04c260b2899b9cf8bf26abb0a494da859d9299737a8cff48ffb1c0654bf9f843",
+    "edition": "Philippe Petit’s 27 presidential proposals",
+    "locators": ["Proposal 12, target and location of doctors."]
+  },
+  "petit-economie-bleue-v1": {
+    "from": "f2db50cff94ead957415b4b7c4e66f4980c1e14e8dfc7b2edbc21fb9bf8e9c2c",
+    "edition": "Philippe Petit’s 27 presidential proposals",
+    "locators": ["Proposal 13, Blue Economy 2030 plan."]
+  },
+  "petit-otan-dissuasion-v1": {
+    "from": "82910b3aefc89220f265d8664bdade10cfd2cb36ce6be7eb49d86503f1ceb14c",
+    "edition": "Philippe Petit’s 27 presidential proposals",
+    "locators": [
+      "Proposal 14 · Remain an active NATO member with independent deterrence."
+    ]
+  },
+  "petit-peines-forces-ordre-v1": {
+    "from": "5db3a96ee76461939c685dc1922053060caefd7915548eef2dd6ea4a5d7752e6",
+    "edition": "Philippe Petit’s 27 presidential proposals",
+    "locators": [
+      "Proposal 16 · Create minimum penalties for specified offences against police."
+    ]
+  },
+  "petit-encadrement-manifestations-v1": {
+    "from": "bef71d5b7f4399fa84efb6e5f38155dd1d938f838f26d7edf533b3446d4a84ef",
+    "edition": "Philippe Petit’s 27 presidential proposals",
+    "locators": [
+      "Proposal 17 · Tighten protest rules and compensate businesses promptly."
+    ]
+  },
+  "petit-revoir-execution-provisoire-v1": {
+    "from": "32fa1c736206a191202e33f0370d3647326ffad4ad90842632e90a94aef76e23",
+    "edition": "Philippe Petit’s 27 presidential proposals",
+    "locators": [
+      "Proposal 18 · Require fuller reasons and faster review of provisional enforcement."
+    ]
+  },
+  "petit-execution-oqtf-v1": {
+    "from": "88899a8d2e0f6751c9b8034bef2afcb86d41c7ee78db2c2a8ac396638f318d87",
+    "edition": "Philippe Petit’s 27 presidential proposals",
+    "locators": [
+      "Proposal 19 · Speed up enforcement of orders to leave France."
+    ]
+  },
+  "petit-quotas-immigration-v1": {
+    "from": "c32efcab87e7be94b4860d72479c0cc4418742a968ad43fecfccaa002a77b81b",
+    "edition": "Philippe Petit’s 27 presidential proposals",
+    "locators": [
+      "Proposal 20 · Set annual entry quotas and integration conditions."
+    ]
+  },
+  "petit-asile-delai-travail-v1": {
+    "from": "3dd849fb23bd54db5e022ec2704790641e1b2545f07ef4c6547d8fd8727f877d",
+    "edition": "Philippe Petit’s 27 presidential proposals",
+    "locators": [
+      "Proposal 21 · Process asylum claims within three months and allow work on arrival."
+    ]
+  },
+  "petit-taxation-logements-vides-v1": {
+    "from": "8cd27b107057b4db1ae04fe9595dd18f93816ffd93c462fb2e03a90ab10c9bc4",
+    "edition": "Philippe Petit’s 27 presidential proposals",
+    "locators": ["Proposal 22 · Tax vacant homes at increasing rates."]
+  },
+  "petit-squat-expulsion-v1": {
+    "from": "31c884cc07d07abf7e2e5b829935a957d4bad3e0cbd3a93b0a2c15552912112f",
+    "edition": "Philippe Petit’s 27 presidential proposals",
+    "locators": ["Proposal 23, eviction and protection for owners."]
+  },
+  "petit-traite-reforestation-v1": {
+    "from": "20476ed4d0eaf8b7b3d60ef99f61e0e379d920730c3d9cf6069ed93b81b0149a",
+    "edition": "Philippe Petit’s 27 presidential proposals",
+    "locators": ["Proposal 25 · Propose a binding global reforestation treaty."]
+  },
+  "petit-gestion-sargasses-v1": {
+    "from": "87beccb4aa093ec5c4e1299a74a02935da6b75025a039f28022ed822fe17b1c5",
+    "edition": "Philippe Petit’s 27 presidential proposals",
+    "locators": [
+      "Proposal 27 · Coordinate sargassum monitoring and collection in the Caribbean."
+    ]
+  },
+  "alric-legiferer-controle-coercitif-v1": {
+    "from": "340c7232cb7016e581a2f3e4c242873be5fb30b5deb5cf484f439bd8f6067816",
+    "edition": "Sophie Alric’s 2027 campaign priorities",
+    "locators": ["Statement of 4 July, first paragraph signed by Sophie Alric."]
+  },
   "lisnard-figaro-reexaminer-decheance-binationaux-auteurs-delits-v3": {
     "from": "3d6101c3d70174bff03962ea28bd576ce85ccc639d8097c91ab8dab803a3dcfc",
     "edition": "David Lisnard’s RTL interview on 15 December 2026",
