@@ -155,6 +155,22 @@ export function compileArcom(text) {
     (names.length - 2) % 3
   )
     throw new Error('En-tête Arcom inconnu');
+  const header = [names, kinds, genres];
+  const rowWidth = people[0].length;
+  // Some exports repeat the full service header block.
+  if (
+    rowWidth > 2 &&
+    names.length === 2 * rowWidth - 2 &&
+    header.every(
+      (row) =>
+        row.length === names.length &&
+        row
+          .slice(2, rowWidth)
+          .every((cell, index) => cell === row[rowWidth + index]),
+    )
+  ) {
+    for (const row of header) row.length = rowWidth;
+  }
   if ([kinds, genres, ...people].some((r) => r.length !== names.length))
     throw new Error('Colonnes incohérentes');
   const services = [];

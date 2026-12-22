@@ -1,11 +1,15 @@
 ---
 title: Budgets 2027 de l’État et de la Sécurité sociale au Parlement
-description: 'Le 18 décembre, l’Assemblée a rejeté les quatre motions de censure. Les budgets 2027 de l’État et de la Sécurité sociale sont considérés comme adoptés en lecture définitive.'
+description: 'Après le rejet de quatre motions de censure le 18 décembre, le Conseil constitutionnel a enregistré six saisines sur le budget de l’État et trois sur celui de la Sécurité sociale.'
 category: Économie
 published: '2026-12-09'
-updated: '2026-12-20'
+updated: '2026-12-22'
 sources:
   [
+    conseil-constitutionnel-budgets-2027-saisines,
+    conseil-constitutionnel-plf-2027-saisine-premier-ministre,
+    conseil-constitutionnel-plfss-2027-saisine-deputes-socialistes,
+    budget-gouv-circulaire-reserve-2027,
     jacobelli-lci-non-censure-budget-20261220,
     tf1-info-jacobelli-budget-20261220,
     assemblee-compte-rendu-budgets-2027-1812,
@@ -78,6 +82,12 @@ sources:
   ]
 themes: [fiscalite, institutions, sante, retraites]
 ---
+
+Le **21 décembre**, le Conseil constitutionnel a enregistré **six saisines sur le budget de l’État** (affaire **2026-919 DC**) et **trois sur le budget de la Sécurité sociale** (affaire **2026-918 DC**). Les deux textes sont en cours d’examen au 22 décembre. [Registre des affaires en instance](https://www.conseil-constitutionnel.fr/decisions/affaires-en-instances?id=32246).
+
+Sur le budget de l’État, le Premier ministre demande notamment au Conseil de vérifier que le nouveau plafond d’exonération fiscale des indemnités de rupture du contrat de travail peut s’appliquer aux **indemnités perçues en 2026**. Sur celui de la Sécurité sociale, des députés socialistes contestent notamment la condition d’un an de résidence pour l’accès aux prestations familiales prévue pour certaines personnes étrangères en situation régulière. [Saisine du Premier ministre, p. 1](https://www.conseil-constitutionnel.fr/sites/default/files/2026-12/2026_919_dc_saisine-pm.pdf#page=1) · [Saisine des députés socialistes, p. 7](https://www.conseil-constitutionnel.fr/sites/default/files/2026-12/2026918dc_saisinedep-2.pdf#page=7).
+
+Le **22 décembre**, la direction du Budget publie une circulaire qui relève le taux de réserve de droit commun de **5,5 % à 6,5 %** pour les crédits concernés hors dépenses de personnel et demande de reporter les engagements structurants après la présidentielle. [La circulaire, ses exceptions et son calendrier d’application](/breves/budget-2027-reserve-precaution-bercy/) · [Circulaire, p. 1](https://www.budget.gouv.fr/documentation/file-download/34643#page=1).
 
 Le **18 décembre**, l’Assemblée nationale a rejeté les quatre motions de censure déposées après le recours au 49.3. Aucune motion n’a atteint les **288 voix requises**. Les deux projets sont donc considérés comme adoptés en lecture définitive à l’Assemblée nationale. [Compte rendu de la séance](https://www.assemblee-nationale.fr/dyn/17/comptes-rendus/seance/session-ordinaire-de-2026-2027/seance-du-vendredi-18-decembre-2026).
 

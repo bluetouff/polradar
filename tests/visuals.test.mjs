@@ -216,6 +216,28 @@ test('les rendez-vous conservent les communes réelles et les horaires inconnus'
   assert.equal(event('tondelier-arcueil-0917').time, null);
   assert.equal(event('ruffin-lyon-0425').time, '16:00');
 });
+test('le relevé Arcom accepte un en-tête répété à l’identique', () => {
+  const [names, kinds, genres, ...people] = csv.trimEnd().split('\n');
+  const repeated = [names, kinds, genres].map(
+    (row) => row + ';' + row.split(';').slice(2).join(';'),
+  );
+  assert.deepEqual(
+    compileArcom([...repeated, ...people].join('\n')),
+    compileArcom(csv),
+  );
+
+  const different = [...repeated];
+  different[2] = different[2].replace(/PROG$/, 'TOTAL');
+  assert.throws(
+    () => compileArcom([...different, ...people].join('\n')),
+    /Colonnes incohérentes/,
+  );
+  assert.throws(
+    () => compileArcom([...repeated, ...people, people[0] + ';-'].join('\n')),
+    /Colonnes incohérentes/,
+  );
+});
+
 test('le lecteur CSV refuse un grain modifié et préserve les valeurs absentes', () => {
   const [service] = compileArcom(csv);
   assert.equal(service.totalSeconds, 420);

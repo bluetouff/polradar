@@ -4720,5 +4720,25 @@
     "evidencePages": [
       1, 3, 5, 10, 11, 12, 15, 16, 17, 21, 22, 23, 36, 37, 40, 43, 50, 51, 54
     ]
+  },
+  "2471": {
+    "number": "10441",
+    "checked": "2026-12-22",
+    "sha256": "2f14d84c96de2c979050f79a86976c8cd88205a2d0348516c6514bf6ab6d0bd0",
+    "pages": [],
+    "scenarios": [],
+    "reason": "Effectif et dates en page 2, mode de recueil en page 4, préoccupations en page 7 et satisfaction pour chaque personnalité en page 21.",
+    "evidencePages": [2, 4, 7, 21],
+    "outsideSeries": true
+  },
+  "2473": {
+    "number": "10440",
+    "checked": "2026-12-22",
+    "sha256": "b3d27bf5e5dfbba671b07e0cb3ce23dfcbbbd8767f7d16db530f496bc6abfa77",
+    "pages": [],
+    "scenarios": [],
+    "reason": "Méthodologie en page 3. Les pages 6 et 7 donnent deux mesures de satisfaction dans les fonctions exercées, avec les parts brutes et redressées.",
+    "evidencePages": [3, 6, 7],
+    "outsideSeries": true
   }
 }

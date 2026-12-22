@@ -11287,5 +11287,95 @@
         ]
       }
     ]
+  },
+  {
+    "downloadId": "2471",
+    "number": "10441",
+    "category": "opinion",
+    "title": "Satisfaction à l’idée de voir différentes personnalités à l’Élysée",
+    "institute": "Ipsos bva",
+    "commissioner": "La Tribune Dimanche",
+    "fieldworkStart": "2026-12-16",
+    "fieldworkEnd": "2026-12-17",
+    "population": "1 000 personnes représentatives de la population française âgée de 18 ans et plus.",
+    "method": "Enquête en ligne par quotas de sexe, d’âge, de profession, de catégorie d’agglomération et de région.",
+    "methodPage": 4,
+    "pdfUrl": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10441-pres-barometre-ipsos-bva-la-tribune-du-dimanche-19-decembre.pdf",
+    "scope": "Baromètre Ipsos bva-CESI pour La Tribune Dimanche. Chaque personnalité est évaluée séparément. Les pourcentages de satisfaction ne sont pas des intentions de vote.",
+    "publication": {
+      "label": "Baromètre publié par Ipsos bva",
+      "date": "2026-12-19",
+      "url": "https://www.ipsos.com/fr-fr/barometre-politique-ipsos-bva-la-tribune-dimanche"
+    },
+    "tables": [
+      {
+        "title": "Personnes satisfaites si la personnalité accédait à la présidence",
+        "page": 21,
+        "question": "Pour chaque personnalité testée, les répondants indiquent s’ils seraient satisfaits ou mécontents de la voir devenir présidente ou président en 2027.",
+        "base": "Ensemble des 1 000 personnes interrogées.",
+        "results": [
+          { "label": "Marine Le Pen", "percentage": 33 },
+          { "label": "Jordan Bardella", "percentage": 33 },
+          { "label": "David Lisnard", "percentage": 24 },
+          { "label": "Raphaël Glucksmann", "percentage": 21 },
+          { "label": "Jean-Luc Mélenchon", "percentage": 19 },
+          { "label": "François Hollande", "percentage": 15 },
+          { "label": "Édouard Philippe", "percentage": 15 },
+          { "label": "Bruno Retailleau", "percentage": 14 },
+          { "label": "Gabriel Attal", "percentage": 14 }
+        ],
+        "note": "Somme des réponses « très satisfait » et « plutôt satisfait ». Par rapport à novembre, David Lisnard passe de 20 % à 24 %, Raphaël Glucksmann de 17 % à 21 %."
+      },
+      {
+        "title": "Les trois préoccupations les plus citées",
+        "page": 7,
+        "question": "Les personnes interrogées désignent les trois enjeux qui les préoccupent le plus à titre personnel.",
+        "base": "Ensemble des 1 000 personnes interrogées.",
+        "results": [
+          { "label": "Difficultés liées au pouvoir d’achat", "percentage": 49 },
+          { "label": "Avenir du système social", "percentage": 42 },
+          { "label": "Niveau de la dette et des déficits", "percentage": 33 }
+        ],
+        "note": "Trois réponses étaient possibles. La somme des pourcentages sur l’ensemble des choix peut dépasser 100 %."
+      }
+    ]
+  },
+  {
+    "downloadId": "2473",
+    "number": "10440",
+    "category": "opinion",
+    "title": "Satisfaction à l’égard d’Emmanuel Macron et de Sébastien Lecornu",
+    "institute": "Ifop/Endrix",
+    "commissioner": "L’Opinion",
+    "fieldworkStart": "2026-12-10",
+    "fieldworkEnd": "2026-12-18",
+    "population": "1 967 personnes représentatives de la population française âgée de 18 ans et plus.",
+    "method": "Questionnaire auto-administré en ligne, avec quotas de sexe, d’âge, de profession, de région et de taille d’unité urbaine.",
+    "methodPage": 3,
+    "pdfUrl": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10440-pres-indices-de-popularite-pr-pm-ifop-l-opinion-21-decembre.pdf",
+    "scope": "Indices de popularité dans leurs fonctions respectives. Pour chaque question, les chiffres redressés additionnent les réponses très et plutôt satisfaites ou mécontentes.",
+    "tables": [
+      {
+        "title": "Emmanuel Macron comme président de la République",
+        "page": 6,
+        "question": "Êtes-vous satisfait ou mécontent d’Emmanuel Macron comme président de la République ?",
+        "base": "Ensemble des 1 967 personnes interrogées.",
+        "results": [
+          { "label": "Satisfait", "percentage": 15.6 },
+          { "label": "Mécontent", "percentage": 84.4 }
+        ]
+      },
+      {
+        "title": "Sébastien Lecornu comme Premier ministre",
+        "page": 7,
+        "question": "Êtes-vous satisfait ou mécontent de Sébastien Lecornu comme Premier ministre ?",
+        "base": "Ensemble des 1 967 personnes interrogées.",
+        "results": [
+          { "label": "Satisfait", "percentage": 27.7 },
+          { "label": "Mécontent", "percentage": 72.4 }
+        ],
+        "note": "Les parts redressées de la notice sont arrondies. Leur somme peut dépasser 100 % de 0,1 point."
+      }
+    ]
   }
 ]
