@@ -1,6 +1,6 @@
 ---
-title: 'Budget 2027 : Bercy relève la réserve avant la présidentielle'
-description: 'La circulaire du 21 décembre porte de 5,5 % à 6,5 % le taux de réserve de droit commun hors dépenses de personnel. Elle demande de reporter les engagements structurants après l’élection.'
+title: 'Bercy relève la réserve de précaution du budget 2027'
+description: 'La circulaire du 21 décembre porte de 5,5 % à 6,5 % la réserve de précaution de droit commun hors dépenses de personnel. Elle demande de reporter les engagements structurants après l’élection.'
 event: 'budget-2027-reserve-precaution-bercy'
 published: '2026-12-22'
 draft: false
