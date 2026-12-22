@@ -3649,13 +3649,35 @@
   {
     "id": "veille-9dbf1a117fe8042bbec1",
     "date": "2026-12-22",
-    "title": "« Comparattal : comparez le programme de Gabriel Attal à celui des autres candidats »",
-    "description": "Publication de attalpresident.fr.",
+    "title": "Renaissance compare le programme de Gabriel Attal à ceux de cinq candidats",
+    "description": "Sur Comparattal, chaque fiche confronte une proposition du candidat à celle d’un adversaire. Le parti signe les analyses.",
     "kind": "past",
     "category": "programme",
     "dateKind": "publication",
     "candidates": ["attal"],
-    "sources": ["ed-src-9dbf1a117fe8042bbec1"],
-    "briefProposedOn": "2026-12-22"
+    "sources": [
+      "ed-src-9dbf1a117fe8042bbec1",
+      "renaissance-comparattal-accueil",
+      "renaissance-comparattal-methode"
+    ],
+    "briefProposedOn": "2026-12-22",
+    "publicationBrief": "2026-12-22"
+  },
+  {
+    "id": "kessaci-soutien-glucksmann-22-decembre",
+    "date": "2026-12-22",
+    "title": "Amine Kessaci quitte Les Écologistes et soutient Raphaël Glucksmann",
+    "description": "L’adjoint au maire de Marseille a annoncé le 22 décembre son départ du parti, au lendemain de sa démission du poste de porte-parole.",
+    "kind": "past",
+    "category": "candidature",
+    "dateKind": "publication",
+    "briefProposedOn": "2026-12-22",
+    "candidates": ["glucksmann", "melenchon"],
+    "sources": [
+      "bfmtv-kessaci-soutien-glucksmann-20261222",
+      "bfmtv-kessaci-depart-ecologistes-20261222",
+      "ecologistes-communique-coalition-20261213"
+    ],
+    "publicationBrief": "2026-12-22"
   }
 ]
