@@ -12044,8 +12044,8 @@ const scopedComplements: Record<string, Record<string, string>> = {
       'La déclaration précise le périmètre de l’aide. La livraison de matériel militaire figure dans une fiche distincte.',
     'roussel-pcf-demander-retrait-militaires-francais-ukraine-v1':
       'La demande porte sur le déploiement de militaires, et non sur la totalité de l’aide française.',
-    'lepen-poursuivre-formation-soldats-ukrainiens-materiel-francais-v1':
-      'La déclaration documente la formation au matériel et le maintien de l’aide humanitaire.',
+    'lepen-poursuivre-formation-soldats-ukrainiens-materiel-francais-v2':
+      'Sur LCP le 19 décembre, Marine Le Pen distingue les engagements financiers déjà pris des tranches supplémentaires. Elle dit vouloir maintenir les livraisons, l’aide humanitaire et la formation.',
     'patriotes-projet-porter-initiative-diplomatique-ukraine-moyen-orient-v1':
       'Le volet diplomatique est distinct de la proposition du parti d’arrêter les livraisons d’armes et les versements.',
     'asselineau-consulter-francais-referendum-soutien-ukraine-v1':
