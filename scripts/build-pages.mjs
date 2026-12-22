@@ -15,9 +15,14 @@ import {
 import path from 'node:path';
 import { gzipSync } from 'node:zlib';
 import { radarCutoff } from '../src/lib/radar/time.mjs';
+import { sourceCommit } from './release-revision.mjs';
 import {
   portraitInput,
   portraitAsset,
+  directoryAsset,
+  recordSources,
+  indirectSource,
+  stampRecord,
   reusablePair,
   matchesRecord,
 } from './measure-cache.mjs';
@@ -61,6 +66,8 @@ const fastInputs = new Set(
     'brief-illustrations',
     'brief-og-baseline',
     'english-briefs',
+    'english-campaign-events',
+    'english-source-titles',
     'sources',
     'versions',
     'meta',
@@ -134,7 +141,11 @@ function catalogue() {
     details = data('english-policy-details'),
     versions = data('versions'),
     sources = data('sources');
-  const sourceById = new Map(sources.map((s) => [s.id, s]));
+  const references = recordSources(
+    data('english-source-titles'),
+    sources,
+    data('programme-budgets'),
+  );
   const history = new Map();
   for (const v of versions) {
     if (!history.has(v.measureId)) history.set(v.measureId, []);
@@ -161,18 +172,15 @@ function catalogue() {
         m,
         translations[m.id],
         details[m.id],
+        references(m, history.get(m.id) ?? []),
         history.get(m.id),
         statementsByMeasure.get(m.id),
-        m.sourceRefs.map((ref) => sourceById.get(ref.sourceId)),
-        (history.get(m.id) ?? []).flatMap((v) =>
-          v.snapshot.sourceRefs.map((ref) => sourceById.get(ref.sourceId)),
-        ),
       ]),
     );
   }
   // Any rewrite to an existing source can also affect an indirect vote reference.
   const refs = Object.fromEntries(
-    sources.map((s) => [s.id, hash(JSON.stringify(s))]),
+    sources.map((s) => [s.id, hash(JSON.stringify(indirectSource(s)))]),
   );
   return { signatures, refs };
 }
@@ -199,7 +207,9 @@ function assets() {
         if (e.isDirectory()) return walk(name);
         if (!e.isFile()) throw Error('Ressource compilée non ordinaire');
         if (portraitAsset(name, candidates)) return [];
-        return [[name, hash(readFileSync(path.join(d, name)))]];
+        const bytes = readFileSync(path.join(d, name));
+        if (directoryAsset(name, bytes)) return [];
+        return [[name, hash(bytes)]];
       },
     );
   }
@@ -335,7 +345,7 @@ if (plan.size) {
           .replace(old[1], () => dates[1]);
         const target = targetFor(id, folder);
         directory(path.dirname(target));
-        atomic(target, html);
+        atomic(target, stampRecord(html, sourceCommit));
       }
     }
     restored = plan.size;
@@ -365,15 +375,18 @@ const english = new Set(readdirSync('dist/en/records'));
 for (const id of ids) {
   // Untranslated records always pass through Astro, even on a warm build.
   if (!english.has(id)) continue;
-  const blobs = [];
-  for (const [index, folder] of folders.entries()) {
-    const bytes = readFileSync(targetFor(id, folder));
-    const blob = hash(bytes);
-    if (!restored || plan.get(id)?.[index] !== blob)
+  // A verified template stays reusable across editions. Dates and the Git
+  // revision are refreshed on each restore, not baked back into the cache.
+  const reused = restored ? plan.get(id) : null;
+  const blobs =
+    reused ??
+    folders.map((folder) => {
+      const bytes = readFileSync(targetFor(id, folder));
+      const blob = hash(bytes);
       atomic(blobFor(blob), bytes);
-    current.add(blob + '.html');
-    blobs.push(blob);
-  }
+      return blob;
+    });
+  for (const blob of blobs) current.add(blob + '.html');
   pages[id] = { input: signatures[id], blobs };
 }
 atomic(

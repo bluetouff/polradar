@@ -9,6 +9,7 @@ import {
   packSearchCatalogue,
 } from '../src/lib/search-inverted.mjs';
 import { sourceCommit } from './release-revision.mjs';
+import { stampRecord } from './measure-cache.mjs';
 import path from 'node:path';
 import { z } from 'astro/zod';
 import { dateSchema } from '../src/lib/schema.mjs';
@@ -165,15 +166,7 @@ for (const file of pages) {
       (section === 'en' && subpage === 'records' && enRecord)) &&
     sourceCommit
   ) {
-    const stamped = html
-      .replace(
-        /<meta name="polradar-copy-revision" content="[a-f0-9]{40}">/g,
-        '',
-      )
-      .replace(
-        '</head>',
-        `<meta name="polradar-copy-revision" content="${sourceCommit}"></head>`,
-      );
+    const stamped = stampRecord(html, sourceCommit);
     if (stamped !== html) {
       html = stamped;
       await writeFile(file, html);
