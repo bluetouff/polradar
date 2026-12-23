@@ -43,6 +43,10 @@ export const portraitLinks = {
     label: 'Présentation illustrée du candidat',
     url: 'https://www.xn--lepeuplefranais2027-hyb.fr/',
   },
+  durif: {
+    label: 'Photographie de Sylvain Durif dans La Dépêche du Midi',
+    url: 'https://www.ladepeche.fr/article/2012/12/21/1520339-bugarach-deux-personnes-interpellees-avec-des-machettes-et-des-masques-a-gaz.html',
+  },
   franck: {
     label: 'Portrait de Franck publié par La Force Citoyenne',
     url: 'https://france-2027.fr/presentation',

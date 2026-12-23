@@ -166,6 +166,7 @@ test('les portraits revus sont chargés localement et crédités sans JavaScript
       'brant',
       'cheve',
       'dupuy',
+      'durif',
       'henin',
       'petit',
       'tranchant',
@@ -211,6 +212,7 @@ test('les portraits revus sont chargés localement et crédités sans JavaScript
     await expect(
       page.locator('#cheve').getByRole('link', { name: /Source du portrait/ }),
     ).toHaveAttribute('href', 'https://joelcheve.fr/');
+    await expect(page.locator('#durif')).toContainText('Éric Cabanis / AFP');
 
     await page.goto('/candidats/raeymaekers/');
     const photo = page.locator('.profile-portrait img');
