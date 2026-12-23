@@ -193,6 +193,9 @@ def archive_prefix(compressed, expected_sha):
 @contextmanager
 def bounded_tar(archive, *, expected_sha=None, staging=None, budget=None, expanded_bytes=None):
     """Check the complete gzip stream, including bytes after the TAR end markers."""
+    if expanded_bytes is not None and (budget is None or type(expanded_bytes) is not int
+                                       or not 0 < expanded_bytes <= min(budget.expanded, SEGMENT_MAX_EXPANDED)):
+        raise ValueError('Invalid segment expanded size')
     if len(archive) > (budget.compressed if budget else PARTITIONED_MAX_ARCHIVE):
         raise ValueError('Compressed archive too large')
     with gzip.GzipFile(fileobj=io.BytesIO(archive)) as compressed:
@@ -206,14 +209,15 @@ def bounded_tar(archive, *, expected_sha=None, staging=None, budget=None, expand
         if expanded_bytes is not None:
             ceiling, error = expanded_bytes, 'Invalid segment expanded size'
         if staging is not None:
-            # Keep space for the installed edition while the temporary TAR is still open.
+            # Retain the same disk reserve even for memory-backed segments.
             space = shutil.disk_usage(staging).free // 2
             if space < ceiling:
                 ceiling, error = space, 'Insufficient staging disk space'
         remaining = ceiling - len(prefix)
         if remaining < 0:
             raise ValueError(error)
-        with tempfile.TemporaryFile(dir=staging) as expanded:
+        # Only a single size-checked segment fits here. Large legacy TARs stay on disk.
+        with (io.BytesIO() if expanded_bytes is not None else tempfile.TemporaryFile(dir=staging)) as expanded:
             expanded.write(prefix)
             while True:
                 chunk = compressed.read(min(64 * 1024, remaining + 1))
@@ -311,13 +315,22 @@ def digest_stream(stream):
     return checksum.hexdigest()
 
 
+def missing_parents(name, known):
+    """Return parents of a validated archive path up to the first known directory."""
+    parents = []
+    parent = name.rpartition('/')[0]
+    while parent and parent not in known:
+        parents.append(parent)
+        parent = parent.rpartition('/')[0]
+    return parents
+
+
 def installed_space(sizes, destination):
     fs = os.statvfs(destination)
     block = fs.f_frsize or fs.f_bsize
     dirs = set()
     for name in sizes:
-        dirs.update(PurePosixPath(name).parents)
-    dirs.discard(PurePosixPath('.'))
+        dirs.update(missing_parents(name, dirs))
     blocks = sum((size + block - 1) // block for size in sizes.values()) + len(dirs)
     return blocks * block
 
@@ -361,13 +374,18 @@ def validate_build(sizes, open_member, expected_sha):
     return surface_hashes(manifest)
 
 
-def extract_members(names, open_member, destination):
+def extract_members(names, open_member, destination, directories):
+    # The staging root remains private. Never reuse a directory we didn't create.
+    root = os.fspath(destination)
     for name in names:
-        target = destination / name
-        target.parent.mkdir(parents=True, exist_ok=True, mode=0o755)
-        with open_member(name) as source, target.open('xb') as output:
+        for parent in reversed(missing_parents(name, directories)):
+            path = os.path.join(root, parent)
+            os.mkdir(path, 0o755)
+            os.chmod(path, 0o755)
+            directories.add(parent)
+        with open_member(name) as source, open(os.path.join(root, name), 'xb') as output:
             shutil.copyfileobj(source, output, length=64 * 1024)
-        target.chmod(0o644)
+            os.fchmod(output.fileno(), 0o644)
 
 
 def verify_surfaces(destination, sizes, hashes, parts):
@@ -379,9 +397,6 @@ def verify_surfaces(destination, sizes, hashes, parts):
         with (destination / name).open('rb') as stream:
             if digest_stream(stream) != digest:
                 raise ValueError(f'Public surface checksum mismatch: {name}')
-    for directory in destination.rglob('*'):
-        if directory.is_dir():
-            directory.chmod(0o755)
 
 
 def extract_static(archive, destination, expected_sha):
@@ -402,7 +417,7 @@ def extract_static(archive, destination, expected_sha):
             installed[CORPUS] = parts['bytes']
         if shutil.disk_usage(destination).free < installed_space(installed, destination):
             raise ValueError('Insufficient staging disk space')
-        extract_members((name for name in installed if name != CORPUS or parts is None), open_member, destination)
+        extract_members((name for name in installed if name != CORPUS or parts is None), open_member, destination, set())
         if parts is not None:
             assemble_corpus(open_member, destination / CORPUS, parts)
     verify_surfaces(destination, sizes, hashes, parts)
@@ -464,8 +479,9 @@ def verify_segment(entry, archive):
 
 
 def extract_segmented(segments, destination, expected_sha, load_segment):
-    """Prepare one private edition, spooling only one bounded TAR at a time."""
+    """Prepare one private edition with one bounded TAR in memory at a time."""
     sizes = {}
+    directories = set()
     budget = segment_budget()
     for entry in segments:
         archive = load_segment(entry)
@@ -481,7 +497,7 @@ def extract_segmented(segments, destination, expected_sha, load_segment):
             def open_tar_member(name):
                 return bundle.extractfile(members[name])
 
-            extract_members(current, open_tar_member, destination)
+            extract_members(current, open_tar_member, destination, directories)
             sizes.update(current)
         del archive
 

@@ -51,6 +51,62 @@ def github_asset(name, data):
 
 
 class SegmentedReleaseTests(unittest.TestCase):
+    def test_only_bounded_segments_use_memory_and_check_the_complete_gzip(self):
+        entry, raw = segment('api', [('api/data.json', b'{}')])
+        length = entry['expandedBytes']
+        budget = deployment.segment_budget()
+        with patch.object(tempfile, 'TemporaryFile', side_effect=AssertionError('unexpected disk TAR')):
+            with deployment.bounded_tar(raw, budget=budget, expanded_bytes=length) as (bundle, _):
+                self.assertEqual(bundle.getnames(), ['api/data.json'])
+            for size in (False, 0, length - 1, length + 1, deployment.SEGMENT_MAX_EXPANDED + 1):
+                with self.subTest(size=size), self.assertRaisesRegex(ValueError, 'expanded size'):
+                    with deployment.bounded_tar(raw, budget=budget, expanded_bytes=size):
+                        self.fail('unexpected segment size accepted')
+            with self.assertRaisesRegex(ValueError, 'expanded size'):
+                with deployment.bounded_tar(raw + gzip.compress(b'x'), budget=budget, expanded_bytes=length):
+                    self.fail('trailing gzip data accepted')
+            with self.assertRaises(EOFError):
+                with deployment.bounded_tar(raw[:-1], budget=budget, expanded_bytes=length):
+                    self.fail('truncated gzip trailer accepted')
+        with patch.object(tempfile, 'TemporaryFile', wraps=tempfile.TemporaryFile) as disk:
+            with deployment.bounded_tar(raw, budget=budget):
+                disk.assert_called_once()
+
+    def test_segment_disk_reserve_remains_mandatory(self):
+        entry, raw = segment('api', [('api/data.json', b'{}')])
+        space = SimpleNamespace(free=2 * entry['expandedBytes'] - 1)
+        with tempfile.TemporaryDirectory() as tmp, patch.object(deployment.shutil, 'disk_usage', return_value=space):
+            with self.assertRaisesRegex(ValueError, 'Insufficient staging disk'):
+                deployment.extract_segmented([entry], Path(tmp), SHA, lambda _: raw)
+            self.assertEqual(list(Path(tmp).iterdir()), [])
+
+    def test_shared_directories_permissions_and_exclusive_creation(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            directories = set()
+            names = ['api/a/one.json', 'api/a/two.json', 'api/b/three.json', 'index.html']
+            previous = os.umask(0o077)
+            try:
+                for name in names:
+                    deployment.extract_members([name], lambda _: io.BytesIO(b'x'), root, directories)
+            finally:
+                os.umask(previous)
+            self.assertEqual(root.stat().st_mode & 0o777, 0o700)
+            self.assertEqual(directories, {'api', 'api/a', 'api/b'})
+            for name in directories:
+                self.assertEqual((root / name).stat().st_mode & 0o777, 0o755)
+            for name in names:
+                self.assertEqual((root / name).stat().st_mode & 0o777, 0o644)
+            fs = os.statvfs(root)
+            self.assertEqual(deployment.installed_space(dict.fromkeys(names, 1), root),
+                             7 * (fs.f_frsize or fs.f_bsize))
+            (root / 'link').symlink_to(root / 'api', target_is_directory=True)
+            for name in ('api/a/one.json', 'link/other.json', 'index.html/other.json'):
+                with self.subTest(name=name), self.assertRaises(FileExistsError):
+                    deployment.extract_members([name], lambda _: io.BytesIO(b'y'), root, directories)
+            self.assertEqual((root / names[0]).read_bytes(), b'x')
+            self.assertFalse((root / 'api/other.json').exists())
+
     def test_reader_exceptions_only_apply_to_named_segmented_exports(self):
         for path, limit in [('api/dossiers.json', 20 << 20), ('api/presentations-en.json', 12 << 20),
                             ('api/relations-documentaires.json', 12 << 20)]:
