@@ -11,7 +11,7 @@ export const portraitLinks = {
   },
   baramoto: {
     label: 'Portrait sur le site de Sonni Baramoto',
-    url: 'https://baramoto2027.fr/',
+    url: 'https://baramoto2027.fr/#sonni',
   },
   barthassarady: {
     label: 'Portrait sur le site de Gilbert Barthassarady',
@@ -23,7 +23,7 @@ export const portraitLinks = {
   },
   biaut: {
     label: 'Portrait sur le site de Patrick Biaut',
-    url: 'https://unnouvelespoir.fr/',
+    url: 'https://unnouvelespoir.fr/patrick-biaut',
   },
   billetdoux: {
     label: 'Vidéo de candidature',
