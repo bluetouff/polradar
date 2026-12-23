@@ -8,9 +8,6 @@ on:
 permissions:
   contents: read
   actions: read
-concurrency:
-  group: polradar-public-verification
-  cancel-in-progress: true
 
 jobs:
   verify:
@@ -18,7 +15,11 @@ jobs:
     if: >-
       github.event.workflow_run.conclusion == 'success' &&
       github.event.workflow_run.event == 'push' &&
-      github.event.workflow_run.head_repository.full_name == github.repository
+      github.event.workflow_run.head_repository.full_name == github.repository &&
+      github.event.workflow_run.head_sha == github.sha
+    concurrency:
+      group: polradar-public-verification
+      cancel-in-progress: true
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:

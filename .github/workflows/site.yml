@@ -7,14 +7,19 @@ on:
 
 permissions: {}
 concurrency:
-  group: site-${{ github.ref }}
-  cancel-in-progress: true
+  # Keep one running publication and only the newest pending push.
+  # Manual checks must never replace a pending deployment.
+  group: site-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name != 'push' }}
 
 jobs:
   validate:
     name: Validate
     runs-on: ubuntu-latest
     timeout-minutes: 55
+    outputs:
+      archived: ${{ steps.upload.outcome }}
+      published: ${{ steps.history.outputs.published }}
     permissions:
       contents: read
     steps:
@@ -52,16 +57,43 @@ jobs:
             polradar-renders-v2-${{ steps.cache-date.outputs.shared }}-
       - run: npm run security:audit
       - run: npx --no-install playwright install --with-deps chromium
+      - name: Vérifier la révision avant compilation
+        id: ready
+        run: |
+          current=$(python3 .github/site-head.py)
+          echo "current=$current" >> "$GITHUB_OUTPUT"
       - name: Relever la dernière édition publique du Radar
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && steps.ready.outputs.current == 'true'
         run: node scripts/prepare-radar-history.mjs
       - name: Vérifier le format et construire le site
-        run: python3 .github/site-checks.py build
+        if: steps.ready.outputs.current == 'true'
+        id: compilation
+        run: python3 .github/site-checks.py build --watch-main
       - name: Preserve published history
+        id: history
+        if: steps.compilation.outputs.build == 'success'
         env:
           HISTORY_BASE: ${{ github.event.pull_request.base.sha || github.event.before || github.sha }}
-        run: node scripts/check-history.mjs
+        run: |
+          set -euo pipefail
+          node scripts/check-history.mjs
+          if [[ "$GITHUB_EVENT_NAME" == push ]]; then
+            published=$(node -p "require('./.cache/polradar-radar-history.json').previous?.sourceCommit")
+            [[ "$published" =~ ^[0-9a-f]{40}$ ]]
+            git merge-base --is-ancestor "$published" "$GITHUB_SHA"
+            if [[ "$published" != "$HISTORY_BASE" ]]; then
+              HISTORY_BASE="$published" node scripts/check-history.mjs
+            fi
+            echo "published=$published" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Vérifier la révision avant les mesures et le paquet
+        id: built
+        if: steps.history.outcome == 'success'
+        run: |
+          current=$(python3 .github/site-head.py)
+          echo "current=$current" >> "$GITHUB_OUTPUT"
       - name: Vérifier les budgets du navigateur en laboratoire
+        if: steps.built.outputs.current == 'true'
         run: |
           set -euo pipefail
           mkdir -p artifacts
@@ -76,10 +108,12 @@ jobs:
           done
           node scripts/measure-browser-budget.mjs http://127.0.0.1:44321 2 --check > artifacts/browser-budget.jsonl
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        if: steps.built.outputs.current == 'true'
         with:
           go-version-file: mcp/go.mod
           cache-dependency-path: mcp/go.sum
       - name: Comparer l’index compact au catalogue de référence
+        if: steps.built.outputs.current == 'true'
         run: |
           set -euo pipefail
           mkdir -p artifacts
@@ -89,6 +123,7 @@ jobs:
           fi
           node scripts/benchmark-recherche-compacte.mjs dist "${search[@]}" | tee artifacts/search-growth.json
       - name: Mesurer la croissance des pages, de l’index et des relations
+        if: steps.built.outputs.current == 'true'
         run: |
           set -euo pipefail
           mkdir -p artifacts
@@ -98,7 +133,7 @@ jobs:
           fi
           python3 scripts/test-site-growth.py dist "${growth[@]}" | tee artifacts/site-growth.jsonl
       - name: Retrouver la capacité de la publication précédente
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && steps.built.outputs.current == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
@@ -109,7 +144,14 @@ jobs:
           else
             echo 'Référence de capacité indisponible sur la dernière publication.'
           fi
+      - name: Vérifier la révision avant archivage
+        id: measured
+        if: steps.built.outputs.current == 'true'
+        run: |
+          current=$(python3 .github/site-head.py)
+          echo "current=$current" >> "$GITHUB_OUTPUT"
       - name: Construire l’archive du commit testé
+        if: steps.measured.outputs.current == 'true'
         env:
           GSC_VERIFICATION_FILE: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && secrets.GSC_VERIFICATION_FILE || '' }}
           SITE_TRANSPORT: ${{ github.event_name == 'push' && (vars.POLRADAR_SITE_TRANSPORT || 'legacy') || 'segmented' }}
@@ -125,15 +167,22 @@ jobs:
         if: github.event_name != 'push' || github.ref != 'refs/heads/main'
         run: python3 .github/site-checks.py archive
       - name: Conserver les rendus validés de main
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && steps.renders.outputs.cache-hit != 'true'
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && steps.measured.outputs.current == 'true' && steps.renders.outputs.cache-hit != 'true'
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: |
             .cache/polradar-pages
             .cache/polradar-og
           key: ${{ steps.renders.outputs.cache-primary-key }}
+      - name: Vérifier la révision avant le transfert
+        id: packaged
+        if: steps.measured.outputs.current == 'true'
+        run: |
+          current=$(python3 .github/site-head.py)
+          echo "current=$current" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        id: upload
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && steps.packaged.outputs.current == 'true'
         with:
           name: validated-site
           path: |
@@ -153,10 +202,13 @@ jobs:
 
   verify_archive:
     name: Vérification ${{ matrix.suite }}
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && needs.validate.outputs.archived == 'success'
     needs: validate
     runs-on: ubuntu-latest
     timeout-minutes: 35
+    outputs:
+      navigateur: ${{ steps.browser.outputs.navigateur }}
+      mcp: ${{ steps.contracts.outputs.mcp }}
     permissions:
       contents: read
     strategy:
@@ -188,33 +240,43 @@ jobs:
           npx --no-install playwright install --with-deps chromium
       - name: Tester la version extraite par le déployeur
         if: matrix.suite == 'navigateur'
-        run: python3 .github/site-checks.py browser
+        id: browser
+        run: python3 .github/site-checks.py browser --watch-main
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         if: matrix.suite == 'mcp'
         with:
           go-version-file: mcp/go.mod
           cache: false
       - name: Vérifier les contrats MCP
+        id: contracts
         if: matrix.suite == 'mcp'
         env:
           BASE_REVISION: ${{ github.event.before || '' }}
+          PUBLISHED_REVISION: ${{ needs.validate.outputs.published }}
         run: |
           set -euo pipefail
           options=()
           # Les publications de contenu gardent tous les tests documentaires.
           # Les changements de code et les bases inconnues gardent aussi la détection des courses.
-          if [[ "$GITHUB_EVENT_NAME" == push && "$BASE_REVISION" =~ ^[0-9a-f]{40}$ ]] &&
-             git merge-base --is-ancestor "$BASE_REVISION" "$GITHUB_SHA" &&
-             git diff --quiet --no-renames "$BASE_REVISION" "$GITHUB_SHA" -- . \
-               ':(exclude,glob)src/content/**/*.md' ':(exclude,glob)src/data/**/*.json'; then
+          content_only() {
+            [[ "$1" =~ ^[0-9a-f]{40}$ ]] &&
+              git merge-base --is-ancestor "$1" "$GITHUB_SHA" &&
+              git diff --quiet --no-renames "$1" "$GITHUB_SHA" -- . \
+                ':(exclude,glob)src/content/**/*.md' ':(exclude,glob)src/data/**/*.json'
+          }
+          if [[ "$GITHUB_EVENT_NAME" == push ]] && content_only "$BASE_REVISION" && content_only "$PUBLISHED_REVISION"; then
             options=(--no-race)
           fi
-          python3 .github/site-checks.py mcp "${options[@]}"
+          python3 .github/site-checks.py mcp --watch-main "${options[@]}"
 
   publish:
     name: Publish static release
     needs: [validate, verify_archive]
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && needs.verify_archive.result == 'success'
+    if: >-
+      github.event_name == 'push' && github.ref == 'refs/heads/main' &&
+      needs.verify_archive.result == 'success' &&
+      needs.verify_archive.outputs.navigateur == 'success' &&
+      needs.verify_archive.outputs.mcp == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -228,6 +290,7 @@ jobs:
           persist-credentials: false
           sparse-checkout: |
             .github/node-version
+            .github/site-head.py
             scripts/check-poll-publication.mjs
             src/lib/poll-publication.mjs
             src/data/fenetres-sondages.json
@@ -238,15 +301,23 @@ jobs:
       - name: Vérifier la fenêtre sur toute la durée du job
         id: poll-gate
         run: node scripts/check-poll-publication.mjs 5
+      - name: Vérifier la révision avant attestation
+        id: release
+        run: |
+          current=$(python3 .github/site-head.py)
+          echo "current=$current" >> "$GITHUB_OUTPUT"
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        if: steps.release.outputs.current == 'true'
         with:
           name: validated-site
           path: artifacts
       - id: provenance
+        if: steps.release.outputs.current == 'true'
         uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
         with:
           subject-path: ${{ hashFiles('artifacts/site-segments.json') != '' && 'artifacts/site-segments.json' || 'artifacts/site.tar.gz' }}
       - name: Publish once per commit
+        if: steps.release.outputs.current == 'true'
         working-directory: artifacts
         env:
           GH_TOKEN: ${{ github.token }}
@@ -277,6 +348,9 @@ jobs:
             echo 'This commit already has a release; no asset is overwritten.'
             exit 0
           fi
+          current=$(python3 ../.github/site-head.py)
+          if [[ "$current" == false ]]; then exit 0; fi
+          [[ "$current" == true ]]
           node ../scripts/check-poll-publication.mjs 2
           gh release create "$tag" "${site_assets[@]}" site-capacity.json polradar-goaccess.tar.gz polradar-goaccess.sha256 corpus-v1.tar.gz corpus-v1.sha256 datagouv-documents.json radar-v1.json \
             --target "$SOURCE_SHA" --title "Site ${SOURCE_SHA:0:12}" \

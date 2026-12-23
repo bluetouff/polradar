@@ -1,7 +1,9 @@
 import runpy
 import signal
+import subprocess
 import unittest
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from unittest.mock import Mock, call, patch
 
 CHECKS = runpy.run_path(str(Path(__file__).resolve().parents[2] / '.github/site-checks.py'))
@@ -96,3 +98,64 @@ class SiteChecks(unittest.TestCase):
         with patch('subprocess.Popen', side_effect=children), patch('os.killpg'), patch('time.sleep'):
             with self.assertRaisesRegex(SystemExit, 'compatibility'):
                 RUN([[('A', 'browser')], [('B', 'contract'), ('compatibility', 'legacy')]])
+
+
+class MainPublication(unittest.TestCase):
+    def test_only_exact_remote_main_matches(self):
+        current = runpy.run_path(str(Path(CHECKS['__file__']).with_name('site-head.py')))['current']
+        sha = 'a' * 40
+        ref = sha + '\trefs/heads/main\n'
+        with patch('subprocess.check_output', return_value=ref) as git:
+            self.assertTrue(current(sha))
+            self.assertFalse(current('b' * 40))
+            for invalid in ('', ref * 2, ref.replace('main', 'other'), ref[1:]):
+                git.return_value = invalid
+                with self.assertRaises(ValueError):
+                    current(sha)
+            with self.assertRaises(ValueError):
+                current(sha + '\n')
+            timeout = subprocess.TimeoutExpired('git', 10)
+            git.side_effect = [timeout, ref]
+            self.assertTrue(current(sha))
+            git.side_effect = timeout
+            with self.assertRaises(subprocess.TimeoutExpired):
+                current(sha)
+
+    def test_superseded_suite_stops_its_children_and_never_completes(self):
+        child = Mock(pid=123)
+        child.poll.return_value = None
+        current = Mock(side_effect=[True, False])
+        with patch('subprocess.Popen', return_value=child) as spawn, patch('os.killpg') as stop, \
+             patch('time.monotonic', side_effect=[1, 1, 2, 20, 92]), patch('time.sleep'):
+            self.assertFalse(RUN([[('first', 'test'), ('next', 'test')]], current))
+        spawn.assert_called_once()
+        self.assertIn(call(child.pid, signal.SIGTERM), stop.call_args_list)
+        child.wait.assert_called_once()
+        self.assertEqual(current.call_count, 2)
+
+    def test_only_finished_stages_set_their_own_output(self):
+        with TemporaryDirectory() as tmp:
+            output = Path(tmp) / 'outputs'
+            for stage, key in [('build', 'build'), ('browser', 'navigateur'), ('mcp', 'mcp')]:
+                for finished in (False, True):
+                    output.write_text('')
+                    with self.subTest(stage=stage, finished=finished), \
+                         patch.dict(CHECKS['main'].__globals__, run_checks=Mock(return_value=finished)), \
+                         patch.dict('os.environ', GITHUB_EVENT_NAME='push', GITHUB_OUTPUT=str(output), GITHUB_SHA='a' * 40), \
+                         patch('sys.argv', ['site-checks.py', stage, '--watch-main']), \
+                         patch('pathlib.Path.mkdir'), \
+                         patch('runpy.run_path', return_value={'extract_release': Mock(), 'current': Mock()}):
+                        CHECKS['main']()
+                        self.assertEqual(output.read_text(), f'{key}=success\n' if finished else '')
+
+    def test_release_depends_on_both_complete_suites_and_current_revision(self):
+        workflows = Path(CHECKS['__file__']).parent / 'workflows'
+        workflow = (workflows / 'site.yml').read_text()
+        self.assertIn("cancel-in-progress: ${{ github.event_name != 'push' }}", workflow)
+        self.assertIn("steps.compilation.outputs.build == 'success'", workflow)
+        self.assertIn("needs.validate.outputs.archived == 'success'", workflow)
+        publish = workflow.split('\n  publish:\n')[1]
+        for suite in ('mcp', 'navigateur'):
+            self.assertIn(f"needs.verify_archive.outputs.{suite} == 'success'", publish)
+        self.assertLess(publish.index('python3 ../.github/site-head.py'), publish.index('gh release create'))
+        self.assertIn('github.event.workflow_run.head_sha == github.sha', (workflows / 'verify-site.yml').read_text())

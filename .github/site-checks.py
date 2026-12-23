@@ -1,5 +1,6 @@
 """Run both checks locally or verify one suite on a dedicated CI runner."""
 import argparse
+from functools import partial
 import os
 from pathlib import Path
 import runpy
@@ -8,11 +9,19 @@ import subprocess
 import time
 
 
-def run_checks(groups):
+def run_checks(groups, current=None):
+    next_check = 0
     pending = [list(group) for group in groups]
     active = {}
     try:
         while any(pending) or active:
+            # A newer push can replace the pending run while the suites run.
+            # Only a complete suite may report success to the release job.
+            if current and time.monotonic() >= next_check:
+                if not current():
+                    print('::notice::Contrôles interrompus, une révision plus récente prend le relais.')
+                    return False
+                next_check = time.monotonic() + 90
             for index, commands in enumerate(pending):
                 if index not in active and commands:
                     label, *argv = commands.pop(0)
@@ -42,6 +51,7 @@ def run_checks(groups):
                 time.sleep(0.5)
         for process, _, _ in active.values():
             process.wait()
+    return True
 
 
 def stop(signum, _frame):
@@ -49,13 +59,31 @@ def stop(signum, _frame):
     raise SystemExit(128 + signum)
 
 
+def run_stage(args, groups):
+    if not args.watch_main:
+        run_checks(groups)
+        return
+    current = None
+    if os.environ['GITHUB_EVENT_NAME'] == 'push':
+        head = runpy.run_path(str(Path(__file__).with_name('site-head.py')))
+        current = partial(head['current'], os.environ['GITHUB_SHA'])
+
+    if run_checks(groups, current):
+        suite = 'navigateur' if args.stage == 'browser' else args.stage
+        with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as output:
+            print(f'{suite}=success', file=output)
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("stage", choices=("build", "archive", "browser", "mcp"))
     parser.add_argument("--no-race", action="store_true")
+    parser.add_argument("--watch-main", action="store_true")
     args = parser.parse_args()
+    if args.watch_main and args.stage == 'archive':
+        parser.error('Surveillance réservée aux contrôles de publication')
     if args.stage == "build":
-        run_checks([
+        run_stage(args, [
             [("format", "npm", "run", "format:check")],
             [("validation et compilation", "npm", "run", "validate")],
         ])
@@ -78,7 +106,7 @@ def main():
             ("MCP", "python3", "scripts/test-mcp-release.py", *options, archive),
             ("compatibilité", "python3", "scripts/test-mcp-compatibility.py", archive),
         ])
-    run_checks(groups)
+    run_stage(args, groups)
 
 
 if __name__ == "__main__":
