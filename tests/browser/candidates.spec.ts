@@ -147,7 +147,7 @@ test('les portraits, crédits et fiches restent disponibles sans JavaScript', as
   await context.close();
 });
 
-test('la galerie ouvre les portraits à la source et affiche le portrait CC0 crédité', async ({
+test('les nouveaux portraits sont chargés localement et crédités sans JavaScript', async ({
   browser,
 }) => {
   const context = await browser.newContext({
@@ -158,7 +158,7 @@ test('la galerie ouvre les portraits à la source et affiche le portrait CC0 cr�
     const page = await context.newPage();
     await page.goto('/candidats/');
     const gallery = page.locator('.candidate-gallery');
-    for (const id of [
+    const newPortraits = [
       'alric',
       'baramoto',
       'barthassarady',
@@ -169,31 +169,24 @@ test('la galerie ouvre les portraits à la source et affiche le portrait CC0 cr�
       'petit',
       'tranchant',
       'zieba',
-    ]) {
+    ];
+    for (const id of newPortraits) {
       const candidate = active.find((row) => row.id === id)!;
       const card = gallery.locator('.person').filter({
         has: page.getByRole('heading', { name: candidate.name, exact: true }),
       });
-      const link = card.getByRole('link', {
-        name: `Voir le portrait de ${candidate.name} à la source`,
-      });
-      await expect(card.locator('img')).toHaveCount(0);
-      await expect(link).toBeVisible();
-      await expect(link).toHaveAttribute('href', portraitLinks[id]!.url);
+      const photo = card.locator('img');
+      await expect(photo).toHaveAttribute(
+        'src',
+        new RegExp(`^/_astro/${id}\\.`),
+      );
+      await photo.scrollIntoViewIfNeeded();
+      await expect
+        .poll(() =>
+          photo.evaluate((img) => (img as HTMLImageElement).naturalWidth),
+        )
+        .toBeGreaterThan(0);
     }
-
-    const alric = gallery.getByRole('link', {
-      name: 'Voir le portrait de Sophie Alric à la source',
-    });
-    await gallery
-      .locator('.person')
-      .filter({
-        has: page.getByRole('heading', { name: 'Sophie Alric', exact: true }),
-      })
-      .locator('[data-person-link]')
-      .focus();
-    await page.keyboard.press('Tab');
-    await expect(alric).toBeFocused();
     expect(
       await page.locator('html').evaluate((node) => node.scrollWidth),
     ).toBeLessThanOrEqual(360);
@@ -205,6 +198,16 @@ test('la galerie ouvre les portraits à la source et affiche le portrait CC0 cr�
       }),
     });
     await expect(raeymaekers.locator('img')).toBeVisible();
+    await page.goto('/candidats/alric/');
+    await expect(page.locator('.profile-portrait img')).toBeVisible();
+    await page.getByRole('link', { name: /Photo.*crédits/ }).click();
+    for (const id of newPortraits) {
+      const credit = page.locator('#' + id);
+      await expect(
+        credit.getByRole('link', { name: /Source du portrait/ }),
+      ).toHaveAttribute('href', portraitLinks[id]!.url);
+    }
+
     await page.goto('/candidats/raeymaekers/');
     const photo = page.locator('.profile-portrait img');
     await expect(photo).toBeVisible();

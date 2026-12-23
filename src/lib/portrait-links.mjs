@@ -6,16 +6,16 @@ export const portraitLinks = {
     url: 'https://www.parti-reussirensemble.fr/',
   },
   alric: {
-    label: 'Portrait de Sophie Alric sur 2027 Présidentielle',
-    url: 'https://2027presidentielle.fr/sophie-alric',
+    label: 'Portrait publié par Sophie Alric sur Change.org',
+    url: 'https://www.change.org/p/s-unir-aux-c%C3%B4t%C3%A9s-de-sophie-alric-pour-la-libert%C3%A9-et-la-paix',
   },
   baramoto: {
     label: 'Portrait sur le site de Sonni Baramoto',
     url: 'https://baramoto2027.fr/#sonni',
   },
   barthassarady: {
-    label: 'Portrait sur le site de Gilbert Barthassarady',
-    url: 'https://www.gilbertpresident.fr/',
+    label: 'Portrait de Gilbert Barthassarady dans Va-Infos',
+    url: 'https://www.va-infos.fr/2026/09/02/gilbert-barthassarady-un-elu-dopposition-a-sin-le-noble-candidat-a-la-presidentielle-2027/',
   },
   bascunana: {
     label: 'Portrait de profil publié par le PIC',
@@ -32,8 +32,8 @@ export const portraitLinks = {
     url: 'https://billetdoux2027.fr/',
   },
   brant: {
-    label: 'Portrait de Thomas Brant sur 2027 Présidentielle',
-    url: 'https://2027presidentielle.fr/thomas-brant',
+    label: 'Portrait de Thomas Brant dans Le Petit Journal',
+    url: 'https://lepetitjournal.com/madrid/communaute/legislatives-5eme-fde-2025-thomas-brant-depute-realites-quotidiennes-lois-422373',
   },
   cheve: {
     label: 'Lettre de présentation de Joël Chevé (p. 4)',
@@ -125,23 +125,23 @@ export const portraitLinks = {
     contactNote: 'Le site de candidature indique que ses droits sont réservés.',
   },
   henin: {
-    label: 'Portrait d’Eymeric Hénin sur 2027 Présidentielle',
-    url: 'https://2027presidentielle.fr/eymeric-henin',
+    label: 'Portrait publié par Eymeric Hénin sur son profil Linktree',
+    url: 'https://linktr.ee/yeahmirc',
   },
   petit: {
     label: 'Portrait sur le site de Philippe Petit',
     url: 'https://petit2027.fr/',
   },
   dupuy: {
-    label: 'Portrait de Martin Dupuy dans Nous Autres',
-    url: 'https://nous-autres.fr/nos-actus/martin-dupuy-interview-presidentielle-2027/',
+    label: 'Portrait de Martin Dupuy à la une de La Provence, édition Vaucluse',
+    url: 'https://repop2027.fr/',
   },
   tranchant: {
     label: 'Portrait sur le site de Gabriel Tranchant',
     url: 'https://tranchant2027.fr/',
   },
   zieba: {
-    label: 'Portrait de Pierre-Frédéric Zieba sur 2027 Présidentielle',
-    url: 'https://2027presidentielle.fr/pierre-frederic-zieba',
+    label: 'Portrait de Pierre-Frédéric Zieba publié par Place Gre’net',
+    url: 'https://www.placegrenet.fr/2025/01/03/matthieu-le-morzellec-candidat-decidons-nous-memes-a-la-legislative-partielle-en-isere-prone-la-democratie-directe/643386',
   },
 };
