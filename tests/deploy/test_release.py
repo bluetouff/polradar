@@ -286,7 +286,7 @@ class DeploymentTests(unittest.TestCase):
         response = {'donnees': {'versionTransportCorpus': 1},
                     'revisionDuSite': SHA, 'revisionDuService': 'b' * 40, 'sansResultat': False}
         with tempfile.TemporaryDirectory() as directory, patch.object(
-            deployment, 'local_request', side_effect=lambda *_: json.dumps(response)
+            deployment, 'local_request', side_effect=lambda *args, **kwargs: json.dumps(response)
         ):
             root = Path(directory)
             (root / 'api').mkdir()
@@ -355,11 +355,16 @@ class DeploymentTests(unittest.TestCase):
             }).encode()
 
         cases = {
-            'ancienne version': ([reading(old, False)], 'no partitioned corpus reader'),
-            'service encore sur l’ancienne édition': ([reading(old, True), reading(old, True)], 'different edition'),
-            'service sur la nouvelle édition': ([reading(old, True), reading(SHA, True)], None),
+            'ancienne version': ([(0, reading(old, False))], ValueError, 'no partitioned corpus reader'),
+            'service encore sur l’ancienne édition': (
+                [(0, reading(old, True)), (0, reading(old, True))], ValueError, 'different edition',
+            ),
+            'chargement à froid': ([(0, reading(old, True)), (12.45, reading(SHA, True))], None, None),
+            'expiration après la bascule': (
+                [(0, reading(old, True)), (17, reading(SHA, True))], subprocess.CalledProcessError, 'exit status 28',
+            ),
         }
-        for case, (answers, error) in cases.items():
+        for case, (answers, error_type, error) in cases.items():
             with self.subTest(case=case), tempfile.TemporaryDirectory() as temporary:
                 base = Path(temporary)
                 previous = base / 'previous'
@@ -369,16 +374,33 @@ class DeploymentTests(unittest.TestCase):
                 current.symlink_to(previous)
                 args = SimpleNamespace(repository='bluetouff/polradar', document_root=current,
                                        state_root=base / 'state', releases_root=base / 'releases')
+                pending = iter(answers)
+                limits = []
+
+                def request(command, *, timeout, **kwargs):
+                    self.assertEqual(command[-1], 'https://polradar.fr/api/v1/corpus')
+                    self.assertEqual(command[command.index('--max-filesize') + 1], '32768')
+                    self.assertTrue(kwargs['check'])
+                    target = previous if not limits else args.releases_root / SHA
+                    self.assertEqual(current.resolve(), target.resolve())
+                    limit = int(command[command.index('--max-time') + 1])
+                    self.assertEqual(timeout, limit + 2)
+                    limits.append(limit)
+                    delay, response = next(pending)
+                    if delay > limit:
+                        raise subprocess.CalledProcessError(28, command)
+                    return subprocess.CompletedProcess(command, 0, stdout=response)
+
                 with (
                     patch.object(deployment, 'MAX_FILE', 4096),
                     patch.object(deployment, 'api', side_effect=[release, {'sha': SHA}, runs, {'sha': SHA}]),
                     patch.object(deployment, 'download', side_effect=[checksum, packed]),
                     patch.object(deployment, 'check_live'),
-                    patch.object(deployment, 'local_request', side_effect=answers) as checks,
+                    patch.object(deployment.subprocess, 'run', side_effect=request),
                     patch.object(deployment, 'prune_releases', side_effect=OSError) as prune,
                 ):
-                    if error:
-                        with self.assertRaisesRegex(ValueError, error):
+                    if error_type:
+                        with self.assertRaisesRegex(error_type, error):
                             deployment.synchronize(args)
                         self.assertEqual(current.resolve(), previous.resolve())
                         self.assertFalse((args.state_root / 'last-success.json').exists())
@@ -388,9 +410,7 @@ class DeploymentTests(unittest.TestCase):
                         self.assertEqual(current.resolve(), (args.releases_root / SHA).resolve())
                         self.assertEqual((current / deployment.CORPUS).read_bytes(), corpus)
                         prune.assert_called_once_with(args.repository, current, args.releases_root, SHA, [])
-                    self.assertEqual(checks.call_count, len(answers))
-                    for call in checks.call_args_list:
-                        self.assertEqual(call.args[0], 'api/v1/corpus')
+                    self.assertEqual(limits, [10, 16][:len(answers)])
 
     def test_paths_and_server_code_rejected(self):
         for name in ['../escape.html', '/absolute.html', 'a/../../escape.html', 'a\\escape.html', '.git/config', '.htaccess', 'shell.php', 'script.cgi', 'a//b.html']:
