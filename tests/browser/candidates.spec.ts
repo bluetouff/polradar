@@ -147,7 +147,7 @@ test('les portraits, crédits et fiches restent disponibles sans JavaScript', as
   await context.close();
 });
 
-test('les nouveaux portraits sont chargés localement et crédités sans JavaScript', async ({
+test('les portraits revus sont chargés localement et crédités sans JavaScript', async ({
   browser,
 }) => {
   const context = await browser.newContext({
@@ -158,19 +158,20 @@ test('les nouveaux portraits sont chargés localement et crédités sans JavaScr
     const page = await context.newPage();
     await page.goto('/candidats/');
     const gallery = page.locator('.candidate-gallery');
-    const newPortraits = [
+    const reviewedPortraits = [
       'alric',
       'baramoto',
       'barthassarady',
       'biaut',
       'brant',
+      'cheve',
       'dupuy',
       'henin',
       'petit',
       'tranchant',
       'zieba',
     ];
-    for (const id of newPortraits) {
+    for (const id of reviewedPortraits) {
       const candidate = active.find((row) => row.id === id)!;
       const card = gallery.locator('.person').filter({
         has: page.getByRole('heading', { name: candidate.name, exact: true }),
@@ -201,12 +202,15 @@ test('les nouveaux portraits sont chargés localement et crédités sans JavaScr
     await page.goto('/candidats/alric/');
     await expect(page.locator('.profile-portrait img')).toBeVisible();
     await page.getByRole('link', { name: /Photo.*crédits/ }).click();
-    for (const id of newPortraits) {
+    for (const id of reviewedPortraits) {
       const credit = page.locator('#' + id);
       await expect(
         credit.getByRole('link', { name: /Source du portrait/ }),
       ).toHaveAttribute('href', portraitLinks[id]!.url);
     }
+    await expect(
+      page.locator('#cheve').getByRole('link', { name: /Source du portrait/ }),
+    ).toHaveAttribute('href', 'https://joelcheve.fr/');
 
     await page.goto('/candidats/raeymaekers/');
     const photo = page.locator('.profile-portrait img');

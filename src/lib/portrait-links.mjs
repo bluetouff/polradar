@@ -36,9 +36,8 @@ export const portraitLinks = {
     url: 'https://lepetitjournal.com/madrid/communaute/legislatives-5eme-fde-2025-thomas-brant-depute-realites-quotidiennes-lois-422373',
   },
   cheve: {
-    label: 'Lettre de présentation de Joël Chevé (p. 4)',
-    sourceUrl: 'https://2027presidentielle.fr/joel-cheve',
-    url: 'https://www.lafranceadulte.fr/lettre2025.pdf#page=4',
+    label: 'Portrait publié sur le site de campagne de Joël Chevé',
+    url: 'https://joelcheve.fr/',
   },
   collovati: {
     label: 'Présentation illustrée du candidat',
