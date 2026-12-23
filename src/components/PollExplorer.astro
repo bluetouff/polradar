@@ -1,8 +1,9 @@
 ---
 import Icon from './Icon.astro';
 import PollChart from './PollChart.astro';
+import PollRecent from './PollRecent.astro';
 import CandidatePortrait from './CandidatePortrait.astro';
-import { pollDisplay } from '../lib/poll-display';
+import { pollDisplay, pollTiming } from '../lib/poll-display';
 import { personId } from '../lib/radar/exploration.mjs';
 import '../styles/poll-explorer.css';
 import {
@@ -33,6 +34,7 @@ const scenario = (poll: DocumentedPoll) =>
 
 const latest = initial.at(-1)!;
 const view = pollDisplay(latest, documentedPolls, english);
+const timing = pollTiming(latest, english);
 const identities = new Set(
   documentedPolls.flatMap((p) => p.results.map((r) => personId(r.id))),
 );
@@ -102,19 +104,20 @@ const noIntention =
         {t('Autres scénarios', 'Other scenarios')} ↓
       </a>
     </div>
-    <div id="poll-bar-date">
-      <p>
-        <strong>{latest.institute}</strong> · {view.scenario}
-      </p>
-      <p>
-        {t(
-          'Du ' +
-            date(latest.fieldworkStart) +
-            ' au ' +
-            date(latest.fieldworkEnd),
-          date(latest.fieldworkStart) + ' to ' + date(latest.fieldworkEnd),
-        )}
-      </p>
+    <div id="poll-bar-date" class="poll-overview">
+      <div class="poll-freshness">
+        <span id="poll-date-label">{timing.label}</span>
+        <time id="poll-date-value" datetime={timing.day}>
+          {timing.date}
+        </time>
+      </div>
+      <div class="poll-overview-details">
+        <strong id="poll-name">{latest.institute}</strong>
+        <p id="poll-current-scenario">{view.scenario}</p>
+        <p id="poll-fieldwork" hidden={!timing.fieldwork}>
+          {timing.fieldwork}
+        </p>
+      </div>
     </div>
     <div class="poll-reading-key">
       <span>
@@ -217,7 +220,8 @@ const noIntention =
       </button>
     </div>
   </section>
-  <div class="poll-more" hidden={!hasRelated && !initialHasHistory}>
+  <div class="poll-more">
+    <PollRecent {latest} {language} />
     <div id="poll-trend" class="poll-trend" hidden={!initialHasHistory}>
       <div class="register-heading">
         <h2>
