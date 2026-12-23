@@ -54,6 +54,17 @@ import darboux from '../assets/portraits/darboux.jpg';
 import hatchikian from '../assets/portraits/hatchikian.jpg';
 import fauvergue from '../assets/portraits/fauvergue.jpg';
 import tonin from '../assets/portraits/tonin.jpg';
+import barthassarady from '../assets/portraits/barthassarady.jpg';
+import brant from '../assets/portraits/brant.jpg';
+import raeymaekers from '../assets/portraits/raeymaekers.jpg';
+import petit from '../assets/portraits/petit.jpg';
+import alric from '../assets/portraits/alric.jpg';
+import henin from '../assets/portraits/henin.jpg';
+import zieba from '../assets/portraits/zieba.jpg';
+import baramoto from '../assets/portraits/baramoto.jpg';
+import biaut from '../assets/portraits/biaut.jpg';
+import dupuy from '../assets/portraits/dupuy.jpg';
+import tranchant from '../assets/portraits/tranchant.jpg';
 export const portraitAssets: Record<string, ImageMetadata> = {
   'agnelli.jpg': agnelli,
   'arthaud.jpg': portrait0,
@@ -110,4 +121,15 @@ export const portraitAssets: Record<string, ImageMetadata> = {
   'hatchikian.jpg': hatchikian,
   'fauvergue.jpg': fauvergue,
   'tonin.jpg': tonin,
+  'barthassarady.jpg': barthassarady,
+  'brant.jpg': brant,
+  'raeymaekers.jpg': raeymaekers,
+  'petit.jpg': petit,
+  'alric.jpg': alric,
+  'henin.jpg': henin,
+  'zieba.jpg': zieba,
+  'baramoto.jpg': baramoto,
+  'biaut.jpg': biaut,
+  'dupuy.jpg': dupuy,
+  'tranchant.jpg': tranchant,
 };

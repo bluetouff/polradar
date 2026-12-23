@@ -104,4 +104,48 @@ export const portraitLinks = {
     url: 'https://stephane-hatchikian.fr/',
     contactNote: 'Le site de candidature indique que ses droits sont réservés.',
   },
+  barthassarady: {
+    label: 'Portrait de Gilbert Barthassarady publié par Va-Infos',
+    url: 'https://www.va-infos.fr/2026/09/02/gilbert-barthassarady-un-elu-dopposition-a-sin-le-noble-candidat-a-la-presidentielle-2027/',
+  },
+  brant: {
+    label: 'Portrait de Thomas Brant publié par Le Petit Journal',
+    url: 'https://lepetitjournal.com/madrid/communaute/legislatives-5eme-fde-2025-thomas-brant-depute-realites-quotidiennes-lois-422373',
+  },
+  raeymaekers: {
+    label: 'Portrait publié sur le site de candidature de Guido Raeymaekers',
+    url: 'https://candidat-2027.fr/',
+  },
+  petit: {
+    label: 'Portrait de Philippe Petit publié par RCI Martinique',
+    url: 'https://rci.fm/martinique/infos/Politique/Vie-chere-RMU-identite-la-rentree-politique-de-Philippe-Petit-president-de-lUDEM',
+  },
+  alric: {
+    label: 'Portrait de Sophie Alric sur sa fiche de candidature',
+    url: 'https://2027presidentielle.fr/sophie-alric',
+  },
+  henin: {
+    label: 'Portrait d’Eymeric Hénin sur sa fiche de candidature',
+    url: 'https://2027presidentielle.fr/eymeric-henin',
+  },
+  zieba: {
+    label: 'Portrait de Pierre-Frédéric Zieba sur sa fiche de candidature',
+    url: 'https://2027presidentielle.fr/pierre-frederic-zieba',
+  },
+  baramoto: {
+    label: 'Portrait publié sur le site de candidature de Sonni Baramoto',
+    url: 'https://baramoto2027.fr/',
+  },
+  biaut: {
+    label: 'Portrait de Patrick Biaut publié par Le Progrès en novembre 2019',
+    url: 'https://www.leprogres.fr/rhone-69-edition-est-lyonnais/2019/11/14/patrick-biaut-un-nouveau-dans-la-course-a-la-mairie',
+  },
+  dupuy: {
+    label: 'Portrait de Martin Dupuy publié par Nous Autres',
+    url: 'https://nous-autres.fr/nos-actus/martin-dupuy-interview-presidentielle-2027/',
+  },
+  tranchant: {
+    label: 'Gabriel Tranchant sur sa page de candidature',
+    url: 'https://tranchant2027.fr/le-candidat/',
+  },
 };
