@@ -71,6 +71,9 @@ MAX_CORPUS = 64 * 1024 * 1024
 MAX_CORPUS_PART = 2 * 1024 * 1024
 MAX_CORPUS_PARTS = 128
 MAX_CORPUS_PARTS_MANIFEST = 32 * 1024
+LOCAL_REQUEST_TIMEOUT = 10
+# The cold reader may need the full 15-second service and proxy timeout.
+CORPUS_ACTIVATION_TIMEOUT = 16
 EXTENSIONS = {'.html', '.css', '.js', '.json', '.xml', '.txt', '.svg', '.png', '.jpg', '.jpeg', '.webp', '.avif', '.ico', '.woff2'}
 STATIC_PATH_EXCEPTIONS = {'api/recherche-compacte.bin'}
 PATH_COMPONENT = re.compile(r'[A-Za-z0-9_][A-Za-z0-9_.-]{0,180}')
@@ -538,12 +541,12 @@ def check_live(sha, *, segmented=False):
                 raise ValueError(f'Live public surface mismatch: {name}')
 
 
-def local_request(path, limit, output=subprocess.PIPE):
+def local_request(path, limit, output=subprocess.PIPE, *, timeout=LOCAL_REQUEST_TIMEOUT):
     return subprocess.run([
         '/usr/bin/curl', '--fail', '--silent', '--show-error',
-        '--proto', '=https', '--max-time', '10', '--max-filesize', str(limit),
+        '--proto', '=https', '--max-time', str(timeout), '--max-filesize', str(limit),
         '--resolve', 'polradar.fr:443:127.0.0.1', 'https://polradar.fr/' + path,
-    ], stdout=output, stderr=subprocess.PIPE, check=True, timeout=12).stdout
+    ], stdout=output, stderr=subprocess.PIPE, check=True, timeout=timeout + 2).stdout
 
 
 def reader_requirements(release):
@@ -557,8 +560,8 @@ def reader_requirements(release):
     return required
 
 
-def partition_reader_revision(required):
-    response = json.loads(local_request('api/v1/corpus', 32768))
+def partition_reader_revision(required, *, timeout=LOCAL_REQUEST_TIMEOUT):
+    response = json.loads(local_request('api/v1/corpus', 32768, timeout=timeout))
     data = response.get('donnees')
     revision = response.get('revisionDuSite')
     service = response.get('revisionDuService')
@@ -579,7 +582,7 @@ def check_live_partitioned(sha, *, required, segmented=False):
         check_live(sha, segmented=True)
     else:
         check_live(sha)
-    if partition_reader_revision(required) != sha:
+    if partition_reader_revision(required, timeout=CORPUS_ACTIVATION_TIMEOUT) != sha:
         raise ValueError('Live service reads a different edition')
 
 
