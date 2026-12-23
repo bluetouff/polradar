@@ -1,5 +1,24 @@
 [
   {
+    "run": "51446517714",
+    "attempt": 1,
+    "at": "2026-12-23T21:51:31.270Z",
+    "scope": "sondages",
+    "rows": [
+      {
+        "id": "sondages",
+        "checked": "2026-12-23T21:51:29Z",
+        "dataDate": "2026-12-17",
+        "lastChange": "2026-12-19T13:17:29.979Z",
+        "lastSuccessAt": "2026-12-18T14:00:18Z",
+        "status": "partial",
+        "changes": [],
+        "review": [],
+        "incidents": ["Notice 10423 · format non reconnu"]
+      }
+    ]
+  },
+  {
     "run": "51360663840",
     "attempt": 1,
     "at": "2026-12-23T14:58:39.432Z",
@@ -50768,25 +50787,6 @@
           "Aux avant-postes de la France · Programme Outre-mer · accès bloqué",
           "Totale Démocratie · Le projet 2027 porté par Dominique Tonin · indisponible"
         ]
-      }
-    ]
-  },
-  {
-    "run": "47995288536",
-    "attempt": 1,
-    "at": "2026-12-08T05:34:52.133Z",
-    "scope": "sondages",
-    "rows": [
-      {
-        "id": "sondages",
-        "checked": "2026-12-08T05:34:49Z",
-        "dataDate": "2026-12-03",
-        "lastChange": null,
-        "lastSuccessAt": "2026-12-08T05:34:49Z",
-        "status": "verified",
-        "changes": [],
-        "review": [],
-        "incidents": []
       }
     ]
   }
