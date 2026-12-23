@@ -4,6 +4,7 @@ import { pageSize } from '../../src/lib/pagination';
 import { test, expect } from '@playwright/test';
 import portraits from '../../src/data/portraits.json' with { type: 'json' };
 import reviewed from '../../src/data/portraits-reviewed.json' with { type: 'json' };
+import { portraitLinks } from '../../src/lib/portrait-links.mjs';
 import { createHash } from 'node:crypto';
 import positions from '../../src/data/divergence-positions.json' with { type: 'json' };
 import sources from '../../src/data/sources.json' with { type: 'json' };
@@ -144,6 +145,90 @@ test('les portraits, crédits et fiches restent disponibles sans JavaScript', as
   );
   await expect(page.locator('#glucksmann')).not.toContainText('Xsolba');
   await context.close();
+});
+
+test('la galerie ouvre les portraits à la source et affiche le portrait CC0 crédité', async ({
+  browser,
+}) => {
+  const context = await browser.newContext({
+    javaScriptEnabled: false,
+    viewport: { width: 360, height: 800 },
+  });
+  try {
+    const page = await context.newPage();
+    await page.goto('/candidats/');
+    const gallery = page.locator('.candidate-gallery');
+    for (const id of [
+      'alric',
+      'baramoto',
+      'barthassarady',
+      'biaut',
+      'brant',
+      'dupuy',
+      'henin',
+      'petit',
+      'tranchant',
+      'zieba',
+    ]) {
+      const candidate = active.find((row) => row.id === id)!;
+      const card = gallery.locator('.person').filter({
+        has: page.getByRole('heading', { name: candidate.name, exact: true }),
+      });
+      const link = card.getByRole('link', {
+        name: `Voir le portrait de ${candidate.name} à la source`,
+      });
+      await expect(card.locator('img')).toHaveCount(0);
+      await expect(link).toBeVisible();
+      await expect(link).toHaveAttribute('href', portraitLinks[id]!.url);
+    }
+
+    const alric = gallery.getByRole('link', {
+      name: 'Voir le portrait de Sophie Alric à la source',
+    });
+    await gallery
+      .locator('.person')
+      .filter({
+        has: page.getByRole('heading', { name: 'Sophie Alric', exact: true }),
+      })
+      .locator('[data-person-link]')
+      .focus();
+    await page.keyboard.press('Tab');
+    await expect(alric).toBeFocused();
+    expect(
+      await page.locator('html').evaluate((node) => node.scrollWidth),
+    ).toBeLessThanOrEqual(360);
+
+    const raeymaekers = gallery.locator('.person').filter({
+      has: page.getByRole('heading', {
+        name: 'Guido Raeymaekers',
+        exact: true,
+      }),
+    });
+    await expect(raeymaekers.locator('img')).toBeVisible();
+    await page.goto('/candidats/raeymaekers/');
+    const photo = page.locator('.profile-portrait img');
+    await expect(photo).toBeVisible();
+    await expect
+      .poll(() =>
+        photo.evaluate((img) => (img as HTMLImageElement).naturalWidth),
+      )
+      .toBeGreaterThan(0);
+    await page.getByRole('link', { name: /Photo 2026.*crédits/ }).click();
+    const credit = page.locator('#raeymaekers');
+    await expect(credit).toContainText('Guido Raeymaekers');
+    await expect(credit.getByRole('link', { name: /CC0/ })).toHaveAttribute(
+      'href',
+      'https://creativecommons.org/publicdomain/zero/1.0/',
+    );
+    await expect(
+      credit.getByRole('link', { name: /Source du portrait/ }),
+    ).toHaveAttribute(
+      'href',
+      'https://commons.wikimedia.org/wiki/File:Guido_RAEYMAEKERS.png',
+    );
+  } finally {
+    await context.close();
+  }
 });
 
 test('le filtre de statut et la preuve de candidature préservent les retraits', async ({

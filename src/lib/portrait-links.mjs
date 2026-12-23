@@ -5,15 +5,35 @@ export const portraitLinks = {
     label: 'Portrait de Philippe Agnelli publié par Réussir Ensemble !',
     url: 'https://www.parti-reussirensemble.fr/',
   },
+  alric: {
+    label: 'Portrait de Sophie Alric sur 2027 Présidentielle',
+    url: 'https://2027presidentielle.fr/sophie-alric',
+  },
+  baramoto: {
+    label: 'Portrait sur le site de Sonni Baramoto',
+    url: 'https://baramoto2027.fr/',
+  },
+  barthassarady: {
+    label: 'Portrait sur le site de Gilbert Barthassarady',
+    url: 'https://www.gilbertpresident.fr/',
+  },
   bascunana: {
     label: 'Portrait de profil publié par le PIC',
     url: 'https://pari-intelligence-collective.org/constitution/titre-vi-ordre-economique-fiscal-monetaire/titre-vi-art-6-liberte-entreprendre-limites/#comment-1592',
+  },
+  biaut: {
+    label: 'Portrait sur le site de Patrick Biaut',
+    url: 'https://unnouvelespoir.fr/',
   },
   billetdoux: {
     label: 'Vidéo de candidature',
     contactNote:
       'La campagne a accusé réception de la demande de portrait le 20 novembre 2026. La rédaction attend sa réponse sur les droits.',
     url: 'https://billetdoux2027.fr/',
+  },
+  brant: {
+    label: 'Portrait de Thomas Brant sur 2027 Présidentielle',
+    url: 'https://2027presidentielle.fr/thomas-brant',
   },
   cheve: {
     label: 'Lettre de présentation de Joël Chevé (p. 4)',
@@ -103,5 +123,25 @@ export const portraitLinks = {
     label: 'Photographie de la rubrique « Qui suis-je ? »',
     url: 'https://stephane-hatchikian.fr/',
     contactNote: 'Le site de candidature indique que ses droits sont réservés.',
+  },
+  henin: {
+    label: 'Portrait d’Eymeric Hénin sur 2027 Présidentielle',
+    url: 'https://2027presidentielle.fr/eymeric-henin',
+  },
+  petit: {
+    label: 'Portrait sur le site de Philippe Petit',
+    url: 'https://petit2027.fr/',
+  },
+  dupuy: {
+    label: 'Portrait de Martin Dupuy dans Nous Autres',
+    url: 'https://nous-autres.fr/nos-actus/martin-dupuy-interview-presidentielle-2027/',
+  },
+  tranchant: {
+    label: 'Portrait sur le site de Gabriel Tranchant',
+    url: 'https://tranchant2027.fr/',
+  },
+  zieba: {
+    label: 'Portrait de Pierre-Frédéric Zieba sur 2027 Présidentielle',
+    url: 'https://2027presidentielle.fr/pierre-frederic-zieba',
   },
 };

@@ -83,8 +83,13 @@ const countLabel = english
       href={externalPortrait.url}
       hreflang={english ? 'fr' : undefined}
       rel="noreferrer"
+      aria-label={
+        english
+          ? `Portrait source for ${candidate.name} (French)`
+          : `Voir le portrait de ${candidate.name} à la source`
+      }
     >
-      {english ? 'Portrait source (French)' : externalPortrait.label} ↗
+      {english ? 'Portrait source' : 'Voir le portrait'} ↗
     </a>
   )}
   <p class="person-status">{status}</p>
@@ -110,7 +115,8 @@ const countLabel = english
   .portrait-link {
     display: inline-block;
     align-self: start;
-    margin: 0.3rem 1rem;
+    margin: 0.3rem var(--inset, 1rem);
+    padding-block: 0.18rem;
     font-size: 0.8rem;
     line-height: 1.4;
     color: var(--carbon-silver, #245667);

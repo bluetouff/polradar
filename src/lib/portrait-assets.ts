@@ -9,6 +9,7 @@ import portrait4 from '../assets/portraits/dupont-aignan.jpg';
 import portrait5 from '../assets/portraits/durif.jpg';
 import portrait6 from '../assets/portraits/egger.jpg';
 import franck from '../assets/portraits/franck.jpg';
+import raeymaekers from '../assets/portraits/raeymaekers.png';
 import portrait7 from '../assets/portraits/glucksmann.jpg';
 import portrait8 from '../assets/portraits/kazib.jpg';
 import portrait9 from '../assets/portraits/lalanne.jpg';
@@ -65,6 +66,7 @@ export const portraitAssets: Record<string, ImageMetadata> = {
   'durif.jpg': portrait5,
   'egger.jpg': portrait6,
   'franck.jpg': franck,
+  'raeymaekers.png': raeymaekers,
   'glucksmann.jpg': portrait7,
   'kazib.jpg': portrait8,
   'lalanne.jpg': portrait9,
