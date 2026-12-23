@@ -2,7 +2,7 @@
 
 ## Principe
 
-`push main` → contrôles GitHub Actions → version statique publique → récupération par le serveur toutes les cinq minutes → vérification → activation → test HTTPS local.
+`push main` → contrôles GitHub Actions → version statique publique → détection par le serveur chaque minute → vérification → activation → test HTTPS local.
 
 Le [relevé de capacité](../docs/capacite-publication.md) donne les mesures de l’archive publiée, le coût de la croissance documentaire et les contrôles du transport partitionné.
 
@@ -11,6 +11,12 @@ Aucun secret de serveur n’est stocké dans GitHub. Aucun runner GitHub n’ent
 Le site ne reçoit ni dépôt Git, ni `node_modules`, ni outil de déploiement. Les archives n’acceptent que des fichiers statiques ordinaires, avec des limites de taille et de nombre. Le déploiement s’interrompt si un contrôle échoue.
 
 Le résumé du job de publication indique la marge sur le gzip, le TAR, le nombre de membres et le plus grand membre. Les alertes de capacité utilisent les seuils de 70 %, 85 % et 95 %. Le paquet est bloqué au plafond. Les limites globales sont celles du déployeur installé.
+
+## Détection et contrôle
+
+La tâche cron lance le déployeur avec `--scheduled` chaque minute. Toutes les cinq minutes, il interroge directement l’API GitHub, même si la détection rapide est indisponible. Entre ces passages, il envoie une requête HTTPS HEAD au [lien de la dernière release](https://docs.github.com/en/repositories/releasing-projects-on-github/linking-to-releases). Seule une redirection 302 vers le tag exact du même dépôt peut déclencher une vérification anticipée. Le déployeur ne suit jamais cette redirection. Il vérifie la release depuis l’API habituelle et conserve les mêmes conditions d’activation. Les tentatives anticipées pour une même révision sont dédupliquées sous le verrou du déployeur.
+
+Une exécution manuelle sans `--scheduled` interroge directement l’API. L’option `--update-only` de l’installateur conserve la cadence existante. Pour adopter la cadence à la minute, sauvegarder la crontab et le déployeur puis lancer l’installateur sans cette option, après vérification des éventuels réglages locaux. Après une activation réussie, le journal distingue la validation des métadonnées, la préparation des fichiers, les contrôles avant bascule et la bascule avec ses tests HTTPS.
 
 ## Installation initiale
 
@@ -69,7 +75,7 @@ Le TAR temporaire et la nouvelle édition sont préparés sur le système de fic
 
 Le profil `segmented` de `POLRADAR_SITE_TRANSPORT` s’utilise après qualification du déployeur mis à jour et de GitHub CLI, accessible au chemin `/usr/bin/gh`. Le paquet public contient le manifeste `site-segments.json`, son attestation `site-segments.sigstore.json` et les segments déclarés. Le déployeur vérifie l’attestation avec le bundle public et la lie au workflow `site.yml`, à `refs/heads/main`, au commit attendu et aux runners GitHub. [Vérification des attestations avec GitHub CLI](https://cli.github.com/manual/gh_attestation_verify)
 
-Le déployeur traite un segment à la fois. Il vérifie le SHA-256 et les tailles avant de préparer les fichiers dans un répertoire privé. Le cache local réutilise les gzip dont l’empreinte figure dans la nouvelle édition. Une empreinte est relue et recalculée à chaque réutilisation. Le cache est facultatif et limité aux segments déclarés par l’édition en cours de préparation.
+Le déployeur peut lire jusqu’à trois segments en parallèle après vérification du manifeste signé. Leur taille compressée cumulée reste limitée à 33 Mio. Il extrait un seul TAR à la fois, dans l’ordre du manifeste. Il vérifie le SHA-256 et les tailles avant de préparer les fichiers dans un répertoire privé. Le cache local réutilise les gzip dont l’empreinte figure dans la nouvelle édition. Une empreinte est relue et recalculée à chaque réutilisation. Le cache est facultatif et limité aux segments déclarés par l’édition en cours de préparation.
 
 Une page de mesure embarque la révision de son édition pour sa copie hors ligne. Un changement de révision renouvelle donc ses segments HTML, même si le texte de la fiche est identique. Les groupes d’octets stables, comme les images inchangées, bénéficient de la réutilisation.
 

@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
 """Unprivileged, fail-closed pull deployment. Python standard library only."""
 import argparse
+from collections import deque
+from concurrent.futures import ThreadPoolExecutor
 from contextlib import contextmanager
 from datetime import datetime, timezone
 import fcntl
 from functools import partial
 import gzip
 import hashlib
-from http.client import HTTPException
+from http.client import HTTPException, HTTPSConnection
 import io
 import json
 import os
@@ -18,6 +20,7 @@ import stat
 import subprocess
 import tarfile
 import tempfile
+import time
 from typing import NamedTuple
 import urllib.parse
 import urllib.request
@@ -872,6 +875,29 @@ def load_release_segment(entry, url, cache):
     return raw
 
 
+@contextmanager
+def prefetch_segments(segments, load):
+    """Overlap bounded reads only. Extraction stays in signed manifest order."""
+    pending = deque()
+    offset = 0
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        def take(entry):
+            nonlocal offset
+            reserved = sum(item['bytes'] for item, _ in pending)
+            while offset < len(segments) and len(pending) < 3:
+                item = segments[offset]
+                if reserved + item['bytes'] > SEGMENT_MAX_ARCHIVE:
+                    break
+                pending.append((item, pool.submit(load, item)))
+                reserved += item['bytes']
+                offset += 1
+            if not pending or pending[0][0] is not entry:
+                raise ValueError('Unexpected segment order or size')
+            return pending.popleft()[1].result()
+
+        yield take
+
+
 def release_ref_matches(repository, sha):
     tag = f'site-{sha}'
     reference = api(repository, f'git/ref/tags/{tag}')
@@ -959,6 +985,52 @@ def prune_releases(repository, document_root, releases, sha, rollback):
     print(f'Retention: completed for {sha}.', flush=True)
 
 
+def release_hint(repository):
+    """A public redirect is only a wake-up hint. Never follow it or deploy from it."""
+    connection = HTTPSConnection('github.com', timeout=6)
+    try:
+        connection.request('HEAD', f'/{repository}/releases/latest', headers={
+            'User-Agent': 'Polradar-Public-Deployer/1', 'Cache-Control': 'no-cache',
+        })
+        response = connection.getresponse()
+        prefix = f'https://github.com/{repository}/releases/tag/site-'
+        location = response.getheader('Location') or ''
+        if response.status == 302 and location.startswith(prefix):
+            sha = location[len(prefix):]
+            if SHA.fullmatch(sha):
+                return sha
+    except (OSError, HTTPException):
+        pass
+    finally:
+        connection.close()
+    return None
+
+
+def scheduled_poll(repository, current, state, now):
+    # The original five-minute check also covers stale redirects and outages.
+    if now.minute % 5 == 0:
+        return True
+    hint = release_hint(repository)
+    if not hint or (current.is_file() and json.loads(current.read_bytes()).get('sourceCommit') == hint):
+        return False
+    # Do not keep retrying an unready or rejected release every minute.
+    marker = state / 'early-poll'
+    key = hint.encode('ascii')
+    try:
+        if read_local_asset(marker, 128) == key:
+            return False
+    except FileNotFoundError:
+        pass
+    fd, temporary = tempfile.mkstemp(prefix='.early-', dir=state)
+    try:
+        with os.fdopen(fd, 'wb') as stream:
+            stream.write(key)
+        os.replace(temporary, marker)
+    finally:
+        Path(temporary).unlink(missing_ok=True)
+    return True
+
+
 def synchronize(args):
     if not re.fullmatch(r'[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+', args.repository):
         raise ValueError('Invalid repository')
@@ -970,6 +1042,12 @@ def synchronize(args):
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         except BlockingIOError:
             return
+        started = time.monotonic()
+        document_root = Path(args.document_root).absolute()
+        current = document_root / 'build.json'
+        if getattr(args, 'scheduled', False) and not scheduled_poll(
+                args.repository, current, state, datetime.now(timezone.utc)):
+            return
         release = api(args.repository, 'releases/latest')
         tag = release.get('tag_name', '')
         if not re.fullmatch(r'site-[0-9a-f]{40}', tag):
@@ -977,8 +1055,6 @@ def synchronize(args):
         sha = tag.removeprefix('site-')
         if release.get('draft') or release.get('prerelease') or not SHA.fullmatch(sha):
             raise ValueError('Invalid release tag')
-        document_root = Path(args.document_root).absolute()
-        current = document_root / 'build.json'
         if current.is_file() and json.loads(current.read_text()).get('sourceCommit') == sha:
             return
         main = api(args.repository, 'commits/main')['sha']
@@ -1020,15 +1096,18 @@ def synchronize(args):
         # A completed release is never overwritten. Failed extraction stays private.
         if target.exists():
             raise ValueError('Release directory already exists; operator review required')
+        verified = time.monotonic()
         temporary = Path(tempfile.mkdtemp(prefix='.incoming-', dir=releases))
         try:
             if segmented:
                 def load_segment(entry):
                     return load_release_segment(entry, locations[entry['file']], cache)
 
-                extract_segmented(segments, temporary, sha, load_segment)
+                with prefetch_segments(segments, load_segment) as take:
+                    extract_segmented(segments, temporary, sha, take)
             else:
                 extract_static(archive, temporary, sha)
+            extracted = time.monotonic()
             temporary.chmod(0o755)
             required = reader_requirements(temporary)
             needs_reader = (temporary / CORPUS).stat().st_size > MAX_FILE or bool(required)
@@ -1044,6 +1123,7 @@ def synchronize(args):
             if segmented:
                 verify = partial(verify, segmented=True)
             try:
+                prepared = time.monotonic()
                 activate(document_root, target, state, sha, verify=verify)
             except PublicationPaused:
                 # The window began between the two checks, before the symlink switch.
@@ -1053,7 +1133,11 @@ def synchronize(args):
             if temporary.exists():
                 shutil.rmtree(temporary)
             # Preserve rejected completed releases for investigation; do not serve them.
+        finished = time.monotonic()
         print(f'Deployed {sha}; local HTTPS checks passed.', flush=True)
+        print(f'Timing: metadata={verified - started:.2f}s staging={extracted - verified:.2f}s '
+              f'preflight={prepared - extracted:.2f}s switch_and_verify={finished - prepared:.2f}s '
+              f'total={finished - started:.2f}s', flush=True)
         try:
             rollback = record_success(state, releases, sha)
             prune_releases(args.repository, document_root, releases, sha, rollback)
@@ -1064,6 +1148,7 @@ def synchronize(args):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--scheduled', action='store_true', help='Use the minute cron schedule.')
     parser.add_argument('--repository', default='bluetouff/polradar')
     parser.add_argument('--document-root', default='@@SITE@@')
     parser.add_argument('--state-root', default=str(Path.home() / '.local/share/polradar'))

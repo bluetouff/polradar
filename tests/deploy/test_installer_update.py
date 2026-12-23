@@ -78,3 +78,18 @@ class InstallerUpdateTests(unittest.TestCase):
         link.symlink_to(profile)
         with self.assertRaises(OSError):
             load(link)
+
+    def test_minute_schedule_replaces_only_the_managed_entry(self):
+        with tempfile.TemporaryDirectory() as scratch:
+            home = Path(scratch)
+            existing = '0 1 * * * other-task\n*/5 * * * * previous # polradar-public-deploy\n'
+            with patch.object(Path, 'home', return_value=home), patch.object(os, 'geteuid', return_value=1000), \
+                 patch.object(sys, 'argv', [str(self.installer)]), patch.object(subprocess, 'run') as cron:
+                cron.return_value = subprocess.CompletedProcess([], 0, stdout=existing)
+                runpy.run_path(self.installer)
+                lines = cron.call_args.kwargs['input'].splitlines()
+                self.assertEqual(len(lines), 2)
+                self.assertEqual(lines[0], '0 1 * * * other-task')
+                self.assertTrue(lines[1].startswith('* * * * * /usr/bin/python3 '))
+                self.assertIn(' --scheduled >> ', lines[1])
+                self.assertTrue(lines[1].endswith(' # polradar-public-deploy'))

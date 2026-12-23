@@ -42,7 +42,7 @@ if result.returncode not in (0, 1):
     raise SystemExit('Cannot read existing crontab.')
 marker = '# polradar-public-deploy'
 lines = [line for line in result.stdout.splitlines() if marker not in line]
-line = f'*/5 * * * * /usr/bin/python3 {shlex.quote(str(script))} >> {shlex.quote(str(root / "deploy.log"))} 2>&1 {marker}'
+line = f'* * * * * /usr/bin/python3 {shlex.quote(str(script))} --scheduled >> {shlex.quote(str(root / "deploy.log"))} 2>&1 {marker}'
 lines.append(line)
 subprocess.run(['crontab', '-'], input='\n'.join(lines) + '\n', text=True, check=True)
 print('Installed unprivileged deployer; existing crontab preserved.')
