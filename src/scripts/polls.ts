@@ -19,7 +19,7 @@ import {
   csvValue,
 } from '../lib/features.mjs';
 import type { DocumentedPoll } from '../lib/data';
-import { pollDisplay } from '../lib/poll-display';
+import { pollDisplay, pollTiming } from '../lib/poll-display';
 import { renderPollMethod } from './poll-method';
 const round = document.querySelector<HTMLSelectElement>('#poll-round')!,
   institute = document.querySelector<HTMLSelectElement>('#poll-institute')!,
@@ -107,8 +107,6 @@ function renderResults(view: ReturnType<typeof pollDisplay>) {
   const related = document.getElementById('poll-related')!;
   related.hidden = !view.first.length && !view.second.length;
   document.getElementById('poll-jump')!.hidden = related.hidden;
-  workspace.querySelector<HTMLElement>('.poll-more')!.hidden =
-    related.hidden && trend.hidden;
   for (const [selector, items] of [
     ['.poll-duels', view.second],
     ['.poll-lists', view.first],
@@ -147,6 +145,12 @@ async function start() {
       sources: { id: string; url: string }[];
     }>('/data/enquetes.json'),
     groups = pollSeries(data.polls) as DocumentedPoll[][];
+  const recent = workspace.querySelectorAll<HTMLAnchorElement>(
+    '[data-poll-observation]',
+  );
+  const primaryDate =
+    document.querySelector<HTMLTimeElement>('#poll-date-value')!;
+  const fieldwork = document.getElementById('poll-fieldwork')!;
   let rows = groups[0],
     active: string[] = [],
     index = rows.length - 1;
@@ -342,7 +346,6 @@ async function start() {
     if (!rows.length) {
       for (const id of [
         'poll-selected-date',
-        'poll-bar-date',
         'poll-first-date',
         'poll-last-date',
         'poll-wave-total',
@@ -369,21 +372,20 @@ async function start() {
     document.querySelector('#poll-selected-date')!.textContent = date(
       poll.fieldworkEnd,
     );
-    document
-      .querySelector('#poll-bar-date')!
-      .replaceChildren(
-        el('p'),
-        el(
-          'p',
-          t(
-            `Du ${date(poll.fieldworkStart)} au ${date(poll.fieldworkEnd)}`,
-            `${date(poll.fieldworkStart)} to ${date(poll.fieldworkEnd)}`,
-          ),
-        ),
-      );
-    document
-      .querySelector('#poll-bar-date p')!
-      .append(el('strong', poll.institute), ' · ' + view.scenario);
+    const timing = pollTiming(poll, english);
+    document.getElementById('poll-date-label')!.textContent = timing.label;
+    primaryDate.dateTime = timing.day;
+    primaryDate.textContent = timing.date;
+    document.getElementById('poll-name')!.textContent = poll.institute;
+    document.getElementById('poll-current-scenario')!.textContent =
+      view.scenario;
+    fieldwork.textContent = timing.fieldwork;
+    fieldwork.hidden = !timing.fieldwork;
+    for (const link of recent) {
+      if (link.dataset.pollSurvey === (poll.surveyId ?? poll.id))
+        link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
+    }
     document.getElementById('poll-duel-survey')!.textContent =
       poll.institute + ' · ' + date(poll.fieldworkEnd);
     document.querySelector('#poll-first-date')!.textContent = date(
@@ -594,12 +596,24 @@ async function start() {
       section.scrollIntoView();
     });
   }
+  function focusResults() {
+    const heading = document.getElementById('poll-results-heading')!;
+    heading.focus({ preventScroll: true });
+    heading.scrollIntoView({ block: 'start' });
+  }
+  for (const link of recent) {
+    link.addEventListener('click', (event) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
+        return;
+      event.preventDefault();
+      const fragment =
+        '#enquete=' + encodeURIComponent(link.dataset.pollObservation!);
+      if (location.hash === fragment) focusResults();
+      else location.hash = fragment;
+    });
+  }
   window.addEventListener('hashchange', () => {
-    if (openFragment()) {
-      const heading = document.getElementById('poll-results-heading')!;
-      heading.focus({ preventScroll: true });
-      heading.scrollIntoView({ block: 'start' });
-    }
+    if (openFragment()) focusResults();
   });
   let lastWidth = plot.clientWidth;
   new ResizeObserver(() => {

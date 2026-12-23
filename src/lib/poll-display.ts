@@ -14,6 +14,35 @@ import { personId } from './radar/exploration.mjs';
 
 type Result = DocumentedPoll['results'][number];
 
+export function pollTiming(poll: DocumentedPoll, english: boolean) {
+  const t = (fr: string, en: string) => (english ? en : fr);
+  const first = poll.firstPublication;
+  const verified = first?.status === 'verifiee';
+  const published = verified ? first.date : poll.published;
+  const day = published ?? poll.fieldworkEnd;
+  const formatter = new Intl.DateTimeFormat(t('fr-FR', 'en-GB'), {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
+  const civilDay = (value: string) => new Date(value + 'T12:00:00Z');
+  const label = verified
+    ? t('Première diffusion', 'First publication')
+    : published
+      ? t('Publication', 'Published')
+      : t('Fin du terrain', 'Fieldwork ended');
+  const fieldwork =
+    published || poll.fieldworkStart !== poll.fieldworkEnd
+      ? t('Terrain ', 'Fieldwork ') +
+        formatter.formatRange(
+          civilDay(poll.fieldworkStart),
+          civilDay(poll.fieldworkEnd),
+        )
+      : '';
+  return { day, label, date: formatter.format(civilDay(day)), fieldwork };
+}
+
 // A split bar only represents two exact, complementary published scores.
 function split(poll: DocumentedPoll) {
   const [a, b] = poll.results;

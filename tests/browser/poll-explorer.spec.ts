@@ -86,3 +86,89 @@ test('un seuil reste un seuil et la source directe distingue rapport et notice',
     /#page=1$/,
   );
 });
+
+test('les dernières enquêtes sont datées et le classement reprend la date de la vague ouverte au clavier', async ({
+  page,
+}) => {
+  await page.goto('/sondages/#enquete=elabe-2026-12-10-p8');
+  await expect(page.locator('#poll-scenario')).toBeEnabled();
+  await expect(page.locator('#poll-date-value')).toHaveAttribute(
+    'datetime',
+    '2026-12-12',
+  );
+  await expect(page.locator('#poll-fieldwork')).toContainText(
+    '11 décembre 2026',
+  );
+
+  const recent = page.getByRole('navigation', { name: 'Dernières enquêtes' });
+  const endDates = await recent
+    .locator('time')
+    .evaluateAll((times) =>
+      times.map((time) => time.getAttribute('datetime')!),
+    );
+  expect(endDates.length).toBeGreaterThan(4);
+  expect(endDates).toEqual([...endDates].sort().reverse());
+  await expect(
+    recent.locator('a[href^="/sondages/enquetes/#"]').first(),
+  ).toBeVisible();
+  const polls = recent.locator('a[data-poll-observation]');
+  const surveys = await polls.evaluateAll((links) =>
+    links.map((link) => link.getAttribute('data-poll-survey')),
+  );
+  expect(new Set(surveys).size).toBe(surveys.length);
+
+  const latest = polls.first();
+  const id = await latest.getAttribute('data-poll-observation');
+  const fieldworkEnd = await latest.locator('time').getAttribute('datetime');
+  await latest.press('Enter');
+  await expect(page).toHaveURL(new RegExp('#enquete=' + id + '$'));
+  await expect(page.locator('#poll-results-heading')).toBeFocused();
+  await expect(latest).toHaveAttribute('aria-current', 'true');
+  await expect(page.locator('#poll-name')).toHaveText(
+    (await latest.locator('strong').innerText()).trim(),
+  );
+  await expect(page.locator('#poll-fieldwork')).toContainText(
+    new Intl.DateTimeFormat('fr-FR', {
+      dateStyle: 'long',
+      timeZone: 'UTC',
+    }).format(new Date(fieldworkEnd! + 'T12:00:00Z')),
+  );
+  await page.goto('/sondages/#enquete=opinionway-commission-9689-p8');
+  await expect(page.locator('#poll-date-label')).toHaveText('Fin du terrain');
+  await expect(page.locator('#poll-date-value')).toHaveAttribute(
+    'datetime',
+    '2023-04-13',
+  );
+});
+
+test('la date et les liens des enquêtes restent lisibles en anglais sans JavaScript', async ({
+  browser,
+}) => {
+  const context = await browser.newContext({
+    javaScriptEnabled: false,
+    viewport: { width: 320, height: 780 },
+  });
+  try {
+    const page = await context.newPage();
+    await page.goto('/en/polls/');
+    await expect(page.locator('#poll-date-value')).toBeVisible();
+    await expect(page.locator('#poll-fieldwork')).toContainText('Fieldwork');
+    const recent = page.getByRole('navigation', { name: 'Latest surveys' });
+    const href = await recent
+      .locator('a[data-poll-observation]')
+      .first()
+      .getAttribute('href');
+    expect(href).toMatch(/^\/en\/polls\/[^/]+\/#/);
+    await expect(
+      recent.locator('a[href^="/en/polls/other-studies/#"]').first(),
+    ).toBeVisible();
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBeLessThanOrEqual(320);
+    await recent.locator('a[data-poll-observation]').first().click();
+    await expect(page.locator('h1')).toBeVisible();
+    expect(new URL(page.url()).pathname + new URL(page.url()).hash).toBe(href);
+  } finally {
+    await context.close();
+  }
+});
