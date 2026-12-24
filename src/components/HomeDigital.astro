@@ -31,7 +31,7 @@ const english = language === 'en';
     src={illustration}
     alt=""
     widths={[180, 270, 420]}
-    sizes="(max-width: 40rem) 32vw, 13rem"
+    sizes="(max-width: 760px) 32vw, 10vw"
     format="webp"
     quality={82}
     loading="eager"
@@ -45,14 +45,14 @@ const english = language === 'en';
     --accent-ink: #a02f2a;
     --rim: #d3b9ab;
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 0.37fr);
-    gap: clamp(0.55rem, 3vw, 2rem);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.58fr);
+    gap: clamp(0.5rem, 1.05vw, 1rem);
     align-items: center;
     max-width: 100%;
     border: 1px solid var(--rim);
     border-inline-start: 4px solid var(--accent-ink);
-    margin-block: 0.9rem clamp(1.1rem, 2.5vw, 2rem);
-    padding: 0.65rem clamp(0.65rem, 3.5vw, 2.5rem);
+    margin-block-end: 1rem;
+    padding: 0.75rem clamp(0.65rem, 1.2vw, 1.1rem);
     background: var(--panel);
     color: var(--ink);
     text-decoration: none;
@@ -74,7 +74,7 @@ const english = language === 'en';
   }
   h2 {
     margin-block: 0.25rem 0.45rem;
-    font: 560 clamp(1.35rem, 3vw, 2.05rem) / 1.12 var(--serif);
+    font: 560 clamp(1.2rem, 1.8vw, 1.58rem) / 1.12 var(--serif);
     letter-spacing: -0.02em;
     text-wrap: pretty;
   }
@@ -107,10 +107,7 @@ const english = language === 'en';
     text-decoration-color: var(--rim);
     text-underline-offset: 0.18em;
   }
-  @media (max-width: 40rem) {
-    .home-digital {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 0.58fr);
-    }
+  @media (max-width: 760px) {
     h2 {
       font-size: clamp(1.18rem, 5vw, 1.5rem);
     }

@@ -95,7 +95,20 @@ for (const edition of [
   }) => {
     await page.goto(edition.home);
     const card = page.getByRole('link', { name: edition.name });
+    await expect(card).toBeVisible();
+    const bounds = await page.evaluate(() => ({
+      card: document.querySelector('.home-digital')!.getBoundingClientRect()
+        .top,
+      cover: document.querySelector('#front-preview')!.getBoundingClientRect()
+        .bottom,
+      briefs: document.querySelector('.home-briefs')!.getBoundingClientRect()
+        .top,
+    }));
+    expect(bounds.card).toBeGreaterThanOrEqual(bounds.cover);
+    expect(bounds.card).toBeLessThan(bounds.briefs);
+    await page.setViewportSize({ width: 1280, height: 900 });
     await expect(card).toBeInViewport();
+    await page.setViewportSize({ width: 320, height: 800 });
     await expect(card.locator('img')).toHaveJSProperty('complete', true);
     expect(
       await card
