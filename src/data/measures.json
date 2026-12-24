@@ -125364,9 +125364,9 @@
     "parentId": "lisnard-campagne-2027-institutions",
     "candidate": "lisnard",
     "theme": "institutions",
-    "revision": 1,
-    "title": "Rétablir le septennat présidentiel",
-    "description": "Dans son discours de Bayeux, David Lisnard propose de revenir à sept ans pour le mandat du président de la République.",
+    "revision": 2,
+    "title": "Rétablir un mandat présidentiel renouvelable de sept ans",
+    "description": "David Lisnard propose de rétablir le septennat dans son discours de Bayeux du 17 juin. Dans le direct du 21 décembre, il précise que le mandat serait renouvelable. Il ne précise pas combien de fois.",
     "beneficiaries": null,
     "timing": null,
     "financing": null,
@@ -125377,11 +125377,15 @@
         "sourceId": "lisnard-discours-bayeux-2026",
         "locator": "Page 8 du discours. Passage sur la durée du mandat présidentiel.",
         "fragment": "page=8"
+      },
+      {
+        "sourceId": "lisnard-dlive-noel-20261222-1467s",
+        "locator": "À 24 min 27 s. Précision sur le renouvellement du mandat."
       }
     ],
     "scope": "campagne",
-    "edition": "Discours de Bayeux · 17 juin 2026",
-    "checked": "2026-11-26"
+    "edition": "Discours de Bayeux du 17 juin et direct du 21 décembre 2026",
+    "checked": "2026-12-24"
   },
   {
     "id": "lisnard-majorite-qualifiee-nominations-institutions",
