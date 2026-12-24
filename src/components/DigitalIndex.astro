@@ -35,6 +35,7 @@ const base = t('/numerique/', '/en/digital/');
 const candidatesPath = base + t('candidats/', 'candidates/');
 const compare = english ? englishDigitalComparePath : digitalComparePath;
 const eu = 'https://digital-strategy.ec.europa.eu/' + language + '/news/';
+const decisionDate = t('17 décembre 2026', '17 December 2026');
 const largest = Math.max(...digitalTopics.map((topic) => topic.entries.length));
 // Keep the editorial summaries tied to the reviewed campaign records.
 const examples = [
@@ -147,11 +148,7 @@ const examples = [
         )}
       </p>
       <p class="context">
-        {t('Le', 'On')}{' '}
-        <time datetime="2026-12-17">
-          {t('17 décembre 2026', '17 December 2026')}
-        </time>
-        {', '}
+        {t('Le', 'On')} <time datetime="2026-12-17">{decisionDate}</time>,
         {t(
           'la Commission européenne a infligé',
           'the European Commission fined TikTok',
