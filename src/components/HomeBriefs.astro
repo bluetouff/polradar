@@ -4,6 +4,7 @@ import { englishHomeBriefs } from '../lib/english-briefs';
 import { englishDate } from '../lib/english';
 import { formatDate, sourceById } from '../lib/data';
 import HomeCover from './HomeCover.astro';
+import HomeDigital from './HomeDigital.astro';
 import HomeSearch from './HomeSearch.astro';
 import HomeFocus from './HomeFocus.astro';
 import {
@@ -81,145 +82,150 @@ const opening =
 
 <div class="home-front">
   <HomeCover {language} {opening} />
-  <section
-    class="home-briefs"
-    aria-label={en ? 'Campaign briefs' : 'Brèves de campagne'}
-  >
-    <header class="home-brief-heading">
-      <h2 id="home-briefs-title">
-        {en ? 'Campaign briefs' : 'Le fil de campagne'}
-      </h2>
-      <a
-        class="home-brief-more"
-        href={en ? '/en/briefs/' : '/breves/'}
-        aria-label={en ? 'All briefs' : 'Toutes les brèves'}
-      >
-        <Icon name="arrow" />
-      </a>
-    </header>
-    <div class="home-brief-grid">
-      <div
-        class:list={['home-brief', !opening && 'is-current']}
-        data-number="01"
-      >
-        <p class="home-brief-meta">{en ? 'Front page' : 'Élection 2027'}</p>
-        <h3>
-          <a href={en ? '/en/election-calendar/' : '/reperes/'}>
-            {en
-              ? 'The presidential election calendar'
-              : 'Le calendrier de la présidentielle'}
-          </a>
-          <button type="button" hidden></button>
-        </h3>
+  <div class="home-side">
+    <HomeDigital {language} />
+    <section
+      class="home-briefs"
+      aria-label={en ? 'Campaign briefs' : 'Brèves de campagne'}
+    >
+      <header class="home-brief-heading">
+        <h2 id="home-briefs-title">
+          {en ? 'Campaign briefs' : 'Le fil de campagne'}
+        </h2>
+        <a
+          class="home-brief-more"
+          href={en ? '/en/briefs/' : '/breves/'}
+          aria-label={en ? 'All briefs' : 'Toutes les brèves'}
+        >
+          <Icon name="arrow" />
+        </a>
+      </header>
+      <div class="home-brief-grid">
+        <div
+          class:list={['home-brief', !opening && 'is-current']}
+          data-number="01"
+        >
+          <p class="home-brief-meta">{en ? 'Front page' : 'Élection 2027'}</p>
+          <h3>
+            <a href={en ? '/en/election-calendar/' : '/reperes/'}>
+              {en
+                ? 'The presidential election calendar'
+                : 'Le calendrier de la présidentielle'}
+            </a>
+            <button type="button" hidden></button>
+          </h3>
+        </div>
+        {items.map(
+          ({ id, title, description, published, home, event, href }, index) => {
+            const titleId = 'home-brief-' + id;
+            const drawing = briefIllustration(id);
+            return (
+              <article
+                data-brief-id={id}
+                data-number={'0' + (index + 2)}
+                class:list={[
+                  'home-brief',
+                  index === 0 && opening && 'is-current',
+                  index === 0 ? 'home-brief-lead' : 'home-brief-secondary',
+                ]}
+                aria-labelledby={titleId}
+              >
+                <p class="home-brief-meta">
+                  {home?.rubrique ??
+                    topics.get(id) ??
+                    categories[event.category]}
+                </p>
+                <h3 id={titleId}>
+                  <a href={href}>{home?.titre ?? title}</a>
+                  <button type="button" hidden></button>
+                </h3>
+                {event.sources.length > 0 && (
+                  <details class="home-brief-sources">
+                    <summary>
+                      <Icon name="source" />
+                      <span>
+                        {home
+                          ? en
+                            ? 'Compare the pledges and their sources'
+                            : 'Comparer les annonces et les sources'
+                          : 'Sources'}
+                      </span>
+                      <span class="home-brief-disclosure" aria-hidden="true" />
+                    </summary>
+                    {drawing && (
+                      <img
+                        src={drawing.src}
+                        alt={en ? '' : drawing.alt}
+                        width={briefIllustrationWidth}
+                        height={briefIllustrationHeight}
+                        decoding="async"
+                        fetchpriority="low"
+                      />
+                    )}
+                    <p class="home-brief-deck">
+                      <time datetime={published}>
+                        {(en ? englishDate : formatDate)(published)}
+                      </time>{' '}
+                      · <span>{home?.description ?? description}</span>
+                    </p>
+                    {home ? (
+                      <>
+                        <label class="home-brief-scope-toggle">
+                          <input
+                            type="checkbox"
+                            checked
+                            aria-controls={titleId + '-annonces'}
+                          />
+                          {en
+                            ? 'Highlight the scope of each pledge'
+                            : 'Surligner les périmètres'}
+                        </label>
+                        <ul
+                          id={titleId + '-annonces'}
+                          class="home-brief-announcements"
+                          aria-label={
+                            en ? 'Pledges compared' : 'Annonces comparées'
+                          }
+                          role="list"
+                        >
+                          {home.annonces.map((announcement) => (
+                            <li data-source-id={announcement.sourceId}>
+                              <p class="home-brief-author">
+                                {announcement.auteur}
+                              </p>
+                              <p class="home-brief-number">
+                                <strong>{announcement.chiffre}</strong>{' '}
+                                <span>{announcement.horizon}</span>
+                              </p>
+                              <p class="home-brief-scope">
+                                <mark>{announcement.perimetre}</mark>
+                                {announcement.precision &&
+                                  ' ' + announcement.precision}
+                              </p>
+                              <a
+                                href={sourceById(announcement.sourceId).url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                              >
+                                {announcement.libelleSource}{' '}
+                                <span aria-hidden="true">↗</span>
+                              </a>
+                            </li>
+                          ))}
+                        </ul>
+                      </>
+                    ) : (
+                      <SourceLinks ids={event.sources} compact {language} />
+                    )}
+                  </details>
+                )}
+              </article>
+            );
+          },
+        )}
       </div>
-      {items.map(
-        ({ id, title, description, published, home, event, href }, index) => {
-          const titleId = 'home-brief-' + id;
-          const drawing = briefIllustration(id);
-          return (
-            <article
-              data-brief-id={id}
-              data-number={'0' + (index + 2)}
-              class:list={[
-                'home-brief',
-                index === 0 && opening && 'is-current',
-                index === 0 ? 'home-brief-lead' : 'home-brief-secondary',
-              ]}
-              aria-labelledby={titleId}
-            >
-              <p class="home-brief-meta">
-                {home?.rubrique ?? topics.get(id) ?? categories[event.category]}
-              </p>
-              <h3 id={titleId}>
-                <a href={href}>{home?.titre ?? title}</a>
-                <button type="button" hidden></button>
-              </h3>
-              {event.sources.length > 0 && (
-                <details class="home-brief-sources">
-                  <summary>
-                    <Icon name="source" />
-                    <span>
-                      {home
-                        ? en
-                          ? 'Compare the pledges and their sources'
-                          : 'Comparer les annonces et les sources'
-                        : 'Sources'}
-                    </span>
-                    <span class="home-brief-disclosure" aria-hidden="true" />
-                  </summary>
-                  {drawing && (
-                    <img
-                      src={drawing.src}
-                      alt={en ? '' : drawing.alt}
-                      width={briefIllustrationWidth}
-                      height={briefIllustrationHeight}
-                      decoding="async"
-                      fetchpriority="low"
-                    />
-                  )}
-                  <p class="home-brief-deck">
-                    <time datetime={published}>
-                      {(en ? englishDate : formatDate)(published)}
-                    </time>{' '}
-                    · <span>{home?.description ?? description}</span>
-                  </p>
-                  {home ? (
-                    <>
-                      <label class="home-brief-scope-toggle">
-                        <input
-                          type="checkbox"
-                          checked
-                          aria-controls={titleId + '-annonces'}
-                        />
-                        {en
-                          ? 'Highlight the scope of each pledge'
-                          : 'Surligner les périmètres'}
-                      </label>
-                      <ul
-                        id={titleId + '-annonces'}
-                        class="home-brief-announcements"
-                        aria-label={
-                          en ? 'Pledges compared' : 'Annonces comparées'
-                        }
-                        role="list"
-                      >
-                        {home.annonces.map((announcement) => (
-                          <li data-source-id={announcement.sourceId}>
-                            <p class="home-brief-author">
-                              {announcement.auteur}
-                            </p>
-                            <p class="home-brief-number">
-                              <strong>{announcement.chiffre}</strong>{' '}
-                              <span>{announcement.horizon}</span>
-                            </p>
-                            <p class="home-brief-scope">
-                              <mark>{announcement.perimetre}</mark>
-                              {announcement.precision &&
-                                ' ' + announcement.precision}
-                            </p>
-                            <a
-                              href={sourceById(announcement.sourceId).url}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                            >
-                              {announcement.libelleSource}{' '}
-                              <span aria-hidden="true">↗</span>
-                            </a>
-                          </li>
-                        ))}
-                      </ul>
-                    </>
-                  ) : (
-                    <SourceLinks ids={event.sources} compact {language} />
-                  )}
-                </details>
-              )}
-            </article>
-          );
-        },
-      )}
-    </div>
-  </section>
+    </section>
+  </div>
 </div>
 <script>
   import '../scripts/front-page';
@@ -252,7 +258,7 @@ const opening =
     border-block: 1px solid var(--line);
     align-items: center;
   }
-  .home-briefs,
+  .home-side,
   .home-brief-radar {
     min-width: 0;
     border-inline-start: 1px solid var(--line);
@@ -596,6 +602,11 @@ const opening =
     .home-tools {
       grid-template-columns: minmax(0, 1fr);
       gap: 0;
+    }
+    .home-side {
+      border: 0;
+      padding-inline: 0;
+      margin-block-start: 1.1rem;
     }
     .home-briefs,
     .home-brief-radar {

@@ -302,3 +302,41 @@ test('les décryptages ont leur dessin et une carte par langue, sans chemin libr
     );
   }
 });
+
+test('les graphiques du numérique ne comptent que les candidatures actives', () => {
+  const data = (file) =>
+    JSON.parse(
+      readFileSync(
+        new URL('../src/data/' + file + '.json', import.meta.url),
+        'utf8',
+      ),
+    );
+  const active = new Set(
+    data('candidates')
+      .filter((c) => !c.withdrawnOn)
+      .map((c) => c.id),
+  );
+  const records = new Set(
+    data('measures')
+      .filter((m) => active.has(m.candidate) && m.scope !== 'archive')
+      .map((m) => m.id),
+  );
+  const topics = data('digital-topics');
+  for (const [path, rows] of [
+    ['/numerique/', topics],
+    [
+      '/numerique/liberte-expression/',
+      topics.find((t) => t.id === 'liberte-expression').groups,
+    ],
+  ]) {
+    assert.deepEqual(
+      socialImageFor(path).graphic.rows,
+      rows.map((row) => ({
+        label: row.label,
+        value: (
+          row.measures ?? row.groups.flatMap((group) => group.measures)
+        ).filter((id) => records.has(id)).length,
+      })),
+    );
+  }
+});

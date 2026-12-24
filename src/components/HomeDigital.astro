@@ -1,0 +1,115 @@
+---
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import illustration from '../assets/edition/defilement-infini.webp';
+
+interface Props {
+  language?: 'fr' | 'en';
+}
+const { language = 'fr' } = Astro.props;
+const english = language === 'en';
+---
+
+<a
+  class="home-digital"
+  href={english ? '/en/digital/' : '/numerique/'}
+  aria-labelledby="home-digital-title"
+>
+  <div class="copy">
+    <p class="section-name">{english ? 'Digital policy' : 'Numérique'}</p>
+    <h2 id="home-digital-title">
+      {english
+        ? 'How can we protect teenagers on social media?'
+        : 'Comment protéger les ados sur les réseaux sociaux ?'}
+    </h2>
+    <p class="action">
+      {english ? 'Explore digital policy' : 'Explorer la rubrique'}
+      <Icon name="arrow" />
+    </p>
+  </div>
+  <Image
+    src={illustration}
+    alt=""
+    widths={[180, 270, 420]}
+    sizes="(max-width: 760px) 32vw, 10vw"
+    format="webp"
+    quality={82}
+    loading="eager"
+    decoding="async"
+  />
+</a>
+
+<style>
+  .home-digital {
+    --panel: #f5f0e8;
+    --accent-ink: #a02f2a;
+    --rim: #d3b9ab;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.58fr);
+    gap: clamp(0.5rem, 1.05vw, 1rem);
+    align-items: center;
+    max-width: 100%;
+    border: 1px solid var(--rim);
+    border-inline-start: 4px solid var(--accent-ink);
+    margin-block-end: 1rem;
+    padding: 0.75rem clamp(0.65rem, 1.2vw, 1.1rem);
+    background: var(--panel);
+    color: var(--ink);
+    text-decoration: none;
+  }
+  :global(html[data-appearance='dark']) .home-digital {
+    --panel: #211b19;
+    --rim: #684e45;
+    --accent-ink: #ff8a80;
+  }
+  .copy {
+    min-width: 0;
+  }
+  .section-name {
+    color: var(--accent-ink);
+    font-size: 0.76rem;
+    font-weight: 680;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  h2 {
+    margin-block: 0.25rem 0.45rem;
+    font: 560 clamp(1.2rem, 1.8vw, 1.58rem) / 1.12 var(--serif);
+    letter-spacing: -0.02em;
+    text-wrap: pretty;
+  }
+  .action {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--accent-ink);
+    font-size: 0.88rem;
+    font-weight: 650;
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+  .action :global(.icon) {
+    flex: none;
+    width: 1rem;
+    height: 1rem;
+  }
+  .home-digital img {
+    justify-self: center;
+    width: min(100%, 13rem);
+    height: auto;
+  }
+  .home-digital:is(:hover, :focus-visible) {
+    color: var(--ink);
+    border-color: var(--accent-ink);
+  }
+  .home-digital:is(:hover, :focus-visible) h2 {
+    text-decoration: underline;
+    text-decoration-color: var(--rim);
+    text-underline-offset: 0.18em;
+  }
+  @media (max-width: 760px) {
+    h2 {
+      font-size: clamp(1.18rem, 5vw, 1.5rem);
+    }
+  }
+</style>

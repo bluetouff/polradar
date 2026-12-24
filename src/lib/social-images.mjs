@@ -111,6 +111,13 @@ const tiles = (rows, label) => ({
 const communes2022 = read('communes-2022');
 const retirement = read('retirement-comparison');
 const digitalTopics = read('digital-topics');
+// Match the records displayed by digital-data, including after a withdrawal.
+const activeCandidateIds = new Set(candidates.map(({ id }) => id));
+const activeRecordIds = new Set(
+  current.filter((m) => activeCandidateIds.has(m.candidate)).map((m) => m.id),
+);
+const digitalRecordCount = (topic) =>
+  digitalMeasureIds(topic).filter((id) => activeRecordIds.has(id)).length;
 const expressionTopic = digitalTopics.find(
   (topic) => topic.id === 'liberte-expression',
 );
@@ -274,7 +281,7 @@ const defs = [
     bars(
       digitalTopics.map((topic) => ({
         label: topic.label,
-        value: digitalMeasureIds(topic).length,
+        value: digitalRecordCount(topic),
       })),
       'Fiches recensées par sujet',
     ),
@@ -289,7 +296,7 @@ const defs = [
     bars(
       expressionTopic.groups.map((group) => ({
         label: group.label,
-        value: group.measures.length,
+        value: digitalRecordCount(group),
       })),
       'Fiches recensées par sujet',
     ),

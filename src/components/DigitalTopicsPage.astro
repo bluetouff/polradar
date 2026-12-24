@@ -4,31 +4,19 @@ import { collectiveLabel } from '../lib/attribution.mjs';
 import Base from '../layouts/Base.astro';
 import Icon from './Icon.astro';
 import PagedResults from './PagedResults.astro';
-import {
-  digitalCandidates,
-  digitalCount,
-  digitalTopics,
-} from '../lib/digital-data';
-import { digitalAxes } from '../lib/digital-compare-data';
-import { digitalComparePath } from '../lib/digital-comparison.mjs';
-import { candidates, scopes } from '../lib/data';
+import { digitalTopics } from '../lib/digital-data';
+import { scopes } from '../lib/data';
 import {
   englishPolicyRecord,
   englishPolicyDetail,
   englishScope,
 } from '../lib/english';
-import {
-  englishDigitalCopy,
-  englishDigitalComparePath,
-  englishDigitalLawPath,
-} from '../lib/english-digital';
+import { englishDigitalCopy } from '../lib/english-digital';
 import { formatMoney } from '../lib/campaign-visuals-view.mjs';
 import '../styles/digital.css';
-import { digitalLawSections } from '../lib/digital-law-data';
-import '../styles/digital-comparison.css';
 
 interface Props {
-  selection?: (typeof digitalTopics)[number];
+  selection: (typeof digitalTopics)[number];
   language?: 'fr' | 'en';
 }
 const { selection, language = 'fr' } = Astro.props;
@@ -37,10 +25,6 @@ const t = (fr: string, en: string) => (english ? en : fr);
 const copy = english ? englishDigitalCopy : (text: string) => text;
 const basePath = t('/numerique/', '/en/digital/');
 const sectionTitle = t('Numérique', 'Digital policy');
-const indexTitle = t(
-  'Propositions sur le numérique',
-  'Digital policy proposals',
-);
 const scope = english ? englishScope : scopes;
 const count = (n: number, singular: string, plural: string) =>
   `${n} ${n === 1 ? singular : plural}`;
@@ -48,25 +32,14 @@ const records = (n: number) =>
   t(count(n, 'fiche', 'fiches'), count(n, 'record', 'records'));
 const profiles = (n: number) =>
   t(count(n, 'candidat', 'candidats'), count(n, 'candidate', 'candidates'));
-const selectedPath = selection ? selection.id + '/' : '';
+const selectedPath = selection.id + '/';
 const number = new Intl.NumberFormat(t('fr-FR', 'en-GB'));
-const isExpression = selection?.id === 'liberte-expression';
-const visible = !selection
-  ? []
-  : selection.groups.length
-    ? selection.groups
-    : [
-        {
-          id: selection.id,
-          label: t('Propositions recensées', 'Documented proposals'),
-          entries: selection.entries,
-        },
-      ];
+const isExpression = selection.id === 'liberte-expression';
+const visible = selection.groups.length
+  ? selection.groups
+  : [{ id: selection.id, label: selection.label, entries: selection.entries }];
 const regulatorySource =
   'https://www.arcom.fr/espace-professionnel/reglement-sur-les-services-numeriques-ou-dsa-obligations-et-services-concernes';
-const maxCount = Math.max(
-  ...digitalTopics.map(({ entries }) => entries.length),
-);
 const expressionCandidates = isExpression
   ? [
       ...new Map(
@@ -77,87 +50,26 @@ const expressionCandidates = isExpression
 ---
 
 <Base
-  title={selection ? `${copy(selection.label)} · ${sectionTitle}` : indexTitle}
-  description={
-    selection
-      ? copy(selection.example)
-      : t(
-          'Liberté d’expression, logiciels libres, données, formation à l’IA et centres de calcul dans les programmes de 2027.',
-          'Freedom of expression, open-source software, data, AI training and computing infrastructure in the 2027 programmes.',
-        )
-  }
+  title={copy(selection.label) + ' · ' + sectionTitle}
+  description={copy(selection.example)}
   language={language}
   alternatePath={t('/en/digital/', '/numerique/') + selectedPath}
   section="/numerique/"
 >
-  {selection && (
-    <div class="breadcrumbs">
-      <a href={basePath}>{sectionTitle}</a>
-      <span>/</span>
-      <span>{copy(selection.label)}</span>
-    </div>
-  )}
+  <div class="breadcrumbs">
+    <a href={basePath}>{sectionTitle}</a>
+    <span>/</span>
+    <span>{copy(selection.label)}</span>
+  </div>
   <header class="page-title feature-title">
     <span class="feature-emblem">
-      <Icon name="layers" />
+      <Icon name={selection.icon} />
     </span>
     <div>
-      <h1>{selection ? copy(selection.label) : indexTitle}</h1>
-      <p>
-        {selection
-          ? copy(selection.example)
-          : t(
-              `${digitalCount} fiches numériques dans les dossiers de ${digitalCandidates} candidats, projets de parti compris.`,
-              `${digitalCount} digital policy records across ${digitalCandidates} candidate dossiers, including party proposals.`,
-            )}
-      </p>
-      {!selection && (
-        <div class="feature-actions">
-          <a
-            class="button"
-            href={t(
-              '/recherche/#type=mesure&theme=numerique',
-              '/en/search/#q-local=digital+policy',
-            )}
-          >
-            {t(
-              'Rechercher les propositions sur le numérique',
-              'Search for digital policy proposals',
-            )}
-          </a>
-          <a
-            class="button"
-            href={t(
-              '/comparer/?theme=numerique',
-              englishDigitalComparePath('cybersecurite'),
-            )}
-          >
-            {t(
-              'Comparer les propositions sur le numérique',
-              'Compare digital policy proposals',
-            )}
-          </a>
-        </div>
-      )}
+      <h1>{copy(selection.label)}</h1>
+      <p>{copy(selection.example)}</p>
     </div>
   </header>
-  {(!selection || selection.id === 'protection') && (
-    <p>
-      <a
-        class="inline-action"
-        href={t(
-          '/dossiers/nis2-vote-assemblee-senat/',
-          '/en/explainers/nis2-vote-assemblee-senat/',
-        )}
-      >
-        {t(
-          'NIS 2 · Pourquoi le Parlement a écarté une garantie sur le chiffrement',
-          'NIS 2 · Why Parliament dropped the encryption safeguard',
-        )}{' '}
-        ↗
-      </a>
-    </p>
-  )}
   {isExpression ? (
     <div class="expression-overview">
       <form class="expression-filter" data-expression-filter hidden>
@@ -247,129 +159,47 @@ const expressionCandidates = isExpression
       </details>
     </div>
   ) : (
-    <>
-      <p class="digital-law-crosslink">
-        <a
-          class="inline-action"
-          href={basePath + t('candidats/', 'candidates/')}
-        >
-          <Icon name="people" />{' '}
-          {t(
-            `Le numérique chez les ${candidates.length} candidats`,
-            `Digital policy across ${candidates.length} candidate dossiers`,
-          )}{' '}
-          ↗
-        </a>
-      </p>
-      <section
-        class="digital-law-entry"
-        aria-labelledby="digital-law-entry-title"
-      >
-        <div>
-          <h2 id="digital-law-entry-title">
-            {t('Ce qui changerait', 'Current law and proposed changes')}
-          </h2>
-          <p>
-            {t(
-              'Les propositions face au droit en vigueur.',
-              'Compare the proposals with the rules in force.',
-            )}
-          </p>
-        </div>
+    <div class="topic-tools">
+      <details>
+        <summary>{t('Changer de sujet', 'Browse topics')}</summary>
         <nav
-          aria-label={t(
-            'Droit en vigueur et propositions',
-            'Current law and proposals',
-          )}
+          class="digital-topics"
+          aria-label={t('Sujets du numérique', 'Digital policy topics')}
         >
-          {digitalLawSections.map((section) => (
+          {digitalTopics.map((topic) => (
             <a
-              href={
-                english
-                  ? englishDigitalLawPath(section.cases[0].slug)
-                  : section.cases[0].href
-              }
+              href={basePath + topic.id + '/'}
+              data-topic={topic.id}
+              aria-current={selection.id === topic.id ? 'page' : undefined}
             >
-              <Icon name={section.icon} />
-              <span>{copy(section.title)}</span>
-              <Icon name="arrow" />
+              {copy(topic.label)}
+              <small>{records(topic.entries.length)}</small>
             </a>
           ))}
         </nav>
-      </section>
-      <section
-        class="digital-compare-entry"
-        aria-labelledby="digital-compare-entry-title"
-      >
-        <h2 id="digital-compare-entry-title">
-          {t('Comparer les propositions', 'Compare proposals')}
-        </h2>
-        <nav
-          aria-label={t(
-            'Comparatif du numérique',
-            'Digital policy comparisons',
+      </details>
+      <a href={basePath + t('candidats/', 'candidates/')}>
+        {t('Par candidat', 'By candidate')}
+      </a>
+      <a href={basePath + '#droit'}>
+        {t('Droit et comparatifs', 'Law and comparisons')}
+      </a>
+      {selection.id === 'protection' && (
+        <a
+          href={t(
+            '/dossiers/nis2-vote-assemblee-senat/',
+            '/en/explainers/nis2-vote-assemblee-senat/',
           )}
         >
-          {digitalAxes.map((axis) => (
-            <a
-              href={
-                english
-                  ? englishDigitalComparePath(axis.id)
-                  : digitalComparePath(axis.id)
-              }
-            >
-              <Icon name={axis.icon} />
-              {copy(axis.title)} ↗
-            </a>
-          ))}
-        </nav>
-      </section>
-    </>
-  )}
-  {!isExpression && (
-    <nav
-      class="digital-topics"
-      aria-label={t('Sujets du numérique', 'Digital policy topics')}
-    >
-      {digitalTopics.map((topic) => (
-        <a
-          href={`${basePath}${topic.id}/`}
-          data-topic={topic.id}
-          aria-current={selection?.id === topic.id ? 'page' : undefined}
-        >
-          <span class="digital-topics-label">
-            <Icon name={topic.icon} />
-            <span>{copy(topic.label)}</span>
-          </span>
-          <svg
-            class="digital-coverage"
-            viewBox={`0 0 ${maxCount * 12} 8`}
-            preserveAspectRatio="none"
-            aria-hidden="true"
-          >
-            {Array.from({ length: maxCount }, (_, index) => (
-              <rect
-                x={index * 12}
-                width="10"
-                height="8"
-                rx="1"
-                class:list={{
-                  'digital-recorded': index < topic.entries.length,
-                }}
-              />
-            ))}
-          </svg>
-          <span class="digital-topic-count">
-            {records(topic.entries.length)} · {profiles(topic.candidateCount)}
-          </span>
+          {t('NIS 2 et chiffrement', 'NIS 2 and encryption')}
         </a>
-      ))}
-    </nav>
+      )}
+    </div>
   )}
 
   <div
-    class="digital-dossiers"
-    class:list={{ 'digital-selected': Boolean(selection) }}
+    class="digital-dossiers digital-selected"
+    class:list={{ 'topic-reading': !isExpression }}
   >
     {visible.map((topic) => (
       <section
@@ -380,7 +210,11 @@ const expressionCandidates = isExpression
       >
         <header>
           <div>
-            <h2 id={`digital-${topic.id}`}>{copy(topic.label)}</h2>
+            <h2 id={`digital-${topic.id}`}>
+              {isExpression
+                ? copy(topic.label)
+                : t('Les propositions', 'The proposals')}
+            </h2>
             <p data-expression-coverage={isExpression ? true : undefined}>
               {records(topic.entries.length)} ·{' '}
               {t(
@@ -446,11 +280,9 @@ const expressionCandidates = isExpression
                       {record?.title ?? measure.title}
                     </a>
                   </h3>
-                  {selection && (
-                    <p class="digital-description" lang={fallback}>
-                      {record?.summary ?? measure.description}
-                    </p>
-                  )}
+                  <p class="digital-description" lang={fallback}>
+                    {record?.summary ?? measure.description}
+                  </p>
                   {(measure.metrics.length > 0 ||
                     measure.amounts.length > 0) && (
                     <dl class="digital-quantities">
@@ -492,7 +324,7 @@ const expressionCandidates = isExpression
                       ))}
                     </dl>
                   )}
-                  {selection && measure.timing && (
+                  {measure.timing && (
                     <p
                       class="digital-timing"
                       lang={english && !detail?.timing ? 'fr' : undefined}
@@ -516,17 +348,15 @@ const expressionCandidates = isExpression
                           : t('Programme officiel', 'Official programme')}{' '}
                       ↗
                     </a>
-                    {selection && (
-                      <a
-                        href={
-                          record?.href ??
-                          `${frenchRecord}#version-${measure.revision}`
-                        }
-                        hreflang={fallback}
-                      >
-                        {t('Version datée', 'Versioned record')} ↗
-                      </a>
-                    )}
+                    <a
+                      href={
+                        record?.href ??
+                        `${frenchRecord}#version-${measure.revision}`
+                      }
+                      hreflang={fallback}
+                    >
+                      {t('Version datée', 'Versioned record')} ↗
+                    </a>
                   </footer>
                 </article>
               );
@@ -599,6 +429,70 @@ const expressionCandidates = isExpression
 </script>
 
 <style>
+  .topic-tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.3rem;
+    align-items: baseline;
+    margin-bottom: 1rem;
+    font-size: 0.94rem;
+    color: var(--blue);
+  }
+  .topic-tools summary,
+  .topic-tools > a {
+    padding-block: 0.62rem;
+    min-height: var(--target-size);
+    font-weight: 560;
+  }
+  .topic-tools details[open] {
+    flex-basis: 100%;
+  }
+  .topic-tools nav {
+    margin: 0.25rem 0;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  }
+  .topic-tools nav a {
+    min-height: var(--target-size);
+  }
+  .topic-reading .digital-dossier {
+    border-top: 2px solid var(--ink);
+    border-radius: 0;
+    background: none;
+    padding: 1.15rem 0;
+  }
+  .topic-reading .digital-dossier h2 {
+    font: 560 1.45rem/1.2 var(--serif);
+    color: var(--ink);
+  }
+  .topic-reading .digital-measures {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
+    gap: 1.25rem 1.7rem;
+  }
+  .topic-reading .digital-card {
+    border-top: 1px solid var(--line);
+    background: none;
+    border-radius: 0;
+    padding: 1rem 0 0;
+  }
+  .topic-reading .digital-card h3 {
+    font: 560 1.25rem/1.22 var(--serif);
+    text-wrap: pretty;
+  }
+  .topic-reading .digital-description {
+    font-size: 1rem;
+    color: var(--ink);
+  }
+  .topic-reading .digital-byline,
+  .topic-reading .digital-card footer {
+    font-size: 0.89rem;
+    column-gap: 1rem;
+  }
+  .topic-reading .digital-card footer a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--target-size);
+    color: var(--blue);
+  }
   .expression-overview {
     display: grid;
     gap: 1rem;
