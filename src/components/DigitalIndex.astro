@@ -1,0 +1,800 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import CandidatePortrait from './CandidatePortrait.astro';
+import Icon from './Icon.astro';
+import film from '../assets/edition/defilement-infini.webp';
+import { activeCandidates, candidateById, measureById } from '../lib/data';
+import { collectiveLabel } from '../lib/attribution.mjs';
+import {
+  digitalCandidates,
+  digitalCount,
+  digitalTopics,
+} from '../lib/digital-data';
+import { digitalAxes } from '../lib/digital-compare-data';
+import { digitalComparePath } from '../lib/digital-comparison.mjs';
+import { digitalLawSections } from '../lib/digital-law-data';
+import review from '../data/digital-reviews.json';
+
+import { englishPolicyRecord } from '../lib/english';
+import {
+  englishDigitalComparePath,
+  englishDigitalCopy,
+  englishDigitalLawPath,
+} from '../lib/english-digital';
+
+interface Props {
+  language?: 'fr' | 'en';
+}
+const { language = 'fr' } = Astro.props;
+const english = language === 'en';
+const t = (fr: string, en: string) => (english ? en : fr);
+const copy = (value: string) => (english ? englishDigitalCopy(value) : value);
+const title = t('Propositions sur le numérique', 'Digital policy proposals');
+const base = t('/numerique/', '/en/digital/');
+const candidatesPath = base + t('candidats/', 'candidates/');
+const compare = english ? englishDigitalComparePath : digitalComparePath;
+const eu = 'https://digital-strategy.ec.europa.eu/' + language + '/news/';
+const largest = Math.max(...digitalTopics.map((topic) => topic.entries.length));
+// Keep the editorial summaries tied to the reviewed campaign records.
+const examples = [
+  {
+    revision: 1,
+    id: 'attal-nov28-reseaux-sociaux-moins-de-quinze-ans',
+    text: t(
+      'Faire vérifier l’âge par un tiers, sans transmettre l’identité de l’abonné au réseau social.',
+      'Use a third party to verify age without revealing the user’s identity to the platform.',
+    ),
+  },
+  {
+    revision: 1,
+    id: 'biaut-t20-p633',
+    text: t(
+      'Interdire le défilement infini, la lecture automatique et les notifications nocturnes pour les mineurs.',
+      'Ban infinite scroll, autoplay and late-night notifications for under-18s.',
+    ),
+  },
+  {
+    revision: 1,
+    id: 'melenchon-plan-obliger-plateformes-espace-enfants-adapte',
+    text: t(
+      'Obliger les plateformes à créer des espaces adaptés aux enfants.',
+      'Require platforms to provide spaces designed for children.',
+    ),
+  },
+  {
+    revision: 1,
+    id: 'villepin-interdire-le-defilement-infini-afin-de-reduire-lexposition-des-enfants-aux-ecra',
+    text: t(
+      'Interdire le défilement infini pour limiter le temps d’écran des enfants.',
+      'Ban infinite scroll to reduce children’s screen time.',
+    ),
+  },
+].flatMap(({ id, revision, text }) => {
+  const measure = measureById(id);
+  const candidate = candidateById(measure.candidate);
+  if (candidate.withdrawnOn) return [];
+  if (
+    measure.scope !== 'campagne' ||
+    collectiveLabel(measure) ||
+    measure.revision !== revision
+  )
+    throw new Error(`Proposition numérique à relire : ${id}`);
+  const record = english
+    ? englishPolicyRecord(id + '-v' + revision)
+    : undefined;
+  const href = record?.recordHref
+    ? record.recordHref + '#' + record.versionId
+    : (record?.href ?? '/mesures/' + id + '/#version-' + revision);
+  return [{ candidate, href, frenchLink: english && !record, text }];
+});
+---
+
+<Base
+  title={title}
+  description={t(
+    'Réseaux sociaux, données personnelles, intelligence artificielle et services publics. Comparez les propositions pour 2027 et les règles en vigueur.',
+    'Social media, personal data, artificial intelligence and public services. Compare the proposals for France’s 2027 election with the law in force.',
+  )}
+  alternatePath={t('/en/digital/', '/numerique/')}
+  {language}
+  section="/numerique/"
+  lastModified={review.checked}
+>
+  <header class="digital-mast">
+    <h1>{title}</h1>
+    <nav aria-label={t('Explorer le numérique', 'Explore digital policy')}>
+      <a href="#sujets">{t('Sujets', 'Topics')}</a>
+      <a href={candidatesPath}>{t('Candidats', 'Candidates')}</a>
+      <a href="#droit">{t('Droit', 'Current law')}</a>
+      <a
+        href={t(
+          '/recherche/#type=mesure&theme=numerique',
+          '/en/search/#q-local=digital+policy',
+        )}
+      >
+        <Icon name="search" /> {t('Recherche', 'Search')}
+      </a>
+    </nav>
+  </header>
+
+  <section class="feature" aria-labelledby="scroll-title">
+    <div class="opening">
+      <p class="kicker">{t('Défilement infini', 'Infinite scroll')}</p>
+      <h2 id="scroll-title">
+        {t(
+          'Comment protéger les ados sur les réseaux sociaux ?',
+          'How can we protect teenagers on social media?',
+        )}
+      </h2>
+      <Image
+        src={film}
+        alt={t(
+          'Une pellicule de vidéos s’enroule sans fin autour d’un téléphone.',
+          'A strip of film loops endlessly around a phone.',
+        )}
+        widths={[360, 540, 760, 1080]}
+        sizes="(max-width: 40rem) min(90vw, 22rem), (max-width: 61rem) 45vw, min(32vw, 30rem)"
+        format="webp"
+        quality={82}
+        loading="eager"
+        fetchpriority="high"
+      />
+      <p class="intro">
+        {t(
+          'Sur TikTok, un geste du pouce suffit pour passer à la vidéo suivante. Le fil n’a pas de dernière page.',
+          'On TikTok, one swipe takes you to the next video. The feed never ends.',
+        )}
+      </p>
+      <p class="context">
+        {t('Le', 'On')}{' '}
+        <time datetime="2026-12-17">
+          {t('17 décembre 2026', '17 December 2026')}
+        </time>
+        {', '}
+        {t(
+          'la Commission européenne a infligé',
+          'the European Commission fined TikTok',
+        )}{' '}
+        <strong>{t('1,91 milliard d’euros', '€1.91 billion')}</strong>{' '}
+        {t(
+          'd’amende à TikTok. Elle reproche à la plateforme d’avoir négligé les risques de dépendance, en particulier chez les mineurs.',
+          'for failing to address the risks posed by features that encourage compulsive use, especially among minors.',
+        )}
+      </p>
+      <div class="sources">
+        <a
+          href={
+            eu +
+            'commission-fines-tiktok-eur191-billion-breaching-digital-services-act'
+          }
+        >
+          {t('La décision ↗', 'Commission decision ↗')}
+        </a>
+        <a
+          href={t(
+            '/numerique/ce-qui-changerait/donnees-personnelles/recommandations/',
+            '/en/digital/law/donnees-personnelles/recommandations/',
+          )}
+        >
+          {t('Qui choisit les vidéos ?', 'Who picks the videos?')}
+        </a>
+      </div>
+    </div>
+    {examples.length > 0 && (
+      <div class="positions">
+        <h3 class="kicker">
+          {t('Exemples de propositions', 'What candidates propose')}
+        </h3>
+        <ul>
+          {examples.map(({ candidate, href, frenchLink, text }) => (
+            <li>
+              <a {href} hreflang={frenchLink ? 'fr' : undefined}>
+                <div class="face">
+                  <CandidatePortrait {candidate} {language} compact />
+                </div>
+                <span>
+                  <strong>{candidate.name}</strong>
+                  {text}
+                  {frenchLink && ' (source in French)'}
+                </span>
+                <Icon name="arrow" />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    )}
+  </section>
+
+  <section class="news" aria-labelledby="news-title">
+    <h2 id="news-title">
+      {t('L’actualité de décembre 2026', 'December 2026 news')}
+    </h2>
+    <div class="columns">
+      <article>
+        <div class="news-head">
+          <div>
+            <p class="kicker">
+              <time datetime="2026-12-23">{t('23 déc.', '23 Dec')}</time> ·
+              Arcom
+            </p>
+            <h3>
+              {t(
+                'À quelle fréquence voit-on de fausses informations ?',
+                'How often do people see false information?',
+              )}
+            </h3>
+          </div>
+          <svg viewBox="0 0 84 64" aria-hidden="true">
+            <g transform="rotate(-8 42 32)">
+              <path d="M11 8H63V52H11Z" fill="var(--paper)" />
+              <path d="M11 45H5Q5 55 12 55H61Q68 55 68 45H11M17 15H55M17 19H38M17 25H30V38H17ZM35 26H54M35 32H54M35 38H49" />
+            </g>
+            <circle
+              cx="56"
+              cy="33"
+              r="15"
+              fill="var(--paper)"
+              stroke-width="3"
+            />
+            <path d="M67 44 79 56" stroke-width="6" />
+            <path
+              d="M51 29C51 21 65 23 60 31L56 35V36M56 41h.2"
+              stroke="var(--carmine)"
+              stroke-width="3.5"
+            />
+          </svg>
+        </div>
+        <p>
+          <strong>{t('Sept personnes sur dix', 'Seven in ten people')}</strong>{' '}
+          {t(
+            'pensent voir au moins une fausse information par semaine. L’enquête citée dans le bilan de l’Arcom a été menée en ligne auprès de 2 000 personnes en novembre 2025.',
+            'think they encounter false information at least once a week. France’s media regulator Arcom cited the finding in its annual review, drawing on an online survey of 2,000 people in November 2025.',
+          )}
+        </p>
+        <div class="sources">
+          <a href="https://www.arcom.fr/actualites/bilan-2026-de-larcom-une-annee-de-regulation-exigeante-pour-un-paysage-audiovisuel-et-numerique-en-pleine-mutation">
+            {t('Bilan 2026 ↗', '2026 review (French) ↗')}
+          </a>
+          <a
+            href={t(
+              'https://www.arcom.fr/se-documenter/etudes-et-donnees/etudes-bilans-et-rapports-de-larcom/les-francais-et-les-fausses-informations',
+              'https://www.arcom.fr/en/news/information-manipulation-understanding-and-acting-preserve-democracy',
+            )}
+          >
+            {t('Enquête ↗', 'Survey findings ↗')}
+          </a>
+        </div>
+      </article>
+      <article>
+        <div class="news-head">
+          <div>
+            <p class="kicker">
+              <time datetime="2026-12-16">{t('16 déc.', '16 Dec')}</time> ·{' '}
+              {t('Union européenne', 'European Union')}
+            </p>
+            <h3>
+              {t(
+                'Quels signalements passent en priorité ?',
+                'Which reports do platforms review first?',
+              )}
+            </h3>
+          </div>
+          <svg viewBox="0 0 84 64" aria-hidden="true">
+            <path d="M6 17H54V48H24L12 58V48H6Z" fill="var(--paper)" />
+            <path d="M13 25H36M13 32H32M13 39H27" />
+            <path
+              d="M47 13C59 6 62 20 78 12L74 34C62 42 55 28 44 35Z"
+              fill="var(--carmine)"
+              stroke="var(--carmine)"
+            />
+            <path d="M48 7 39 56" stroke-width="3" />
+            <path d="M53 44H70M53 49H64M53 54H60" />
+          </svg>
+        </div>
+        <p>
+          {t(
+            'Les plateformes doivent examiner en priorité les alertes des « signaleurs de confiance ». La Commission européenne précise le rôle de ces organismes spécialisés dans la détection de contenus illicites.',
+            'Platforms must give priority to reports from trusted flaggers. New European Commission guidelines explain how these specialist organisations report illegal content. Platforms still decide whether to take it down.',
+          )}
+        </p>
+        <div class="sources">
+          <a
+            href={
+              eu +
+              'commission-publishes-guidelines-trusted-flaggers-under-digital-services-act'
+            }
+          >
+            {t('Lignes directrices ↗', 'Guidelines ↗')}
+          </a>
+          <a href={base + 'liberte-expression/#digital-moderer'}>
+            {t('Modération en ligne', 'Online moderation')}
+          </a>
+        </div>
+      </article>
+      <article>
+        <div class="news-head">
+          <div>
+            <p class="kicker">
+              <time datetime="2026-12-10">{t('10 déc.', '10 Dec')}</time> · CNIL
+            </p>
+            <h3>
+              {t(
+                'Le fisc a six mois pour sécuriser ses fichiers',
+                'France’s tax authority has six months to secure its records',
+              )}
+            </h3>
+          </div>
+          <svg viewBox="0 0 84 64" aria-hidden="true">
+            <path d="M6 13H25L32 20H61V53H6Z" fill="var(--paper)" />
+            <path d="M14 25V6H50V25M19 12H39M19 18H36" fill="var(--paper)" />
+            <path
+              d="M6 53 12 25H68L62 53ZM18 32H38M17 38H30"
+              fill="var(--paper)"
+            />
+            <path d="M52 35V27a9 9 0 0 1 18 0v8" stroke-width="4" />
+            <rect
+              x="46"
+              y="35"
+              width="30"
+              height="23"
+              rx="3"
+              fill="var(--carmine)"
+              stroke="var(--carmine)"
+            />
+            <path d="M61 44V50" stroke="var(--paper)" stroke-width="4" />
+          </svg>
+        </div>
+        <p>
+          {t(
+            'Les données fiscales et cadastrales de',
+            'Tax and land records affecting',
+          )}{' '}
+          <strong>{t('plus d’un million', 'more than a million')}</strong>{' '}
+          {t(
+            'de particuliers et de professionnels ont été volées. Sur deux portails, la CNIL a constaté que l’accès à distance se faisait sans double authentification.',
+            'individuals and businesses were stolen. France’s data protection authority, the CNIL, found that two portals allowed remote access without multi-factor authentication.',
+          )}
+        </p>
+        <div class="sources">
+          <a href="https://www.cnil.fr/fr/mise-en-demeure-dgfip">
+            {t('Mise en demeure ↗', 'Formal notice (French) ↗')}
+          </a>
+          <a href={compare('cybersecurite')}>
+            {t('Projets de cybersécurité', 'Cybersecurity proposals')}
+          </a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <div class="guide">
+    <section id="sujets" aria-labelledby="topics-title">
+      <h2 id="topics-title">
+        {t('Les programmes par sujet', 'Proposals by topic')}
+      </h2>
+      <p>
+        {t(
+          `${digitalCount} fiches numériques dans les dossiers de ${digitalCandidates} candidats, projets de parti compris.`,
+          `${digitalCount} digital policy records across ${digitalCandidates} candidate dossiers, including party proposals.`,
+        )}
+      </p>
+      <nav
+        class="digital-topics"
+        aria-label={t('Sujets du numérique', 'Digital policy topics')}
+      >
+        {digitalTopics.map((topic) => (
+          <a href={base + topic.id + '/'} data-topic={topic.id}>
+            <Icon name={topic.icon} />
+            <span>
+              <strong>{copy(topic.label)}</strong>
+              {copy(topic.example)}
+            </span>
+            <span class="counts">
+              {t(
+                `${topic.entries.length} fiches · ${topic.candidateCount} candidats`,
+                `${topic.entries.length} records · ${topic.candidateCount} candidates`,
+              )}
+              <svg
+                viewBox={`0 0 ${largest} 5`}
+                preserveAspectRatio="none"
+                aria-hidden="true"
+              >
+                <rect width={topic.entries.length} height="5" />
+              </svg>
+            </span>
+            <Icon name="arrow" />
+          </a>
+        ))}
+      </nav>
+      <div class="sources">
+        <a href={candidatesPath}>
+          {t(
+            `Voir les ${activeCandidates.length} dossiers de candidats`,
+            `Browse all ${activeCandidates.length} candidate dossiers`,
+          )}
+        </a>
+        <a href={t('/comparer/?theme=numerique', '/en/digital/compare/')}>
+          {t(
+            'Comparer les propositions sur le numérique',
+            'Compare digital policy proposals',
+          )}
+        </a>
+      </div>
+    </section>
+    <div>
+      <section id="droit">
+        <h2>
+          {t('Le droit et les propositions', 'Current law and proposals')}
+        </h2>
+        <nav
+          aria-label={t(
+            'Droit en vigueur et propositions',
+            'Current law and proposals',
+          )}
+        >
+          {digitalLawSections.map((section) => (
+            <a
+              href={
+                english
+                  ? englishDigitalLawPath(section.cases[0].slug)
+                  : section.cases[0].href
+              }
+            >
+              <Icon name={section.icon} />
+              {copy(section.title)}
+              <Icon name="arrow" />
+            </a>
+          ))}
+        </nav>
+        <div class="sources">
+          <a
+            href={t(
+              '/dossiers/nis2-vote-assemblee-senat/',
+              '/en/explainers/nis2-vote-assemblee-senat/',
+            )}
+          >
+            {t(
+              'NIS 2 · Pourquoi le Parlement a écarté une garantie sur le chiffrement',
+              'NIS 2 · Why Parliament removed an encryption safeguard',
+            )}
+          </a>
+        </div>
+      </section>
+      <section class="compare">
+        <h2>{t('Comparer les candidats', 'Compare candidates')}</h2>
+        <nav
+          aria-label={t(
+            'Comparatif du numérique',
+            'Digital policy comparisons',
+          )}
+        >
+          {digitalAxes.map((axis) => (
+            <a href={compare(axis.id)}>{copy(axis.title)} ↗</a>
+          ))}
+        </nav>
+      </section>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .digital-mast,
+  .digital-mast nav,
+  .digital-mast a,
+  .sources,
+  .compare nav {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0 1.25rem;
+  }
+  .digital-mast {
+    justify-content: space-between;
+    padding-bottom: 0.55rem;
+    border-bottom: 2px solid var(--ink);
+  }
+  .digital-mast a {
+    gap: 0.4rem;
+  }
+  h1,
+  h2,
+  .news h3 {
+    font: 560 clamp(1.5rem, 2.1vw, 1.75rem)/1.14 var(--serif);
+    letter-spacing: -0.025em;
+  }
+  .digital-mast a,
+  .compare a,
+  .sources a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    color: var(--blue);
+    font-size: 0.94rem;
+    font-weight: 560;
+    text-decoration-thickness: 1px;
+    text-decoration-color: var(--line);
+  }
+  .digital-mast a {
+    text-decoration: none;
+  }
+  .feature,
+  .guide {
+    display: grid;
+    grid-template-columns: minmax(0, 1.95fr) minmax(21rem, 1fr);
+    gap: clamp(1.5rem, 2.5vw, 2.5rem);
+    padding-block: clamp(1.25rem, 2.4vw, 2.25rem);
+  }
+  .opening {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+    align-content: center;
+    gap: 0.9rem 1.25rem;
+  }
+  .kicker {
+    font: 650 0.78rem/1.35 var(--sans);
+    text-transform: uppercase;
+    letter-spacing: 0.085em;
+    color: var(--carmine);
+  }
+  .opening h2 {
+    font-size: clamp(1.65rem, 2.45vw, 2.15rem);
+    line-height: 1.07;
+  }
+  .opening img {
+    grid-area: 1/2/6/3;
+    width: 100%;
+    height: auto;
+    align-self: center;
+  }
+  .intro {
+    font: 480 1.23rem/1.37 var(--serif);
+  }
+  .context {
+    margin: 0;
+  }
+  .opening p,
+  .news p,
+  .positions span {
+    text-wrap: pretty;
+  }
+  .positions {
+    padding-inline-start: clamp(1.5rem, 2.5vw, 2.5rem);
+    border-inline-start: 1px solid var(--line);
+  }
+  .positions ul {
+    list-style: none;
+    padding: 0;
+    margin: 0.35rem 0 0;
+  }
+  .positions li + li,
+  #droit nav a + a,
+  .digital-topics a + a {
+    border-top: 1px solid var(--line);
+  }
+  .positions a,
+  .digital-topics a,
+  #droit nav a {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding-block: 0.8rem;
+    text-decoration: none;
+    line-height: 1.4;
+    font-size: 0.95rem;
+  }
+  .positions li:last-child a {
+    padding-block-end: 0;
+  }
+  .face {
+    flex: 0 0 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    overflow: hidden;
+  }
+  strong {
+    font-weight: 650;
+  }
+  a strong {
+    display: block;
+    font-size: 1.05rem;
+    margin-bottom: 0.12rem;
+  }
+  a :global(.icon) {
+    flex-shrink: 0;
+  }
+  a :global(.i-arrow) {
+    margin-left: auto;
+    width: 1rem;
+    height: 1rem;
+    color: var(--carmine);
+  }
+  a:is(:hover, :focus-visible),
+  a:is(:hover, :focus-visible) strong {
+    color: var(--carmine);
+    text-decoration: underline;
+  }
+  .news {
+    border-block: 1px solid var(--ink);
+    padding-block: 1.4rem 1rem;
+  }
+  .columns {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-top: 1.3rem;
+  }
+  article {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    gap: 0.65rem;
+  }
+  article + article {
+    padding-left: clamp(1rem, 2vw, 2rem);
+    border-left: 1px solid var(--line);
+  }
+  article:not(:last-child) {
+    padding-right: clamp(1rem, 2vw, 2rem);
+  }
+  .news h3 {
+    font-size: clamp(1.25rem, 1.65vw, 1.5rem);
+  }
+  .news-head {
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .news-head svg {
+    width: clamp(3.2rem, 5vw, 5.25rem);
+    flex: none;
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 2;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+  }
+  .news .kicker {
+    margin-bottom: 0.55rem;
+  }
+  .news .sources {
+    margin-block-start: auto;
+  }
+  .sources a {
+    font-size: 0.9rem;
+  }
+  .guide h2 {
+    margin-bottom: 0.6rem;
+  }
+  .guide p,
+  .digital-topics a {
+    color: var(--muted);
+  }
+  .digital-topics {
+    margin-block: 1rem 0.5rem;
+    border-block: 1px solid var(--line);
+  }
+  .digital-topics strong {
+    color: var(--ink);
+  }
+  .digital-topics a :global(.icon:first-child) {
+    width: 1.5rem;
+    height: 1.5rem;
+    color: var(--blue);
+  }
+  .counts {
+    margin-left: auto;
+    flex: 0 0 12rem;
+    font-size: 0.92rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .counts svg {
+    height: 0.32rem;
+    width: 100%;
+    margin-top: 0.4rem;
+    background: var(--light);
+    fill: var(--blue);
+  }
+  .digital-topics :global(.i-arrow) {
+    margin-left: 0.55rem;
+  }
+  #droit nav a {
+    min-height: 2.75rem;
+    padding-block: 0.65rem;
+  }
+  .compare {
+    margin-top: 1.2rem;
+  }
+  @media (max-width: 70rem) {
+    .opening {
+      grid-template-columns: 1fr 0.85fr;
+    }
+    .opening img {
+      grid-row: 1/4;
+    }
+    .opening .context,
+    .opening .sources {
+      grid-column: 1/-1;
+    }
+  }
+  @media (max-width: 61rem) {
+    .feature,
+    .guide {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .opening img {
+      grid-row: 1/6;
+    }
+    .opening .context,
+    .opening .sources {
+      grid-column: 1;
+    }
+    .positions {
+      border: 0;
+      padding: 0;
+    }
+    .positions ul {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0 1.5rem;
+    }
+    .positions li:nth-child(2) {
+      border: 0;
+    }
+    .news .columns {
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+    .news article {
+      padding-inline: 0;
+      border-left: 0;
+    }
+    .news article + article {
+      padding-top: 1.2rem;
+      border-top: 1px solid var(--line);
+    }
+  }
+  @media (max-width: 40rem) {
+    .digital-mast nav {
+      width: 100%;
+      justify-content: space-between;
+      gap: 0 0.45rem;
+    }
+    .digital-mast a {
+      font-size: 0.88rem;
+    }
+    .opening,
+    .positions ul {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .opening img {
+      grid-area: auto;
+      max-width: 22rem;
+      margin: 0.3rem auto;
+    }
+    .positions li:nth-child(2) {
+      border-top: 1px solid var(--line);
+    }
+    .digital-topics a {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      gap: 0.4rem 0.8rem;
+    }
+    .digital-topics a :global(.icon) {
+      align-self: start;
+    }
+    .digital-topics :global(.i-arrow) {
+      grid-area: 1/3;
+      margin: 0;
+    }
+    .counts {
+      grid-area: 2/2;
+      margin: 0;
+    }
+    .guide :is(.sources, .compare nav) {
+      gap: 0 1rem;
+    }
+  }
+</style>

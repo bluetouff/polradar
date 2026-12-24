@@ -3,13 +3,10 @@ import DigitalTopicsPage from '../../../components/DigitalTopicsPage.astro';
 import { digitalTopics } from '../../../lib/digital-data';
 
 export function getStaticPaths() {
-  return [
-    { params: { topic: undefined }, props: { selection: undefined } },
-    ...digitalTopics.map((topic) => ({
-      params: { topic: topic.id },
-      props: { selection: topic },
-    })),
-  ];
+  return digitalTopics.map((topic) => ({
+    params: { topic: topic.id },
+    props: { selection: topic },
+  }));
 }
 ---
 
