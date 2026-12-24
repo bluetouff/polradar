@@ -439,7 +439,7 @@ test('Explorer complète les liens principaux et donne accès à l’annuaire', 
     expect(catalogue).toContain(path);
 });
 
-test('le dessin de la première brève et le fil précèdent les six accès sur mobile et desktop', async ({
+test('le dessin de la une, la carte Numérique et le fil précèdent les six accès', async ({
   browser,
   baseURL,
 }) => {
@@ -483,14 +483,16 @@ test('le dessin de la première brève et le fil précèdent les six accès sur 
       const art = (await page
         .locator('.election-cover .cover-art')
         .boundingBox())!;
+      const digital = (await page.locator('.home-digital').boundingBox())!;
       const articles = (await news.boundingBox())!;
       const tools = (await choices.boundingBox())!;
       if (width > 760) {
         expect(art.x + art.width).toBeLessThan(articles.x);
-        expect(Math.abs(art.y - articles.y)).toBeLessThan(3);
+        expect(Math.abs(art.y - digital.y)).toBeLessThan(3);
       } else {
-        expect(art.y + art.height).toBeLessThanOrEqual(articles.y);
+        expect(art.y + art.height).toBeLessThanOrEqual(digital.y);
       }
+      expect(digital.y + digital.height).toBeLessThanOrEqual(articles.y);
       await expect(news.locator('article img')).toHaveCount(3);
       await expect(illustration).toHaveAttribute('fetchpriority', 'high');
       await expect(page.locator('img[fetchpriority=high]')).toHaveCount(1);
