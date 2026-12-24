@@ -1,6 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { checkElectionCalendar } from '../src/lib/election-calendar.mjs';
+import calendar from '../src/data/fenetres-sondages.json' with { type: 'json' };
+import events from '../src/data/events.json' with { type: 'json' };
+import sources from '../src/data/sources.json' with { type: 'json' };
 import { checkPollPublication } from '../src/lib/poll-publication.mjs';
 const window = {
   debut: '2030-05-03T22:00:00Z',
@@ -93,34 +97,58 @@ test('La CI borne chaque job qui produit des données et garde la revue conditio
   );
 });
 
-test('Les deux tours annoncés gèlent les livraisons à minuit à Paris, jusqu’à une reprise documentée', async () => {
-  const { default: calendar } = await import(
-    '../src/data/fenetres-sondages.json',
-    { with: { type: 'json' } }
+test('Le build refuse un gel décalé, incomplet ou lié à une annonce remplacée', () => {
+  const dataset = { events, sources };
+  checkElectionCalendar(dataset, calendar);
+  for (const change of [
+    { debut: '2027-04-16T22:00:00Z' },
+    { debut: '2027-04-10T00:00:00Z' },
+    { annonce: sources.find((s) => s.id === 'calendar').url },
+    { repriseManuelle: false },
+    { id: 'presidentielle-2027-3' },
+  ]) {
+    const changed = structuredClone(calendar);
+    Object.assign(changed.fenetres[0], change);
+    assert.throws(() => checkElectionCalendar(dataset, changed), /incohérent/);
+  }
+  const changed = structuredClone(events);
+  changed.find((e) => e.id === 'second-tour').date = '2027-05-02';
+  assert.throws(
+    () => checkElectionCalendar({ events: changed, sources }, calendar),
+    /second-tour/,
   );
+});
+
+test('Les deux tours annoncés gèlent les livraisons à minuit à Paris, jusqu’à une reprise documentée', () => {
   const first = calendar.fenetres[0];
   const second = calendar.fenetres[1];
-  checkPollPublication(new Date('2027-04-16T21:59:59Z'), calendar);
+  assert.equal(first.debut, '2027-04-09T22:00:00Z');
+  assert.equal(second.debut, '2027-04-23T22:00:00Z');
+  checkPollPublication(new Date('2027-04-09T21:59:59Z'), calendar);
+  assert.throws(
+    () => checkPollPublication(new Date('2027-04-09T21:59:00Z'), calendar, 1),
+    /suspendue/,
+  );
   assert.throws(
     () => checkPollPublication(new Date(first.debut), calendar),
     /suspendue/,
   );
   assert.throws(
-    () => checkPollPublication(new Date('2027-04-24T20:20:00Z'), calendar),
+    () => checkPollPublication(new Date('2027-04-17T20:20:00Z'), calendar),
     /suspendue/,
   );
   const resumed = {
     ...calendar,
     reprises: [
-      { id: first.id, apres: '2027-04-19T01:00:00Z', source: first.source },
+      { id: first.id, apres: '2027-04-12T01:00:00Z', source: first.source },
     ],
   };
   assert.throws(
-    () => checkPollPublication(new Date('2027-04-19T00:59:59Z'), resumed),
+    () => checkPollPublication(new Date('2027-04-12T00:59:59Z'), resumed),
     /suspendue/,
   );
-  checkPollPublication(new Date('2027-04-19T01:00:00Z'), resumed);
-  checkPollPublication(new Date('2027-04-30T21:59:59Z'), resumed);
+  checkPollPublication(new Date('2027-04-12T01:00:00Z'), resumed);
+  checkPollPublication(new Date('2027-04-23T21:59:59Z'), resumed);
   assert.throws(
     () => checkPollPublication(new Date(second.debut), resumed),
     /suspendue/,

@@ -385,10 +385,20 @@ test('le calendrier anglais et son équivalent français sont accessibles sans s
     ).toHaveAttribute('href', 'https://polradar.fr/reperes/');
     await expect(
       page.getByRole('region', { name: 'Polling dates' }).locator('time'),
-    ).toHaveText(['18 April 2027', '2 May 2027', '17 April', '1 May']);
+    ).toHaveText(['11 April 2027', '25 April 2027', '10 April', '24 April']);
     await expect(
-      page.getByRole('link', { name: 'Government election timetable' }),
-    ).toHaveAttribute('href', /^https:\/\/www\.info\.gouv\.fr\//);
+      page.getByRole('link', { name: 'Élysée announcement' }),
+    ).toHaveAttribute(
+      'href',
+      'https://www.elysee.fr/emmanuel-macron/2026/12/23/communique-de-presse-1',
+    );
+    await expect(page.locator('meta[name="description"]')).toHaveAttribute(
+      'content',
+      /11 April 2027 and 25 April 2027/,
+    );
+    await expect(page.locator('main')).not.toContainText(
+      /12 March|26 March|\b5 April|18 April|2 May/,
+    );
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth),
     ).toBe(320);

@@ -1,34 +1,36 @@
 ---
-from: a6dfd47d6d628041b3f5131f22d9a388fd6f05cc2f778bffd2910e3e3d4026fe
+from: a8def5ed3e058d525846714fce8f0df4b2c053feeef0f5c0d723f37d7d49b268
 title: 'How speaking time and airtime are counted in France’s presidential election'
 description: 'An interview and a television news report contribute to different totals. Arcom’s timetable shows when the rules apply and how to read the figures.'
 ---
 
 A candidate interviewed on the news accrues **speaking time**. Supporters do too when they speak in favour of the candidacy. A news report mainly about that candidate may add to their **airtime** for the portion in which neither the candidate nor their supporters speak, provided the report is not explicitly unfavourable to them. French media regulator Arcom’s recommendation, published on **19 November 2026**, specifies when radio and television stations must account for each measure. [Arcom recommendation, sections 1.3 and 1.4](https://www.arcom.fr/se-documenter/espace-juridique/decisions/recommandation-du-4-novembre-2026-de-larcom-aux-services-de-communication-audiovisuelle-en-vue-de-lelection-du-president-de-la-republique)
 
+[The Élysée moved both rounds forward on 23 December](/en/briefs/presidentielle-2027-11-25-avril/). Arcom’s November recommendation sets out the following rules. The dates for equal airtime need confirmation.
+
 <figure class="dossier-chart">
-  <figcaption><strong>The reporting periods for radio and television</strong><span>2027 presidential election · Arcom timetable</span></figcaption>
+  <figcaption><strong>The reporting periods for radio and television</strong><span>2027 presidential election · Arcom’s November recommendation</span></figcaption>
   <svg viewBox="0 0 300 202" width="300" height="202" role="img" aria-labelledby="arcom-periodes-titre">
-    <title id="arcom-periodes-titre">4 January to 15 March: fair speaking time. 16 March to 4 April: fair speaking time and airtime. 5 to 16 April and 19 to 30 April: equal speaking time and airtime.</title>
+    <title id="arcom-periodes-titre">4 January to 15 March: fair speaking time. From 16 March until the official campaign, fair speaking time and airtime. Both must be equal during the official campaign.</title>
     <path d="M7 14v150" fill="none" stroke="#729ba5" stroke-width="2" />
     <circle class="chart-first" cx="7" cy="14" r="5" />
     <text class="chart-value" x="22" y="18">4 Jan to 15 Mar</text>
     <text x="22" y="38">Fair speaking time</text>
     <circle class="chart-first" cx="7" cy="64" r="5" />
-    <text class="chart-value" x="22" y="68">16 Mar to 4 Apr</text>
+    <text class="chart-value" x="22" y="68">From 16 March</text>
     <text x="22" y="88">Fair speaking time and airtime</text>
     <circle class="chart-second" cx="7" cy="114" r="5" />
-    <text class="chart-value" x="22" y="118">5 to 16 Apr</text>
+    <text class="chart-value" x="22" y="118">Official campaign</text>
     <text x="22" y="138">Equality before round one</text>
     <circle class="chart-second" cx="7" cy="164" r="5" />
-    <text class="chart-value" x="22" y="168">19 to 30 Apr</text>
+    <text class="chart-value" x="22" y="168">Run-off campaign</text>
     <text x="22" y="188">Equality for both finalists</text>
   </svg>
 </figure>
 
 ## How the rules change from 16 March
 
-From **4 January to 15 March**, the fairness requirement applies to the speaking time of declared or presumed candidates and their supporters. Among the factors Arcom considers are election results, elected representatives, polls and campaign activity. From **16 March**, the Constitutional Council’s list determines which candidates are counted. The fairness requirement then applies to both measures under comparable scheduling conditions. For example, television in the evening, from 6 pm to 1 am, is assessed separately from daytime. From **5 April**, comparable scheduling still applies, and the two measures must be equal between candidates. [Arcom recommendation, section 1.4](https://www.arcom.fr/se-documenter/espace-juridique/decisions/recommandation-du-4-novembre-2026-de-larcom-aux-services-de-communication-audiovisuelle-en-vue-de-lelection-du-president-de-la-republique) · [Arcom timetable, page 7](https://www.arcom.fr/sites/default/files/2026-11/Arcom-Dossier-de-presse-Presidentielle-2027-regles-et-preconisations-de-Arcom.pdf#page=7)
+From **4 January to 15 March**, the fairness requirement applies to the speaking time of declared or presumed candidates and their supporters. Among the factors Arcom considers are election results, elected representatives, polls and campaign activity. From **16 March**, the Constitutional Council’s list determines which candidates are counted. The fairness requirement then applies to both measures under comparable scheduling conditions. For example, television in the evening, from 6 pm to 1 am, is assessed separately from daytime. During the **official campaign**, comparable scheduling still applies, and the two measures must be equal between candidates. [Arcom recommendation, section 1.4](https://www.arcom.fr/se-documenter/espace-juridique/decisions/recommandation-du-4-novembre-2026-de-larcom-aux-services-de-communication-audiovisuelle-en-vue-de-lelection-du-president-de-la-republique) · [Arcom’s November recommendation, page 7](https://www.arcom.fr/sites/default/files/2026-11/Arcom-Dossier-de-presse-Presidentielle-2027-regles-et-preconisations-de-Arcom.pdf#page=7)
 
 ## How to read the records
 

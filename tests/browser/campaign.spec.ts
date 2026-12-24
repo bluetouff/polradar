@@ -30,7 +30,7 @@ for (const source of references) {
 
 const active = candidateRows.filter((c) => !c.withdrawnOn);
 
-test('les dates du scrutin correspondent aux deux tours sur les trois pages', async ({
+test('les dates du scrutin correspondent aux deux tours en français et en anglais', async ({
   page,
 }) => {
   const rounds = ['premier-tour', 'second-tour'].map((id) =>
@@ -58,9 +58,25 @@ test('les dates du scrutin correspondent aux deux tours sur les trois pages', as
     await expect(page.locator('.ballot-mark').nth(index)).toHaveText(
       String(Number(round.date.slice(-2))),
     );
+  for (const [route, selector] of [
+    ['/en/', '.cover-calendar dl time'],
+    ['/en/campaign/', '.campaign-election time'],
+  ]) {
+    await page.goto(route);
+    const dates = page.locator(selector);
+    await expect(dates).toHaveCount(2);
+    await expect(dates.nth(0)).toHaveAttribute('datetime', '2027-04-11');
+    await expect(dates.nth(1)).toHaveAttribute('datetime', '2027-04-25');
+  }
+  await page.goto('/reperes/');
   const overseas = page.locator('.ballot-overseas summary');
   await overseas.focus();
+  await expect(overseas).toBeFocused();
   await page.keyboard.press('Enter');
+  await expect(page.locator('.ballot-overseas time')).toHaveText([
+    '10 avril',
+    '24 avril',
+  ]);
   await expect(page.getByText(/En Guadeloupe, en Martinique/)).toBeVisible();
   expect(
     await page.evaluate(() => document.documentElement.scrollWidth),

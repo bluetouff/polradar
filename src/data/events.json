@@ -13,13 +13,13 @@
   {
     "id": "calendrier-annonce",
     "date": "2026-07-01",
-    "title": "L’Élysée publie le calendrier présidentiel",
-    "description": "Le Conseil des ministres annonce les tours des 18 avril et 2 mai 2027.",
+    "title": "L’Élysée publie un premier calendrier présidentiel",
+    "description": "Le Conseil des ministres avait annoncé les 18 avril et 2 mai 2027. Le communiqué du 23 décembre a remplacé ces dates.",
     "kind": "past",
     "category": "calendrier",
     "dateKind": "publication",
     "candidates": [],
-    "sources": ["calendar"]
+    "sources": ["calendar", "elysee-scrutin-23-decembre-2026"]
   },
   {
     "id": "lepen-juillet",
@@ -405,22 +405,22 @@
   },
   {
     "id": "premier-tour",
-    "date": "2027-04-18",
+    "date": "2027-04-11",
     "title": "Premier tour annoncé",
-    "description": "Date annoncée par le gouvernement le 1er juillet 2026 ; consulter la source et les éventuelles évolutions du calendrier.",
+    "description": "Date annoncée par l’Élysée le 23 décembre 2026 après une nouvelle consultation des partis politiques.",
     "kind": "announced",
-    "sources": ["calendar"],
+    "sources": ["elysee-scrutin-23-decembre-2026"],
     "category": "calendrier",
     "dateKind": "evenement",
     "candidates": []
   },
   {
     "id": "second-tour",
-    "date": "2027-05-02",
+    "date": "2027-04-25",
     "title": "Second tour annoncé",
-    "description": "Date annoncée par le gouvernement le 1er juillet 2026.",
+    "description": "Date annoncée par l’Élysée le 23 décembre 2026 après une nouvelle consultation des partis politiques.",
     "kind": "announced",
-    "sources": ["calendar"],
+    "sources": ["elysee-scrutin-23-decembre-2026"],
     "category": "calendrier",
     "dateKind": "evenement",
     "candidates": []
@@ -959,34 +959,29 @@
     "id": "arcom-equite-janvier-2027",
     "date": "2027-01-04",
     "title": "Début du suivi du temps de parole pour la présidentielle",
-    "description": "Du 4 janvier au 15 mars, l’Arcom demande aux radios et télévisions de répartir équitablement le temps de parole des candidats déclarés ou présumés et de leurs soutiens.",
+    "description": "Dans sa recommandation du 4 novembre, l’Arcom demande aux radios et télévisions de répartir équitablement, du 4 janvier au 15 mars, le temps de parole des candidats déclarés ou présumés et de leurs soutiens.",
     "kind": "announced",
     "category": "calendrier",
     "dateKind": "evenement",
     "candidates": [],
-    "sources": ["arcom-presidentielle-2027-regles"]
+    "sources": [
+      "arcom-presidentielle-2027-regles",
+      "arcom-recommandation-audiovisuel-2027"
+    ]
   },
   {
     "id": "arcom-equite-antenne-mars-2027",
     "date": "2027-03-16",
     "title": "L’équité s’étend au temps d’antenne",
-    "description": "Du 16 mars au 4 avril, les candidats figurant sur la liste officielle et leurs soutiens doivent bénéficier de temps de parole et d’antenne équitables, dans des conditions de programmation comparables.",
+    "description": "La recommandation du 4 novembre prévoit une période d’équité du 16 mars à la veille de la campagne officielle. La date de passage à l’égalité reste à confirmer après la modification du calendrier électoral.",
     "kind": "announced",
     "category": "calendrier",
     "dateKind": "evenement",
     "candidates": [],
-    "sources": ["arcom-presidentielle-2027-regles"]
-  },
-  {
-    "id": "arcom-egalite-avril-2027",
-    "date": "2027-04-05",
-    "title": "Premier tour, début de l’égalité des temps de parole et d’antenne",
-    "description": "Du 5 au 16 avril, les radios et télévisions doivent accorder des durées égales aux candidats et à leurs soutiens dans des conditions de programmation comparables.",
-    "kind": "announced",
-    "category": "calendrier",
-    "dateKind": "evenement",
-    "candidates": [],
-    "sources": ["arcom-presidentielle-2027-regles"]
+    "sources": [
+      "arcom-presidentielle-2027-regles",
+      "arcom-recommandation-audiovisuel-2027"
+    ]
   },
   {
     "id": "veille-233537b15f326bfe3e32",
