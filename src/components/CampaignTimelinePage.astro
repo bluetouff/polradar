@@ -206,10 +206,7 @@ let categoryOffset = 0;
       </div>
       <details class="campaign-calendar-source">
         <summary>
-          {t(
-            'Dates annoncées par le gouvernement',
-            'Dates announced by the government',
-          )}
+          {t('Dates annoncées par l’Élysée', 'Dates announced by the Élysée')}
         </summary>
         <SourceLinks
           ids={[...new Set(electionRounds.flatMap((event) => event.sources))]}

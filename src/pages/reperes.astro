@@ -2,8 +2,17 @@
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import SourceLinks from '../components/SourceLinks.astro';
-import { electionRounds } from '../lib/data';
+import { electionRounds, sourceById } from '../lib/data';
+import { previousVotingDay } from '../lib/election-calendar.mjs';
 
+const [firstSaturday, secondSaturday] = electionRounds.map(({ date }) =>
+  previousVotingDay(date),
+);
+const shortDate = new Intl.DateTimeFormat('fr-FR', {
+  day: 'numeric',
+  month: 'long',
+  timeZone: 'UTC',
+});
 const monthName = new Intl.DateTimeFormat('fr-FR', {
   month: 'long',
   year: 'numeric',
@@ -85,8 +94,16 @@ const roundSources = [
       <p>
         En Guadeloupe, en Martinique, en Guyane, à Saint-Pierre-et-Miquelon, à
         Saint-Barthélemy, à Saint-Martin et en Polynésie française, le scrutin a
-        lieu la veille. Cette règle vaut aussi pour les électeurs qui votent
-        dans une ambassade ou un consulat français sur le continent américain.
+        lieu les samedis{' '}
+        <time datetime={firstSaturday}>
+          {shortDate.format(new Date(firstSaturday))}
+        </time>{' '}
+        et
+        <time datetime={secondSaturday}>
+          {shortDate.format(new Date(secondSaturday))}
+        </time>
+        . Cette règle vaut aussi pour les électeurs qui votent dans une
+        ambassade ou un consulat français sur le continent américain.
         <a href="https://qpc360.conseil-constitutionnel.fr/commentaire-decision-2006-536-dc">
           Lire l’explication du Conseil constitutionnel
         </a>
@@ -174,8 +191,11 @@ const roundSources = [
   <section class="ballot-guides" aria-labelledby="parrainages">
     <h2 id="parrainages">Suivre les parrainages</h2>
     <p>
-      Les parrainages officiels de 2027 seront suivis à partir des publications
-      du Conseil constitutionnel. Le tableau 2027 est en attente de données.
+      Selon <a href={sourceById(roundSources[0]).url}>l’Élysée</a>, les élus
+      pourront parrainer un candidat dès le lendemain de la publication du
+      décret de convocation des électeurs, prévue fin janvier 2027. Les
+      parrainages officiels de 2027 seront suivis à partir des publications du
+      Conseil constitutionnel. Le tableau 2027 est en attente de données.
       <a href="/breves/parrainages-presidentielle-transmission-en-ligne/">
         À partir du 1er janvier, les élus pourront aussi transmettre leur
         formulaire en ligne

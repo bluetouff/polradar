@@ -1,5 +1,7 @@
 import consultations from '../src/data/consultations.json' with { type: 'json' };
 import { consultationEdition } from '../src/lib/consultations.mjs';
+import { checkElectionCalendar } from '../src/lib/election-calendar.mjs';
+import windows from '../src/data/fenetres-sondages.json' with { type: 'json' };
 import { checkPollPublication } from '../src/lib/poll-publication.mjs';
 import { withFirstPublications } from '../src/lib/poll-first-publications.mjs';
 import firstPublications from '../src/data/poll-first-publications.json' with { type: 'json' };
@@ -328,6 +330,7 @@ if (errors.length) {
   console.error(errors.join('\n'));
   process.exit(1);
 }
+checkElectionCalendar(dataset, windows);
 checkPollPublication();
 console.log(
   'Corpus valide : références, dates, archives, unités et cohérence budgétaire.',

@@ -10,7 +10,7 @@ import (
 )
 
 var electionYear = regexp.MustCompile(`\b(?:presidentielle|scrutin presidentiel|election du president de la republique)(?: de| en)? ([0-9]{4})\b`)
-var calendarAnnouncementDay = regexp.MustCompile(`\b(?:conseil des ministres|conseil|annonce) du ([0-9]{1,2})(?:er)? ([a-z]+)\b`)
+var calendarAnnouncementDay = regexp.MustCompile(`\b(?:conseil des ministres|conseil|annonce|communique|elysee) du ([0-9]{1,2})(?:er)? ([a-z]+)\b`)
 
 func asksElectionDates(text string) bool {
 	return answerHas(text, "date", "dates", "quand", "quel jour", "calendrier electoral") &&
@@ -45,7 +45,7 @@ func (c *snapshot) answerElectionDates(result *documentaryAnswer, question strin
 	second := answerHas(text, "second tour", "deuxieme tour", "2e tour")
 	years := electionYear.FindAllStringSubmatch(text, -1)
 	dates := answerDates(question)
-	mentionsAnnouncementDate := answerHas(text, "conseil des ministres du", "conseil du", "annonce du")
+	mentionsAnnouncementDate := answerHas(text, "conseil des ministres du", "conseil du", "annonce du", "communique du", "elysee du")
 	if !validAnswerDates(question) {
 		result.describe("ambigu", "date_invalide", "Indiquez une date valide pour l’annonce ou le scrutin demandé.")
 		return nil
