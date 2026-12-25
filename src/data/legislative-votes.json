@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "checked": "2026-12-19",
+  "checked": "2026-12-25",
   "readingSources": [
     {
       "ballotId": "pe8-20170215-ceta",
@@ -3410,6 +3410,368 @@
       ],
       "positions": [],
       "rectification": null
+    },
+    {
+      "id": "an17-10502",
+      "chamber": "assemblee",
+      "term": "17e législature",
+      "number": 10502,
+      "contextOnly": true,
+      "date": "2026-12-16",
+      "dateKind": "seance",
+      "title": "Ensemble du projet de loi visant la relance et la décentralisation du logement (nouvelle lecture)",
+      "shortTitle": "Relance et décentralisation du logement, vote sur l’ensemble du projet",
+      "kind": "ensemble",
+      "decision": "adopte",
+      "context": "L’Assemblée nationale adopte l’ensemble du projet en nouvelle lecture. Le texte prévoit notamment un troisième programme national de renouvellement urbain pour 2026 à 2040 et des règles de reconstruction après un sinistre de grande ampleur. Le projet est transmis au Sénat le 17 décembre.",
+      "tally": {
+        "voters": 415,
+        "expressed": 293,
+        "majority": 147,
+        "for": 239,
+        "against": 54,
+        "abstained": 122,
+        "nonVoters": null
+      },
+      "source": {
+        "title": "Assemblée nationale · scrutin public n° 10502 du 16 décembre 2026",
+        "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10502",
+        "sha256": "e784118d226a97f1d1a21cc7df14b8a22e1890e9f082cd588328e82a5056d6c4",
+        "checkedAt": "2026-12-25T19:32:00+01:00",
+        "locator": "Deuxième séance, synthèse et analyse nominative des groupes Rassemblement National et Ensemble pour la République, puis mises au point."
+      },
+      "documents": [
+        {
+          "title": "Assemblée nationale · texte adopté n° 411",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/textes/l17t0411_texte-adopte-seance"
+        },
+        {
+          "title": "Assemblée nationale · dossier législatif",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/dossiers/PJL_relance_decentralisation_logement_2"
+        }
+      ],
+      "positions": [
+        {
+          "candidate": "lepen",
+          "officialName": "Marine Le Pen",
+          "officialId": "PA720614",
+          "profileUrl": "https://www.assemblee-nationale.fr/dyn/deputes/PA720614",
+          "choice": "abstention",
+          "groupAtTime": "Rassemblement National"
+        },
+        {
+          "candidate": "attal",
+          "officialName": "Gabriel Attal",
+          "officialId": "PA722190",
+          "profileUrl": "https://www.assemblee-nationale.fr/dyn/deputes/PA722190",
+          "choice": "pour",
+          "groupAtTime": "Ensemble pour la République"
+        },
+        {
+          "candidate": "becht",
+          "officialName": "Olivier Becht",
+          "officialId": "PA642935",
+          "profileUrl": "https://www.assemblee-nationale.fr/dyn/deputes/PA642935",
+          "choice": "pour",
+          "groupAtTime": "Ensemble pour la République"
+        }
+      ],
+      "rectification": null,
+      "relatedProposals": [
+        {
+          "versionId": "retailleau-lr-logement-arreter-renouvellement-anru-2030-v1",
+          "context": "Les Républicains proposent de respecter les engagements en cours sans lancer de troisième programme. Le scrutin porte sur l’ensemble du projet qui en prévoit un."
+        },
+        {
+          "versionId": "lepen-mayotte-reconstruction-indemnisation-chido-v1",
+          "context": "La campagne de Marine Le Pen évoque la reconstruction et les indemnisations à Mayotte après Chido. Les dispositions sur la reconstruction après un sinistre majeur font partie du projet voté dans son ensemble."
+        }
+      ]
+    },
+    {
+      "id": "senat-2026-273",
+      "chamber": "senat",
+      "term": "Session ordinaire 2026-2027",
+      "number": 273,
+      "contextOnly": true,
+      "date": "2026-12-15",
+      "dateKind": "seance",
+      "title": "Ensemble du projet de loi de cohésion républicaine par la lutte contre le racisme et l’antisémitisme (première lecture)",
+      "shortTitle": "Lutte contre le racisme et l’antisémitisme, vote sur le projet au Sénat",
+      "kind": "ensemble",
+      "decision": "adopte",
+      "context": "Le Sénat adopte l’ensemble du projet en première lecture. L’article 1er modifie notamment les conditions dans lesquelles les associations peuvent exercer les droits de la partie civile. Le texte est transmis à l’Assemblée nationale le 16 décembre.",
+      "tally": {
+        "voters": 346,
+        "expressed": 327,
+        "majority": null,
+        "for": 327,
+        "against": 0,
+        "abstained": 19,
+        "nonVoters": 2
+      },
+      "source": {
+        "title": "Sénat · scrutin public n° 273 du 15 décembre 2026",
+        "url": "https://www.senat.fr/scrutin-public/2026/scr2026-273.html",
+        "sha256": "fe7c122318c0b7869c308831f3c790503021204527a395b75f00e3cdb9fb07d5",
+        "checkedAt": "2026-12-25T19:32:01+01:00",
+        "locator": "Résultat du scrutin et analyse par groupes politiques. Bruno Retailleau figure parmi les votes pour du groupe Les Républicains."
+      },
+      "documents": [
+        {
+          "title": "Sénat · texte adopté n° 46",
+          "url": "https://www.senat.fr/leg/tas26-046.html"
+        },
+        {
+          "title": "Sénat · dossier législatif",
+          "url": "https://www.senat.fr/dossier-legislatif/pjl25-890.html"
+        }
+      ],
+      "positions": [
+        {
+          "candidate": "retailleau",
+          "officialName": "Bruno Retailleau",
+          "officialId": "retailleau_bruno04033b",
+          "profileUrl": "https://www.senat.fr/senateur/retailleau_bruno04033b.html",
+          "choice": "pour",
+          "groupAtTime": "Les Républicains"
+        }
+      ],
+      "rectification": null,
+      "relatedProposals": [
+        {
+          "versionId": "roussel-plan-contre-racisme-discriminations-v1",
+          "context": "Le plan du PCF couvre notamment les discriminations dans l’emploi, le logement, l’éducation et la santé. Le scrutin porte sur le projet de loi de cohésion républicaine."
+        },
+        {
+          "versionId": "villepin-reunir-une-commission-sur-le-racisme-lantisemitisme-et-lislamophobie-v1",
+          "context": "Dominique de Villepin propose de réunir une commission. Le vote du Sénat porte sur l’ensemble du projet de loi de cohésion républicaine."
+        }
+      ]
+    },
+    {
+      "id": "senat-2026-274",
+      "chamber": "senat",
+      "term": "Session ordinaire 2026-2027",
+      "number": 274,
+      "contextOnly": true,
+      "date": "2026-12-16",
+      "dateKind": "seance",
+      "title": "Motion n° 2 d’Olivier Henno, au nom de la commission des affaires sociales, tendant à opposer la question préalable au projet de loi de financement de la sécurité sociale pour 2027 (nouvelle lecture)",
+      "shortTitle": "Budget de la Sécurité sociale 2027, motion de question préalable au Sénat",
+      "kind": "motion-rejet",
+      "decision": "adopte",
+      "context": "Le Sénat adopte la motion d’Olivier Henno en nouvelle lecture. L’adoption de la question préalable vaut rejet du PLFSS 2027 à ce stade. Le texte est considéré comme adopté définitivement par l’Assemblée nationale le 18 décembre.",
+      "tally": {
+        "voters": 248,
+        "expressed": 234,
+        "majority": null,
+        "for": 185,
+        "against": 49,
+        "abstained": 14,
+        "nonVoters": 100
+      },
+      "source": {
+        "title": "Sénat · scrutin public n° 274 du 16 décembre 2026",
+        "url": "https://www.senat.fr/scrutin-public/2026/scr2026-274.html",
+        "sha256": "2060985db36a81c22e2cbbe0f2a745b20bf3d9c3129f4fb6da007c4a3bf1ac75",
+        "checkedAt": "2026-12-25T19:32:00+01:00",
+        "locator": "Résultat du scrutin et analyse par groupes politiques. Bruno Retailleau figure parmi les votes pour du groupe Les Républicains."
+      },
+      "documents": [
+        {
+          "title": "Sénat · texte de la motion n° 2",
+          "url": "https://www.senat.fr/amendements/2026-2027/281/Amdt_2.html"
+        },
+        {
+          "title": "Sénat · dossier du PLFSS 2027",
+          "url": "https://www.senat.fr/dossier-legislatif/plfss2027.html"
+        }
+      ],
+      "positions": [
+        {
+          "candidate": "retailleau",
+          "officialName": "Bruno Retailleau",
+          "officialId": "retailleau_bruno04033b",
+          "profileUrl": "https://www.senat.fr/senateur/retailleau_bruno04033b.html",
+          "choice": "pour",
+          "groupAtTime": "Les Républicains"
+        }
+      ],
+      "rectification": null
+    },
+    {
+      "id": "senat-2026-275",
+      "chamber": "senat",
+      "term": "Session ordinaire 2026-2027",
+      "number": 275,
+      "contextOnly": true,
+      "date": "2026-12-16",
+      "dateKind": "seance",
+      "title": "Motion n° I-10 de Christine Lavarde, au nom de la commission des finances, tendant à opposer la question préalable au projet de loi de finances pour 2027 (nouvelle lecture)",
+      "shortTitle": "Budget de l’État 2027, motion de question préalable au Sénat",
+      "kind": "motion-rejet",
+      "decision": "adopte",
+      "context": "Le Sénat adopte la motion de Christine Lavarde en nouvelle lecture. L’adoption de la question préalable vaut rejet du PLF 2027 à ce stade. Le texte est considéré comme adopté définitivement par l’Assemblée nationale le 18 décembre.",
+      "tally": {
+        "voters": 248,
+        "expressed": 239,
+        "majority": null,
+        "for": 185,
+        "against": 54,
+        "abstained": 9,
+        "nonVoters": 100
+      },
+      "source": {
+        "title": "Sénat · scrutin public n° 275 du 16 décembre 2026",
+        "url": "https://www.senat.fr/scrutin-public/2026/scr2026-275.html",
+        "sha256": "05159a806432a028dbd066c5cb6a2f5a04a3ef55e312c04a605c8f35514a6bf7",
+        "checkedAt": "2026-12-25T19:32:00+01:00",
+        "locator": "Résultat du scrutin et analyse par groupes politiques. Bruno Retailleau figure parmi les votes pour du groupe Les Républicains."
+      },
+      "documents": [
+        {
+          "title": "Sénat · texte de la motion n° I-10",
+          "url": "https://www.senat.fr/amendements/2026-2027/283/Amdt_I-10.html"
+        },
+        {
+          "title": "Sénat · dossier du PLF 2027",
+          "url": "https://www.senat.fr/dossier-legislatif/pjlf2027.html"
+        }
+      ],
+      "positions": [
+        {
+          "candidate": "retailleau",
+          "officialName": "Bruno Retailleau",
+          "officialId": "retailleau_bruno04033b",
+          "profileUrl": "https://www.senat.fr/senateur/retailleau_bruno04033b.html",
+          "choice": "pour",
+          "groupAtTime": "Les Républicains"
+        }
+      ],
+      "rectification": null
+    },
+    {
+      "id": "senat-2026-286",
+      "chamber": "senat",
+      "term": "Session ordinaire 2026-2027",
+      "number": 286,
+      "contextOnly": true,
+      "date": "2026-12-17",
+      "dateKind": "seance",
+      "title": "Ensemble de la proposition de loi visant à renforcer les garanties de gratuité et à encadrer les tarifs du stationnement dans les parkings des hôpitaux publics (première lecture)",
+      "shortTitle": "Parkings des hôpitaux publics, gratuité ciblée et plafonnement des tarifs",
+      "kind": "ensemble",
+      "decision": "adopte",
+      "context": "Le Sénat adopte la proposition qu’il a modifiée en première lecture. Le texte prévoit la gratuité pour certaines catégories, dont les personnes hospitalisées à temps complet, les patients ayant des soins ou examens répétés et leurs accompagnants. Hors gratuité, le tarif serait plafonné à 20 € par période de 24 heures ou à 100 € par abonnement mensuel, avec révision annuelle selon l’indice des prix hors tabac. Le texte est renvoyé à l’Assemblée nationale pour une deuxième lecture.",
+      "tally": {
+        "voters": 343,
+        "expressed": 327,
+        "majority": null,
+        "for": 325,
+        "against": 2,
+        "abstained": 16,
+        "nonVoters": 5
+      },
+      "source": {
+        "title": "Sénat · scrutin public n° 286 du 17 décembre 2026",
+        "url": "https://www.senat.fr/scrutin-public/2026/scr2026-286.html",
+        "sha256": "14fd1ab1f9da77f19a397efad47bb8c116101a78089cbf6dc0ae706843091849",
+        "checkedAt": "2026-12-25T19:32:00+01:00",
+        "locator": "Résultat du scrutin et analyse par groupes politiques. Bruno Retailleau figure parmi les votes pour du groupe Les Républicains."
+      },
+      "documents": [
+        {
+          "title": "Sénat · texte modifié n° 56, articles 1er et 2",
+          "url": "https://www.senat.fr/leg/tas26-056.html"
+        },
+        {
+          "title": "Sénat · dossier législatif",
+          "url": "https://www.senat.fr/dossier-legislatif/ppl25-323.html"
+        }
+      ],
+      "positions": [
+        {
+          "candidate": "retailleau",
+          "officialName": "Bruno Retailleau",
+          "officialId": "retailleau_bruno04033b",
+          "profileUrl": "https://www.senat.fr/senateur/retailleau_bruno04033b.html",
+          "choice": "pour",
+          "groupAtTime": "Les Républicains"
+        }
+      ],
+      "rectification": null,
+      "relatedProposals": [
+        {
+          "versionId": "melenchon-parkings-gratuits-hopitaux-publics-v2",
+          "context": "Le plan santé de La France insoumise propose la gratuité pour les patients, leurs proches et le personnel. Le texte du Sénat cible certaines catégories et prévoit des plafonds pour le stationnement payant."
+        }
+      ]
+    },
+    {
+      "id": "senat-2026-287",
+      "chamber": "senat",
+      "term": "Session ordinaire 2026-2027",
+      "number": 287,
+      "contextOnly": true,
+      "date": "2026-12-17",
+      "dateKind": "seance",
+      "title": "Ensemble de la proposition de loi visant au renforcement de l’attractivité de l’épargne salariale et à la mise en œuvre d’une procédure de déblocage exceptionnelle (texte de la commission mixte paritaire)",
+      "shortTitle": "Déblocage exceptionnel de l’épargne salariale, vote sur le compromis au Sénat",
+      "kind": "ensemble",
+      "decision": "adopte",
+      "context": "Le Sénat adopte le compromis, après un amendement sur les placements des coopératives. L’article 1er prévoit, dans l’année suivant la promulgation, un retrait unique de 7 500 € maximum nets de prélèvements sociaux, pour acheter des biens ou des services, sur l’intéressement ou la participation placés avant le 1er janvier 2027. Les plans de retraite et certains fonds solidaires sont exclus. Un accord ou une décision de l’employeur reste nécessaire pour certains placements, dont les comptes courants bloqués des coopératives.",
+      "tally": {
+        "voters": 343,
+        "expressed": 342,
+        "majority": null,
+        "for": 235,
+        "against": 107,
+        "abstained": 1,
+        "nonVoters": 5
+      },
+      "source": {
+        "title": "Sénat · scrutin public n° 287 du 17 décembre 2026",
+        "url": "https://www.senat.fr/scrutin-public/2026/scr2026-287.html",
+        "sha256": "e4e1c562ceaa7fb80c501d694e9dd0a6d822fc1c989f1d3ba2318f3d5edde953",
+        "checkedAt": "2026-12-25T19:32:00+01:00",
+        "locator": "Résultat du scrutin et analyse par groupes politiques. Bruno Retailleau figure parmi les votes pour du groupe Les Républicains."
+      },
+      "documents": [
+        {
+          "title": "Sénat · texte adopté le 17 décembre, article 1er",
+          "url": "https://www.senat.fr/petite-loi-ameli/2026-2027/250.html"
+        },
+        {
+          "title": "Sénat · amendement n° 1 au texte de la commission mixte paritaire",
+          "url": "https://www.senat.fr/amendements/2026-2027/250/Amdt_1.html"
+        },
+        {
+          "title": "Sénat · dossier législatif",
+          "url": "https://www.senat.fr/dossier-legislatif/ppl25-325.html"
+        }
+      ],
+      "positions": [
+        {
+          "candidate": "retailleau",
+          "officialName": "Bruno Retailleau",
+          "officialId": "retailleau_bruno04033b",
+          "profileUrl": "https://www.senat.fr/senateur/retailleau_bruno04033b.html",
+          "choice": "pour",
+          "groupAtTime": "Les Républicains"
+        }
+      ],
+      "rectification": null,
+      "relatedProposals": [
+        {
+          "versionId": "attal-u2p-utiliser-epargne-salariale-reprise-entreprise-v1",
+          "context": "Gabriel Attal propose de mobiliser l’épargne salariale pour reprendre une entreprise. Le déblocage exceptionnel de l’article 1er vise les achats de biens et de services."
+        },
+        {
+          "versionId": "roussel-ess-epargne-salariale-reprises-v1",
+          "context": "Fabien Roussel propose de financer des reprises en coopérative. Le scrutin porte sur l’ensemble du compromis sur l’épargne salariale."
+        }
+      ]
     }
   ],
   "cases": [
