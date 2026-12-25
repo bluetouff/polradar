@@ -3,7 +3,8 @@ import Base from '../../layouts/Base.astro';
 import Icon from '../../components/Icon.astro';
 import { meta } from '../../lib/data';
 import {
-  pressDescription,
+  pressDescriptionDetails,
+  pressPublisher,
   pressDate,
   pressFigures,
   pressNumber,
@@ -23,7 +24,13 @@ import '../../styles/presse.css';
     <header class="press-lead">
       <div class="press-lead-copy">
         <h1>Espace presse</h1>
-        <p>{pressDescription}</p>
+        <p>
+          Polradar est un site indépendant édité par {pressPublisher.name}
+          <span>
+            (<a href={pressPublisher.url}>{pressPublisher.handle}</a>).
+          </span>
+          {pressDescriptionDetails}
+        </p>
         <div class="press-actions">
           <a href="/presse/semaine/">La semaine de campagne</a>
           <a href="/presse/citations/">Citations pour la radio et le web</a>

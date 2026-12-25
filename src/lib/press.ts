@@ -20,8 +20,14 @@ export const pressFigures = [
     labelEn: 'source references',
   },
 ];
-export const pressDescription =
-  'Polradar est un site indépendant édité par bluetouff. Il documente la présidentielle française de 2027 à partir des programmes, des scrutins nominatifs, des notices de sondage et des statistiques publiques.';
+export const pressPublisher = {
+  name: 'Olivier Laurelli',
+  handle: '@bluetouff',
+  url: 'https://x.com/bluetouff',
+};
+export const pressDescriptionDetails =
+  'Il documente la présidentielle française de 2027 à partir des programmes, des scrutins nominatifs, des notices de sondage et des statistiques publiques.';
+export const pressDescription = `Polradar est un site indépendant édité par ${pressPublisher.name} (${pressPublisher.handle}). ${pressDescriptionDetails}`;
 export const pressAddress = 'admin@toonux.com';
 export const partnerMail =
   'mailto:' +

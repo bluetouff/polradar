@@ -17,6 +17,12 @@ test('le médiakit et les deux demandes restent utilisables sans JavaScript', as
     await expect(
       page.getByRole('heading', { name: 'Espace presse', exact: true }),
     ).toBeVisible();
+    await expect(page.locator('.press-lead-copy > p')).toContainText(
+      'Olivier Laurelli (@bluetouff)',
+    );
+    await expect(
+      page.getByRole('link', { name: '@bluetouff', exact: true }),
+    ).toHaveAttribute('href', 'https://x.com/bluetouff');
     const partnership = new URL(
       (await page
         .getByRole('link', { name: 'Écrire pour un partenariat' })
@@ -34,7 +40,9 @@ test('le médiakit et les deux demandes restent utilisables sans JavaScript', as
     expect(correction.searchParams.get('subject')).toContain('Correction');
     const note = await request.get('/presse/fiche-media.txt');
     expect(note.ok()).toBeTruthy();
-    expect(await note.text()).toContain(
+    const noteText = await note.text();
+    expect(noteText).toContain('Olivier Laurelli (@bluetouff)');
+    expect(noteText).toContain(
       measures
         .filter((m) => m.scope === 'campagne' || m.scope === 'parti')
         .length.toLocaleString('fr-FR') + ' propositions',
