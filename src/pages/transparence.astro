@@ -9,6 +9,7 @@ import {
 } from '../lib/data';
 import { corpusCounts, latestRecordedVersion } from '../lib/corpus-counts.mjs';
 import { pollCoverage } from '../lib/features.mjs';
+import { pressPublisher } from '../lib/press';
 import { technicalFreshness } from '../lib/source-freshness';
 const corpus = corpusCounts(dataset);
 const coverage = pollCoverage(dataset.polls);
@@ -23,8 +24,12 @@ const fmt = (n: number) => n.toLocaleString('fr-FR');
   <header class="page-title">
     <h1>À propos de Polradar</h1>
     <p>
-      Un projet de bluetouff. Le code est sous AGPLv3 et la base originale sous
-      ODbL 1.0. <a href="/licences/">Réutiliser le code et les données</a>.
+      Un projet de {pressPublisher.name}
+      <span>
+        (<a href={pressPublisher.url}>{pressPublisher.handle}</a>).
+      </span>
+      Le code est sous AGPLv3 et la base originale sous ODbL 1.0.
+      <a href="/licences/">Réutiliser le code et les données</a>.
     </p>
   </header>
   <div class="two-col">

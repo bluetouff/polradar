@@ -12,6 +12,7 @@ import {
   latestRecordedVersion,
 } from '../../lib/corpus-counts.mjs';
 import { pollCoverage } from '../../lib/features.mjs';
+import { pressPublisher } from '../../lib/press';
 import { technicalFreshness } from '../../lib/source-freshness';
 
 const corpus = corpusCounts(dataset);
@@ -32,8 +33,12 @@ const count = (value: number) => number.format(value);
   <header class="page-title">
     <h1>About Polradar</h1>
     <p>
-      A project by bluetouff. The code is licensed under AGPLv3 and the original
-      database under ODbL 1.0.
+      A project by {pressPublisher.name}
+      <span>
+        (<a href={pressPublisher.url}>{pressPublisher.handle}</a>).
+      </span>
+      The code is licensed under AGPLv3 and the original database under ODbL
+      1.0.
       <a href="/en/licences/">How to reuse the code and data</a>.
     </p>
   </header>
