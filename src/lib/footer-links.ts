@@ -18,7 +18,7 @@ export const footerColumns: FooterColumn[] = [
     ],
   },
   {
-    title: 'Comparer',
+    title: 'Comparatifs',
     icon: 'exchange',
     links: [
       ['/comparer/', 'Programmes', 'exchange'],
@@ -94,7 +94,7 @@ export const englishFooterColumns: FooterColumn[] = [
     ],
   },
   {
-    title: 'Compare',
+    title: 'Comparisons',
     icon: 'exchange',
     links: [
       ['/en/compare/', 'Candidate policies', 'exchange'],
