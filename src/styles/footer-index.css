@@ -1,0 +1,204 @@
+.publication-footer.footer-index {
+  --footer-paper: #f7f2e9;
+  --footer-ink: #2d2823;
+  --footer-muted: #615449;
+  --footer-rule: #d7cabe;
+  --footer-accent: #94352d;
+  --footer-hover: #eee3d7;
+  padding-block: clamp(1.45rem, 3.2vw, 2.8rem) 1.25rem;
+  color: var(--footer-ink);
+  background: var(--footer-paper);
+  border-block-start: 1px solid var(--footer-rule);
+}
+
+:root[data-appearance='dark'] .publication-footer.footer-index {
+  --footer-paper: #1c1815;
+  --footer-ink: #f0e9df;
+  --footer-muted: #c9bbae;
+  --footer-rule: #53473d;
+  --footer-accent: #ff9a8d;
+  --footer-hover: #2c231e;
+}
+
+.footer-index .footer-intro {
+  padding-block-end: 1.15rem;
+  border: 0;
+}
+
+.footer-index .footer-intro p,
+.footer-index .footer-follow small,
+.footer-index .footer-meta,
+.footer-index .footer-credit,
+.footer-index .footer-mini small {
+  color: var(--footer-muted);
+}
+
+.footer-index .footer-follow {
+  gap: 0.65rem;
+  padding: 0.68rem 0.8rem;
+  background: transparent;
+  border: 1px solid var(--footer-rule);
+  border-radius: 3px;
+  color: var(--footer-ink);
+}
+
+.footer-index .footer-follow::before,
+.footer-index .footer-follow::after,
+.footer-index .footer-columns h2::before {
+  color: var(--footer-accent);
+}
+
+.footer-index .footer-shortcuts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-block: 1px solid var(--footer-rule);
+}
+
+.footer-index .footer-shortcuts a {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 2.9rem;
+  padding: 0.4rem clamp(0.35rem, 1.6vw, 1rem);
+  font-size: 0.91rem;
+  font-weight: 650;
+  line-height: 1.3;
+  color: var(--footer-ink);
+  text-decoration: none;
+}
+
+.footer-index .footer-shortcuts a + a {
+  border-inline-start: 1px solid var(--footer-rule);
+}
+
+.footer-index .footer-shortcuts a:first-child {
+  padding-inline-start: 0.35rem;
+}
+
+.footer-index .footer-shortcuts a:is(:hover, :focus-visible) {
+  background: var(--footer-hover);
+  color: var(--footer-accent);
+  text-decoration: underline;
+}
+
+.footer-index :is(.footer-shortcuts, .footer-columns) a .icon {
+  flex: none;
+  width: 0.94rem;
+  height: 0.94rem;
+  color: var(--footer-accent);
+}
+
+.footer-index .footer-columns {
+  gap: clamp(1rem, 3vw, 2.8rem);
+  padding-block: 1.25rem 1.45rem;
+}
+
+.footer-index .footer-columns > div {
+  min-width: 0;
+}
+
+.footer-index .footer-columns h2 {
+  margin-block-end: 0.45rem;
+  padding: 0;
+  border: 0;
+  font: 575 1.16rem/1.2 var(--serif);
+  color: var(--footer-ink);
+}
+
+.footer-index .footer-columns h2[class]::before {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+}
+
+.footer-index .footer-columns :is(.footer-links, a) {
+  min-width: 0;
+}
+
+.footer-index .footer-columns a {
+  gap: 0.48rem;
+  align-items: center;
+  min-height: 1.68rem;
+  font-size: 0.84rem;
+  line-height: 1.35;
+  color: var(--footer-muted);
+}
+
+.footer-index .footer-columns a:hover,
+.footer-index a:hover {
+  color: var(--footer-accent);
+}
+
+.footer-index :focus-visible {
+  outline-color: var(--footer-accent);
+}
+
+.footer-index .footer-links {
+  gap: 0.12rem;
+}
+
+.footer-index :is(.footer-meta, .footer-bottom, .footer-mini) {
+  padding-block: 0.72rem;
+  border-color: var(--footer-rule);
+}
+
+.publication-footer.footer-compact {
+  padding-block-start: 1rem;
+}
+
+@media (max-width: 44rem) {
+  .publication-footer.footer-index .footer-columns {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    padding-block: 0.7rem 0.8rem;
+  }
+
+  .footer-index .footer-intro {
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .footer-index .footer-follow {
+    width: auto;
+  }
+
+  .footer-index .footer-shortcuts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .footer-index .footer-shortcuts a:first-child,
+  .footer-index .footer-shortcuts a {
+    padding-inline: 0.5rem;
+  }
+
+  .footer-index .footer-shortcuts a:nth-child(odd) {
+    border-inline-start: 0;
+  }
+
+  .footer-index .footer-shortcuts a:nth-child(n + 3) {
+    border-block-start: 1px solid var(--footer-rule);
+  }
+
+  .footer-index .footer-columns h2 {
+    padding-block: 0.45rem;
+    margin: 0;
+  }
+
+  .footer-index .footer-columns > div + div h2 {
+    border-top: 1px solid var(--footer-rule);
+  }
+
+  .footer-index .footer-columns a {
+    min-height: 2.75rem;
+  }
+
+  .footer-index .footer-links:not([hidden]) {
+    padding-bottom: 0.48rem;
+  }
+
+  .footer-index .footer-meta {
+    gap: 0.3rem 0.65rem;
+  }
+}

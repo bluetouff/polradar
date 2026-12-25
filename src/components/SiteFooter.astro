@@ -1,4 +1,6 @@
 ---
+import FooterShortcuts from './FooterShortcuts.astro';
+import Icon from './Icon.astro';
 import SupportLink from './SupportLink.astro';
 import BrandLogo from './BrandLogo.astro';
 import { meta, formatDate } from '../lib/data';
@@ -12,13 +14,13 @@ const english = language === 'en';
 const home = english ? '/en/' : '/';
 const columns = english ? englishFooterColumns : footerColumns;
 const legacySection = new Map([
-  ['Explorer', ['candidats', 'programmes']],
-  ['Suivre la campagne', ['campagne', 'donnees']],
-  ['Le projet', ['projet']],
+  ['people', ['candidats', 'programmes']],
+  ['historique', ['campagne', 'donnees']],
+  ['source', ['projet']],
 ]);
 ---
 
-<footer class="publication-footer" lang={language}>
+<footer class="publication-footer footer-index" lang={language}>
   <div class="footer-inner">
     <div class="footer-intro">
       <div>
@@ -53,6 +55,7 @@ const legacySection = new Map([
         </a>
       )}
     </div>
+    <FooterShortcuts {language} />
     <nav
       class="footer-columns"
       aria-label={english ? 'Site directory' : 'Plan du site'}
@@ -62,14 +65,15 @@ const legacySection = new Map([
         <div>
           {Astro.url.pathname === '/' &&
             legacySection
-              .get(column.title)
+              .get(column.icon)
               ?.map((id) => (
                 <span id={'menu-' + id} class="footer-anchor"></span>
               ))}
           <h2 class={`menu-${column.icon}`}>{column.title}</h2>
           <div class="footer-links">
-            {column.links.map(([url, label, linkLanguage]) => (
-              <a href={url} hreflang={linkLanguage}>
+            {column.links.map(([url, label, icon]) => (
+              <a href={url}>
+                <Icon name={icon} />
                 {label}
               </a>
             ))}

@@ -1,0 +1,35 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  language: 'fr' | 'en';
+}
+
+const { language } = Astro.props;
+const english = language === 'en';
+const links = english
+  ? [
+      ['/en/search/', 'Search', 'search'],
+      ['/en/digital/', 'Digital policy', 'donnees'],
+      ['/en/election-calendar/', 'Calendar', 'calendar'],
+      ['/en/directory/', 'All sections', 'sections'],
+    ]
+  : [
+      ['/recherche/', 'Recherche', 'search'],
+      ['/numerique/', 'Numérique', 'donnees'],
+      ['/reperes/', 'Calendrier', 'calendar'],
+      ['/rubriques/', 'Toutes les rubriques', 'sections'],
+    ];
+---
+
+<nav
+  class="footer-shortcuts"
+  aria-label={english ? 'Quick links' : 'Accès rapides'}
+>
+  {links.map(([href, label, icon]) => (
+    <a {href}>
+      <Icon name={icon} />
+      <span>{label}</span>
+    </a>
+  ))}
+</nav>

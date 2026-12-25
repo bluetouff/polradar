@@ -896,12 +896,13 @@ select {
     border: 0;
     padding: 0;
   }
-  .footer-columns h2 button::after {
-    content: '+';
-    font: 500 1.15rem var(--sans);
+  .footer-columns h2 button .icon {
+    flex: none;
+    width: 0.94rem;
+    height: 0.94rem;
   }
-  .footer-columns h2 button[aria-expanded='true']::after {
-    content: '−';
+  .footer-columns h2 button[aria-expanded='true'] .icon {
+    rotate: 180deg;
   }
   .footer-links[hidden] {
     display: none;

@@ -1,8 +1,12 @@
 ---
+import { Image } from 'astro:assets';
+import sovereigntyIllustration from '../assets/edition/souverainete-numerique.webp';
 import { englishDocumentAuthor } from '../lib/english-document-author.mjs';
 import { collectiveLabel } from '../lib/attribution.mjs';
 import Base from '../layouts/Base.astro';
 import Icon from './Icon.astro';
+import CandidatePortrait from './CandidatePortrait.astro';
+import DigitalComparisonIcon from './DigitalComparisonIcon.astro';
 import EncryptionParliament from './EncryptionParliament.astro';
 import { digitalAxes } from '../lib/digital-compare-data';
 import { digitalComparePath } from '../lib/digital-comparison.mjs';
@@ -30,6 +34,13 @@ const scope = english ? englishScope : scopes;
 const comparePath = english ? englishDigitalComparePath : digitalComparePath;
 const lawPath = english ? englishDigitalLawPath : digitalLawPath;
 const profiles = axis.profiles;
+const sovereignty = axis.id === 'souverainete';
+const description = sovereignty
+  ? t(
+      'Où sont stockées les données publiques, qui fournit les logiciels de l’État et comment développer la capacité de calcul ?',
+      'Where should public data be stored, who should supply government software and how should France expand its computing capacity?',
+    )
+  : copy(axis.description);
 const amountPeriods = {
   mois: t('par mois', 'per month'),
   an: t('sur un an', 'over one year'),
@@ -43,7 +54,8 @@ const languageOf = (text: string) =>
 
 <Base
   title={`${copy(axis.title)} · ${t('Comparatif des programmes', 'Programme comparison')}`}
-  description={copy(axis.description)}
+  {description}
+  mainClass="digital-compare-page"
   language={language}
   alternatePath={
     english ? digitalComparePath(axis.id) : englishDigitalComparePath(axis.id)
@@ -57,46 +69,56 @@ const languageOf = (text: string) =>
     <span>/</span>
     <span>{t('Comparer', 'Compare')}</span>
   </div>
-  <header class="page-title feature-title">
-    <span class="feature-emblem">
-      <Icon name={axis.icon} />
-    </span>
+  <header class="digital-compare-intro">
     <div>
-      <h1>
-        {t(
-          'Comparer les propositions numériques',
-          'Compare digital policy proposals',
-        )}
-      </h1>
-      <p>{copy(axis.description)}</p>
+      <p class="digital-compare-kicker">
+        {t('Comparatif des programmes', 'Programme comparison')}
+      </p>
+      <h1>{copy(axis.title)}</h1>
+      <p class="digital-compare-deck">{description}</p>
     </div>
+    {sovereignty ? (
+      <Image
+        src={sovereigntyIllustration}
+        alt=""
+        widths={[220, 360, 540, 840]}
+        sizes="(max-width: 39rem) 34vw, (max-width: 65rem) 29vw, 22rem"
+        format="webp"
+        quality={84}
+        loading="eager"
+        decoding="async"
+      />
+    ) : (
+      <div class="digital-compare-emblem">
+        <DigitalComparisonIcon subject={axis.id} />
+      </div>
+    )}
   </header>
   <nav
     class="digital-axis-tabs"
-    aria-label={t('Axes de comparaison', 'Comparison topics')}
+    aria-label={t(
+      'Axes de comparaison et droit en vigueur',
+      'Comparison topics and current law',
+    )}
   >
     {digitalAxes.map((item) => (
       <a
         href={comparePath(item.id)}
         aria-current={item.id === axis.id ? 'page' : undefined}
       >
-        <Icon name={item.icon} />
+        <DigitalComparisonIcon subject={item.id} />
         <span>{copy(item.title)}</span>
       </a>
     ))}
-  </nav>
-  <p class="digital-law-crosslink">
     <a
-      class="inline-action"
+      class="digital-law-crosslink"
       href={lawPath(axis.id === 'chiffrement' ? '' : axis.id)}
     >
-      {t(
-        'Ce qui changerait face au droit en vigueur',
-        'Compare the proposals with current law',
-      )}{' '}
-      ↗
+      <Icon name="institutions" />
+      {t('Droit en vigueur', 'Current law')}
+      <Icon name="arrow" />
     </a>
-  </p>
+  </nav>
   <fieldset
     class="digital-profile-controls"
     id="digital-profile-controls"
@@ -118,6 +140,7 @@ const languageOf = (text: string) =>
         </label>
       ))}
       <button class="button" type="button" id="digital-copy">
+        <Icon name="share" />
         {t('Copier le lien', 'Copy link')}
       </button>
     </div>
@@ -133,7 +156,20 @@ const languageOf = (text: string) =>
         class="digital-decision-row"
         aria-labelledby={`digital-question-${row.id}`}
       >
-        <h2 id={`digital-question-${row.id}`}>{copy(row.label)}</h2>
+        <header class="digital-decision-heading">
+          <div class="digital-decision-symbol">
+            <DigitalComparisonIcon subject={row.id} />
+          </div>
+          <div>
+            <h2 id={`digital-question-${row.id}`}>{copy(row.label)}</h2>
+            <p>
+              {t(
+                `${row.entries.length} ${row.entries.length === 1 ? 'position documentée' : 'positions documentées'}`,
+                `${row.entries.length} documented ${row.entries.length === 1 ? 'position' : 'positions'}`,
+              )}
+            </p>
+          </div>
+        </header>
         <div class="digital-decision-cells" data-digital-cells>
           {profiles.map((candidate) => {
             const entry = row.entries.find(
@@ -156,18 +192,27 @@ const languageOf = (text: string) =>
                 data-documented={Boolean(entry)}
               >
                 <div class="digital-decision-byline">
-                  {author ? (
-                    <strong>
-                      {english ? englishDocumentAuthor(author) : author}
-                    </strong>
-                  ) : (
-                    <a
-                      href={`${t('/candidats/', '/en/candidates/')}${candidate.id}/`}
-                    >
-                      {candidate.name}
-                    </a>
-                  )}
-                  {snapshot && <span>{scope[snapshot.scope]}</span>}
+                  <div class="digital-byline-mark" aria-hidden="true">
+                    {author ? (
+                      <Icon name="source" />
+                    ) : (
+                      <CandidatePortrait {candidate} {language} compact />
+                    )}
+                  </div>
+                  <div>
+                    {author ? (
+                      <strong>
+                        {english ? englishDocumentAuthor(author) : author}
+                      </strong>
+                    ) : (
+                      <a
+                        href={`${t('/candidats/', '/en/candidates/')}${candidate.id}/`}
+                      >
+                        {candidate.name}
+                      </a>
+                    )}
+                    {snapshot && <span>{scope[snapshot.scope]}</span>}
+                  </div>
                 </div>
                 {entry && snapshot ? (
                   <>
