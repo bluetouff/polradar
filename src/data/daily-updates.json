@@ -1,5 +1,110 @@
 [
   {
+    "run": "51809328142",
+    "attempt": 1,
+    "at": "2026-12-25T15:46:13.647Z",
+    "scope": "marches",
+    "rows": [
+      {
+        "id": "polymarket",
+        "checked": "2026-12-25T15:46:09.138656Z",
+        "dataDate": "2026-12-25T15:42:13.464Z",
+        "lastChange": "2026-12-25T15:46:13.647Z",
+        "lastSuccessAt": "2026-12-25T15:46:09.138656Z",
+        "status": "verified",
+        "changes": [
+          "Marine Le Pen · contrat actualisé",
+          "Jordan Bardella · contrat actualisé",
+          "Éric Zemmour · contrat actualisé",
+          "Édouard Philippe · contrat actualisé",
+          "David Lisnard · contrat actualisé",
+          "Xavier Bertrand · contrat actualisé",
+          "Laurent Wauquiez · contrat actualisé",
+          "François Ruffin · contrat actualisé",
+          "Gabriel Attal · contrat actualisé",
+          "Bruno Retailleau · contrat actualisé",
+          "François Hollande · contrat actualisé",
+          "Raphaël Glucksmann · contrat actualisé",
+          "Jean-Luc Mélenchon · contrat actualisé",
+          "Marine Tondelier · contrat actualisé",
+          "Fabien Roussel · contrat actualisé",
+          "Olivier Faure · contrat actualisé",
+          "Dominique de Villepin · contrat actualisé",
+          "Ségolène Royal · contrat actualisé",
+          "François Asselineau · contrat actualisé",
+          "Clémentine Autain · contrat actualisé",
+          "Nicolas Dupont-Aignan · contrat actualisé",
+          "Michel Barnier · contrat actualisé",
+          "Valérie Pécresse · contrat actualisé",
+          "François Bayrou · contrat actualisé",
+          "Élisabeth Borne · contrat actualisé",
+          "Yaël Braun-Pivet · contrat actualisé",
+          "Jean Castex · contrat actualisé",
+          "Gérald Darmanin · contrat actualisé",
+          "Carole Delga · contrat actualisé",
+          "Bernard Cazeneuve · contrat actualisé",
+          "Manuel Bompard · contrat actualisé",
+          "Mathilde Panot · contrat actualisé",
+          "Sarah Knafo · contrat actualisé",
+          "Juan Branco · contrat actualisé",
+          "Clémence Guetté · contrat actualisé",
+          "Sébastien Lecornu · contrat actualisé",
+          "Karim Bouamrane · contrat actualisé",
+          "Lucie Castets · contrat actualisé",
+          "Yannick Jadot · contrat actualisé",
+          "François Baroin · contrat actualisé",
+          "Marion Maréchal · contrat actualisé",
+          "Christine Lagarde · contrat actualisé",
+          "Natacha Polony · contrat actualisé",
+          "Anasse Kazib · contrat actualisé",
+          "Sylvain Durif · contrat actualisé",
+          "Teddy Riner · contrat actualisé",
+          "Emmanuel Macron · contrat actualisé",
+          "Bruno Le Maire · contrat actualisé",
+          "Manuel Valls · contrat actualisé",
+          "Jean-Marc Jancovici · contrat actualisé",
+          "Philippe Poutou · contrat actualisé",
+          "Patrick Sébastien · contrat actualisé",
+          "Florian Philippot · contrat actualisé",
+          "Francis Lalanne · contrat actualisé",
+          "Jean Lassalle · contrat actualisé",
+          "Delphine Batho · contrat actualisé",
+          "Jean-Michel Fauvergue · contrat actualisé",
+          "Nathalie Arthaud · contrat actualisé",
+          "Thierry Breton · contrat actualisé",
+          "Données générales du marché"
+        ],
+        "review": [],
+        "incidents": []
+      },
+      {
+        "id": "kalshi",
+        "checked": "2026-12-25T15:46:09.257493Z",
+        "dataDate": "2026-12-23T16:18:00.895Z",
+        "lastChange": "2026-12-25T15:46:13.647Z",
+        "lastSuccessAt": "2026-12-25T15:46:09.257493Z",
+        "status": "verified",
+        "changes": [
+          "Marine Le Pen · contrat actualisé",
+          "Jordan Bardella · contrat actualisé",
+          "David Lisnard · contrat actualisé",
+          "Valérie Pécresse · contrat actualisé",
+          "Laurent Wauquiez · contrat actualisé",
+          "Jean Castex · contrat actualisé",
+          "Bruno Le Maire · contrat actualisé",
+          "Bernard Cazeneuve · contrat actualisé",
+          "Olivier Faure · contrat actualisé",
+          "Jean-Luc Mélenchon · contrat actualisé",
+          "François Hollande · contrat actualisé",
+          "Raphaël Glucksmann · contrat actualisé",
+          "Données générales du marché"
+        ],
+        "review": [],
+        "incidents": []
+      }
+    ]
+  },
+  {
     "run": "51673428374",
     "attempt": 1,
     "at": "2026-12-24T21:52:49.252Z",
@@ -47323,25 +47428,6 @@
           "Aux avant-postes de la France · Programme Outre-mer · accès bloqué",
           "Totale Démocratie · Le projet 2027 porté par Dominique Tonin · indisponible"
         ]
-      }
-    ]
-  },
-  {
-    "run": "48488908586",
-    "attempt": 1,
-    "at": "2026-12-10T06:38:17.069Z",
-    "scope": "sondages",
-    "rows": [
-      {
-        "id": "sondages",
-        "checked": "2026-12-10T06:38:15Z",
-        "dataDate": "2026-12-03",
-        "lastChange": null,
-        "lastSuccessAt": "2026-12-10T06:38:15Z",
-        "status": "verified",
-        "changes": [],
-        "review": [],
-        "incidents": []
       }
     ]
   }
