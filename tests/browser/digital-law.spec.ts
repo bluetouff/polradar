@@ -215,3 +215,51 @@ test('une mesure mène au texte en vigueur et à la version comparée au clavier
     local.getByRole('link', { name: 'Parcours juridique' }),
   ).toHaveCount(0);
 });
+
+test('la navigation au clavier relie les volets côte à côte ou empilés dans les deux éditions', async ({
+  page,
+}) => {
+  for (const [route, menuName, changes, topics] of [
+    [
+      '/numerique/ce-qui-changerait/',
+      'Accès aux deux volets',
+      'Changements proposés',
+      'Autres situations',
+    ],
+    [
+      '/en/digital/law/',
+      'Jump to a section',
+      'Proposed changes',
+      'Other topics',
+    ],
+  ]) {
+    for (const width of [320, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto(route);
+      const current = page.locator('.law-lane-current');
+      const proposals = page.locator('.law-lane-changes');
+      const currentBox = (await current.boundingBox())!;
+      const proposalsBox = (await proposals.boundingBox())!;
+      if (width === 320) {
+        expect(proposalsBox.y).toBeGreaterThan(
+          currentBox.y + currentBox.height,
+        );
+      } else {
+        expect(proposalsBox.x).toBeGreaterThan(currentBox.x + currentBox.width);
+        expect(proposalsBox.y).toBe(currentBox.y);
+      }
+      const nav = page.getByRole('navigation', { name: menuName });
+      await nav
+        .getByRole('link', { name: changes, exact: true })
+        .press('Enter');
+      const next = page.locator('#law-next');
+      await expect(next).toBeFocused();
+      await expect(next).toBeInViewport();
+      await nav.getByRole('link', { name: topics, exact: true }).press('Enter');
+      await expect(page.locator('#autres-situations')).toBeFocused();
+      expect(
+        await page.evaluate(() => document.documentElement.scrollWidth),
+      ).toBe(width);
+    }
+  }
+});

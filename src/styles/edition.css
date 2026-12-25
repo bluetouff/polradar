@@ -539,13 +539,7 @@
     box-shadow: var(--panel-shadow);
   }
   main
-    :is(
-      .law-board,
-      .retirement-board,
-      .commune-report,
-      .digital-law-entry,
-      .dark-panel
-    ) {
+    :is(.retirement-board, .commune-report, .digital-law-entry, .dark-panel) {
     background: var(--night-gradient);
     border-radius: var(--card-radius);
   }
@@ -562,19 +556,6 @@
   }
   main .panel.dark-panel p {
     color: var(--carbon-silver, #d9e9ef);
-  }
-  main .digital-law {
-    --law-paper: var(--carbon-surface, #f6fafb);
-    --law-green: var(--carbon-silver, #c3dfe3);
-    --law-coral: var(--carbon-signal, #d5e1eb);
-  }
-  main .law-card {
-    background: var(--carbon-raised, #e4eff0);
-    border-inline-start-color: var(--carbon-edge, #6a9496);
-  }
-  main .law-change {
-    background: var(--panel-gradient);
-    border-inline-start-color: var(--carbon-edge, #738fa6);
   }
   main .digital-law-entry a:is(:hover, :focus-visible) {
     background: var(--ice);

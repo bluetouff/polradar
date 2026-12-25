@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Icon from './Icon.astro';
+import DigitalComparisonIcon from './DigitalComparisonIcon.astro';
 import { digitalLawAsOf, digitalLawSections } from '../lib/digital-law-data';
 import { formatDate, scopes } from '../lib/data';
 import { evidenceTarget } from '../lib/english-evidence';
@@ -13,6 +14,7 @@ import {
 } from '../lib/english-digital';
 import { digitalComparePath } from '../lib/digital-comparison.mjs';
 import { digitalLawProofAnchor } from '../lib/digital-law.mjs';
+import '../styles/digital-edition.css';
 import '../styles/digital-law.css';
 
 interface Props {
@@ -29,7 +31,19 @@ const scope = english ? englishScope : scopes;
 const casePath = (row: Props['item']) =>
   english ? englishDigitalLawPath(row.slug) : row.href;
 const comparePath = english ? englishDigitalComparePath : digitalComparePath;
-const lawTitle = t('Ce qui changerait', 'Current law and proposed changes');
+const lawTitle = t(
+  'Droit en vigueur et propositions',
+  'Current law and proposed changes',
+);
+const subjectIcons: Record<string, string> = {
+  'donnees-personnelles': 'identite',
+  'services-publics': 'administrations',
+  'acces-communications': 'usages',
+  'achats-logiciels': 'logiciels',
+  'hebergement-sante': 'hebergement',
+  'centres-de-calcul': 'capacite',
+};
+const subject = subjectIcons[item.id] ?? subjectIcons[section.id] ?? section.id;
 const changeNoun = item.positionOnly
   ? 'position'
   : t('proposition', 'proposal');
@@ -49,11 +63,12 @@ const frenchHref = (href: string) =>
     item.slug
       ? `${copy(item.label)} · ${lawTitle}`
       : t(
-          'Ce qui changerait dans le numérique',
+          'Droit en vigueur et propositions sur le numérique',
           'Digital policy, current law and proposed changes',
         )
   }
   description={copy(item.context)}
+  mainClass="digital-law-page"
   language={language}
   lastModified={
     item.parliament?.adoptedOn && item.parliament.adoptedOn > digitalLawAsOf
@@ -71,39 +86,49 @@ const frenchHref = (href: string) =>
     <span>{lawTitle}</span>
   </div>
 
-  <header class="page-title feature-title digital-law-title">
-    <span class="feature-emblem">
-      <Icon name="exchange" />
-    </span>
+  <header class="digital-compare-intro digital-law-intro">
     <div>
+      <p class="digital-compare-kicker">{copy(section.title)}</p>
       <h1 id="law-question">{copy(item.question)}</h1>
-      <p>{copy(item.context)}</p>
-      <a href="#autres-situations">
-        {t('Choisir une autre situation', 'Browse other topics')}
-      </a>
+      <p class="digital-compare-deck">{copy(item.context)}</p>
+    </div>
+    <div class="digital-compare-emblem">
+      <DigitalComparisonIcon {subject} />
     </div>
   </header>
 
   <div class="digital-law">
+    <nav
+      class="law-jump"
+      aria-label={t('Accès aux deux volets', 'Jump to a section')}
+    >
+      <a href="#law-current">
+        <Icon name="institutions" />
+        {t('Droit en vigueur', 'Current law')}
+      </a>
+      <a href="#law-next">
+        <Icon name="exchange" />
+        {changeHeading}
+      </a>
+      <a href="#autres-situations" class="law-jump-topics">
+        <Icon name="sections" />
+        {t('Autres situations', 'Other topics')}
+      </a>
+    </nav>
     <section class="law-board" aria-labelledby="law-question">
-      <nav
-        class="law-jump"
-        aria-label={t('Accès aux deux volets', 'Jump to a section')}
+      <div
+        class="law-flow"
+        data-many-proposals={item.changes.length >= 4 ? '' : undefined}
       >
-        <a href="#law-current">
-          {t('Droit en vigueur', 'Current law')} <Icon name="chevron" />
-        </a>
-        <a href="#law-next">
-          {changeHeading} <Icon name="chevron" />
-        </a>
-      </nav>
-      <div class="law-flow" data-branches={item.changes.length}>
         <section
           class="law-lane law-lane-current"
           aria-labelledby="law-current"
         >
           <header class="law-lane-heading">
-            <h2 id="law-current">{t('Droit en vigueur', 'Current law')}</h2>
+            <h2 id="law-current" tabindex="-1">
+              <Icon name="institutions" />
+              {t('Droit en vigueur', 'Current law')}
+            </h2>
             <time datetime={digitalLawAsOf}>
               {t('Au', 'As of')} {date(digitalLawAsOf)}
             </time>
@@ -128,7 +153,10 @@ const frenchHref = (href: string) =>
 
         <section class="law-lane law-lane-changes" aria-labelledby="law-next">
           <header class="law-lane-heading">
-            <h2 id="law-next">{changeHeading}</h2>
+            <h2 id="law-next" tabindex="-1">
+              <Icon name={item.changes.length ? 'exchange' : 'institutions'} />
+              {changeHeading}
+            </h2>
             {item.changes.length > 0 && (
               <span>{`${item.changes.length} ${changeNoun}${item.changes.length > 1 ? 's' : ''}`}</span>
             )}
@@ -207,7 +235,8 @@ const frenchHref = (href: string) =>
                   }).url
                 : measure.href;
               return (
-                <article class="law-card">
+                <article class="law-card law-context">
+                  <p class="law-kind">{t('Éclairage', 'Context')}</p>
                   <h3>
                     {item.id === 'signalement-cyber'
                       ? t(
@@ -318,8 +347,10 @@ const frenchHref = (href: string) =>
         </section>
       </div>
     </section>
-    <section id="autres-situations" class="law-other">
-      <h2>{t('Explorer les autres situations', 'Browse other topics')}</h2>
+    <section class="law-other" aria-labelledby="autres-situations">
+      <h2 id="autres-situations" tabindex="-1">
+        {t('Explorer les autres situations', 'Browse other topics')}
+      </h2>
       <nav
         class="law-sections"
         aria-label={t(
@@ -332,7 +363,9 @@ const frenchHref = (href: string) =>
             href={casePath(entry.cases[0])}
             aria-current={entry.id === section.id ? 'true' : undefined}
           >
-            <Icon name={entry.icon} />
+            <DigitalComparisonIcon
+              subject={subjectIcons[entry.id] ?? entry.id}
+            />
             <span>{copy(entry.title)}</span>
             <Icon name="arrow" class="law-nav-arrow" />
           </a>
