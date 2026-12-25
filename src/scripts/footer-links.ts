@@ -11,11 +11,13 @@ if (nav) {
     heading.textContent = title;
     const list = document.createElement('div');
     list.className = 'footer-links';
-    for (const [href, label, language] of links) {
+    for (const [href, label, icon] of links) {
       const link = document.createElement('a');
       link.href = href;
-      if (language) link.hreflang = language;
-      link.textContent = label;
+      const pictogram = document.createElement('i');
+      pictogram.className = 'icon i-' + icon;
+      pictogram.setAttribute('aria-hidden', 'true');
+      link.append(pictogram, label);
       list.append(link);
     }
     group.append(heading, list);
@@ -32,7 +34,10 @@ for (const [index, list] of document
   const button = document.createElement('button');
   const label = title.textContent;
   button.type = 'button';
-  button.textContent = label;
+  const chevron = document.createElement('i');
+  chevron.className = 'icon i-chevron';
+  chevron.setAttribute('aria-hidden', 'true');
+  button.append(label ?? '', chevron);
   list.id = 'footer-group-' + index;
   button.setAttribute('aria-controls', list.id);
   function toggle(open: boolean) {
