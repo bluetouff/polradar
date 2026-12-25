@@ -66,7 +66,7 @@ test('une comparaison privée conserve la question et les choix puis s’efface 
   await expect(followed).toHaveAttribute('aria-pressed', 'true');
   await page.goto('/comparer/');
   await page.locator('#compare-advanced summary').press('Enter');
-  await page.locator('#compare-theme').selectOption('fiscalite');
+  await page.locator('.quick-subject').selectOption('fiscalite');
   await page.locator('#compare-archives').check();
   await page.locator('#compare-third').check();
   await page.locator('#compare-candidate-0').selectOption('attal');
@@ -79,6 +79,7 @@ test('une comparaison privée conserve la question et les choix puis s’efface 
     '2',
   );
   await expect(page.locator('#comparaison-attal')).toContainText('CSG');
+  await page.locator('.programme-tools summary').press('Enter');
   await page
     .getByRole('button', { name: 'Enregistrer la comparaison' })
     .click();

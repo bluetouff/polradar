@@ -1,116 +1,190 @@
-.compare-hero {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem 2rem;
-  padding: 0.25rem 0 1rem;
-  margin-bottom: 1.2rem;
-  border-bottom: 1px solid var(--line);
-  background: var(--sheet);
-  color: var(--ink);
+.programme-compare-page .compare-hero {
+  grid-template-columns: minmax(0, 1fr) clamp(3rem, 11vw, 8rem);
+  margin-block: 0 0.8rem;
+  padding: clamp(0.75rem, 1.65vw, 1.28rem) clamp(0.7rem, 2.5vw, 2.1rem);
   overflow-wrap: anywhere;
 }
-.compare-hero > div {
-  min-inline-size: 0;
-}
-.compare-hero nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.35rem;
-}
-.compare-hero h1 {
-  font-family: var(--serif);
-  font-weight: 560;
-  margin: 0;
-  font-size: clamp(1.5rem, 2.2vw, 1.75rem);
-  text-wrap: balance;
-}
-.compare-hero h1::before {
-  display: block;
-  inline-size: 1.6rem;
-  margin-block-end: 0.48rem;
-  border-block-start: 2px solid var(--carmine);
-  content: '';
-}
-.compare-hero p {
-  max-width: 56ch;
-  margin: 0.55rem 0 0;
-  color: var(--muted);
-}
-.compare-hero-link {
-  display: inline-flex;
-  gap: 0.65rem;
-  align-items: center;
-  min-height: var(--target-size);
-  max-inline-size: 100%;
-  padding: 0.55rem 0.85rem;
-  border: 1px solid var(--line);
-  border-radius: var(--surface-radius);
-  background: var(--sheet);
-  color: var(--blue);
-  font-weight: 650;
-  text-decoration: none;
-}
-.compare-hero-link:hover,
-.compare-hero-link:focus-visible {
-  background: var(--light);
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
-  outline-color: var(--blue);
-}
-.compare-hero-link .icon {
-  flex: none;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .compare-hero-link .icon:last-child {
-    transition: transform 160ms ease-out;
-  }
-  .compare-hero-link:is(:hover, :focus-visible) .icon:last-child {
-    transform: translateX(0.2rem);
-  }
+
+.programme-compare-page .compare-hero h1 {
+  margin-block: 0 0.24rem;
 }
 
-@media (max-width: 560px) {
-  .compare-hero {
-    gap: 0.15rem;
-    padding: 0.25rem 0 0.6rem;
-    margin-bottom: 0.7rem;
+.programme-compare-page .compare-hero .digital-compare-emblem {
+  width: min(100%, 3.8rem);
+  color: var(--digital-accent);
+}
+
+.programme-compare-page .compare-hero .digital-compare-emblem .icon {
+  width: 52%;
+  height: 52%;
+}
+
+.programme-compare-page
+  :is(.compare-subject h2, .en-compare-subject h2, legend)
+  .icon {
+  flex: none;
+  width: 1.1rem;
+  height: 1.1rem;
+  color: var(--digital-accent);
+}
+
+.programme-compare-page :is(.compare-builder, .en-compare-form) select {
+  border-color: var(--digital-rule);
+  color: var(--digital-ink);
+}
+
+.programme-compare-page .compare-controls .primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: var(--target-size);
+  border-color: var(--digital-ink);
+  background: var(--digital-ink);
+  color: var(--digital-surface);
+}
+
+.programme-compare-page .compare-controls .primary:hover {
+  border-color: var(--digital-accent);
+  background: var(--digital-accent);
+  color: var(--digital-surface);
+}
+
+.programme-results-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.12rem 0.8rem;
+  padding-block-start: 0.52rem;
+  border-block-start: 2px solid var(--digital-accent);
+}
+
+.programme-results-heading h2 {
+  min-width: 0;
+  margin: 0;
+  font: 575 clamp(1.34rem, 2.2vw, 1.7rem)/1.15 var(--serif);
+  overflow-wrap: anywhere;
+}
+
+.programme-edit {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target-size);
+  padding: 0;
+  border: 0;
+  background: none;
+  font: 630 0.84rem/1.3 var(--sans);
+  color: var(--digital-accent);
+  cursor: pointer;
+  text-underline-offset: 0.18em;
+}
+
+.programme-edit[hidden] {
+  display: none;
+}
+
+.programme-edit:hover {
+  text-decoration: underline;
+}
+
+.programme-compare-page #comparison-note {
+  max-width: 70ch;
+  margin-block: 0.18rem 0.3rem;
+  color: var(--digital-muted);
+  font-size: 0.89rem;
+}
+
+.programme-compare-page #comparison-note:empty {
+  display: none;
+}
+
+.programme-result-tools,
+.programme-related,
+.programme-tools .comparison-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: start;
+  gap: 0.25rem 0.65rem;
+}
+
+.programme-result-tools[hidden] {
+  display: none;
+}
+
+.programme-result-tools .button {
+  min-height: var(--target-size);
+  border-color: var(--digital-rule);
+  background: var(--digital-paper);
+  color: var(--digital-accent);
+  font-size: 0.82rem;
+}
+
+.comparison-disclosure > summary {
+  align-content: center;
+  min-height: var(--target-size);
+  color: var(--digital-accent);
+  font-size: 0.86rem;
+  font-weight: 640;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+
+.programme-tools[open] {
+  flex-basis: 100%;
+}
+
+.compare-hero-link {
+  display: inline-flex;
+  gap: 0.4rem;
+  align-items: center;
+  min-height: var(--target-size);
+  color: var(--digital-accent);
+  font-size: 0.88rem;
+  text-underline-offset: 0.18em;
+}
+
+.compare-hero-link .icon {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+}
+
+.programme-related {
+  margin-block: 1rem;
+  border-block: 1px solid var(--digital-rule);
+}
+
+.programme-compare-page .comparison-tabs button[aria-selected='true'] {
+  border-color: var(--digital-accent);
+  background: var(--digital-wash);
+  color: var(--digital-accent);
+}
+
+@media (max-width: 39rem) {
+  .programme-compare-page .compare-hero > div:first-child {
+    display: block;
   }
-  .compare-hero h1 {
-    font-size: 1.55rem;
+  .programme-compare-page .compare-hero .digital-compare-emblem {
+    grid-area: 1 / 2;
+    width: 2.6rem;
   }
-  .compare-hero p {
-    margin-top: 0.3rem;
-    font-size: 0.92rem;
-    line-height: 1.45;
-  }
-  .compare-hero-link {
-    padding: 0;
-    border: 0;
-    background: transparent;
-    font-size: 0.94rem;
-    text-decoration: underline;
-  }
-  .compare-hero-link:is(:hover, :focus-visible) {
-    background: transparent;
+  .programme-compare-page .compare-hero p {
+    font-size: 0.88rem;
   }
 }
 
 @media print {
-  .compare-hero {
+  .programme-compare-page .compare-hero {
     padding: 0;
     border: 0;
     background: transparent;
     color: var(--ink);
   }
-  .compare-hero p {
-    color: var(--ink);
-  }
-  .compare-hero h1::before {
-    display: none;
-  }
-  .compare-hero-link {
+  .programme-compare-page .compare-hero .digital-compare-emblem,
+  .programme-result-tools,
+  .programme-edit,
+  .programme-action-status {
     display: none;
   }
 }

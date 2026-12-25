@@ -194,18 +194,21 @@ test('English comparisons export matched question versions and can include 2022 
       name: 'Open the policy question and its sources',
     }),
   ).toHaveAttribute('href', '/en/questions/' + question + '/');
+  await page.locator('.programme-tools summary').press('Enter');
   const exported = page.waitForEvent('download');
   await page.getByRole('button', { name: 'Export JSON' }).click();
   const file = await exported;
   const body = JSON.parse(await readFile(await file.path(), 'utf8'));
   expect(body.question).toBe(question);
   expect(body.candidates[0].records).toEqual(data.candidates.attal);
+  await page.locator('.programme-tools summary').press('Enter');
   await page.goto(
     '/en/compare/#comparaison?c=lepen,zemmour&theme=immigration&archives=1',
   );
   await expect(page.locator('[data-compare-count]').first()).toContainText(
     'from the 2022 archive',
   );
+  await page.locator('.programme-tools summary').press('Enter');
   const historic = page.waitForEvent('download');
   await page.getByRole('button', { name: 'Export JSON' }).click();
   const archive = JSON.parse(
@@ -464,10 +467,11 @@ test('six English comparison slots and a saved search reopen with their original
   await expect(page).toHaveURL(
     /#comparaison\?theme=immigration&c=melenchon%2Cattal%2Cphilippe%2Clepen%2Croussel%2Ctondelier$/,
   );
+  await page.locator('.programme-tools summary').press('Enter');
   await page
     .getByRole('button', { name: 'Save to my watchlist' })
     .press('Enter');
-  await expect(page.locator('[data-compare-status]')).toHaveText(
+  await expect(page.locator('[data-compare-action-status]')).toHaveText(
     'Comparison saved to My watchlist.',
   );
   await page.goto('/en/search/');

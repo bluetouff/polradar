@@ -32,12 +32,13 @@ test('le comparateur conserve une sélection de deux candidatures', async ({
   await expect(page.locator('#comparison-theme-title')).toHaveText(
     'Fiscalité & budget',
   );
-  await page.locator('#compare-theme').selectOption('climat');
+  await page.locator('.quick-subject').selectOption('climat');
   await expect(page).toHaveURL(/theme=climat/);
   await expect(page.locator('.comparison-card')).toHaveCount(2);
   await page.reload();
   await expect(page.locator('#compare-theme')).toHaveValue('climat');
   await page.locator('#compare-candidate-0').selectOption('asselineau');
+  await page.locator('#compare-advanced summary').press('Enter');
   await page
     .getByRole('checkbox', { name: 'Ajouter un troisième candidat' })
     .check();
@@ -320,6 +321,7 @@ test('le comparateur exporte la sélection et ses références depuis le navigat
 }) => {
   await page.goto('/comparer/?c=philippe,melenchon');
   await expect(page.locator('.comparison-card')).toHaveCount(2);
+  await page.locator('.programme-tools summary').press('Enter');
   const waiting = page.waitForEvent('download');
   await page.getByRole('button', { name: 'Exporter en JSON' }).click();
   const download = await waiting;

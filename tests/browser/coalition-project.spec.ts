@@ -59,6 +59,7 @@ test('l’export comparateur restitue une seule fois la version du projet', asyn
   await page.goto(
     '/comparer/#comparaison?question=aide-ukraine&c=tondelier,lepen',
   );
+  await page.locator('.programme-tools summary').press('Enter');
   const exportButton = page.getByRole('button', { name: 'Exporter en JSON' });
   await expect(exportButton).toBeEnabled();
   const download = page.waitForEvent('download');

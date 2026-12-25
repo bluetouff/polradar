@@ -18,8 +18,6 @@ export function initGallery(
     ]),
   );
   const quick = form.querySelector<HTMLSelectElement>('.quick-subject')!;
-  const shortcuts =
-    form.querySelectorAll<HTMLButtonElement>('[data-quick-theme]');
   const back = form.querySelector<HTMLButtonElement>('[data-scroll="-1"]')!;
   const next = form.querySelector<HTMLButtonElement>('[data-scroll="1"]')!;
   const range = form.querySelector<HTMLElement>('[data-range]')!;
@@ -71,18 +69,9 @@ export function initGallery(
     event.stopPropagation();
     pickTheme(quick.value);
   });
-  for (const shortcut of shortcuts)
-    shortcut.addEventListener('click', () =>
-      pickTheme(shortcut.dataset.quickTheme!),
-    );
   function refresh(active: string[], topic: string) {
     selected = active;
     quick.value = topic;
-    for (const shortcut of shortcuts)
-      shortcut.setAttribute(
-        'aria-pressed',
-        String(shortcut.dataset.quickTheme === topic),
-      );
     for (const button of portraits) {
       const on = active.includes(button.dataset.face!);
       button.setAttribute('aria-pressed', String(on));

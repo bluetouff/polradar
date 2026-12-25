@@ -18,6 +18,7 @@ import {
 } from '../../../lib/english';
 import '../../../styles/english.css';
 import '../../../styles/comparison-tabs.css';
+import '../../../styles/digital-edition.css';
 import '../../../styles/compare-heading.css';
 
 const topic = englishTopics.find(
@@ -43,32 +44,24 @@ const slots = Array.from(
   language="en"
   title="Compare French presidential candidates"
   description="Compare up to six candidates’ proposals and party positions by topic, with links to the original sources."
-  mainClass="en-shell"
+  mainClass="en-shell programme-compare-page"
 >
-  <header class="compare-hero editorial-heading editorial-corner">
+  <header class="compare-hero digital-compare-intro">
     <div>
       <h1>Compare candidates’ policies</h1>
-      <p>
-        Choose a topic or a specific policy question, then compare up to six
-        candidates with links to their original sources.
+      <p class="digital-compare-deck">
+        Compare two to six candidates by topic or policy question.
       </p>
     </div>
-    <nav aria-label="Other comparisons">
-      <a href="/en/compare/retirement-age/" class="compare-hero-link">
-        <Icon name="retraites" />
-        Compare the pension rules
-        <Icon name="arrow" />
-      </a>
-      <a href="/en/evolution/" class="compare-hero-link">
-        <Icon name="historique" />
-        Follow changes over time
-        <Icon name="arrow" />
-      </a>
-    </nav>
+    <div class="digital-compare-emblem">
+      <Icon name="exchange" />
+    </div>
   </header>
 
   <form
     class="en-compare-form"
+    id="en-compare-form"
+    tabindex="-1"
     data-en-compare
     data-left={comparisonDefaults.left}
     data-right={comparisonDefaults.right}
@@ -79,37 +72,8 @@ const slots = Array.from(
   >
     <section class="en-compare-subject" aria-labelledby="compare-subject-title">
       <h2 id="compare-subject-title">
-        <span class="compare-panel-icon">
-          <Icon name="layers" />
-        </span>{' '}
-        Comparison subject
+        <Icon name="layers" /> Subject
       </h2>
-      <div class="compare-picker-label">
-        <label for="compare-question">Policy question</label>
-        <button
-          class="compare-picker-trigger"
-          type="button"
-          id="compare-question-search"
-          aria-haspopup="dialog"
-          aria-controls="compare-picker"
-          disabled
-        >
-          <Icon name="search" /> Filter questions
-        </button>
-      </div>
-      <a class="en-note" href="/en/issues/">
-        Browse policy questions
-      </a>
-      <select id="compare-question" name="question">
-        <option value="">All proposals on a topic</option>
-        {englishQuestionTopics.map(({ label, questions }) => (
-          <optgroup label={label}>
-            {questions.map(({ original, title }) => (
-              <option value={original.id}>{title}</option>
-            ))}
-          </optgroup>
-        ))}
-      </select>
       <label class="en-field">
         Topic
         <select name="topic">
@@ -124,6 +88,30 @@ const slots = Array.from(
           ))}
         </select>
       </label>
+      <div class="compare-picker-label">
+        <label for="compare-question">Policy question</label>
+        <button
+          class="compare-picker-trigger"
+          type="button"
+          id="compare-question-search"
+          aria-haspopup="dialog"
+          aria-controls="compare-picker"
+          disabled
+        >
+          <Icon name="search" />
+          <span>Filter questions</span>
+        </button>
+      </div>
+      <select id="compare-question" name="question">
+        <option value="">All proposals on a topic</option>
+        {englishQuestionTopics.map(({ label, questions }) => (
+          <optgroup label={label}>
+            {questions.map(({ original, title }) => (
+              <option value={original.id}>{title}</option>
+            ))}
+          </optgroup>
+        ))}
+      </select>
       <label class="check-label">
         <input
           id="compare-archives"
@@ -136,14 +124,14 @@ const slots = Array.from(
     </section>
     <fieldset class="en-compare-candidates">
       <legend>
-        <span class="compare-panel-icon">
-          <Icon name="people" />
-        </span>{' '}
-        Candidates
+        <Icon name="people" /> Candidates
       </legend>
       <div class="compare-pick">
         {slots.map((entry, i) => (
           <div class="compare-person" hidden={!entry}>
+            <span class="compare-slot-number" aria-hidden="true">
+              {i + 1}
+            </span>
             <div class="compare-picker-label">
               <label for={'compare-candidate-' + i}>Candidate {i + 1}</label>
               <button
@@ -155,7 +143,7 @@ const slots = Array.from(
                 data-candidate-search
                 disabled
               >
-                <Icon name="search" /> Find
+                <Icon name="search" />
               </button>
             </div>
             <select
@@ -201,45 +189,20 @@ const slots = Array.from(
           </div>
         ))}
       </div>
-      <label class="en-field compare-count">
-        Candidates to compare
-        <select name="count">
-          {slots.slice(1).map((_, i) => (
-            <option value={i + 2}>{i + 2}</option>
-          ))}
-        </select>
-      </label>
+      <div class="compare-controls">
+        <label class="en-field compare-count">
+          Candidates to compare
+          <select name="count">
+            {slots.slice(1).map((_, i) => (
+              <option value={i + 2}>{i + 2}</option>
+            ))}
+          </select>
+        </label>
+        <button class="button primary" type="submit">
+          <Icon name="exchange" /> Compare
+        </button>
+      </div>
     </fieldset>
-    <button class="button" type="submit">
-      Compare
-    </button>
-    <button class="button" type="button" data-compare-save>
-      Save to my watchlist
-    </button>
-    {sourceCommit && (
-      <label class="check-label">
-        <input type="checkbox" name="pin" />
-        Pin this edition in the link
-      </label>
-    )}
-    <div class="en-evidence-actions" data-compare-actions>
-      <button class="en-action" type="button" id="comparison-export">
-        Export JSON
-      </button>
-      <button class="en-action" type="button" data-compare-copy>
-        Copy comparison link
-      </button>
-      <button class="en-action" type="button" data-compare-share hidden>
-        Share
-      </button>
-      <button class="en-action" type="button" data-compare-print>
-        Print comparison
-      </button>
-    </div>
-    <label class="en-field" data-compare-share-fallback hidden>
-      Comparison link
-      <input readonly />
-    </label>
     <p class="en-note" role="status" data-compare-status></p>
     <a class="en-action" data-compare-current href="/en/compare/" hidden>
       Open this comparison in the current edition
@@ -252,8 +215,61 @@ const slots = Array.from(
     aria-labelledby="en-compare-heading"
     data-compare-output
   >
-    <h2 id="en-compare-heading">{topic.label}</h2>
+    <div class="programme-results-heading">
+      <h2 id="en-compare-heading" tabindex="-1">
+        {topic.label}
+      </h2>
+      <div class="programme-result-menu">
+        <button class="programme-edit" type="button" data-compare-edit hidden>
+          Edit selection
+        </button>
+        <details
+          class="comparison-disclosure programme-tools"
+          data-compare-actions
+          hidden
+        >
+          <summary>Sharing and export</summary>
+          <div class="comparison-actions">
+            <button class="button small" type="button" data-compare-copy>
+              Copy comparison link
+            </button>
+            <button class="button small" type="button" data-compare-save>
+              Save to my watchlist
+            </button>
+            <button class="button small" type="button" id="comparison-export">
+              Export JSON
+            </button>
+            <button
+              class="button small"
+              type="button"
+              data-compare-share
+              hidden
+            >
+              Share
+            </button>
+            <button class="button small" type="button" data-compare-print>
+              Print comparison
+            </button>
+          </div>
+          {sourceCommit && (
+            <label class="check-label">
+              <input type="checkbox" name="pin" />
+              Pin this edition in the link
+            </label>
+          )}
+        </details>
+      </div>
+    </div>
     <p class="en-note" data-compare-summary hidden></p>
+    <p
+      class="en-note programme-action-status"
+      role="status"
+      data-compare-action-status
+    ></p>
+    <label class="en-field" data-compare-share-fallback hidden>
+      Comparison link
+      <input readonly />
+    </label>
     <div
       class="comparison-tabs"
       role="tablist"
@@ -329,6 +345,20 @@ const slots = Array.from(
       ))}
     </div>
   </section>
+  <nav class="programme-related" aria-label="Other comparisons">
+    <a href="/en/issues/" class="compare-hero-link">
+      <Icon name="layers" /> Browse policy questions
+    </a>
+    <a href="/en/compare/retirement-age/" class="compare-hero-link">
+      <Icon name="retraites" /> Compare the pension rules
+    </a>
+    <a href="/en/digital/compare/" class="compare-hero-link">
+      <Icon name="donnees" /> Compare digital policies
+    </a>
+    <a href="/en/evolution/" class="compare-hero-link">
+      <Icon name="historique" /> Follow changes over time
+    </a>
+  </nav>
   <noscript>
     <p class="en-note">
       Enable JavaScript to change the selection. You can also{' '}
@@ -342,123 +372,216 @@ const slots = Array.from(
 </script>
 
 <style>
+  :global(.en-shell.programme-compare-page) {
+    row-gap: 0;
+  }
+  .programme-result-menu {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 0.8rem;
+    max-width: 100%;
+  }
   .en-more [role='status']:not(:empty) {
     display: block;
     margin-block-start: 0.3rem;
   }
   .en-compare-form:not([hidden]) {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.7rem;
-    background: var(--sheet);
-    border: 1px solid var(--line);
-    border-radius: var(--surface-radius);
-    padding: 1rem;
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.65fr);
+    align-items: start;
+    gap: 0.35rem clamp(1rem, 3vw, 2rem);
+    padding-block-end: 0.6rem;
+    border-block-end: 1px solid var(--digital-rule);
   }
   .en-compare-subject,
   .en-compare-candidates {
-    flex: 0 0 100%;
     min-width: 0;
     padding: 0;
     margin: 0;
   }
   .en-compare-subject {
     display: grid;
-    gap: 0.5rem;
-    padding-block-end: 0.75rem;
-    border-block-end: 1px solid var(--line);
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.28rem;
+    align-items: center;
+    padding-inline-end: clamp(0.75rem, 2vw, 1.5rem);
+    border-inline-end: 1px solid var(--digital-rule);
+  }
+  .en-compare-subject > :is(h2, label) {
+    grid-column: 1 / -1;
+  }
+  .en-compare-subject > .compare-picker-label {
+    grid-column: 2;
+    grid-row: 3;
+  }
+  .en-compare-subject:has(.en-field[hidden]) > .compare-picker-label {
+    grid-row: 2;
   }
   .en-compare-subject h2,
   .en-compare-candidates legend {
     display: flex;
     align-items: center;
-    gap: 0.55rem;
-    margin: 0 0 0.4rem;
+    gap: 0.45rem;
+    margin: 0 0 0.3rem;
     padding: 0;
-    color: var(--ink);
-    font: 520 1.22rem/1.3 var(--serif);
+    color: var(--digital-ink);
+    font: 580 1.2rem/1.2 var(--serif);
   }
   .en-compare-candidates {
     border: 0;
   }
-  .compare-panel-icon {
-    display: grid;
-    place-items: center;
-    width: 2.3rem;
-    height: 2.3rem;
-    flex: none;
-    border: 1px solid var(--carbon-rule, #a3c5c0);
-    border-radius: 0.45rem 0.18rem 0.45rem 0.45rem;
-    background: var(--carbon-raised, #dbefea);
-    color: var(--carbon-bright, #205457);
-  }
-  .compare-panel-icon :global(.icon) {
-    width: 1.16rem;
-    height: 1.16rem;
-  }
   .compare-pick {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12.75rem), 1fr));
-    gap: 0.6rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14.5rem), 1fr));
+    gap: 0.36rem;
   }
   .compare-person:not([hidden]) {
     display: grid;
-    gap: 0.4rem;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.3rem;
     min-width: 0;
-    padding: 0.75rem;
-    border: 1px solid var(--carbon-rule, #b6cac9);
-    border-radius: var(--surface-radius);
-    background: var(--carbon-raised, #edf6f3);
+    padding-inline: 0.3rem;
+    border: 1px solid var(--digital-rule);
+    border-radius: 3px;
   }
   .compare-person:focus-within {
-    border-color: var(--carbon-edge, #397a7c);
-    box-shadow: inset 0.16rem 0 var(--carbon-shadow, #397a7c);
+    border-color: var(--digital-accent);
   }
-  .compare-picker-label,
+  .compare-person .compare-picker-label {
+    grid-column: 3;
+    grid-row: 1;
+  }
+  .compare-person select {
+    grid-column: 2;
+    grid-row: 1;
+    border: 0;
+    text-overflow: ellipsis;
+  }
+  .compare-picker-label label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .compare-picker-label button {
+    justify-content: center;
+    width: var(--target-size);
+    padding: 0.4rem;
+    border: 0;
+    color: var(--digital-accent);
+  }
+  .en-compare-subject .compare-picker-label button {
+    width: auto;
+    min-width: var(--target-size);
+    white-space: normal;
+  }
+  .compare-slot-number {
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background: var(--digital-paper);
+    color: var(--digital-muted);
+    font: 570 1rem/1 var(--serif);
+  }
   .compare-order:not([hidden]) {
     display: flex;
+    grid-column: 1 / -1;
     flex-wrap: wrap;
-    gap: 0.45rem;
-    align-items: center;
-  }
-  .compare-picker-label {
-    justify-content: space-between;
-    font-weight: 650;
+    gap: 0.3rem;
+    padding-block-end: 0.25rem;
   }
   .en-compare-form select {
     width: 100%;
     min-width: 0;
     min-block-size: var(--target-size);
+    background: var(--digital-surface);
+    color: var(--digital-ink);
+  }
+  .compare-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.32rem 0.7rem;
+    align-items: center;
+    justify-content: space-between;
+    margin-block-start: 0.48rem;
   }
   .compare-count {
-    max-width: 13rem;
-    margin-block-start: 0.7rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.82rem;
   }
-  .en-compare-form [role='status'] {
-    flex-basis: 100%;
+  .compare-count select {
+    width: auto;
+    min-inline-size: var(--target-size);
   }
-  .en-compare-form [role='status']:empty {
+  .en-compare-form [role='status'],
+  .en-compare-form [data-compare-current] {
+    grid-column: 1 / -1;
+    margin: 0;
+  }
+  .en-compare-form [role='status']:empty,
+  .programme-action-status:empty {
     display: none;
   }
-  [data-compare-panel] :global(.en-policy) {
-    padding: 0.7rem 0.75rem;
-    background: var(--carbon-raised, #e6eff07a);
-    border-radius: 0.54rem;
+  [data-compare-output] {
+    gap: 0.42rem;
+    margin-block-start: 0.5rem;
+    scroll-margin-block-start: 1rem;
   }
-  @media (max-width: 420px) {
+  [data-compare-panel] {
+    padding: 0.72rem 0.85rem;
+    border: 1px solid var(--digital-rule);
+    border-block-start-color: var(--digital-accent);
+    border-radius: 3px;
+    background: var(--digital-surface);
+  }
+  [data-compare-panel] :global(.en-policy) {
+    padding-block-start: 0.55rem;
+    border-block-start: 1px solid var(--digital-rule);
+  }
+  .programme-tools .check-label {
+    margin-block-start: 0.45rem;
+  }
+  @media (max-width: 48rem) {
     .en-compare-form:not([hidden]) {
-      padding: 0.75rem;
+      grid-template-columns: minmax(0, 1fr);
     }
-    .en-compare-form > .button {
-      flex-basis: 100%;
+    .en-compare-subject {
+      padding-inline: 0;
+      border-inline-end: 0;
     }
-    .en-compare-form .en-field {
-      font-size: 0.86rem;
+  }
+  @media (max-width: 30rem) {
+    .compare-picker-label button span {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
     }
     .en-compare-form select {
-      font-size: 0.91rem;
-      padding-inline: 0.28rem;
+      padding-inline: 0.3rem;
+      font-size: 0.9rem;
+    }
+    .en-compare-subject > .en-field {
+      grid-template-columns: 3.2rem minmax(0, 1fr);
+      align-items: center;
+    }
+    .programme-results-heading {
+      flex-direction: column;
+      gap: 0;
+    }
+  }
+  @media print {
+    .en-compare-form,
+    .programme-result-menu,
+    .programme-related {
+      display: none !important;
     }
   }
 </style>

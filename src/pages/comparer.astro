@@ -11,6 +11,7 @@ import { maxComparisonCandidates } from '../lib/compare-selection';
 import { economicScenariosPath } from '../lib/economic-scenarios';
 import { sourceCommit } from '../../scripts/release-revision.mjs';
 import '../styles/comparison-tabs.css';
+import '../styles/digital-edition.css';
 import '../styles/compare-heading.css';
 import '../styles/questions.css';
 import '../styles/documentary-indicators.css';
@@ -20,15 +21,17 @@ import '../styles/documentary-indicators.css';
   title="Présidentielle 2027 : comparer les programmes des candidats"
   description="Comparez les propositions de deux à six candidats à la présidentielle 2027 par question ou par thème. Retrouvez les documents cités."
   section="/comparer/"
+  mainClass="programme-compare-page"
 >
-  <header class="compare-hero editorial-heading editorial-corner">
+  <header class="compare-hero digital-compare-intro">
     <div>
-      <h1>
-        Comparer les programmes<span> des candidats</span>
-      </h1>
-      <p>
-        Présidentielle 2027 · Choisissez un sujet, puis deux à six candidats.
+      <h1>Comparer les programmes</h1>
+      <p class="digital-compare-deck">
+        Comparez de deux à six candidats par thème ou par question.
       </p>
+    </div>
+    <div class="digital-compare-emblem">
+      <Icon name="exchange" />
     </div>
   </header>
   <noscript>
@@ -67,20 +70,8 @@ import '../styles/documentary-indicators.css';
   >
     <section class="compare-subject" aria-labelledby="compare-subject-title">
       <h2 id="compare-subject-title">
-        <span class="step">01</span> Le sujet
+        <Icon name="layers" /> Le sujet
       </h2>
-      <div class="topic-index">
-        {themes.map((t) => (
-          <button
-            type="button"
-            data-quick-theme={t.id}
-            aria-pressed={t === themes[0]}
-          >
-            <Icon name={t.id} />
-            {t.label}
-          </button>
-        ))}
-      </div>
       <select class="quick-subject" aria-label="Sujet de la comparaison">
         {themes.map((t) => (
           <option value={t.id}>{t.label}</option>
@@ -124,6 +115,18 @@ import '../styles/documentary-indicators.css';
           ) : null;
         })}
       </select>
+      <select id="compare-theme" name="theme" hidden>
+        {themes.map((t) => (
+          <option value={t.id} data-note={t.note}>
+            {t.label}
+          </option>
+        ))}
+        {questionThemes
+          .filter(({ id }) => !themes.some((theme) => theme.id === id))
+          .map(({ id, label }) => (
+            <option value={id}>{label}</option>
+          ))}
+      </select>
       <div class="question-end">
         <a id="compare-question-detail" href="/questions/">
           Parcourir les questions
@@ -134,54 +137,8 @@ import '../styles/documentary-indicators.css';
     <div class="compare-people">
       <fieldset class="compare-candidates">
         <legend>
-          <span class="step">02</span> Les candidats
+          <Icon name="people" /> Les candidats
         </legend>
-        <div class="portrait-controls">
-          <span data-range></span>
-          <button
-            type="button"
-            data-scroll="-1"
-            aria-controls="portrait-strip"
-            aria-label="Portraits précédents"
-          >
-            <Icon name="arrow" />
-          </button>
-          <button
-            type="button"
-            data-scroll="1"
-            aria-controls="portrait-strip"
-            aria-label="Portraits suivants"
-          >
-            <Icon name="arrow" />
-          </button>
-        </div>
-        <div
-          id="portrait-strip"
-          role="group"
-          aria-label="Sélection par portrait"
-        >
-          {candidates.map((c) => (
-            <button
-              type="button"
-              data-face={c.id}
-              aria-pressed="false"
-              title={c.name + ' · ' + c.party}
-              aria-label={
-                c.name + (c.withdrawnOn ? ' · candidature retirée' : '')
-              }
-            >
-              <span class="face-photo">
-                <CandidatePortrait candidate={c} gallery />
-              </span>
-              <span class="face-name">{c.name}</span>
-              {c.withdrawnOn && <small>Retirée</small>}
-            </button>
-          ))}
-        </div>
-        <div class="selection-legend">
-          <strong data-selection-count>0 sélectionné</strong>
-          <a href="/credits-photos/">Crédits photos</a>
-        </div>
         <div class="compare-pick">
           {Array.from({ length: maxComparisonCandidates }, (_, index) => (
             <div class="compare-person" hidden={index >= 2}>
@@ -251,23 +208,6 @@ import '../styles/documentary-indicators.css';
           <details id="compare-advanced" class="compare-advanced">
             <summary>Options de comparaison</summary>
             <div class="compare-advanced-fields">
-              <label class="compare-theme-field">
-                Thème
-                <select id="compare-theme" name="theme">
-                  {themes.map((t) => (
-                    <option value={t.id} data-note={t.note}>
-                      {t.label}
-                    </option>
-                  ))}
-                  {questionThemes
-                    .filter(
-                      ({ id }) => !themes.some((theme) => theme.id === id),
-                    )
-                    .map(({ id, label }) => (
-                      <option value={id}>{label}</option>
-                    ))}
-                </select>
-              </label>
               <label>
                 <input type="checkbox" id="compare-third" />
                 Ajouter un troisième candidat
@@ -295,6 +235,60 @@ import '../styles/documentary-indicators.css';
             <Icon name="exchange" /> Comparer
           </button>
         </div>
+        <details
+          id="portrait-gallery"
+          class="comparison-disclosure portrait-gallery"
+        >
+          <summary>Choisir par portrait</summary>
+          <div class="portrait-gallery-content">
+            <div class="portrait-controls">
+              <span data-range></span>
+              <button
+                type="button"
+                data-scroll="-1"
+                aria-controls="portrait-strip"
+                aria-label="Portraits précédents"
+              >
+                <Icon name="arrow" />
+              </button>
+              <button
+                type="button"
+                data-scroll="1"
+                aria-controls="portrait-strip"
+                aria-label="Portraits suivants"
+              >
+                <Icon name="arrow" />
+              </button>
+            </div>
+            <div
+              id="portrait-strip"
+              role="group"
+              aria-label="Sélection par portrait"
+            >
+              {candidates.map((c) => (
+                <button
+                  type="button"
+                  data-face={c.id}
+                  aria-pressed="false"
+                  title={c.name + ' · ' + c.party}
+                  aria-label={
+                    c.name + (c.withdrawnOn ? ' · candidature retirée' : '')
+                  }
+                >
+                  <span class="face-photo">
+                    <CandidatePortrait candidate={c} gallery />
+                  </span>
+                  <span class="face-name">{c.name}</span>
+                  {c.withdrawnOn && <small>Retirée</small>}
+                </button>
+              ))}
+            </div>
+            <div class="selection-legend">
+              <strong data-selection-count>0 sélectionné</strong>
+              <a href="/credits-photos/">Crédits photos</a>
+            </div>
+          </div>
+        </details>
       </fieldset>
     </div>
   </form>
@@ -307,60 +301,65 @@ import '../styles/documentary-indicators.css';
     aria-live="polite"
   ></p>
   <section id="comparaison" aria-labelledby="comparison-theme-title" hidden>
-    <button id="comparison-edit" type="button">
-      ↑ Modifier la sélection
-    </button>
-    <div class="comparison-title">
-      <div>
-        <h2 id="comparison-theme-title" tabindex="-1">
-          Retraites
-        </h2>
-        <p id="comparison-note">{themes[0].note}</p>
-      </div>
-      <div class="comparison-actions">
-        <button
-          class="button small"
-          type="button"
-          id="comparison-save"
-          disabled
-        >
-          Enregistrer la comparaison
-        </button>
-        <button class="button small" type="button" id="comparison-share">
-          Copier le lien
-        </button>
-        <button
-          class="button small"
-          type="button"
-          id="comparison-native-share"
-          hidden
-        >
-          Partager le lien
-        </button>
-        <button
-          class="button small"
-          type="button"
-          id="comparison-export"
-          disabled
-        >
-          Exporter en JSON
-        </button>
-        <button class="button small" type="button" id="comparison-print">
-          Imprimer
-        </button>
-      </div>
+    <div class="programme-results-heading">
+      <h2 id="comparison-theme-title" tabindex="-1">
+        Retraites
+      </h2>
+      <button id="comparison-edit" type="button">
+        Modifier la sélection
+      </button>
     </div>
-    <p class="comparison-edition">
-      <label>
-        <input id="comparison-pin" type="checkbox" /> Figer l’édition dans les
-        liens
-      </label>
-      <span id="comparison-edition-mode">Sélection sur l’édition courante</span>
-    </p>
-    <p class="comparison-scope">
-      Les noms et la question figurent dans le lien. Le destinataire ou le
-      service de partage pourra les lire si vous lui transmettez ce lien.
-    </p>
+    <p id="comparison-note">{themes[0].note}</p>
+    <div class="programme-result-tools">
+      <button class="button small" type="button" id="comparison-share">
+        Copier le lien
+      </button>
+      <details class="comparison-disclosure programme-tools">
+        <summary>Partage et export</summary>
+        <div class="comparison-actions">
+          <button
+            class="button small"
+            type="button"
+            id="comparison-save"
+            disabled
+          >
+            Enregistrer la comparaison
+          </button>
+          <button
+            class="button small"
+            type="button"
+            id="comparison-native-share"
+            hidden
+          >
+            Partager le lien
+          </button>
+          <button
+            class="button small"
+            type="button"
+            id="comparison-export"
+            disabled
+          >
+            Exporter en JSON
+          </button>
+          <button class="button small" type="button" id="comparison-print">
+            Imprimer
+          </button>
+        </div>
+        <p class="comparison-edition">
+          <label>
+            <input id="comparison-pin" type="checkbox" /> Figer l’édition dans
+            les liens
+          </label>
+          <span id="comparison-edition-mode">
+            Sélection sur l’édition courante
+          </span>
+        </p>
+        <p class="comparison-scope">
+          Les noms et la question figurent dans le lien. Le destinataire ou le
+          service de partage pourra les lire si vous lui transmettez ce lien.
+        </p>
+      </details>
+    </div>
     <label id="comparison-share-fallback" hidden>
       Lien de comparaison
       <input type="text" readonly />
@@ -462,8 +461,8 @@ import '../styles/documentary-indicators.css';
     gap: clamp(1rem, 2.1vw, 2rem);
     overflow-wrap: anywhere;
     align-items: start;
-    padding-bottom: 1.15rem;
-    border-bottom: 1px solid var(--ink);
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid var(--digital-rule);
   }
   .compare-builder[hidden] {
     display: none;
@@ -478,14 +477,13 @@ import '../styles/documentary-indicators.css';
     min-width: 0;
   }
   .compare-subject {
-    border-right: 1px solid var(--line);
+    border-right: 1px solid var(--digital-rule);
+    display: grid;
+    gap: 0.45rem;
     padding-right: clamp(1rem, 2.1vw, 2rem);
   }
   .compare-people {
     position: relative;
-  }
-  .compare-hero p {
-    max-width: none;
   }
   .compare-more {
     display: flex;
@@ -497,51 +495,6 @@ import '../styles/documentary-indicators.css';
     font-size: 0.92rem;
     border: 0;
     padding: 0;
-  }
-  .step {
-    color: var(--carmine);
-    font: 650 0.83rem/1 var(--sans);
-    letter-spacing: 0.08em;
-    border-right: 1px solid var(--line);
-    padding-right: 0.65rem;
-  }
-  .topic-index {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 1rem;
-    margin-bottom: 0.6rem;
-  }
-  .topic-index button {
-    display: flex;
-    gap: 0.46rem;
-    align-items: center;
-    text-align: left;
-    min-height: 2.9rem;
-    background: none;
-    color: var(--ink);
-    border: 0;
-    border-bottom: 1px solid var(--line);
-    font: 540 0.92rem/1.26 var(--sans);
-    padding: 0.45rem 0;
-    cursor: pointer;
-  }
-  .topic-index button :global(.icon) {
-    width: 1.28rem;
-    height: 1.28rem;
-    flex: none;
-    color: var(--muted);
-  }
-  .topic-index button:is([aria-pressed='true'], :hover),
-  .topic-index button:is([aria-pressed='true'], :hover) :global(.icon) {
-    color: var(--carmine);
-    border-color: currentColor;
-  }
-  .topic-index button[aria-pressed='true'] {
-    box-shadow: 0 1px currentColor;
-    font-weight: 690;
-  }
-  .quick-subject {
-    display: none;
   }
   .compare-question-label button {
     border: 0;
@@ -568,9 +521,9 @@ import '../styles/documentary-indicators.css';
     padding: 0.35rem 0;
   }
   .portrait-controls {
-    position: absolute;
-    inset: calc(-0.55rem) 0 auto auto;
     display: flex;
+    justify-content: flex-end;
+    margin-block-end: 0.45rem;
     align-items: center;
     gap: 0.35rem;
   }
@@ -720,9 +673,9 @@ import '../styles/documentary-indicators.css';
   }
   .comparison-grid :global(.comparison-card > header:has(.face-photo)) {
     display: flow-root;
-    background: var(--sheet);
+    background: var(--digital-paper);
     border-radius: 0;
-    border-top: 2px solid var(--ink);
+    border-top: 1px solid var(--digital-accent);
   }
   @media (max-width: 70rem) {
     #portrait-strip {
@@ -741,23 +694,9 @@ import '../styles/documentary-indicators.css';
       border: 0;
       border-bottom: 1px solid var(--line);
     }
-    .topic-index {
-      display: none;
-    }
-    .quick-subject {
-      display: block;
-    }
     .compare-subject h2,
     .compare-candidates legend {
       margin-block-end: 0.65rem;
-    }
-    .compare-hero {
-      margin-bottom: 0.75rem;
-      padding-bottom: 0.6rem;
-    }
-    .compare-hero p {
-      margin-top: 0.22rem;
-      font-size: 0.94rem;
     }
     .compare-controls {
       margin-top: 0.55rem;
@@ -813,9 +752,9 @@ import '../styles/documentary-indicators.css';
     align-items: center;
     gap: 0.55rem;
     max-inline-size: 100%;
-    margin: 0 0 1rem;
+    margin: 0 0 0.45rem;
     padding: 0;
-    font: 400 clamp(1.15rem, 2vw, 1.35rem) / 1.2 var(--serif);
+    font: 580 clamp(1.15rem, 2vw, 1.28rem) / 1.2 var(--serif);
     overflow-wrap: anywhere;
   }
   .compare-panel-icon {
@@ -824,10 +763,10 @@ import '../styles/documentary-indicators.css';
     width: 2.3rem;
     height: 2.3rem;
     flex: none;
-    border: 1px solid var(--carbon-rule, #a3c5c0);
-    border-radius: 0.45rem 0.18rem 0.45rem 0.45rem;
-    background: var(--sheet);
-    color: var(--carbon-bright, #205457);
+    border: 1px solid var(--digital-rule);
+    border-radius: 50%;
+    background: var(--digital-wash);
+    color: var(--digital-accent);
   }
   .compare-panel-icon :global(.icon) {
     width: 1.16rem;
@@ -862,12 +801,6 @@ import '../styles/documentary-indicators.css';
   #compare-question-coverage {
     margin: 0;
     font-size: 0.86rem;
-  }
-  .compare-theme-field {
-    display: grid;
-    gap: 0.35rem;
-    inline-size: 100%;
-    min-inline-size: 0;
   }
   .compare-candidates {
     min-width: 0;
@@ -979,9 +912,8 @@ import '../styles/documentary-indicators.css';
     align-items: flex-start;
     flex-wrap: wrap;
     gap: 0.3rem 0.75rem;
-    margin-block-start: 0.95rem;
-    border-top: 1px solid var(--line);
-    padding-block-start: 0.75rem;
+    margin-block-start: 0.55rem;
+    padding-block-start: 0.35rem;
   }
   .compare-advanced {
     flex: 1 1 13rem;
@@ -1000,12 +932,15 @@ import '../styles/documentary-indicators.css';
     justify-items: start;
     gap: 0.42rem;
   }
-  .compare-advanced-fields label:not(.compare-theme-field) {
+  .compare-advanced-fields label {
     display: inline-flex;
     align-items: center;
     gap: 0.45rem;
     min-height: var(--target-size);
     font-size: 0.86rem;
+  }
+  .portrait-gallery-content {
+    padding-block-start: 0.35rem;
   }
   .compare-controls input {
     inline-size: 1rem;
@@ -1013,20 +948,7 @@ import '../styles/documentary-indicators.css';
     accent-color: var(--carbon-signal, #276569);
   }
   .compare-controls .primary {
-    display: inline-flex;
-    gap: 0.5rem;
-    justify-content: center;
-    min-height: var(--target-size);
     margin-inline-start: auto;
-    background: var(--ink);
-    color: var(--carbon-inverse, #fff);
-    border-color: var(--ink);
-  }
-  .compare-controls .primary:hover {
-    background: var(--carbon-bright, #16333e);
-    color: var(--carbon-inverse, #fff);
-    text-decoration: underline;
-    text-underline-offset: 0.18em;
   }
   #comparison-feedback {
     margin: 0.65rem 0 1.15rem;
@@ -1042,33 +964,14 @@ import '../styles/documentary-indicators.css';
   #comparison-edit {
     padding: 0;
     min-height: var(--target-size);
-    font: 600 0.85rem/1.25 var(--sans);
-    color: var(--accent);
+    font: 630 0.84rem/1.25 var(--sans);
+    color: var(--digital-accent);
     border: 0;
     background: none;
     cursor: pointer;
   }
   #comparison-edit:hover {
     text-decoration: underline;
-  }
-  .comparison-title {
-    align-items: center;
-    padding: 0.5rem 0 1rem;
-    margin: 0;
-    border: 0;
-    border-bottom: 1px solid var(--line);
-    background: var(--sheet);
-    gap: 0.6rem 1rem;
-  }
-  .comparison-title h2 {
-    font-family: var(--serif);
-    font-size: clamp(1.25rem, 3vw, 1.75rem);
-    font-weight: 400;
-    max-inline-size: 40ch;
-    text-wrap: balance;
-  }
-  .comparison-title p:empty {
-    display: none;
   }
   .comparison-actions {
     flex-wrap: wrap;
@@ -1114,10 +1017,9 @@ import '../styles/documentary-indicators.css';
   }
   .comparison-grid :global(.comparison-card) {
     padding: 0;
-    border: 1px solid var(--line);
-    border-radius: 0.9rem;
-    background: var(--sheet);
-    box-shadow: 0 2px 8px var(--carbon-shadow, #16343d0e);
+    border: 1px solid var(--digital-rule);
+    border-radius: 3px;
+    background: var(--digital-surface);
     overflow-wrap: anywhere;
     scroll-margin-top: 1rem;
   }
@@ -1132,10 +1034,10 @@ import '../styles/documentary-indicators.css';
   .comparison-grid :global(.comparison-card > header) {
     padding: 0.95rem 1rem;
     min-height: auto;
-    border-radius: 0.86rem 0.86rem 0 0;
-    border-top: 1px solid var(--carbon-edge, #427c80);
-    border-bottom: 1px solid var(--line);
-    background: var(--light);
+    border-radius: 0;
+    border-top: 1px solid var(--digital-accent);
+    border-bottom: 1px solid var(--digital-rule);
+    background: var(--digital-paper);
   }
   .comparison-grid :global(.comparison-card header h3) {
     font-family: var(--serif);
@@ -1271,25 +1173,11 @@ import '../styles/documentary-indicators.css';
     .compare-subject select {
       min-height: 2.75rem;
     }
-    .compare-hero h1 {
-      font-size: 1.52rem;
-    }
     .selection-legend {
       margin-block: 0 0.25rem;
     }
   }
   @media (max-width: 38rem) {
-    .compare-hero h1 span,
-    .compare-hero p {
-      display: none;
-    }
-    .compare-hero {
-      margin-bottom: 0.55rem;
-      padding-bottom: 0.45rem;
-    }
-    .compare-hero h1::before {
-      display: none;
-    }
     .compare-subject > .question-end:not(:has(p:not([hidden]))) {
       display: none;
     }
@@ -1301,11 +1189,7 @@ import '../styles/documentary-indicators.css';
       align-items: center;
     }
     .compare-builder .compare-candidates legend {
-      height: var(--target-size);
       margin: 0 0 0.3rem;
-    }
-    .portrait-controls {
-      inset-block-start: 0;
     }
     .compare-builder {
       gap: 0.65rem;
@@ -1322,6 +1206,7 @@ import '../styles/documentary-indicators.css';
     #comparison-edit,
     .comparison-jumps,
     #comparison-tabs,
+    .compare-more,
     .comparison-related {
       display: none;
     }
