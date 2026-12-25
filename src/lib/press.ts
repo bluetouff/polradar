@@ -49,8 +49,9 @@ export const correctionMail =
   );
 export const pressNumber = (n: number) => n.toLocaleString('fr-FR');
 
-export const pressDescriptionEn =
-  'Polradar is an independent website published by bluetouff. It documents the 2027 French presidential election using campaign programmes, roll-call votes, poll disclosures and public statistics.';
+export const pressDescriptionDetailsEn =
+  'It documents the 2027 French presidential election using campaign programmes, roll-call votes, poll disclosures and public statistics.';
+export const pressDescriptionEn = `Polradar is an independent website published by ${pressPublisher.name} (${pressPublisher.handle}). ${pressDescriptionDetailsEn}`;
 export const englishPartnerMail =
   'mailto:' +
   pressAddress +

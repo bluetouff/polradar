@@ -225,9 +225,17 @@ test('the English API and press guides link to each other and keep the original 
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(
     'Press and media partnerships',
   );
+  await expect(page.locator('.press-lead-copy > p')).toContainText(
+    'Olivier Laurelli (@bluetouff)',
+  );
+  await expect(
+    page.getByRole('link', { name: '@bluetouff', exact: true }),
+  ).toHaveAttribute('href', 'https://x.com/bluetouff');
   const mediaKit = await request.get('/en/press/media-kit.txt');
   expect(mediaKit.ok()).toBe(true);
-  expect(await mediaKit.text()).toContain('POLRADAR · MEDIA KIT');
+  const mediaKitText = await mediaKit.text();
+  expect(mediaKitText).toContain('POLRADAR · MEDIA KIT');
+  expect(mediaKitText).toContain('Olivier Laurelli (@bluetouff)');
   await page.getByRole('link', { name: 'Access the data' }).click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(
     'Polradar public REST API',

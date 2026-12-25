@@ -4,7 +4,8 @@ import Icon from '../../../components/Icon.astro';
 import { meta } from '../../../lib/data';
 import { englishDate } from '../../../lib/english';
 import {
-  pressDescriptionEn,
+  pressDescriptionDetailsEn,
+  pressPublisher,
   pressFigures,
   englishPartnerMail,
   englishCorrectionMail,
@@ -58,7 +59,13 @@ const logos = [
     <header class="press-lead">
       <div class="press-lead-copy">
         <h1>Press and media partnerships</h1>
-        <p>{pressDescriptionEn}</p>
+        <p>
+          Polradar is an independent website published by {pressPublisher.name}
+          <span>
+            (<a href={pressPublisher.url}>{pressPublisher.handle}</a>).
+          </span>
+          {pressDescriptionDetailsEn}
+        </p>
         <div class="press-actions">
           <a href="#partenariat" class="press-primary">
             <Icon name="mail" /> Propose a partnership
