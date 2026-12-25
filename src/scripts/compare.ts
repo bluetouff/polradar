@@ -234,11 +234,7 @@ function start() {
     if (question.selectedIndex === -1) question.selectedIndex = 0;
     archives.checked = params.get('archives') === '1';
     count = comparisonSlots(params.get('count'), ids.length);
-    if (
-      count > 2 ||
-      archives.checked ||
-      (!question.value && themeSelect.selectedIndex > 0)
-    ) {
+    if (count > 2 || archives.checked) {
       advanced.open = true;
       showAdvancedOrder();
     }
@@ -304,7 +300,6 @@ function start() {
         )
       : undefined;
     themeSelect.disabled = Boolean(subject);
-    themeSelect.parentElement!.hidden = Boolean(subject);
     archives.disabled = Boolean(subject);
     archives.parentElement!.hidden = Boolean(subject);
     const themeId = subject?.dataset.theme ?? theme.value;
@@ -809,6 +804,8 @@ function start() {
   });
   form.addEventListener('submit', (event) => {
     event.preventDefault();
+    document.querySelector<HTMLDetailsElement>('#portrait-gallery')!.open =
+      false;
     void render(true, 'push');
   });
   form.addEventListener('change', (event) => {

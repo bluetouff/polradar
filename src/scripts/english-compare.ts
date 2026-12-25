@@ -50,14 +50,17 @@ const count = form.querySelector<HTMLSelectElement>('[name="count"]')!;
 const topic = form.querySelector<HTMLSelectElement>('[name="topic"]')!;
 const question = form.querySelector<HTMLSelectElement>('#compare-question')!;
 const archives = form.querySelector<HTMLInputElement>('#compare-archives')!;
-const pin = form.querySelector<HTMLInputElement>('[name="pin"]');
 const current = form.querySelector<HTMLAnchorElement>(
   '[data-compare-current]',
 )!;
 const output = document.querySelector<HTMLElement>('[data-compare-output]')!;
 const message = form.querySelector<HTMLElement>('[data-compare-status]')!;
-const actions = form.querySelector<HTMLElement>('[data-compare-actions]')!;
-const shareFallback = form.querySelector<HTMLElement>(
+const actions = output.querySelector<HTMLElement>('[data-compare-actions]')!;
+const actionMessage = output.querySelector<HTMLElement>(
+  '[data-compare-action-status]',
+)!;
+const pin = actions.querySelector<HTMLInputElement>('[name="pin"]');
+const shareFallback = output.querySelector<HTMLElement>(
   '[data-compare-share-fallback]',
 )!;
 const shareInput = shareFallback.querySelector('input')!;
@@ -356,6 +359,7 @@ async function compare(selection: Selection, updateLocation: boolean) {
   output.hidden = unavailable;
   actions.hidden = unavailable;
   actions.inert = true;
+  actionMessage.textContent = '';
   if (unavailable) {
     current.href = comparisonPath(
       parameters({ ...selection, revision: undefined }),
@@ -415,6 +419,8 @@ async function compare(selection: Selection, updateLocation: boolean) {
       const url = comparisonPath(parameters(selection), '/en/compare/');
       if (url !== location.pathname + location.search + location.hash)
         history.pushState(null, '', url);
+      heading.focus({ preventScroll: true });
+      output.scrollIntoView({ block: 'start' });
     }
   } catch {
     if (!signal.aborted)
@@ -521,15 +527,14 @@ form.addEventListener('submit', (event) => {
   const choice = selected();
   if (choice) void compare(choice, true);
 });
-form
+actions
   .querySelector('[data-compare-save]')!
   .addEventListener('click', async () => {
-    const choice = selected();
-    if (!choice) return;
+    const choice = renderedSelection;
     const names = new Intl.ListFormat('en-GB').format(
       choice.candidates.map((id) => candidateNames.get(id)!),
     );
-    message.textContent = await saveView(
+    actionMessage.textContent = await saveView(
       'compare',
       parameters(choice),
       (choice.question
@@ -570,7 +575,8 @@ for (const [index, panel] of panels.entries()) {
     void appendPolicies(panel);
   });
 }
-const exported = form.querySelector<HTMLButtonElement>('#comparison-export')!;
+const exported =
+  actions.querySelector<HTMLButtonElement>('#comparison-export')!;
 exported.addEventListener('click', async () => {
   const selected = renderedSelection;
   exported.disabled = true;
@@ -602,10 +608,18 @@ exported.addEventListener('click', async () => {
     );
   } catch {
     if (selected === renderedSelection)
-      message.textContent = 'The comparison export could not be loaded.';
+      actionMessage.textContent = 'The comparison export could not be loaded.';
   } finally {
     exported.disabled = false;
   }
+});
+pin?.addEventListener('change', () => {
+  renderedSelection = {
+    ...renderedSelection,
+    revision: pin.checked ? form.dataset.revision : undefined,
+  };
+  shareFallback.hidden = true;
+  actionMessage.textContent = '';
 });
 function sharedUrl() {
   return new URL(
@@ -613,13 +627,14 @@ function sharedUrl() {
     location.origin,
   ).href;
 }
-form
+actions
   .querySelector('[data-compare-copy]')!
   .addEventListener('click', async () => {
     const url = sharedUrl();
     try {
       await navigator.clipboard.writeText(url);
-      if (url === sharedUrl()) message.textContent = 'Comparison link copied.';
+      if (url === sharedUrl())
+        actionMessage.textContent = 'Comparison link copied.';
     } catch {
       if (url !== sharedUrl()) return;
       shareFallback.hidden = false;
@@ -628,7 +643,7 @@ form
       shareInput.select();
     }
   });
-const share = form.querySelector<HTMLButtonElement>('[data-compare-share]')!;
+const share = actions.querySelector<HTMLButtonElement>('[data-compare-share]')!;
 share.hidden = !navigator.share;
 share.addEventListener('click', async () => {
   try {
@@ -638,14 +653,21 @@ share.addEventListener('click', async () => {
     });
   } catch (error) {
     if (!(error instanceof DOMException && error.name === 'AbortError'))
-      message.textContent =
+      actionMessage.textContent =
         'Sharing is unavailable. You can copy the comparison link.';
   }
 });
-form
+actions
   .querySelector('[data-compare-print]')!
   .addEventListener('click', () => window.print());
 form.hidden = false;
+actions.hidden = false;
+const edit = output.querySelector<HTMLButtonElement>('[data-compare-edit]')!;
+edit.hidden = false;
+edit.addEventListener('click', () => {
+  form.focus({ preventScroll: true });
+  form.scrollIntoView({ block: 'start' });
+});
 syncTabs();
 const initial = fromLocation();
 if (

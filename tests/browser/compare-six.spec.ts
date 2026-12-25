@@ -34,7 +34,16 @@ test('la première comparaison à deux mène au passage versionné sans ouvrir l
   await expect(people.first()).toHaveValue('');
   await expect(people.last()).toHaveValue('');
   await expect(options).toHaveJSProperty('open', false);
-  await expect(form.locator('select[name="theme"]')).toBeHidden();
+  await expect(
+    form.getByRole('combobox', { name: 'Sujet de la comparaison' }),
+  ).toBeVisible();
+  await expect(form.locator('#portrait-gallery')).toHaveJSProperty(
+    'open',
+    false,
+  );
+  await expect(
+    form.getByRole('button', { name: 'Comparer', exact: true }),
+  ).toBeInViewport();
   await expect(form.locator('#compare-archives')).toBeHidden();
   await expect(form.locator('.compare-order button:visible')).toHaveCount(0);
 
@@ -140,6 +149,7 @@ test('le comparateur conserve six candidatures, leur ordre et leur statut sur mo
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(
     320,
   );
+  await page.locator('.programme-tools summary').press('Enter');
   await page
     .getByRole('button', { name: 'Enregistrer la comparaison' })
     .click();
@@ -268,11 +278,6 @@ test('la recherche de candidatures accepte les accents et une faute puis appliqu
   const input = dialog.getByRole('searchbox', { name: 'Prénom ou nom' });
   const choices = dialog.getByRole('list').getByRole('button');
   const people = page.locator('.compare-person select');
-  // Let the gallery start its lazy image requests before observing the picker.
-  // Keep the entire interaction, including focus and opening, under observation.
-  const portrait = page.locator('#portrait-strip img').first();
-  await portrait.scrollIntoViewIfNeeded();
-  await portrait.evaluate((image: HTMLImageElement) => image.decode());
   const requests: string[] = [];
   page.on('request', (request) => requests.push(request.url()));
 
@@ -316,4 +321,37 @@ test('la recherche de candidatures accepte les accents et une faute puis appliqu
     .click();
   await expect(people.nth(1)).toHaveValue('lepen');
   await expect(page.locator('.comparison-card')).toHaveCount(2);
+});
+
+test('la comparaison anglaise montre les premiers résultats dès le premier écran mobile', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/en/compare/');
+  const results = page.locator('[data-compare-output]');
+  await expect(results.locator('h2')).toBeInViewport();
+  await expect(
+    results.locator('[data-compare-panel] h3').first(),
+  ).toBeInViewport();
+  await expect(
+    results.getByRole('button', { name: 'Export JSON' }),
+  ).toBeHidden();
+  await page
+    .getByRole('combobox', { name: 'Topic', exact: true })
+    .selectOption('immigration');
+  await page
+    .getByRole('button', { name: 'Compare', exact: true })
+    .press('Enter');
+  const heading = results.getByRole('heading', {
+    name: 'Immigration',
+    exact: true,
+  });
+  await expect(heading).toBeFocused();
+  await expect(heading).toBeInViewport();
+  await results.getByRole('button', { name: 'Edit selection' }).press('Enter');
+  await expect(page.locator('#en-compare-form')).toBeFocused();
+  await expect(heading).toHaveText('Immigration');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(
+    390,
+  );
 });

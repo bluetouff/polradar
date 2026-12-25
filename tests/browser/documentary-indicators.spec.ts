@@ -29,6 +29,7 @@ test('la comparaison, l’export et le Studio conservent le même résultat et l
     attal.getByRole('link', { name: /modalités de départ/ }),
   ).toHaveAttribute('href', /^https:\/\/attalpresident\.fr\//);
   await proof.press('Enter');
+  await page.locator('.programme-tools summary').press('Enter');
   const pending = page.waitForEvent('download');
   await page.getByRole('button', { name: 'Exporter en JSON' }).click();
   const exported = JSON.parse(
@@ -125,6 +126,7 @@ test('un lien figé identique passe par la copie, le partage natif et X, puis re
   const canonical = 'https://polradar.fr' + path + '&revision=' + sourceCommit;
   await page.goto(path);
   await expect(page.locator('#comparison-brief')).toBeVisible();
+  await page.locator('.programme-tools summary').press('Enter');
   await page.getByLabel('Figer l’édition dans les liens').check();
   await page
     .getByRole('button', { name: 'Partager le lien', exact: true })

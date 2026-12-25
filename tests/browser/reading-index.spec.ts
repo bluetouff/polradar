@@ -6,6 +6,7 @@ test('le sélecteur par portrait et les listes forment une seule sélection', as
   await page.setViewportSize({ width: 390, height: 844 });
   await page.emulateMedia({ colorScheme: 'dark', reducedMotion: 'reduce' });
   await page.goto('/comparer/');
+  await page.locator('#portrait-gallery summary').press('Enter');
   const faces = page.locator('#portrait-strip [data-face]');
   const selects = page.locator('.compare-person select:visible');
   await expect(faces.first()).toHaveAttribute('aria-pressed', 'false');
@@ -30,7 +31,7 @@ test('le sélecteur par portrait et les listes forment une seule sélection', as
     .poll(() => page.locator('#portrait-strip').evaluate((el) => el.scrollLeft))
     .toBeGreaterThan(0);
   await page.setViewportSize({ width: 1280, height: 850 });
-  await page.locator('[data-quick-theme="travail"]').click();
+  await page.locator('.quick-subject').selectOption('travail');
   await expect(page.locator('#compare-theme')).toHaveValue('travail');
   await expect(page.locator('#comparison-theme-title')).toContainText(
     'Travail',
