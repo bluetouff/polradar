@@ -140,7 +140,10 @@ test('le comparateur retrouve les mêmes propositions dans les thèmes transvers
   page,
 }) => {
   await page.goto('/comparer/?theme=numerique&c=glucksmann,melenchon');
-  const theme = page.getByRole('combobox', { name: 'Thème', exact: true });
+  const theme = page.getByRole('combobox', {
+    name: 'Sujet de la comparaison',
+    exact: true,
+  });
   await expect(theme).toHaveValue('numerique');
   const partyMeasure = page.locator(
     '#comparaison-glucksmann a[href="/mesures/ps-durcir-les-regles-europeennes-applicables-aux-grandes-plateformes/"]',
