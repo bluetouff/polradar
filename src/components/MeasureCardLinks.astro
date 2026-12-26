@@ -1,0 +1,22 @@
+---
+import { historyPath } from '../lib/selection-links.mjs';
+import { sourceCountLabel } from '../lib/measure-text';
+import type { Measure } from '../lib/data';
+import Icon from './Icon.astro';
+
+interface Props {
+  measure: Measure;
+}
+const { measure } = Astro.props;
+---
+
+<div class="measure-links">
+  <a href={`/mesures/${measure.id}/#sources`}>
+    <Icon name="source" />
+    {sourceCountLabel(measure.sourceRefs)}
+  </a>
+  <a href={historyPath({ mesure: measure.id })}>
+    <Icon name="historique" />
+    {measure.revision} version{measure.revision > 1 ? 's' : ''}
+  </a>
+</div>

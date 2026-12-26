@@ -1,0 +1,63 @@
+---
+import CandidatePortrait from './CandidatePortrait.astro';
+import { portraitLinks } from '../lib/portrait-links.mjs';
+import { portraitFor } from '../lib/portraits';
+import type { Candidate } from '../lib/data';
+import '../styles/digital-edition.css';
+
+interface Props {
+  candidate: Candidate;
+  party: string;
+  partyLanguage?: string;
+  status: string;
+  language?: 'fr' | 'en';
+}
+
+const {
+  candidate,
+  party,
+  partyLanguage,
+  status,
+  language = 'fr',
+} = Astro.props;
+const en = language === 'en';
+const portrait = portraitFor(candidate.id);
+const externalPortrait = !en && portraitLinks[candidate.id];
+---
+
+<header class="candidate-hero">
+  <div class="profile-identity">
+    <p class="profile-party reading-meta" lang={partyLanguage}>
+      {party}
+    </p>
+    <h1>{candidate.name}</h1>
+    <p class="profile-status">{status}</p>
+    <p class="profile-checked">
+      <slot />
+    </p>
+  </div>
+  <figure>
+    <div class="profile-portrait">
+      <CandidatePortrait {candidate} {language} eager profile />
+    </div>
+    {portrait ? (
+      <figcaption>
+        <a
+          href={
+            (en ? '/en/photo-credits/#' : '/credits-photos/#') + candidate.id
+          }
+        >
+          Photo {portrait.credit.year} · {en ? 'credit' : 'crédits'}
+        </a>
+      </figcaption>
+    ) : (
+      externalPortrait && (
+        <figcaption>
+          <a href={externalPortrait.url} rel="noreferrer">
+            {externalPortrait.label} ↗
+          </a>
+        </figcaption>
+      )
+    )}
+  </figure>
+</header>

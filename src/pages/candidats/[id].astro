@@ -3,11 +3,11 @@ import ReadingIndex from '../../components/ReadingIndex.astro';
 import PagedResults from '../../components/PagedResults.astro';
 import Base from '../../layouts/Base.astro';
 import MeasureCard from '../../components/MeasureCard.astro';
-import FollowButton from '../../components/FollowButton.astro';
+import CandidateProfileHeading from '../../components/CandidateProfileHeading.astro';
+import CandidateProfileNav from '../../components/CandidateProfileNav.astro';
 import SourceLinks from '../../components/SourceLinks.astro';
 import EconomicStatementLinks from '../../components/EconomicStatementLinks.astro';
 import { statements } from '../../lib/economy-data';
-import CandidatePortrait from '../../components/CandidatePortrait.astro';
 import { campaignBriefs } from '../../lib/briefs';
 import CandidateActivity from '../../components/CandidateActivity.astro';
 import Icon from '../../components/Icon.astro';
@@ -21,8 +21,6 @@ import {
 } from '../../lib/data';
 import { documents } from '../../lib/documents';
 import { consultationData } from '../../lib/consultation-data';
-import { portraitLinks } from '../../lib/portrait-links.mjs';
-import { portraitFor } from '../../lib/portraits';
 import { proposalTracks, financingMaps } from '../../lib/proposal-data';
 import { voteCasePath } from '../../lib/legislative-votes.mjs';
 import { voteCases } from '../../lib/votes-data';
@@ -66,8 +64,6 @@ const byTheme = themes.map((theme) => ({
 }));
 const documented = byTheme.filter((theme) => theme.items.length);
 const missing = byTheme.filter((theme) => !theme.items.length);
-const portrait = portraitFor(candidate.id);
-const externalPortrait = portraitLinks[candidate.id];
 const evolutionLink = proposalTracks.find((t) => t.candidate === candidate.id);
 const financingLink = financingMaps.find((m) => m.candidate === candidate.id);
 const votesLink = voteCases.find((v) => v.candidate === candidate.id);
@@ -112,6 +108,7 @@ const lead = durif
       : `${candidate.party} : engagements documentés, textes consultés et sources pour la présidentielle 2027.`
   }
   section="/candidats/"
+  mainClass="candidate-dossier"
 >
   <nav class="breadcrumbs profile-breadcrumbs" aria-label="Fil d’Ariane">
     <ol>
@@ -124,218 +121,105 @@ const lead = durif
       <li aria-current="page">{candidate.name}</li>
     </ol>
   </nav>
-  <div class="candidate-cover">
-    <header class="candidate-hero editorial-heading">
-      <figure>
-        <div class="profile-portrait editorial-corner">
-          <CandidatePortrait candidate={candidate} eager />
-        </div>
-        {portrait ? (
-          <figcaption>
-            <a href={`/credits-photos/#${candidate.id}`}>
-              Photo {portrait.credit.year} · crédits ↗
-            </a>
-          </figcaption>
-        ) : (
-          externalPortrait && (
-            <figcaption>
-              <a href={externalPortrait.url} rel="noreferrer">
-                {externalPortrait.label} ↗
-              </a>
-            </figcaption>
-          )
-        )}
-      </figure>
-      <div class="profile-identity">
-        <p class="profile-party reading-meta">{candidate.party}</p>
-        <h1>{candidate.name}</h1>
-        <p class="profile-status">{candidate.status}</p>
-        <p class="profile-checked">
-          <a href={statusSource.url} rel="noreferrer">
-            Source du statut
-          </a>
-          {' · '}
-          <a href="#source-du-statut">
-            Vérifié le{' '}
-            <time datetime={statusSource.checked}>
-              {formatDate(statusSource.checked)}
-            </time>
-          </a>
-        </p>
-      </div>
-      <div class="profile-intro">
-        <p class="candidate-summary">{lead}</p>
-        {candidate.id === 'lisnard' && (
-          <p>
-            <a href="/questions/aide-ukraine/#candidat-lisnard">
-              La position de David Lisnard sur l’aide à l’Ukraine
-            </a>
-          </p>
-        )}
-        <div class="feature-actions">
+  <CandidateProfileHeading
+    {candidate}
+    party={candidate.party}
+    status={candidate.status}
+  >
+    <a href={statusSource.url} rel="noreferrer">
+      Source du statut
+    </a>
+  </CandidateProfileHeading>
+  <CandidateProfileNav
+    {candidate}
+    proposalsHref="#mesures-du-candidat"
+    compareHref={`/comparer/?c=${candidate.id}${candidate.withdrawnOn ? '&archives=1' : ''}`}
+  >
+    <details data-narrow class="profile-sections">
+      <summary>Sommaire</summary>
+      <nav class="profile-jumps" aria-label="Dans ce dossier">
+        {consultationData.items.some(
+          (item) => item.candidate === candidate.id,
+        ) && (
           <a
-            class="button primary"
-            aria-label={`Comparer les propositions de ${candidate.name}`}
-            href={`/comparer/?c=${candidate.id}${candidate.withdrawnOn ? '&archives=1' : ''}`}
+            href={'/consultations/#candidat=' + candidate.id}
+            aria-label="Questionnaires des organisations et réponses"
           >
-            <Icon name="exchange" />
-            <span>Comparer</span>
+            Questionnaires
           </a>
-          <FollowButton
-            kind="candidate"
-            id={candidate.id}
-            name={candidate.name}
-          />
-        </div>
-      </div>
-      <dl class="profile-figures" aria-label="Contenu du dossier">
-        <div>
-          <dt>
-            <a href="#mesures-du-candidat">Fiches hors archives</a>
-          </dt>
-          <dd>{current.length}</dd>
-        </div>
-        <div>
-          <dt>Thèmes renseignés</dt>
-          <dd>
-            {documented.length}
-            <small> / {themes.length}</small>
-          </dd>
-        </div>
-        <div>
-          <dt>Archives de 2022</dt>
-          <dd>{archives.length}</dd>
-        </div>
-      </dl>
-    </header>
-  </div>
-  <details open data-narrow class="profile-sections">
-    <summary>Dans cette fiche</summary>
-    <nav
-      class="profile-jumps profile-primary-jumps"
-      aria-label="Dans ce dossier"
-    >
-      <a href="#mesures-du-candidat" class="profile-primary-jump">
-        <span>Programme et propositions</span>
-        <Icon name="arrow" />
-      </a>
-      {consultationData.items.some(
-        (item) => item.candidate === candidate.id,
-      ) && (
-        <a
-          href={'/consultations/#candidat=' + candidate.id}
-          aria-label="Questionnaires des organisations et réponses"
-        >
-          Questionnaires
-        </a>
-      )}
-      {votesLink && <a href={voteCasePath(votesLink.id)}>Votes passés</a>}
-      {evolutionLink && (
-        <a href={`/evolution/#dossier=${evolutionLink.id}`}>Évolutions</a>
-      )}
-      {biography && <a href="#parcours">Parcours</a>}
-      {patrimoineProfile && (
-        <a href={patrimoineUrl(patrimoineProfile.id)}>Patrimoine déclaré</a>
-      )}
-      {municipalPatrimoine && (
-        <a href={municipalPatrimoineUrl(candidate.id)}>Mandat municipal</a>
-      )}
-      {programmeReviews.length > 0 && (
-        <a href="#programme-lecture">Relecture du programme</a>
-      )}
-      <a href={'/documents/candidats/' + candidate.id + '/'}>Documents cités</a>
-      {financingLink && (
-        <a href={`/financements/#carte=${financingLink.id}`}>Financements</a>
-      )}
-      {archives.length > 0 && <a href="#archives-2022">Archives 2022</a>}
-    </nav>
-  </details>
-  {internationalQuestions.length > 0 && (
-    <details class="profile-topic-index">
-      <summary>
-        <Icon name="layers" />
-        Europe et monde ({internationalQuestions.length})
-        <Icon name="chevron" />
-      </summary>
-      <nav class="profile-jumps" aria-label="Europe et monde">
-        {internationalQuestions.map((question) => (
-          <a href={question.href + '#candidat-' + candidate.id}>
-            {question.title}
-          </a>
-        ))}
+        )}
+        <a href="#activite">Activité</a>
+        <a href="#profil-candidat">Profil et contexte</a>
+        <a href="#source-du-statut">Vérification du statut</a>
+        {internationalQuestions.length > 0 && (
+          <a href="#questions-internationales">Europe et monde</a>
+        )}
+        {candidateQuestions.length > 0 && (
+          <a href="#questions-du-candidat">Grandes questions</a>
+        )}
+        {votesLink && <a href={voteCasePath(votesLink.id)}>Votes passés</a>}
+        {evolutionLink && (
+          <a href={`/evolution/#dossier=${evolutionLink.id}`}>Évolutions</a>
+        )}
+        {biography && <a href="#parcours">Parcours</a>}
+        {patrimoineProfile && (
+          <a href={patrimoineUrl(patrimoineProfile.id)}>Patrimoine déclaré</a>
+        )}
+        {municipalPatrimoine && (
+          <a href={municipalPatrimoineUrl(candidate.id)}>Mandat municipal</a>
+        )}
+        {programmeReviews.length > 0 && (
+          <a href="#programme-lecture">Relecture du programme</a>
+        )}
+        {financingLink && (
+          <a href={`/financements/#carte=${financingLink.id}`}>Financements</a>
+        )}
+        {archives.length > 0 && <a href="#archives-2022">Archives 2022</a>}
       </nav>
     </details>
-  )}
-  {candidateQuestions.length > 0 && (
-    <details class="profile-topic-index profile-question-index">
-      <summary>
-        <Icon name="layers" />
-        Grandes questions ({candidateQuestions.length})
-        <Icon name="chevron" />
-      </summary>
-      <nav class="profile-jumps" aria-label="Grandes questions documentées">
-        {candidateQuestions.map((question) => (
-          <a href={question.href + '#candidat-' + candidate.id}>
-            {question.title}
-          </a>
-        ))}
-      </nav>
-    </details>
-  )}
+  </CandidateProfileNav>
   <div class="profile-layout">
     <div>
-      <div class="section-heading">
+      <div class="profile-proposal-heading">
         <div>
           <span id="mesures-du-profil" aria-hidden="true"></span>
-          <h2 id="mesures-du-candidat">Mesures et orientations</h2>
+          <h2 id="mesures-du-candidat" tabindex="-1">
+            Mesures et orientations
+          </h2>
         </div>
+        {documented.length > 0 && (
+          <details class="profile-theme-select">
+            <summary>Par thème</summary>
+            <nav class="profile-theme-nav" aria-label="Thèmes documentés">
+              {documented.map((theme) => (
+                <a href={`#theme-${theme.id}`}>
+                  <Icon name={theme.id} />
+                  <span>
+                    {theme.label}
+                    <small>
+                      {currentScopes
+                        .map(([scope, label]) => ({
+                          label,
+                          count: theme.items.filter(
+                            (item) => item.scope === scope,
+                          ).length,
+                        }))
+                        .filter(({ count }) => count > 0)
+                        .map(({ count, label }) => `${count} · ${label}`)
+                        .join(' / ')}
+                    </small>
+                  </span>
+                  <span aria-label={`${theme.items.length} fiches`}>
+                    {theme.items.length}
+                  </span>
+                </a>
+              ))}
+            </nav>
+          </details>
+        )}
       </div>
-      {documented.length > 0 && (
-        <details class="profile-topic-index">
-          <summary>
-            <Icon name="layers" />
-            Propositions par thème ({documented.length} sur {themes.length})
-            <Icon name="chevron" />
-          </summary>
-          <nav class="profile-theme-nav" aria-label="Thèmes documentés">
-            {documented.map((theme) => (
-              <a href={`#theme-${theme.id}`}>
-                <Icon name={theme.id} />
-                <span>
-                  {theme.label}
-                  <small>
-                    {currentScopes
-                      .map(([scope, label]) => ({
-                        label,
-                        count: theme.items.filter(
-                          (item) => item.scope === scope,
-                        ).length,
-                      }))
-                      .filter(({ count }) => count > 0)
-                      .map(({ count, label }) => `${count} · ${label}`)
-                      .join(' / ')}
-                  </small>
-                </span>
-                <span aria-label={`${theme.items.length} fiches`}>
-                  {theme.items.length}
-                </span>
-              </a>
-            ))}
-          </nav>
-        </details>
-      )}
-      {missing.length > 0 && (
-        <details class="missing-themes">
-          <summary>Thèmes sans fiche dans le corpus ({missing.length})</summary>
-          <ul>
-            {missing.map((t) => (
-              <li>{t.label}</li>
-            ))}
-          </ul>
-        </details>
-      )}
       {current.length ? (
-        <PagedResults total={current.length}>
+        <PagedResults total={current.length} footerOnly>
           <div data-document-list>
             {documented.map((theme) => (
               <section
@@ -347,13 +231,13 @@ const lead = durif
                   <Icon name={theme.id} />
                   <h3>{theme.label}</h3>
                   <span>
-                    {theme.items.length} fiche
-                    {theme.items.length > 1 ? 's' : ''}
+                    {theme.items.length}{' '}
+                    {theme.items.length === 1 ? 'fiche' : 'fiches'}
                   </span>
                 </header>
                 <div class="measure-list">
                   {theme.items.map((item) => (
-                    <MeasureCard measure={item} level="h4" />
+                    <MeasureCard measure={item} level="h4" sourceFirst />
                   ))}
                 </div>
               </section>
@@ -364,6 +248,16 @@ const lead = durif
         <div class="notice">
           <p>Aucune proposition récente documentée pour cette candidature.</p>
         </div>
+      )}
+      {missing.length > 0 && (
+        <details class="missing-themes">
+          <summary>Thèmes sans fiche dans le corpus ({missing.length})</summary>
+          <ul>
+            {missing.map((t) => (
+              <li>{t.label}</li>
+            ))}
+          </ul>
+        </details>
       )}
       {programmeReviews.length > 0 && (
         <section class="programme-reading" aria-labelledby="programme-lecture">
@@ -478,6 +372,67 @@ const lead = durif
       )}
     </div>
     <aside class="profile-aside" aria-label="Parcourir le dossier">
+      <div class="profile-context" id="profil-candidat" tabindex="-1">
+        <p class="candidate-summary">{lead}</p>
+        {candidate.id === 'lisnard' && (
+          <p>
+            <a href="/questions/aide-ukraine/#candidat-lisnard">
+              La position de David Lisnard sur l’aide à l’Ukraine
+            </a>
+          </p>
+        )}
+        <dl class="profile-figures" aria-label="Contenu du dossier">
+          <div>
+            <dt>
+              <a href="#mesures-du-candidat">Fiches hors archives</a>
+            </dt>
+            <dd>{current.length}</dd>
+          </div>
+          <div>
+            <dt>Thèmes renseignés</dt>
+            <dd>
+              {documented.length}
+              <small> / {themes.length}</small>
+            </dd>
+          </div>
+          <div>
+            <dt>Archives de 2022</dt>
+            <dd>{archives.length}</dd>
+          </div>
+        </dl>
+      </div>
+      {internationalQuestions.length > 0 && (
+        <details class="profile-topic-index">
+          <summary id="questions-internationales">
+            <Icon name="layers" />
+            Europe et monde ({internationalQuestions.length})
+            <Icon name="chevron" />
+          </summary>
+          <nav class="profile-jumps" aria-label="Europe et monde">
+            {internationalQuestions.map((question) => (
+              <a href={question.href + '#candidat-' + candidate.id}>
+                {question.title}
+              </a>
+            ))}
+          </nav>
+        </details>
+      )}
+      {candidateQuestions.length > 0 && (
+        <details class="profile-topic-index profile-question-index">
+          <summary id="questions-du-candidat">
+            <Icon name="layers" />
+            Grandes questions ({candidateQuestions.length})
+            <Icon name="chevron" />
+          </summary>
+          <nav class="profile-jumps" aria-label="Grandes questions documentées">
+            {candidateQuestions.map((question) => (
+              <a href={question.href + '#candidat-' + candidate.id}>
+                {question.title}
+              </a>
+            ))}
+          </nav>
+        </details>
+      )}
       {biography && (
         <section
           id="parcours"

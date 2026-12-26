@@ -1,0 +1,20 @@
+---
+import type { EnglishPolicy } from '../lib/english';
+import EnglishSource from './EnglishSource.astro';
+
+interface Props {
+  sources: EnglishPolicy['sources'];
+}
+const { sources } = Astro.props;
+---
+
+<details>
+  <summary>Original sources</summary>
+  <ul class="en-sources" role="list">
+    {sources.map((source) => (
+      <li>
+        <EnglishSource source={source} />
+      </li>
+    ))}
+  </ul>
+</details>

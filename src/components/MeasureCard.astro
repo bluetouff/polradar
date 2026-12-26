@@ -1,7 +1,7 @@
 ---
-import { historyPath } from '../lib/selection-links.mjs';
+import MeasureCardLinks from './MeasureCardLinks.astro';
 import { collectiveLabel } from '../lib/attribution.mjs';
-import { sameSentence, sourceCountLabel } from '../lib/measure-text';
+import { sameSentence } from '../lib/measure-text';
 import Icon from './Icon.astro';
 import CandidatePortrait from './CandidatePortrait.astro';
 import { candidateById, themeById, scopes, type Measure } from '../lib/data';
@@ -9,12 +9,14 @@ interface Props {
   measure: Measure;
   compact?: boolean;
   showAuthor?: boolean;
+  sourceFirst?: boolean;
   level?: 'h3' | 'h4';
 }
 const {
   measure,
   compact = false,
   showAuthor = false,
+  sourceFirst = false,
   level = 'h3',
 } = Astro.props;
 const Heading = level;
@@ -60,6 +62,7 @@ const portrait = showAuthor && !collective;
     <Heading>
       <a href={`/mesures/${measure.id}/`}>{measure.title}</a>
     </Heading>
+    {sourceFirst && <MeasureCardLinks {measure} />}
     {!compact && !sameSentence(measure.title, measure.description) && (
       <p>{measure.description}</p>
     )}
@@ -87,15 +90,6 @@ const portrait = showAuthor && !collective;
         ))}
       </div>
     )}
-    <div class="measure-links">
-      <a href={`/mesures/${measure.id}/#sources`}>
-        <Icon name="source" />
-        {sourceCountLabel(measure.sourceRefs)}
-      </a>
-      <a href={historyPath({ mesure: measure.id })}>
-        <Icon name="historique" />
-        {measure.revision} version{measure.revision > 1 ? 's' : ''}
-      </a>
-    </div>
+    {!sourceFirst && <MeasureCardLinks {measure} />}
   </div>
 </article>

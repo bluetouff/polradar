@@ -386,38 +386,26 @@
   color: var(--carbon-silver, #395867);
   margin: 0 var(--inset);
 }
-.candidate-cover {
-  container: candidate-cover / inline-size;
-}
-.candidate-cover > .candidate-hero {
+.candidate-dossier .candidate-hero {
   display: grid;
-  grid-template-columns: clamp(7.5rem, 15vw, 12rem) minmax(0, 1fr) minmax(
-      10rem,
-      14.5rem
-    );
-  grid-template-areas: 'photo identity figures' 'photo intro figures';
+  grid-template-columns: minmax(0, 1fr) clamp(3.75rem, 11vw, 7rem);
   align-items: center;
-  gap: 0.9rem clamp(1rem, 2.5vw, 2.35rem);
-  margin-block: 0 clamp(1rem, 2vw, 1.7rem);
-  padding: clamp(1rem, 2.25vw, 2rem);
-  background: var(--sheet);
-  color: var(--ink);
-  border: 1px solid var(--line);
-  box-shadow: none;
-  border-radius: var(--surface-radius);
-  border-block-start-color: var(--accent);
+  gap: clamp(0.65rem, 2vw, 1.65rem);
+  padding: clamp(0.7rem, 1.7vw, 1.35rem) clamp(0.72rem, 2.5vw, 2.1rem);
+  background: var(--digital-paper);
+  color: var(--digital-ink);
+  border-block: 1px solid var(--digital-rule);
+  border-inline-start: 3px solid var(--digital-accent);
   overflow-wrap: anywhere;
 }
 .candidate-hero figure {
-  grid-area: photo;
   min-width: 0;
+  margin: 0;
 }
 .profile-portrait {
-  --corner-inset: 0.35rem;
-  --corner-size: 0.8rem;
-  aspect-ratio: 4/4.6;
-  border-radius: 0.55rem;
-  border: 1px solid var(--carbon-edge, #7c9aa5);
+  aspect-ratio: 4 / 4.5;
+  border-radius: 0.35rem;
+  border: 1px solid var(--digital-rule);
   overflow: hidden;
 }
 .profile-portrait:has(.portrait-agnelli),
@@ -425,45 +413,45 @@
   border-radius: 0;
 }
 .candidate-hero figcaption {
-  margin-top: 0.38rem;
-  font: 500 0.72rem/1.4 var(--sans);
-  color: var(--muted);
-}
-.candidate-hero figcaption a:hover {
-  color: var(--accent);
+  margin-block-start: 0.22rem;
+  color: var(--digital-muted);
+  font: 500 0.68rem/1.26 var(--sans);
 }
 .profile-identity {
-  grid-area: identity;
   min-width: 0;
-  align-self: end;
 }
 .profile-party {
-  color: var(--muted);
+  margin: 0;
+  color: var(--digital-muted);
   font-weight: 550;
-  font-size: 0.91rem;
+  font-size: 0.86rem;
+  line-height: 1.3;
 }
 .candidate-hero h1 {
-  margin: 0.25rem 0 0.55rem;
-  font-size: clamp(1.5rem, 2.1vw, 1.75rem);
-  line-height: 1.15;
-  text-wrap: balance;
+  margin: 0.28rem 0 0.42rem;
+  font: 580 clamp(1.5rem, 2.1vw, 1.75rem)/1.15 var(--serif);
+  text-wrap: pretty;
 }
 .profile-status {
   display: inline-block;
   max-width: 100%;
-  border: 1px solid var(--line);
-  border-radius: 0.3rem;
-  padding: 0.23rem 0.52rem;
-  color: var(--accent);
-  background: var(--light);
-  font-weight: 600;
+  margin: 0;
+  padding: 0.23rem 0.48rem;
+  border: 1px solid var(--digital-rule);
+  border-radius: 0.28rem;
+  color: var(--digital-accent);
+  background: var(--digital-wash);
+  font-weight: 650;
   font-size: 0.76rem;
-  line-height: 1.45;
+  line-height: 1.35;
 }
 .profile-checked {
-  margin-top: 0.32rem;
-  font-size: 0.8rem;
-  color: var(--muted);
+  margin: 0.32rem 0 0;
+  font-size: 0.79rem;
+  color: var(--digital-muted);
+}
+.profile-checked a {
+  text-underline-offset: 0.17em;
 }
 .profile-breadcrumbs ol {
   display: flex;
@@ -494,33 +482,98 @@
   font-size: 0.86rem;
   font-weight: 600;
 }
-.profile-primary-jumps {
-  gap: 0.32rem 0.75rem;
-  padding-block: 0.42rem;
-  border-block-start: 0;
+.candidate-profile-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: start;
+  gap: 0 1rem;
+  margin-block: 0.45rem 0.8rem;
+  border-block-end: 1px solid var(--digital-rule);
 }
-.profile-primary-jumps .profile-primary-jump {
-  gap: 0.55rem;
-  padding-inline: 0.66rem;
-  border: 1px solid var(--line);
-  border-radius: 0.42rem 0.18rem 0.42rem 0.42rem;
-  background: var(--light);
-  text-decoration: none;
+.profile-entry-row,
+.profile-entry-links,
+.profile-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.65rem;
+  min-inline-size: 0;
 }
-.profile-primary-jump .icon {
-  flex: none;
-  inline-size: 0.88rem;
-  block-size: 0.88rem;
-  rotate: 90deg;
+.profile-entry-row {
+  flex: 1 1 auto;
+  gap: 0 0.55rem;
 }
-.profile-primary-jump:is(:hover, :focus-visible) span {
+.profile-entry-links {
+  gap: 0 0.45rem;
+}
+.profile-entry-links > a,
+.profile-tools > a,
+.profile-tools .follow-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.36rem;
+  min-block-size: var(--target-size);
+  color: var(--digital-accent);
   text-decoration: underline;
-  text-underline-offset: 0.16em;
+  text-underline-offset: 0.18em;
+  font-size: 0.87rem;
+  font-weight: 650;
 }
-.profile-intro {
-  grid-area: intro;
-  min-width: 0;
-  align-self: start;
+.profile-entry-links .icon,
+.profile-tools .icon {
+  width: 1rem;
+  height: 1rem;
+  flex: none;
+}
+.profile-entry-links .profile-primary-jump {
+  padding-inline: 0.48rem;
+  border-radius: 0.25rem;
+  background: var(--digital-wash);
+}
+.profile-tools > a,
+.profile-tools .follow-button,
+.profile-sections > summary {
+  font-size: 0.8rem;
+}
+.profile-tools .follow-button {
+  border: 1px solid transparent;
+  background: transparent;
+  box-shadow: none;
+  padding-inline: 0.25rem;
+}
+.profile-tools .follow-button[aria-pressed='true'] {
+  background: var(--digital-wash);
+}
+.profile-tools .follow-button:disabled {
+  color: var(--digital-muted);
+}
+.profile-sections[open] {
+  flex-basis: 100%;
+}
+.profile-sections > summary,
+.profile-theme-select > summary {
+  align-content: center;
+  min-block-size: var(--target-size);
+  color: var(--digital-ink);
+  cursor: pointer;
+  font-weight: 600;
+}
+.profile-sections .profile-jumps {
+  margin: 0;
+  border-block-end: 0;
+}
+.profile-context {
+  display: grid;
+  gap: 0.65rem;
+  min-inline-size: 0;
+  padding-block: 0.7rem;
+  border-block: 1px solid var(--digital-rule);
+  color: var(--digital-muted);
+  overflow-wrap: anywhere;
+}
+.profile-context > a {
+  color: var(--digital-accent);
+  font-size: 0.88rem;
 }
 .profile-biography {
   max-inline-size: 74ch;
@@ -543,62 +596,24 @@
 .profile-biography-source span {
   display: block;
 }
-.candidate-hero .candidate-summary {
+.candidate-summary {
   margin: 0;
   max-width: 72ch;
-  color: var(--muted);
   font-size: 0.92rem;
-  line-height: 1.55;
-}
-.candidate-hero .feature-actions {
-  margin-top: 0.85rem;
-}
-.candidate-hero .button {
-  min-height: var(--target-size);
-  border: 1px solid var(--accent);
-  border-radius: 0.45rem;
-  background: transparent;
-  color: var(--accent);
-}
-.candidate-hero .button.primary,
-.candidate-hero .follow-button[aria-pressed='true'] {
-  color: var(--carbon-inverse, white);
-  background: var(--accent);
-}
-.candidate-hero .button:hover {
-  color: var(--ink);
-  background: var(--light);
-}
-.candidate-hero :focus-visible {
-  outline-color: var(--blue);
+  line-height: 1.5;
 }
 .profile-figures {
-  grid-area: figures;
   display: grid;
-  align-self: center;
+  gap: 0.55rem;
   margin: 0;
-  padding: 0 0 0 clamp(0.85rem, 1.9vw, 1.5rem);
-  border-inline-start: 1px solid var(--line);
-  gap: 0.6rem;
 }
 .profile-figures > div {
-  position: relative;
   display: grid;
-  grid-template-columns: minmax(3.2rem, auto) minmax(0, 1fr);
+  grid-template-columns: minmax(3.25rem, auto) minmax(0, 1fr);
   align-items: baseline;
-  gap: 0.7rem;
-  border-block-start: 1px solid var(--line);
-  padding-block-start: 0.45rem;
-}
-.profile-figures > div::before {
-  content: '';
-  position: absolute;
-  inset-block-start: -0.18rem;
-  inset-inline-start: 0.09rem;
-  inline-size: 0.3rem;
-  block-size: 0.3rem;
-  background: var(--accent);
-  transform: rotate(45deg);
+  gap: 0.6rem;
+  border-block-start: 1px solid var(--digital-rule);
+  padding-block-start: 0.35rem;
 }
 .profile-figures dt {
   grid-column: 2;
@@ -614,7 +629,8 @@
 .profile-figures dd {
   grid-area: 1 / 1;
   margin: 0;
-  font: 400 clamp(1.35rem, 2.3vw, 1.9rem)/1.1 var(--serif);
+  color: var(--digital-accent);
+  font: 500 1.15rem/1.15 var(--serif);
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.045em;
   white-space: nowrap;
@@ -639,9 +655,9 @@
 .profile-topic-index {
   min-width: 0;
   padding: 0.95rem;
-  background: var(--panel-gradient);
-  border: 1px solid var(--panel-edge);
-  border-radius: var(--card-radius);
+  background: var(--digital-paper);
+  border: 1px solid var(--digital-rule);
+  border-radius: 0.38rem;
 }
 .profile-resources h2,
 .profile-topic-index > summary {
@@ -697,7 +713,7 @@
   color: var(--muted);
 }
 .profile-layout .missing-themes {
-  margin-block-end: 0.75rem;
+  margin-block: 0.9rem;
 }
 .profile-question-index {
   margin-block-end: 1.25rem;
@@ -777,12 +793,95 @@
 .profile-evidence-links a .icon:last-child {
   width: 0.85rem;
 }
+.profile-proposal-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 0.85rem;
+  padding-block-start: 0.48rem;
+  border-block-start: 2px solid var(--digital-accent);
+}
+.candidate-dossier .profile-proposal-heading h2 {
+  margin: 0;
+  font: 575 clamp(1.3rem, 2vw, 1.65rem)/1.2 var(--serif);
+  overflow-wrap: anywhere;
+  scroll-margin-block-start: 0.8rem;
+}
+.profile-theme-select {
+  min-inline-size: 0;
+  font-size: 0.82rem;
+}
+.profile-theme-select[open] {
+  inline-size: 100%;
+}
+.profile-theme-select > summary {
+  color: var(--digital-accent);
+}
 .candidate-theme {
   scroll-margin-top: 1.1rem;
-  margin: 1.15rem 0 1.55rem;
+  margin: 0.55rem 0 1.2rem;
 }
 .candidate-theme .measure-list {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 17.8rem), 1fr));
+}
+.candidate-dossier .candidate-theme .measure-row {
+  border: 1px solid var(--digital-rule);
+  border-inline-start: 2px solid var(--digital-accent);
+  background: var(--digital-paper);
+  box-shadow: none;
+  padding: 0.75rem;
+}
+.candidate-dossier .candidate-theme .measure-symbol {
+  inset-block-start: 0.75rem;
+  inset-inline-start: 0.75rem;
+  inline-size: 1.65rem;
+  block-size: 1.65rem;
+  color: var(--digital-accent);
+  border-color: var(--digital-rule);
+  background: var(--digital-wash);
+}
+.candidate-dossier .candidate-theme .measure-symbol .icon {
+  width: 0.9rem;
+  height: 0.9rem;
+}
+.candidate-dossier .candidate-theme .measure-meta {
+  min-height: 1.65rem;
+  padding-inline-start: 2.1rem;
+  margin-block-end: 0.38rem;
+}
+.candidate-dossier .candidate-theme .measure-content :is(h3, h4) {
+  color: var(--digital-ink);
+  margin: 0;
+}
+.candidate-dossier .candidate-theme .measure-links {
+  justify-content: start;
+  padding: 0;
+  margin: 0.12rem 0 0;
+  border: 0;
+}
+.candidate-dossier .candidate-theme .measure-links a,
+.candidate-dossier .en-policy summary {
+  min-block-size: var(--target-size);
+  color: var(--digital-accent);
+  text-underline-offset: 0.18em;
+}
+.candidate-dossier .en-policy summary {
+  align-content: center;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.candidate-dossier .candidate-theme .measure-content > p {
+  margin-block-start: 0;
+}
+.candidate-dossier .en-topics > li > details > summary {
+  min-block-size: var(--target-size);
+  align-content: center;
+  padding-block: 0.28rem;
+  color: var(--digital-ink);
+}
+.candidate-dossier :is(.candidate-theme-heading, .en-topics summary) .icon {
+  color: var(--digital-accent);
 }
 .candidate-theme-heading {
   display: flex;
@@ -863,21 +962,6 @@
   }
 }
 @media (max-width: 900px) {
-  .candidate-cover > .candidate-hero {
-    grid-template-columns: clamp(7.5rem, 22vw, 11rem) minmax(0, 1fr);
-    grid-template-areas: 'photo identity' 'photo intro' 'figures figures';
-  }
-  .profile-figures {
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 4.75rem), 1fr));
-    border: 0;
-    padding: 0.3rem 0 0;
-  }
-  .profile-figures > div {
-    display: flex;
-    flex-direction: column-reverse;
-    gap: 0.25rem;
-    justify-content: flex-end;
-  }
   .profile-layout {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -939,32 +1023,25 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0.65rem;
   }
-  .candidate-cover > .candidate-hero {
-    grid-template-columns: clamp(5.25rem, 23vw, 8rem) minmax(0, 1fr);
-    grid-template-areas: 'photo identity' 'intro intro' 'figures figures';
-    gap: 0.6rem;
-    margin-block-end: 0.5rem;
-    padding: 0.75rem;
-  }
-  .profile-primary-jumps {
-    row-gap: 0;
-    padding-block: 0.2rem;
-    margin-bottom: 0.5rem;
-  }
-  .profile-identity {
-    align-self: center;
+  .candidate-dossier .candidate-hero {
+    align-items: start;
+    padding-block: 0.58rem;
   }
   .profile-aside {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
-  .candidate-hero .feature-actions {
-    gap: 0.5rem;
+  .candidate-dossier .candidate-profile-nav {
+    margin-block-end: 0.65rem;
   }
-  .profile-figures {
-    gap: 0.4rem;
+  .profile-entry-links > a {
+    font-size: 0.83rem;
   }
-  .profile-figures dt {
-    font-size: 0.74rem;
+  .profile-entry-links .icon {
+    width: 0.88rem;
+    height: 0.88rem;
+  }
+  .profile-tools {
+    gap: 0 0.47rem;
   }
   .photo-credit-row {
     grid-template-columns: 50px minmax(0, 1fr);
@@ -975,17 +1052,8 @@
     height: 65px;
   }
 }
-@container candidate-cover (max-width: 17rem) {
-  .candidate-cover > .candidate-hero {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: 'photo' 'identity' 'intro' 'figures';
-  }
-  .candidate-hero figure {
-    max-inline-size: min(6rem, 50%);
-  }
-}
 @media print {
-  .candidate-cover > .candidate-hero {
+  .candidate-dossier .candidate-hero {
     display: block;
     background: white;
     color: black;
@@ -1046,17 +1114,12 @@
 .divergence-invite small {
   font: 400 0.8rem/1.45 var(--sans);
 }
-.registry-extra summary,
-.profile-sections > summary {
+.registry-extra summary {
   cursor: pointer;
   font-weight: 600;
   min-height: 44px;
   padding: 0.65rem 0.15rem;
   color: var(--ink);
-}
-.profile-sections {
-  margin-bottom: 0.55rem;
-  border-bottom: 1px solid var(--line);
 }
 .reading-chapters {
   display: grid;
@@ -1084,8 +1147,7 @@
   .registry-controls:has(.registry-extra) {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
-  .registry-extra > summary,
-  .profile-sections > summary {
+  .registry-extra > summary {
     display: none;
   }
 }
@@ -1122,9 +1184,6 @@
   }
   .registry-heading > div > p {
     margin: 0.4rem 0 0;
-  }
-  .profile-sections {
-    border-top: 1px solid var(--line);
   }
 }
 

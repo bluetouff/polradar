@@ -1,0 +1,56 @@
+---
+import FollowButton from './FollowButton.astro';
+import Icon from './Icon.astro';
+import type { Candidate } from '../lib/data';
+
+interface Props {
+  candidate: Candidate;
+  proposalsHref: string;
+  compareHref: string;
+  language?: 'fr' | 'en';
+}
+
+const { candidate, proposalsHref, compareHref, language = 'fr' } = Astro.props;
+const en = language === 'en';
+const documentsPath = en
+  ? '/en/documents/candidates/'
+  : '/documents/candidats/';
+---
+
+<div class="candidate-profile-nav">
+  <div class="profile-entry-row">
+    <nav
+      class="profile-entry-links"
+      aria-label={en ? 'Proposals and sources' : 'Propositions et sources'}
+    >
+      <a class="profile-primary-jump" href={proposalsHref}>
+        <Icon name="mesures" />
+        {en ? 'Proposals' : 'Propositions'}
+      </a>
+      <a href={documentsPath + candidate.id + '/'}>
+        <Icon name="source" />
+        {en ? 'Cited documents' : 'Sources citées'}
+      </a>
+    </nav>
+    <slot />
+  </div>
+  <div class="profile-tools">
+    <a
+      href={compareHref}
+      aria-label={
+        en ? undefined : 'Comparer les propositions de ' + candidate.name
+      }
+    >
+      <Icon name="exchange" />
+      {en ? 'Compare policies' : 'Comparer'}
+    </a>
+    {(!en || !candidate.withdrawnOn) && (
+      <FollowButton
+        kind="candidate"
+        id={candidate.id}
+        name={candidate.name}
+        {language}
+      />
+    )}
+  </div>
+</div>

@@ -1,7 +1,8 @@
 .digital-compare-page,
 .digital-law-page,
 .programme-compare-page,
-.policy-tool-page {
+.policy-tool-page,
+.candidate-dossier {
   --digital-ink: #282520;
   --digital-muted: #645a51;
   --digital-rule: #d3c7b9;
@@ -17,7 +18,8 @@
     .digital-compare-page,
     .digital-law-page,
     .programme-compare-page,
-    .policy-tool-page
+    .policy-tool-page,
+    .candidate-dossier
   ) {
   --digital-ink: #f6f0e9;
   --digital-muted: #c5b9aa;
@@ -32,7 +34,8 @@
     .digital-compare-page,
     .digital-law-page,
     .programme-compare-page,
-    .policy-tool-page
+    .policy-tool-page,
+    .candidate-dossier
   )
   :focus-visible {
   outline-color: var(--digital-accent);

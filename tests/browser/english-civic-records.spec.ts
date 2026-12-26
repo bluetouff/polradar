@@ -94,6 +94,7 @@ test('English candidate dossiers link to the same asset declarations and source 
 }) => {
   await page.setViewportSize({ width: 320, height: 640 });
   await page.goto('/en/candidates/melenchon/');
+  await page.getByText('Contents', { exact: true }).press('Enter');
   await page
     .getByRole('navigation', { name: 'In this dossier' })
     .getByRole('link', { name: 'Declared assets' })
