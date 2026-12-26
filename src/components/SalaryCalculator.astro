@@ -17,11 +17,6 @@ const sample = payrolls[0];
         ? 'Calculate CSG on your salary'
         : 'Calculez la CSG sur votre salaire'}
     </Heading>
-    <p>
-      {english
-        ? 'The 2026 rates apply to a private sector employee under the general scheme with twelve equal monthly payments. Enter ordinary gross monthly pay before bonuses or supplements. The amount stays in your browser.'
-        : 'Barème 2026 pour un salarié du privé au régime général, payé douze mois à l’identique. Saisissez le brut mensuel ordinaire, hors primes et compléments. Le montant reste dans votre navigateur.'}
-    </p>
     <form id="salary-form" data-language={language} hidden novalidate>
       <label for="salary-gross">
         {english ? 'Gross monthly pay (€)' : 'Salaire brut mensuel en euros'}
@@ -34,13 +29,18 @@ const sample = payrolls[0];
           value={english ? '2,000' : '2 000'}
           maxlength="24"
           autocomplete="off"
-          aria-describedby="salary-feedback"
+          aria-describedby="salary-scope salary-feedback"
         />
         <button type="submit" class="button">
           {english ? 'Calculate' : 'Calculer'}
         </button>
       </div>
     </form>
+    <p id="salary-scope">
+      {english
+        ? 'The 2026 rates apply to a private sector employee under the general scheme with twelve equal monthly payments. Enter ordinary gross monthly pay before bonuses or supplements. The amount stays in your browser.'
+        : 'Barème 2026 pour un salarié du privé au régime général, payé douze mois à l’identique. Saisissez le brut mensuel ordinaire, hors primes et compléments. Le montant reste dans votre navigateur.'}
+    </p>
     <p id="salary-feedback" role="status" aria-live="polite"></p>
     <noscript>
       <p>

@@ -1,4 +1,5 @@
 ---
+import PolicyToolHeading from '../../../components/PolicyToolHeading.astro';
 import Base from '../../../layouts/Base.astro';
 import EverydayCoverage from '../../../components/EverydayCoverage.astro';
 import EverydayMissingPositions from '../../../components/EverydayMissingPositions.astro';
@@ -21,24 +22,24 @@ const coverage = everydayCoverageById.get('csg')!;
   language="en"
   title={presentation.title}
   description={presentation.summary}
-  mainClass="en-shell"
+  mainClass="en-shell policy-tool-page"
   frenchPath={presentation.originalUrl}
 >
   <nav class="breadcrumbs" aria-label="Breadcrumb">
     <a href={englishSimulatorPath}>Simulators</a>
   </nav>
-  <header class="page-title en-heading">
-    <h1>{presentation.title}</h1>
-    <p>{presentation.summary} CSG is France’s general social contribution.</p>
-    <a href="/en/simulators/csg-cuts/">Compare proposed cuts to payroll CSG</a>
-  </header>
+  <PolicyToolHeading title={presentation.title} icon="travail">
+    <Fragment slot="description">
+      {presentation.summary} CSG is France’s general social contribution.
+    </Fragment>
+  </PolicyToolHeading>
   <EverydayCoverage
     {coverage}
     language="en"
     positionsHref="#related-proposals"
-    calculationHref="#calculer-csg"
   />
   <SalaryCalculator language="en" />
+  <a href="/en/simulators/csg-cuts/">Compare proposed cuts to payroll CSG</a>
   <SimulatorProposals
     id="related-proposals"
     heading="Proposals from candidates and parties"

@@ -1,4 +1,5 @@
 ---
+import PolicyToolHeading from './PolicyToolHeading.astro';
 import {
   economicScenarios,
   economicScenariosPath,
@@ -33,41 +34,37 @@ const englishTabs = [
 }));
 const tabs = english ? englishTabs : economicScenarios;
 const directoryTitle = english ? 'Simulators' : 'Scénarios économiques';
-const reference = Astro.slots.has('reference');
+const icons = {
+  dette: 'markets',
+  'impot-revenu': 'fiscalite',
+  'solde-public': 'institutions',
+  electricite: 'climat',
+  csg: 'travail',
+  retraites: 'retraites',
+};
 ---
 
-<div class="economic-scenario">
-  <header class="scenario-head">
-    {topic && (
-      <a
-        class="scenario-parent"
-        href={english ? englishSimulatorPath : economicScenariosPath}
-      >
-        {directoryTitle}
-      </a>
-    )}
-    <div
-      class:list={[
-        'scenario-head-inner',
-        { 'scenario-with-reference': reference },
-      ]}
-    >
-      <div>
-        <h1>{title}</h1>
-        <p>{description}</p>
-      </div>
-      {reference && (
-        <div class="scenario-reference">
-          <slot name="reference" />
-        </div>
-      )}
+<div class="economic-scenario policy-tool-page">
+  <PolicyToolHeading
+    {title}
+    {description}
+    icon={topic ? icons[topic] : 'fiscalite'}
+  />
+  <slot name="lead" />
+  {Astro.slots.has('reference') && (
+    <div class="scenario-reference">
+      <slot name="reference" />
     </div>
-  </header>
+  )}
+  <slot />
   {topic && (
     <nav
       class="scenario-navigation"
       aria-label={english ? 'Economic scenarios' : directoryTitle}
     >
+      <a href={english ? englishSimulatorPath : economicScenariosPath}>
+        {directoryTitle}
+      </a>
       {tabs.map((scenario) =>
         scenario.id === topic ? (
           <span aria-current="page">{scenario.label}</span>
@@ -77,5 +74,4 @@ const reference = Astro.slots.has('reference');
       )}
     </nav>
   )}
-  <slot />
 </div>

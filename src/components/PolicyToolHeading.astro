@@ -1,0 +1,31 @@
+---
+import Icon from './Icon.astro';
+import '../styles/digital-edition.css';
+import '../styles/policy-tools.css';
+
+interface Props {
+  title: string;
+  description?: string;
+  icon: string;
+  edition?: string | null;
+}
+const { title, description, icon, edition } = Astro.props;
+---
+
+<header
+  class="digital-compare-intro policy-tool-heading"
+  data-english-edition={edition}
+>
+  <div>
+    <h1>{title}</h1>
+    {(description || Astro.slots.has('description')) && (
+      <p class="digital-compare-deck">
+        <slot name="description">{description}</slot>
+      </p>
+    )}
+    <slot />
+  </div>
+  <span class="digital-compare-emblem" aria-hidden="true">
+    <Icon name={icon} />
+  </span>
+</header>

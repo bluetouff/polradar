@@ -1,4 +1,5 @@
 ---
+import PolicyToolHeading from '../../../components/PolicyToolHeading.astro';
 import Base from '../../../layouts/Base.astro';
 import EnglishEvidenceSource from '../../../components/EnglishEvidenceSource.astro';
 import { englishDate } from '../../../lib/english';
@@ -30,45 +31,27 @@ const revisionLink = '#revision=' + sourceCommit;
   language="en"
   title="Retirement age and contribution rules"
   description="Compare Marine Le Pen and Gabriel Attal’s pension proposals across five criteria, with the original passages and exact versions."
-  mainClass="en-shell en-evidence"
+  mainClass="en-shell en-evidence policy-tool-page"
   frenchPath="/questions/retraites-conditions-depart/"
 >
-  <header class="page-title en-heading" data-english-edition={sourceCommit}>
-    <p class="en-kicker">
-      <a href="/en/compare/">Compare</a> / Pensions
-    </p>
-    <h1>Retirement age and contribution rules</h1>
-    <p>
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="/en/compare/">Compare</a> / Pensions
+  </nav>
+  <PolicyToolHeading
+    title="Retirement age and contribution rules"
+    icon="retraites"
+    edition={sourceCommit}
+  >
+    <Fragment slot="description">
       Marine Le Pen and Gabriel Attal propose different ways to decide when
       people can draw a pension. The table follows the conditions and exceptions
       in each campaign document.
-    </p>
+    </Fragment>
     <p class="en-note">
       Sources reviewed <time datetime={reviewed}>{englishDate(reviewed)}</time>
     </p>
     <p class="en-edition-alert" role="status" hidden></p>
-  </header>
-
-  <section class="en-columns" aria-label="Document coverage">
-    {rows.map((entry) => (
-      <div class="en-panel en-stack" id={entry.candidate}>
-        <h2>{entry.author}</h2>
-        <p>
-          <strong class="en-evidence-count">
-            {entry.numerator}
-            {entry.denominator !== null && <> / {entry.denominator}</>}
-          </strong>{' '}
-          <span class="en-note">criteria documented</span>
-        </p>
-        <p class="en-note">
-          <a href={entry.originalUrl} hreflang="fr">
-            Cited version (French)
-          </a>{' '}
-          · {entry.versionId}
-        </p>
-      </div>
-    ))}
-  </section>
+  </PolicyToolHeading>
 
   <section class="en-panel en-stack" aria-labelledby="pension-criteria">
     <h2 id="pension-criteria">Five pension criteria</h2>
@@ -119,6 +102,27 @@ const revisionLink = '#revision=' + sourceCommit;
         How the criteria are counted
       </a>
     </p>
+  </section>
+
+  <section class="en-columns" aria-label="Document coverage">
+    {rows.map((entry) => (
+      <div class="en-panel en-stack" id={entry.candidate}>
+        <h2>{entry.author}</h2>
+        <p>
+          <strong class="en-evidence-count">
+            {entry.numerator}
+            {entry.denominator !== null && <> / {entry.denominator}</>}
+          </strong>{' '}
+          <span class="en-note">criteria documented</span>
+        </p>
+        <p class="en-note">
+          <a href={entry.originalUrl} hreflang="fr">
+            Cited version (French)
+          </a>{' '}
+          · {entry.versionId}
+        </p>
+      </div>
+    ))}
   </section>
 
   <section

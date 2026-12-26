@@ -1,4 +1,5 @@
 ---
+import PolicyToolHeading from '../../../components/PolicyToolHeading.astro';
 import Base from '../../../layouts/Base.astro';
 import { everydayCoverageById } from '../../../lib/everyday-data';
 import { everydayTools } from '../../../lib/everyday-tools.mjs';
@@ -36,32 +37,26 @@ import '../../../styles/english.css';
   language="en"
   title="French policy simulators"
   description="Compare French rules and documented campaign proposals on pay, tax, bills and retirement."
-  mainClass="en-shell"
+  mainClass="en-shell policy-tool-page"
 >
-  <header class="daily-hero">
-    <div>
-      <div class="daily-hero-title">
-        <span class="daily-hero-icon" aria-hidden="true">
-          <Icon name="fiscalite" />
-        </span>
-        <h1>French policy simulators</h1>
-      </div>
-      <p>
-        Compare the rules in force with documented proposals. The calculators
-        show their assumptions and link to the original sources.
-      </p>
-    </div>
-    <nav aria-label="Everyday policy questions">
-      {groups.map(({ id, title }) => (
-        <a href={'#everyday-' + id}>
-          <span>{title}</span> <Icon name="arrow" />
-        </a>
-      ))}
-      <a href="#calculators">
-        <span>Calculators</span> <Icon name="arrow" />
+  <PolicyToolHeading
+    title="French policy simulators"
+    description="Compare the rules in force with documented proposals. The calculators show their assumptions and link to the original sources."
+    icon="fiscalite"
+  />
+  <nav
+    class="policy-tool-links daily-jump-links"
+    aria-label="Everyday policy questions"
+  >
+    <a class="daily-calculator-link" href="#calculators">
+      <span>Calculators</span> <Icon name="arrow" />
+    </a>
+    {groups.map(({ id, title }) => (
+      <a href={'#everyday-' + id}>
+        <span>{title}</span> <Icon name="arrow" />
       </a>
-    </nav>
-  </header>
+    ))}
+  </nav>
   <section
     class="en-stack"
     id="everyday-policy"

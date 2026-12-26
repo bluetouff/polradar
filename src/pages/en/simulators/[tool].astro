@@ -1,4 +1,5 @@
 ---
+import PolicyToolHeading from '../../../components/PolicyToolHeading.astro';
 import { englishDocumentAuthor } from '../../../lib/english-document-author.mjs';
 import Base from '../../../layouts/Base.astro';
 import EverydayCoverage from '../../../components/EverydayCoverage.astro';
@@ -93,7 +94,7 @@ const rows = [
   language="en"
   title={presentation.title}
   description={presentation.summary}
-  mainClass="en-shell"
+  mainClass="en-shell policy-tool-page"
 >
   <nav class="breadcrumbs" aria-label="Breadcrumb">
     <a href={englishSimulatorPath}>Simulators</a>
@@ -104,22 +105,22 @@ const rows = [
       </>
     )}
   </nav>
-  <header class="page-title en-heading">
-    <h1>{presentation.title}</h1>
-    <p>{presentation.summary}</p>
-    {key === 'impot-sur-le-revenu' && (
-      <a href="/en/simulators/income-tax-indexation/">
-        Compare a freeze and indexation of the tax bands
-      </a>
-    )}
-  </header>
+  <PolicyToolHeading
+    title={presentation.title}
+    description={presentation.summary}
+    icon={simulator.icon}
+  />
   <EverydayCoverage
     {coverage}
     language="en"
     positionsHref="#related-proposals"
-    calculationHref="#case-title"
   />
   <HouseholdCalculator {simulator} {rows} language="en" />
+  {key === 'impot-sur-le-revenu' && (
+    <a href="/en/simulators/income-tax-indexation/">
+      Compare a freeze and indexation of the tax bands
+    </a>
+  )}
   <SimulatorProposals
     id="related-proposals"
     heading="Proposals from candidates and parties"

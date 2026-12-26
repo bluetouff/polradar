@@ -83,11 +83,6 @@ const delta = (value: number) =>
         <h2 id="tax-controls-title">
           {english ? 'Household income' : 'Revenu du foyer'}
         </h2>
-        <p id="tax-scope">
-          {english
-            ? 'The estimate is for a single person with no children who is tax resident in metropolitan France and has one tax share. Enter annual income after applicable deductions and allowances.'
-            : 'Une personne seule domiciliée fiscalement en France métropolitaine, sans enfant et avec une part fiscale. Saisissez le montant annuel après les déductions et abattements applicables.'}
-        </p>
         <form id="tax-scenario-form" hidden>
           <label for="taxable-income">
             {english
@@ -116,6 +111,11 @@ const delta = (value: number) =>
               : `De 0 à ${money(incomeTaxLimit)}, en euros entiers.`}
           </p>
         </form>
+        <p id="tax-scope">
+          {english
+            ? 'The estimate is for a single person with no children who is tax resident in metropolitan France and has one tax share. Enter annual income after applicable deductions and allowances.'
+            : 'Une personne seule domiciliée fiscalement en France métropolitaine, sans enfant et avec une part fiscale. Saisissez le montant annuel après les déductions et abattements applicables.'}
+        </p>
         <noscript>
           <p>
             {english

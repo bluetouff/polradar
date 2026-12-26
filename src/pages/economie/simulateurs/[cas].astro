@@ -1,6 +1,6 @@
 ---
 import Base from '../../../layouts/Base.astro';
-import Icon from '../../../components/Icon.astro';
+import PolicyToolHeading from '../../../components/PolicyToolHeading.astro';
 import EverydayCoverage from '../../../components/EverydayCoverage.astro';
 import EverydayMissingPositions from '../../../components/EverydayMissingPositions.astro';
 import SimulatorProposals from '../../../components/SimulatorProposals.astro';
@@ -65,26 +65,19 @@ const rows = [
   title={simulator.title + ' · Simulateurs du quotidien'}
   description={simulator.summary}
   section="/economie/simulateurs/"
+  mainClass="policy-tool-page"
 >
   <nav class="breadcrumbs" aria-label="Fil d’Ariane">
     <a href="/economie/simulateurs/">Mon quotidien</a>
     <span aria-hidden="true">/</span>
     <span>{simulator.title}</span>
   </nav>
-  <header class="page-title feature-title">
-    <span class="feature-emblem">
-      <Icon name={simulator.icon} />
-    </span>
-    <div>
-      <h1>{simulator.title}</h1>
-      <p>{simulator.summary}</p>
-    </div>
-  </header>
-  <EverydayCoverage
-    {coverage}
-    positionsHref="#propositions-associees"
-    calculationHref="#case-title"
+  <PolicyToolHeading
+    title={simulator.title}
+    description={simulator.summary}
+    icon={simulator.icon}
   />
+  <EverydayCoverage {coverage} positionsHref="#propositions-associees" />
   <HouseholdCalculator {simulator} {rows} />
 
   <SimulatorProposals
