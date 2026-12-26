@@ -1,75 +1,64 @@
 @media screen {
-  main > .measure-hero {
-    --corner-inset: 0.8rem;
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    align-items: start;
-    gap: clamp(0.65rem, 2vw, 1.25rem);
-    padding: clamp(0.95rem, 2.8vw, 1.8rem);
-    padding-inline-end: max(2.1rem, 2.8vw);
-    border: 1px solid var(--carbon-edge, #426467);
-    border-radius: var(--surface-radius);
-    color: var(--carbon-bright, #edf4f2);
-    background:
-      radial-gradient(
-        ellipse at 100% 90%,
-        var(--carbon-selected, #2f5658),
-        transparent 62%
-      ),
-      var(--carbon-raised, #192d38);
+  .proposal-record-page .proposal-heading {
+    grid-template-columns: minmax(0, 1fr) clamp(2.4rem, 9vw, 6rem);
+    gap: 0.4rem clamp(0.65rem, 2vw, 1.4rem);
+    margin-block: 0;
+    padding: clamp(0.62rem, 1.5vw, 1.2rem) clamp(0.7rem, 2.4vw, 2rem);
+    color: var(--digital-ink);
+    background: var(--digital-paper);
+    border: 0;
+    border-block: 1px solid var(--digital-rule);
+    border-inline-start: 3px solid var(--digital-accent);
+    border-radius: 0;
+    box-shadow: none;
     overflow-wrap: anywhere;
   }
-  .measure-emblem {
-    display: grid;
-    place-items: center;
-    inline-size: clamp(2.05rem, 4.5vw, 3.15rem);
-    block-size: clamp(2.05rem, 4.5vw, 3.15rem);
-    border: 1px solid var(--carbon-edge, #658c8e);
-    border-radius: 0.6rem 0.22rem 0.6rem 0.6rem;
-    color: var(--carbon-silver, #bbe3dd);
-    background: var(--carbon-wash, #c4eddf12);
+  .proposal-record-page .proposal-heading.page-title::after {
+    content: none;
   }
-  .measure-emblem .icon {
-    inline-size: clamp(1.05rem, 2.3vw, 1.5rem);
-    block-size: clamp(1.05rem, 2.3vw, 1.5rem);
+  .proposal-record-page .proposal-heading > div {
+    display: block;
   }
-  .measure-hero h1 {
-    max-inline-size: 66ch;
-    margin: 0.32rem 0 0.55rem;
-    color: inherit;
-    font: 400 clamp(1.5rem, 2.15vw, 1.75rem)/1.22 var(--serif);
-    text-wrap: pretty;
+  .proposal-heading h1 {
+    max-inline-size: 64ch;
   }
-  main > .measure-hero p {
-    margin: 0.35rem 0 0;
-    color: var(--carbon-silver, #cee0e0);
-    font-size: 0.9rem;
+  .proposal-record-page .proposal-heading p {
+    margin: 0.3rem 0 0;
+    color: var(--digital-muted);
+    font-size: 0.84rem;
+    line-height: 1.4;
   }
-  main > .measure-hero .measure-meta {
-    margin: 0 0 0.2rem;
-    gap: 0.35rem 0.7rem;
-    color: var(--carbon-bright, #edf4f2);
-    font-weight: 620;
+  .proposal-record-page .proposal-heading .proposal-identity {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 0.6rem;
+    margin: 0;
+    color: var(--digital-ink);
+    font-weight: 650;
   }
-  .measure-hero .measure-meta .tag {
-    padding: 0.2rem 0.45rem;
-    border: 1px solid var(--carbon-edge, #76979d);
-    border-radius: 0.28rem;
-    color: var(--carbon-bright, #e4f3f3);
-    background: var(--carbon-raised, #2a474c);
+  .proposal-heading .proposal-identity .tag {
+    max-inline-size: 100%;
+    padding: 0.15rem 0.4rem;
+    border: 1px solid var(--digital-rule);
+    border-radius: 0.25rem;
+    color: var(--digital-accent);
+    background: var(--digital-wash);
+    font: 650 0.74rem/1.35 var(--sans);
+    letter-spacing: normal;
     white-space: normal;
   }
-  .measure-hero .measure-meta .tag.archive {
-    color: var(--carbon-bright, #192d38);
-    background: var(--carbon-raised, #d4e5e4);
+  .proposal-record-page .proposal-heading .digital-compare-emblem {
+    grid-area: auto;
+    width: min(100%, 3.65rem);
+    color: var(--digital-accent);
   }
-  .measure-hero a:hover {
-    color: var(--carbon-silver, #b9e1dd);
-  }
-  .measure-hero a:focus-visible {
-    outline-color: var(--carbon-signal, #b9e1dd);
+  .proposal-heading .digital-compare-emblem .icon {
+    width: 52%;
+    height: 52%;
   }
   .measure-detail-layout {
+    margin-block-start: 0.75rem;
     grid-template-columns: minmax(0, 1fr) minmax(14.75rem, 21rem);
     align-items: start;
     gap: clamp(0.85rem, 2.8vw, 2rem);
@@ -81,14 +70,14 @@
     min-inline-size: 0;
     overflow-wrap: anywhere;
   }
-  .measure-intro {
-    padding: var(--measure-inset);
-    border: 1px solid var(--line);
-    border-inline-start: 3px solid var(--accent);
-    border-radius: var(--surface-radius);
-    background: var(--light);
+  .measure-intro,
+  .proposal-context {
+    padding: clamp(0.75rem, 2vw, 1.35rem);
+    border: 1px solid var(--digital-rule);
+    border-radius: 0.38rem;
+    background: var(--digital-paper);
   }
-  .measure-intro .measure-lead {
+  :is(.measure-intro, .proposal-context) .measure-lead {
     max-inline-size: 65ch;
     margin: 0;
     font: 400 clamp(1.06rem, 1.35vw, 1.23rem)/1.52 var(--serif);
@@ -96,26 +85,25 @@
   .measure-jumps {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.35rem;
-    margin-block-start: 0.8rem;
+    gap: 0 0.65rem;
+    margin-block: 0.3rem 0.5rem;
   }
   .measure-jumps a {
     display: inline-flex;
     align-items: center;
     gap: 0.45rem;
     min-block-size: var(--target-size);
-    padding: 0.35rem 0.65rem;
-    border: 1px solid var(--line);
-    border-radius: 0.35rem;
-    background: var(--sheet);
-    color: var(--accent);
+    padding-inline: 0.2rem;
+    color: var(--digital-accent);
     font-size: 0.84rem;
     font-weight: 620;
     line-height: 1.35;
-    text-decoration: none;
+    text-underline-offset: 0.18em;
   }
-  .measure-jumps a:is(:hover, :focus-visible) {
-    text-decoration: underline;
+  .measure-jumps a:first-child {
+    padding-inline: 0.55rem;
+    border-radius: 0.25rem;
+    background: var(--digital-wash);
   }
   .measure-jumps a .icon {
     inline-size: 1rem;
@@ -176,6 +164,81 @@
   .measure-panel .precise-sources p {
     margin-block: 0.38rem 0;
     font-size: 0.9rem;
+  }
+  .proposal-record-page .proposal-evidence {
+    gap: 0.45rem;
+    padding: 0.5rem 0 0;
+    border: 0;
+    border-block-start: 2px solid var(--digital-accent);
+    border-radius: 0;
+    background: transparent;
+  }
+  .proposal-record-page .proposal-evidence .register-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.55rem;
+    margin: 0;
+    padding: 0 0 0.4rem;
+    border: 0;
+  }
+  .proposal-evidence .register-heading h2 {
+    margin: 0;
+    font: 575 clamp(1.3rem, 2.1vw, 1.65rem)/1.2 var(--serif);
+    scroll-margin-block-start: 0.8rem;
+  }
+  .proposal-evidence .register-heading .icon {
+    color: var(--digital-accent);
+  }
+  .proposal-record-page .proposal-evidence :is(.precise-sources, .en-sources) {
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+  }
+  .proposal-record-page
+    .proposal-evidence
+    :is(.precise-sources, .en-sources)
+    > li {
+    padding: 0.5rem clamp(0.65rem, 2.4vw, 1.15rem) 0.75rem;
+    border: 1px solid var(--digital-rule);
+    border-inline-start: 2px solid var(--digital-accent);
+    border-radius: 0.35rem;
+    background: var(--digital-paper);
+  }
+  .proposal-record-page .proposal-evidence li > a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: var(--target-size);
+    color: var(--digital-accent);
+    font-weight: 650;
+    text-underline-offset: 0.18em;
+    overflow-wrap: anywhere;
+  }
+  .proposal-record-page
+    .proposal-evidence
+    :is(.proposal-locator, .en-source-locator) {
+    max-inline-size: 78ch;
+    margin-block-start: 0.12rem;
+    color: var(--digital-ink);
+    font-size: 0.91rem;
+    line-height: 1.48;
+  }
+  .proposal-evidence summary {
+    align-content: center;
+    min-block-size: var(--target-size);
+    color: var(--digital-accent);
+    cursor: pointer;
+  }
+  .proposal-evidence :is([id='record-sources'], li[id]):target {
+    scroll-margin-block-start: 0.8rem;
+  }
+  .proposal-evidence li[id]:target {
+    outline: 2px solid var(--digital-accent);
+    outline-offset: -2px;
+  }
+  .proposal-record-page .en-record > .measure-jumps,
+  .proposal-record-page .measure-record > .measure-jumps {
+    margin-block: 0;
   }
   .measure-source-meta {
     display: flex;
@@ -288,10 +351,19 @@
       display: inline-flex;
     }
   }
-  @media (max-width: 37em) {
-    main > .measure-hero {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 0.45rem;
+  @media (max-width: 39rem) {
+    .proposal-record-page .proposal-heading > div {
+      display: contents;
+    }
+    .proposal-heading > div > :not(.proposal-identity) {
+      grid-column: 1 / -1;
+    }
+    .proposal-record-page .proposal-heading .digital-compare-emblem {
+      grid-area: 1 / 2;
+      width: min(100%, 2.45rem);
+    }
+    .proposal-record-page .proposal-heading h1 {
+      margin-block: 0;
     }
   }
 }
