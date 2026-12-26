@@ -8,6 +8,8 @@ import MeasureCosting from '../../../components/MeasureCosting.astro';
 import MeasureFigures from '../../../components/MeasureFigures.astro';
 import { relationsFor } from '../../../lib/documentary-relations';
 import Base from '../../../layouts/Base.astro';
+import ProposalHeading from '../../../components/ProposalHeading.astro';
+import Icon from '../../../components/Icon.astro';
 import { programmeEdition } from '../../../lib/english-programme-editions';
 import EnglishSource from '../../../components/EnglishSource.astro';
 import { collectiveLabel } from '../../../lib/attribution.mjs';
@@ -160,10 +162,13 @@ const edition = detail
   title={policy.title + ' · ' + author}
   description={policy.summary}
   lastModified={currentVersion?.recordedAt ?? undefined}
-  mainClass="en-shell"
+  mainClass="en-shell proposal-record-page"
 >
-  <nav class="en-chips" aria-label="Breadcrumb">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
     <a href={englishCandidatePath(candidate.id)}>{candidate.name}</a>
+    {(measure.scope === 'archive' || topic) && (
+      <span aria-hidden="true">/</span>
+    )}
     {measure.scope === 'archive' ? (
       <a href="/en/archive/">2022 policy archive</a>
     ) : (
@@ -178,13 +183,50 @@ const edition = detail
     data-policy-version={policy.versionId}
     data-policy-detail={detail ? '' : undefined}
   >
-    <header class="page-title en-heading">
-      <p class="en-chips">
-        <span class="en-chip">{policy.scope}</span>
+    <ProposalHeading title={policy.title} icon={measure.theme}>
+      <p slot="identity" class="proposal-identity">
         <span data-offline-author>{author}</span>
+        <span class="tag">{policy.scope}</span>
       </p>
-      <h1>{policy.title}</h1>
-      <p data-offline-description>{policy.summary}</p>
+    </ProposalHeading>
+    <section
+      class="en-stack proposal-evidence"
+      aria-labelledby="record-sources"
+    >
+      <div class="register-heading">
+        <h2 id="record-sources" tabindex="-1">
+          Original sources
+        </h2>
+        <Icon name="source" />
+      </div>
+      <ul class="en-sources" role="list">
+        {sourceLinks.map((source, index) => (
+          <li id={'record-source-' + (index + 1)}>
+            <EnglishSource source={source} />
+            {source.checked && (
+              <p class="en-note">
+                Accessed{' '}
+                <time datetime={source.checked}>
+                  {englishDate(source.checked)}
+                </time>
+              </p>
+            )}
+          </li>
+        ))}
+      </ul>
+    </section>
+    <nav class="measure-jumps" aria-label="On this record">
+      <a href="#record-sources">
+        <Icon name="source" /> Sources
+      </a>
+      <a href="#record-versions">
+        <Icon name="historique" /> Versions
+      </a>
+    </nav>
+    <div class="proposal-context en-stack">
+      <p class="measure-lead" data-offline-description>
+        {policy.summary}
+      </p>
       {edition.lang === 'en' ? (
         <p class="en-note">{edition.text}</p>
       ) : (
@@ -193,7 +235,7 @@ const edition = detail
           <p lang="fr">{edition.text}</p>
         </details>
       )}
-    </header>
+    </div>
     {!detail && requiresDetail && (
       <p class="en-note">
         See the{' '}
@@ -218,24 +260,6 @@ const edition = detail
         </dl>
       </section>
     )}
-    <section class="en-panel en-stack" aria-labelledby="record-sources">
-      <h2 id="record-sources">Original sources</h2>
-      <ul class="en-sources">
-        {sourceLinks.map((source, index) => (
-          <li id={'record-source-' + (index + 1)}>
-            <EnglishSource source={source} />
-            {source.checked && (
-              <p class="en-note">
-                Accessed{' '}
-                <time datetime={source.checked}>
-                  {englishDate(source.checked)}
-                </time>
-              </p>
-            )}
-          </li>
-        ))}
-      </ul>
-    </section>
     {evidence.length > 0 && (
       <EvidenceLinks
         language="en"
@@ -246,7 +270,9 @@ const edition = detail
       </EvidenceLinks>
     )}
     <section class="en-panel en-stack" aria-labelledby="record-versions">
-      <h2 id="record-versions">Record versions</h2>
+      <h2 id="record-versions" tabindex="-1">
+        Record versions
+      </h2>
       <p>
         Version {measure.revision} · Checked{' '}
         <time datetime={measure.checked}>{policy.checked}</time>
@@ -342,7 +368,7 @@ const edition = detail
 
 <style>
   .en-record {
-    max-width: 46rem;
+    max-width: 64rem;
   }
 
   .en-record-fields {

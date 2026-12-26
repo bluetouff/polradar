@@ -29,7 +29,7 @@ import { proposalTracks } from '../../lib/proposal-data';
 import { voteCases } from '../../lib/votes-data';
 import { scenariosForMeasure } from '../../lib/economic-scenarios';
 import { englishPolicy } from '../../lib/english';
-import '../../styles/measure-page.css';
+import ProposalHeading from '../../components/ProposalHeading.astro';
 import {
   measures,
   measureVersions,
@@ -273,6 +273,7 @@ const related = [
   alternatePath={alternatePath}
   lastModified={versions.at(-1)?.recordedAt ?? undefined}
   section="/mesures/"
+  mainClass="proposal-record-page"
 >
   <div class="breadcrumbs">
     <a href="/mesures/">Mesures</a>
@@ -285,39 +286,130 @@ const related = [
     <span>/</span>
     <a href={`/themes/${theme.id}/`}>{theme.label}</a>
   </div>
-  <header class="page-title measure-hero editorial-corner">
-    <span class="measure-emblem" aria-hidden="true">
-      <Icon name={theme.id} />
-    </span>
-    <div class="measure-hero-text">
-      <p class="measure-meta">
-        {collective ?? candidate.name}{' '}
-        <span class:list={['tag', { archive: measure.scope === 'archive' }]}>
-          {scopes[measure.scope]}
-          {!collective &&
-            candidate.withdrawnOn &&
-            measure.scope !== 'archive' &&
-            ' · candidature retirée le ' + formatDate(candidate.withdrawnOn)}
-        </span>
-      </p>
-      <h1>{presentation?.title ?? measure.title}</h1>
-      {collective && (
-        <p>
-          {collective === unspecifiedCollective &&
-            'L’auteur de la proposition reste à préciser. '}
-          <a href={`/candidats/${candidate.id}/`}>
-            Dossier de {candidate.name}
-          </a>
-        </p>
-      )}
+  <ProposalHeading title={presentation?.title ?? measure.title} icon={theme.id}>
+    <p slot="identity" class="measure-meta proposal-identity">
+      {collective ?? candidate.name}{' '}
+      <span class:list={['tag', { archive: measure.scope === 'archive' }]}>
+        {scopes[measure.scope]}
+        {!collective &&
+          candidate.withdrawnOn &&
+          measure.scope !== 'archive' &&
+          ' · candidature retirée le ' + formatDate(candidate.withdrawnOn)}
+      </span>
+    </p>
+    {collective && (
       <p>
-        {measure.edition} · Vérification éditoriale de la fiche le{' '}
-        <time datetime={measure.checked}>{formatDate(measure.checked)}</time>
+        {collective === unspecifiedCollective &&
+          'L’auteur de la proposition reste à préciser. '}
+        <a href={`/candidats/${candidate.id}/`}>Dossier de {candidate.name}</a>
       </p>
-    </div>
-  </header>
+    )}
+    <p>
+      {measure.edition} · Vérification éditoriale de la fiche le{' '}
+      <time datetime={measure.checked}>{formatDate(measure.checked)}</time>
+    </p>
+  </ProposalHeading>
   <div class="measure-detail-layout">
     <article class="measure-record">
+      <section
+        class="measure-panel measure-references proposal-evidence"
+        aria-labelledby="sources"
+      >
+        <div class="register-heading">
+          <h2 id="sources" tabindex="-1">
+            Références
+          </h2>
+          <Icon name="source" />
+        </div>
+        <ul class="precise-sources" role="list">
+          {measure.sourceRefs.map((ref) => {
+            const source = sourceById(ref.sourceId);
+            const credit = collective ? documentCredit(ref.sourceId) : null;
+            const first = refsBySource.get(ref.sourceId)?.[0] === ref;
+            return (
+              <li id={first ? referenceId(ref.sourceId) : undefined}>
+                <a
+                  href={sourceHref(ref)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {source.title}
+                  <Icon name="external" />
+                </a>
+                <p class="proposal-locator">{ref.locator}</p>
+                {credit && (
+                  <p>
+                    Auteur du document · {credit.author}. {credit.locator}
+                  </p>
+                )}
+                <div class="measure-source-meta">
+                  {(source.published || source.publishedYear) && (
+                    <span>
+                      Publication du document ·{' '}
+                      {source.published ? (
+                        <time datetime={source.published}>
+                          {formatDate(source.published)}
+                        </time>
+                      ) : (
+                        source.publishedYear
+                      )}
+                      {source.publicationReference && (
+                        <>
+                          {' '}
+                          ·{' '}
+                          <a href={source.publicationReference}>
+                            Notice de l’éditeur
+                          </a>
+                        </>
+                      )}
+                    </span>
+                  )}
+                  {source.updated && (
+                    <span>
+                      Mise à jour du document :{' '}
+                      <time datetime={source.updated}>
+                        {formatDate(source.updated)}
+                      </time>
+                    </span>
+                  )}
+                  <span>
+                    Source consultée le{' '}
+                    <time datetime={source.checked}>
+                      {formatDate(source.checked)}
+                    </time>
+                  </span>
+                </div>
+                {source.updated && source.updated > measure.checked && (
+                  <p class="documentary-note">
+                    La mise à jour déclarée de cette source est postérieure à la
+                    vérification de la fiche du {formatDate(measure.checked)}.
+                    La date de consultation indique le dernier accès au
+                    document. Elle ne vaut pas relecture de la fiche.
+                  </p>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+      <nav class="measure-jumps" aria-label="Accès dans cette fiche">
+        <a href="#sources">
+          <Icon name="source" /> Références
+        </a>
+        {legalPaths.length > 0 && (
+          <a href="#preuve-comparaison-droit">
+            <Icon name="institutions" /> Parcours juridique
+          </a>
+        )}
+        {otherProofRelations.length > 0 && (
+          <a href="#preuves">
+            <Icon name="layers" /> Explorer le dossier de preuves
+          </a>
+        )}
+        <a href="#actions-fiche" class="measure-jump-actions">
+          <Icon name="suivi" /> Suivi et hors ligne
+        </a>
+      </nav>
       <div class="measure-intro">
         <p class="measure-lead">{lead}</p>
         {relatedReading && (
@@ -325,24 +417,6 @@ const related = [
             <a href={relatedReading.href}>{relatedReading.label}</a>
           </p>
         )}
-        <nav class="measure-jumps" aria-label="Accès dans cette fiche">
-          <a href="#sources">
-            <Icon name="source" /> Références
-          </a>
-          {legalPaths.length > 0 && (
-            <a href="#preuve-comparaison-droit">
-              <Icon name="institutions" /> Parcours juridique
-            </a>
-          )}
-          {otherProofRelations.length > 0 && (
-            <a href="#preuves">
-              <Icon name="layers" /> Explorer le dossier de preuves
-            </a>
-          )}
-          <a href="#actions-fiche" class="measure-jump-actions">
-            <Icon name="suivi" /> Suivi et hors ligne
-          </a>
-        </nav>
         {unspecified.length > 0 && (
           <p class="measure-missing">
             Informations non renseignées dans cette fiche ·{' '}
@@ -434,85 +508,6 @@ const related = [
           row.relatedMeasures?.includes(measure.id),
         )}
       />
-      <section
-        class="measure-panel measure-references"
-        aria-labelledby="sources"
-      >
-        <div class="register-heading">
-          <h2 id="sources">Références</h2>
-          <Icon name="source" />
-        </div>
-        <ul class="precise-sources">
-          {measure.sourceRefs.map((ref) => {
-            const source = sourceById(ref.sourceId);
-            const credit = collective ? documentCredit(ref.sourceId) : null;
-            const first = refsBySource.get(ref.sourceId)?.[0] === ref;
-            return (
-              <li id={first ? referenceId(ref.sourceId) : undefined}>
-                <a
-                  href={sourceHref(ref)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  {source.title}
-                  <Icon name="external" />
-                </a>
-                <p>{ref.locator}</p>
-                {credit && (
-                  <p>
-                    Auteur du document · {credit.author}. {credit.locator}
-                  </p>
-                )}
-                <div class="measure-source-meta">
-                  {(source.published || source.publishedYear) && (
-                    <span>
-                      Publication du document ·{' '}
-                      {source.published ? (
-                        <time datetime={source.published}>
-                          {formatDate(source.published)}
-                        </time>
-                      ) : (
-                        source.publishedYear
-                      )}
-                      {source.publicationReference && (
-                        <>
-                          {' '}
-                          ·{' '}
-                          <a href={source.publicationReference}>
-                            Notice de l’éditeur
-                          </a>
-                        </>
-                      )}
-                    </span>
-                  )}
-                  {source.updated && (
-                    <span>
-                      Mise à jour du document :{' '}
-                      <time datetime={source.updated}>
-                        {formatDate(source.updated)}
-                      </time>
-                    </span>
-                  )}
-                  <span>
-                    Source consultée le{' '}
-                    <time datetime={source.checked}>
-                      {formatDate(source.checked)}
-                    </time>
-                  </span>
-                </div>
-                {source.updated && source.updated > measure.checked && (
-                  <p class="documentary-note">
-                    La mise à jour déclarée de cette source est postérieure à la
-                    vérification de la fiche du {formatDate(measure.checked)}.
-                    La date de consultation indique le dernier accès au
-                    document. Elle ne vaut pas relecture de la fiche.
-                  </p>
-                )}
-              </li>
-            );
-          })}
-        </ul>
-      </section>
       {proofRelations.length > 0 && (
         <EvidenceLinks
           relations={otherProofRelations}

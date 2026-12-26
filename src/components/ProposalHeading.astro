@@ -1,0 +1,22 @@
+---
+import Icon from './Icon.astro';
+import '../styles/digital-edition.css';
+import '../styles/measure-page.css';
+
+interface Props {
+  title: string;
+  icon: string;
+}
+const { title, icon } = Astro.props;
+---
+
+<header class="page-title digital-compare-intro proposal-heading">
+  <div>
+    <slot name="identity" />
+    <h1>{title}</h1>
+    <slot />
+  </div>
+  <span class="digital-compare-emblem" aria-hidden="true">
+    <Icon name={icon} />
+  </span>
+</header>
