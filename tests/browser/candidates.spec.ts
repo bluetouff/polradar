@@ -287,9 +287,10 @@ test('le filtre de statut et la preuve de candidature préservent les retraits',
   const sections = page.locator('.profile-sections');
   await expect(sections).toHaveJSProperty('open', false);
   await sections.locator('summary').press('Enter');
-  const programme = sections.getByRole('link', {
-    name: 'Programme et propositions',
-  });
+  await expect(sections.getByRole('navigation')).toBeVisible();
+  const programme = page
+    .getByRole('navigation', { name: 'Propositions et sources' })
+    .getByRole('link', { name: 'Propositions' });
   await expect(programme).toBeVisible();
   await expect(programme).toHaveAttribute('href', '#mesures-du-candidat');
   await programme.press('Enter');

@@ -1,7 +1,7 @@
 ---
 import Base from '../../../layouts/Base.astro';
-import FollowButton from '../../../components/FollowButton.astro';
-import CandidatePortrait from '../../../components/CandidatePortrait.astro';
+import CandidateProfileHeading from '../../../components/CandidateProfileHeading.astro';
+import CandidateProfileNav from '../../../components/CandidateProfileNav.astro';
 import { consultationData } from '../../../lib/consultation-data';
 import EnglishPolicy from '../../../components/EnglishPolicy.astro';
 import EnglishSource from '../../../components/EnglishSource.astro';
@@ -16,7 +16,6 @@ import { englishBriefs } from '../../../lib/english-briefs';
 import { englishQuestions } from '../../../lib/english-questions';
 import { measures, type Candidate } from '../../../lib/data';
 import { patrimoineProfiles } from '../../../lib/patrimoine.mjs';
-import { portraitFor } from '../../../lib/portraits';
 import {
   englishAffiliation,
   englishBackground,
@@ -53,7 +52,6 @@ interface Props {
 }
 const { candidate, briefs } = Astro.props;
 const affiliation = englishAffiliation(candidate);
-const portrait = portraitFor(candidate.id);
 const status = englishSource(candidate.statusSource);
 const background = englishBackground(candidate);
 const note = englishCandidateNote(candidate);
@@ -105,7 +103,7 @@ const measuresById = new Map(measures.map((measure) => [measure.id, measure]));
     candidate.name +
     ' in the 2027 French presidential election.'
   }
-  mainClass="en-shell en-candidate-dossier"
+  mainClass="en-shell en-candidate-dossier candidate-dossier"
 >
   <nav class="breadcrumbs" aria-label="Breadcrumb">
     <a href="/en/">Home</a>
@@ -114,103 +112,59 @@ const measuresById = new Map(measures.map((measure) => [measure.id, measure]));
     <span aria-hidden="true">/</span>
     <span aria-current="page">{candidate.name}</span>
   </nav>
-  <div class="candidate-cover">
-    <header class="candidate-hero editorial-heading">
-      <figure>
-        <div class="profile-portrait editorial-corner">
-          <CandidatePortrait candidate={candidate} language="en" eager />
-        </div>
-        {portrait && (
-          <figcaption>
-            <a href={'/en/photo-credits/#' + candidate.id}>
-              Photo {portrait.credit.year} · credit
-            </a>
-          </figcaption>
+  <CandidateProfileHeading
+    {candidate}
+    language="en"
+    party={affiliation.name}
+    partyLanguage={affiliation.lang}
+    status={englishStatus(candidate)}
+  >
+    <a href="#candidacy-status">Status and source</a>
+  </CandidateProfileHeading>
+  <CandidateProfileNav
+    {candidate}
+    language="en"
+    proposalsHref="#topics"
+    compareHref={englishComparisonUrl(candidate.id)}
+  >
+    <details data-narrow class="profile-sections">
+      <summary>Contents</summary>
+      <nav class="profile-jumps" aria-label="In this dossier">
+        {consultationData.items.some(
+          (item) => item.candidate === candidate.id,
+        ) && (
+          <a
+            href={'/en/consultations/#candidat=' + candidate.id}
+            aria-label="Questionnaires and replies to organisations"
+          >
+            Questionnaires
+          </a>
         )}
-      </figure>
-      <div class="profile-identity">
-        <p class="profile-party reading-meta" lang={affiliation.lang}>
-          {affiliation.name}
-        </p>
-        <h1>{candidate.name}</h1>
-        <p class="profile-status">{englishStatus(candidate)}</p>
-        <p class="profile-checked">
-          <a href="#candidacy-status">Status and source</a>
-          {' · '} Checked{' '}
-          <time datetime={status.checked}>{englishDate(status.checked)}</time>
-        </p>
-      </div>
-      <div class="profile-intro">
-        <div class="feature-actions">
-          <a class="button primary" href={englishComparisonUrl(candidate.id)}>
-            <Icon name="exchange" /> Compare policies
+        {answers.length > 0 && (
+          <a href="#candidate-answers">Policy questions</a>
+        )}
+        <a href="#activite">Votes and events</a>
+        {programme.length > 0 && (
+          <a href="#programme-review">Programme review</a>
+        )}
+        {briefs.length > 0 && <a href="#candidate-briefs">Campaign briefs</a>}
+        <a href="#background">Background</a>
+        {hasAssetDeclarations && (
+          <a href={'/en/asset-declarations/' + candidate.id + '/'}>
+            Declared assets
           </a>
-          {!candidate.withdrawnOn && (
-            <FollowButton
-              kind="candidate"
-              id={candidate.id}
-              name={candidate.name}
-              language="en"
-            />
-          )}
-          <a class="button" href={frenchPath} hreflang="fr">
-            French dossier
-          </a>
-        </div>
-      </div>
-      <dl class="profile-figures" aria-label="Dossier contents">
-        <div>
-          <dt>
-            <a href="#topics">Current policy records</a>
-          </dt>
-          <dd>{currentCount}</dd>
-        </div>
-        <div>
-          <dt>Topics covered</dt>
-          <dd>
-            {coverage.length}
-            <small> / {englishTopics.length}</small>
-          </dd>
-        </div>
-        <div>
-          <dt>Archive records</dt>
-          <dd>{archives.length}</dd>
-        </div>
-      </dl>
-    </header>
-  </div>
-  <nav class="profile-jumps profile-primary-jumps" aria-label="In this dossier">
-    <a href="#topics" class="profile-primary-jump">
-      <span>Programme and proposals</span>
-      <Icon name="arrow" />
-    </a>
-    {consultationData.items.some((item) => item.candidate === candidate.id) && (
-      <a
-        href={'/en/consultations/#candidat=' + candidate.id}
-        aria-label="Questionnaires and replies to organisations"
-      >
-        Questionnaires
-      </a>
-    )}
-    {answers.length > 0 && <a href="#candidate-answers">Policy questions</a>}
-    <a href="#activite">Votes and events</a>
-    {programme.length > 0 && <a href="#programme-review">Programme review</a>}
-    {briefs.length > 0 && <a href="#candidate-briefs">Campaign briefs</a>}
-    <a href="#background">Background</a>
-    {hasAssetDeclarations && (
-      <a href={'/en/asset-declarations/' + candidate.id + '/'}>
-        Declared assets
-      </a>
-    )}
-    {archives.length > 0 && <a href="#policy-archive">Archive</a>}
-  </nav>
+        )}
+        {archives.length > 0 && <a href="#policy-archive">Archive</a>}
+      </nav>
+    </details>
+  </CandidateProfileNav>
   <div class="candidate-reading-en">
-    <section class="en-panel en-stack" aria-labelledby="topics">
-      <h2 id="topics">Policy record by topic</h2>
-      <p class="en-lede">
-        Browse current policies and positions by topic. Each record links to its
-        original sources.
-      </p>
+    <section class="en-stack profile-policy-record" aria-labelledby="topics">
+      <div class="profile-proposal-heading">
+        <h2 id="topics" tabindex="-1">
+          Policy record by topic
+        </h2>
+      </div>
       {coverage.length ? (
         <ul class="en-list en-topics" role="list">
           {coverage.map(({ id, slug, label, count, excerpts }) => (
@@ -218,10 +172,11 @@ const measuresById = new Map(measures.map((measure) => [measure.id, measure]));
               {excerpts.length ? (
                 <details open={id === firstTopic}>
                   <summary>
+                    <Icon name={id} />
                     {label} <span class="en-chip">{count}</span>
                   </summary>
                   {excerpts.map((item) => (
-                    <EnglishPolicy item={item} />
+                    <EnglishPolicy item={item} sourceFirst />
                   ))}
                   {count > excerpts.length && (
                     <a
@@ -260,6 +215,30 @@ const measuresById = new Map(measures.map((measure) => [measure.id, measure]));
       </a>
     </section>
     <aside class="en-stack" aria-label="Profile and sources">
+      <div class="profile-context">
+        <dl class="profile-figures" aria-label="Dossier contents">
+          <div>
+            <dt>
+              <a href="#topics">Current policy records</a>
+            </dt>
+            <dd>{currentCount}</dd>
+          </div>
+          <div>
+            <dt>Topics covered</dt>
+            <dd>
+              {coverage.length}
+              <small> / {englishTopics.length}</small>
+            </dd>
+          </div>
+          <div>
+            <dt>Archive records</dt>
+            <dd>{archives.length}</dd>
+          </div>
+        </dl>
+        <a href={frenchPath} hreflang="fr">
+          French dossier
+        </a>
+      </div>
       <section class="en-panel en-stack">
         <h2 id="background">Background</h2>
         {background.length ? (
@@ -435,16 +414,7 @@ const measuresById = new Map(measures.map((measure) => [measure.id, measure]));
 
 <style>
   :global(.en-candidate-dossier) {
-    gap: clamp(0.7rem, 1.45vw, 1.3rem);
-  }
-  .breadcrumbs,
-  .candidate-cover,
-  .profile-intro,
-  .profile-primary-jumps {
-    margin-block: 0;
-  }
-  .profile-figures {
-    margin-inline: 0;
+    gap: clamp(0.5rem, 1.45vw, 1.15rem);
   }
   .candidate-reading-en {
     display: grid;
@@ -460,8 +430,10 @@ const measuresById = new Map(measures.map((measure) => [measure.id, measure]));
   .en-topics :global(.en-policy) {
     padding: 0.7rem 0.8rem;
     margin-block-end: 0.65rem;
-    background: var(--carbon-raised, #e6eff07a);
-    border-radius: 0.45rem;
+    border: 1px solid var(--digital-rule);
+    border-inline-start: 2px solid var(--digital-accent);
+    background: var(--digital-paper);
+    border-radius: 0.35rem;
   }
   .en-topics .en-action {
     margin-block-end: 0.65rem;
