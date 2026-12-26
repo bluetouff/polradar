@@ -1,4 +1,5 @@
 ---
+import PolicyToolHeading from '../../../components/PolicyToolHeading.astro';
 import Base from '../../../layouts/Base.astro';
 import EverydayCoverage from '../../../components/EverydayCoverage.astro';
 import EverydayMissingPositions from '../../../components/EverydayMissingPositions.astro';
@@ -44,35 +45,30 @@ const notes: Record<string, string> = {
   language="en"
   title={presentation.title}
   description={presentation.summary}
-  mainClass="en-shell"
+  mainClass="en-shell policy-tool-page"
   frenchPath={presentation.originalUrl}
 >
   <nav class="breadcrumbs" aria-label="Breadcrumb">
     <a href={englishSimulatorPath}>Simulators</a>
   </nav>
-  <header class="page-title en-heading">
-    <h1>{presentation.title}</h1>
-    <p>{presentation.summary} This page covers the general pension scheme.</p>
-  </header>
+  <PolicyToolHeading title={presentation.title} icon="retraites">
+    <Fragment slot="description">
+      {presentation.summary} This page covers the general pension scheme.
+    </Fragment>
+  </PolicyToolHeading>
   <EverydayCoverage
     {coverage}
     language="en"
     positionsHref="#related-proposals"
-    calculationHref="#cohort-title"
   />
   <section class="en-panel en-stack" aria-labelledby="cohort-title">
     <h2 id="cohort-title" tabindex="-1">
       Current rules by date of birth
     </h2>
-    <p>
-      For pensions taking effect from {englishDate(law.effectiveFrom)}. The
-      automatic full rate removes the early retirement reduction. The amount may
-      still be prorated according to the qualifying period.
-    </p>
     <form id="english-cohort-form" class="en-stack" hidden>
       <div class="en-field">
         <label for="english-cohort">Date of birth</label>
-        <select id="english-cohort">
+        <select id="english-cohort" aria-describedby="cohort-scope">
           {law.cohorts.map(({ id, label }) => (
             <option value={id} selected={id === sample.id}>
               {label}
@@ -84,6 +80,11 @@ const notes: Record<string, string> = {
         Show retirement rules
       </button>
     </form>
+    <p id="cohort-scope">
+      For pensions taking effect from {englishDate(law.effectiveFrom)}. The
+      automatic full rate removes the early retirement reduction. The amount may
+      still be prorated according to the qualifying period.
+    </p>
     <p id="english-cohort-status" role="status" class="visually-hidden"></p>
     <div class="en-law-scroll">
       <table class="en-law-table">

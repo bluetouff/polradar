@@ -1,4 +1,5 @@
 ---
+import PolicyToolHeading from '../../components/PolicyToolHeading.astro';
 import Base from '../../layouts/Base.astro';
 import EverydayQuestions from '../../components/EverydayQuestions.astro';
 import { everydayQuestionGroups } from '../../lib/everyday-questions';
@@ -19,34 +20,29 @@ import '../../styles/daily-tools.css';
 <Base
   title="Mon quotidien · Comparer les propositions des candidats"
   section="/economie/simulateurs/"
+  mainClass="policy-tool-page"
   description="Comparez les propositions des candidats sur le salaire, le logement, les soins, les déplacements et la retraite. Retrouvez les sources et les outils de calcul."
 >
-  <header class="daily-hero">
-    <div>
-      <div class="daily-hero-title">
-        <span class="daily-hero-icon" aria-hidden="true">
-          <Icon name="fiscalite" />
-        </span>
-        <h1>Mon quotidien</h1>
-      </div>
-      <p>
-        Choisissez une question pour voir les propositions des candidats côte à
-        côte.
-      </p>
-    </div>
-    <nav aria-label="Questions du quotidien">
-      {everydayQuestionGroups.map(({ id, label }) => (
-        <a href={'#questions-' + id}>
-          <span>{label}</span>
-          <Icon name="arrow" />
-        </a>
-      ))}
-      <a href="#outils-de-calcul">
-        <span>Outils de calcul</span>
+  <PolicyToolHeading
+    title="Mon quotidien"
+    description="Choisissez une question pour voir les propositions des candidats côte à côte."
+    icon="fiscalite"
+  />
+  <nav
+    class="policy-tool-links daily-jump-links"
+    aria-label="Questions du quotidien"
+  >
+    <a class="daily-calculator-link" href="#outils-de-calcul">
+      <span>Outils de calcul</span>
+      <Icon name="arrow" />
+    </a>
+    {everydayQuestionGroups.map(({ id, label }) => (
+      <a href={'#questions-' + id}>
+        <span>{label}</span>
         <Icon name="arrow" />
       </a>
-    </nav>
-  </header>
+    ))}
+  </nav>
 
   <EverydayQuestions groups={everydayQuestionGroups} />
 

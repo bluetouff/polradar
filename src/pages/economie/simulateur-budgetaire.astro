@@ -1,4 +1,5 @@
 ---
+import PolicyToolHeading from '../../components/PolicyToolHeading.astro';
 import PagedResults from '../../components/PagedResults.astro';
 import Base from '../../layouts/Base.astro';
 import { budget, candidates, formatDate, sourceById } from '../../lib/data';
@@ -40,6 +41,7 @@ const measureFormat = new Intl.NumberFormat('fr-FR', {
 <Base
   title="Simulateur des finances publiques"
   section="/economie/finances-publiques/"
+  mainClass="policy-tool-page"
   description="Simulez l’effet d’une variation hypothétique des recettes et dépenses publiques et consultez les chiffrages sourcés des programmes."
 >
   <nav class="breadcrumbs" aria-label="Fil d’Ariane">
@@ -47,17 +49,15 @@ const measureFormat = new Intl.NumberFormat('fr-FR', {
     <span aria-hidden="true">/</span>
     <a href="/economie/scenarios/">Scénarios économiques</a>
   </nav>
-  <header class="page-title">
-    <h1>Simulateur des finances publiques</h1>
-    <p>
+  <PolicyToolHeading
+    title="Simulateur des finances publiques"
+    icon="institutions"
+  >
+    <Fragment slot="description">
       Faites varier les recettes et les dépenses en points de PIB à partir des
       comptes de {budget.year}.
-    </p>
-    <p>
-      Pour comparer la dette sur plusieurs années,
-      <a href="/economie/scenarios/dette/">ouvrir les trajectoires de dette</a>.
-    </p>
-  </header>
+    </Fragment>
+  </PolicyToolHeading>
   <div class="balance-layout">
     <form
       class="balance-controls"
@@ -209,6 +209,10 @@ const measureFormat = new Intl.NumberFormat('fr-FR', {
       </button>
     </section>
   </div>
+  <p>
+    Pour comparer la dette sur plusieurs années,
+    <a href="/economie/scenarios/dette/">ouvrir les trajectoires de dette</a>.
+  </p>
   <section class="section-space" aria-labelledby="programme-amounts-title">
     <div class="register-heading">
       <h2 id="programme-amounts-title">Montants des programmes</h2>

@@ -14,90 +14,21 @@
   display: none !important;
 }
 
-.scenario-head {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  padding: clamp(0.9rem, 3vw, 2rem);
-  border-radius: 0.9rem 0.9rem 0.9rem 0.28rem;
-  background:
-    radial-gradient(
-      ellipse at 87% 90%,
-      var(--carbon-selected, #286b61),
-      transparent 63%
-    ),
-    linear-gradient(
-      122deg,
-      var(--carbon-raised, #0e252a) 4%,
-      var(--carbon-raised, #19393b) 70%,
-      var(--carbon-raised, #1b4e48)
-    );
-  color: var(--carbon-bright, #f1fbf4);
-}
-
-.scenario-head::before {
-  position: absolute;
-  z-index: -1;
-  inset: -65% -15% -84% 38%;
-  background: repeating-radial-gradient(
-    circle at 68% 60%,
-    transparent 0 34px,
-    var(--carbon-wash, #cdf9dc24) 35px,
-    transparent 36px 50px
-  );
-  mask-image: linear-gradient(105deg, transparent 6%, #000 85%);
-  pointer-events: none;
-  content: '';
-}
-
-.scenario-head-inner {
-  display: grid;
-  gap: 0.9rem 1.6rem;
-  align-items: end;
-}
-
-.scenario-with-reference {
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
-}
-
-.scenario-parent {
-  display: inline-flex;
-  align-items: center;
-  min-block-size: var(--target-size, 2.75rem);
-  color: var(--carbon-silver, #c4eadf);
-  font-weight: 650;
-  text-underline-offset: 0.21em;
-}
-
-.scenario-head h1 {
-  color: inherit;
-  font-size: clamp(1.5rem, 3vw, 1.75rem);
-  font-weight: 750;
-  margin: 0;
-  text-wrap: balance;
-}
-
-.scenario-head p {
-  margin: 0.4rem 0 0;
-  max-inline-size: 64ch;
-  color: var(--carbon-silver, #cde7de);
-}
-
 .scenario-reference {
-  display: grid;
-  gap: 0.22rem;
-  padding: 0.75rem 0.9rem;
-  border: 1px solid var(--carbon-rule, #b1e6d580);
-  border-radius: 0.7rem;
-  background: var(--carbon-raised, #193e3bd9);
-  color: var(--carbon-silver, #d3eee3);
-  font-size: 0.9rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.18rem 0.5rem;
+  padding-block: 0.35rem;
+  border-block-end: 1px solid var(--digital-rule);
+  color: var(--digital-muted);
+  font-size: 0.85rem;
+  line-height: 1.4;
 }
 
 .scenario-reference .scenario-number {
-  color: var(--carbon-bright, #f1fbf4);
-  font-size: clamp(1.6rem, 4vw, 2.55rem);
-  line-height: 1.05;
+  color: var(--digital-accent);
+  font-size: 1rem;
 }
 
 .scenario-navigation {
@@ -112,17 +43,17 @@
   align-items: center;
   padding: 0.28rem 0.7rem;
   min-block-size: var(--target-size, 2.75rem);
-  border: 1px solid var(--scenario-line);
+  border: 1px solid var(--digital-rule);
   border-radius: 0.4rem;
-  background: var(--scenario-paper);
-  color: var(--scenario-ink);
+  background: var(--digital-paper);
+  color: var(--digital-ink);
   font-weight: 650;
 }
 
 .scenario-navigation [aria-current] {
-  border-color: var(--carbon-edge, #244e4a);
-  background: var(--carbon-raised, #193e3b);
-  color: var(--carbon-bright, #f1fbf4);
+  border-color: var(--digital-accent);
+  background: var(--digital-wash);
+  color: var(--digital-accent);
 }
 
 .scenario-columns {
@@ -206,13 +137,8 @@
   font-weight: 650;
 }
 
-.scenario-head :is(a, button):focus-visible {
-  outline-color: var(--carbon-signal, #f8d49d);
-}
-
 @media (max-width: 46rem) {
-  .scenario-columns,
-  .scenario-with-reference {
+  .scenario-columns {
     grid-template-columns: minmax(0, 1fr);
   }
 }

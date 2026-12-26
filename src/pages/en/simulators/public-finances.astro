@@ -1,4 +1,5 @@
 ---
+import PolicyToolHeading from '../../../components/PolicyToolHeading.astro';
 import Base from '../../../layouts/Base.astro';
 import { englishDate } from '../../../lib/english';
 import { budget, sourceById } from '../../../lib/data';
@@ -38,15 +39,16 @@ const measures = [
   language="en"
   title={presentation.title}
   description={presentation.summary}
-  mainClass="en-shell"
+  mainClass="en-shell policy-tool-page"
 >
   <nav class="breadcrumbs" aria-label="Breadcrumb">
     <a href={englishSimulatorPath}>Simulators</a>
   </nav>
-  <header class="page-title en-heading">
-    <h1>{presentation.title}</h1>
-    <p>{presentation.summary}</p>
-  </header>
+  <PolicyToolHeading
+    title={presentation.title}
+    description={presentation.summary}
+    icon="institutions"
+  />
   <div class="en-columns">
     <section class="en-panel en-stack" aria-labelledby="public-changes">
       <h2 id="public-changes">Revenue and spending changes</h2>

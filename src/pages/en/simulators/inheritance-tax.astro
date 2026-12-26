@@ -1,4 +1,5 @@
 ---
+import PolicyToolHeading from '../../../components/PolicyToolHeading.astro';
 import { englishDocumentAuthor } from '../../../lib/english-document-author.mjs';
 import Base from '../../../layouts/Base.astro';
 import EverydayCoverage from '../../../components/EverydayCoverage.astro';
@@ -107,7 +108,7 @@ const sourceTitles = [
   language="en"
   title={englishInheritance.title}
   description={englishInheritance.summary}
-  mainClass="en-shell"
+  mainClass="en-shell policy-tool-page"
 >
   <nav class="breadcrumbs" aria-label="Breadcrumb">
     <a href={englishSimulatorPath}>Simulators</a>
@@ -116,15 +117,15 @@ const sourceTitles = [
       Gifts and inheritances
     </a>
   </nav>
-  <header class="page-title en-heading">
-    <h1>{englishInheritance.title}</h1>
-    <p>{englishInheritance.summary}</p>
-  </header>
+  <PolicyToolHeading
+    title={englishInheritance.title}
+    description={englishInheritance.summary}
+    icon="fiscalite"
+  />
   <EverydayCoverage
     {coverage}
     language="en"
     positionsHref="#related-proposals"
-    calculationHref="#case-title"
   />
   <HouseholdCalculator {simulator} {rows} language="en" />
   <SimulatorProposals

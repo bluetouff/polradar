@@ -104,37 +104,19 @@ const retailleau = programmes.find(({ versionId }) =>
       'Source-backed proposals on retirement ages, contributions, physically demanding work and pensions.',
     )}
   >
-    <Fragment slot="reference">
-      <div class="retirement-overview">
-        <p>
-          <strong>
-            {coverage.documented} {t('sur', 'of')} {coverage.total}
-          </strong>
-          {t(
-            'candidatures avec une position individuelle reliée',
-            'candidates with a documented individual position',
-          )}
-        </p>
-        <a
-          class="retirement-overview-primary"
-          href="#autres-propositions-retraites"
-        >
-          {t('Voir les propositions', 'Browse the proposals')}{' '}
-          <Icon name="arrow" class="retirement-jump-icon" />
-        </a>
-        <nav
-          class="retirement-overview-links"
-          aria-label={t('Comparer les retraites', 'Compare pensions')}
-        >
-          <a href="#reperes-retraites">
-            {t('Âges et durées', 'Ages and contributions')}
-          </a>
-          <a href="#retirement-generation">
-            {t('Droit par génération', 'Law by birth cohort')}
-          </a>
-        </nav>
-      </div>
-    </Fragment>
+    <nav
+      slot="lead"
+      class="policy-tool-links"
+      aria-label={t('Comparer les retraites', 'Compare pensions')}
+    >
+      <a href="#autres-propositions-retraites">
+        {t('Voir les propositions', 'Browse the proposals')}
+        <span aria-hidden="true">↓</span>
+      </a>
+      <a href="#retirement-generation">
+        {t('Droit par génération', 'Law by birth cohort')}
+      </a>
+    </nav>
 
     <RetirementTargets {language} />
 
@@ -177,6 +159,15 @@ const retailleau = programmes.find(({ versionId }) =>
       {language}
     />
 
+    <p class="retirement-coverage">
+      <strong>
+        {coverage.documented} {t('sur', 'of')} {coverage.total}
+      </strong>
+      {t(
+        'candidatures avec une position individuelle reliée',
+        'candidates with a documented individual position',
+      )}
+    </p>
     <SimulatorProposals
       id="autres-propositions-retraites"
       heading={t('Propositions par attribution', 'Proposals by author')}
@@ -422,55 +413,13 @@ const retailleau = programmes.find(({ versionId }) =>
 </Base>
 
 <style>
-  .retirement-overview {
-    display: grid;
-    gap: 0.6rem;
+  .retirement-coverage {
+    color: var(--digital-muted);
+    font-size: 0.87rem;
   }
-  .retirement-overview p {
-    margin: 0;
-    font-size: 0.86rem;
-    line-height: 1.4;
-  }
-  .retirement-overview p strong {
-    color: var(--carbon-bright, #f1fbf4);
-    font-size: 1.08rem;
+  .retirement-coverage strong {
+    color: var(--digital-accent);
     font-variant-numeric: tabular-nums;
-  }
-  .retirement-overview-primary {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.7rem;
-    min-block-size: var(--target-size);
-    padding: 0.5rem 0.72rem;
-    border: 1px solid var(--scenario-trail);
-    border-radius: 0.45rem;
-    background: var(--scenario-trail);
-    color: var(--scenario-ink);
-    font-weight: 720;
-    text-decoration: none;
-  }
-  .retirement-overview-primary:hover {
-    background: var(--scenario-paper);
-    color: var(--scenario-ink);
-    text-decoration: underline;
-  }
-  .retirement-overview-primary :global(.retirement-jump-icon) {
-    flex: none;
-    transform: rotate(90deg);
-  }
-  .retirement-overview-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0 0.85rem;
-  }
-  .retirement-overview-links a {
-    display: inline-flex;
-    align-items: center;
-    min-block-size: 2rem;
-    color: var(--carbon-silver, #d3eee3);
-    font-size: 0.86rem;
-    text-underline-offset: 0.2em;
   }
   .retirement-cohorts h2 {
     font-size: 1.15rem;

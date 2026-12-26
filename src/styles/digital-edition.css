@@ -1,6 +1,7 @@
 .digital-compare-page,
 .digital-law-page,
-.programme-compare-page {
+.programme-compare-page,
+.policy-tool-page {
   --digital-ink: #282520;
   --digital-muted: #645a51;
   --digital-rule: #d3c7b9;
@@ -12,7 +13,12 @@
 }
 
 :root[data-appearance='dark']
-  :is(.digital-compare-page, .digital-law-page, .programme-compare-page) {
+  :is(
+    .digital-compare-page,
+    .digital-law-page,
+    .programme-compare-page,
+    .policy-tool-page
+  ) {
   --digital-ink: #f6f0e9;
   --digital-muted: #c5b9aa;
   --digital-rule: #54473e;
@@ -22,7 +28,12 @@
   --digital-wash: #31221e;
 }
 
-:is(.digital-compare-page, .digital-law-page, .programme-compare-page)
+:is(
+    .digital-compare-page,
+    .digital-law-page,
+    .programme-compare-page,
+    .policy-tool-page
+  )
   :focus-visible {
   outline-color: var(--digital-accent);
 }

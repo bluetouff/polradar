@@ -82,8 +82,8 @@ const rows = retirementTargetRows(dataset);
 <style>
   .retirement-targets {
     display: grid;
-    gap: 1rem;
-    margin-block: 1.65rem;
+    gap: 0.58rem;
+    margin-block: 0.65rem 1.25rem;
     min-width: 0;
   }
   .retirement-target-heading h2 {
@@ -93,8 +93,9 @@ const rows = retirementTargetRows(dataset);
   }
   .retirement-target-heading p {
     max-inline-size: 68ch;
-    margin-block-start: 0.35rem;
-    color: var(--muted);
+    margin: 0.24rem 0 0;
+    font-size: 0.91rem;
+    color: var(--digital-muted);
   }
   .retirement-target-list {
     display: grid;
@@ -110,10 +111,10 @@ const rows = retirementTargetRows(dataset);
     gap: 0.65rem;
     min-width: 0;
     padding: 0.7rem clamp(0.65rem, 2vw, 0.95rem) 0.15rem;
-    border: 1px solid var(--line);
-    border-block-start: 2px solid var(--carbon-edge, #205d79);
+    border: 1px solid var(--digital-rule);
+    border-block-start: 2px solid var(--digital-accent);
     border-radius: 0.55rem;
-    background: var(--carbon-surface, #fffdf8);
+    background: var(--digital-surface);
     overflow-wrap: anywhere;
   }
   .retirement-target header {
@@ -129,21 +130,21 @@ const rows = retirementTargetRows(dataset);
   }
   .retirement-target header p {
     font-size: 0.75rem;
-    color: var(--muted);
+    color: var(--digital-muted);
   }
   .retirement-target-values {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr));
     gap: 0.5rem;
     margin: 0;
   }
   .retirement-target-values > div {
     padding: 0.55rem 0.6rem;
     border-radius: 0.4rem;
-    background: var(--carbon-raised, #e7eeea);
+    background: var(--digital-paper);
   }
   .retirement-target-values dt {
-    color: var(--muted);
+    color: var(--digital-muted);
     font-size: 0.75rem;
     font-weight: 650;
     line-height: 1.25;
@@ -154,7 +155,7 @@ const rows = retirementTargetRows(dataset);
     margin: 0.2rem 0 0;
   }
   .retirement-target-values strong {
-    color: var(--carbon-bright, #1a3a45);
+    color: var(--digital-accent);
     font-size: clamp(1rem, 2.5vw, 1.25rem);
     line-height: 1.18;
     font-variant-numeric: tabular-nums;
@@ -179,7 +180,7 @@ const rows = retirementTargetRows(dataset);
     gap: 0.25em;
     align-items: center;
     min-height: 44px;
-    color: var(--carbon-silver, #205d79);
+    color: var(--digital-ink);
     font-size: 0.78rem;
     font-weight: 650;
     text-underline-offset: 0.18em;
