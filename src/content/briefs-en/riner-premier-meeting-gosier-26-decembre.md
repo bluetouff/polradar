@@ -1,10 +1,10 @@
 ---
-from: fe8a665a253241ded211388d847fc9767bd165e7bc62f3581093d4c22e82320b
+from: 9415e64af4e127f4847132e2274f63d914d6d4aed429cec7ec187628361f7278
 alt: 'A microphone on a stand beside three folding chairs.'
 ---
 
-[Teddy Riner announced his first campaign rally on 23 December](https://x.com/teddyriner/status/2135866414510579927). It is scheduled for **Saturday 26 December at 7 pm** local time at the An Fon La venue in the Bouliqui area of Le Gosier, Guadeloupe. That is midnight in Paris at the start of Sunday 27 December. [Details of the venue and start time](https://entrevue.fr/politique/presidentielle-2027-teddy-riner-annonce-son-premier-meeting-de-campagne/)
+[Teddy Riner announced his first campaign rally on 23 December](https://x.com/teddyriner/status/2135866414510579927). On Saturday 26 December, doors at the An Fon La venue in the Bouliqui area of Le Gosier open at **7 pm**. The rally is scheduled for **8 to 10 pm Guadeloupe time**, according to the [detailed itinerary published on 26 December by Guadeloupe La 1ère](https://la1ere.franceinfo.fr/guadeloupe/vie-chere-eau-insecurite-au-programme-de-la-visite-de-teddy-riner-en-guadeloupe-ce-week-end-1770848.html). The scheduled start is **1 am in Paris on Sunday 27 December**.
 
-His team told [AFP, in a report carried by Europe 1](https://www.europe1.fr/politique/2027-teddy-riner-organise-son-premier-meeting-de-campagne-en-guadeloupe-samedi-1263479), that he plans to stay in Guadeloupe **from 26 to 31 December**. The report gave no details of his other engagements.
+His campaign team previously told [AFP, in a report carried by Europe 1](https://www.europe1.fr/politique/2027-teddy-riner-organise-son-premier-meeting-de-campagne-en-guadeloupe-samedi-1263479), that he plans to stay from **26 to 31 December**. The itinerary for the first two days includes meetings on living costs, access to water, public safety and youth unemployment. [Franceinfo looks back on the start of his campaign](https://www.youtube.com/watch?v=We_znt6EUaE&t=7s).
 
-[Teddy Riner’s candidacy and platform on Polradar](/en/candidates/riner/).
+[Teddy Riner’s candidacy and platform](/en/candidates/riner/) · [The rally in the campaign agenda](/en/campaign-agenda/#riner-meeting-gosier-20261226).

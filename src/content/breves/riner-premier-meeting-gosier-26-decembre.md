@@ -1,13 +1,13 @@
 ---
 title: 'Teddy Riner annonce son premier meeting de campagne en Guadeloupe'
-description: 'La réunion est prévue samedi 26 décembre à 19 h au Gosier, au début d’un déplacement de six jours dans l’archipel.'
+description: 'Au Gosier, les portes ouvrent à 19 h le samedi 26 décembre et la réunion est annoncée à 20 h, heure de Guadeloupe.'
 event: 'riner-premier-meeting-gosier-26-decembre'
 published: '2026-12-24'
 draft: false
 ---
 
-[Teddy Riner a annoncé son premier meeting de campagne le 23 décembre](https://x.com/teddyriner/status/2135866414510579927). La réunion est prévue le **samedi 26 décembre à 19 h**, heure de Guadeloupe, à l’espace An Fon La, dans le secteur de Bouliqui au Gosier. Il sera alors minuit à Paris, dans la nuit de samedi à dimanche. [Informations sur le lieu et l’heure du meeting](https://entrevue.fr/politique/presidentielle-2027-teddy-riner-annonce-son-premier-meeting-de-campagne/)
+[Teddy Riner a annoncé son premier meeting de campagne le 23 décembre](https://x.com/teddyriner/status/2135866414510579927). Le samedi 26 décembre, les portes de l’espace An Fon La, à Bouliqui au Gosier, ouvrent à **19 h**. La réunion est annoncée **de 20 h à 22 h, heure de Guadeloupe**, dans le [programme détaillé publié le 26 décembre par Guadeloupe La 1ère](https://la1ere.franceinfo.fr/guadeloupe/vie-chere-eau-insecurite-au-programme-de-la-visite-de-teddy-riner-en-guadeloupe-ce-week-end-1770848.html). À Paris, elle commencerait à **1 h le dimanche 27 décembre**.
 
-Son équipe a indiqué à [l’AFP, dont Europe 1 a relayé la dépêche](https://www.europe1.fr/politique/2027-teddy-riner-organise-son-premier-meeting-de-campagne-en-guadeloupe-samedi-1263479), qu’il séjournerait en Guadeloupe **du 26 au 31 décembre**. Elle n’a pas détaillé le reste du programme dans cette dépêche.
+L’équipe de campagne avait indiqué à [l’AFP, dont Europe 1 a relayé la dépêche](https://www.europe1.fr/politique/2027-teddy-riner-organise-son-premier-meeting-de-campagne-en-guadeloupe-samedi-1263479), que le séjour durerait du **26 au 31 décembre**. Le programme des deux premiers jours prévoit notamment des rencontres sur le coût de la vie, l’accès à l’eau, la sécurité et le chômage des jeunes. [Le reportage de franceinfo revient sur le début de campagne](https://www.youtube.com/watch?v=We_znt6EUaE&t=7s).
 
-[La candidature et le programme de Teddy Riner sur Polradar](/candidats/riner/).
+[La candidature et le programme de Teddy Riner](/candidats/riner/) · [Le meeting dans l’agenda de campagne](/agenda/#riner-meeting-gosier-20261226).
