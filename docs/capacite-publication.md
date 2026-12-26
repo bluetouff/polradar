@@ -6,7 +6,7 @@ Chaque famille correspond au premier répertoire d’une URL ou aux fichiers à 
 
 | Budget          | Par segment | Édition complète |
 | --------------- | ----------: | ---------------: |
-| Gzip            |      33 Mio |          256 Mio |
+| Gzip            |      33 Mio |          320 Mio |
 | TAR décompressé |      32 Mio |        2 048 Mio |
 | Membres         |       4 000 |           60 000 |
 | Segments        |             |              192 |

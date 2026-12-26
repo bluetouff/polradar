@@ -126,7 +126,8 @@ class SegmentedReleaseTests(unittest.TestCase):
         entry, _ = segment('api', [('api/data.json', b'{}')])
         self.assertEqual(deployment.segment_budget().expanded, 32 << 20)
         self.assertEqual(deployment.segment_budget().compressed, 33 << 20)
-        entries = [dict(entry, file=deployment.segment_name('api', i), bytes=4 << 20, expandedBytes=32 << 20)
+        self.assertEqual(deployment.SEGMENTED_MAX_ARCHIVE, 320 << 20)
+        entries = [dict(entry, file=deployment.segment_name('api', i), bytes=5 << 20, expandedBytes=32 << 20)
                    for i in range(64)]
         self.assertEqual(deployment.parse_segments(encoded_manifest(*entries), SHA), entries)
         extra = dict(entry, file=deployment.segment_name('api', len(entries)))
