@@ -55,6 +55,7 @@ import bonnal from '../assets/portraits/bonnal.jpg';
 import bouamrane from '../assets/portraits/bouamrane.jpg';
 import delmur from '../assets/portraits/delmur.jpg';
 import dubuisson from '../assets/portraits/dubuisson.jpg';
+import samis from '../assets/portraits/samis.jpg';
 import platret from '../assets/portraits/platret.jpg';
 import revillonApreval from '../assets/portraits/revillon-apreval.jpg';
 import saforcada from '../assets/portraits/saforcada.jpg';
@@ -122,6 +123,7 @@ export const portraitAssets: Record<string, ImageMetadata> = {
   'bouamrane.jpg': bouamrane,
   'delmur.jpg': delmur,
   'dubuisson.jpg': dubuisson,
+  'samis.jpg': samis,
   'platret.jpg': platret,
   'revillon-apreval.jpg': revillonApreval,
   'saforcada.jpg': saforcada,
