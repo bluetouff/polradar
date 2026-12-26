@@ -1712,5 +1712,39 @@
         "tranchant-candidat-2027"
       ]
     }
+  },
+  {
+    "id": "samis",
+    "name": "Tristan Samis",
+    "party": "Sans étiquette",
+    "color": "#8fa7b8",
+    "status": "Déclarée",
+    "note": "Tristan Samis se déclare candidat sans parti avec la démarche Une Autre Voix 2027 et recherche les parrainages d’élus. Il propose de confier les grandes décisions à des conventions de citoyens tirés au sort. Il publie ses idées personnelles comme des pistes à débattre.",
+    "statusSource": "samis-communique-20261226",
+    "biography": [
+      {
+        "text": "Installé en Nouvelle-Aquitaine, Tristan Samis indique travailler depuis plus de vingt ans comme responsable qualité dans l’aéronautique. Il dit avoir auparavant travaillé dans le commerce, les assurances et comme ascensoriste.",
+        "reference": {
+          "sourceId": "samis-parcours",
+          "locator": "Présentation et section « Mon parcours »."
+        }
+      },
+      {
+        "text": "Il indique n’appartenir à aucun parti politique et n’avoir jamais exercé de mandat électif.",
+        "reference": {
+          "sourceId": "samis-parcours",
+          "locator": "Section « En toute transparence »."
+        }
+      }
+    ],
+    "programmeReview": {
+      "checked": "2026-12-26",
+      "sources": [
+        "samis-communique-20261226",
+        "samis-conventions",
+        "samis-idees-par-theme",
+        "samis-piste-retraites"
+      ]
+    }
   }
 ]

@@ -54,6 +54,17 @@ export const portraitPermissions = [
     identityUrl: 'https://www.benoitmathieu2027.fr/',
     note: 'Photo : Delphine Herbin. Utilisation gratuite autorisée pour la communication liée à la campagne et à la candidature, les articles de presse et les publications sur les réseaux sociaux, avec crédit obligatoire. Recadrage et détourage autorisés ; toute autre modification est interdite. Polradar sert le JPEG fourni sans retouche ni réencodage et le recadre seulement à l’affichage. Ces conditions concernent uniquement ce portrait sur fond bleu.',
   },
+  {
+    candidate: 'samis',
+    file: 'samis.jpg',
+    author: 'Photographe non indiqué · Une Autre Voix 2027',
+    license: 'Autorisation de campagne',
+    licenseUrl: 'https://uneautrevoix2027.fr/presse.html',
+    sourceUrl: 'https://uneautrevoix2027.fr/presse.html#bio',
+    year: null,
+    identityUrl: 'https://uneautrevoix2027.fr/qui-suis-je.html',
+    note: 'L’espace presse d’Une Autre Voix 2027 autorise la reprise de la photographie officielle. Polradar utilise le JPEG carré fourni par la campagne et le recadre à l’affichage.',
+  },
 ];
 
 const shareAlikeLicenses = new Set(['CC BY-SA 3.0', 'CC BY-SA 4.0']);
