@@ -1,4 +1,5 @@
 ---
+import CompareStartingPoints from '../components/CompareStartingPoints.astro';
 import Base from '../layouts/Base.astro';
 import CandidatePortrait from '../components/CandidatePortrait.astro';
 import ComparePicker from '../components/ComparePicker.astro';
@@ -389,6 +390,7 @@ import '../styles/documentary-indicators.css';
   </section>
 
   <script src="../scripts/compare.ts"></script>
+  <CompareStartingPoints />
   <nav class="compare-more" aria-label="Autres modes de comparaison">
     <a href="/divergences/" class="compare-hero-link">
       <Icon name="exchange" />

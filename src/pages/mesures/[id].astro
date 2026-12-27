@@ -396,6 +396,14 @@ const related = [
         <a href="#sources">
           <Icon name="source" /> Références
         </a>
+        <a href="#versions-de-la-fiche">
+          <Icon name="historique" /> Versions
+        </a>
+        {measure.theme === 'retraites' && measure.scope !== 'archive' && (
+          <a href={retirementPath}>
+            <Icon name="retraites" /> Comparer les retraites
+          </a>
+        )}
         {legalPaths.length > 0 && (
           <a href="#preuve-comparaison-droit">
             <Icon name="institutions" /> Parcours juridique
@@ -518,7 +526,9 @@ const related = [
       )}
       <section class="measure-panel measure-versions">
         <div class="register-heading">
-          <h2>Versions de la fiche</h2>
+          <h2 id="versions-de-la-fiche" tabindex="-1">
+            Versions de la fiche
+          </h2>
           <a
             href={historyPath({ mesure: measure.id, mode: 'dates' })}
             class="inline-action"

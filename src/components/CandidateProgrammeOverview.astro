@@ -1,0 +1,128 @@
+---
+import { collectiveLabel } from '../lib/attribution.mjs';
+import { sameSentence } from '../lib/measure-text';
+import { technicalFreshness } from '../lib/source-freshness';
+import { formatDate, sourceById, themes, type Measure } from '../lib/data';
+import { englishPolicy, englishTopics } from '../lib/english';
+import { englishQuestion } from '../lib/english-questions';
+import { questionsForMeasureVersion } from '../lib/questions';
+import { comparisonPath } from '../lib/selection-links.mjs';
+
+interface Props {
+  records: Measure[];
+  language?: 'fr' | 'en';
+}
+
+const { records, language = 'fr' } = Astro.props;
+const en = language === 'en';
+const campaign = records.filter(({ scope }) => scope === 'campagne');
+const samples = themes
+  .flatMap((theme) => {
+    const row = campaign.find(({ theme: id }) => id === theme.id);
+    if (!row) return [];
+    const policy = en ? englishPolicy(row) : undefined;
+    if (en && !policy?.recordHref) return [];
+    const href = policy?.recordHref ?? '/mesures/' + row.id + '/';
+    const reference = row.sourceRefs[0];
+    const source = reference && sourceById(reference.sourceId);
+    const collective = collectiveLabel(row);
+    const changed = row.sourceRefs.some(
+      ({ sourceId }) => technicalFreshness.get(sourceId)?.status === 'modifie',
+    );
+    const question = questionsForMeasureVersion(
+      row.id,
+      row.id + '-v' + row.revision,
+    ).find(({ theme: id }) => id === theme.id);
+    const peer = question?.candidateIds.find((id) => id !== row.candidate);
+    return [
+      {
+        href,
+        collective,
+        changed,
+        date: row.checked,
+        checked: policy?.checked ?? formatDate(row.checked),
+        title: policy?.title ?? row.title,
+        description: policy?.summary ?? row.description,
+        theme: en
+          ? englishTopics.find(({ id }) => id === theme.id)?.label
+          : theme.label,
+        source:
+          policy?.sources[0]?.url ??
+          (source &&
+            (reference.fragment
+              ? source.url.split('#')[0] + '#' + reference.fragment
+              : source.url)),
+        compare:
+          question &&
+          (en
+            ? englishQuestion(question)?.url
+            : peer
+              ? comparisonPath(
+                  new URLSearchParams({
+                    question: question.id,
+                    c: row.candidate + ',' + peer,
+                    resultats: '1',
+                  }),
+                )
+              : question.href),
+      },
+    ];
+  })
+  .slice(0, 4);
+---
+
+{samples.length > 0 && (
+  <section
+    class="candidate-programme-overview"
+    aria-labelledby="candidate-programme-overview"
+  >
+    <div class="register-heading">
+      <h2 id="candidate-programme-overview">
+        {en ? 'Selected campaign proposals' : 'Propositions de campagne'}
+      </h2>
+      <a href={en ? '#policy-topic-list' : '#mesures-du-profil'}>
+        {en ? 'Full policy record' : 'Toutes les mesures et orientations'}
+      </a>
+    </div>
+    <ul class="candidate-programme-list" role="list">
+      {samples.map((sample) => (
+        <li>
+          <p class="editorial-meta">
+            {sample.theme} · {en ? 'Reviewed' : 'Vérifié le'}{' '}
+            <time datetime={sample.date}>{sample.checked}</time>
+          </p>
+          {sample.collective && (
+            <p class="programme-attribution" lang={en ? 'fr' : undefined}>
+              {sample.collective}
+            </p>
+          )}
+          <h3>
+            <a href={sample.href}>{sample.title}</a>
+          </h3>
+          {!sameSentence(sample.title, sample.description) && (
+            <p>{sample.description}</p>
+          )}
+          {sample.changed && (
+            <p class="programme-source-check">
+              {en
+                ? 'Source changed since a previous check'
+                : 'Document à relire'}
+            </p>
+          )}
+          <div class="candidate-programme-links">
+            {sample.source && (
+              <a href={sample.source}>
+                {en ? 'Cited source' : 'Source citée'} ↗
+              </a>
+            )}
+            {sample.compare && (
+              <a href={sample.compare}>
+                {en ? 'Compare this question' : 'Comparer sur ce sujet'} →
+              </a>
+            )}
+          </div>
+        </li>
+      ))}
+    </ul>
+  </section>
+)}
