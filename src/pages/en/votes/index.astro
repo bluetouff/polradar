@@ -5,6 +5,7 @@ import Distribution from '../../../components/Distribution.astro';
 import DossierPicker from '../../../components/DossierPicker.astro';
 import EnglishVoteBallot from '../../../components/EnglishVoteBallot.astro';
 import ReadingIndex from '../../../components/ReadingIndex.astro';
+import VoteResourceLinks from '../../../components/VoteResourceLinks.astro';
 import { englishDate, englishTopics } from '../../../lib/english';
 import {
   englishBallot,
@@ -63,11 +64,7 @@ const choices = englishVoteCases.map((record) => {
     </a>
   </header>
 
-  <nav class="vote-links" aria-label="Check votes and public claims">
-    <a href="#archives">Roll-call registers</a>
-    <a href="/en/votes/senate-documents/">Senate texts and reports</a>
-    <a href="/en/economy/claims/">Public claims and figures</a>
-  </nav>
+  <VoteResourceLinks language="en" />
   <div id="dossiers" class="votes-workspace" data-votes-workspace>
     <DossierPicker type="votes" language="en" {choices} />
   </div>
