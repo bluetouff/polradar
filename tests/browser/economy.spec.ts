@@ -10,10 +10,15 @@ test('les séries économiques et leurs valeurs restent lisibles sans JavaScript
 }) => {
   await page.goto('/economie/');
   await expect(
-    page.getByRole('heading', { name: 'Indicateurs économiques', level: 1 }),
+    page.getByRole('heading', { name: 'Économie', level: 1 }),
   ).toBeVisible();
-  await expect(page.locator('.economy-card')).toHaveCount(18);
-  await page.getByRole('link', { name: 'Inflation harmonisée' }).click();
+  const catalogue = page.getByRole('region', {
+    name: 'Indicateurs économiques',
+  });
+  await expect(catalogue.locator('.economy-card')).toHaveCount(18);
+  await page.getByRole('link', { name: 'Toutes les séries' }).press('Enter');
+  await expect(catalogue.getByRole('heading', { level: 2 })).toBeFocused();
+  await catalogue.getByRole('link', { name: 'Inflation harmonisée' }).click();
   await expect(
     page.getByRole('heading', { name: 'Inflation harmonisée', level: 1 }),
   ).toBeVisible();
@@ -38,6 +43,65 @@ test('les séries économiques et leurs valeurs restent lisibles sans JavaScript
     .filter((row) => row[1] !== null)
     .at(-1)!;
   expect(await csv.text()).toContain(`inflation;FR;M;${period};${value};%;`);
+});
+
+test('les chiffres du débat relient les dernières observations à leurs preuves et aux outils', async ({
+  page,
+}) => {
+  await page.goto('/donnees/');
+  await page
+    .getByRole('link', {
+      name: 'Consulter les chiffres et les vérifications économiques',
+    })
+    .press('Enter');
+  const debates = page.getByRole('region', { name: 'Chiffres et débats' });
+  await expect(debates.getByRole('article')).toHaveCount(3);
+
+  const inflation = debates.getByRole('article', {
+    name: 'Inflation harmonisée',
+  });
+  const series = economy.series.find(({ id }) => id === 'inflation')!;
+  const observations = series.observations
+    .filter(([, value]) => value !== null)
+    .slice(-2)
+    .reverse();
+  const month = new Intl.DateTimeFormat('fr-FR', {
+    month: 'short',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
+  const [[latestPeriod, latestValue], [priorPeriod, priorValue]] = observations;
+  await expect(inflation.locator('.debate-value')).toContainText(
+    `${latestValue!.replace('.', ',')} % sur un an`,
+  );
+  await expect(inflation.locator('.debate-period')).toContainText(
+    month.format(new Date(`${latestPeriod}-01T12:00:00Z`)),
+  );
+  await expect(inflation.locator('.debate-previous')).toContainText(
+    `${priorValue!.replace('.', ',')} % sur un an en ${month.format(new Date(`${priorPeriod}-01T12:00:00Z`))}`,
+  );
+  await expect(debates.getByRole('img')).toHaveCount(3);
+  await expect(
+    inflation.getByRole('img', { name: /^Inflation harmonisée, de / }),
+  ).toBeVisible();
+  await inflation
+    .getByRole('link', { name: /propositions sur le coût de la vie/ })
+    .press('Enter');
+  await expect(page.locator('#questions-budget')).toBeVisible();
+
+  await page.goto('/economie/');
+  await debates
+    .getByRole('link', { name: 'Inscrits à France Travail et chômage' })
+    .press('Enter');
+  await expect(
+    page.locator('#arthaud-inscrits-france-travail-t1-2026'),
+  ).toBeFocused();
+
+  await page.goto('/economie/');
+  await debates
+    .getByRole('link', { name: /simuler une variation/i })
+    .press('Enter');
+  await expect(page).toHaveURL(/\/economie\/simulateur-budgetaire\/$/);
 });
 
 test('les déclarations distinguent concordance, révision et périmètre', async ({
@@ -191,6 +255,13 @@ test('les 18 cartes économiques gardent leurs graduations et le contraste sur l
   for (const width of [320, 768, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto('/economie/');
+    if (width > 760) {
+      await expect(
+        page
+          .getByRole('navigation', { name: 'Navigation principale' })
+          .getByRole('link', { name: 'Économie', exact: true }),
+      ).toHaveAttribute('aria-current', 'page');
+    }
     const ratios = await page
       .locator('.economy-atlas .economy-card')
       .evaluateAll((cards) => {
@@ -212,7 +283,7 @@ test('les 18 cartes économiques gardent leurs graduations et le contraste sur l
           const style = getComputedStyle(card);
           const bg = light(style.backgroundColor);
           const nodes = card.querySelectorAll(
-            'h3 a, .economy-reading > *, p, .economy-scale, figcaption',
+            'h4 a, .economy-reading > *, p, .economy-scale, figcaption',
           );
           return {
             surface: style.backgroundImage,

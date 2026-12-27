@@ -62,7 +62,7 @@ export const groups = [
       ['/statistiques/', 'Le corpus en chiffres', 'donnees'],
       ['/mcp/statistiques/', 'Activité du serveur MCP', 'sondages'],
       ['/mises-a-jour/', 'Mises à jour', 'clock'],
-      ['/economie/', 'Indicateurs économiques', 'markets'],
+      ['/economie/', 'Économie', 'markets'],
       ['/economie/simulateurs/', 'Mon quotidien', 'fiscalite'],
       [
         '/economie/simulateurs/#outils-de-calcul',
@@ -158,6 +158,7 @@ export const primaryNavigation = [
     sections: ['/sondages/', '/marches-predictifs/'],
   },
   { url: '/radar/', label: 'Le Radar', sections: ['/radar/'] },
+  { url: '/economie/', label: 'Économie', sections: ['/economie/'] },
   {
     url: '/breves/',
     label: 'Campagne',
@@ -174,7 +175,7 @@ export const primaryNavigation = [
   {
     url: '/votes/',
     label: 'Votes et faits',
-    sections: ['/votes/', '/economie/declarations/', '/dossiers/'],
+    sections: ['/votes/', '/dossiers/'],
   },
   { url: '/suivi/', label: 'Mon suivi', sections: ['/suivi/'] },
 ];
@@ -192,6 +193,7 @@ export const frontNavigation = [
   { url: '/comparer/', label: 'Comparer les programmes' },
   { url: '/sondages/', label: 'Sondages' },
   { url: '/radar/', label: 'Le Radar' },
+  { url: '/economie/', label: 'Économie' },
   { url: '/votes/', label: 'Votes' },
   { url: '/territoires/', label: 'Ma commune' },
 ];
