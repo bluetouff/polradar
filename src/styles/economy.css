@@ -467,6 +467,22 @@
   outline: 2px solid var(--carbon-signal, #245e70);
   outline-offset: 2px;
 }
+.economy-card-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.6rem;
+}
+.economy-card-heading > :is(h3, h4) {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+}
+.economy-card .economy-card-heading {
+  margin-block-end: 0.35rem;
+}
+.economy-card .economy-card-heading h4 {
+  margin: 0;
+}
 .economy-atlas .economy-card :is(h3, h4) a {
   color: var(--carbon-bright, #153644);
   font: 630 1rem/1.3 var(--sans);

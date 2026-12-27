@@ -1,0 +1,63 @@
+---
+import Icon from './Icon.astro';
+import { economyChanges } from '../lib/economy-history.mjs';
+
+interface Props {
+  id: string;
+  title: string;
+  language?: 'fr' | 'en';
+}
+
+const { id, title, language = 'fr' } = Astro.props;
+const revised = economyChanges?.changes.some(
+  ({ definition, kind }) => definition.id === id && kind !== 'new',
+);
+const en = language === 'en';
+const label = en ? 'Revised' : 'Révisé';
+const history = en ? '/en/economy/history/' : '/economie/historique/';
+---
+
+{revised && (
+  <a
+    class="revision-badge"
+    href={`${history}#${id}`}
+    aria-label={
+      en
+        ? `${label} · Revision history for ${title}`
+        : `${label} · Historique de « ${title} »`
+    }
+  >
+    <Icon name="historique" />
+    {label}
+  </a>
+)}
+
+<style>
+  .revision-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    min-block-size: 1.55rem;
+    padding: 0.15rem 0.45rem;
+    border: 1px solid #a2c6bb;
+    border-radius: 0.35rem;
+    background: #e2f2eb;
+    color: #174e43;
+    font: 650 0.75rem/1.2 var(--sans);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .revision-badge :global(.icon) {
+    inline-size: 0.8rem;
+    block-size: 0.8rem;
+    flex-shrink: 0;
+  }
+  .revision-badge:is(:hover, :focus-visible) {
+    text-decoration: underline;
+  }
+  .revision-badge:focus-visible {
+    box-shadow: 0 0 0 2px #174e43;
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+  }
+</style>

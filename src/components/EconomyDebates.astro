@@ -1,5 +1,6 @@
 ---
 import EconomyCurve from './EconomyCurve.astro';
+import EconomyRevisionBadge from './EconomyRevisionBadge.astro';
 import Icon from './Icon.astro';
 import { economy, statements } from '../lib/economy-data';
 import { englishEconomy, englishObservationFlag } from '../lib/english-economy';
@@ -159,12 +160,15 @@ const debates = [
             aria-labelledby={`debat-${series.id}`}
           >
             <div class="debate-series">
-              <h3 id={`debat-${series.id}`}>
-                <a href={`${root}${series.id}/`}>
-                  {title}
-                  <Icon name="arrow" />
-                </a>
-              </h3>
+              <div class="economy-card-heading">
+                <h3 id={`debat-${series.id}`}>
+                  <a href={`${root}${series.id}/`}>
+                    {title}
+                    <Icon name="arrow" />
+                  </a>
+                </h3>
+                <EconomyRevisionBadge id={series.id} {title} {language} />
+              </div>
               <p class="debate-value">
                 <strong>{printedNumber(value!, locale)}</strong>{' '}
                 <span>{unit}</span>

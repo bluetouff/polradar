@@ -6,6 +6,7 @@ import EconomyChanges from '../../../components/EconomyChanges.astro';
 import EconomyDebates from '../../../components/EconomyDebates.astro';
 import EconomyShortcuts from '../../../components/EconomyShortcuts.astro';
 import EconomyObservations from '../../../components/EconomyObservations.astro';
+import EconomyRevisionBadge from '../../../components/EconomyRevisionBadge.astro';
 import EnglishStudioEmbed from '../../../components/EnglishStudioEmbed.astro';
 import { studioItems } from '../../../lib/studio';
 import {
@@ -190,11 +191,18 @@ const chart = row && studioItems.find(({ id }) => id === 'economie-' + row.id);
               <div class="economy-grid-cards">
                 {group.rows.map((item) => (
                   <article class="economy-card">
-                    <h4>
-                      <a href={'/en/economy/' + item.id + '/'}>
-                        {item.title} <Icon name="arrow" />
-                      </a>
-                    </h4>
+                    <div class="economy-card-heading">
+                      <h4>
+                        <a href={'/en/economy/' + item.id + '/'}>
+                          {item.title} <Icon name="arrow" />
+                        </a>
+                      </h4>
+                      <EconomyRevisionBadge
+                        id={item.id}
+                        title={item.title}
+                        language="en"
+                      />
+                    </div>
                     <div class="economy-reading">
                       <strong>{printedNumber(item.latest[1]!, 'en-GB')}</strong>
                       <span>{item.unit}</span>

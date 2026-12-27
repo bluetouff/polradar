@@ -9,6 +9,7 @@ import EconomyChanges from '../../components/EconomyChanges.astro';
 import EconomyDebates from '../../components/EconomyDebates.astro';
 import EconomyShortcuts from '../../components/EconomyShortcuts.astro';
 import EconomyObservations from '../../components/EconomyObservations.astro';
+import EconomyRevisionBadge from '../../components/EconomyRevisionBadge.astro';
 import {
   economy,
   economyCollectedAt,
@@ -237,11 +238,14 @@ const flaggedLatest = series?.latest[2];
               <div class="economy-grid-cards">
                 {group.rows.map((row) => (
                   <article class="economy-card">
-                    <h4>
-                      <a href={`/economie/${row.id}/`}>
-                        {row.title} <Icon name="arrow" />
-                      </a>
-                    </h4>
+                    <div class="economy-card-heading">
+                      <h4>
+                        <a href={`/economie/${row.id}/`}>
+                          {row.title} <Icon name="arrow" />
+                        </a>
+                      </h4>
+                      <EconomyRevisionBadge id={row.id} title={row.title} />
+                    </div>
                     <div class="economy-reading">
                       <strong>{printedNumber(row.latest[1]!)}</strong>
                       <span>{economyUnitLabel(row)}</span>
