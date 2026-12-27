@@ -405,6 +405,42 @@
 .economy-catalogue h2:focus-visible {
   outline-offset: 3px;
 }
+.economy-filter-empty {
+  display: none;
+}
+.economy-catalogue-section:has(.economy-revisions-only:checked)
+  :is(
+    .economy-toc,
+    .economy-group:not(:has(.economy-card[data-revised])),
+    .economy-card:not([data-revised])
+  ) {
+  display: none;
+}
+.economy-catalogue-section:has(.economy-revisions-only:checked)
+  .economy-filter-empty {
+  display: block;
+}
+.economy-catalogue-section:has(.economy-revisions-only:checked)
+  > .economy-group:not(:has([data-revised] ~ [data-revised])) {
+  max-inline-size: 30rem;
+}
+@media (min-width: 58rem) {
+  .economy-catalogue-section:has(.economy-revisions-only:checked) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .economy-catalogue-section:has(.economy-revisions-only:checked)
+    > :not(.economy-group) {
+    grid-column: 1 / -1;
+  }
+  .economy-catalogue-section:has(.economy-revisions-only:checked)
+    > .economy-group:has([data-revised] ~ [data-revised]) {
+    grid-column: span 2;
+  }
+  .economy-catalogue-section:has(.economy-revisions-only:checked)
+    > .economy-group:has([data-revised] ~ [data-revised] ~ [data-revised]) {
+    grid-column: span 3;
+  }
+}
 .economy-atlas .economy-index a {
   border-radius: 0.55rem;
   background: var(--carbon-raised, #eaf2f1);

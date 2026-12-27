@@ -7,6 +7,8 @@ import EconomyDebates from '../../../components/EconomyDebates.astro';
 import EconomyShortcuts from '../../../components/EconomyShortcuts.astro';
 import EconomyObservations from '../../../components/EconomyObservations.astro';
 import EconomyRevisionBadge from '../../../components/EconomyRevisionBadge.astro';
+import EconomyRevisionFilter from '../../../components/EconomyRevisionFilter.astro';
+import { economyRevisionIds } from '../../../lib/economy-history.mjs';
 import EnglishStudioEmbed from '../../../components/EnglishStudioEmbed.astro';
 import { studioItems } from '../../../lib/studio';
 import {
@@ -166,6 +168,7 @@ const chart = row && studioItems.find(({ id }) => id === 'economie-' + row.id);
               </a>
             </nav>
           </header>
+          <EconomyRevisionFilter total={englishEconomy.length} language="en" />
           <details open data-narrow class="economy-toc">
             <summary>Indicator groups</summary>
             <nav class="economy-index" aria-label="Indicator groups">
@@ -190,7 +193,12 @@ const chart = row && studioItems.find(({ id }) => id === 'economie-' + row.id);
               </h3>
               <div class="economy-grid-cards">
                 {group.rows.map((item) => (
-                  <article class="economy-card">
+                  <article
+                    class="economy-card"
+                    data-revised={
+                      economyRevisionIds.has(item.id) ? '' : undefined
+                    }
+                  >
                     <div class="economy-card-heading">
                       <h4>
                         <a href={'/en/economy/' + item.id + '/'}>
