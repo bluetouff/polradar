@@ -18,7 +18,9 @@ test('les séries économiques et leurs valeurs restent lisibles sans JavaScript
   await expect(catalogue.locator('.economy-card')).toHaveCount(18);
   await page.getByRole('link', { name: 'Toutes les séries' }).press('Enter');
   await expect(catalogue.getByRole('heading', { level: 2 })).toBeFocused();
-  await catalogue.getByRole('link', { name: 'Inflation harmonisée' }).click();
+  await catalogue
+    .getByRole('link', { name: 'Inflation harmonisée', exact: true })
+    .click();
   await expect(
     page.getByRole('heading', { name: 'Inflation harmonisée', level: 1 }),
   ).toBeVisible();
@@ -420,6 +422,75 @@ test('Économie place les finances publiques avant les courbes et relie l’hist
   expect(
     await page.evaluate(() => document.documentElement.scrollWidth),
   ).toBeLessThanOrEqual(320);
+});
+
+test('les badges des cartes mènent aux révisions du dernier relevé comparé en FR et EN', async ({
+  page,
+}) => {
+  for (const { root, archive, group, label } of [
+    {
+      root: '/economie/',
+      archive: 'historique/',
+      group: 'Révisions',
+      label: 'Révisé',
+    },
+    {
+      root: '/en/economy/',
+      archive: 'history/',
+      group: 'Revisions',
+      label: 'Revised',
+    },
+  ]) {
+    await page.goto(root);
+    const revisions = page.getByRole('article', { name: group, exact: true });
+    const ids = await revisions
+      .locator('.change-rows a')
+      .evaluateAll((links) => [
+        ...new Set(
+          links.map((link) =>
+            (link as HTMLAnchorElement).pathname.split('/').at(-2),
+          ),
+        ),
+      ]);
+    const destinations = ids.map((id) => `${root}${archive}#${id}`);
+    const name = new RegExp(`^${label} ·`);
+    const catalogueBadges = page
+      .locator('.economy-card')
+      .getByRole('link', { name });
+    await expect(catalogueBadges).toHaveCount(destinations.length);
+    expect(
+      await catalogueBadges.evaluateAll((links) =>
+        links.map((link) => link.getAttribute('href')).sort(),
+      ),
+    ).toEqual([...destinations].sort());
+
+    const featured = page.locator('.economic-debates article[data-series]');
+    const featuredIds = await featured.evaluateAll((cards) =>
+      cards.map((card) => card.getAttribute('data-series')),
+    );
+    expect(
+      await featured
+        .getByRole('link', { name })
+        .evaluateAll((links) =>
+          links.map((link) => link.getAttribute('href')).sort(),
+        ),
+    ).toEqual(
+      destinations
+        .filter((_, index) => featuredIds.includes(ids[index]!))
+        .sort(),
+    );
+
+    if (destinations.length) {
+      const badge = catalogueBadges.first();
+      await expect(badge).toHaveText(label);
+      const target = (await badge.getAttribute('href'))!;
+      await badge.press('Enter');
+      await expect(page).toHaveURL(target);
+      await expect(
+        page.locator(`[id="${target.split('#')[1]}"]`),
+      ).toBeFocused();
+    }
+  }
 });
 
 test('l’édition anglaise donne accès aux mêmes graphiques et révisions', async ({
