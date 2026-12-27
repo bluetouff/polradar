@@ -376,6 +376,7 @@ test('Explorer complète les liens principaux et donne accès à l’annuaire', 
         '/comparer/',
         '/sondages/',
         '/radar/',
+        '/economie/',
         '/votes/',
         '/territoires/',
         'https://l0g.fr/soutenir/',
@@ -388,7 +389,8 @@ test('Explorer complète les liens principaux et donne accès à l’annuaire', 
     const explorer = await hrefs('.site-directory nav a:visible');
     expect(new Set(explorer).size).toBe(explorer.length);
     expect(explorer.filter((link) => primary.includes(link))).toEqual([]);
-    expect(explorer.length).toBeLessThanOrEqual(15);
+    expect(explorer.length).toBeLessThanOrEqual(width <= 760 ? 16 : 15);
+    if (width <= 760) expect(explorer).toContain('/economie/');
     for (const path of ['/api/', '/mcp/', '/sources/'])
       expect(explorer).toContain(path);
     expect([...primary, ...explorer]).toContain('/rubriques/');

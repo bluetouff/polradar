@@ -312,6 +312,7 @@ test('les rubriques complètes restent accessibles au clavier depuis une fiche s
       'Candidats et programmes',
       'Sondages',
       'Le Radar',
+      'Économie',
       'Campagne',
       'Votes et faits',
       'Mon suivi',

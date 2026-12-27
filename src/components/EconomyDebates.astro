@@ -1,0 +1,342 @@
+---
+import EconomyCurve from './EconomyCurve.astro';
+import Icon from './Icon.astro';
+import { economy, statements } from '../lib/economy-data';
+import {
+  economyUnitLabel,
+  labelPeriod,
+  observationFlag,
+  printedNumber,
+} from '../lib/economy.mjs';
+
+const debates = [
+  {
+    indicator: 'inflation',
+    periods: 36,
+    question: 'Quand l’inflation ralentit, les prix baissent-ils ?',
+    explanation:
+      'Tant que le taux sur un an est positif, les prix restent en moyenne plus élevés qu’un an plus tôt.',
+    links: [
+      {
+        href: '/economie/prix-alimentation/',
+        label: 'Suivre les prix alimentaires',
+      },
+      {
+        href: '/economie/simulateurs/#questions-budget',
+        label: 'Comparer les propositions sur le coût de la vie',
+      },
+    ],
+  },
+  {
+    indicator: 'chomage',
+    periods: 36,
+    question: 'Qui est compté comme chômeur ?',
+    explanation:
+      'Le chômage au sens du BIT est mesuré par enquête. France Travail compte les personnes inscrites dans ses propres catégories.',
+    statement: 'arthaud-inscrits-france-travail-t1-2026',
+    links: [
+      {
+        href: '/economie/chomage-jeunes/',
+        label: 'Suivre le chômage des jeunes',
+      },
+    ],
+  },
+  {
+    indicator: 'solde-public',
+    periods: 10,
+    question: 'De quel déficit public parle-t-on ?',
+    explanation:
+      'Le solde public couvre les recettes et les dépenses de l’État, des administrations locales et de la Sécurité sociale.',
+    statement: 'becht-deficit-etat-2025',
+    links: [
+      {
+        href: '/economie/simulateur-budgetaire/',
+        label: 'Simuler une variation du budget',
+      },
+    ],
+  },
+].map((debate) => {
+  const series = economy.find(({ id }) => id === debate.indicator);
+  if (!series)
+    throw new Error(`Série économique introuvable : ${debate.indicator}`);
+  const statement =
+    debate.statement &&
+    statements.find(
+      ({ id, indicatorId }) =>
+        id === debate.statement && indicatorId === series.id,
+    );
+  if (debate.statement && !statement) {
+    throw new Error(
+      `Vérification économique introuvable : ${debate.statement}`,
+    );
+  }
+  return {
+    ...debate,
+    statement,
+    series,
+    points: series.observations
+      .slice(0, series.observations.indexOf(series.latest) + 1)
+      .slice(-debate.periods),
+    previous: series.observations.findLast(
+      ([period, value]) => period < series.latest[0] && value !== null,
+    ),
+  };
+});
+---
+
+<section class="economic-debates" aria-labelledby="chiffres-et-debats">
+  <header>
+    <h2 id="chiffres-et-debats">Chiffres et débats</h2>
+    <p>France · Eurostat</p>
+  </header>
+  <div class="debate-board">
+    {debates.map(
+      (
+        { series, question, explanation, points, previous, statement, links },
+        index,
+      ) => {
+        const [period, value, flag] = series.latest;
+        const unit = economyUnitLabel(series);
+        return (
+          <article
+            class:list={['debate', { 'debate-lead': index === 0 }]}
+            data-series={series.id}
+            aria-labelledby={`debat-${series.id}`}
+          >
+            <div class="debate-series">
+              <h3 id={`debat-${series.id}`}>
+                <a href={`/economie/${series.id}/`}>
+                  {series.title}
+                  <Icon name="arrow" />
+                </a>
+              </h3>
+              <p class="debate-value">
+                <strong>{printedNumber(value!)}</strong> <span>{unit}</span>
+              </p>
+              <p class="debate-period">
+                {labelPeriod(period)}
+                {flag && ` · ${observationFlag(flag)}`}
+              </p>
+              {previous && (
+                <p class="debate-previous">
+                  {printedNumber(previous[1]!)} {unit} en{' '}
+                  {labelPeriod(previous[0])}
+                  {previous[2] && ` · ${observationFlag(previous[2])}`}
+                </p>
+              )}
+            </div>
+            <div class="debate-plot">
+              <EconomyCurve
+                title={series.title}
+                points={points}
+                frequency={series.frequency}
+                compact={index !== 0}
+                showScale
+                shade
+              />
+            </div>
+            <div class="debate-context">
+              <h4>{question}</h4>
+              <p>{explanation}</p>
+              <ul class="debate-links" role="list">
+                {statement && (
+                  <li>
+                    <a href={`/economie/declarations/#${statement.id}`}>
+                      {series.id === 'solde-public'
+                        ? 'Vérifier le déficit cité'
+                        : statement.title}
+                    </a>
+                  </li>
+                )}
+                {links.map(({ href, label }) => (
+                  <li>
+                    <a href={href}>{label}</a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </article>
+        );
+      },
+    )}
+  </div>
+</section>
+
+<style>
+  .economic-debates {
+    --board-ink: #f5f8fa;
+    --board-secondary: #bed0da;
+    --board-rule: #3b5868;
+    min-width: 0;
+    border: 1px solid var(--board-rule);
+    border-radius: 0.8rem;
+    background: radial-gradient(ellipse at 19% 23%, #1b3d4c, #102634 67%);
+    color: var(--board-ink);
+  }
+  .economic-debates > header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.25rem 1rem;
+    padding: 0.85rem clamp(0.9rem, 3vw, 2rem);
+    border-block-end: 1px solid var(--board-rule);
+  }
+  h2,
+  h3,
+  h4,
+  p,
+  ul {
+    margin: 0;
+  }
+  h2 {
+    font-size: 1.15rem;
+    font-weight: 650;
+  }
+  .debate-board {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  }
+  .debate {
+    --accent: #90e9d8;
+    --economy-line: var(--accent);
+    --economy-grid: #426170;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 0.8rem 1rem;
+    min-width: 0;
+    padding: clamp(0.9rem, 2.5vw, 1.65rem);
+  }
+  .debate-lead {
+    grid-row: span 2;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: space-between;
+    border-inline-end: 1px solid var(--board-rule);
+  }
+  .debate[data-series='chomage'] {
+    --accent: #bdd9fa;
+  }
+  .debate[data-series='solde-public'] {
+    --accent: #ffc795;
+    border-block-start: 1px solid var(--board-rule);
+  }
+  .debate-series {
+    min-width: 0;
+  }
+  h3 {
+    font-size: 0.95rem;
+    font-weight: 590;
+    line-height: 1.3;
+  }
+  .debate-lead h3 {
+    font-size: 1.08rem;
+  }
+  h3 a {
+    display: inline-flex;
+    gap: 0.45rem;
+    align-items: center;
+  }
+  h3 .icon {
+    flex-shrink: 0;
+    width: 0.85rem;
+    height: 0.85rem;
+  }
+  p {
+    color: var(--board-secondary);
+    font-size: 0.84rem;
+    line-height: 1.45;
+  }
+  .debate-value {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 0.5rem;
+    margin-block: 0.35rem 0.15rem;
+    color: var(--accent);
+  }
+  .debate-value strong {
+    font-size: clamp(1.95rem, 3.25vw, 3.25rem);
+    line-height: 1.02;
+    font-weight: 560;
+    letter-spacing: -0.06em;
+    font-variant-numeric: tabular-nums;
+  }
+  .debate-lead .debate-value strong {
+    font-size: clamp(3.1rem, 5.2vw, 5rem);
+  }
+  .debate-period {
+    color: var(--board-ink);
+  }
+  .debate-previous {
+    margin-block-start: 0.25rem;
+    font-size: 0.78rem;
+  }
+  .debate-plot {
+    min-width: 0;
+  }
+  .debate-plot :global(.economy-curve) {
+    margin: 0;
+  }
+  .debate-plot :global(.economy-scale),
+  .debate-plot :global(.economy-curve figcaption) {
+    color: var(--board-secondary);
+    font-size: 0.7rem;
+  }
+  .debate-plot :global(.economy-line) {
+    stroke-width: 2.7;
+  }
+  .debate-plot :global(.economy-dot) {
+    stroke: #102634;
+    stroke-width: 1.1;
+  }
+  .debate-plot :global(.economy-area) {
+    fill-opacity: 0.15;
+  }
+  .debate-context {
+    grid-column: 1 / -1;
+    border-block-start: 1px solid var(--board-rule);
+    padding-block-start: 0.75rem;
+  }
+  h4 {
+    margin-block-end: 0.28rem;
+    font-size: 0.95rem;
+    font-weight: 625;
+    line-height: 1.3;
+  }
+  a {
+    color: inherit;
+    text-underline-offset: 0.2em;
+  }
+  a:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
+  .debate-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.05rem;
+    list-style: none;
+    margin-block-start: 0.55rem;
+    padding: 0;
+    font-size: 0.85rem;
+  }
+  .debate-links a {
+    color: var(--accent);
+  }
+  @media (max-width: 58rem) {
+    .debate-board {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .debate-lead {
+      grid-row: auto;
+      border-inline-end: 0;
+      border-block-end: 1px solid var(--board-rule);
+    }
+  }
+  @media (max-width: 36rem) {
+    .debate {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>
