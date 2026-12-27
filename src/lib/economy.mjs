@@ -266,10 +266,10 @@ export function labelPeriod(period, locale = 'fr-FR') {
 
 export function printedNumber(value, locale = 'fr-FR') {
   const digits = value.split('.')[1]?.length ?? 0;
-  return Number(value).toLocaleString(locale, {
+  return new Intl.NumberFormat(locale, {
     minimumFractionDigits: digits,
     maximumFractionDigits: digits,
-  });
+  }).format(value);
 }
 
 const ordinal = (period, frequency) => {

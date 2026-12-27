@@ -1,0 +1,175 @@
+---
+import EconomyChangeRows from './EconomyChangeRows.astro';
+import Icon from './Icon.astro';
+import { economyChanges } from '../lib/economy-history.mjs';
+
+const limit = 3;
+const dates = new Intl.DateTimeFormat('fr-FR', {
+  dateStyle: 'medium',
+  timeZone: 'Europe/Paris',
+});
+const times = new Intl.DateTimeFormat('fr-FR', {
+  timeStyle: 'short',
+  timeZone: 'Europe/Paris',
+});
+const before = economyChanges && new Date(economyChanges.before);
+const after = economyChanges && new Date(economyChanges.after);
+const interval =
+  before &&
+  after &&
+  (dates.format(before) === dates.format(after)
+    ? `${dates.format(after)}, ${times.formatRange(before, after)}`
+    : dates.formatRange(before, after));
+const changes = economyChanges?.changes ?? [];
+const groups = [
+  {
+    title: 'Nouveaux chiffres',
+    icon: 'bars',
+    rows: changes.filter(({ kind }) => kind === 'new'),
+    empty: 'Aucun chiffre ajouté.',
+    singular: 'autre chiffre',
+    plural: 'autres chiffres',
+  },
+  {
+    title: 'Révisions',
+    icon: 'historique',
+    rows: changes.filter(({ kind }) => kind !== 'new'),
+    empty: 'Aucune révision.',
+    singular: 'autre révision',
+    plural: 'autres révisions',
+  },
+];
+---
+
+<section class="economy-changes" aria-labelledby="ce-qui-a-change">
+  <header>
+    <h2 id="ce-qui-a-change" tabindex="-1">
+      Ce qui a changé
+    </h2>
+    {interval && <p>Relevés Eurostat · {interval}</p>}
+  </header>
+  {economyChanges ? (
+    <>
+      {economyChanges.changes.length ? (
+        <div class="change-groups">
+          {groups.map(({ title, rows, icon, empty, singular, plural }) => (
+            <article data-kind={icon} aria-label={title}>
+              <h3>
+                <span class="change-icon" aria-hidden="true">
+                  <Icon name={icon} />
+                </span>
+                {title}
+                <span class="change-count">{rows.length}</span>
+              </h3>
+              {rows.length ? (
+                <EconomyChangeRows changes={rows.slice(0, limit)} />
+              ) : (
+                <p>{empty}</p>
+              )}
+              {rows.length > limit && (
+                <details>
+                  <summary>
+                    Voir {rows.length - limit}{' '}
+                    {rows.length - limit === 1 ? singular : plural}
+                  </summary>
+                  <EconomyChangeRows changes={rows.slice(limit)} />
+                </details>
+              )}
+            </article>
+          ))}
+        </div>
+      ) : (
+        <p>Aucun chiffre ajouté ou révisé parmi les séries comparables.</p>
+      )}
+      {!!economyChanges.differentScope && (
+        <p>
+          {economyChanges.differentScope}{' '}
+          {economyChanges.differentScope === 1
+            ? 'série a changé de périmètre'
+            : 'séries ont changé de périmètre'}
+          . La comparaison porte sur les séries de périmètre identique.
+        </p>
+      )}
+    </>
+  ) : (
+    <p>Aucune comparaison fiable disponible pour ce relevé.</p>
+  )}
+</section>
+
+<style>
+  .economy-changes {
+    min-width: 0;
+  }
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.25rem 1rem;
+    margin-block-end: 0.55rem;
+  }
+  h2,
+  h3,
+  p {
+    margin: 0;
+  }
+  h2 {
+    font-size: 1.18rem;
+  }
+  p {
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+  .change-groups {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+    gap: 0.6rem;
+  }
+  .change-groups + p {
+    margin-block-start: 0.35rem;
+  }
+  article {
+    --change-accent: light-dark(#145f58, #9be4d8);
+    min-width: 0;
+    padding: 0.66rem 0.9rem 0.22rem;
+    border: 1px solid var(--line);
+    border-radius: 0.7rem;
+    background: color-mix(in srgb, var(--change-accent) 4%, var(--sheet));
+  }
+  article[data-kind='historique'] {
+    --change-accent: light-dark(#874519, #ffc79f);
+  }
+  article > p {
+    padding-block: 0.45rem 0.65rem;
+  }
+  h3 {
+    display: flex;
+    gap: 0.55rem;
+    align-items: center;
+    margin-block-end: 0.5rem;
+    font-size: 0.97rem;
+  }
+  .change-icon {
+    display: grid;
+    place-items: center;
+    width: 1.9rem;
+    height: 1.9rem;
+    border-radius: 0.45rem;
+    color: var(--change-accent);
+    background: color-mix(in srgb, currentColor 12%, var(--sheet));
+  }
+  .change-count {
+    margin-inline-start: auto;
+    color: var(--change-accent);
+    font-variant-numeric: tabular-nums;
+  }
+  summary {
+    min-height: 2.75rem;
+    padding-block: 0.55rem;
+    color: var(--ink);
+    cursor: pointer;
+    font-size: 0.85rem;
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+  }
+</style>

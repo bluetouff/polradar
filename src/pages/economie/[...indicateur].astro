@@ -5,6 +5,7 @@ import DataGraphicEmbed from '../../components/DataGraphicEmbed.astro';
 import { economyGraphic } from '../../lib/economy-graphic.mjs';
 import { studioDataPath } from '../../lib/studio';
 import EconomyCurve from '../../components/EconomyCurve.astro';
+import EconomyChanges from '../../components/EconomyChanges.astro';
 import EconomyDebates from '../../components/EconomyDebates.astro';
 import EconomyObservations from '../../components/EconomyObservations.astro';
 import {
@@ -82,6 +83,11 @@ const flaggedLatest = series?.latest[2];
           'Prix, emploi et finances publiques dans la campagne de 2027.'}
       </p>
     </div>
+    {!series && (
+      <a class="economy-change-jump" href="#ce-qui-a-change">
+        <Icon name="historique" /> Ce qui a changé
+      </a>
+    )}
   </header>
 
   <div class:list={['economy', { 'economy-atlas': !series }]}>
@@ -126,6 +132,7 @@ const flaggedLatest = series?.latest[2];
       </section>
     )}
     {!series && <EconomyDebates />}
+    {!series && <EconomyChanges />}
     <nav class="economy-nav" aria-label="Dans la rubrique Économie">
       <a href={series ? '/economie/#indicateurs' : '#indicateurs'}>
         <Icon name="markets" /> Toutes les séries

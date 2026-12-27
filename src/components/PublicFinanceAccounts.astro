@@ -31,6 +31,26 @@ const balanceLabel =
   budget.values.deficit < 0
     ? t('Excédent public', 'Public surplus')
     : t('Déficit public', 'Public deficit');
+const shortcuts = [
+  {
+    icon: 'fiscalite',
+    label: 'Simulateur des finances publiques',
+    detail: 'Ajuster recettes et dépenses',
+    href: '/economie/simulateur-budgetaire/',
+  },
+  {
+    icon: 'markets',
+    label: 'Trajectoires de dette publique',
+    detail: 'Croissance, taux d’intérêt et solde',
+    href: '/economie/scenarios/dette/',
+  },
+  {
+    icon: 'institutions',
+    label: 'Suppression des régions',
+    detail: 'L’annonce et les comptes de l’OFGL',
+    href: '/dossiers/suppression-regions-contre-chiffrage/',
+  },
+];
 ---
 
 <Base
@@ -57,28 +77,40 @@ const balanceLabel =
       <Icon name="source" /> {t('Tableau de l’Insee ↗', 'Insee data table ↗')}
     </a>
   </header>
-  <p class="section-space">
-    <a
-      href={t(
-        '/economie/simulateur-budgetaire/',
-        '/en/simulators/public-finances/',
-      )}
+  {en ? (
+    <>
+      <p class="section-space">
+        <a href="/en/simulators/public-finances/">
+          Public finances calculator ↗
+        </a>
+        · <a href="/en/simulators/public-debt/">Public debt scenarios ↗</a>
+      </p>
+      <p class="section-space">
+        <a href="/dossiers/suppression-regions-contre-chiffrage/" hreflang="fr">
+          Abolishing the regions · proposal and local government accounts
+          (French) ↗
+        </a>
+      </p>
+    </>
+  ) : (
+    <nav
+      class="accounts-shortcuts"
+      aria-label="Outils et analyse des finances publiques"
     >
-      {t('Simulateur des finances publiques ↗', 'Public finances calculator ↗')}
-    </a>
-    ·{' '}
-    <a href={t('/economie/scenarios/dette/', '/en/simulators/public-debt/')}>
-      {t('Trajectoires de dette publique ↗', 'Public debt scenarios ↗')}
-    </a>
-  </p>
-  <p class="section-space">
-    <a href="/dossiers/suppression-regions-contre-chiffrage/" hreflang="fr">
-      {t(
-        'Suppression des régions · annonce et comptes de l’OFGL ↗',
-        'Abolishing the regions · proposal and local government accounts (French) ↗',
-      )}
-    </a>
-  </p>
+      {shortcuts.map(({ icon, label, detail, href }) => (
+        <a href={href} data-icon={icon}>
+          <span class="shortcut-icon" aria-hidden="true">
+            <Icon name={icon} />
+          </span>
+          <span class="shortcut-label">
+            <strong>{label}</strong>
+            <small>{detail}</small>
+          </span>
+          <Icon name="arrow" />
+        </a>
+      ))}
+    </nav>
+  )}
   <section class="accounts" aria-labelledby="accounts-title">
     <div class="accounts-sub">
       <h2 id="accounts-title">
@@ -328,6 +360,70 @@ const balanceLabel =
   .accounts-source:hover {
     color: var(--carbon-bright, #084c56);
     text-decoration: underline;
+  }
+  .accounts-shortcuts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    gap: 0.55rem;
+    margin-block: 0.8rem 1rem;
+  }
+  .accounts-shortcuts a {
+    --shortcut-accent: light-dark(#14635a, #98e3d4);
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 0.65rem;
+    align-items: center;
+    min-width: 0;
+    padding: 0.65rem 0.7rem;
+    border: 1px solid var(--line);
+    border-radius: 0.7rem;
+    background: color-mix(in srgb, var(--shortcut-accent) 4%, var(--sheet));
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .accounts-shortcuts [data-icon='markets'] {
+    --shortcut-accent: light-dark(#295c87, #a9d2f9);
+  }
+  .accounts-shortcuts [data-icon='institutions'] {
+    --shortcut-accent: light-dark(#8a4925, #f3bb93);
+  }
+  .accounts-shortcuts a:is(:hover, :focus-visible) {
+    border-color: var(--shortcut-accent);
+  }
+  .accounts-shortcuts a:is(:hover, :focus-visible) strong {
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
+  .shortcut-icon {
+    display: grid;
+    place-items: center;
+    width: 2.45rem;
+    aspect-ratio: 1;
+    border-radius: 0.55rem;
+    background: color-mix(in srgb, var(--shortcut-accent) 13%, var(--sheet));
+    color: var(--shortcut-accent);
+  }
+  .shortcut-icon .icon {
+    width: 1.35rem;
+    height: 1.35rem;
+  }
+  .shortcut-label {
+    display: grid;
+    gap: 0.16rem;
+    line-height: 1.22;
+  }
+  .shortcut-label strong {
+    font-weight: 640;
+    font-size: 0.94rem;
+  }
+  .shortcut-label small {
+    color: var(--muted);
+    font-size: 0.81rem;
+  }
+  .accounts-shortcuts a > .icon {
+    width: 0.9rem;
+    height: 0.9rem;
+    color: var(--shortcut-accent);
   }
   .accounts {
     margin: 1.3rem 0;
