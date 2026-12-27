@@ -725,7 +725,7 @@ test('le thème s’applique avant les modules partagés et reste cohérent apr�
     );
     await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute(
       'content',
-      '#000000',
+      '#303238',
     );
     await expect(page.locator('meta[name="color-scheme"]')).toHaveAttribute(
       'content',
@@ -755,14 +755,26 @@ test('Carbone suit le système puis conserve le choix au clavier entre les pages
     'content',
     /polradar-carbone\.svg/,
   );
-  await expect(paper).toHaveCSS('background-color', 'rgb(0, 0, 0)');
+  await expect(paper).toHaveCSS('background-color', 'rgb(48, 50, 56)');
+  await expect(page.locator('.publication-header')).toHaveCSS(
+    'background-color',
+    'rgb(58, 60, 67)',
+  );
+  await expect(page.locator('.home-digital')).toHaveCSS(
+    'background-color',
+    'rgb(58, 60, 67)',
+  );
+  await expect(page.locator('.publication-footer')).toHaveCSS(
+    'background-color',
+    'rgb(58, 60, 67)',
+  );
   await expect(page.locator('.cover-default h1 > span')).toHaveCSS(
     'color',
-    'rgb(255, 102, 107)',
+    'rgb(255, 163, 164)',
   );
   await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute(
     'content',
-    '#000000',
+    '#303238',
   );
   await page.emulateMedia({ colorScheme: 'light' });
   await expect(toggle).toHaveAttribute('aria-pressed', 'false');
@@ -773,7 +785,7 @@ test('Carbone suit le système puis conserve le choix au clavier entre les pages
   await page.goto('/en/');
   const english = page.getByRole('button', { name: 'Carbon dark mode' });
   await expect(english).toHaveAttribute('aria-pressed', 'true');
-  await expect(paper).toHaveCSS('background-color', 'rgb(0, 0, 0)');
+  await expect(paper).toHaveCSS('background-color', 'rgb(48, 50, 56)');
   await english.press('Enter');
   await page.emulateMedia({ colorScheme: 'dark' });
   await page.goto('/radar/');

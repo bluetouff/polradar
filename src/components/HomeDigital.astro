@@ -58,9 +58,9 @@ const english = language === 'en';
     text-decoration: none;
   }
   :global(html[data-appearance='dark']) .home-digital {
-    --panel: #211b19;
-    --rim: #684e45;
-    --accent-ink: #ff8a80;
+    --panel: var(--carbon-surface, #211b19);
+    --rim: var(--carbon-rule, #684e45);
+    --accent-ink: var(--carbon-signal, #ff8a80);
   }
   .copy {
     min-width: 0;
