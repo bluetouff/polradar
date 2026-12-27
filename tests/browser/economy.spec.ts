@@ -424,7 +424,7 @@ test('Économie place les finances publiques avant les courbes et relie l’hist
   ).toBeLessThanOrEqual(320);
 });
 
-test('les filtres Nouveaux et Révisés retrouvent les cartes du dernier relevé comparé en FR et EN', async ({
+test('les filtres et badges mènent aux nouveaux chiffres et révisions du relevé en FR et EN', async ({
   page,
 }) => {
   for (const {
@@ -435,6 +435,7 @@ test('les filtres Nouveaux et Révisés retrouvent les cartes du dernier relevé
     all,
     revised,
     newLabel,
+    newBadgeLabel,
     newGroup,
     noResults,
     noNewResults,
@@ -447,6 +448,7 @@ test('les filtres Nouveaux et Révisés retrouvent les cartes du dernier relevé
       all: 'Tous',
       revised: 'Révisés',
       newLabel: 'Nouveaux',
+      newBadgeLabel: 'Nouveau',
       newGroup: 'Nouveaux chiffres',
       noResults: /Aucun indicateur révisé|Aucune comparaison fiable/,
       noNewResults: /Aucun nouveau chiffre|Aucune comparaison fiable/,
@@ -459,6 +461,7 @@ test('les filtres Nouveaux et Révisés retrouvent les cartes du dernier relevé
       all: 'All',
       revised: 'Revised',
       newLabel: 'New',
+      newBadgeLabel: 'New',
       newGroup: 'New figures',
       noResults: /No indicators were revised|No reliable comparison available/,
       noNewResults: /No new figures|No reliable comparison available/,
@@ -476,12 +479,25 @@ test('les filtres Nouveaux et Révisés retrouvent les cartes du dernier relevé
         ),
       ]);
     const destinations = ids.map((id) => `${root}${archive}#${id}`);
-    const newSeriesLinks = await page
-      .getByRole('article', { name: newGroup, exact: true })
-      .locator('.change-rows a')
-      .evaluateAll((links) =>
-        [...new Set(links.map((link) => link.getAttribute('href')))].sort(),
-      );
+    const newFigures = page.getByRole('article', {
+      name: newGroup,
+      exact: true,
+    });
+    const newAnchors = await newFigures
+      .locator('.change-rows li')
+      .evaluateAll((rows) => {
+        const anchors = new Map<string, string>();
+        for (const row of rows) {
+          const href = row.querySelector('a')?.getAttribute('href');
+          if (href && !anchors.has(href)) anchors.set(href, `#${row.id}`);
+        }
+        return Object.fromEntries(anchors);
+      });
+    const newSeriesLinks = Object.keys(newAnchors).sort();
+    const newBadges = page
+      .locator('.economy-card')
+      .getByRole('link', { name: new RegExp(`^${newBadgeLabel} ·`) });
+    await expect(newBadges).toHaveCount(newSeriesLinks.length);
     const name = new RegExp(`^${label} ·`);
     const catalogueBadges = page
       .locator('.economy-card')
@@ -544,13 +560,30 @@ test('les filtres Nouveaux et Révisés retrouvent les cartes du dernier relevé
     await expect(visibleCards).toHaveCount(newSeriesLinks.length);
     await expect(page.locator('.economy-toc')).toBeHidden();
     expect(
-      await visibleCards
-        .locator('h4 a')
-        .evaluateAll((links) =>
-          links.map((link) => link.getAttribute('href')).sort(),
+      await visibleCards.evaluateAll((cards) =>
+        Object.fromEntries(
+          cards.map((card) => [
+            card.querySelector('h4 a')?.getAttribute('href'),
+            card.querySelector('.new-figure-badge')?.getAttribute('href'),
+          ]),
         ),
-    ).toEqual(newSeriesLinks);
-    if (newSeriesLinks.length === 0) {
+      ),
+    ).toEqual(newAnchors);
+    if (newSeriesLinks.length) {
+      for (const fragment of Object.values(newAnchors)) {
+        await expect(
+          newFigures.locator(`[id="${fragment.slice(1)}"]`),
+        ).toBeVisible();
+      }
+      const badge = newBadges.first();
+      await expect(badge).toHaveText(newBadgeLabel);
+      const fragment = (await badge.getAttribute('href'))!;
+      await badge.press('Enter');
+      await expect(page).toHaveURL(`${root}${fragment}`);
+      const target = newFigures.locator(`[id="${fragment.slice(1)}"]`);
+      await expect(target).toBeFocused();
+      await expect(target.locator('.change-value strong')).toHaveText(/^-?\d/);
+    } else {
       await expect(emptyResult).toHaveText(noNewResults);
     }
 

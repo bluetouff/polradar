@@ -6,6 +6,7 @@ import {
   printedNumber,
 } from '../lib/economy.mjs';
 import type { compareEconomySnapshots } from '../lib/economy-changes.mjs';
+import { newEconomyFigureId } from '../lib/economy-history.mjs';
 import {
   englishEconomyTitle,
   englishObservationFlag,
@@ -38,12 +39,14 @@ const flag = en ? englishObservationFlag : observationFlag;
       const unit = economyUnitLabel(definition);
       const displayUnit = en ? englishObservationUnit(unit) : unit;
       const title = en && englishEconomyTitle(definition.id);
+      const target =
+        kind === 'new' ? newEconomyFigureId(definition.id, period) : undefined;
       const newStatus =
         old?.value != null &&
         next?.value != null &&
         formerStatus !== currentStatus;
       return (
-        <li>
+        <li id={target} tabindex={target ? '-1' : undefined}>
           <div>
             {collectedAt ? (
               <time class="change-date" datetime={collectedAt}>
@@ -125,6 +128,13 @@ const flag = en ? englishObservationFlag : observationFlag;
     gap: 0.2rem 0.85rem;
     border-block-start: 1px solid var(--line);
     padding-block: 0.5rem;
+  }
+  li:target {
+    scroll-margin-block-start: 0.8rem;
+    border-radius: 0.25rem;
+    background: color-mix(in srgb, var(--change-accent) 8%, transparent);
+    outline: 2px solid var(--change-accent);
+    outline-offset: 3px;
   }
   a {
     color: var(--ink);

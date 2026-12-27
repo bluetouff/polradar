@@ -9,7 +9,7 @@ import EconomyObservations from '../../../components/EconomyObservations.astro';
 import EconomyRevisionBadge from '../../../components/EconomyRevisionBadge.astro';
 import EconomyRevisionFilter from '../../../components/EconomyRevisionFilter.astro';
 import {
-  economyNewIds,
+  economyNewPeriods,
   economyRevisionIds,
 } from '../../../lib/economy-history.mjs';
 import EnglishStudioEmbed from '../../../components/EnglishStudioEmbed.astro';
@@ -198,7 +198,7 @@ const chart = row && studioItems.find(({ id }) => id === 'economie-' + row.id);
                 {group.rows.map((item) => (
                   <article
                     class="economy-card"
-                    data-new={economyNewIds.has(item.id) ? '' : undefined}
+                    data-new={economyNewPeriods.has(item.id) ? '' : undefined}
                     data-revised={
                       economyRevisionIds.has(item.id) ? '' : undefined
                     }

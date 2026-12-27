@@ -1,6 +1,11 @@
 ---
 import Icon from './Icon.astro';
-import { economyRevisionIds } from '../lib/economy-history.mjs';
+import {
+  economyNewPeriods,
+  economyRevisionIds,
+  newEconomyFigureId,
+} from '../lib/economy-history.mjs';
+import { labelPeriod } from '../lib/economy.mjs';
 
 interface Props {
   id: string;
@@ -10,28 +15,54 @@ interface Props {
 
 const { id, title, language = 'fr' } = Astro.props;
 const revised = economyRevisionIds.has(id);
+const newPeriod = economyNewPeriods.get(id);
 const en = language === 'en';
-const label = en ? 'Revised' : 'Révisé';
+const revisionLabel = en ? 'Revised' : 'Révisé';
+const newLabel = en ? 'New' : 'Nouveau';
+const periodLabel = newPeriod && labelPeriod(newPeriod, en ? 'en-GB' : 'fr-FR');
 const history = en ? '/en/economy/history/' : '/economie/historique/';
 ---
 
-{revised && (
-  <a
-    class="revision-badge"
-    href={`${history}#${id}`}
-    aria-label={
-      en
-        ? `${label} · Revision history for ${title}`
-        : `${label} · Historique de « ${title} »`
-    }
-  >
-    <Icon name="historique" />
-    {label}
-  </a>
+{(newPeriod || revised) && (
+  <span class="economy-change-badges">
+    {newPeriod && (
+      <a
+        class="change-badge new-figure-badge"
+        href={`#${newEconomyFigureId(id, newPeriod)}`}
+        aria-label={
+          en
+            ? `${newLabel} · Published figure for ${title} · ${periodLabel}`
+            : `${newLabel} · Chiffre publié pour « ${title} » · ${periodLabel}`
+        }
+      >
+        <Icon name="bars" />
+        {newLabel}
+      </a>
+    )}
+    {revised && (
+      <a
+        class="change-badge revision-badge"
+        href={`${history}#${id}`}
+        aria-label={
+          en
+            ? `${revisionLabel} · Revision history for ${title}`
+            : `${revisionLabel} · Historique de « ${title} »`
+        }
+      >
+        <Icon name="historique" />
+        {revisionLabel}
+      </a>
+    )}
+  </span>
 )}
 
 <style>
-  .revision-badge {
+  .economy-change-badges {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+  }
+  .change-badge {
     display: inline-flex;
     align-items: center;
     gap: 0.3rem;
@@ -45,16 +76,21 @@ const history = en ? '/en/economy/history/' : '/economie/historique/';
     text-decoration: none;
     white-space: nowrap;
   }
-  .revision-badge :global(.icon) {
+  .new-figure-badge {
+    border-color: #9ebdce;
+    background: #e4f0f8;
+    color: #194f70;
+  }
+  .change-badge :global(.icon) {
     inline-size: 0.8rem;
     block-size: 0.8rem;
     flex-shrink: 0;
   }
-  .revision-badge:is(:hover, :focus-visible) {
+  .change-badge:is(:hover, :focus-visible) {
     text-decoration: underline;
   }
-  .revision-badge:focus-visible {
-    box-shadow: 0 0 0 2px #174e43;
+  .change-badge:focus-visible {
+    box-shadow: 0 0 0 2px currentColor;
     outline: 2px solid #fff;
     outline-offset: 2px;
   }
