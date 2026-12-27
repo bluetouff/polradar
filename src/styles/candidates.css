@@ -1411,21 +1411,13 @@
 
 @media screen {
   .candidate-dossier .candidate-hero {
-    grid-template-columns: minmax(0, 1fr) clamp(5.2rem, 19vw, 15rem);
     border: 0;
     border-block-start: 2px solid var(--editorial-rule);
     background: var(--digital-paper);
-    padding: clamp(0.7rem, 2.8vw, 2rem);
   }
   .candidate-dossier .profile-portrait {
     border-radius: 0;
   }
-  .profile-cover-summary {
-    max-inline-size: 46ch;
-    margin-block: 0.65rem 0.25rem;
-    font: 520 clamp(1.05rem, 1.8vw, 1.35rem)/1.32 var(--serif);
-  }
-  .profile-cover-source,
   .candidate-programme-links {
     font-size: 0.78rem;
     font-weight: 580;
@@ -1463,10 +1455,10 @@
     padding-block-start: 0.55rem;
     margin-block-start: auto;
   }
-  @media (max-width: 39rem) {
+  @media (min-width: 50rem) {
     .candidate-dossier .candidate-hero {
-      grid-template-columns: minmax(0, 1fr) min(26vw, 6.4rem);
-      gap: 0.55rem;
+      grid-template-columns: minmax(0, 1fr) clamp(5.2rem, 19vw, 15rem);
+      padding: clamp(0.7rem, 2.8vw, 2rem);
     }
   }
 }

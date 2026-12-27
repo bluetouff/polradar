@@ -118,13 +118,6 @@ const measuresById = new Map(measures.map((measure) => [measure.id, measure]));
     party={affiliation.name}
     partyLanguage={affiliation.lang}
     status={englishStatus(candidate)}
-    summary={
-      background[0] && {
-        text: background[0].text,
-        lang: background[0].lang,
-        href: '#background',
-      }
-    }
   >
     <a href="#candidacy-status">Status and source</a>
   </CandidateProfileHeading>
@@ -172,7 +165,6 @@ const measuresById = new Map(measures.map((measure) => [measure.id, measure]));
           Policy record by topic
         </h2>
       </div>
-      <CandidateProgrammeOverview records={records} language="en" />
       {coverage.length ? (
         <ul id="policy-topic-list" class="en-list en-topics" role="list">
           {coverage.map(({ id, slug, label, count, excerpts }) => (
@@ -247,6 +239,7 @@ const measuresById = new Map(measures.map((measure) => [measure.id, measure]));
           French dossier
         </a>
       </div>
+      <CandidateProgrammeOverview records={records} language="en" />
       <section class="en-panel en-stack">
         <h2 id="background">Background</h2>
         {background.length ? (

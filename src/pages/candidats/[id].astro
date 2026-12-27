@@ -126,7 +126,6 @@ const lead = durif
     {candidate}
     party={candidate.party}
     status={candidate.status}
-    summary={biography?.[0] && { text: biography[0].text, href: '#parcours' }}
   >
     <a href={statusSource.url} rel="noreferrer">
       Source du statut
@@ -219,7 +218,6 @@ const lead = durif
           </details>
         )}
       </div>
-      <CandidateProgrammeOverview records={current} />
       <span id="mesures-du-profil" aria-hidden="true"></span>
       {current.length ? (
         <PagedResults total={current.length} footerOnly>
@@ -404,6 +402,7 @@ const lead = durif
           </div>
         </dl>
       </div>
+      <CandidateProgrammeOverview records={current} />
       {internationalQuestions.length > 0 && (
         <details class="profile-topic-index">
           <summary id="questions-internationales">
