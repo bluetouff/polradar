@@ -1,0 +1,111 @@
+---
+import { questions } from '../lib/questions';
+import { englishQuestion } from '../lib/english-questions';
+import { comparisonPath } from '../lib/selection-links.mjs';
+import Icon from './Icon.astro';
+
+interface Props {
+  language?: 'fr' | 'en';
+}
+
+const { language = 'fr' } = Astro.props;
+const en = language === 'en';
+const examples = [
+  {
+    id: 'retraites-conditions-depart',
+    label: en ? 'Retirement' : 'Retraites',
+    icon: 'retraites',
+  },
+  {
+    id: 'climat-production-nucleaire',
+    label: en ? 'Energy' : 'Énergie',
+    icon: 'climat',
+  },
+].flatMap(({ id, label, icon }) => {
+  const question = questions.find((item) => item.id === id);
+  if (!question) return [];
+  const translated = en ? englishQuestion(question) : undefined;
+  if (en && !translated) return [];
+  const selection = ['melenchon', 'philippe', 'retailleau'].filter(
+    (candidate) => question.candidateIds.includes(candidate),
+  );
+  return [
+    {
+      label,
+      icon,
+      title: translated?.title ?? question.title,
+      href:
+        selection.length >= 2
+          ? comparisonPath(
+              new URLSearchParams({
+                question: id,
+                c: selection.join(','),
+                resultats: '1',
+              }),
+              en ? '/en/compare/' : '/comparer/',
+            )
+          : (translated?.url ?? question.href),
+      detail: translated?.url ?? question.href,
+    },
+  ];
+});
+---
+
+{examples.length > 0 && (
+  <nav
+    class="compare-starting-points"
+    aria-label={en ? 'Example comparisons' : 'Comparaisons à ouvrir'}
+  >
+    {examples.map(({ label, icon, title, href, detail }) => (
+      <div>
+        <span class="editorial-meta">
+          <Icon name={icon} /> {label}
+        </span>
+        <a href={href} class="compare-example">
+          {title}
+        </a>
+        <a href={detail} class="compare-example-evidence">
+          {en ? 'Policy answers and sources' : 'Réponses et sources'} ↗
+        </a>
+      </div>
+    ))}
+  </nav>
+)}
+
+<style>
+  .compare-starting-points {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+    gap: 1px;
+    margin-block: 0 0.9rem;
+    background: var(--line);
+    border: 1px solid var(--line);
+  }
+  .compare-starting-points > div {
+    display: grid;
+    gap: 0.24rem;
+    align-content: start;
+    background: var(--digital-paper);
+    color: var(--digital-ink);
+    padding: 0.62rem clamp(0.7rem, 2.2vw, 1.15rem);
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+  .compare-starting-points .editorial-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.38rem;
+    color: var(--digital-accent);
+  }
+  .compare-starting-points .icon {
+    width: 0.95rem;
+    height: 0.95rem;
+    flex: none;
+  }
+  .compare-example {
+    font: 550 1.13rem/1.2 var(--serif);
+  }
+  .compare-example-evidence {
+    font-size: 0.73rem;
+  }
+</style>

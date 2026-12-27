@@ -1,0 +1,104 @@
+@media screen {
+  :root:not([data-appearance='dark']) {
+    --paper: #f7f5ee;
+    --sheet: #fcfaf4;
+    --ink: #173746;
+    --muted: #50636a;
+    --line: #c8d0ca;
+    --light: #e8eee7;
+    --accent: #205964;
+    --blue: #205964;
+    --carmine: #943f35;
+    --editorial-wash: #e2ebe6;
+    --editorial-rule: #779a98;
+    --editorial-inverse: #f7f5ee;
+    --editorial-inverse-muted: #cbdedb;
+    --editorial-deep: #173746;
+  }
+
+  :root[data-appearance='dark'] {
+    --editorial-wash: var(--light);
+    --editorial-rule: var(--carbon-edge);
+    --editorial-inverse: var(--ink);
+    --editorial-inverse-muted: var(--muted);
+    --editorial-deep: var(--sheet);
+  }
+
+  .publication-header .masthead-start time,
+  .editorial-meta {
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 0.73rem;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.035em;
+  }
+
+  .publication-header .site-navigation,
+  .publication-footer .footer-columns {
+    border-color: var(--line);
+  }
+
+  main > :is(.page-title, .registry-heading, .divergence-heading) {
+    border-block-end-color: var(--editorial-rule);
+  }
+
+  main :is(.register-heading, .section-heading, .section-head) > h2 {
+    font-family: var(--serif);
+    letter-spacing: -0.02em;
+  }
+
+  main > :is(.q-intro, .poll-heading, .radar-intro, .editorial-heading) h1 {
+    font: 560 clamp(1.5rem, 2.2vw, 1.75rem)/1.16 var(--serif);
+    letter-spacing: -0.025em;
+    text-wrap: pretty;
+  }
+
+  main .comparison-grid .comparison-card > header,
+  main .retirement-target > header {
+    background: var(--editorial-wash);
+    border-block-start: 2px solid var(--editorial-rule);
+  }
+
+  main .comparison-grid .comparison-card h3,
+  main .retirement-target h3 {
+    font-family: var(--serif);
+    font-weight: 560;
+  }
+
+  main .retirement-board {
+    border-radius: 0;
+    border-block-start: 2px solid var(--editorial-rule);
+    background: var(--editorial-deep);
+    color: var(--editorial-inverse);
+  }
+
+  main
+    .retirement-board
+    :is(figcaption span:last-of-type, .retirement-integrer) {
+    color: var(--editorial-inverse-muted);
+  }
+
+  [data-front] .election-cover:has(.feature-drawing) .cover-art {
+    border-block-start: 2px solid var(--editorial-rule);
+    background: var(--editorial-wash);
+  }
+
+  [data-front] .election-cover:has(.feature-drawing) .cover-copy {
+    padding-inline: clamp(0.65rem, 2.3vw, 1.65rem);
+    background: var(--editorial-wash);
+  }
+
+  [data-front]
+    .election-cover:has(.feature-drawing)
+    .cover-art
+    .feature-drawing {
+    background: var(--editorial-wash);
+  }
+
+  @media (forced-colors: active) {
+    .programme-compare-page .compare-hero,
+    main .retirement-board {
+      border: 1px solid CanvasText;
+    }
+  }
+}

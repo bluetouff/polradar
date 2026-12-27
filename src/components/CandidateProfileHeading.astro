@@ -10,6 +10,7 @@ interface Props {
   party: string;
   partyLanguage?: string;
   status: string;
+  summary?: { text: string; href: string; lang?: string };
   language?: 'fr' | 'en';
 }
 
@@ -18,6 +19,7 @@ const {
   party,
   partyLanguage,
   status,
+  summary,
   language = 'fr',
 } = Astro.props;
 const en = language === 'en';
@@ -35,6 +37,16 @@ const externalPortrait = !en && portraitLinks[candidate.id];
     <p class="profile-checked">
       <slot />
     </p>
+    {summary && (
+      <>
+        <p class="profile-cover-summary" lang={summary.lang}>
+          {summary.text}
+        </p>
+        <a class="profile-cover-source" href={summary.href}>
+          {en ? 'Background and sources' : 'Parcours et sources'} →
+        </a>
+      </>
+    )}
   </div>
   <figure>
     <div class="profile-portrait">

@@ -3,6 +3,7 @@ import ReadingIndex from '../../components/ReadingIndex.astro';
 import PagedResults from '../../components/PagedResults.astro';
 import Base from '../../layouts/Base.astro';
 import MeasureCard from '../../components/MeasureCard.astro';
+import CandidateProgrammeOverview from '../../components/CandidateProgrammeOverview.astro';
 import CandidateProfileHeading from '../../components/CandidateProfileHeading.astro';
 import CandidateProfileNav from '../../components/CandidateProfileNav.astro';
 import SourceLinks from '../../components/SourceLinks.astro';
@@ -125,6 +126,7 @@ const lead = durif
     {candidate}
     party={candidate.party}
     status={candidate.status}
+    summary={biography?.[0] && { text: biography[0].text, href: '#parcours' }}
   >
     <a href={statusSource.url} rel="noreferrer">
       Source du statut
@@ -178,6 +180,7 @@ const lead = durif
       </nav>
     </details>
   </CandidateProfileNav>
+  <CandidateProgrammeOverview records={current} />
   <div class="profile-layout">
     <div>
       <div class="profile-proposal-heading">

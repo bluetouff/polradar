@@ -1,5 +1,6 @@
 ---
 import Base from '../../../layouts/Base.astro';
+import CandidateProgrammeOverview from '../../../components/CandidateProgrammeOverview.astro';
 import CandidateProfileHeading from '../../../components/CandidateProfileHeading.astro';
 import CandidateProfileNav from '../../../components/CandidateProfileNav.astro';
 import { consultationData } from '../../../lib/consultation-data';
@@ -67,9 +68,8 @@ const coverage = englishTopics
   .filter(({ count }) => count > 0);
 const firstTopic = coverage.find(({ excerpts }) => excerpts.length)?.id;
 const currentCount = coverage.reduce((count, topic) => count + topic.count, 0);
-const archives = measures.filter(
-  ({ candidate: id, scope }) => id === candidate.id && scope === 'archive',
-);
+const records = measures.filter(({ candidate: id }) => id === candidate.id);
+const archives = records.filter(({ scope }) => scope === 'archive');
 const answers = englishQuestions.filter(({ original }) =>
   original.candidateIds.includes(candidate.id),
 );
@@ -118,6 +118,13 @@ const measuresById = new Map(measures.map((measure) => [measure.id, measure]));
     party={affiliation.name}
     partyLanguage={affiliation.lang}
     status={englishStatus(candidate)}
+    summary={
+      background[0] && {
+        text: background[0].text,
+        lang: background[0].lang,
+        href: '#background',
+      }
+    }
   >
     <a href="#candidacy-status">Status and source</a>
   </CandidateProfileHeading>
@@ -158,6 +165,7 @@ const measuresById = new Map(measures.map((measure) => [measure.id, measure]));
       </nav>
     </details>
   </CandidateProfileNav>
+  <CandidateProgrammeOverview records={records} language="en" />
   <div class="candidate-reading-en">
     <section class="en-stack profile-policy-record" aria-labelledby="topics">
       <div class="profile-proposal-heading">

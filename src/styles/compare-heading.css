@@ -3,6 +3,18 @@
   margin-block: 0 0.8rem;
   padding: clamp(0.75rem, 1.65vw, 1.28rem) clamp(0.7rem, 2.5vw, 2.1rem);
   overflow-wrap: anywhere;
+  border: 0;
+  border-block-start: 2px solid var(--editorial-rule);
+  background: var(--editorial-deep);
+  color: var(--editorial-inverse);
+}
+
+.programme-compare-page .compare-hero .digital-compare-deck {
+  color: var(--editorial-inverse-muted);
+}
+
+.programme-compare-page .compare-hero :focus-visible {
+  outline-color: var(--editorial-inverse);
 }
 
 .programme-compare-page .compare-hero h1 {

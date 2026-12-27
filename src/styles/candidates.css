@@ -1408,3 +1408,82 @@
     flex-wrap: wrap;
   }
 }
+
+@media screen {
+  .candidate-dossier .candidate-hero {
+    grid-template-columns: minmax(0, 1fr) clamp(5.2rem, 19vw, 15rem);
+    border: 0;
+    border-block-start: 2px solid var(--editorial-rule);
+    background: var(--digital-paper);
+    padding: clamp(0.7rem, 2.8vw, 2rem);
+  }
+  .candidate-dossier .profile-portrait {
+    border-radius: 0;
+  }
+  .profile-cover-summary {
+    max-inline-size: 46ch;
+    margin-block: 0.65rem 0.25rem;
+    font: 520 clamp(1.05rem, 1.8vw, 1.35rem)/1.32 var(--serif);
+  }
+  .profile-cover-source,
+  .candidate-programme-links {
+    font-size: 0.78rem;
+    font-weight: 580;
+  }
+  .candidate-programme-overview {
+    margin-block: 1.15rem clamp(1.25rem, 2.8vw, 2.3rem);
+  }
+  .candidate-programme-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14.5rem), 1fr));
+    gap: 0 clamp(0.8rem, 2.07vw, 1.7rem);
+    list-style: none;
+    padding: 0;
+  }
+  .candidate-programme-list > li {
+    display: flex;
+    flex-direction: column;
+    padding-block: 0.7rem;
+    border-block-end: 1px solid var(--line);
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+  .candidate-programme-list h3 {
+    font: 550 1.23rem/1.16 var(--serif);
+    margin-block: 0.3rem;
+  }
+  .candidate-programme-list li > p:not(.editorial-meta) {
+    font-size: 0.83rem;
+    color: var(--muted);
+  }
+  .candidate-programme-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 0.75rem;
+    padding-block-start: 0.55rem;
+    margin-block-start: auto;
+  }
+  @media (max-width: 39rem) {
+    .candidate-dossier .candidate-hero {
+      grid-template-columns: minmax(0, 1fr) min(26vw, 6.4rem);
+      gap: 0.55rem;
+    }
+  }
+}
+
+@media print {
+  .candidate-programme-overview {
+    display: none;
+  }
+}
+
+.candidate-programme-list .programme-attribution {
+  margin-block-start: 0.26rem;
+  font-weight: 630;
+}
+
+.candidate-programme-list .programme-source-check {
+  margin-block-start: 0.35rem;
+  color: var(--digital-accent);
+  font-weight: 600;
+}
