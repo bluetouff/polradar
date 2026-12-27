@@ -45,8 +45,8 @@ const shortcuts = [
     icon: 'markets',
     label: t('Trajectoires de dette publique', 'Public debt scenarios'),
     detail: t(
-      'Croissance, taux d’intérêt et solde',
-      'Growth, interest rates and the budget balance',
+      'Croissance, taux d’intérêt et solde primaire',
+      'Growth, interest rates and the primary balance',
     ),
     href: t('/economie/scenarios/dette/', '/en/simulators/public-debt/'),
   },
@@ -55,10 +55,12 @@ const shortcuts = [
     label: t('Suppression des régions', 'Abolishing the regions'),
     detail: t(
       'L’annonce et les comptes de l’OFGL',
-      'Proposal and local government accounts (French)',
+      'Proposal and local government accounts',
     ),
-    href: '/dossiers/suppression-regions-contre-chiffrage/',
-    hreflang: 'fr',
+    href: t(
+      '/dossiers/suppression-regions-contre-chiffrage/',
+      '/en/explainers/suppression-regions-contre-chiffrage/',
+    ),
   },
 ];
 ---
@@ -94,8 +96,8 @@ const shortcuts = [
       'Public finance tools and analysis',
     )}
   >
-    {shortcuts.map(({ icon, label, detail, href, hreflang }) => (
-      <a href={href} data-icon={icon} {hreflang}>
+    {shortcuts.map(({ icon, label, detail, href }) => (
+      <a href={href} data-icon={icon}>
         <span class="shortcut-icon" aria-hidden="true">
           <Icon name={icon} />
         </span>
@@ -304,12 +306,14 @@ const shortcuts = [
     </nav>
     <a
       class="accounts-method"
-      href="/dossiers/lire-un-programme/"
-      hreflang="fr"
+      href={t(
+        '/dossiers/lire-un-programme/',
+        '/en/explainers/lire-un-programme/',
+      )}
     >
       {t(
         'Comment lire un engagement économique ↗',
-        'How to read an economic proposal (French) ↗',
+        'How to read an economic proposal ↗',
       )}
     </a>
   </section>

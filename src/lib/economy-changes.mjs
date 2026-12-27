@@ -8,6 +8,10 @@ const scope = ({ dataset, frequency, unit, filters }) => [
   filters,
 ];
 
+export function sameEconomyScope(a, b) {
+  return isDeepStrictEqual(scope(a), scope(b));
+}
+
 function periodEnd(period) {
   const [year, part = '12'] = period.split('-');
   return (
@@ -34,7 +38,7 @@ export function compareEconomySnapshots(previous, current) {
     const previousDefinition = previousDefinitions.get(id);
     if (
       !previousDefinition ||
-      !isDeepStrictEqual(scope(previousDefinition), scope(definition))
+      !sameEconomyScope(previousDefinition, definition)
     ) {
       differentScope++;
       continue;

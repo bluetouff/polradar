@@ -402,11 +402,9 @@ test('Économie place les finances publiques avant les courbes et relie l’hist
     .press('Enter');
   const inflation = page.getByRole('region', { name: 'Inflation harmonisée' });
   await expect(inflation.getByRole('heading')).toBeFocused();
-  const november = inflation
-    .locator('li')
-    .filter({
-      has: page.locator('time[datetime="2026-12-17T14:27:28+00:00"]'),
-    });
+  const november = inflation.locator('li').filter({
+    has: page.locator('time[datetime="2026-12-17T14:27:28+00:00"]'),
+  });
   await expect(november.locator('.change-value')).toContainText(
     '3,1 % sur un an',
   );
@@ -434,22 +432,26 @@ test('l’édition anglaise donne accès aux mêmes graphiques et révisions', a
   await expect(
     shortcuts.getByRole('link', { name: /Public finances/ }),
   ).toHaveAttribute('href', '/en/economy/public-finances/');
+  await expect(
+    shortcuts.getByRole('link', { name: 'Simulators' }),
+  ).toHaveAttribute('href', '/en/simulators/');
   const charts = page.getByRole('region', { name: 'Figures and debates' });
   await expect(charts.getByRole('img')).toHaveCount(3);
   await expect(
     charts.getByRole('img', { name: /Harmonised inflation, from/ }),
   ).toBeVisible();
+  await expect(
+    charts.getByRole('link', { name: /cost of living/ }),
+  ).toHaveAttribute('href', '/en/simulators/#everyday-budget');
   const changes = page.getByRole('region', { name: 'What changed' });
   await changes
     .getByRole('link', { name: 'View revision history' })
     .press('Enter');
   await expect(page).toHaveURL(/\/en\/economy\/history\/$/);
   const inflation = page.getByRole('region', { name: 'Harmonised inflation' });
-  const november = inflation
-    .locator('li')
-    .filter({
-      has: page.locator('time[datetime="2026-12-17T14:27:28+00:00"]'),
-    });
+  const november = inflation.locator('li').filter({
+    has: page.locator('time[datetime="2026-12-17T14:27:28+00:00"]'),
+  });
   await expect(november.locator('.change-value')).toContainText(
     '3.1 % year on year',
   );
@@ -457,11 +459,16 @@ test('l’édition anglaise donne accès aux mêmes graphiques et révisions', a
     page.locator('link[rel="alternate"][hreflang="fr"]'),
   ).toHaveAttribute('href', 'https://polradar.fr/economie/historique/');
   await page.goto('/en/economy/public-finances/');
+  const financeLinks = page.getByRole('navigation', {
+    name: 'Public finance tools and analysis',
+  });
+  await expect(financeLinks.getByRole('link')).toHaveCount(3);
   await expect(
-    page
-      .getByRole('navigation', { name: 'Public finance tools and analysis' })
-      .getByRole('link'),
-  ).toHaveCount(3);
+    financeLinks.getByRole('link', { name: /Abolishing the regions/ }),
+  ).toHaveAttribute(
+    'href',
+    '/en/explainers/suppression-regions-contre-chiffrage/',
+  );
   expect(
     await page.evaluate(() => document.documentElement.scrollWidth),
   ).toBeLessThanOrEqual(320);

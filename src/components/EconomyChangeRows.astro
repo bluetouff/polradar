@@ -15,6 +15,7 @@ import {
 interface Props {
   changes: (ReturnType<typeof compareEconomySnapshots>['changes'][number] & {
     collectedAt?: string;
+    formerScope?: boolean;
   })[];
   language?: 'fr' | 'en';
 }
@@ -30,76 +31,84 @@ const flag = en ? englishObservationFlag : observationFlag;
 ---
 
 <ul role="list" class="change-rows">
-  {changes.map(({ definition, period, old, next, kind, collectedAt }) => {
-    const formerStatus = flag(old?.flag ?? '');
-    const currentStatus = flag(next?.flag ?? '');
-    const unit = economyUnitLabel(definition);
-    const displayUnit = en ? englishObservationUnit(unit) : unit;
-    const title = en && englishEconomyTitle(definition.id);
-    const newStatus =
-      old?.value != null &&
-      next?.value != null &&
-      formerStatus !== currentStatus;
-    return (
-      <li>
-        <div>
-          {collectedAt ? (
-            <time class="change-date" datetime={collectedAt}>
-              {date.format(new Date(collectedAt))}
-            </time>
-          ) : (
-            <a
-              href={`${t('/economie/', '/en/economy/')}${definition.id}/`}
-              lang={en && !title ? 'fr' : undefined}
-            >
-              {title || definition.title}
-            </a>
-          )}
-          <p>
-            {collectedAt && `${t('Période', 'Period')} · `}
-            {labelPeriod(period, locale)}
-          </p>
-        </div>
-        <div class="change-value">
-          <p>
-            {(kind === 'value' ||
-              kind === 'unavailable' ||
-              (collectedAt && kind === 'status')) && (
-              <>
-                <span class="change-sr">
-                  {t('Valeur précédente', 'Previous value')}{' '}
-                </span>
-                <span>
-                  {printedNumber(old!.value!, locale)}
-                  {kind === 'unavailable' && ` ${displayUnit}`}
-                </span>{' '}
-                <span aria-hidden="true">→</span>{' '}
-                <span class="change-sr">
-                  {t('Nouvelle valeur', 'New value')}{' '}
-                </span>
-              </>
-            )}
-            {next?.value != null ? (
-              <>
-                <strong>{printedNumber(next.value, locale)}</strong>{' '}
-                <span>{displayUnit}</span>
-              </>
+  {changes.map(
+    ({ definition, period, old, next, kind, collectedAt, formerScope }) => {
+      const formerStatus = flag(old?.flag ?? '');
+      const currentStatus = flag(next?.flag ?? '');
+      const unit = economyUnitLabel(definition);
+      const displayUnit = en ? englishObservationUnit(unit) : unit;
+      const title = en && englishEconomyTitle(definition.id);
+      const newStatus =
+        old?.value != null &&
+        next?.value != null &&
+        formerStatus !== currentStatus;
+      return (
+        <li>
+          <div>
+            {collectedAt ? (
+              <time class="change-date" datetime={collectedAt}>
+                {date.format(new Date(collectedAt))}
+              </time>
             ) : (
-              <strong>{t('Indisponible', 'Unavailable')}</strong>
+              <a
+                href={`${t('/economie/', '/en/economy/')}${definition.id}/`}
+                lang={en && !title ? 'fr' : undefined}
+              >
+                {title || definition.title}
+              </a>
             )}
-          </p>
-          {newStatus ? (
             <p>
-              {formerStatus || t('sans mention', 'no flag')} →{' '}
-              {currentStatus || t('sans mention', 'no flag')}
+              {collectedAt && `${t('Période', 'Period')} · `}
+              {labelPeriod(period, locale)}
             </p>
-          ) : (
-            currentStatus && <p>{currentStatus}</p>
-          )}
-        </div>
-      </li>
-    );
-  })}
+            {formerScope && (
+              <p>
+                {t('Ancien périmètre', 'Previous scope')} ·{' '}
+                <span lang={en ? 'fr' : undefined}>{definition.title}</span>
+              </p>
+            )}
+          </div>
+          <div class="change-value">
+            <p>
+              {(kind === 'value' ||
+                kind === 'unavailable' ||
+                (collectedAt && kind === 'status')) && (
+                <>
+                  <span class="change-sr">
+                    {t('Valeur précédente', 'Previous value')}{' '}
+                  </span>
+                  <span>
+                    {printedNumber(old!.value!, locale)}
+                    {kind === 'unavailable' && ` ${displayUnit}`}
+                  </span>{' '}
+                  <span aria-hidden="true">→</span>{' '}
+                  <span class="change-sr">
+                    {t('Nouvelle valeur', 'New value')}{' '}
+                  </span>
+                </>
+              )}
+              {next?.value != null ? (
+                <>
+                  <strong>{printedNumber(next.value, locale)}</strong>{' '}
+                  <span>{displayUnit}</span>
+                </>
+              ) : (
+                <strong>{t('Indisponible', 'Unavailable')}</strong>
+              )}
+            </p>
+            {newStatus ? (
+              <p>
+                {formerStatus || t('sans mention', 'no flag')} →{' '}
+                {currentStatus || t('sans mention', 'no flag')}
+              </p>
+            ) : (
+              currentStatus && <p>{currentStatus}</p>
+            )}
+          </div>
+        </li>
+      );
+    },
+  )}
 </ul>
 
 <style>

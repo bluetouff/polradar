@@ -15,6 +15,7 @@ import {
   compareEconomySnapshots,
   economyRevisionHistory,
   latestEconomyChanges,
+  sameEconomyScope,
 } from '../src/lib/economy-changes.mjs';
 
 const load = (name) =>
@@ -192,6 +193,11 @@ test('le dernier changement garde ses dates malgré les collectes inchangées et
   const scoped = latestEconomyChanges(changedDefinition, [updated, before]);
   assert.equal(scoped.differentScope, 1);
   assert.deepEqual(scoped.changes, []);
+  assert.equal(sameEconomyScope(inflation, changedDefinition.config[0]), false);
+  assert.equal(
+    sameEconomyScope(inflation, { ...inflation, title: 'Nouveau titre' }),
+    true,
+  );
   assert.equal(
     latestEconomyChanges(changedDefinition, [current, updated]),
     null,

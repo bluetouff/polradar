@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import Icon from './Icon.astro';
 import EconomyChangeRows from './EconomyChangeRows.astro';
 import { economy } from '../lib/economy-data';
+import { sameEconomyScope } from '../lib/economy-changes.mjs';
 import { englishEconomyTitle } from '../lib/english-economy';
 import { readEconomyRevisionHistory } from '../lib/economy-history.mjs';
 
@@ -17,7 +18,7 @@ const root = t('/economie/', '/en/economy/');
 const title = t('Historique des révisions', 'Revision history');
 const limit = 4;
 const history = readEconomyRevisionHistory();
-const series = new Map(economy.map(({ id, title }) => [id, title]));
+const series = new Map(economy.map((item) => [item.id, item]));
 type Revision = NonNullable<
   ReturnType<typeof readEconomyRevisionHistory>
 >['revisions'][number];
@@ -31,11 +32,15 @@ for (const revision of history?.revisions ?? []) {
 const groups = [...byIndicator]
   .map(([id, revisions]) => {
     const translation = en && englishEconomyTitle(id);
+    const definition = series.get(id) ?? revisions[0].definition;
     return {
       id,
-      title: translation || series.get(id) || revisions[0].definition.title,
+      title: translation || definition.title,
       french: en && !translation,
-      revisions,
+      revisions: revisions.map((revision) => ({
+        ...revision,
+        formerScope: !sameEconomyScope(definition, revision.definition),
+      })),
     };
   })
   .sort((a, b) => a.title.localeCompare(b.title, locale));
@@ -134,8 +139,8 @@ const interval =
             'No revisions in the comparable snapshots.',
           )
         : t(
-            'Historique insuffisant pour comparer deux relevés.',
-            'There are too few snapshots to make a reliable comparison.',
+            'Historique des révisions indisponible.',
+            'Revision history is unavailable.',
           )}
     </p>
   )}
