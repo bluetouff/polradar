@@ -70,6 +70,12 @@ export const economyRevisionIds = new Set(
     .map(({ definition }) => definition.id),
 );
 
+export const economyNewIds = new Set(
+  economyChanges?.changes
+    .filter(({ kind }) => kind === 'new')
+    .map(({ definition }) => definition.id),
+);
+
 export function readEconomyRevisionHistory() {
   return economyRevisionHistory(current, trackedEconomySnapshots());
 }

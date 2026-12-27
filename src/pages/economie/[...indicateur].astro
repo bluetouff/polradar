@@ -11,7 +11,10 @@ import EconomyShortcuts from '../../components/EconomyShortcuts.astro';
 import EconomyObservations from '../../components/EconomyObservations.astro';
 import EconomyRevisionBadge from '../../components/EconomyRevisionBadge.astro';
 import EconomyRevisionFilter from '../../components/EconomyRevisionFilter.astro';
-import { economyRevisionIds } from '../../lib/economy-history.mjs';
+import {
+  economyNewIds,
+  economyRevisionIds,
+} from '../../lib/economy-history.mjs';
 import {
   economy,
   economyCollectedAt,
@@ -242,6 +245,7 @@ const flaggedLatest = series?.latest[2];
                 {group.rows.map((row) => (
                   <article
                     class="economy-card"
+                    data-new={economyNewIds.has(row.id) ? '' : undefined}
                     data-revised={
                       economyRevisionIds.has(row.id) ? '' : undefined
                     }

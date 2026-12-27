@@ -1,6 +1,10 @@
 ---
 import Icon from './Icon.astro';
-import { economyChanges, economyRevisionIds } from '../lib/economy-history.mjs';
+import {
+  economyChanges,
+  economyNewIds,
+  economyRevisionIds,
+} from '../lib/economy-history.mjs';
 
 interface Props {
   total: number;
@@ -9,42 +13,59 @@ interface Props {
 
 const { total, language = 'fr' } = Astro.props;
 const en = language === 'en';
-const count = economyRevisionIds.size;
+const views = [
+  { value: 'all', label: en ? 'All' : 'Tous', count: total },
+  {
+    value: 'revised',
+    label: en ? 'Revised' : 'Révisés',
+    count: economyRevisionIds.size,
+    icon: 'historique',
+    empty: en
+      ? 'No indicators were revised in the latest comparison.'
+      : 'Aucun indicateur révisé dans le dernier relevé comparé.',
+  },
+  {
+    value: 'new',
+    label: en ? 'New' : 'Nouveaux',
+    count: economyNewIds.size,
+    icon: 'bars',
+    empty: en
+      ? 'No new figures in the latest comparison.'
+      : 'Aucun nouveau chiffre dans le dernier relevé comparé.',
+  },
+];
+const unavailable = en
+  ? 'No reliable comparison available.'
+  : 'Aucune comparaison fiable disponible.';
 ---
 
 <fieldset class="economy-filter">
   <legend class="economy-filter-legend">
     {en ? 'Filter indicators' : 'Filtrer les indicateurs'}
   </legend>
-  <label>
-    <input type="radio" name="economy-view" value="all" checked />
-    <span>
-      {en ? 'All' : 'Tous'} <small>{total}</small>
-    </span>
-  </label>
-  <label>
-    <input
-      type="radio"
-      name="economy-view"
-      value="revised"
-      class="economy-revisions-only"
-    />
-    <span>
-      <Icon name="historique" />
-      {en ? 'Revised' : 'Révisés'} <small>{count}</small>
-    </span>
-  </label>
+  {views.map(({ value, label, count, icon }) => (
+    <label>
+      <input
+        type="radio"
+        name="economy-view"
+        {value}
+        checked={value === 'all'}
+      />
+      <span>
+        {icon && <Icon name={icon} />}
+        {label} <small>{count}</small>
+      </span>
+    </label>
+  ))}
 </fieldset>
-{count === 0 && (
-  <p class="economy-filter-empty">
-    {economyChanges
-      ? en
-        ? 'No indicators were revised in the latest comparison.'
-        : 'Aucun indicateur révisé dans le dernier relevé comparé.'
-      : en
-        ? 'No reliable comparison available.'
-        : 'Aucune comparaison fiable disponible.'}
-  </p>
+{views.map(
+  ({ value, count, empty }) =>
+    count === 0 &&
+    empty && (
+      <p class="economy-filter-empty" data-filter={value}>
+        {economyChanges ? empty : unavailable}
+      </p>
+    ),
 )}
 
 <style>
@@ -120,6 +141,24 @@ const count = economyRevisionIds.size;
   .economy-filter :global(.icon) {
     inline-size: 0.95rem;
     block-size: 0.95rem;
+  }
+  @media (max-width: 24rem) {
+    .economy-filter {
+      gap: 0.15rem;
+    }
+    label > span {
+      gap: 0.2rem;
+      padding-inline: 0.25rem;
+      font-size: 0.8rem;
+    }
+    small {
+      min-inline-size: 1.15rem;
+      padding-inline: 0.2rem;
+    }
+    .economy-filter :global(.icon) {
+      inline-size: 0.75rem;
+      block-size: 0.75rem;
+    }
   }
   @media (forced-colors: active) {
     input:checked + span {

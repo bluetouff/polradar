@@ -8,7 +8,10 @@ import EconomyShortcuts from '../../../components/EconomyShortcuts.astro';
 import EconomyObservations from '../../../components/EconomyObservations.astro';
 import EconomyRevisionBadge from '../../../components/EconomyRevisionBadge.astro';
 import EconomyRevisionFilter from '../../../components/EconomyRevisionFilter.astro';
-import { economyRevisionIds } from '../../../lib/economy-history.mjs';
+import {
+  economyNewIds,
+  economyRevisionIds,
+} from '../../../lib/economy-history.mjs';
 import EnglishStudioEmbed from '../../../components/EnglishStudioEmbed.astro';
 import { studioItems } from '../../../lib/studio';
 import {
@@ -195,6 +198,7 @@ const chart = row && studioItems.find(({ id }) => id === 'economie-' + row.id);
                 {group.rows.map((item) => (
                   <article
                     class="economy-card"
+                    data-new={economyNewIds.has(item.id) ? '' : undefined}
                     data-revised={
                       economyRevisionIds.has(item.id) ? '' : undefined
                     }
