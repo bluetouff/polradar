@@ -23,13 +23,13 @@
     .candidate-dossier,
     .proposal-record-page
   ) {
-  --digital-ink: #f6f0e9;
-  --digital-muted: #c5b9aa;
-  --digital-rule: #54473e;
-  --digital-paper: #211b17;
-  --digital-surface: #10100f;
-  --digital-accent: #ff9a8d;
-  --digital-wash: #31221e;
+  --digital-ink: var(--carbon-bright, #f6f0e9);
+  --digital-muted: var(--carbon-muted, #c5b9aa);
+  --digital-rule: var(--carbon-rule, #54473e);
+  --digital-paper: var(--carbon-raised, #211b17);
+  --digital-surface: var(--carbon-surface, #10100f);
+  --digital-accent: var(--carbon-signal, #ff9a8d);
+  --digital-wash: var(--carbon-tint, #31221e);
 }
 
 :is(

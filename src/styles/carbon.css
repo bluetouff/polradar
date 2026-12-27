@@ -61,22 +61,22 @@
   }
   :root[data-appearance='dark'] {
     color-scheme: dark;
-    background: #000;
-    --paper: #000;
-    --white: #101010;
-    --sheet: #101010;
-    --ink: #fafafa;
-    --muted: #b6b6b6;
-    --accent: #e7e7e7;
-    --blue: #dedede;
-    --carmine: #ff666b;
-    --line: #373737;
-    --light: #1b1b1b;
+    background: var(--paper);
+    --paper: #303238;
+    --sheet: #3a3c43;
+    --white: var(--sheet);
+    --ink: #faf8f5;
+    --muted: #d9d8dd;
+    --accent: #dbe3ef;
+    --blue: var(--accent);
+    --carmine: #ffa3a4;
+    --line: #565a64;
+    --light: #444752;
     --panel-gradient: var(--sheet);
     --panel-edge: var(--line);
-    --night-gradient: #111;
-    --navy: #101010;
-    --ice: #f5f5f5;
+    --night-gradient: var(--sheet);
+    --navy: var(--sheet);
+    --ice: var(--ink);
     --panel-shadow: none;
 
     /* Component palettes keep their original print and light values as fallbacks. */
@@ -86,19 +86,19 @@
     --carbon-surface: var(--sheet);
     --carbon-raised: var(--light);
     --carbon-rule: var(--line);
-    --carbon-edge: #727272;
-    --carbon-selected: #303030;
-    --carbon-inverse: #000;
-    --carbon-silver: #dedede;
-    --carbon-tint: #36191c;
-    --carbon-deep-red: #992732;
+    --carbon-edge: #9296a3;
+    --carbon-selected: var(--light);
+    --carbon-inverse: var(--paper);
+    --carbon-silver: #e0e2e9;
+    --carbon-tint: color-mix(in srgb, var(--carmine) 14%, var(--sheet));
+    --carbon-deep-red: color-mix(in srgb, var(--carmine) 49%, var(--sheet));
     --carbon-shadow: #0005;
-    --carbon-wash: #ffffff10;
-    --carbon-rose: #ffacae;
-    --carbon-ember: #cb3542;
-    --carbon-gray: #a0a0a0;
+    --carbon-wash: color-mix(in srgb, var(--ink) 8%, transparent);
+    --carbon-rose: #ffb6be;
+    --carbon-ember: color-mix(in srgb, var(--carmine) 66%, var(--sheet));
+    --carbon-gray: var(--muted);
     --carbon-map-high: #c8c8c8;
-    --carbon-ash: #686868;
+    --carbon-ash: var(--carbon-edge);
     --cover-backdrop: transparent;
     --cover-ink: grayscale(1) invert(1) contrast(1.05) brightness(1.12);
     --cover-flag: linear-gradient(
@@ -112,12 +112,12 @@
     );
   }
   :root[data-appearance='dark'] body[data-desk] {
-    --tint: #222;
+    --tint: var(--light);
     --card-wash: var(--light);
     --section-ink: var(--muted);
   }
   [data-appearance='dark'] .publication-header {
-    background: var(--paper);
+    background: var(--sheet);
   }
   @media (forced-colors: none) {
     [data-appearance='dark'] .brand-signature {
@@ -126,11 +126,13 @@
   }
   [data-appearance='dark']
     :is(.masthead, .home-brief-heading, .publication-footer) {
-    border-color: #494949;
+    border-color: var(--line);
+  }
+  [data-appearance='dark'] .support-heart {
+    color: #ff8286;
   }
   [data-appearance='dark']
     :is(
-      .support-heart,
       .site-navigation a[aria-current],
       .focus-poll strong,
       .cover-default h1 > span
@@ -142,6 +144,9 @@
   }
   [data-appearance='dark'] .article-title.illustrated img {
     filter: brightness(0) invert(1);
+  }
+  [data-appearance='dark'] .cover-art .feature-drawing {
+    filter: brightness(0) invert(1) brightness(0.92);
   }
   [data-appearance='dark']
     .cover-art:has(.feature-drawing:not([hidden]))
@@ -196,8 +201,8 @@
     opacity: 1;
   }
   [data-appearance='dark'] ::selection {
-    background: #ff8588;
-    color: #000;
+    background: var(--carmine);
+    color: var(--paper);
   }
   [data-appearance='dark'] :focus-visible {
     outline-color: var(--carmine);

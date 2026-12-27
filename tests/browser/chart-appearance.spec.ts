@@ -327,7 +327,7 @@ test('les cinq classes de la carte des médecins concordent avec la légende et 
   ).toHaveAttribute('id', 'apl-dep-28');
   await department.selectOption('974');
   const selected = page.locator('.terrain-map .selected-area');
-  await expect(selected).toHaveCSS('stroke', 'rgb(255, 102, 107)');
+  await expect(selected).toHaveCSS('stroke', 'rgb(255, 163, 164)');
   expect(await colors(selected)).toEqual(
     await colors(page.locator('#department-value .is-active rect')),
   );

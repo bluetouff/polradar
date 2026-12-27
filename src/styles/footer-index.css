@@ -12,12 +12,12 @@
 }
 
 :root[data-appearance='dark'] .publication-footer.footer-index {
-  --footer-paper: #1c1815;
-  --footer-ink: #f0e9df;
-  --footer-muted: #c9bbae;
-  --footer-rule: #53473d;
-  --footer-accent: #ff9a8d;
-  --footer-hover: #2c231e;
+  --footer-paper: var(--carbon-surface, #1c1815);
+  --footer-ink: var(--carbon-bright, #f0e9df);
+  --footer-muted: var(--carbon-muted, #c9bbae);
+  --footer-rule: var(--carbon-rule, #53473d);
+  --footer-accent: var(--carbon-signal, #ff9a8d);
+  --footer-hover: var(--carbon-raised, #2c231e);
 }
 
 .footer-index .footer-intro {
