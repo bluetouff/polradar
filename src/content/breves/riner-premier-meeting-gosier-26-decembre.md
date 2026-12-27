@@ -11,3 +11,5 @@ draft: false
 L’équipe de campagne avait indiqué à [l’AFP, dont Europe 1 a relayé la dépêche](https://www.europe1.fr/politique/2027-teddy-riner-organise-son-premier-meeting-de-campagne-en-guadeloupe-samedi-1263479), que le séjour durerait du **26 au 31 décembre**. Le programme des deux premiers jours prévoit notamment des rencontres sur le coût de la vie, l’accès à l’eau, la sécurité et le chômage des jeunes. [Le reportage de franceinfo revient sur le début de campagne](https://www.youtube.com/watch?v=We_znt6EUaE&t=7s).
 
 [La candidature et le programme de Teddy Riner](/candidats/riner/) · [Le meeting dans l’agenda de campagne](/agenda/#riner-meeting-gosier-20261226).
+
+Le meeting s’est tenu le 26 décembre en Guadeloupe. [Les annonces de Teddy Riner sur l’eau et les prix](/breves/riner-guadeloupe-plan-eau-prix-produits-essentiels/).

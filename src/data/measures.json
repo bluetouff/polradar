@@ -352187,5 +352187,95 @@
     "scope": "orientation",
     "edition": "Une Autre Voix 2027 · Pistes personnelles à débattre",
     "checked": "2026-12-26"
+  },
+  {
+    "id": "riner-plan-eau-outre-mer-cinq-ans",
+    "parentId": "riner-campagne-2027-climat",
+    "candidate": "riner",
+    "theme": "climat",
+    "revision": 1,
+    "title": "Lancer un plan de cinq ans pour l’accès à l’eau dans les outre-mer",
+    "description": "Lors de son premier meeting en Guadeloupe, Teddy Riner propose un plan de cinq ans pour l’eau, avec un partenariat public-privé. Son compte de campagne présente le plan pour les territoires ultramarins. L’annonce ne chiffre pas le financement et ne détaille pas les travaux.",
+    "beneficiaries": "Territoires ultramarins, selon l’extrait publié par le candidat.",
+    "timing": "Lancement annoncé dès le début du quinquennat, pour cinq ans.",
+    "financing": null,
+    "metrics": [
+      {
+        "key": "duree-plan-eau",
+        "label": "Durée du plan pour l’eau",
+        "value": 5,
+        "unit": "ans",
+        "sourceId": "rci-riner-plan-eau-prix-20261227"
+      }
+    ],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "riner-extrait-plan-eau-gosier-20261227",
+        "locator": "Extrait du meeting et légende publiée par Teddy Riner sur le périmètre ultramarin.",
+        "fields": ["beneficiaries"]
+      },
+      {
+        "sourceId": "rci-riner-plan-eau-prix-20261227",
+        "locator": "Section « Un plan national pour l’eau sur cinq ans », déclaration sur le lancement, la durée et le partenariat public-privé.",
+        "fragment": ":~:text=je%20lancerai%20un%20grand%20plan",
+        "fields": ["timing"],
+        "fact": {
+          "label": "Durée du plan pour l’eau",
+          "subject": "plan pour l’eau",
+          "value": "5",
+          "unit": "ans",
+          "basis": "Lancement annoncé dès le début du quinquennat, avec un partenariat public-privé."
+        }
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Teddy Riner · Premier meeting de campagne en Guadeloupe, 26 décembre 2026",
+    "checked": "2026-12-27"
+  },
+  {
+    "id": "riner-plafonner-prix-dix-produits-outre-mer",
+    "parentId": "riner-document-social-orientation",
+    "candidate": "riner",
+    "theme": "social",
+    "revision": 1,
+    "title": "Plafonner le prix de dix produits essentiels dans les outre-mer",
+    "description": "Au Gosier, Teddy Riner propose que les associations de consommateurs choisissent dix produits de première nécessité et que les préfets négocient un prix maximal avec les distributeurs. Il cite le lait, le riz, les pâtes et les œufs. Il ne donne ni liste définitive ni montant de plafond.",
+    "beneficiaries": "Consommateurs des territoires ultramarins pour les produits retenus.",
+    "timing": null,
+    "financing": null,
+    "metrics": [
+      {
+        "key": "nombre-produits-essentiels",
+        "label": "Nombre de produits essentiels concernés",
+        "value": 10,
+        "unit": "produits",
+        "condition": "Produits choisis par les associations de consommateurs et prix négociés par les préfets avec les distributeurs.",
+        "sourceId": "rci-riner-plan-eau-prix-20261227"
+      }
+    ],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "rci-riner-plan-eau-prix-20261227",
+        "locator": "Section « Plafonner le prix de dix produits du quotidien », déclaration sur le choix du panier et la négociation des plafonds.",
+        "fragment": ":~:text=dix%20produits%20essentiels",
+        "fields": ["beneficiaries"],
+        "fact": {
+          "label": "Nombre de produits essentiels concernés",
+          "subject": "prix des produits",
+          "value": "10",
+          "unit": "produits",
+          "condition": "Produits choisis par les associations de consommateurs et prix négociés par les préfets avec les distributeurs."
+        }
+      },
+      {
+        "sourceId": "franceinfo-riner-mesures-gosier-20261227",
+        "locator": "De 0 min 59 s à 1 min 14 s, séquence sur les plafonds et exemples de produits cités par Teddy Riner."
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Teddy Riner · Premier meeting de campagne en Guadeloupe, 26 décembre 2026",
+    "checked": "2026-12-27"
   }
 ]

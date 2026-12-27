@@ -22708,5 +22708,37 @@
     "from": "85623366c055599f6261af85819bc37eaa5f8daed3f837776581c1a633ba44a0",
     "edition": "Une Autre Voix 2027 · Personal ideas for discussion",
     "locators": ["Europe and defence section, candidate’s ideas."]
+  },
+  "riner-plan-eau-outre-mer-cinq-ans": {
+    "from": "3986b0adaa2beba2f1fe134db735efb1be29c2f366c30ce31bc8e022dcf1209a",
+    "edition": "Teddy Riner · First campaign rally in Guadeloupe, 26 December 2026",
+    "locators": [
+      "Rally excerpt and caption posted by Teddy Riner about the overseas territories.",
+      "Section on the five-year water plan, with his remarks on when it would start and the public-private partnership."
+    ],
+    "beneficiaries": "The overseas territories, as presented in the candidate’s clip.",
+    "timing": "He said he would launch the plan at the start of his term, for five years.",
+    "metrics": {
+      "duree-plan-eau": {
+        "label": "Length of the water plan",
+        "unit": "years"
+      }
+    }
+  },
+  "riner-plafonner-prix-dix-produits-outre-mer": {
+    "from": "9a126508450d16c8d813f05aa3649bca6241ae1b2431834505b1ffba004a8d8a",
+    "edition": "Teddy Riner · First campaign rally in Guadeloupe, 26 December 2026",
+    "locators": [
+      "Section on capping the price of ten goods, with his remarks on how to select the products and negotiate the caps.",
+      "0:59 to 1:14, segment on price caps and the products named by Teddy Riner."
+    ],
+    "beneficiaries": "Consumers in the overseas territories buying the selected products.",
+    "metrics": {
+      "nombre-produits-essentiels": {
+        "label": "Number of essential goods covered",
+        "unit": "goods",
+        "condition": "Consumer groups select the goods and prefects negotiate prices with retailers."
+      }
+    }
   }
 }

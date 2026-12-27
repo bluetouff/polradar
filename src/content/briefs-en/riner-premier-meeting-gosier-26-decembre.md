@@ -1,5 +1,5 @@
 ---
-from: 9415e64af4e127f4847132e2274f63d914d6d4aed429cec7ec187628361f7278
+from: 9d076d18b83fc2aeb777a2af7c73f99bdcdfe41fded98e63732b8b1123aa1cad
 alt: 'A microphone on a stand beside three folding chairs.'
 ---
 
@@ -8,3 +8,5 @@ alt: 'A microphone on a stand beside three folding chairs.'
 His campaign team previously told [AFP, in a report carried by Europe 1](https://www.europe1.fr/politique/2027-teddy-riner-organise-son-premier-meeting-de-campagne-en-guadeloupe-samedi-1263479), that he plans to stay from **26 to 31 December**. The itinerary for the first two days includes meetings on living costs, access to water, public safety and youth unemployment. [Franceinfo looks back on the start of his campaign](https://www.youtube.com/watch?v=We_znt6EUaE&t=7s).
 
 [Teddy Riner’s candidacy and platform](/en/candidates/riner/) · [The rally in the campaign agenda](/en/campaign-agenda/#riner-meeting-gosier-20261226).
+
+The rally took place in Guadeloupe on 26 December. [Teddy Riner’s proposals on water and prices](/en/briefs/riner-guadeloupe-plan-eau-prix-produits-essentiels/).

@@ -628,6 +628,7 @@ const additions: Definition[] = [
       'glucksmann-fonds-social-europeen-aide-alimentaire-5-pourcent-v1',
       'glucksmann-ppj-credit-alimentaire-50-euros-jeunes-v1',
       'polony-outre-mer-aide-fret-produits-essentiels-v1',
+      'riner-plafonner-prix-dix-produits-outre-mer-v1',
       'tinland-tva-necessite-luxe-v1',
       'villepin-chronique-conserver-tva-reduite-produits-essentiels-v1',
     ],
@@ -4230,6 +4231,8 @@ const additions: Definition[] = [
     versions: [
       'polony-suivre-egalite-reelle-outre-mer-v1',
       'polony-loi-rattrapage-outre-mer-v2',
+      'riner-plan-eau-outre-mer-cinq-ans-v1',
+      'riner-plafonner-prix-dix-produits-outre-mer-v1',
       'roussel-renover-reseaux-eau-martinique-v1',
       'roussel-prioriser-acces-eau-martinique-v1',
       'roussel-concerter-plan-eau-martinique-v1',
@@ -6276,6 +6279,7 @@ const additionalAnswers: Record<string, string[]> = {
     'tondelier-education-sobriete-ecrans-v1',
   ],
   'climat-eau-potable': [
+    'riner-plan-eau-outre-mer-cinq-ans-v1',
     'melenchon-guadeloupe-emprunt-reseau-eau-v1',
     'lepen-mayotte-dotation-eau-v1',
     'lepen-mayotte-entretien-canalisations-v1',
