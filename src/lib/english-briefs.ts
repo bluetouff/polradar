@@ -70,9 +70,9 @@ export async function englishHomeBriefs(briefs: CampaignBrief[]) {
   });
 }
 
-export async function englishBriefs() {
+export async function englishBriefs(campaign?: CampaignBrief[]) {
   const [briefs, translated] = await Promise.all([
-    campaignBriefs(),
+    campaign ?? campaignBriefs(),
     getCollection('englishBriefs'),
   ]);
   const articles = new Map(translated.map((entry) => [entry.id, entry]));

@@ -8,7 +8,7 @@ import { briefEditions } from '../lib/brief-editions';
 import { formatDate } from '../lib/data';
 import { pagePath, pageRange } from '../lib/pagination';
 import { englishDate } from '../lib/english';
-import { englishBriefSummary } from '../lib/english-briefs';
+import { englishBriefs, englishBriefSummary } from '../lib/english-briefs';
 import '../styles/pagination.css';
 import '../styles/brief-index-heading.css';
 interface Props {
@@ -22,9 +22,12 @@ const formatDay = en ? englishDate : formatDate;
 const root = t('/breves/', '/en/briefs/');
 const editionPath = t('/breves/edition/', '/en/briefs/editions/');
 const original = await campaignBriefs();
-const briefs = en
+const translations = en
+  ? new Map((await englishBriefs(original)).map((copy) => [copy.id, copy]))
+  : undefined;
+const briefs = translations
   ? original.flatMap(({ article, event }) => {
-      const copy = englishBriefSummary(article);
+      const copy = translations.get(article.id);
       return copy
         ? [
             {
@@ -32,11 +35,12 @@ const briefs = en
                 data: {
                   title: copy.title,
                   description: copy.description,
-                  published: article.data.published,
+                  published: copy.published,
                 },
               },
               event,
               href: copy.url,
+              illustration: copy.illustration,
             },
           ]
         : [];

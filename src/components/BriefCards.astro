@@ -14,7 +14,7 @@ interface Props {
     };
     event: Pick<CampaignBrief['event'], 'category'>;
     href: string;
-    illustration?: CampaignBrief['illustration'];
+    illustration?: Pick<CampaignBrief['illustration'], 'src' | 'alt'>;
   }[];
   language?: 'fr' | 'en';
   lead?: boolean;

@@ -25,13 +25,16 @@ test.describe('English documentary publications', () => {
       await expect(next).toBeVisible();
       await next.click();
     }
+    const alt =
+      'Two microphones and building plans in front of a block of flats.';
+    const thumbnail = report.getByRole('img', { name: alt });
+    await expect(thumbnail).toBeVisible();
+    await thumbnail.evaluate((image: HTMLImageElement) => image.decode());
     await report.click();
     await expect(
       page.getByText('400,000 homes a year', { exact: true }),
     ).toBeVisible();
-    const illustration = page.getByRole('img', {
-      name: 'Two microphones and building plans in front of a block of flats.',
-    });
+    const illustration = page.getByRole('img', { name: alt });
     await illustration.evaluate((image: HTMLImageElement) => image.decode());
     await expect(illustration).toBeVisible();
     const recording = page.getByRole('link', {

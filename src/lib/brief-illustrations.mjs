@@ -13,7 +13,10 @@ export function isBriefId(id) {
   );
 }
 
-/** @param {unknown} alt */
+/**
+ * @param {unknown} alt
+ * @returns {alt is string}
+ */
 export function isBriefIllustrationAlt(alt) {
   return (
     typeof alt === 'string' &&
