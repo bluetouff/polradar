@@ -134,6 +134,7 @@ type documentaryAnswer struct {
 	Indicators      []answerIndicator               `json:"indicateurs,omitempty"`
 	Leads           []answerLink                    `json:"pistes,omitempty" jsonschema:"Documents connexes à consulter. Ils n’étayent pas la demande et ne doivent pas être cités comme preuves."`
 	Parts           []answerPart                    `json:"volets,omitempty"`
+	PollClaim       *answerPollClaim                `json:"verificationSondages,omitempty"`
 	specificScope   bool
 	fieldLanguage   string
 	Constraints     *answerConstraints `json:"contraintes,omitempty"`
@@ -549,11 +550,25 @@ func (c *snapshot) answerQuestionContext(ctx context.Context, a answerArgs, offs
 			return c.finalizeScopedAnswer(result, a.Format)
 		}
 	}
+	if result, handled, err := c.answerSurveyClaim(a, text, people); handled || err != nil {
+		if err != nil {
+			return nil, false, err
+		}
+		return finalizeAnswer(result, a.Format)
+	}
 	if result, handled, err := c.answerRadar(a, text, people); handled || err != nil {
 		if err != nil {
 			return nil, false, err
 		}
 		return c.finalizeScopedAnswer(result, a.Format)
+	}
+	if a.Constraints == nil && len(a.Include) == 0 {
+		if result, handled, err := c.answerRetirementDossier(a.Question); handled || err != nil {
+			if err != nil {
+				return nil, false, err
+			}
+			return c.finalizeScopedAnswer(result, a.Format)
+		}
 	}
 	if result, handled, err := c.answerAsOf(a, text); handled || err != nil {
 		if err != nil {
