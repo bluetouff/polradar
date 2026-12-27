@@ -361,6 +361,8 @@ test('English signals share the same observations and support keyboard navigatio
   const content = page.locator('#rs-content');
   await expect(content.locator('.rs-entry h3')).toHaveText(first.headline);
   await expect(content.locator('summary')).toHaveText('Results and sources');
+  // The journal's default seven-day window can contain no first-round polls.
+  await page.locator('#rs-jours').selectOption('90');
   for (const view of [
     'carte',
     'journal',
@@ -377,5 +379,9 @@ test('English signals share the same observations and support keyboard navigatio
       await page.evaluate(() => document.documentElement.scrollWidth),
     ).toBe(320);
   }
-  await expect(content).toContainText('run-off');
+  await expect(
+    content.getByRole('heading', {
+      name: /Run-off matchups missing from our records/,
+    }),
+  ).toBeVisible();
 });
