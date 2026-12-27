@@ -377,5 +377,15 @@ test('English signals share the same observations and support keyboard navigatio
       await page.evaluate(() => document.documentElement.scrollWidth),
     ).toBe(320);
   }
-  await expect(content).toContainText('run-off');
+  await expect(
+    content.getByRole('heading', { name: 'Gaps in first-round polling' }),
+  ).toBeVisible();
+  const period = page.locator('#rs-jours');
+  await period.selectOption('90');
+  await expect(period).toBeFocused();
+  await expect(
+    content.getByRole('heading', {
+      name: /Run-off matchups missing from our records/,
+    }),
+  ).toBeVisible();
 });
