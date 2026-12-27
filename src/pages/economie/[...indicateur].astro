@@ -7,6 +7,7 @@ import { studioDataPath } from '../../lib/studio';
 import EconomyCurve from '../../components/EconomyCurve.astro';
 import EconomyChanges from '../../components/EconomyChanges.astro';
 import EconomyDebates from '../../components/EconomyDebates.astro';
+import EconomyShortcuts from '../../components/EconomyShortcuts.astro';
 import EconomyObservations from '../../components/EconomyObservations.astro';
 import {
   economy,
@@ -131,37 +132,22 @@ const flaggedLatest = series?.latest[2];
         </div>
       </section>
     )}
-    {!series && <EconomyDebates />}
-    {!series && <EconomyChanges />}
-    <nav class="economy-nav" aria-label="Dans la rubrique Économie">
-      <a href={series ? '/economie/#indicateurs' : '#indicateurs'}>
-        <Icon name="markets" /> Toutes les séries
-      </a>
-      <a href="/economie/declarations/">
-        <Icon name="exchange" /> Vérifier les déclarations
-      </a>
-      {series ? (
-        <>
+    {series ? (
+      <>
+        <nav class="economy-nav" aria-label="Dans la rubrique Économie">
+          <a href="/economie/#indicateurs">
+            <Icon name="markets" /> Toutes les séries
+          </a>
+          <a href="/economie/declarations/">
+            <Icon name="exchange" /> Vérifier les déclarations
+          </a>
           <a href="/api/economie-csv.txt" download="polradar-economie.csv">
             <Icon name="download" /> Données CSV
           </a>
           <a href="/api/economie.json">
             <Icon name="source" /> JSON
           </a>
-        </>
-      ) : (
-        <>
-          <a href="/economie/simulateurs/">
-            <Icon name="fiscalite" /> Comparer et simuler
-          </a>
-          <a href="/economie/finances-publiques/">
-            <Icon name="source" /> Comptes publics
-          </a>
-        </>
-      )}
-    </nav>
-    {series ? (
-      <>
+        </nav>
         {graphic && seriesData && (
           <DataGraphicEmbed
             studioId={'economie-' + series.id}
@@ -193,6 +179,9 @@ const flaggedLatest = series?.latest[2];
       </>
     ) : (
       <>
+        <EconomyShortcuts />
+        <EconomyDebates />
+        <EconomyChanges />
         <section
           class="economy-catalogue-section"
           aria-labelledby="indicateurs"

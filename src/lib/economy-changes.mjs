@@ -8,6 +8,10 @@ const scope = ({ dataset, frequency, unit, filters }) => [
   filters,
 ];
 
+export function sameEconomyScope(a, b) {
+  return isDeepStrictEqual(scope(a), scope(b));
+}
+
 function periodEnd(period) {
   const [year, part = '12'] = period.split('-');
   return (
@@ -34,7 +38,7 @@ export function compareEconomySnapshots(previous, current) {
     const previousDefinition = previousDefinitions.get(id);
     if (
       !previousDefinition ||
-      !isDeepStrictEqual(scope(previousDefinition), scope(definition))
+      !sameEconomyScope(previousDefinition, definition)
     ) {
       differentScope++;
       continue;
@@ -72,33 +76,63 @@ export function compareEconomySnapshots(previous, current) {
   return { changes, differentScope };
 }
 
-export function latestEconomyChanges(current, history) {
+function* economyComparisons(current, history) {
   let later = current;
   for (const earlier of history) {
     const earlierTime = Date.parse(earlier.snapshot.collectedAt);
     const laterTime = Date.parse(later.snapshot.collectedAt);
-    if (earlierTime > laterTime) return null;
+    if (earlierTime > laterTime) {
+      yield null;
+      return;
+    }
     const { changes, differentScope } = compareEconomySnapshots(earlier, later);
     if (earlierTime === laterTime) {
-      if (changes.length || differentScope) return null;
+      if (changes.length || differentScope) {
+        yield null;
+        return;
+      }
       continue;
     }
-    if (changes.length || differentScope) {
-      return {
-        before: earlier.snapshot.collectedAt,
-        after: later.snapshot.collectedAt,
-        changes,
-        differentScope,
-      };
-    }
+    yield {
+      before: earlier.snapshot.collectedAt,
+      after: later.snapshot.collectedAt,
+      changes,
+      differentScope,
+    };
     later = earlier;
   }
-  return later === current
-    ? null
-    : {
-        before: later.snapshot.collectedAt,
+}
+
+export function latestEconomyChanges(current, history) {
+  let first;
+  for (const comparison of economyComparisons(current, history)) {
+    if (!comparison) return null;
+    if (comparison.changes.length || comparison.differentScope)
+      return comparison;
+    first = comparison.before;
+  }
+  return first
+    ? {
+        before: first,
         after: current.snapshot.collectedAt,
         changes: [],
         differentScope: 0,
-      };
+      }
+    : null;
+}
+
+export function economyRevisionHistory(current, history) {
+  const revisions = [];
+  let first;
+  for (const comparison of economyComparisons(current, history)) {
+    if (!comparison) break;
+    first = comparison.before;
+    for (const change of comparison.changes) {
+      if (change.kind !== 'new')
+        revisions.push({ ...change, collectedAt: comparison.after });
+    }
+  }
+  return first
+    ? { first, latest: current.snapshot.collectedAt, revisions }
+    : null;
 }

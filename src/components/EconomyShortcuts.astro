@@ -1,0 +1,138 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  language?: 'fr' | 'en';
+}
+const { language = 'fr' } = Astro.props;
+const en = language === 'en';
+const shortcuts = en
+  ? [
+      { href: '#indicators', icon: 'markets', label: 'All series' },
+      { href: '/en/economy/claims/', icon: 'check', label: 'Check claims' },
+      { href: '/en/simulators/', icon: 'fiscalite', label: 'Simulators' },
+    ]
+  : [
+      { href: '#indicateurs', icon: 'markets', label: 'Toutes les séries' },
+      { href: '/economie/declarations/', icon: 'check', label: 'Déclarations' },
+      {
+        href: '/economie/simulateurs/',
+        icon: 'fiscalite',
+        label: 'Simulateurs',
+      },
+    ];
+---
+
+<nav
+  class="economy-shortcuts"
+  aria-label={en ? 'Explore the economy' : 'Dans la rubrique Économie'}
+>
+  <a
+    class="economy-finance"
+    href={en ? '/en/economy/public-finances/' : '/economie/finances-publiques/'}
+  >
+    <span class="finance-icon" aria-hidden="true">
+      <Icon name="institutions" />
+    </span>
+    <span class="finance-label">
+      <strong>{en ? 'Public finances' : 'Finances publiques'}</strong>
+      <small>
+        {en ? 'Revenue, spending and debt' : 'Recettes, dépenses et dette'}
+      </small>
+    </span>
+    <Icon name="arrow" />
+  </a>
+  {shortcuts.map(({ href, label, icon }) => (
+    <a class="economy-shortcut" href={href}>
+      <Icon name={icon} /> <span>{label}</span>
+    </a>
+  ))}
+</nav>
+
+<style>
+  .economy-shortcuts {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) repeat(3, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+  a {
+    min-width: 0;
+    border-radius: 0.65rem;
+    text-decoration: none;
+  }
+  .economy-finance {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.56rem 0.72rem;
+    background: #12615b;
+    color: #fff;
+  }
+  .finance-icon {
+    display: grid;
+    place-items: center;
+    width: 2.45rem;
+    height: 2.45rem;
+    border-radius: 0.55rem;
+    background: #d7eee9;
+    color: #154e4b;
+  }
+  .finance-icon .icon {
+    width: 1.35rem;
+    height: 1.35rem;
+  }
+  .finance-label {
+    display: grid;
+    gap: 0.1rem;
+    line-height: 1.25;
+  }
+  .finance-label strong {
+    font-weight: 650;
+  }
+  .finance-label small {
+    color: #e0f1ec;
+    font-size: 0.78rem;
+  }
+  .economy-shortcut {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.48rem;
+    min-height: 2.75rem;
+    padding: 0.45rem;
+    border: 1px solid var(--line);
+    background: var(--sheet);
+    color: var(--ink);
+    text-align: center;
+    font-weight: 590;
+    font-size: 0.88rem;
+    line-height: 1.2;
+  }
+  .economy-shortcut .icon,
+  .economy-finance > .icon {
+    flex-shrink: 0;
+    width: 1rem;
+    height: 1rem;
+  }
+  .economy-finance:is(:hover, :focus-visible) strong,
+  .economy-shortcut:is(:hover, :focus-visible) span {
+    text-decoration: underline;
+    text-underline-offset: 0.17em;
+  }
+  @media (max-width: 45rem) {
+    .economy-shortcuts {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.42rem;
+    }
+    .economy-finance {
+      grid-column: 1 / -1;
+    }
+    .economy-shortcut {
+      flex-direction: column;
+      gap: 0.23rem;
+      padding-inline: 0.2rem;
+      font-size: 0.75rem;
+    }
+  }
+</style>

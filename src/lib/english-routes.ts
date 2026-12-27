@@ -52,6 +52,7 @@ const pairs = [
   { fr: '/sondages/', en: '/en/polls/' },
   { fr: '/marches-predictifs/', en: '/en/prediction-markets/' },
   { fr: '/economie/', en: '/en/economy/' },
+  { fr: '/economie/historique/', en: '/en/economy/history/' },
   { fr: '/economie/declarations/', en: '/en/economy/claims/' },
   { fr: '/votes/', en: '/en/votes/' },
   { fr: '/statistiques/', en: '/en/coverage/' },
