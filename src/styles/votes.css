@@ -1047,7 +1047,13 @@
   font-size: 1rem;
   font-weight: 450;
   text-overflow: ellipsis;
-  padding-inline-end: 2.1rem;
+}
+@media screen and (forced-colors: none) {
+  [data-appearance='dark'] .vote-index .dossier-picker select {
+    appearance: none;
+    padding-inline-end: 2.8rem;
+    background-image: url('../assets/chevron-down-light.svg?no-inline');
+  }
 }
 .vote-index .dossier-directory {
   grid-column: 1/-1;

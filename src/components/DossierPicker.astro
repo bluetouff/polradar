@@ -15,7 +15,9 @@ interface Props {
     topic: string;
     icon: string;
     detail: string;
+    href?: string;
     subject?: string;
+    subjectLanguage?: 'fr' | 'en';
     ballotIds?: string[];
     ballot?: (typeof voteCases)[number]['ballots'][number];
     comparison?: { first: string; last: string; note: string };
@@ -44,7 +46,13 @@ const ordered = [...choices].sort(
       data-evidence-select={!votes || undefined}
     >
       <option value="">
-        {english ? 'All dossiers' : votes ? 'Choisir' : 'Tous les dossiers'}
+        {english
+          ? votes
+            ? 'Choose a dossier'
+            : 'All dossiers'
+          : votes
+            ? 'Choisir'
+            : 'Tous les dossiers'}
       </option>
       {ordered.map((choice) => (
         <option value={choice.id}>
@@ -53,17 +61,17 @@ const ordered = [...choices].sort(
       ))}
     </select>
   </label>
-  {votes && !english && (
+  {votes && (
     <label class="vote-filter" hidden>
-      Filtrer par candidat
+      {english ? 'Filter by candidate' : 'Filtrer par candidat'}
       <select data-vote-candidate>
-        <option value="">Tous</option>
+        <option value="">{english ? 'All candidates' : 'Tous'}</option>
         {[
           ...new Map(
             choices.map(({ candidate }) => [candidate.id, candidate]),
           ).values(),
         ]
-          .sort((a, b) => a.id.localeCompare(b.id, 'fr'))
+          .sort((a, b) => a.id.localeCompare(b.id, language))
           .map(({ id, name }) => (
             <option value={id}>{name}</option>
           ))}
@@ -85,7 +93,10 @@ const ordered = [...choices].sort(
             class="subject-card"
             data-page-item
             data-voter={votes ? choice.candidate.id : undefined}
-            href={votes ? voteCasePath(choice.id) : `#${key}=${choice.id}`}
+            href={
+              choice.href ??
+              (votes ? voteCasePath(choice.id) : `#${key}=${choice.id}`)
+            }
             id={votes ? `dossier=${choice.id}` : undefined}
             data-ballots={votes ? choice.ballotIds?.join(' ') : undefined}
             data-vote-tab={votes ? choice.id : undefined}
@@ -97,12 +108,16 @@ const ordered = [...choices].sort(
             </span>
             <strong>{choice.title}</strong>
             {choice.subject && (
-              <span class="subject-ballot">{choice.subject}</span>
+              <span class="subject-ballot" lang={choice.subjectLanguage}>
+                {choice.subject}
+              </span>
             )}
             {choice.ballot && (
               <span class="vote-preview">
-                <span>Résultat du scrutin</span>
-                <BallotArc ballot={choice.ballot} />
+                <span>
+                  {english ? 'Roll-call result' : 'Résultat du scrutin'}
+                </span>
+                <BallotArc ballot={choice.ballot} {language} />
               </span>
             )}
             {choice.comparison && (

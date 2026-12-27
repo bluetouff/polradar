@@ -18,9 +18,11 @@ if (list) {
             (el) => el === target || target.contains(el) || el.contains(target),
           )
         : null;
-    const candidate = new URLSearchParams(location.hash.slice(1)).get(
-      'candidat',
-    );
+    const fragment = location.hash.slice(1);
+    const candidate =
+      root.dataset.language === 'en' && fragment.startsWith('candidate-')
+        ? fragment.slice('candidate-'.length)
+        : new URLSearchParams(fragment).get('candidat');
     const selected =
       filter &&
       candidate &&
