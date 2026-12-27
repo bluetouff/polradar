@@ -7,8 +7,8 @@
     color: var(--digital-ink);
     background: var(--digital-paper);
     border: 0;
-    border-block: 1px solid var(--digital-rule);
-    border-inline-start: 3px solid var(--digital-accent);
+    border-block-start: 2px solid var(--editorial-rule);
+    border-block-end: 1px solid var(--digital-rule);
     border-radius: 0;
     box-shadow: none;
     overflow-wrap: anywhere;
@@ -201,9 +201,9 @@
     > li {
     padding: 0.5rem clamp(0.65rem, 2.4vw, 1.15rem) 0.75rem;
     border: 1px solid var(--digital-rule);
-    border-inline-start: 2px solid var(--digital-accent);
-    border-radius: 0.35rem;
-    background: var(--digital-paper);
+    border-inline-start: 2px solid var(--editorial-rule);
+    border-radius: 0;
+    background: var(--digital-surface);
   }
   .proposal-record-page .proposal-evidence li > a {
     display: inline-flex;

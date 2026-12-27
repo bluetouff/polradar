@@ -1,0 +1,117 @@
+---
+import comparison from '../data/retirement-comparison.json';
+import { formatAge, retirementPath } from '../lib/retirement-comparison.mjs';
+import { statutoryAge } from '../lib/retirement-law-english';
+import Icon from './Icon.astro';
+
+interface Props {
+  language?: 'fr' | 'en';
+}
+const { language = 'fr' } = Astro.props;
+const en = language === 'en';
+const before = comparison.cohorts.find(({ id }) => id === '1963-mars-1965');
+const after = comparison.cohorts.find(({ id }) => id === '1965-avril');
+---
+
+{before && after && (
+  <section
+    class="home-retirement-feature"
+    aria-labelledby="home-retirement-title"
+  >
+    <div>
+      <p class="editorial-meta">{en ? 'Policy dossier' : 'Dossier de fond'}</p>
+      <h2 id="home-retirement-title">
+        {en ? 'Retirement rules by generation' : 'Retraites par génération'}
+      </h2>
+      <p>
+        {en
+          ? 'Compare statutory ages and contribution periods for the general case with campaign proposals.'
+          : 'Comparez les âges légaux et les trimestres requis dans le cas général avec les propositions de campagne.'}
+      </p>
+      <a href={en ? '/en/compare/retirement-age/' : retirementPath}>
+        {en
+          ? 'Compare pension proposals'
+          : 'Comparer les propositions sur les retraites'}{' '}
+        <Icon name="arrow" />
+      </a>
+    </div>
+    <dl
+      aria-label={
+        en
+          ? 'Birth dates around the April 1965 threshold'
+          : 'Naissances autour du seuil d’avril 1965'
+      }
+    >
+      {[
+        [en ? 'March 1965' : 'Mars 1965', before.ageMonths],
+        [en ? 'April 1965' : 'Avril 1965', after.ageMonths],
+      ].map(([label, age]) => (
+        <div>
+          <dt>{label}</dt>
+          <dd>{(en ? statutoryAge : formatAge)(Number(age))}</dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+)}
+<style>
+  .home-retirement-feature {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    gap: clamp(0.75rem, 3vw, 2.1rem);
+    margin-block: clamp(1.3rem, 3.2vw, 2.8rem);
+    padding: clamp(0.8rem, 2.65vw, 2rem);
+    border-block-start: 2px solid var(--editorial-rule);
+    background: var(--editorial-wash);
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+  h2 {
+    font: 555 clamp(1.26rem, 2.1vw, 1.62rem)/1.16 var(--serif);
+    margin-block: 0.25rem 0.4rem;
+  }
+  p:not(.editorial-meta) {
+    max-inline-size: 56ch;
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-block-size: var(--target-size);
+    font-size: 0.83rem;
+    font-weight: 580;
+  }
+  a .icon {
+    width: 0.85rem;
+    height: 0.85rem;
+    flex: none;
+  }
+  dl {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1px;
+    align-self: center;
+    margin: 0;
+    border: 1px solid var(--line);
+    background: var(--line);
+  }
+  dl > div {
+    padding: 0.65rem;
+    background: var(--sheet);
+  }
+  dt {
+    color: var(--muted);
+    font-size: 0.77rem;
+  }
+  dd {
+    margin: 0.2rem 0 0;
+    font: 560 clamp(1.05rem, 2vw, 1.43rem)/1.1 var(--serif);
+  }
+  @media (max-width: 40rem) {
+    .home-retirement-feature {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

@@ -3,6 +3,7 @@ import ReadingIndex from '../../components/ReadingIndex.astro';
 import PagedResults from '../../components/PagedResults.astro';
 import Base from '../../layouts/Base.astro';
 import MeasureCard from '../../components/MeasureCard.astro';
+import CandidateProgrammeOverview from '../../components/CandidateProgrammeOverview.astro';
 import CandidateProfileHeading from '../../components/CandidateProfileHeading.astro';
 import CandidateProfileNav from '../../components/CandidateProfileNav.astro';
 import SourceLinks from '../../components/SourceLinks.astro';
@@ -182,7 +183,6 @@ const lead = durif
     <div>
       <div class="profile-proposal-heading">
         <div>
-          <span id="mesures-du-profil" aria-hidden="true"></span>
           <h2 id="mesures-du-candidat" tabindex="-1">
             Mesures et orientations
           </h2>
@@ -218,6 +218,7 @@ const lead = durif
           </details>
         )}
       </div>
+      <span id="mesures-du-profil" aria-hidden="true"></span>
       {current.length ? (
         <PagedResults total={current.length} footerOnly>
           <div data-document-list>
@@ -401,6 +402,7 @@ const lead = durif
           </div>
         </dl>
       </div>
+      <CandidateProgrammeOverview records={current} />
       {internationalQuestions.length > 0 && (
         <details class="profile-topic-index">
           <summary id="questions-internationales">

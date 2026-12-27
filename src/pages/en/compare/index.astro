@@ -1,5 +1,6 @@
 ---
 import { referenceDigest } from '../../../lib/english-source-index';
+import CompareStartingPoints from '../../../components/CompareStartingPoints.astro';
 import Base from '../../../layouts/Base.astro';
 import Icon from '../../../components/Icon.astro';
 import EnglishPolicy from '../../../components/EnglishPolicy.astro';
@@ -345,6 +346,7 @@ const slots = Array.from(
       ))}
     </div>
   </section>
+  <CompareStartingPoints language="en" />
   <nav class="programme-related" aria-label="Other comparisons">
     <a href="/en/issues/" class="compare-hero-link">
       <Icon name="layers" /> Browse policy questions

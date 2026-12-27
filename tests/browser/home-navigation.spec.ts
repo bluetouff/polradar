@@ -792,7 +792,7 @@ test('Carbone suit le système puis conserve le choix au clavier entre les pages
   await page.emulateMedia({ colorScheme: 'dark' });
   await page.goto('/radar/');
   await expect(toggle).toHaveAttribute('aria-pressed', 'false');
-  await expect(paper).toHaveCSS('background-color', 'rgb(255, 255, 255)');
+  await expect(paper).toHaveCSS('background-color', 'rgb(247, 245, 238)');
 });
 
 test('Carbone reste accessible avec le stockage bloqué et sur petit écran', async ({
@@ -854,14 +854,14 @@ test('sans JavaScript, la Une reste lisible et ne propose pas un bouton inactif'
     await expect(page.locator('.appearance-toggle')).toBeHidden();
     await expect(page.locator('.page-column')).toHaveCSS(
       'background-color',
-      'rgb(255, 255, 255)',
+      'rgb(247, 245, 238)',
     );
   } finally {
     await page.close();
   }
 });
 
-test('la Une conserve le papier blanc, ses pictogrammes et les liens vers les données', async ({
+test('la Une conserve le fond éditorial, ses pictogrammes et les liens vers les données', async ({
   page,
 }) => {
   await page.emulateMedia({ colorScheme: 'light' });
@@ -878,7 +878,7 @@ test('la Une conserve le papier blanc, ses pictogrammes et les liens vers les do
       await page.evaluate(() => document.fonts.ready);
       await expect(page.locator('.page-column')).toHaveCSS(
         'background-color',
-        'rgb(255, 255, 255)',
+        'rgb(247, 245, 238)',
       );
       await expect(page.locator('.directory-trigger-icon .icon')).toHaveCSS(
         'mask-image',

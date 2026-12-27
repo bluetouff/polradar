@@ -4,13 +4,13 @@
 .policy-tool-page,
 .candidate-dossier,
 .proposal-record-page {
-  --digital-ink: #282520;
-  --digital-muted: #645a51;
-  --digital-rule: #d3c7b9;
-  --digital-paper: #faf6ef;
-  --digital-surface: #fff;
-  --digital-accent: #9c3228;
-  --digital-wash: #f5eae0;
+  --digital-ink: var(--ink);
+  --digital-muted: var(--muted);
+  --digital-rule: var(--line);
+  --digital-paper: var(--editorial-wash, var(--light));
+  --digital-surface: var(--sheet);
+  --digital-accent: var(--carmine);
+  --digital-wash: var(--light);
   color: var(--digital-ink);
 }
 
