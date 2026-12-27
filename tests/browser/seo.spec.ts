@@ -335,7 +335,29 @@ test('les sondages relient le Studio au clavier sur un petit mobile', async ({
   });
   try {
     const page = await context.newPage();
-    await page.goto('/sondages/');
+    await page.goto('/');
+    const polls = page
+      .getByRole('navigation', { name: 'Par où commencer' })
+      .getByRole('link', { name: /^Sondages de la présidentielle 2027/ });
+    await polls.focus();
+    await page.keyboard.press('Enter');
+    await expect(page).toHaveURL('/sondages/');
+    await expect(page).toHaveTitle(
+      'Sondages de la présidentielle 2027 · Polradar',
+    );
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(
+      'Sondages de la présidentielle 2027',
+    );
+    const latest = page.getByRole('link', {
+      name: 'Dernières enquêtes documentées',
+    });
+    await latest.focus();
+    await page.keyboard.press('Enter');
+    await expect(page).toHaveURL('/sondages/#publications-enquetes');
+    await expect(page.locator('#publications-enquetes summary')).toBeVisible();
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBe(320);
     const studio = page
       .getByRole('navigation', { name: 'Méthodes et archives des sondages' })
       .getByRole('link', { name: 'Exporter un graphique de sondage' });
