@@ -11,6 +11,18 @@ func TestPublishedSurveyClaim(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
+	h := handler(store, openUsage(t.TempDir(), time.Now()))
+	const question = "David Lisnard passe-t-il devant Jean-Luc Mélenchon dans tous les sondages de décembre 2026 ? Donne-moi une preuve et un contre-exemple."
+	if c.commit == answerLegacyCommit {
+		out := answerThroughTransports(t, h, question, c.commit)
+		expectComparisonFields(t, out.Data, map[string]any{
+			"/etat": "partiel", "/motif": "collection_indisponible",
+		})
+		if _, ok := answerAt(out.Data, "/verificationSondages"); ok {
+			t.Fatal("Verdict publié sans listes exploitables")
+		}
+		return
+	}
 	d, err := c.radarExplorer()
 	if err != nil {
 		t.Fatal(err)
@@ -18,8 +30,6 @@ func TestPublishedSurveyClaim(t *testing.T) {
 	if d.AsOf < "2026-12-26" {
 		t.Skip("édition antérieure aux enquêtes de la recette")
 	}
-	h := handler(store, openUsage(t.TempDir(), time.Now()))
-	const question = "David Lisnard passe-t-il devant Jean-Luc Mélenchon dans tous les sondages de décembre 2026 ? Donne-moi une preuve et un contre-exemple."
 	current := map[string]any{
 		"/etat": "documente", "/verificationSondages/verdict": "contredit", "/verificationSondages/candidat": "lisnard",
 		"/verificationSondages/adversaire": "melenchon", "/verificationSondages/frequence": "toujours",

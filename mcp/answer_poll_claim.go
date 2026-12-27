@@ -39,7 +39,7 @@ var pollClaimOtherPeriod = regexp.MustCompile(`\b(?:aujourd hui|a ce jour|hier|c
 var pollClaimOtherScope = regexp.MustCompile(`\b(?:commandee?s? par|pour le compte de|hors|sans|sauf|excepte[e]?s?|a l exception|en ecartant|excluant|seulement|uniquement|aupres|parmi|sous echantillon|[0-9]+ (?:points?|pour cent)|plus de|moins de|au moins|au maximum|pas)\b`)
 
 func (c *snapshot) answerSurveyClaim(a answerArgs, text string, people []candidate) (documentaryAnswer, bool, error) {
-	if a.Constraints != nil || len(a.Include) != 0 || len(people) != 2 || c.contract.major("radar") != dataMajor ||
+	if a.Constraints != nil || len(a.Include) != 0 || len(people) != 2 ||
 		!answerHas(text, "sondage", "sondages", "intentions de vote") {
 		return documentaryAnswer{}, false, nil
 	}
@@ -57,9 +57,13 @@ func (c *snapshot) answerSurveyClaim(a answerArgs, text string, people []candida
 	result.Coverage.URL = site + "/radar/verifier/"
 	result.Coverage.Limit = 4
 	result.Links = []answerLink{{"Ouvrir le vérificateur de sondages", result.Coverage.URL}}
-	d, err := c.radarExplorer()
-	if err != nil {
-		return result, true, err
+	var d *explorerData
+	if c.contract.major("radar") == dataMajor {
+		d, _ = c.radarExplorer()
+	}
+	if d == nil {
+		result.describe("partiel", "collection_indisponible", "Les listes de sondages nécessaires à cette vérification sont indisponibles dans l’édition servie.")
+		return result, true, nil
 	}
 	claim := &answerPollClaim{
 		Candidate: people[0].ID, Opponent: people[1].ID, Frequency: "constat",

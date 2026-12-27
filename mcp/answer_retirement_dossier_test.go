@@ -13,6 +13,18 @@ func TestPublishedRetirementDossier(t *testing.T) {
 	}
 	h := handler(store, openUsage(t.TempDir(), time.Now()))
 	const roussel = "Que propose Fabien Roussel sur la retraite à 60 ans, quel vote du 20 mars 2023 s’y rapporte et quel droit s’applique le 1er septembre 2026 à une pension du régime général pour la génération 1964 ?"
+	if c.commit == answerLegacyCommit {
+		out := answerThroughTransports(t, h, roussel, c.commit)
+		expectComparisonFields(t, out.Data, map[string]any{
+			"/etat": "partiel", "/resultats/0/versionId": "roussel-retraites-1-v2",
+			"/resultats/1/id": "an16-1240", "/resultats/1/relation/qualification": "texte-plus-large",
+			"/volets/2/etat": "partiel", "/volets/2/motif": "collection_indisponible",
+		})
+		if _, ok := answerAt(out.Data, "/resultats/2"); ok {
+			t.Fatal("Barème juridique publié sans source de cette édition")
+		}
+		return
+	}
 	const philippe = "Que propose Édouard Philippe sur les retraites, quel vote du 15 octobre 2013 s’y rapporte et quel droit s’applique le 31 août 2026 à une pension du régime général pour la génération 1964 ?"
 	const melenchon = "Que propose Jean-Luc Mélenchon sur les retraites, quel vote s’y rapporte et quel droit s’applique le 1er septembre 2026 à une pension du régime général pour la génération 1965 ?"
 	for _, tc := range []struct {
