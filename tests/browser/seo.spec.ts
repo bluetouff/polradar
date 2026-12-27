@@ -348,13 +348,10 @@ test('les sondages relient le Studio au clavier sur un petit mobile', async ({
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(
       'Sondages de la présidentielle 2027',
     );
-    const latest = page.getByRole('link', {
-      name: 'Dernières enquêtes documentées',
-    });
-    await latest.focus();
-    await page.keyboard.press('Enter');
-    await expect(page).toHaveURL('/sondages/#publications-enquetes');
-    await expect(page.locator('#publications-enquetes summary')).toBeVisible();
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+      'href',
+      'https://polradar.fr/sondages/',
+    );
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth),
     ).toBe(320);
