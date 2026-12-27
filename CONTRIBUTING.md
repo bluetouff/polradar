@@ -6,6 +6,8 @@ Les contributions au code original relèvent de l’AGPL-3.0-only et les contrib
 
 Pour une source, renseigner son URL HTTPS publique, son auteur dans le titre, son type, sa date de publication lorsqu’elle est connue et la date de consultation effective. Ne pas déduire une heure de publication du chemin d’une URL.
 
+La rubrique Débats reprend les passages rattachés aux fiches par leurs références précises. Pour les regrouper sous un événement passé, renseigner `intervention.passages` avec les identifiants des sources de cet événement dont le format d’origine est qualifié. Indiquer `eventDate` si le jour de l’intervention est connu et distinct du jour de publication. Réserver `intervention.replay` à la source qui donne accès à l’enregistrement intégral. Les passages minutés du même enregistrement peuvent être reliés à ce replay par `publicationReference`.
+
 Une nouvelle source française se publie avec son titre original. Si aucune traduction du titre n’existe, les pages de référence conservent le texte français et l’attribut `lang="fr"`. Le contrôle d’historique vérifie que les libellés déjà disponibles restent accessibles. Les règles propres aux passages, versions, éditions et événements restent inchangées.
 
 Pour une fiche, conserver l’attribution, le millésime, les unités et le calendrier. Distinguer une proposition de campagne, un projet de parti, une orientation et une archive. Lors d’une modification substantielle, ajouter une entrée à l’historique. Ne pas réécrire une ancienne version pour masquer un changement.

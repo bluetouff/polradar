@@ -2,6 +2,15 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import sharp from 'sharp';
+import {
+  validateBriefIllustrationPng,
+  validateIllustrationThumbnail,
+} from '../scripts/validate-brief-illustrations.mjs';
+import {
+  briefIllustrationHeight,
+  briefIllustrationWidth,
+  briefInk,
+} from '../src/lib/brief-illustrations.mjs';
 import { shareLinks } from '../src/lib/sharing.mjs';
 import {
   sectionCards,
@@ -279,23 +288,9 @@ test('les décryptages ont un dessin lisible et une carte par langue, sans chemi
       socialImageFor('/en/explainers/').url,
     );
     const src = articleIllustration(id);
-    const { data, info } = await sharp('public' + src)
-      .resize({ width: 280 })
-      .ensureAlpha()
-      .raw()
-      .toBuffer({ resolveWithObject: true });
-    // At thumbnail size, a nearly transparent stroke vanishes on the page and in the OG card.
-    let ink = 0;
-    for (
-      let offset = info.channels - 1;
-      offset < data.length;
-      offset += info.channels
-    ) {
-      if (data[offset] >= 128) ink++;
-    }
-    assert.ok(
-      ink >= info.width * info.height * 0.01,
-      `Dessin trop pâle : ${src}`,
+    await assert.doesNotReject(
+      validateIllustrationThumbnail(sharp('public' + src)),
+      src,
     );
     for (const [route, folder] of [
       ['dossiers', 'dossiers'],
@@ -319,6 +314,30 @@ test('les décryptages ont un dessin lisible et une carte par langue, sans chemi
       !socialImageFor('/dossiers/' + id + '/').url.startsWith('/partage/'),
     );
   }
+});
+
+test('les brèves refusent un trait qui disparaît à taille de vignette', async () => {
+  const width = briefIllustrationWidth;
+  const height = briefIllustrationHeight;
+  const rgba = Buffer.alloc(width * height * 4);
+  async function swatch(opacity) {
+    for (let y = 160; y < 300; y++) {
+      for (let x = 340; x < 500; x++) {
+        rgba.set(
+          [briefInk.r, briefInk.g, briefInk.b, opacity],
+          (y * width + x) * 4,
+        );
+      }
+    }
+    return sharp(rgba, { raw: { width, height, channels: 4 } })
+      .png()
+      .toBuffer();
+  }
+  await assert.rejects(
+    validateBriefIllustrationPng(await swatch(96)),
+    /Dessin trop pâle/,
+  );
+  await validateBriefIllustrationPng(await swatch(255));
 });
 
 test('les graphiques du numérique ne comptent que les candidatures actives', () => {

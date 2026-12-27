@@ -431984,5 +431984,42 @@
       "edition": "Teddy Riner · Premier meeting de campagne en Guadeloupe, 26 décembre 2026",
       "checked": "2026-12-27"
     }
+  },
+  {
+    "id": "melenchon-institutions-1-v3",
+    "measureId": "melenchon-institutions-1",
+    "number": 3,
+    "kind": "enrichissement",
+    "observedOn": "2026-12-27",
+    "recordedAt": "2026-12-27T22:51:19.188Z",
+    "summary": "L’entretien publié le 21 décembre documente le recours au référendum pour convoquer une Constituante.",
+    "snapshot": {
+      "title": "Élaborer une nouvelle Constitution par une Assemblée constituante",
+      "description": "Le programme veut convoquer par l’article 11 un premier référendum pour lancer le processus constituant et fixer la composition de l’assemblée qui rédigera le projet. Le texte issu de ses travaux ferait ensuite l’objet d’un second référendum.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "lfi-democracy",
+          "locator": "Réunir une Assemblée constituante pour passer à la 6e République · Passage sur processus constituant.",
+          "fragment": ":~:text=processus%20constituant"
+        },
+        {
+          "sourceId": "lfi-democracy",
+          "locator": "Dossier initial : Une Constituante et le RIC"
+        },
+        {
+          "sourceId": "grand-continent-melenchon-20261221",
+          "locator": "Passage sur le recours au référendum pour convoquer une Assemblée constituante.",
+          "fragment": ":~:text=convoquer%20une%20Assembl%C3%A9e%20constituante"
+        }
+      ],
+      "scope": "campagne",
+      "edition": "L’Avenir en commun 2027",
+      "checked": "2026-12-27"
+    }
   }
 ]

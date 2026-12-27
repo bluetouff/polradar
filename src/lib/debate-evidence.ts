@@ -55,24 +55,21 @@ const identified = new Map(
   ),
 );
 
-const campaignReplayIds = new Set([
-  'bfm-business-fnaim-20261208',
-  'glucksmann-franceinfo-20261208',
-  'lepen-frais-bancaires-20261208',
-  'glucksmann-meeting-villette-20261206',
-  'roussel-meeting-avion',
-  'polony-grand-oral-20261206',
-  'durif-legend-20261206',
-  'melenchon-meeting-havre-5-decembre',
-]);
-const campaignReplays = events.filter((event) =>
-  campaignReplayIds.has(event.id),
+const campaignReplays = events.flatMap((event) =>
+  event.intervention?.replay
+    ? [{ event, source: sourceById(event.intervention.replay) }]
+    : [],
 );
 export const campaignReplaySources = new Map(
-  campaignReplays.map((event) => [event.id, sourceById(event.sources[0])]),
+  campaignReplays.map(({ event, source }) => [event.id, source]),
 );
 const replayEventByUrl = new Map(
-  campaignReplays.map((event) => [sourceById(event.sources[0]).url, event]),
+  campaignReplays.map(({ event, source }) => [source.url, event]),
+);
+const interventionBySourceId = new Map(
+  events.flatMap((event) =>
+    (event.intervention?.passages ?? []).map((id) => [id, event] as const),
+  ),
 );
 
 export const debateEvidence = measures
@@ -82,18 +79,27 @@ export const debateEvidence = measures
     const current = editionById.get(`${measure.id}-v${measure.revision}`)!;
     return current.snapshot.sourceRefs.flatMap((ref, currentIndex) => {
       const source = sourceById(ref.sourceId);
-      const replay = replayEventByUrl.get(source.publicationReference ?? '');
+      const intervention = interventionBySourceId.get(source.id);
+      const replay = intervention
+        ? undefined
+        : replayEventByUrl.get(source.publicationReference ?? '');
       if (
         source.originalFormat !== 'entretien' &&
         source.originalFormat !== 'debat' &&
-        !(replay && source.originalFormat === 'declaration')
+        !((intervention || replay) && source.originalFormat === 'declaration')
       )
         return [];
       const samePassage = (entry: typeof ref) =>
         entry.sourceId === ref.sourceId &&
         entry.locator === ref.locator &&
         entry.fragment === ref.fragment;
-      const event = replay ?? identified.get(source.id);
+      const event = intervention ?? replay ?? identified.get(source.id);
+      const date = intervention?.eventDate ?? event?.date ?? source.published;
+      const datedIntervention = intervention
+        ? Boolean(
+            intervention.eventDate || intervention.dateKind === 'evenement',
+          )
+        : Boolean(event);
       // Un compte rendu daté doit citer la version de la proposition qu’il documente.
       const published = event && (source.published ?? event.date);
       const version = published
@@ -126,14 +132,14 @@ export const debateEvidence = measures
           author,
           nature: measure.scope,
           format: source.originalFormat,
-          date: event?.date ?? source.published,
-          dateType: event
+          date,
+          dateType: datedIntervention
             ? 'intervention'
-            : source.published
+            : date
               ? 'publication'
               : null,
           event: event
-            ? { id: event.id, title: event.title, date: event.date }
+            ? { id: event.id, title: event.title, date: date ?? event.date }
             : null,
           version: version.id,
           url: `/mesures/${measure.id}/#version-${version.number}`,

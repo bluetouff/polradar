@@ -3,6 +3,7 @@ import PagedResults from './PagedResults.astro';
 import Base from '../layouts/Base.astro';
 import { campaignReplaySources, debateEvidence } from '../lib/debate-evidence';
 import { interventionLinks } from '../lib/questions-suivies/interventions';
+import { englishCampaignEvent } from '../lib/english-campaign';
 import { readingNote } from '../lib/english-reference';
 import { sourceTitle } from '../lib/english-source-titles';
 import { englishQuestions } from '../lib/english-questions';
@@ -10,6 +11,7 @@ import { englishVoteCases } from '../lib/english-votes';
 import { englishEconomicStatementPresentations } from '../lib/english-economic-statements';
 import { voteCasePath } from '../lib/legislative-votes.mjs';
 import {
+  events,
   formatDate,
   measures,
   sourceById,
@@ -116,22 +118,15 @@ const eventTitles: Record<string, string> = {
   'lepen-reims-2026-11-25':
     'Marine Le Pen takes questions from business owners in Reims',
   'philippe-bfmtv-2026-08-30': 'Édouard Philippe interview on BFMTV',
-  'roussel-meeting-avion': 'Fabien Roussel holds a rally in Avion',
-  'melenchon-meeting-havre-5-decembre':
-    'Jean-Luc Mélenchon holds a rally in Le Havre',
-  'glucksmann-meeting-villette-20261206':
-    'Raphaël Glucksmann launches his campaign at La Villette',
-  'polony-grand-oral-20261206':
-    'Natacha Polony takes questions from BFMTV and Le Figaro',
-  'durif-legend-20261206':
-    'Sylvain Durif outlines parts of his programme on LEGEND',
-  'bfm-business-fnaim-20261208':
-    'Candidates and their representatives debate housing at the FNAIM congress',
-  'glucksmann-franceinfo-20261208':
-    'Raphaël Glucksmann answers questions from the public on franceinfo',
-  'lepen-frais-bancaires-20261208':
-    'Marine Le Pen sets out her proposals on bank fees and accounts',
 };
+const campaignEventTitles = new Map(
+  english
+    ? events.flatMap((event) => {
+        const copy = englishCampaignEvent(event);
+        return copy ? [[event.id, copy.title] as const] : [];
+      })
+    : [],
+);
 function presentation(row: (typeof debateEvidence)[number]) {
   const topic = topicsById.get(row.theme);
   const version = versionsById.get(row.version);
@@ -301,8 +296,11 @@ const evidenceGroups = Map.groupBy(
         const document = sourceById(first.source.id);
         const replay = first.event && campaignReplaySources.get(first.event.id);
         const eventTitle =
-          english && first.event && Object.hasOwn(eventTitles, first.event.id)
-            ? eventTitles[first.event.id]
+          english && first.event
+            ? (campaignEventTitles.get(first.event.id) ??
+              (Object.hasOwn(eventTitles, first.event.id)
+                ? eventTitles[first.event.id]
+                : undefined))
             : undefined;
         const originalTitle = first.event?.title ?? document.title;
         const copy = sourceTitle(originalTitle, language);

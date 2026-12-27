@@ -149,6 +149,13 @@ export const eventSchema = z.object({
   publicationBrief: dateSchema.optional(),
   candidates: z.array(idSchema).max(40),
   sources: z.array(idSchema).min(1),
+  intervention: z
+    .strictObject({
+      passages: z.array(idSchema).min(1).optional(),
+      replay: idSchema.optional(),
+    })
+    .refine(({ passages, replay }) => Boolean(passages || replay))
+    .optional(),
 });
 export const pollSchema = z.object({
   id: idSchema,
@@ -593,6 +600,12 @@ export function validateDataset(dataset) {
       previous = version.date;
     }
   }
+  const interventionSources = new Set();
+  const spokenSources = new Set(
+    dataset.sources
+      .filter((source) => source.originalFormat)
+      .map(({ id }) => id),
+  );
   for (const event of dataset.events) {
     if (
       event.briefProposedOn &&
@@ -619,6 +632,20 @@ export function validateDataset(dataset) {
         errors.push(`${event.id}: candidat inconnu ${id}`);
     for (const id of event.sources) {
       if (!sourceIds.has(id)) errors.push(`${event.id}: source inconnue ${id}`);
+    }
+    if (event.intervention) {
+      const { passages = [], replay } = event.intervention;
+      if (event.kind !== 'past' || !event.candidates.length)
+        errors.push(`${event.id}: intervention sans candidature ou non passée`);
+      if (replay && !event.sources.includes(replay))
+        errors.push(`${event.id}: replay absent des sources de l’événement`);
+      for (const id of passages) {
+        if (!event.sources.includes(id) || !spokenSources.has(id))
+          errors.push(`${event.id}: passage sans source d’intervention ${id}`);
+        if (interventionSources.has(id))
+          errors.push(`${event.id}: passage déjà lié à une intervention ${id}`);
+        interventionSources.add(id);
+      }
     }
   }
   const surveyDesign = new Map();

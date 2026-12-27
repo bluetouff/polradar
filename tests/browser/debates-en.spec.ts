@@ -1,5 +1,65 @@
 import { expect, test, type Page } from '@playwright/test';
 
+test('recorded interventions preserve their dates, evidence links and replay labels', async ({
+  page,
+  request,
+}) => {
+  const { items } = await (await request.get('/api/debats.json')).json();
+  const riner = items.filter(
+    (row: { event?: { id: string } }) =>
+      row.event?.id === 'riner-guadeloupe-plan-eau-prix-produits-essentiels',
+  );
+  expect(riner).toHaveLength(2);
+  for (const row of riner) {
+    expect(row).toMatchObject({
+      date: '2026-12-26',
+      dateType: 'intervention',
+      source: { published: '2026-12-27' },
+    });
+  }
+  expect(
+    riner.map((row: { source: { url: string } }) => row.source.url),
+  ).toContain('https://www.youtube.com/watch?v=iHMVaraXVt8&t=59s');
+  const melenchon = items.find(
+    (row: { source: { id: string } }) =>
+      row.source.id === 'grand-continent-melenchon-20261221',
+  );
+  expect(melenchon).toMatchObject({
+    date: '2026-12-21',
+    dateType: 'publication',
+    version: 'melenchon-institutions-1-v3',
+  });
+  const lisnard = items.find(
+    (row: { source: { id: string } }) =>
+      row.source.id === 'lisnard-dlive-noel-20261222-1467s',
+  );
+  expect(lisnard.source.url).toBe(
+    'https://www.youtube.com/watch?v=x1zq7Ul3_FA&t=1467s',
+  );
+
+  await page.goto('/en/debates/#' + riner[0].id);
+  const rinerGroup = page.locator('#' + riner[0].event.id);
+  await expect(rinerGroup.getByRole('heading', { level: 2 })).toContainText(
+    'Teddy Riner',
+  );
+  await expect(
+    rinerGroup.getByRole('link', { name: /full replay/ }),
+  ).toHaveCount(0);
+  await page.goto('/en/debates/#' + lisnard.id);
+  await expect(
+    page
+      .locator('#' + lisnard.event.id)
+      .getByRole('link', { name: /full replay/ }),
+  ).toHaveAttribute('href', 'https://www.youtube.com/watch?v=x1zq7Ul3_FA');
+  await page.goto('/en/debates/#' + melenchon.id);
+  const entry = page.locator('[id="' + melenchon.id + '"]');
+  await expect(entry.locator('h3 a')).toHaveAttribute(
+    'href',
+    '/en/records/melenchon-institutions-1/',
+  );
+  await expect(entry.locator('.debate-locator')).toHaveAttribute('lang', 'en');
+});
+
 test('English debates use the same related document filters, result groups and passages as French', async ({
   page: english,
   context,

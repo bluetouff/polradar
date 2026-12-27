@@ -829,7 +829,10 @@
       "bfmtv-roussel-avion-voitures-electriques-20261206",
       "roussel-campagne-nos-propositions",
       "roussel-campagne-meeting-avion-20261206"
-    ]
+    ],
+    "intervention": {
+      "replay": "roussel-avion-integral-20261206"
+    }
   },
   {
     "id": "harris-intentions-vote-vague-10",
@@ -1733,7 +1736,10 @@
     "sources": [
       "melenchon-meeting-havre-integral-20261205",
       "agenda-melenchon-havre"
-    ]
+    ],
+    "intervention": {
+      "replay": "melenchon-meeting-havre-integral-20261205"
+    }
   },
   {
     "id": "glucksmann-meeting-villette-20261206",
@@ -1751,7 +1757,10 @@
       "glucksmann-villette-20261206-censure",
       "glucks-livret",
       "glucks-salaires-2027"
-    ]
+    ],
+    "intervention": {
+      "replay": "glucksmann-villette-integral-20261206"
+    }
   },
   {
     "id": "polony-grand-oral-20261206",
@@ -1762,7 +1771,10 @@
     "category": "programme",
     "dateKind": "evenement",
     "candidates": ["polony"],
-    "sources": ["polony-grand-oral-integral-20261206"]
+    "sources": ["polony-grand-oral-integral-20261206"],
+    "intervention": {
+      "replay": "polony-grand-oral-integral-20261206"
+    }
   },
   {
     "id": "durif-legend-20261206",
@@ -1773,7 +1785,10 @@
     "category": "programme",
     "dateKind": "evenement",
     "candidates": ["durif"],
-    "sources": ["durif-legend-integral-20261206"]
+    "sources": ["durif-legend-integral-20261206"],
+    "intervention": {
+      "replay": "durif-legend-integral-20261206"
+    }
   },
   {
     "id": "harris-presidentielle-vague-11-decembre",
@@ -1997,7 +2012,10 @@
       "bfm-business-fnaim-20261208-1685s",
       "bfm-business-fnaim-20261208-1915s",
       "bfm-business-fnaim-20261208-3127s"
-    ]
+    ],
+    "intervention": {
+      "replay": "bfm-business-fnaim-logement-replay-20261208"
+    }
   },
   {
     "id": "plfss-2027-deux-motions-censure",
@@ -2048,7 +2066,10 @@
     "sources": [
       "glucksmann-franceinfo-20261208-integral",
       "glucksmann-franceinfo-20261208-564s"
-    ]
+    ],
+    "intervention": {
+      "replay": "glucksmann-franceinfo-20261208-integral"
+    }
   },
   {
     "id": "lepen-frais-bancaires-20261208",
@@ -2065,7 +2086,10 @@
       "lepen-video-frais-bancaires-x-20261208",
       "leparisien-lepen-frais-bancaires-20261208",
       "lepen-frais-bancaires-20261208-estimation"
-    ]
+    ],
+    "intervention": {
+      "replay": "lepen-replay-frais-bancaires-20261208"
+    }
   },
   {
     "id": "melenchon-meeting-robert-20261213",
@@ -3456,7 +3480,12 @@
       "lcp-lepen-aide-ukraine-extrait-20261222"
     ],
     "title": "Marine Le Pen et Marc Lévy dans Conversation française",
-    "description": "Dans l’émission du 19 décembre, Marine Le Pen dit vouloir maintenir les engagements français envers l’Ukraine, dont les livraisons d’armes, l’aide humanitaire et la formation. L’extrait diffusé le 22 décembre précise sa réserve sur de nouveaux engagements financiers."
+    "description": "Dans l’émission du 19 décembre, Marine Le Pen dit vouloir maintenir les engagements français envers l’Ukraine, dont les livraisons d’armes, l’aide humanitaire et la formation. L’extrait diffusé le 22 décembre précise sa réserve sur de nouveaux engagements financiers.",
+    "eventDate": "2026-12-19",
+    "intervention": {
+      "passages": ["lcp-lepen-aide-ukraine-extrait-20261222"],
+      "replay": "lcp-lepen-marc-levy-conversation-20261219"
+    }
   },
   {
     "id": "attal-lettre-medecins-soignants-20-decembre",
@@ -3724,7 +3753,10 @@
       "grand-continent-melenchon-20261221",
       "conseil-constitutionnel-constitution-articles-11-89"
     ],
-    "publicationBrief": "2026-12-23"
+    "publicationBrief": "2026-12-23",
+    "intervention": {
+      "passages": ["grand-continent-melenchon-20261221"]
+    }
   },
   {
     "id": "presidentielle-2027-11-25-avril",
@@ -3769,10 +3801,15 @@
     "candidates": ["lisnard"],
     "sources": [
       "lisnard-dlive-noel-20261222-1400s",
-      "lisnard-dlive-noel-20261222-1467s"
+      "lisnard-dlive-noel-20261222-1467s",
+      "lisnard-dlive-noel-20261222-integral"
     ],
-    "title": "David Lisnard annonce un livret sur l’éducation pour janvier 2027",
-    "description": "Dans son direct du 21 décembre, David Lisnard annonce des publications thématiques à partir de janvier, dont un livret sur l’éducation. Il évoque le choix de l’établissement et les bourses. Il précise aussi que le mandat présidentiel de sept ans qu’il propose serait renouvelable."
+    "title": "David Lisnard présente ses propositions dans son DLive de Noël",
+    "description": "Dans son direct du 21 décembre, David Lisnard annonce des publications thématiques à partir de janvier, dont un livret sur l’éducation. Il évoque le choix de l’établissement et les bourses. Il précise aussi que le mandat présidentiel de sept ans qu’il propose serait renouvelable.",
+    "intervention": {
+      "passages": ["lisnard-dlive-noel-20261222-1467s"],
+      "replay": "lisnard-dlive-noel-20261222-integral"
+    }
   },
   {
     "id": "lfi-surcout-calendrier-presidentielle-2027",
@@ -3868,7 +3905,13 @@
       "lemonde-riner-meeting-guadeloupe-20261227"
     ],
     "publicationBrief": "2026-12-27",
-    "eventDate": "2026-12-26"
+    "eventDate": "2026-12-26",
+    "intervention": {
+      "passages": [
+        "riner-extrait-plan-eau-gosier-20261227",
+        "franceinfo-riner-mesures-gosier-20261227"
+      ]
+    }
   },
   {
     "id": "glucksmann-tribune-militants-socialistes-lfi",

@@ -13,6 +13,25 @@ const root = new URL('../public/', import.meta.url);
 const pixels = briefIllustrationWidth * briefIllustrationHeight;
 const maxBytes = 2 * 1024 * 1024;
 
+export async function validateIllustrationThumbnail(image) {
+  const { data, info } = await image
+    .clone()
+    .resize({ width: 280 })
+    .ensureAlpha()
+    .raw()
+    .toBuffer({ resolveWithObject: true });
+  let ink = 0;
+  for (
+    let offset = info.channels - 1;
+    offset < data.length;
+    offset += info.channels
+  ) {
+    if (data[offset] >= 128) ink++;
+  }
+  if (ink < info.width * info.height * 0.01)
+    throw new Error('Dessin trop pâle à taille de vignette');
+}
+
 export async function validateBriefIllustrationPng(bytes) {
   if (bytes.length > maxBytes) throw new Error('PNG de 2 Mio maximum');
   const image = sharp(bytes, { limitInputPixels: pixels });
@@ -45,6 +64,7 @@ export async function validateBriefIllustrationPng(bytes) {
     throw new Error(
       'le dessin doit contenir de l’encre et un fond transparent',
     );
+  await validateIllustrationThumbnail(image);
 }
 
 export async function validateBriefIllustrations() {

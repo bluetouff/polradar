@@ -331,7 +331,7 @@
     "parentId": "melenchon-institutions",
     "candidate": "melenchon",
     "theme": "institutions",
-    "revision": 2,
+    "revision": 3,
     "title": "Élaborer une nouvelle Constitution par une Assemblée constituante",
     "description": "Le programme veut convoquer par l’article 11 un premier référendum pour lancer le processus constituant et fixer la composition de l’assemblée qui rédigera le projet. Le texte issu de ses travaux ferait ensuite l’objet d’un second référendum.",
     "beneficiaries": null,
@@ -348,11 +348,16 @@
       {
         "sourceId": "lfi-democracy",
         "locator": "Dossier initial : Une Constituante et le RIC"
+      },
+      {
+        "sourceId": "grand-continent-melenchon-20261221",
+        "locator": "Passage sur le recours au référendum pour convoquer une Assemblée constituante.",
+        "fragment": ":~:text=convoquer%20une%20Assembl%C3%A9e%20constituante"
       }
     ],
     "scope": "campagne",
     "edition": "L’Avenir en commun 2027",
-    "checked": "2026-11-29"
+    "checked": "2026-12-27"
   },
   {
     "id": "melenchon-institutions-2",
