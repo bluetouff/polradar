@@ -785,13 +785,6 @@ import '../styles/documentary-indicators.css';
     min-height: 2.9rem;
     font: 500 1rem/1.3 var(--sans);
   }
-  @media screen and (forced-colors: none) {
-    :global([data-appearance='dark']) .compare-builder select {
-      appearance: none;
-      padding-inline-end: 2.8rem;
-      background-image: url('../assets/chevron-down-light.svg?no-inline');
-    }
-  }
   .compare-question-label {
     display: flex;
     flex-wrap: wrap;
@@ -860,7 +853,6 @@ import '../styles/documentary-indicators.css';
     grid-area: 1/2;
     border: 0;
     background-color: transparent;
-    padding-inline-start: 0.18rem;
     min-height: var(--target-size);
     text-overflow: ellipsis;
   }

@@ -355,3 +355,28 @@ test('la comparaison anglaise montre les premiers résultats dès le premier éc
     390,
   );
 });
+
+test('les menus des comparateurs réservent le même espace au chevron sur mobile', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const colorScheme of ['light', 'dark'] as const) {
+    await page.emulateMedia({ colorScheme });
+    for (const [path, form] of [
+      ['/comparer/', '#compare-form'],
+      ['/en/compare/', '#en-compare-form'],
+    ]) {
+      await page.goto(path);
+      const menus = page.locator(`${form} select:visible`);
+      await expect(menus.first()).toBeVisible();
+      for (const menu of await menus.all()) {
+        await expect(menu).toHaveCSS('padding-block-start', '10.4px');
+        await expect(menu).toHaveCSS('padding-inline-end', '44.8px');
+        await expect(menu).toHaveCSS(
+          'background-image',
+          colorScheme === 'dark' ? /chevron-down-light/ : /chevron-down[._-]/,
+        );
+      }
+    }
+  }
+});

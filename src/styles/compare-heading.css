@@ -1,3 +1,18 @@
+@media screen and (forced-colors: none) {
+  :root :is(.compare-builder, .en-compare-form) select {
+    padding-block: 0.65rem;
+    padding-inline: 0.9rem 2.8rem;
+  }
+  [data-appearance='dark'] :is(.compare-builder, .en-compare-form) select {
+    appearance: none;
+    background-image: url('../assets/chevron-down-light.svg?no-inline');
+  }
+}
+
+:is(.compare-builder, .en-compare-form) .compare-person select {
+  padding-inline-start: 0.18rem;
+}
+
 .programme-compare-page .compare-hero {
   grid-template-columns: minmax(0, 1fr) clamp(3rem, 11vw, 8rem);
   margin-block: 0 0.8rem;
