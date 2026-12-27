@@ -90,9 +90,24 @@ const links = [
   }
   @media (max-width: 40rem) {
     .vote-links {
-      grid-template-columns: minmax(0, 1fr);
       inline-size: 100%;
       gap: 0.35rem;
+    }
+    .vote-links a {
+      grid-template-columns: minmax(0, 1fr);
+      align-content: start;
+      justify-items: center;
+      gap: 0.22rem;
+      padding: 0.38rem 0.22rem;
+      text-align: center;
+      font-size: 0.75rem;
+    }
+    .vote-links :global(.vote-link-symbol) {
+      inline-size: 1rem;
+      block-size: 1rem;
+    }
+    .vote-links :global(.vote-link-arrow) {
+      display: none;
     }
   }
 </style>

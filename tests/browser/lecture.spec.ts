@@ -139,6 +139,7 @@ test('les premières données sont visibles sur un téléphone sans défiler', a
     ['/mesures/', '#measure-results h3'],
     ['/numerique/ce-qui-changerait/', '.law-card h3'],
     ['/votes/', '.subject-card .vote-preview strong'],
+    ['/en/votes/', '.subject-card .vote-preview strong'],
     ['/evolution/', '#ce-qui-a-change .documentary-header strong'],
     ['/budget-programmes/', '.budget-number'],
     ['/recherche/', '#search-discovery h2'],
