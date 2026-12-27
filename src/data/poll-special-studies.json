@@ -1,5 +1,287 @@
 [
   {
+    "id": "toluna-harris-confiance-politique-20261224",
+    "category": "opinion",
+    "title": "Baromètre de confiance politique de décembre 2026",
+    "institute": "Toluna Harris Interactive",
+    "commissioner": "LCI",
+    "fieldworkStart": "2026-12-22",
+    "fieldworkEnd": "2026-12-23",
+    "population": "1 033 personnes représentatives de la population française âgée de 18 ans et plus.",
+    "method": "Questionnaire en ligne, méthode des quotas et redressement sur le sexe, l’âge, la catégorie socioprofessionnelle et la région.",
+    "methodPage": 2,
+    "pdfUrl": "https://tolunacorporate.com/wp-content/uploads/2026/12/Barometre-de-confiance-Toluna-Harris-interactive-LCI-Decembre-2026.pdf",
+    "sha256": "bc399aa3f47a95ceb8f81b2861695f1dcc9a05214f755ae1acd85d401b304fbc",
+    "scope": "Le baromètre mesure la confiance accordée à 60 personnalités pour faire des propositions. Les répondants évaluent chaque personnalité séparément.",
+    "publication": {
+      "label": "Résultats de Toluna Harris Interactive",
+      "url": "https://tolunacorporate.com/fr/barometre-de-confiance-politique-decembre-2026/",
+      "date": "2026-12-24"
+    },
+    "tables": [
+      {
+        "title": "Confiance dans les personnalités politiques (1/2)",
+        "page": 23,
+        "questionPage": 2,
+        "question": "Faites-vous confiance à chacune des personnalités suivantes pour faire des propositions qui vont dans le bon sens ?",
+        "base": "Ensemble des 1 033 répondants. Résultats redressés.",
+        "note": "Somme des réponses « tout à fait confiance » et « plutôt confiance » pour chaque personnalité. Repères de marge d’erreur en page 3 du rapport.",
+        "results": [
+          {
+            "label": "Marine Le Pen",
+            "percentage": 39
+          },
+          {
+            "label": "Jordan Bardella",
+            "percentage": 38
+          },
+          {
+            "label": "Marion Maréchal",
+            "percentage": 29
+          },
+          {
+            "label": "David Lisnard",
+            "percentage": 29
+          },
+          {
+            "label": "Bruno Retailleau",
+            "percentage": 26
+          },
+          {
+            "label": "Éric Ciotti",
+            "percentage": 26
+          },
+          {
+            "label": "Raphaël Glucksmann",
+            "percentage": 25
+          },
+          {
+            "label": "Sarah Knafo",
+            "percentage": 25
+          },
+          {
+            "label": "Édouard Philippe",
+            "percentage": 24
+          },
+          {
+            "label": "Gabriel Attal",
+            "percentage": 24
+          },
+          {
+            "label": "Jean-Louis Borloo",
+            "percentage": 24
+          },
+          {
+            "label": "François Hollande",
+            "percentage": 23
+          },
+          {
+            "label": "Nicolas Sarkozy",
+            "percentage": 22
+          },
+          {
+            "label": "Bernard Cazeneuve",
+            "percentage": 21
+          },
+          {
+            "label": "Jean Castex",
+            "percentage": 21
+          },
+          {
+            "label": "Xavier Bertrand",
+            "percentage": 20
+          },
+          {
+            "label": "Nicolas Dupont-Aignan",
+            "percentage": 20
+          },
+          {
+            "label": "Jean-Luc Mélenchon",
+            "percentage": 19
+          },
+          {
+            "label": "Fabien Roussel",
+            "percentage": 19
+          },
+          {
+            "label": "Jean-Philippe Tanguy",
+            "percentage": 19
+          },
+          {
+            "label": "Éric Zemmour",
+            "percentage": 18
+          },
+          {
+            "label": "Yaël Braun-Pivet",
+            "percentage": 18
+          },
+          {
+            "label": "Laurent Wauquiez",
+            "percentage": 17
+          },
+          {
+            "label": "Florian Philippot",
+            "percentage": 17
+          },
+          {
+            "label": "Valérie Pécresse",
+            "percentage": 17
+          },
+          {
+            "label": "Ségolène Royal",
+            "percentage": 17
+          },
+          {
+            "label": "François Ruffin",
+            "percentage": 17
+          },
+          {
+            "label": "Élisabeth Borne",
+            "percentage": 17
+          },
+          {
+            "label": "Dominique de Villepin",
+            "percentage": 17
+          },
+          {
+            "label": "Gérard Larcher",
+            "percentage": 16
+          },
+          {
+            "label": "Michel Barnier",
+            "percentage": 16
+          },
+          {
+            "label": "François-Xavier Bellamy",
+            "percentage": 16
+          }
+        ]
+      },
+      {
+        "title": "Confiance dans les personnalités politiques (2/2)",
+        "page": 24,
+        "questionPage": 2,
+        "question": "Faites-vous confiance à chacune des personnalités suivantes pour faire des propositions qui vont dans le bon sens ?",
+        "base": "Ensemble des 1 033 répondants. Résultats redressés.",
+        "note": "Somme des réponses « tout à fait confiance » et « plutôt confiance » pour chaque personnalité. Repères de marge d’erreur en page 3 du rapport.",
+        "results": [
+          {
+            "label": "Bruno Le Maire",
+            "percentage": 16
+          },
+          {
+            "label": "Olivier Besancenot",
+            "percentage": 15
+          },
+          {
+            "label": "Yannick Jadot",
+            "percentage": 15
+          },
+          {
+            "label": "Manuel Valls",
+            "percentage": 15
+          },
+          {
+            "label": "Olivier Faure",
+            "percentage": 15
+          },
+          {
+            "label": "François Bayrou",
+            "percentage": 14
+          },
+          {
+            "label": "Anne Hidalgo",
+            "percentage": 14
+          },
+          {
+            "label": "Rachida Dati",
+            "percentage": 14
+          },
+          {
+            "label": "Louis Sarkozy",
+            "percentage": 14
+          },
+          {
+            "label": "Bally Bagayoko",
+            "percentage": 14
+          },
+          {
+            "label": "Christian Estrosi",
+            "percentage": 13
+          },
+          {
+            "label": "Marine Tondelier",
+            "percentage": 13
+          },
+          {
+            "label": "Carole Delga",
+            "percentage": 12
+          },
+          {
+            "label": "Manuel Bompard",
+            "percentage": 12
+          },
+          {
+            "label": "Mathilde Panot",
+            "percentage": 12
+          },
+          {
+            "label": "Rima Hassan",
+            "percentage": 12
+          },
+          {
+            "label": "Jérôme Guedj",
+            "percentage": 12
+          },
+          {
+            "label": "Sandrine Rousseau",
+            "percentage": 11
+          },
+          {
+            "label": "Clémentine Autain",
+            "percentage": 11
+          },
+          {
+            "label": "Renaud Muselier",
+            "percentage": 11
+          },
+          {
+            "label": "Stéphane Séjourné",
+            "percentage": 11
+          },
+          {
+            "label": "Boris Vallaud",
+            "percentage": 10
+          },
+          {
+            "label": "Éric Piolle",
+            "percentage": 9
+          },
+          {
+            "label": "Johanna Rolland",
+            "percentage": 9
+          },
+          {
+            "label": "Karim Bouamrane",
+            "percentage": 9
+          },
+          {
+            "label": "Nicolas Mayer-Rossignol",
+            "percentage": 8
+          },
+          {
+            "label": "Aurélien Pradié",
+            "percentage": 8
+          },
+          {
+            "label": "Hervé Marseille",
+            "percentage": 6
+          }
+        ]
+      }
+    ]
+  },
+  {
     "downloadId": "2461",
     "number": "10431",
     "category": "opinion",

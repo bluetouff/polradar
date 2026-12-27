@@ -148,6 +148,10 @@ async function start() {
   const recent = workspace.querySelectorAll<HTMLAnchorElement>(
     '[data-poll-observation]',
   );
+  const lineups = workspace.querySelector<HTMLElement>('.poll-lineups');
+  const lineupLinks =
+    workspace.querySelectorAll<HTMLAnchorElement>('[data-poll-lineup]');
+  const initialGroup = scenario.value;
   const primaryDate =
     document.querySelector<HTMLTimeElement>('#poll-date-value')!;
   const fieldwork = document.getElementById('poll-fieldwork')!;
@@ -172,8 +176,9 @@ async function start() {
         return option;
       }),
     );
-    if (requested && available.some((group) => group[0].id === requested))
-      scenario.value = requested;
+    const preferred = requested ?? initialGroup;
+    if (available.some((group) => group[0].id === preferred))
+      scenario.value = preferred;
     rows =
       available.find((group) => group[0].id === scenario.value) ||
       available[0] ||
@@ -360,6 +365,16 @@ async function start() {
     }
     const poll = rows[index];
     const view = pollDisplay(poll, data.polls, english);
+    if (lineups) {
+      let hasCurrentLineup = false;
+      for (const link of lineupLinks) {
+        if (link.dataset.pollLineup === poll.id) {
+          hasCurrentLineup = true;
+          link.setAttribute('aria-current', 'true');
+        } else link.removeAttribute('aria-current');
+      }
+      lineups.hidden = !hasCurrentLineup;
+    }
     renderResults(view);
     renderPlot();
     embedLink.hidden = Boolean(poll.historicalImport);
@@ -564,6 +579,25 @@ async function start() {
       `polradar-${poll.id}.json`,
     );
   });
+  function openObservation(poll: DocumentedPoll) {
+    round.value = poll.round;
+    if (institute.value && institute.value !== poll.institute)
+      institute.value = poll.institute;
+    const group = groups.find((group) =>
+      group.some((row) => row.id === poll.id),
+    )!;
+    selectGroups(group[0].id, poll.id);
+  }
+  for (const link of lineupLinks) {
+    const poll = data.polls.find((row) => row.id === link.dataset.pollLineup);
+    if (!poll) continue;
+    link.addEventListener('click', (event) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
+        return;
+      event.preventDefault();
+      openObservation(poll);
+    });
+  }
   function openFragment() {
     const fragment = location.hash.slice(1);
     const requested =
@@ -571,12 +605,8 @@ async function start() {
         document.getElementById(fragment)?.dataset.vague,
       poll = data.polls.find((poll) => poll.id === requested);
     if (poll) {
-      round.value = poll.round;
       institute.value = poll.institute;
-      const group = groups.find((group) =>
-        group.some((row) => row.id === poll.id),
-      )!;
-      selectGroups(group[0].id, poll.id);
+      openObservation(poll);
     }
     return Boolean(poll);
   }

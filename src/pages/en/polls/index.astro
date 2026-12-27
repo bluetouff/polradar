@@ -3,6 +3,7 @@ import Base from '../../../layouts/Base.astro';
 import Icon from '../../../components/Icon.astro';
 import PollExplorer from '../../../components/PollExplorer.astro';
 import PollMethod from '../../../components/PollMethod.astro';
+import { initialPollSeries } from '../../../lib/poll-display';
 import { documentedPolls, type DocumentedPoll } from '../../../lib/data';
 import { pollCoverage, pollSeries } from '../../../lib/features.mjs';
 import { englishPollEmbeds } from '../../../lib/english-poll-embeds';
@@ -12,7 +13,7 @@ import '../../../styles/english.css';
 import '../../../styles/polls.css';
 
 const series = pollSeries(documentedPolls) as DocumentedPoll[][];
-const initial = series.find((rows) => rows[0].round === 'premier')!;
+const initial = initialPollSeries(series);
 const { institutes } = pollCoverage(documentedPolls, series);
 const groups = [
   {
@@ -48,16 +49,18 @@ const observations = englishPollSurveys.reduce(
       <a href="/en/polls/notices/">Official notices</a>
       <a href="/en/polls/compare/">Compare scenarios</a>
       <a href="/en/polls/other-studies/">Other campaign surveys</a>
-      <a href="/en/polls/reconciliation/">Matching survey records</a>
       <a href="/en/prediction-markets/">Prediction markets</a>
-      <a href="#current">Current campaign</a>
-      <a href="#history">Historical surveys</a>
-      <a href="/api/scenarios-sondages.json">Scenario data (JSON)</a>
     </nav>
   </header>
 
   <PollExplorer {initial} {institutes} language="en" />
   <PollMethod poll={initial.at(-1)!} language="en" />
+  <nav class="en-chips" aria-label="Survey archive and data">
+    <a href="#current">Current campaign</a>
+    <a href="#history">Historical surveys</a>
+    <a href="/en/polls/reconciliation/">Matching survey records</a>
+    <a href="/api/scenarios-sondages.json">Scenario data (JSON)</a>
+  </nav>
   {englishPollEmbeds.map(({ id, latest }) => (
     <span id={id} data-vague={latest.id} hidden></span>
   ))}
