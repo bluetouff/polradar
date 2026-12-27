@@ -1,0 +1,129 @@
+---
+import Icon from './Icon.astro';
+import { economyChanges, economyRevisionIds } from '../lib/economy-history.mjs';
+
+interface Props {
+  total: number;
+  language?: 'fr' | 'en';
+}
+
+const { total, language = 'fr' } = Astro.props;
+const en = language === 'en';
+const count = economyRevisionIds.size;
+---
+
+<fieldset class="economy-filter">
+  <legend class="economy-filter-legend">
+    {en ? 'Filter indicators' : 'Filtrer les indicateurs'}
+  </legend>
+  <label>
+    <input type="radio" name="economy-view" value="all" checked />
+    <span>
+      {en ? 'All' : 'Tous'} <small>{total}</small>
+    </span>
+  </label>
+  <label>
+    <input
+      type="radio"
+      name="economy-view"
+      value="revised"
+      class="economy-revisions-only"
+    />
+    <span>
+      <Icon name="historique" />
+      {en ? 'Revised' : 'Révisés'} <small>{count}</small>
+    </span>
+  </label>
+</fieldset>
+{count === 0 && (
+  <p class="economy-filter-empty">
+    {economyChanges
+      ? en
+        ? 'No indicators were revised in the latest comparison.'
+        : 'Aucun indicateur révisé dans le dernier relevé comparé.'
+      : en
+        ? 'No reliable comparison available.'
+        : 'Aucune comparaison fiable disponible.'}
+  </p>
+)}
+
+<style>
+  .economy-filter {
+    display: none;
+    justify-self: start;
+    gap: 0.25rem;
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0.2rem;
+    border: 1px solid var(--carbon-rule, #abc1c7);
+    border-radius: 0.6rem;
+    background: var(--carbon-raised, #eaf2f1);
+  }
+  @supports selector(:has(*)) {
+    .economy-filter {
+      display: flex;
+      flex-wrap: wrap;
+    }
+  }
+  .economy-filter-legend {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  label {
+    position: relative;
+    display: block;
+  }
+  input {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+  label > span {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-block-size: 2.25rem;
+    padding: 0.2rem 0.6rem;
+    border: 1px solid transparent;
+    border-radius: 0.4rem;
+    color: var(--carbon-bright, #183643);
+    font: 650 0.86rem/1.2 var(--sans);
+  }
+  input:hover + span {
+    border-color: var(--carbon-edge, #799a9e);
+  }
+  input:checked + span {
+    background: #143b43;
+    color: #fff;
+  }
+  input:focus-visible + span {
+    outline: 2px solid var(--carbon-signal, #245e70);
+    outline-offset: 2px;
+  }
+  small {
+    min-inline-size: 1.3rem;
+    padding: 0.16rem 0.28rem;
+    border-radius: 0.25rem;
+    background: #d7eee6;
+    color: #174e43;
+    font: 650 0.75rem/1 var(--sans);
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+  }
+  .economy-filter :global(.icon) {
+    inline-size: 0.95rem;
+    block-size: 0.95rem;
+  }
+  @media (forced-colors: active) {
+    input:checked + span {
+      border-color: Highlight;
+    }
+  }
+</style>

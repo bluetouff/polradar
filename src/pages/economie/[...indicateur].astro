@@ -10,6 +10,8 @@ import EconomyDebates from '../../components/EconomyDebates.astro';
 import EconomyShortcuts from '../../components/EconomyShortcuts.astro';
 import EconomyObservations from '../../components/EconomyObservations.astro';
 import EconomyRevisionBadge from '../../components/EconomyRevisionBadge.astro';
+import EconomyRevisionFilter from '../../components/EconomyRevisionFilter.astro';
+import { economyRevisionIds } from '../../lib/economy-history.mjs';
 import {
   economy,
   economyCollectedAt,
@@ -212,6 +214,7 @@ const flaggedLatest = series?.latest[2];
               </a>
             </nav>
           </header>
+          <EconomyRevisionFilter total={economy.length} />
           <details open data-narrow class="economy-toc">
             <summary>Familles d’indicateurs</summary>
             <nav class="economy-index" aria-label="Familles d’indicateurs">
@@ -237,7 +240,12 @@ const flaggedLatest = series?.latest[2];
               </h3>
               <div class="economy-grid-cards">
                 {group.rows.map((row) => (
-                  <article class="economy-card">
+                  <article
+                    class="economy-card"
+                    data-revised={
+                      economyRevisionIds.has(row.id) ? '' : undefined
+                    }
+                  >
                     <div class="economy-card-heading">
                       <h4>
                         <a href={`/economie/${row.id}/`}>

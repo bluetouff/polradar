@@ -64,6 +64,12 @@ export const economyChanges = latestEconomyChanges(
   trackedEconomySnapshots(['-32']),
 );
 
+export const economyRevisionIds = new Set(
+  economyChanges?.changes
+    .filter(({ kind }) => kind !== 'new')
+    .map(({ definition }) => definition.id),
+);
+
 export function readEconomyRevisionHistory() {
   return economyRevisionHistory(current, trackedEconomySnapshots());
 }

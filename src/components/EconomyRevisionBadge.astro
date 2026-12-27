@@ -1,6 +1,6 @@
 ---
 import Icon from './Icon.astro';
-import { economyChanges } from '../lib/economy-history.mjs';
+import { economyRevisionIds } from '../lib/economy-history.mjs';
 
 interface Props {
   id: string;
@@ -9,9 +9,7 @@ interface Props {
 }
 
 const { id, title, language = 'fr' } = Astro.props;
-const revised = economyChanges?.changes.some(
-  ({ definition, kind }) => definition.id === id && kind !== 'new',
-);
+const revised = economyRevisionIds.has(id);
 const en = language === 'en';
 const label = en ? 'Revised' : 'Révisé';
 const history = en ? '/en/economy/history/' : '/economie/historique/';

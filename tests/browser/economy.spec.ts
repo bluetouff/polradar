@@ -424,21 +424,27 @@ test('Économie place les finances publiques avant les courbes et relie l’hist
   ).toBeLessThanOrEqual(320);
 });
 
-test('les badges des cartes mènent aux révisions du dernier relevé comparé en FR et EN', async ({
+test('le filtre révisions affiche les cartes du dernier relevé comparé et leurs liens en FR et EN', async ({
   page,
 }) => {
-  for (const { root, archive, group, label } of [
+  for (const { root, archive, group, label, all, revised, noResults } of [
     {
       root: '/economie/',
       archive: 'historique/',
       group: 'Révisions',
       label: 'Révisé',
+      all: 'Tous',
+      revised: 'Révisés',
+      noResults: /Aucun indicateur révisé|Aucune comparaison fiable/,
     },
     {
       root: '/en/economy/',
       archive: 'history/',
       group: 'Revisions',
       label: 'Revised',
+      all: 'All',
+      revised: 'Revised',
+      noResults: /No indicators were revised|No reliable comparison available/,
     },
   ]) {
     await page.goto(root);
@@ -480,6 +486,37 @@ test('les badges des cartes mènent aux révisions du dernier relevé comparé e
         .sort(),
     );
 
+    const allRadio = page.getByRole('radio', {
+      name: `${all} ${economy.series.length}`,
+    });
+    const revisedRadio = page.getByRole('radio', {
+      name: `${revised} ${destinations.length}`,
+    });
+    const visibleCards = page.locator(
+      '.economy-catalogue-section .economy-card:visible',
+    );
+    await expect(allRadio).toBeChecked();
+    await expect(visibleCards).toHaveCount(economy.series.length);
+    await allRadio.press('ArrowRight');
+    await expect(revisedRadio).toBeChecked();
+    await expect(revisedRadio).toBeFocused();
+    await expect(visibleCards).toHaveCount(destinations.length);
+    await expect(page.locator('.economy-toc')).toBeHidden();
+    await expect(
+      page
+        .locator('.economy-group:visible')
+        .filter({ hasNot: page.locator('.economy-card:visible') }),
+    ).toHaveCount(0);
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBeLessThanOrEqual(320);
+
+    await revisedRadio.press('ArrowLeft');
+    await expect(allRadio).toBeChecked();
+    await expect(visibleCards).toHaveCount(economy.series.length);
+    await expect(page.locator('.economy-toc')).toBeVisible();
+    await allRadio.press('ArrowRight');
+
     if (destinations.length) {
       const badge = catalogueBadges.first();
       await expect(badge).toHaveText(label);
@@ -489,6 +526,8 @@ test('les badges des cartes mènent aux révisions du dernier relevé comparé e
       await expect(
         page.locator(`[id="${target.split('#')[1]}"]`),
       ).toBeFocused();
+    } else {
+      await expect(page.getByText(noResults)).toBeVisible();
     }
   }
 });
