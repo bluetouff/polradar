@@ -318,6 +318,21 @@ test('les comptes annuels présentent les flux et la dette avec leur tableau san
   page,
 }) => {
   await page.goto('/economie/finances-publiques/');
+  const shortcuts = page.getByRole('navigation', {
+    name: 'Outils et analyse des finances publiques',
+  });
+  await expect(shortcuts.getByRole('link')).toHaveCount(3);
+  await expect(
+    shortcuts.getByRole('link', { name: /Trajectoires de dette publique/ }),
+  ).toHaveAttribute('href', '/economie/scenarios/dette/');
+  await expect(
+    shortcuts.getByRole('link', { name: /Suppression des régions/ }),
+  ).toHaveAttribute('href', '/dossiers/suppression-regions-contre-chiffrage/');
+  await shortcuts
+    .getByRole('link', { name: /Simulateur des finances publiques/ })
+    .press('Enter');
+  await expect(page).toHaveURL(/\/economie\/simulateur-budgetaire\/$/);
+  await page.goBack();
   await expect(
     page.getByRole('heading', { name: 'Recettes et dépenses de l’année' }),
   ).toBeVisible();
@@ -333,6 +348,29 @@ test('les comptes annuels présentent les flux et la dette avec leur tableau san
   await expect(page.locator('.accounts-values tbody tr').last()).toContainText(
     (-budget.values.deficit).toLocaleString('fr-FR'),
   );
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth),
+  ).toBeLessThanOrEqual(320);
+});
+
+test('le suivi d’Économie est accessible au clavier et sépare les chiffres nouveaux des révisions', async ({
+  page,
+}) => {
+  await page.goto('/economie/');
+  await page.getByRole('link', { name: 'Ce qui a changé' }).press('Enter');
+  const changes = page.getByRole('region', { name: 'Ce qui a changé' });
+  await expect(changes.getByRole('heading', { level: 2 })).toBeFocused();
+  const revisions = changes.getByRole('article', { name: 'Révisions' });
+  if (await revisions.count()) {
+    await expect(
+      changes.getByRole('article', { name: 'Nouveaux chiffres' }),
+    ).toBeVisible();
+    const more = revisions.locator('summary');
+    if (await more.count()) {
+      await more.press('Enter');
+      await expect(revisions.locator('details[open]')).toBeVisible();
+    }
+  }
   expect(
     await page.evaluate(() => document.documentElement.scrollWidth),
   ).toBeLessThanOrEqual(320);

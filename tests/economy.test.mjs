@@ -10,6 +10,10 @@ import {
   statementResult,
   decimalDifference,
 } from '../src/lib/economy.mjs';
+import {
+  compareEconomySnapshots,
+  latestEconomyChanges,
+} from '../src/lib/economy-changes.mjs';
 
 const load = (name) =>
   JSON.parse(
@@ -111,4 +115,75 @@ test('les écarts décimaux se calculent à précision égale et seulement sur u
       .date,
     '2026-03-27',
   );
+});
+
+const inflation = definitions.find(({ id }) => id === 'inflation');
+const reading = (day, observations, config = [inflation], since = 2024) => ({
+  config,
+  snapshot: {
+    collectedAt: `2026-03-${day}T08:00:00Z`,
+    since,
+    series: [{ id: 'inflation', observations }],
+  },
+});
+
+test('les changements Eurostat distinguent les nouvelles valeurs, les révisions, les statuts et les retraits', () => {
+  const before = reading('01', [
+    ['2024-12', '2.5', ''],
+    ['2025-02', '1.50', ''],
+    ['2025-03', '2.20', 'e'],
+    ['2025-04', '0.0', ''],
+    ['2025-05', '1.05', 'p'],
+    ['2025-06', null, ''],
+  ]);
+  const after = reading(
+    '02',
+    [
+      ['2025-02', '1.5', ''],
+      ['2025-03', '2.2', ''],
+      ['2025-04', null, ''],
+      ['2025-05', '1.06', 'p'],
+      ['2025-06', '0', 'p'],
+    ],
+    [inflation],
+    2025,
+  );
+  const { changes } = compareEconomySnapshots(before, after);
+  assert.deepEqual(
+    changes.map(({ period, kind }) => [period, kind]),
+    [
+      ['2025-06', 'new'],
+      ['2025-05', 'value'],
+      ['2025-04', 'unavailable'],
+      ['2025-03', 'status'],
+    ],
+  );
+  assert.equal(changes[0].next.value, '0');
+  assert.equal(changes[1].old.value, '1.05');
+  assert.equal(changes[1].next.value, '1.06');
+  assert.equal(changes[3].old.flag, 'e');
+});
+
+test('le dernier changement garde ses dates malgré les collectes inchangées et respecte le périmètre', () => {
+  const before = reading('01', [['2026-01', '3.2', 'e']]);
+  const updated = reading('02', [['2026-01', '3.1', '']]);
+  const current = reading('03', [['2026-01', '3.1', '']]);
+  const change = latestEconomyChanges(current, [current, updated, before]);
+  assert.equal(change.before, before.snapshot.collectedAt);
+  assert.equal(change.after, updated.snapshot.collectedAt);
+  assert.equal(change.changes[0].kind, 'value');
+  assert.deepEqual(
+    latestEconomyChanges(current, [current, updated]).changes,
+    [],
+  );
+  assert.equal(latestEconomyChanges(current, [current]), null);
+
+  const changedDefinition = reading(
+    '03',
+    [['2026-01', '3.1', '']],
+    [{ ...inflation, filters: { ...inflation.filters, coicop18: 'CP01' } }],
+  );
+  const scoped = latestEconomyChanges(changedDefinition, [updated, before]);
+  assert.equal(scoped.differentScope, 1);
+  assert.deepEqual(scoped.changes, []);
 });

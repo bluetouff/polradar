@@ -1,0 +1,107 @@
+---
+import {
+  economyUnitLabel,
+  labelPeriod,
+  observationFlag,
+  printedNumber,
+} from '../lib/economy.mjs';
+import type { compareEconomySnapshots } from '../lib/economy-changes.mjs';
+
+interface Props {
+  changes: ReturnType<typeof compareEconomySnapshots>['changes'];
+}
+const { changes } = Astro.props;
+---
+
+<ul role="list" class="change-rows">
+  {changes.map(({ definition, period, old, next, kind }) => {
+    const formerStatus = observationFlag(old?.flag ?? '');
+    const currentStatus = observationFlag(next?.flag ?? '');
+    const newStatus =
+      old?.value != null &&
+      next?.value != null &&
+      formerStatus !== currentStatus;
+    return (
+      <li>
+        <div>
+          <a href={`/economie/${definition.id}/`}>{definition.title}</a>
+          <p>{labelPeriod(period)}</p>
+        </div>
+        <div class="change-value">
+          <p>
+            {(kind === 'value' || kind === 'unavailable') && (
+              <>
+                <span class="change-sr">Valeur précédente </span>
+                <span>
+                  {printedNumber(old!.value!)}
+                  {kind === 'unavailable' && ` ${economyUnitLabel(definition)}`}
+                </span>{' '}
+                <span aria-hidden="true">→</span>{' '}
+                <span class="change-sr">Nouvelle valeur </span>
+              </>
+            )}
+            {next?.value != null ? (
+              <>
+                <strong>{printedNumber(next.value)}</strong>{' '}
+                <span>{economyUnitLabel(definition)}</span>
+              </>
+            ) : (
+              <strong>Indisponible</strong>
+            )}
+          </p>
+          {newStatus ? (
+            <p>
+              {formerStatus || 'sans mention'} →{' '}
+              {currentStatus || 'sans mention'}
+            </p>
+          ) : (
+            currentStatus && <p>{currentStatus}</p>
+          )}
+        </div>
+      </li>
+    );
+  })}
+</ul>
+
+<style>
+  .change-rows {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  li {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.2rem 0.85rem;
+    border-block-start: 1px solid var(--line);
+    padding-block: 0.5rem;
+  }
+  a {
+    color: var(--ink);
+    font-weight: 600;
+    font-size: 0.88rem;
+    text-underline-offset: 0.18em;
+  }
+  p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.8rem;
+  }
+  .change-value {
+    font-variant-numeric: tabular-nums;
+  }
+  strong {
+    font-size: 1rem;
+    color: var(--change-accent);
+  }
+  .change-sr {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    clip-path: inset(50%);
+    overflow: hidden;
+    white-space: nowrap;
+  }
+</style>
