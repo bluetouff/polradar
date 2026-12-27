@@ -235,6 +235,9 @@ for (const edition of [
     await expect(source).toHaveAttribute('href', /#page=37$/);
     await expect(chart.locator('.poll-bar-row')).toHaveCount(13);
     await expect(lineups).toBeInViewport();
+    await expect(chart.locator('.poll-bar-row').first()).toBeInViewport({
+      ratio: 0.9,
+    });
     expect((await lineups.boundingBox())!.y).toBeLessThan(
       (await chart.boundingBox())!.y,
     );

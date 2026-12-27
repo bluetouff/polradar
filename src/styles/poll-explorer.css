@@ -395,7 +395,25 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+@media (max-width: 30rem) {
+  .poll-index.en-shell .poll-register-intro {
+    margin-block-end: 0;
+  }
+  .poll-index.en-shell .poll-workspace {
+    margin-block-start: 0;
+  }
+}
 @container (max-width: 28rem) {
+  .poll-lineups {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 5.5rem), 1fr));
+  }
+  .poll-lineups a {
+    justify-content: center;
+    padding-inline: 0.3rem;
+    text-align: center;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
   .poll-overview {
     grid-template-columns: minmax(0, 1fr);
   }
