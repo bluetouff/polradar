@@ -424,10 +424,21 @@ test('Économie place les finances publiques avant les courbes et relie l’hist
   ).toBeLessThanOrEqual(320);
 });
 
-test('le filtre révisions affiche les cartes du dernier relevé comparé et leurs liens en FR et EN', async ({
+test('les filtres Nouveaux et Révisés retrouvent les cartes du dernier relevé comparé en FR et EN', async ({
   page,
 }) => {
-  for (const { root, archive, group, label, all, revised, noResults } of [
+  for (const {
+    root,
+    archive,
+    group,
+    label,
+    all,
+    revised,
+    newLabel,
+    newGroup,
+    noResults,
+    noNewResults,
+  } of [
     {
       root: '/economie/',
       archive: 'historique/',
@@ -435,7 +446,10 @@ test('le filtre révisions affiche les cartes du dernier relevé comparé et leu
       label: 'Révisé',
       all: 'Tous',
       revised: 'Révisés',
+      newLabel: 'Nouveaux',
+      newGroup: 'Nouveaux chiffres',
       noResults: /Aucun indicateur révisé|Aucune comparaison fiable/,
+      noNewResults: /Aucun nouveau chiffre|Aucune comparaison fiable/,
     },
     {
       root: '/en/economy/',
@@ -444,7 +458,10 @@ test('le filtre révisions affiche les cartes du dernier relevé comparé et leu
       label: 'Revised',
       all: 'All',
       revised: 'Revised',
+      newLabel: 'New',
+      newGroup: 'New figures',
       noResults: /No indicators were revised|No reliable comparison available/,
+      noNewResults: /No new figures|No reliable comparison available/,
     },
   ]) {
     await page.goto(root);
@@ -459,6 +476,12 @@ test('le filtre révisions affiche les cartes du dernier relevé comparé et leu
         ),
       ]);
     const destinations = ids.map((id) => `${root}${archive}#${id}`);
+    const newSeriesLinks = await page
+      .getByRole('article', { name: newGroup, exact: true })
+      .locator('.change-rows a')
+      .evaluateAll((links) =>
+        [...new Set(links.map((link) => link.getAttribute('href')))].sort(),
+      );
     const name = new RegExp(`^${label} ·`);
     const catalogueBadges = page
       .locator('.economy-card')
@@ -492,9 +515,13 @@ test('le filtre révisions affiche les cartes du dernier relevé comparé et leu
     const revisedRadio = page.getByRole('radio', {
       name: `${revised} ${destinations.length}`,
     });
+    const newRadio = page.getByRole('radio', {
+      name: `${newLabel} ${newSeriesLinks.length}`,
+    });
     const visibleCards = page.locator(
       '.economy-catalogue-section .economy-card:visible',
     );
+    const emptyResult = page.locator('.economy-filter-empty:visible');
     await expect(allRadio).toBeChecked();
     await expect(visibleCards).toHaveCount(economy.series.length);
     await allRadio.press('ArrowRight');
@@ -511,7 +538,23 @@ test('le filtre révisions affiche les cartes du dernier relevé comparé et leu
       await page.evaluate(() => document.documentElement.scrollWidth),
     ).toBeLessThanOrEqual(320);
 
-    await revisedRadio.press('ArrowLeft');
+    await revisedRadio.press('ArrowRight');
+    await expect(newRadio).toBeChecked();
+    await expect(newRadio).toBeFocused();
+    await expect(visibleCards).toHaveCount(newSeriesLinks.length);
+    await expect(page.locator('.economy-toc')).toBeHidden();
+    expect(
+      await visibleCards
+        .locator('h4 a')
+        .evaluateAll((links) =>
+          links.map((link) => link.getAttribute('href')).sort(),
+        ),
+    ).toEqual(newSeriesLinks);
+    if (newSeriesLinks.length === 0) {
+      await expect(emptyResult).toHaveText(noNewResults);
+    }
+
+    await newRadio.press('ArrowRight');
     await expect(allRadio).toBeChecked();
     await expect(visibleCards).toHaveCount(economy.series.length);
     await expect(page.locator('.economy-toc')).toBeVisible();
@@ -527,7 +570,7 @@ test('le filtre révisions affiche les cartes du dernier relevé comparé et leu
         page.locator(`[id="${target.split('#')[1]}"]`),
       ).toBeFocused();
     } else {
-      await expect(page.getByText(noResults)).toBeVisible();
+      await expect(emptyResult).toHaveText(noResults);
     }
   }
 });
