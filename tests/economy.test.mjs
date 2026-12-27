@@ -13,6 +13,7 @@ import {
 } from '../src/lib/economy.mjs';
 import {
   compareEconomySnapshots,
+  economyRevisionHistory,
   latestEconomyChanges,
 } from '../src/lib/economy-changes.mjs';
 
@@ -201,4 +202,45 @@ test('le dernier changement garde ses dates malgré les collectes inchangées et
     null,
   );
   assert.equal(latestEconomyChanges(updated, [current, before]), null);
+});
+
+test('l’historique garde chaque révision et la date du relevé qui l’a constatée', () => {
+  const first = reading('01', [['2026-01', '3.2', 'e']]);
+  const next = reading('02', [
+    ['2026-01', '3.1', ''],
+    ['2026-02', '3.3', 'p'],
+  ]);
+  const last = reading('03', [
+    ['2026-01', '3.0', ''],
+    ['2026-02', '3.3', ''],
+  ]);
+  const history = economyRevisionHistory(last, [last, next, first]);
+
+  assert.equal(history.first, first.snapshot.collectedAt);
+  assert.equal(history.latest, last.snapshot.collectedAt);
+  assert.deepEqual(
+    history.revisions.map(({ collectedAt, period, old, next, kind }) => [
+      collectedAt.slice(8, 10),
+      period,
+      old.value,
+      next.value,
+      kind,
+    ]),
+    [
+      ['03', '2026-02', '3.3', '3.3', 'status'],
+      ['03', '2026-01', '3.1', '3.0', 'value'],
+      ['02', '2026-01', '3.2', '3.1', 'value'],
+    ],
+  );
+
+  const conflicting = reading('02', [['2026-01', '2.0', '']]);
+  const verified = economyRevisionHistory(last, [
+    last,
+    next,
+    conflicting,
+    first,
+  ]);
+  assert.equal(verified.first, next.snapshot.collectedAt);
+  assert.equal(verified.revisions.length, 2);
+  assert.equal(economyRevisionHistory(next, [conflicting, first]), null);
 });

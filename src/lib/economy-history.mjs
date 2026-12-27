@@ -6,7 +6,10 @@ import {
   seriesConfigSchema,
   validateEconomy,
 } from './economy.mjs';
-import { latestEconomyChanges } from './economy-changes.mjs';
+import {
+  economyRevisionHistory,
+  latestEconomyChanges,
+} from './economy-changes.mjs';
 
 const dataPath = 'src/data/economy.json';
 const definitionsPath = 'src/data/economy-series.json';
@@ -17,14 +20,14 @@ const git = (...args) =>
     stdio: ['ignore', 'pipe', 'pipe'],
   }).trim();
 
-function* recentEconomySnapshots() {
+function* trackedEconomySnapshots(options = []) {
   let revisions;
   try {
     // Read the definitions that accompanied each recorded snapshot.
     revisions = git(
       'log',
       '--first-parent',
-      '-32',
+      ...options,
       '--format=%H',
       'HEAD',
       '--',
@@ -51,10 +54,16 @@ function* recentEconomySnapshots() {
   }
 }
 
+const current = {
+  config: seriesConfigSchema.parse(definitions),
+  snapshot: economySchema.parse(observations),
+};
+
 export const economyChanges = latestEconomyChanges(
-  {
-    config: seriesConfigSchema.parse(definitions),
-    snapshot: economySchema.parse(observations),
-  },
-  recentEconomySnapshots(),
+  current,
+  trackedEconomySnapshots(['-32']),
 );
+
+export function readEconomyRevisionHistory() {
+  return economyRevisionHistory(current, trackedEconomySnapshots());
+}

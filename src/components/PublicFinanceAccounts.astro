@@ -34,21 +34,31 @@ const balanceLabel =
 const shortcuts = [
   {
     icon: 'fiscalite',
-    label: 'Simulateur des finances publiques',
-    detail: 'Ajuster recettes et dépenses',
-    href: '/economie/simulateur-budgetaire/',
+    label: t('Simulateur des finances publiques', 'Public finances calculator'),
+    detail: t('Ajuster recettes et dépenses', 'Adjust revenue and spending'),
+    href: t(
+      '/economie/simulateur-budgetaire/',
+      '/en/simulators/public-finances/',
+    ),
   },
   {
     icon: 'markets',
-    label: 'Trajectoires de dette publique',
-    detail: 'Croissance, taux d’intérêt et solde',
-    href: '/economie/scenarios/dette/',
+    label: t('Trajectoires de dette publique', 'Public debt scenarios'),
+    detail: t(
+      'Croissance, taux d’intérêt et solde',
+      'Growth, interest rates and the budget balance',
+    ),
+    href: t('/economie/scenarios/dette/', '/en/simulators/public-debt/'),
   },
   {
     icon: 'institutions',
-    label: 'Suppression des régions',
-    detail: 'L’annonce et les comptes de l’OFGL',
+    label: t('Suppression des régions', 'Abolishing the regions'),
+    detail: t(
+      'L’annonce et les comptes de l’OFGL',
+      'Proposal and local government accounts (French)',
+    ),
     href: '/dossiers/suppression-regions-contre-chiffrage/',
+    hreflang: 'fr',
   },
 ];
 ---
@@ -77,40 +87,26 @@ const shortcuts = [
       <Icon name="source" /> {t('Tableau de l’Insee ↗', 'Insee data table ↗')}
     </a>
   </header>
-  {en ? (
-    <>
-      <p class="section-space">
-        <a href="/en/simulators/public-finances/">
-          Public finances calculator ↗
-        </a>
-        · <a href="/en/simulators/public-debt/">Public debt scenarios ↗</a>
-      </p>
-      <p class="section-space">
-        <a href="/dossiers/suppression-regions-contre-chiffrage/" hreflang="fr">
-          Abolishing the regions · proposal and local government accounts
-          (French) ↗
-        </a>
-      </p>
-    </>
-  ) : (
-    <nav
-      class="accounts-shortcuts"
-      aria-label="Outils et analyse des finances publiques"
-    >
-      {shortcuts.map(({ icon, label, detail, href }) => (
-        <a href={href} data-icon={icon}>
-          <span class="shortcut-icon" aria-hidden="true">
-            <Icon name={icon} />
-          </span>
-          <span class="shortcut-label">
-            <strong>{label}</strong>
-            <small>{detail}</small>
-          </span>
-          <Icon name="arrow" />
-        </a>
-      ))}
-    </nav>
-  )}
+  <nav
+    class="accounts-shortcuts"
+    aria-label={t(
+      'Outils et analyse des finances publiques',
+      'Public finance tools and analysis',
+    )}
+  >
+    {shortcuts.map(({ icon, label, detail, href, hreflang }) => (
+      <a href={href} data-icon={icon} {hreflang}>
+        <span class="shortcut-icon" aria-hidden="true">
+          <Icon name={icon} />
+        </span>
+        <span class="shortcut-label">
+          <strong>{label}</strong>
+          <small>{detail}</small>
+        </span>
+        <Icon name="arrow" />
+      </a>
+    ))}
+  </nav>
   <section class="accounts" aria-labelledby="accounts-title">
     <div class="accounts-sub">
       <h2 id="accounts-title">

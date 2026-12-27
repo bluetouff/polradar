@@ -1,0 +1,260 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from './Icon.astro';
+import EconomyChangeRows from './EconomyChangeRows.astro';
+import { economy } from '../lib/economy-data';
+import { englishEconomyTitle } from '../lib/english-economy';
+import { readEconomyRevisionHistory } from '../lib/economy-history.mjs';
+
+interface Props {
+  language?: 'fr' | 'en';
+}
+const { language = 'fr' } = Astro.props;
+const en = language === 'en';
+const t = (fr: string, english: string) => (en ? english : fr);
+const locale = t('fr-FR', 'en-GB');
+const root = t('/economie/', '/en/economy/');
+const title = t('Historique des révisions', 'Revision history');
+const limit = 4;
+const history = readEconomyRevisionHistory();
+const series = new Map(economy.map(({ id, title }) => [id, title]));
+type Revision = NonNullable<
+  ReturnType<typeof readEconomyRevisionHistory>
+>['revisions'][number];
+const byIndicator = new Map<string, Revision[]>();
+for (const revision of history?.revisions ?? []) {
+  const { id } = revision.definition;
+  const group = byIndicator.get(id) ?? [];
+  group.push(revision);
+  byIndicator.set(id, group);
+}
+const groups = [...byIndicator]
+  .map(([id, revisions]) => {
+    const translation = en && englishEconomyTitle(id);
+    return {
+      id,
+      title: translation || series.get(id) || revisions[0].definition.title,
+      french: en && !translation,
+      revisions,
+    };
+  })
+  .sort((a, b) => a.title.localeCompare(b.title, locale));
+const dates = new Intl.DateTimeFormat(locale, {
+  dateStyle: 'medium',
+  timeZone: 'Europe/Paris',
+});
+const interval =
+  history &&
+  dates.formatRange(new Date(history.first), new Date(history.latest));
+---
+
+<Base
+  {title}
+  {language}
+  section={root}
+  description={t(
+    'Retrouvez les révisions Eurostat par indicateur avec la période, le relevé et les valeurs avant et après.',
+    'Browse Eurostat revisions by indicator, with the observation period, snapshot date and values before and after each change.',
+  )}
+>
+  <div class="breadcrumbs">
+    <a href={`${root}${t('#ce-qui-a-change', '#what-changed')}`}>
+      {t('Ce qui a changé', 'What changed')}
+    </a>
+  </div>
+  <header class="revision-heading">
+    <span class="revision-icon" aria-hidden="true">
+      <Icon name="historique" />
+    </span>
+    <div>
+      <h1>{title}</h1>
+      {interval && (
+        <p>
+          {t('Relevés Eurostat', 'Eurostat snapshots')} · {interval}
+        </p>
+      )}
+    </div>
+  </header>
+  {groups.length > 0 ? (
+    <>
+      <nav
+        class="revision-index"
+        aria-label={t('Indicateurs révisés', 'Revised indicators')}
+      >
+        {groups.map((group) => (
+          <a href={`#${group.id}`} lang={group.french ? 'fr' : undefined}>
+            {group.title}
+            <span aria-hidden="true">{group.revisions.length}</span>
+          </a>
+        ))}
+      </nav>
+      <p class="revision-note">
+        {t(
+          'Chaque ligne donne la date du relevé qui a constaté la révision, puis la période concernée et le chiffre avant → après.',
+          'Each row shows when a revision was recorded, the observation period, and the value before → after.',
+        )}
+      </p>
+      <div class="revision-cards">
+        {groups.map(({ id, title, french, revisions }) => (
+          <section aria-labelledby={id}>
+            <header>
+              <h2 {id} tabindex="-1" lang={french ? 'fr' : undefined}>
+                {title}
+              </h2>
+              {series.has(id) && (
+                <a class="revision-series" href={`${root}${id}/`}>
+                  {t('Voir la série', 'View series')} <Icon name="arrow" />
+                </a>
+              )}
+            </header>
+            <EconomyChangeRows changes={revisions.slice(0, limit)} {language} />
+            {revisions.length > limit && (
+              <details>
+                <summary>
+                  {t('Voir', 'Show')} {revisions.length - limit}{' '}
+                  {revisions.length - limit === 1
+                    ? t('autre révision', 'more revision')
+                    : t('autres révisions', 'more revisions')}
+                </summary>
+                <EconomyChangeRows
+                  changes={revisions.slice(limit)}
+                  {language}
+                />
+              </details>
+            )}
+          </section>
+        ))}
+      </div>
+    </>
+  ) : (
+    <p>
+      {history
+        ? t(
+            'Aucune révision dans les relevés comparables.',
+            'No revisions in the comparable snapshots.',
+          )
+        : t(
+            'Historique insuffisant pour comparer deux relevés.',
+            'There are too few snapshots to make a reliable comparison.',
+          )}
+    </p>
+  )}
+</Base>
+
+<style>
+  .revision-heading,
+  .revision-index,
+  .revision-cards section > header {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+  }
+  .revision-heading {
+    gap: 0.75rem;
+    margin-block: 0.65rem 0.9rem;
+    padding-block-end: 0.8rem;
+    border-block-end: 1px solid var(--line);
+  }
+  h1,
+  h2,
+  p {
+    margin: 0;
+  }
+  h1 {
+    font-size: clamp(1.5rem, 2vw, 1.75rem);
+  }
+  .revision-icon {
+    display: grid;
+    place-items: center;
+    width: 2.45rem;
+    height: 2.45rem;
+    border-radius: 0.55rem;
+    background: #e5efed;
+    color: #15544c;
+  }
+  .revision-heading p,
+  .revision-note {
+    color: var(--muted);
+    font-size: 0.86rem;
+  }
+  .revision-note {
+    margin-block: 0.8rem;
+  }
+  .revision-index {
+    gap: 0.38rem;
+  }
+  .revision-index a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-height: 2.75rem;
+    padding: 0.36rem 0.62rem;
+    border: 1px solid var(--line);
+    border-radius: 0.45rem;
+    background: var(--sheet);
+    color: var(--ink);
+    font-weight: 580;
+    font-size: 0.84rem;
+    text-decoration: none;
+  }
+  .revision-index a:is(:hover, :focus-visible) {
+    text-decoration: underline;
+  }
+  .revision-index a span {
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .revision-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 30rem), 1fr));
+    align-items: start;
+    gap: 0.65rem;
+  }
+  .revision-cards section {
+    --change-accent: light-dark(#874519, #ffc79f);
+    min-width: 0;
+    padding: 0.65rem 0.9rem 0.18rem;
+    border: 1px solid var(--line);
+    border-radius: 0.65rem;
+    background: color-mix(in srgb, var(--change-accent) 4%, var(--sheet));
+  }
+  .revision-cards section > header {
+    justify-content: space-between;
+    gap: 0.25rem;
+    margin-block-end: 0.45rem;
+  }
+  h2 {
+    font-size: 1.03rem;
+  }
+  .revision-series {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.32rem;
+    color: var(--ink);
+    font-size: 0.82rem;
+    text-underline-offset: 0.18em;
+  }
+  .revision-series .icon {
+    width: 0.85rem;
+    height: 0.85rem;
+  }
+  summary {
+    min-height: 2.75rem;
+    padding-block: 0.55rem;
+    cursor: pointer;
+    font-size: 0.85rem;
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+  }
+  @media (max-width: 36rem) {
+    .revision-index {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .revision-index a {
+      justify-content: space-between;
+      line-height: 1.25;
+    }
+  }
+</style>

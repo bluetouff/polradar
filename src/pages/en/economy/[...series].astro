@@ -2,6 +2,9 @@
 import Base from '../../../layouts/Base.astro';
 import Icon from '../../../components/Icon.astro';
 import EconomyCurve from '../../../components/EconomyCurve.astro';
+import EconomyChanges from '../../../components/EconomyChanges.astro';
+import EconomyDebates from '../../../components/EconomyDebates.astro';
+import EconomyShortcuts from '../../../components/EconomyShortcuts.astro';
 import EconomyObservations from '../../../components/EconomyObservations.astro';
 import EnglishStudioEmbed from '../../../components/EnglishStudioEmbed.astro';
 import { studioItems } from '../../../lib/studio';
@@ -29,7 +32,7 @@ export function getStaticPaths() {
 const { row } = Astro.props as ReturnType<
   typeof getStaticPaths
 >[number]['props'];
-const title = row?.title ?? 'Economic indicators';
+const title = row?.title ?? 'Economy';
 const description =
   row?.description ??
   'France’s official Eurostat series on prices, employment, incomes, activity and public finances.';
@@ -40,51 +43,54 @@ const chart = row && studioItems.find(({ id }) => id === 'economie-' + row.id);
 <Base language="en" title={title} description={description}>
   {row && (
     <nav class="breadcrumbs" aria-label="Breadcrumb">
-      <a href="/en/economy/">Economic indicators</a>{' '}
-      <span aria-hidden="true">/</span> <span>{row.title}</span>
+      <a href="/en/economy/">Economy</a> <span aria-hidden="true">/</span>{' '}
+      <span>{row.title}</span>
     </nav>
   )}
   <header
     class:list={[row ? 'page-title feature-title' : 'economy-atlas-title']}
   >
     <div>
-      {!row && <p class="economy-place">France · Eurostat</p>}
       <h1>{title}</h1>
-      {row && <p>{description}</p>}
+      <p class={!row ? 'economy-intro' : undefined}>
+        {row
+          ? description
+          : 'Prices, jobs and public finances in the 2027 campaign.'}
+      </p>
     </div>
     {!row && (
-      <p class="economy-stamp">
-        {englishEconomy.length} series · Retrieved{' '}
-        <time datetime={economyCollectedAt}>{englishEconomyCollected}</time>{' '}
-        (Paris)
-      </p>
+      <a class="economy-change-jump" href="#what-changed">
+        <Icon name="historique" /> What changed
+      </a>
     )}
   </header>
 
   <div class:list={['economy', { 'economy-atlas': !row }]}>
-    <nav class="economy-nav" aria-label="Economic data">
-      <a href="/en/economy/claims/">
-        <Icon name="exchange" /> Checks on numerical claims
-      </a>
-      <a href="/en/economy/" aria-current={row ? undefined : 'page'}>
-        <Icon name="markets" /> Indicators
-      </a>
-      <a href="/en/economy/public-finances/">
-        <Icon name="fiscalite" /> National accounts
-      </a>
-      <a href="/en/economy/scenarios/">
-        <Icon name="layers" /> Economic scenarios
-      </a>
-      <a href="/en/simulators/public-finances/">
-        <Icon name="fiscalite" /> Public finance calculator
-      </a>
-      <a href="/api/economie-csv.txt" download="polradar-economy.csv">
-        <Icon name="download" /> CSV data
-      </a>
-      <a href="/api/economie.json">
-        <Icon name="source" /> JSON
-      </a>
-    </nav>
+    {row && (
+      <nav class="economy-nav" aria-label="Economic data">
+        <a href="/en/economy/claims/">
+          <Icon name="exchange" /> Checks on numerical claims
+        </a>
+        <a href="/en/economy/#indicators">
+          <Icon name="markets" /> Indicators
+        </a>
+        <a href="/en/economy/public-finances/">
+          <Icon name="fiscalite" /> National accounts
+        </a>
+        <a href="/en/economy/scenarios/">
+          <Icon name="layers" /> Economic scenarios
+        </a>
+        <a href="/en/simulators/public-finances/">
+          <Icon name="fiscalite" /> Public finance calculator
+        </a>
+        <a href="/api/economie-csv.txt" download="polradar-economy.csv">
+          <Icon name="download" /> CSV data
+        </a>
+        <a href="/api/economie.json">
+          <Icon name="source" /> JSON
+        </a>
+      </nav>
+    )}
     {row ? (
       <>
         <section class="economy-detail" aria-labelledby="economy-series-title">
@@ -130,63 +136,96 @@ const chart = row && studioItems.find(({ id }) => id === 'economie-' + row.id);
       </>
     ) : (
       <>
-        <nav class="economy-index" aria-label="Indicator groups">
-          {englishEconomyGroups.map((group) => (
-            <a href={'#' + group.id}>
-              <Icon name={group.icon} />
-              <span>{group.label}</span>
-              <small>{group.rows.length} series</small>
-            </a>
-          ))}
-        </nav>
-        {englishEconomyGroups.map((group) => (
-          <section
-            class="economy-group"
-            data-group={group.id}
-            id={group.id}
-            aria-labelledby={'title-' + group.id}
-          >
-            <h2 id={'title-' + group.id}>
-              <Icon name={group.icon} /> {group.label}
-            </h2>
-            <div class="economy-grid-cards">
-              {group.rows.map((item) => (
-                <article class="economy-card">
-                  <h3>
-                    <a href={'/en/economy/' + item.id + '/'}>
-                      {item.title} <Icon name="arrow" />
-                    </a>
-                  </h3>
-                  <div class="economy-reading">
-                    <strong>{printedNumber(item.latest[1]!, 'en-GB')}</strong>
-                    <span>{item.unit}</span>
-                  </div>
-                  <p>
-                    {labelPeriod(item.latest[0], 'en-GB')} ·{' '}
-                    {englishFrequency[item.frequency]}
-                    {item.latest[2] &&
-                      ' · ' + englishObservationFlag(item.latest[2])}
-                  </p>
-                  <EconomyCurve
-                    title={item.title}
-                    points={item.observations.slice(-periods[item.frequency])}
-                    frequency={item.frequency}
-                    language="en"
-                    compact
-                    showScale
-                    shade
-                  />
-                </article>
-              ))}
+        <EconomyShortcuts language="en" />
+        <EconomyDebates language="en" />
+        <EconomyChanges language="en" />
+        <section class="economy-catalogue-section" aria-labelledby="indicators">
+          <header class="economy-catalogue">
+            <div>
+              <h2 id="indicators" tabindex="-1">
+                Economic indicators
+              </h2>
+              <p class="economy-stamp">
+                {englishEconomy.length} series · Retrieved{' '}
+                <time datetime={economyCollectedAt}>
+                  {englishEconomyCollected}
+                </time>{' '}
+                (Paris)
+              </p>
             </div>
-          </section>
-        ))}
-        <p class="economy-note">
-          Each series has its own release calendar. Flags follow the Eurostat
-          source.
-          <code>p</code> means provisional and <code>e</code> means a
-          statistical estimate.
-        </p>
+            <nav class="economy-nav" aria-label="Series downloads">
+              <a href="/api/economie-csv.txt" download="polradar-economy.csv">
+                <Icon name="download" /> CSV data
+              </a>
+              <a href="/api/economie.json">
+                <Icon name="source" /> JSON
+              </a>
+              <a href="/en/data/">
+                <Icon name="donnees" /> Open data
+              </a>
+            </nav>
+          </header>
+          <details open data-narrow class="economy-toc">
+            <summary>Indicator groups</summary>
+            <nav class="economy-index" aria-label="Indicator groups">
+              {englishEconomyGroups.map((group) => (
+                <a href={'#' + group.id}>
+                  <Icon name={group.icon} />
+                  <span>{group.label}</span>
+                  <small>{group.rows.length} series</small>
+                </a>
+              ))}
+            </nav>
+          </details>
+          {englishEconomyGroups.map((group) => (
+            <section
+              class="economy-group"
+              data-group={group.id}
+              id={group.id}
+              aria-labelledby={'title-' + group.id}
+            >
+              <h3 id={'title-' + group.id}>
+                <Icon name={group.icon} /> {group.label}
+              </h3>
+              <div class="economy-grid-cards">
+                {group.rows.map((item) => (
+                  <article class="economy-card">
+                    <h4>
+                      <a href={'/en/economy/' + item.id + '/'}>
+                        {item.title} <Icon name="arrow" />
+                      </a>
+                    </h4>
+                    <div class="economy-reading">
+                      <strong>{printedNumber(item.latest[1]!, 'en-GB')}</strong>
+                      <span>{item.unit}</span>
+                    </div>
+                    <p>
+                      {labelPeriod(item.latest[0], 'en-GB')} ·{' '}
+                      {englishFrequency[item.frequency]}
+                      {item.latest[2] &&
+                        ' · ' + englishObservationFlag(item.latest[2])}
+                    </p>
+                    <EconomyCurve
+                      title={item.title}
+                      points={item.observations.slice(-periods[item.frequency])}
+                      frequency={item.frequency}
+                      language="en"
+                      compact
+                      showScale
+                      shade
+                    />
+                  </article>
+                ))}
+              </div>
+            </section>
+          ))}
+          <p class="economy-note">
+            Each series has its own release calendar. Flags follow the Eurostat
+            source.
+            <code>p</code> means provisional and <code>e</code> means a
+            statistical estimate.
+          </p>
+        </section>
       </>
     )}
   </div>

@@ -375,3 +375,94 @@ test('le suivi d’Économie est accessible au clavier et sépare les chiffres n
     await page.evaluate(() => document.documentElement.scrollWidth),
   ).toBeLessThanOrEqual(320);
 });
+
+test('Économie place les finances publiques avant les courbes et relie l’historique à chaque série', async ({
+  page,
+}) => {
+  await page.goto('/economie/');
+  const shortcuts = page.getByRole('navigation', {
+    name: 'Dans la rubrique Économie',
+  });
+  const finance = shortcuts.getByRole('link', { name: /Finances publiques/ });
+  await expect(finance).toHaveAttribute(
+    'href',
+    '/economie/finances-publiques/',
+  );
+  const chart = page.getByRole('region', { name: 'Chiffres et débats' });
+  expect((await finance.boundingBox())!.y).toBeLessThan(
+    (await chart.boundingBox())!.y,
+  );
+
+  const changes = page.getByRole('region', { name: 'Ce qui a changé' });
+  await changes.getByRole('link', { name: 'Voir l’historique' }).press('Enter');
+  await expect(page).toHaveURL(/\/economie\/historique\/$/);
+  const index = page.getByRole('navigation', { name: 'Indicateurs révisés' });
+  await index
+    .getByRole('link', { name: 'Inflation harmonisée' })
+    .press('Enter');
+  const inflation = page.getByRole('region', { name: 'Inflation harmonisée' });
+  await expect(inflation.getByRole('heading')).toBeFocused();
+  const november = inflation
+    .locator('li')
+    .filter({
+      has: page.locator('time[datetime="2026-12-17T14:27:28+00:00"]'),
+    });
+  await expect(november.locator('.change-value')).toContainText(
+    '3,1 % sur un an',
+  );
+  await expect(november.locator('.change-value')).toContainText('3,2');
+  await expect(
+    inflation.getByRole('link', { name: 'Voir la série' }),
+  ).toHaveAttribute('href', '/economie/inflation/');
+  const youth = page.getByRole('region', {
+    name: 'Chômage des moins de 25 ans',
+  });
+  await youth.locator('summary').press('Enter');
+  await expect(youth.locator('details[open]')).toBeVisible();
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth),
+  ).toBeLessThanOrEqual(320);
+});
+
+test('l’édition anglaise donne accès aux mêmes graphiques et révisions', async ({
+  page,
+}) => {
+  await page.goto('/en/economy/');
+  const shortcuts = page.getByRole('navigation', {
+    name: 'Explore the economy',
+  });
+  await expect(
+    shortcuts.getByRole('link', { name: /Public finances/ }),
+  ).toHaveAttribute('href', '/en/economy/public-finances/');
+  const charts = page.getByRole('region', { name: 'Figures and debates' });
+  await expect(charts.getByRole('img')).toHaveCount(3);
+  await expect(
+    charts.getByRole('img', { name: /Harmonised inflation, from/ }),
+  ).toBeVisible();
+  const changes = page.getByRole('region', { name: 'What changed' });
+  await changes
+    .getByRole('link', { name: 'View revision history' })
+    .press('Enter');
+  await expect(page).toHaveURL(/\/en\/economy\/history\/$/);
+  const inflation = page.getByRole('region', { name: 'Harmonised inflation' });
+  const november = inflation
+    .locator('li')
+    .filter({
+      has: page.locator('time[datetime="2026-12-17T14:27:28+00:00"]'),
+    });
+  await expect(november.locator('.change-value')).toContainText(
+    '3.1 % year on year',
+  );
+  await expect(
+    page.locator('link[rel="alternate"][hreflang="fr"]'),
+  ).toHaveAttribute('href', 'https://polradar.fr/economie/historique/');
+  await page.goto('/en/economy/public-finances/');
+  await expect(
+    page
+      .getByRole('navigation', { name: 'Public finance tools and analysis' })
+      .getByRole('link'),
+  ).toHaveCount(3);
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth),
+  ).toBeLessThanOrEqual(320);
+});

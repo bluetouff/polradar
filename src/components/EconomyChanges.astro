@@ -3,12 +3,19 @@ import EconomyChangeRows from './EconomyChangeRows.astro';
 import Icon from './Icon.astro';
 import { economyChanges } from '../lib/economy-history.mjs';
 
+interface Props {
+  language?: 'fr' | 'en';
+}
+const { language = 'fr' } = Astro.props;
+const t = (fr: string, en: string) => (language === 'en' ? en : fr);
+const locale = t('fr-FR', 'en-GB');
+const headingId = t('ce-qui-a-change', 'what-changed');
 const limit = 3;
-const dates = new Intl.DateTimeFormat('fr-FR', {
+const dates = new Intl.DateTimeFormat(locale, {
   dateStyle: 'medium',
   timeZone: 'Europe/Paris',
 });
-const times = new Intl.DateTimeFormat('fr-FR', {
+const times = new Intl.DateTimeFormat(locale, {
   timeStyle: 'short',
   timeZone: 'Europe/Paris',
 });
@@ -23,30 +30,39 @@ const interval =
 const changes = economyChanges?.changes ?? [];
 const groups = [
   {
-    title: 'Nouveaux chiffres',
+    title: t('Nouveaux chiffres', 'New figures'),
     icon: 'bars',
     rows: changes.filter(({ kind }) => kind === 'new'),
-    empty: 'Aucun chiffre ajouté.',
-    singular: 'autre chiffre',
-    plural: 'autres chiffres',
+    empty: t('Aucun chiffre ajouté.', 'No new figures.'),
+    singular: t('autre chiffre', 'more figure'),
+    plural: t('autres chiffres', 'more figures'),
   },
   {
-    title: 'Révisions',
+    title: t('Révisions', 'Revisions'),
     icon: 'historique',
     rows: changes.filter(({ kind }) => kind !== 'new'),
-    empty: 'Aucune révision.',
-    singular: 'autre révision',
-    plural: 'autres révisions',
+    empty: t('Aucune révision.', 'No revisions.'),
+    singular: t('autre révision', 'more revision'),
+    plural: t('autres révisions', 'more revisions'),
   },
 ];
 ---
 
-<section class="economy-changes" aria-labelledby="ce-qui-a-change">
+<section class="economy-changes" aria-labelledby={headingId}>
   <header>
-    <h2 id="ce-qui-a-change" tabindex="-1">
-      Ce qui a changé
+    <h2 id={headingId} tabindex="-1">
+      {t('Ce qui a changé', 'What changed')}
     </h2>
-    {interval && <p>Relevés Eurostat · {interval}</p>}
+    <div class="change-heading-links">
+      {interval && (
+        <p>
+          {t('Relevés Eurostat', 'Eurostat snapshots')} · {interval}
+        </p>
+      )}
+      <a href={t('/economie/historique/', '/en/economy/history/')}>
+        {t('Voir l’historique', 'View revision history')} <Icon name="arrow" />
+      </a>
+    </div>
   </header>
   {economyChanges ? (
     <>
@@ -62,37 +78,51 @@ const groups = [
                 <span class="change-count">{rows.length}</span>
               </h3>
               {rows.length ? (
-                <EconomyChangeRows changes={rows.slice(0, limit)} />
+                <EconomyChangeRows changes={rows.slice(0, limit)} {language} />
               ) : (
                 <p>{empty}</p>
               )}
               {rows.length > limit && (
                 <details>
                   <summary>
-                    Voir {rows.length - limit}{' '}
+                    {t('Voir', 'Show')} {rows.length - limit}{' '}
                     {rows.length - limit === 1 ? singular : plural}
                   </summary>
-                  <EconomyChangeRows changes={rows.slice(limit)} />
+                  <EconomyChangeRows changes={rows.slice(limit)} {language} />
                 </details>
               )}
             </article>
           ))}
         </div>
       ) : (
-        <p>Aucun chiffre ajouté ou révisé parmi les séries comparables.</p>
+        <p>
+          {t(
+            'Aucun chiffre ajouté ou révisé parmi les séries comparables.',
+            'No additions or revisions in comparable series.',
+          )}
+        </p>
       )}
       {!!economyChanges.differentScope && (
         <p>
           {economyChanges.differentScope}{' '}
           {economyChanges.differentScope === 1
-            ? 'série a changé de périmètre'
-            : 'séries ont changé de périmètre'}
-          . La comparaison porte sur les séries de périmètre identique.
+            ? t('série a changé de périmètre', 'series changed scope')
+            : t('séries ont changé de périmètre', 'series changed scope')}
+          .{' '}
+          {t(
+            'La comparaison porte sur les séries de périmètre identique.',
+            'The comparison covers series with unchanged definitions.',
+          )}
         </p>
       )}
     </>
   ) : (
-    <p>Aucune comparaison fiable disponible pour ce relevé.</p>
+    <p>
+      {t(
+        'Aucune comparaison fiable disponible pour ce relevé.',
+        'No reliable comparison available for this snapshot.',
+      )}
+    </p>
   )}
 </section>
 
@@ -115,6 +145,26 @@ const groups = [
   }
   h2 {
     font-size: 1.18rem;
+  }
+  .change-heading-links {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.9rem;
+  }
+  .change-heading-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: 2rem;
+    color: var(--ink);
+    font-size: 0.87rem;
+    font-weight: 620;
+    text-underline-offset: 0.18em;
+  }
+  .change-heading-links .icon {
+    width: 0.88rem;
+    height: 0.88rem;
   }
   p {
     color: var(--muted);

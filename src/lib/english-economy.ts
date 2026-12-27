@@ -128,6 +128,24 @@ export const englishEconomyGroups = Object.entries(economyGroups).map(
   }),
 );
 
+export function englishEconomyTitle(id: string) {
+  return Object.hasOwn(descriptions, id) ? descriptions[id][0] : undefined;
+}
+
+const observationUnits = new Map([
+  ['% sur un an', '% year on year'],
+  ['% sur un trimestre', '% quarter on quarter'],
+  ['% des actifs', '% of the labour force'],
+  ['% de la population de cet âge', '% of people in this age group'],
+  ['% du revenu disponible', '% of disposable income'],
+  ['% du PIB', '% of GDP'],
+  ['M€', 'million euros'],
+]);
+
+export function englishObservationUnit(unit: string) {
+  return observationUnits.get(unit) ?? unit;
+}
+
 export const englishFrequency = {
   A: 'Annual',
   M: 'Monthly',

@@ -2,6 +2,7 @@
 import EconomyCurve from './EconomyCurve.astro';
 import Icon from './Icon.astro';
 import { economy, statements } from '../lib/economy-data';
+import { englishEconomy, englishObservationFlag } from '../lib/english-economy';
 import {
   economyUnitLabel,
   labelPeriod,
@@ -9,49 +10,80 @@ import {
   printedNumber,
 } from '../lib/economy.mjs';
 
+interface Props {
+  language?: 'fr' | 'en';
+}
+const { language = 'fr' } = Astro.props;
+const t = (fr: string, en: string) => (language === 'en' ? en : fr);
+const locale = t('fr-FR', 'en-GB');
+const root = t('/economie/', '/en/economy/');
+const flagLabel = language === 'en' ? englishObservationFlag : observationFlag;
 const debates = [
   {
     indicator: 'inflation',
     periods: 36,
-    question: 'Quand l’inflation ralentit, les prix baissent-ils ?',
-    explanation:
+    question: t(
+      'Quand l’inflation ralentit, les prix baissent-ils ?',
+      'Do prices fall when inflation slows?',
+    ),
+    explanation: t(
       'Tant que le taux sur un an est positif, les prix restent en moyenne plus élevés qu’un an plus tôt.',
+      'A positive annual rate means that prices are still higher, on average, than a year earlier.',
+    ),
     links: [
       {
-        href: '/economie/prix-alimentation/',
-        label: 'Suivre les prix alimentaires',
+        href: `${root}prix-alimentation/`,
+        label: t('Suivre les prix alimentaires', 'Track food prices'),
       },
       {
-        href: '/economie/simulateurs/#questions-budget',
-        label: 'Comparer les propositions sur le coût de la vie',
+        href: t('/economie/simulateurs/#questions-budget', '/en/compare/'),
+        label: t(
+          'Comparer les propositions sur le coût de la vie',
+          'Compare campaign proposals',
+        ),
       },
     ],
   },
   {
     indicator: 'chomage',
     periods: 36,
-    question: 'Qui est compté comme chômeur ?',
-    explanation:
+    question: t('Qui est compté comme chômeur ?', 'Who counts as unemployed?'),
+    explanation: t(
       'Le chômage au sens du BIT est mesuré par enquête. France Travail compte les personnes inscrites dans ses propres catégories.',
+      'A survey measures unemployment using the ILO definition. France Travail counts people registered in its own categories.',
+    ),
     statement: 'arthaud-inscrits-france-travail-t1-2026',
+    englishStatementLabel: 'Check the claim about France Travail',
     links: [
       {
-        href: '/economie/chomage-jeunes/',
-        label: 'Suivre le chômage des jeunes',
+        href: `${root}chomage-jeunes/`,
+        label: t('Suivre le chômage des jeunes', 'Track youth unemployment'),
       },
     ],
   },
   {
     indicator: 'solde-public',
     periods: 10,
-    question: 'De quel déficit public parle-t-on ?',
-    explanation:
+    question: t('De quel déficit public parle-t-on ?', 'Which public deficit?'),
+    explanation: t(
       'Le solde public couvre les recettes et les dépenses de l’État, des administrations locales et de la Sécurité sociale.',
+      'The general government balance covers revenue and spending across central and local government and social security funds.',
+    ),
     statement: 'becht-deficit-etat-2025',
+    statementLabel: t(
+      'Vérifier le déficit cité',
+      'Check the claim about the deficit',
+    ),
     links: [
       {
-        href: '/economie/simulateur-budgetaire/',
-        label: 'Simuler une variation du budget',
+        href: t(
+          '/economie/simulateur-budgetaire/',
+          '/en/simulators/public-finances/',
+        ),
+        label: t(
+          'Simuler une variation du budget',
+          'Model a change to the budget',
+        ),
       },
     ],
   },
@@ -70,9 +102,18 @@ const debates = [
       `Vérification économique introuvable : ${debate.statement}`,
     );
   }
+  const translation =
+    language === 'en' && englishEconomy.find(({ id }) => id === series.id);
   return {
     ...debate,
-    statement,
+    claim: statement && {
+      href: `${root}${t('declarations', 'claims')}/#${statement.id}`,
+      label:
+        debate.statementLabel ??
+        (language === 'en' ? debate.englishStatementLabel : statement.title),
+    },
+    title: translation ? translation.title : series.title,
+    unit: translation ? translation.unit : economyUnitLabel(series),
     series,
     points: series.observations
       .slice(0, series.observations.indexOf(series.latest) + 1)
@@ -86,17 +127,28 @@ const debates = [
 
 <section class="economic-debates" aria-labelledby="chiffres-et-debats">
   <header>
-    <h2 id="chiffres-et-debats">Chiffres et débats</h2>
+    <h2 id="chiffres-et-debats">
+      {t('Chiffres et débats', 'Figures and debates')}
+    </h2>
     <p>France · Eurostat</p>
   </header>
   <div class="debate-board">
     {debates.map(
       (
-        { series, question, explanation, points, previous, statement, links },
+        {
+          series,
+          title,
+          unit,
+          question,
+          explanation,
+          points,
+          previous,
+          claim,
+          links,
+        },
         index,
       ) => {
         const [period, value, flag] = series.latest;
-        const unit = economyUnitLabel(series);
         return (
           <article
             class:list={['debate', { 'debate-lead': index === 0 }]}
@@ -105,31 +157,33 @@ const debates = [
           >
             <div class="debate-series">
               <h3 id={`debat-${series.id}`}>
-                <a href={`/economie/${series.id}/`}>
-                  {series.title}
+                <a href={`${root}${series.id}/`}>
+                  {title}
                   <Icon name="arrow" />
                 </a>
               </h3>
               <p class="debate-value">
-                <strong>{printedNumber(value!)}</strong> <span>{unit}</span>
+                <strong>{printedNumber(value!, locale)}</strong>{' '}
+                <span>{unit}</span>
               </p>
               <p class="debate-period">
-                {labelPeriod(period)}
-                {flag && ` · ${observationFlag(flag)}`}
+                {labelPeriod(period, locale)}
+                {flag && ` · ${flagLabel(flag)}`}
               </p>
               {previous && (
                 <p class="debate-previous">
-                  {printedNumber(previous[1]!)} {unit} en{' '}
-                  {labelPeriod(previous[0])}
-                  {previous[2] && ` · ${observationFlag(previous[2])}`}
+                  {printedNumber(previous[1]!, locale)} {unit} {t('en', 'in')}{' '}
+                  {labelPeriod(previous[0], locale)}
+                  {previous[2] && ` · ${flagLabel(previous[2])}`}
                 </p>
               )}
             </div>
             <div class="debate-plot">
               <EconomyCurve
-                title={series.title}
+                {title}
                 points={points}
                 frequency={series.frequency}
+                {language}
                 compact={index !== 0}
                 showScale
                 shade
@@ -139,13 +193,9 @@ const debates = [
               <h4>{question}</h4>
               <p>{explanation}</p>
               <ul class="debate-links" role="list">
-                {statement && (
+                {claim && (
                   <li>
-                    <a href={`/economie/declarations/#${statement.id}`}>
-                      {series.id === 'solde-public'
-                        ? 'Vérifier le déficit cité'
-                        : statement.title}
-                    </a>
+                    <a href={claim.href}>{claim.label}</a>
                   </li>
                 )}
                 {links.map(({ href, label }) => (
