@@ -75,12 +75,14 @@ export function compareEconomySnapshots(previous, current) {
 export function latestEconomyChanges(current, history) {
   let later = current;
   for (const earlier of history) {
-    if (
-      Date.parse(earlier.snapshot.collectedAt) >=
-      Date.parse(later.snapshot.collectedAt)
-    )
-      continue;
+    const earlierTime = Date.parse(earlier.snapshot.collectedAt);
+    const laterTime = Date.parse(later.snapshot.collectedAt);
+    if (earlierTime > laterTime) return null;
     const { changes, differentScope } = compareEconomySnapshots(earlier, later);
+    if (earlierTime === laterTime) {
+      if (changes.length || differentScope) return null;
+      continue;
+    }
     if (changes.length || differentScope) {
       return {
         before: earlier.snapshot.collectedAt,

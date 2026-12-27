@@ -20,6 +20,7 @@ const git = (...args) =>
 function* recentEconomySnapshots() {
   let revisions;
   try {
+    // Read the definitions that accompanied each recorded snapshot.
     revisions = git(
       'log',
       '--first-parent',
@@ -28,7 +29,6 @@ function* recentEconomySnapshots() {
       'HEAD',
       '--',
       dataPath,
-      definitionsPath,
     );
   } catch {
     return;

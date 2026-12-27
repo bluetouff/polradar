@@ -9,6 +9,7 @@ import {
   validateEconomy,
   statementResult,
   decimalDifference,
+  printedNumber,
 } from '../src/lib/economy.mjs';
 import {
   compareEconomySnapshots,
@@ -89,6 +90,10 @@ test('l’arrondi respecte la précision annoncée et les demi-unités de chaque
 test('les écarts décimaux se calculent à précision égale et seulement sur un périmètre comparable', () => {
   assert.equal(decimalDifference('115.6', '115.7'), '-0.1');
   assert.equal(decimalDifference('-0.2', '0.09'), '-0.29');
+  assert.equal(
+    printedNumber('1234567890123.1234567890', 'en-GB'),
+    '1,234,567,890,123.1234567890',
+  );
   assert.equal(
     statementResult({ assessment: 'perimetre', claimed: '1', observed: '2' })
       .delta,
@@ -186,4 +191,14 @@ test('le dernier changement garde ses dates malgré les collectes inchangées et
   const scoped = latestEconomyChanges(changedDefinition, [updated, before]);
   assert.equal(scoped.differentScope, 1);
   assert.deepEqual(scoped.changes, []);
+  assert.equal(
+    latestEconomyChanges(changedDefinition, [current, updated]),
+    null,
+  );
+  const correctedInPlace = reading('03', [['2026-01', '3.0', '']]);
+  assert.equal(
+    latestEconomyChanges(correctedInPlace, [current, updated]),
+    null,
+  );
+  assert.equal(latestEconomyChanges(updated, [current, before]), null);
 });
