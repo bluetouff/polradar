@@ -391,8 +391,12 @@
     min-height: 44px;
     line-height: 44px;
   }
+  .studio-proof-head {
+    flex-wrap: wrap;
+  }
   .studio-proof-head > span {
-    max-width: 37%;
+    max-width: 100%;
+    overflow-wrap: anywhere;
   }
 }
 .studio-controls[inert] {

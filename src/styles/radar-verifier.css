@@ -15,7 +15,7 @@
 }
 .rv h1,
 .rv h2 {
-  font-family: Georgia, serif;
+  font-family: var(--serif);
   color: var(--carbon-bright, #173746);
   letter-spacing: -0.02em;
 }
@@ -222,7 +222,7 @@
 .rv-fraction,
 .rv-volume strong {
   font-size: 1.24rem;
-  font-family: Georgia, serif;
+  font-family: var(--serif);
   line-height: 1.2;
 }
 .rv-marks {
@@ -326,7 +326,7 @@
 .rv-waves a strong {
   text-decoration: underline;
   color: var(--green);
-  font-family: Georgia, serif;
+  font-family: var(--serif);
   font-size: 1.3rem;
 }
 .rv-change {

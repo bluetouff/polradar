@@ -9,7 +9,7 @@
 .rc h1,
 .rc h2,
 .rc legend {
-  font-family: Georgia, serif;
+  font-family: var(--serif);
   text-wrap: balance;
   letter-spacing: -0.02em;
   color: inherit;
@@ -146,9 +146,7 @@
   color: #93e5d6;
 }
 .rc .rc-conclusion {
-  font:
-    1.24rem/1.35 Georgia,
-    serif;
+  font: 1.24rem/1.35 var(--serif);
   margin: 0.7rem 0;
   color: #fff;
   text-wrap: pretty;
