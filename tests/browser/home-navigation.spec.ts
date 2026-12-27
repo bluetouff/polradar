@@ -861,7 +861,7 @@ test('sans JavaScript, la Une reste lisible et ne propose pas un bouton inactif'
   }
 });
 
-test('la Une conserve le papier blanc, ses pictogrammes et les liens vers les données', async ({
+test('la Une conserve le fond éditorial, ses pictogrammes et les liens vers les données', async ({
   page,
 }) => {
   await page.emulateMedia({ colorScheme: 'light' });

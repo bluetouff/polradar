@@ -165,7 +165,6 @@ const measuresById = new Map(measures.map((measure) => [measure.id, measure]));
       </nav>
     </details>
   </CandidateProfileNav>
-  <CandidateProgrammeOverview records={records} language="en" />
   <div class="candidate-reading-en">
     <section class="en-stack profile-policy-record" aria-labelledby="topics">
       <div class="profile-proposal-heading">
@@ -173,8 +172,9 @@ const measuresById = new Map(measures.map((measure) => [measure.id, measure]));
           Policy record by topic
         </h2>
       </div>
+      <CandidateProgrammeOverview records={records} language="en" />
       {coverage.length ? (
-        <ul class="en-list en-topics" role="list">
+        <ul id="policy-topic-list" class="en-list en-topics" role="list">
           {coverage.map(({ id, slug, label, count, excerpts }) => (
             <li id={'theme-' + id}>
               {excerpts.length ? (

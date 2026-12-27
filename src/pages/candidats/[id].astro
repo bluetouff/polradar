@@ -180,12 +180,10 @@ const lead = durif
       </nav>
     </details>
   </CandidateProfileNav>
-  <CandidateProgrammeOverview records={current} />
   <div class="profile-layout">
     <div>
       <div class="profile-proposal-heading">
         <div>
-          <span id="mesures-du-profil" aria-hidden="true"></span>
           <h2 id="mesures-du-candidat" tabindex="-1">
             Mesures et orientations
           </h2>
@@ -221,6 +219,8 @@ const lead = durif
           </details>
         )}
       </div>
+      <CandidateProgrammeOverview records={current} />
+      <span id="mesures-du-profil" aria-hidden="true"></span>
       {current.length ? (
         <PagedResults total={current.length} footerOnly>
           <div data-document-list>

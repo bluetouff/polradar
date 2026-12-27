@@ -78,8 +78,11 @@
     color: var(--editorial-inverse-muted);
   }
 
-  [data-front] .election-cover:has(.feature-drawing) .cover-art {
+  [data-front] .election-cover .cover-art {
     border-block-start: 2px solid var(--editorial-rule);
+  }
+
+  [data-front] .election-cover:has(.feature-drawing) .cover-art {
     background: var(--editorial-wash);
   }
 
