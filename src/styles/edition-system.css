@@ -46,7 +46,7 @@
     font-family: var(--serif);
   }
 
-  main .editorial-band {
+  .page-column main .editorial-band {
     background: var(--editorial-deep);
     border: 0;
     border-block-start: 2px solid var(--editorial-rule);
