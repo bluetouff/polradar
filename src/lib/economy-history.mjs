@@ -70,11 +70,18 @@ export const economyRevisionIds = new Set(
     .map(({ definition }) => definition.id),
 );
 
-export const economyNewIds = new Set(
-  economyChanges?.changes
-    .filter(({ kind }) => kind === 'new')
-    .map(({ definition }) => definition.id),
-);
+/** @type {Map<string, string>} */
+export const economyNewPeriods = new Map();
+for (const { definition, kind, period } of economyChanges?.changes ?? []) {
+  // The comparison orders observations from the most recent period to the oldest.
+  if (kind === 'new' && !economyNewPeriods.has(definition.id)) {
+    economyNewPeriods.set(definition.id, period);
+  }
+}
+
+export function newEconomyFigureId(id, period) {
+  return `nouveau-${id}-${period}`;
+}
 
 export function readEconomyRevisionHistory() {
   return economyRevisionHistory(current, trackedEconomySnapshots());

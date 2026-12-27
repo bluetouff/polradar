@@ -2,7 +2,7 @@
 import Icon from './Icon.astro';
 import {
   economyChanges,
-  economyNewIds,
+  economyNewPeriods,
   economyRevisionIds,
 } from '../lib/economy-history.mjs';
 
@@ -27,7 +27,7 @@ const views = [
   {
     value: 'new',
     label: en ? 'New' : 'Nouveaux',
-    count: economyNewIds.size,
+    count: economyNewPeriods.size,
     icon: 'bars',
     empty: en
       ? 'No new figures in the latest comparison.'
