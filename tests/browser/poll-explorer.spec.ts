@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { pollSeries } from '../../src/lib/features.mjs';
 
 test('le classement et les duels ouvrent le bon scénario et la page de ses résultats', async ({
   page,
@@ -172,3 +173,102 @@ test('la date et les liens des enquêtes restent lisibles en anglais sans JavaSc
     await context.close();
   }
 });
+
+for (const edition of [
+  {
+    url: '/sondages/',
+    width: 390,
+    scenarios: 'Scénarios du premier tour',
+    both: 'Gabriel Attal et Édouard Philippe',
+    attal: 'Gabriel Attal sans Édouard Philippe',
+    philippe: 'Édouard Philippe sans Gabriel Attal',
+    embed: '/sondages/integrer/',
+    studies: '/sondages/enquetes/',
+    barometer: 'Baromètre de confiance politique de décembre 2026',
+    trust: 'Confiance dans les personnalités politiques (1/2)',
+  },
+  {
+    url: '/en/polls/',
+    width: 1440,
+    scenarios: 'First-round scenarios',
+    both: 'Gabriel Attal and Édouard Philippe',
+    attal: 'Gabriel Attal without Édouard Philippe',
+    philippe: 'Édouard Philippe without Gabriel Attal',
+    embed: '/en/polls/embed/',
+    studies: '/en/polls/other-studies/',
+    barometer: 'Political confidence barometer, December 2026',
+    trust: 'Trust in political figures (1 of 2)',
+  },
+]) {
+  test(`les trois hypothèses Harris sont accessibles dans ${edition.url}`, async ({
+    page,
+    request,
+  }) => {
+    const data = await (await request.get('/data/enquetes.json')).json();
+    const latest = pollSeries(data.polls)
+      .find((rows) => rows[0].round === 'premier')
+      ?.at(-1);
+    test.skip(
+      latest?.surveyId !== 'harris-2026-12-15',
+      'Une nouvelle vague a pris la tête du classement.',
+    );
+    await page.setViewportSize({ width: edition.width, height: 900 });
+    await page.goto(edition.url);
+    const lineups = page.getByRole('navigation', { name: edition.scenarios });
+    const both = lineups.getByRole('link', { name: edition.both });
+    const attal = lineups.getByRole('link', { name: edition.attal });
+    const philippe = lineups.getByRole('link', { name: edition.philippe });
+    const source = page.locator('#poll-quick-source');
+    const chart = page.locator('#poll-bars');
+
+    await expect(lineups.getByRole('link')).toHaveText([
+      edition.both,
+      edition.philippe,
+      edition.attal,
+    ]);
+    await expect(both).toHaveAttribute('aria-current', 'true');
+    await expect(philippe).toHaveAttribute(
+      'href',
+      edition.embed + 'harris-2026-12-20-10442-p40/',
+    );
+    await expect(page.locator('#poll-scenario')).toBeEnabled();
+    await expect(source).toHaveAttribute('href', /#page=37$/);
+    await expect(chart.locator('.poll-bar-row')).toHaveCount(13);
+    await expect(lineups).toBeInViewport();
+    expect((await lineups.boundingBox())!.y).toBeLessThan(
+      (await chart.boundingBox())!.y,
+    );
+
+    await attal.press('Enter');
+    await expect(attal).toBeFocused();
+    await expect(attal).toHaveAttribute('aria-current', 'true');
+    await expect(source).toHaveAttribute('href', /#page=43$/);
+    await expect(chart).not.toContainText('Édouard Philippe');
+    await expect(page).toHaveURL(/#enquete=harris-2026-12-20-10442-p43$/);
+
+    await philippe.click();
+    await expect(philippe).toHaveAttribute('aria-current', 'true');
+    await expect(source).toHaveAttribute('href', /#page=40$/);
+    await expect(chart).not.toContainText('Gabriel Attal');
+  });
+
+  test(`le baromètre du 24 décembre reste consultable dans ${edition.studies}`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: edition.width, height: 900 });
+    await page.goto(
+      edition.studies + '#toluna-harris-confiance-politique-20261224',
+    );
+    const study = page.locator('#toluna-harris-confiance-politique-20261224');
+    await expect(
+      study.getByRole('heading', { name: edition.barometer }),
+    ).toBeVisible();
+    await study.getByText(edition.trust, { exact: true }).click();
+    await expect(
+      study.getByRole('listitem').filter({ hasText: 'David Lisnard' }),
+    ).toContainText(/29\s*%/);
+    await expect(
+      study.locator('a[href$="Decembre-2026.pdf#page=23"]'),
+    ).toBeVisible();
+  });
+}

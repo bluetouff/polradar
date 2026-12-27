@@ -33,6 +33,17 @@ const scenario = (poll: DocumentedPoll) =>
   english ? englishPollScenario(poll) : poll.scenario;
 
 const latest = initial.at(-1)!;
+const latestLineups = latest.surveyId
+  ? documentedPolls
+      .filter(
+        (poll) =>
+          poll.surveyId === latest.surveyId &&
+          poll.institute === latest.institute &&
+          poll.round === 'premier' &&
+          !poll.historicalImport,
+      )
+      .sort((a, b) => a.noticePage - b.noticePage)
+  : [];
 const view = pollDisplay(latest, documentedPolls, english);
 const timing = pollTiming(latest, english);
 const identities = new Set(
@@ -119,6 +130,22 @@ const noIntention =
         </p>
       </div>
     </div>
+    {latestLineups.length > 1 && (
+      <nav
+        class="poll-lineups"
+        aria-label={t('Scénarios du premier tour', 'First-round scenarios')}
+      >
+        {latestLineups.map((poll) => (
+          <a
+            href={t('/sondages/integrer/', '/en/polls/embed/') + poll.id + '/'}
+            data-poll-lineup={poll.id}
+            aria-current={poll.id === latest.id ? 'true' : undefined}
+          >
+            {scenario(poll).replace(/^(Premier tour|First round) · /, '')}
+          </a>
+        ))}
+      </nav>
+    )}
     <div class="poll-reading-key">
       <span>
         {t('% des intentions exprimées', '% of expressed voting intentions')}

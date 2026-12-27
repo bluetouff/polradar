@@ -95,6 +95,32 @@
 #poll-fieldwork {
   margin-block-start: 0.22rem;
 }
+.poll-lineups {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: 0.35rem;
+  margin-block: 0.65rem;
+}
+.poll-lineups a {
+  display: flex;
+  align-items: center;
+  min-height: var(--target-size);
+  padding: 0.38rem 0.55rem;
+  border: 1px solid var(--line);
+  border-inline-start-width: 3px;
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 0.85rem;
+  line-height: 1.3;
+}
+.poll-lineups a[aria-current='true'] {
+  border-inline-start-color: var(--accent);
+  background: var(--light);
+  font-weight: 650;
+}
+.poll-lineups a:is(:hover, :focus-visible) {
+  text-decoration: underline;
+}
 .poll-index .poll-reading-key {
   margin: 0.45rem 0;
   padding: 0;

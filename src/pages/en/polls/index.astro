@@ -3,6 +3,7 @@ import Base from '../../../layouts/Base.astro';
 import Icon from '../../../components/Icon.astro';
 import PollExplorer from '../../../components/PollExplorer.astro';
 import PollMethod from '../../../components/PollMethod.astro';
+import { initialPollSeries } from '../../../lib/poll-display';
 import { documentedPolls, type DocumentedPoll } from '../../../lib/data';
 import { pollCoverage, pollSeries } from '../../../lib/features.mjs';
 import { englishPollEmbeds } from '../../../lib/english-poll-embeds';
@@ -12,7 +13,7 @@ import '../../../styles/english.css';
 import '../../../styles/polls.css';
 
 const series = pollSeries(documentedPolls) as DocumentedPoll[][];
-const initial = series.find((rows) => rows[0].round === 'premier')!;
+const initial = initialPollSeries(series);
 const { institutes } = pollCoverage(documentedPolls, series);
 const groups = [
   {

@@ -12,6 +12,19 @@ import {
 } from './features.mjs';
 import { personId } from './radar/exploration.mjs';
 
+export function initialPollSeries(groups: DocumentedPoll[][]) {
+  const latest = groups.find((rows) => rows[0].round === 'premier')!;
+  // Prefer the first hypothesis of this wave while it leads the index.
+  if (latest.at(-1)?.surveyId === 'harris-2026-12-15') {
+    return (
+      groups.find(
+        (rows) => rows.at(-1)?.id === 'harris-2026-12-20-10442-p37',
+      ) ?? latest
+    );
+  }
+  return latest;
+}
+
 type Result = DocumentedPoll['results'][number];
 
 export function pollTiming(poll: DocumentedPoll, english: boolean) {
