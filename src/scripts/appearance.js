@@ -13,7 +13,7 @@
     const dark = preference ? preference === 'dark' : system.matches;
     root.dataset.appearance = dark ? 'dark' : 'light';
     scheme.content = root.dataset.appearance;
-    theme.content = dark ? '#000000' : '#ffffff';
+    theme.content = dark ? '#303238' : '#ffffff';
     if (button) {
       button.setAttribute('aria-pressed', String(dark));
       button.title = dark

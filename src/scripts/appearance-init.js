@@ -12,5 +12,5 @@
   document.documentElement.dataset.appearance = mode;
   document.querySelector('meta[name="color-scheme"]').content = mode;
   document.querySelector('meta[name="theme-color"]').content =
-    mode === 'dark' ? '#000000' : '#ffffff';
+    mode === 'dark' ? '#303238' : '#ffffff';
 })();
