@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
+import sharp from 'sharp';
 import { shareLinks } from '../src/lib/sharing.mjs';
 import {
   sectionCards,
@@ -267,7 +268,7 @@ test('les visuels échappent leurs libellés et n’intègrent aucun script, év
   }
 });
 
-test('les décryptages ont leur dessin et une carte par langue, sans chemin libre', () => {
+test('les décryptages ont un dessin lisible et une carte par langue, sans chemin libre', async () => {
   const ids = Object.keys(
     JSON.parse(readFileSync('src/data/article-illustrations.json', 'utf8')),
   );
@@ -278,7 +279,24 @@ test('les décryptages ont leur dessin et une carte par langue, sans chemin libr
       socialImageFor('/en/explainers/').url,
     );
     const src = articleIllustration(id);
-    assert.ok(readFileSync('public' + src).length > 24);
+    const { data, info } = await sharp('public' + src)
+      .resize({ width: 280 })
+      .ensureAlpha()
+      .raw()
+      .toBuffer({ resolveWithObject: true });
+    // At thumbnail size, a nearly transparent stroke vanishes on the page and in the OG card.
+    let ink = 0;
+    for (
+      let offset = info.channels - 1;
+      offset < data.length;
+      offset += info.channels
+    ) {
+      if (data[offset] >= 128) ink++;
+    }
+    assert.ok(
+      ink >= info.width * info.height * 0.01,
+      `Dessin trop pâle : ${src}`,
+    );
     for (const [route, folder] of [
       ['dossiers', 'dossiers'],
       ['en/explainers', 'explainers'],
