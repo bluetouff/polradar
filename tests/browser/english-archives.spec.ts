@@ -13,12 +13,19 @@ test('English vote overview exposes the complete curated register without JavaSc
   try {
     const page = await context.newPage();
     await page.goto('/en/votes/');
-    const dossiers = page.getByRole('region', {
-      name: 'Dossiers by candidate',
+    const dossiers = page.getByRole('navigation', {
+      name: 'Choose a dossier',
     });
-    await expect(dossiers.locator('a[href^="/en/votes/"]')).toHaveCount(
-      votes.cases.length,
-    );
+    await expect(
+      dossiers.locator('a.subject-card[href^="/en/votes/"]'),
+    ).toHaveCount(votes.cases.length);
+    await expect(
+      dossiers
+        .locator('a[href="/en/votes/philippe-retraites/"]')
+        .getByRole('img', {
+          name: '568 voters',
+        }),
+    ).toBeVisible();
     const rollCalls = page.locator('.en-vote-entry');
     expect(
       await rollCalls.evaluateAll((entries) =>
@@ -44,7 +51,7 @@ test('English vote overview exposes the complete curated register without JavaSc
       'href',
       'https://www.assemblee-nationale.fr/dyn/17/scrutins/10400',
     );
-    const archives = page.getByRole('region', {
+    const archives = page.getByRole('navigation', {
       name: 'Parliamentary archives',
     });
     await expect(
@@ -58,7 +65,7 @@ test('English vote overview exposes the complete curated register without JavaSc
       }),
     ).toHaveAttribute('href', '/en/votes/archives/');
     await expect(
-      archives.getByRole('link', { name: 'Senate texts and reports' }),
+      page.getByRole('link', { name: 'Senate texts and reports' }),
     ).toHaveAttribute('href', '/en/votes/senate-documents/');
     expect(
       await page.locator('html').evaluate((node) => node.scrollWidth),
@@ -66,6 +73,35 @@ test('English vote overview exposes the complete curated register without JavaSc
   } finally {
     await context.close();
   }
+});
+
+test('English vote dossiers paginate, filter and open the translated dossier', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await page.goto('/en/votes/');
+  const dossiers = page.getByRole('navigation', { name: 'Choose a dossier' });
+  const cards = dossiers.locator('.subject-card:visible');
+  const jump = dossiers.getByLabel('Jump to a dossier');
+  const filter = dossiers.getByLabel('Filter by candidate');
+  await expect(cards).toHaveCount(12);
+  await expect(jump).toHaveCSS('appearance', 'none');
+  await expect(jump).toHaveCSS('background-image', /chevron-down-light/);
+  await jump.focus();
+  await page.keyboard.press('Tab');
+  await expect(filter).toBeFocused();
+  await dossiers.getByRole('link', { name: 'Next page' }).first().click();
+  await expect(page).toHaveURL(/\?page=2$/);
+  await filter.selectOption('philippe');
+  await expect(cards).toHaveCount(
+    votes.cases.filter(({ candidate }) => candidate === 'philippe').length,
+  );
+  await expect(cards.first()).toContainText('Édouard Philippe');
+  await jump.selectOption('philippe-retraites');
+  await expect(page).toHaveURL(/\/en\/votes\/philippe-retraites\/$/);
+  await page.goto('/en/votes/#candidate-philippe');
+  await expect(filter).toHaveValue('philippe');
 });
 
 test('English vote overview filters the selection and opens archived links directly', async ({

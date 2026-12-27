@@ -14,7 +14,9 @@ if (workspace) {
     const target = new URL(card.href);
     const ballot = params.get('scrutin');
     if (ballot && card.dataset.ballots?.split(' ').includes(ballot)) {
-      target.hash = 'scrutin-' + ballot;
+      const prefix =
+        document.documentElement.lang === 'en' ? 'roll-call-' : 'scrutin-';
+      target.hash = prefix + ballot;
     }
     location.replace(target.href);
   };

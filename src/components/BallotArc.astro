@@ -2,15 +2,22 @@
 import type { voteCases } from '../lib/votes-data';
 interface Props {
   ballot: (typeof voteCases)[number]['ballots'][number];
+  language?: 'fr' | 'en';
 }
-const { ballot } = Astro.props;
+const { ballot, language = 'fr' } = Astro.props;
+const english = language === 'en';
+const votersLabel = english ? 'voters' : 'votants';
 const { tally } = ballot;
 const motion = ballot.kind === 'motion-censure';
 const groups = motion
   ? []
   : [
-      { label: 'pour', votes: tally.for, offset: 0 },
-      { label: 'contre', votes: tally.against!, offset: tally.for },
+      { label: english ? 'for' : 'pour', votes: tally.for, offset: 0 },
+      {
+        label: english ? 'against' : 'contre',
+        votes: tally.against!,
+        offset: tally.for,
+      },
       {
         label: tally.abstained! > 1 ? 'abstentions' : 'abstention',
         votes: tally.abstained!,
@@ -21,13 +28,15 @@ const groups = motion
 
 {motion ? (
   <strong>
-    {tally.for} voix pour la motion · {tally.majority} requises
+    {english
+      ? `${tally.for} votes for the motion · ${tally.majority} required`
+      : `${tally.for} voix pour la motion · ${tally.majority} requises`}
   </strong>
 ) : (
   <span class="division">
     <svg
       role="img"
-      aria-label={`${tally.voters} votants`}
+      aria-label={`${tally.voters} ${votersLabel}`}
       viewBox="0 0 124 69"
       fill="none"
     >
@@ -45,7 +54,7 @@ const groups = motion
         {tally.voters}
       </text>
       <text x="62" y="61" text-anchor="middle" fill="currentColor">
-        votants
+        {votersLabel}
       </text>
     </svg>
     <strong>

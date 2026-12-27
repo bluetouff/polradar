@@ -5,6 +5,7 @@ import { archivesByEditorialBallot } from '../lib/parliamentary-archives';
 import Icon from '../components/Icon.astro';
 import DossierPicker from '../components/DossierPicker.astro';
 import Distribution from '../components/Distribution.astro';
+import VoteResourceLinks from '../components/VoteResourceLinks.astro';
 import { formatDate, themeById } from '../lib/data';
 import {
   legislativeVotes,
@@ -36,11 +37,7 @@ import '../styles/votes.css';
       Rechercher un scrutin ou un texte
     </a>
   </header>
-  <nav class="vote-links" aria-label="Vérifier les votes et les déclarations">
-    <a href="#registres">Registres des scrutins</a>
-    <a href="/votes/textes-senat/">Textes déposés au Sénat</a>
-    <a href="/economie/declarations/">Déclarations et chiffres publics</a>
-  </nav>
+  <VoteResourceLinks />
   <div class="votes-workspace" data-votes-workspace>
     <DossierPicker
       type="votes"
