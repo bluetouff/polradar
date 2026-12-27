@@ -335,7 +335,10 @@ test('les rubriques complètes restent accessibles au clavier depuis une fiche s
     await expect(link).toBeVisible();
     await link.click();
     await expect(
-      page.getByRole('heading', { name: 'Sondages', exact: true }),
+      page.getByRole('heading', {
+        name: 'Sondages de la présidentielle 2027',
+        level: 1,
+      }),
     ).toBeVisible();
   } finally {
     await context.close();

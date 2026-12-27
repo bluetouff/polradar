@@ -26,6 +26,7 @@ const initial = groups.find((rows) => rows[0].round === 'premier')!;
 const latest = initial.at(-1)!;
 const coverage = pollCoverage(polls, groups);
 const { institutes } = coverage;
+const title = 'Sondages de la présidentielle 2027';
 const surveyed = [
   ...new Map(
     polls.filter((p) => p.surveyId).map((p) => [p.surveyId, p]),
@@ -50,16 +51,16 @@ const monthName = new Intl.DateTimeFormat('fr-FR', {
 ---
 
 <Base
-  title="Sondages de la présidentielle 2027 par institut"
-  description="Consultez les intentions de vote aux deux tours de la présidentielle 2027, par institut et scénario, avec les dates de terrain et les notices."
+  {title}
+  description="Consultez les derniers sondages de la présidentielle 2027 et leurs notices. Intentions de vote au premier tour et duels au second, par institut."
   section="/sondages/"
   mainClass="poll-index survey-index"
 >
   <header class="page-title poll-index-title">
     <div>
-      <h1>Sondages</h1>
+      <h1>{title}</h1>
       <p>
-        Résultats par tour et par scénario · <a href="/radar/">Le Radar</a>
+        Intentions de vote par scénario · <a href="/radar/">Le Radar</a>
       </p>
     </div>
     <dl class="poll-index-facts">
@@ -170,7 +171,7 @@ const monthName = new Intl.DateTimeFormat('fr-FR', {
   <PollMethod poll={latest} />
   <details class="reader-options poll-archive" id="publications-enquetes">
     <summary>
-      <span>Publications par enquête</span>
+      <span>Sondages par enquête et dates de publication</span>
       <span class="poll-archive-count">({surveyed.length})</span>
     </summary>
     <div class="poll-publication-register">
