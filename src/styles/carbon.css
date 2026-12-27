@@ -97,8 +97,15 @@
     --carbon-rose: #ffb6be;
     --carbon-ember: color-mix(in srgb, var(--carmine) 66%, var(--sheet));
     --carbon-gray: var(--muted);
-    --carbon-map-high: #c8c8c8;
     --carbon-ash: var(--carbon-edge);
+
+    /* The access-to-care map and its legends share a monochrome scale. */
+    --apl-outside: #303030;
+    --apl-low: #686868;
+    --apl-middle-low: #a0a0a0;
+    --apl-middle-high: #c8c8c8;
+    --apl-high: #fafafa;
+
     --cover-backdrop: transparent;
     --cover-ink: grayscale(1) invert(1) contrast(1.05) brightness(1.12);
     --cover-flag: linear-gradient(
