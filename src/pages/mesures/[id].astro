@@ -12,6 +12,7 @@ import { documentaryRepers } from '../../lib/documentary-indicators';
 import { comparisonPath } from '../../lib/selection-links.mjs';
 import ArticleAside from '../../components/ArticleAside.astro';
 import MeasureCosting from '../../components/MeasureCosting.astro';
+import MeasureFieldLink from '../../components/MeasureFieldLink.astro';
 import MeasureFigures from '../../components/MeasureFigures.astro';
 import Icon from '../../components/Icon.astro';
 import FollowButton from '../../components/FollowButton.astro';
@@ -435,6 +436,7 @@ const related = [
           <p class="archive-warning">Archive du programme de 2022.</p>
         )}
       </div>
+      <MeasureFieldLink measureId={measure.id} revision={measure.revision} />
       <MeasureFigures figures={figures} />
       <MeasureCosting measureId={measure.id} />
       {reviewedIndicator && <DocumentaryRepers indicator={reviewedIndicator} />}

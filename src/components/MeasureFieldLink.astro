@@ -1,0 +1,87 @@
+---
+interface Props {
+  measureId: string;
+  revision: number;
+}
+
+const { measureId, revision } = Astro.props;
+// Each link is scoped to the wording of a specific edition.
+const links = [
+  {
+    measure: 'glucksmann-climat-recuperation-chaleur',
+    revision: 1,
+    place: 'Ozans · Indre',
+    question: 'Qui pourrait utiliser la chaleur des serveurs ?',
+    detail:
+      'Le projet de Google évoque des usages agricoles. Quelles pièces permettraient de vérifier qu’une exploitation reçoit effectivement de la chaleur ?',
+    action: 'Examiner le projet d’Ozans sur l0g.fr',
+    href: 'https://l0g.fr/terrain/ozans/#chaleur',
+  },
+  {
+    measure: 'agnelli-pr-0b0442',
+    revision: 1,
+    place: 'Plan de Campagne · Bouches-du-Rhône',
+    question: 'À qui réserver une place sur le réseau ?',
+    detail:
+      'La proposition donne la priorité à certains usages. À Plan de Campagne, les contrats et la montée en charge des clients guident le calendrier des travaux. Comment distinguer les deux décisions ?',
+    action: 'Explorer le raccordement sur l0g.fr',
+    href: 'https://l0g.fr/terrain/plan-de-campagne/#priorites',
+  },
+];
+const item = links.find(
+  (link) => link.measure === measureId && link.revision === revision,
+);
+---
+
+{item && (
+  <aside class="field-link" aria-labelledby="terrain-title" id="terrain">
+    <p>Étude de cas · {item.place}</p>
+    <h2 id="terrain-title">{item.question}</h2>
+    <p>{item.detail}</p>
+    <a href={item.href} rel="noreferrer">
+      {item.action} <span aria-hidden="true">↗</span>
+    </a>
+  </aside>
+)}
+
+<style>
+  .field-link {
+    padding: 0.8rem var(--measure-inset) 0.5rem;
+    border-block: 1px solid var(--digital-rule);
+    border-inline-start: 3px solid var(--digital-accent);
+    background: var(--digital-paper);
+    color: var(--digital-ink);
+    scroll-margin-top: 6rem;
+  }
+  .field-link p {
+    font-size: 0.94rem;
+    line-height: 1.55;
+    margin: 0.25rem 0;
+  }
+  .field-link p:first-child {
+    font-size: 0.75rem;
+    letter-spacing: 0.045em;
+    font-weight: 650;
+    color: var(--digital-accent);
+    text-transform: uppercase;
+  }
+  .field-link h2 {
+    font: 600 1.32rem/1.26 var(--serif);
+    margin: 0.45rem 0;
+  }
+  .field-link a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    min-height: 44px;
+    color: var(--digital-accent);
+    font-weight: 620;
+    font-size: 0.93rem;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  .field-link a:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
+</style>
