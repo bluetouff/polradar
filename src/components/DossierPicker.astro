@@ -48,7 +48,7 @@ const ordered = [...choices].sort(
       <option value="">
         {english
           ? votes
-            ? 'Choose a dossier'
+            ? 'Choose'
             : 'All dossiers'
           : votes
             ? 'Choisir'
@@ -65,7 +65,7 @@ const ordered = [...choices].sort(
     <label class="vote-filter" hidden>
       {english ? 'Filter by candidate' : 'Filtrer par candidat'}
       <select data-vote-candidate>
-        <option value="">{english ? 'All candidates' : 'Tous'}</option>
+        <option value="">{english ? 'All' : 'Tous'}</option>
         {[
           ...new Map(
             choices.map(({ candidate }) => [candidate.id, candidate]),
