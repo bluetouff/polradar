@@ -51,6 +51,8 @@ test('les en-têtes éditoriaux et le comparateur se replient avec le texte agra
     ['/comparer/', '.compare-hero, .compare-builder, .compare-person'],
     ['/candidats/philippe/', '.candidate-hero, .profile-figures'],
     ['/breves/edition/2026-11-26/', '.edition-header, .day-facts'],
+    ['/studio/', '.studio-title, .studio-proof-head'],
+    ['/statistiques/', '.corpus-hero, .corpus-readouts, .corpus-inventory'],
   ];
   for (const [path, sections] of views) {
     await page.goto(path);

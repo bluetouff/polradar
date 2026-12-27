@@ -42,6 +42,22 @@
     border-block-end-color: var(--editorial-rule);
   }
 
+  main h1 {
+    font-family: var(--serif);
+  }
+
+  .page-column main .editorial-band {
+    background: var(--editorial-deep);
+    border: 0;
+    border-block-start: 2px solid var(--editorial-rule);
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  main .editorial-band :focus-visible {
+    outline-color: var(--editorial-inverse-muted);
+  }
+
   main :is(.register-heading, .section-heading, .section-head) > h2 {
     font-family: var(--serif);
     letter-spacing: -0.02em;
@@ -94,7 +110,7 @@
 
   @media (forced-colors: active) {
     .programme-compare-page .compare-hero,
-    main .retirement-board {
+    main :is(.editorial-band, .retirement-board) {
       border: 1px solid CanvasText;
     }
   }

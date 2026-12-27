@@ -10,7 +10,7 @@
 .qs h2,
 .qs-list strong,
 .qs-answer {
-  font-family: Georgia, serif;
+  font-family: var(--serif);
   letter-spacing: -0.015em;
 }
 .qs h1 {
@@ -202,9 +202,7 @@
 }
 #mes-questions [data-watch-title] {
   display: block;
-  font:
-    bold 1.08rem/1.35 Georgia,
-    serif;
+  font: bold 1.08rem/1.35 var(--serif);
   margin-block: 0.2rem;
   color: var(--ink);
 }
@@ -251,9 +249,7 @@
   font-size: 0.96rem;
 }
 .qs-pair h3 span {
-  font:
-    bold 1.2rem Georgia,
-    serif;
+  font: bold 1.2rem var(--serif);
 }
 .qs-pair .qs-origin {
   margin-block: 0.3rem;
@@ -261,9 +257,7 @@
   font-size: 0.9rem;
 }
 .qs-pair .qs-passage {
-  font:
-    1.08rem/1.55 Georgia,
-    serif;
+  font: 1.08rem/1.55 var(--serif);
   margin-top: 0.25rem;
 }
 .qs-pair mark {
@@ -382,9 +376,7 @@
   resize: vertical;
 }
 .qs-media [data-radio] {
-  font:
-    1.14rem/1.55 Georgia,
-    serif;
+  font: 1.14rem/1.55 var(--serif);
 }
 .qs-media ul {
   padding-left: 1rem;
