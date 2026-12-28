@@ -87,10 +87,7 @@ test('English vote dossiers paginate, filter and open the translated dossier', a
   const filter = dossiers.getByLabel('Filter by candidate');
   await expect(cards).toHaveCount(12);
   await expect(jump).toHaveCSS('appearance', 'none');
-  await expect(jump).toHaveCSS(
-    'background-image',
-    /data:image\/svg\+xml.*fafafa/i,
-  );
+  await expect(jump).toHaveCSS('background-image', /chevron-down-light/);
   await jump.focus();
   await page.keyboard.press('Tab');
   await expect(filter).toBeFocused();

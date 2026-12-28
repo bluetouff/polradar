@@ -60,7 +60,7 @@
     }
   }
   :root[data-appearance='dark'] {
-    --select-chevron-image: url('../assets/chevron-down-light.svg?inline');
+    --select-chevron-image: url('../assets/chevron-down-light.svg?no-inline');
     color-scheme: dark;
     background: var(--paper);
     --paper: #303238;

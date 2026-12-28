@@ -102,13 +102,9 @@ import '../styles/documentary-indicators.css';
         {questionThemes.map((theme) => {
           const rows = questions.filter((row) => row.theme === theme.id);
           return rows.length ? (
-            <optgroup label={theme.label}>
+            <optgroup label={theme.label} data-theme={theme.id}>
               {rows.map((question) => (
-                <option
-                  value={question.id}
-                  data-theme={question.theme}
-                  data-search={question.terms}
-                >
+                <option value={question.id} data-search={question.terms}>
                   {question.title}
                 </option>
               ))}

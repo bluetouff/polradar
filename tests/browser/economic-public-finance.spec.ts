@@ -13,10 +13,7 @@ test('la trajectoire de dette se recalcule au clavier à 320 pixels', async ({
     name: 'Solde primaire',
     exact: true,
   });
-  await expect(primaryBalance).toHaveCSS(
-    'background-image',
-    /data:image\/svg\+xml.*202a32/i,
-  );
+  await expect(primaryBalance).toHaveCSS('background-image', /chevron-down/);
   await primaryBalance.selectOption('0');
   await page.getByRole('button', { name: 'Recalculer' }).press('Enter');
   await expect(page.locator('[data-end-ratio]')).toHaveText('110,2');

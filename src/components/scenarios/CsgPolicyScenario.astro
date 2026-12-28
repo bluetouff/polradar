@@ -477,6 +477,15 @@ const scenarios = [
 </script>
 
 <style>
+  /* The salary control can be revealed without fetching a new asset. */
+  #csg-scenario-gross {
+    --select-chevron-image: url('../../assets/chevron-down.svg?inline');
+  }
+  @media screen {
+    :global([data-appearance='dark']) #csg-scenario-gross {
+      --select-chevron-image: url('../../assets/chevron-down-light.svg?inline');
+    }
+  }
   .csg-result {
     padding-block: 0.75rem;
     border-block-start: 1px solid var(--line);

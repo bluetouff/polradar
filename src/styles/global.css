@@ -49,7 +49,7 @@
   :root {
     --select-chevron-inset: 0.9rem;
     --select-chevron-size: 14px;
-    --select-chevron-image: url('../assets/chevron-down.svg?inline');
+    --select-chevron-image: url('../assets/chevron-down.svg?no-inline');
     --paper: #f6f3eb;
     --white: #fff;
     --ink: #173746;
