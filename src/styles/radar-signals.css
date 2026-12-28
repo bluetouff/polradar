@@ -257,6 +257,9 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0.5rem;
   }
+  :where(#radar-signals) #rs-filters:not([hidden]) {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  }
   #rs-filters.rs-journal:not([hidden]) {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -264,7 +267,7 @@
   .rs-pick:nth-child(3) {
     grid-column: 1/-1;
   }
-  .rs select {
+  .rs:where(:not(#radar-signals)) select {
     padding-inline-start: 0.25rem;
   }
   .rs-map th:first-child {

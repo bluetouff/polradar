@@ -577,7 +577,13 @@ function mount(data, feed) {
     pick(
       'type',
       'Signal',
-      [['', t('Tous', 'All signals')], ...relevant.map((k) => [k, types[k]])],
+      [
+        ['', t('Tous', 'All signals')],
+        ...relevant.map((k) => [
+          k,
+          en && k === 'convergence' ? 'Pollsters agree on direction' : types[k],
+        ]),
+      ],
       state.type,
     );
     const dayStart = state.depuis || periodStart(asOf, state.jours);
