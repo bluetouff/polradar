@@ -226,7 +226,7 @@ function mount(data, feed) {
     pick(
       'candidat',
       t('Candidature', 'Candidate'),
-      all ? [['', t('Toutes', 'All candidates')], ...options] : options,
+      all ? [['', t('Toutes', 'All')], ...options] : options,
       state.candidat,
     );
   const periodFor = (vue) =>
