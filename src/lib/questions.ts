@@ -4978,7 +4978,10 @@ interface Definition {
   relatedByVersion?: Record<string, string>;
 }
 const additionalAnswers: Record<string, string[]> = {
-  'social-prix-alimentation': ['melenchon-outre-mer-distribution-plafond-v1'],
+  'social-prix-alimentation': [
+    'samis-panier-prix-plafonnes-v1',
+    'melenchon-outre-mer-distribution-plafond-v1',
+  ],
   'logement-accession-propriete': [
     'agnelli-pr-0ad530-v1',
     'agnelli-pr-f3bd48-v1',
@@ -5014,6 +5017,7 @@ const additionalAnswers: Record<string, string[]> = {
     'bonnal-taux-plein-retraite-41-annuites-v1',
     'marchal-depart-60-penibilite-v1',
     'platret-depart-65-ans-retour-39-heures-v1',
+    'samis-retraites-62-ans-42-annuites-v2',
   ],
   'travail-salaire-minimum': [
     'agnelli-pr-7580b4-v1',
@@ -5062,6 +5066,7 @@ const additionalAnswers: Record<string, string[]> = {
     'lisnard-temps-de-travail-accords-v1',
     'ps-experimenter-la-semaine-de-quatre-jours-par-la-negociation-collective-v1',
     'riner-travail-volontaire-v2',
+    'samis-duree-legale-35-heures-v1',
   ],
   'climat-production-nucleaire': [
     'polony-recherche-astrid-thorium-fusion-v1',
@@ -5097,6 +5102,7 @@ const additionalAnswers: Record<string, string[]> = {
     'saforcada-energie-parc-nucleaire-et-reseaux-v1',
     'retailleau-donner-la-priorite-au-nucleaire-lorsque-la-demande-electrique-baisse-v1',
     'roussel-doubler-production-energie-decarbonee-v1',
+    'samis-nucleaire-complement-renouvelables-v1',
   ],
   'climat-prix-energie': [
     'agnelli-pr-f75023-v1',
@@ -5168,6 +5174,7 @@ const additionalAnswers: Record<string, string[]> = {
     'saforcada-reduire-csg-salaires-deux-tranches-v2',
     'lisnard-baisser-csg-revenus-activite-66-v3',
     'melenchon-fusionner-les-cotisations-sociales-et-la-csg-v1',
+    'samis-salaire-net-v2',
   ],
   'fiscalite-transmission-patrimoine': [
     'franck-mesure-180-v1',
@@ -5209,6 +5216,7 @@ const additionalAnswers: Record<string, string[]> = {
     'lisnard-exonerer-transmission-entreprises-droits-succession-v1',
     'lisnard-ramener-taux-marginal-succession-20-v1',
     'dupont-aignan-donation-succession-terres-v1',
+    'samis-grosses-successions-v1',
   ],
   'regularisation-sejour': [
     'mourguy-udg-regulariser-personnes-presentes-plusieurs-annees-v1',
@@ -5220,6 +5228,7 @@ const additionalAnswers: Record<string, string[]> = {
     'labib-regulariser-tous-les-sans-papiers-v1',
     'philippe-soumettre-les-regularisations-massives-a-un-accord-entre-etats-schengen-v1',
     'lisnard-interdire-regularisation-apres-entree-clandestine-v1',
+    'samis-regularisation-travailleurs-sans-papiers-v1',
   ],
   'immigration-travail': [
     'place-publique-acte-i-faciliter-regularisation-travailleurs-sans-papiers-v1',
@@ -5335,6 +5344,7 @@ const additionalAnswers: Record<string, string[]> = {
     'branco-sante-implantation-medicale-v1',
     'melenchon-guichet-installation-soignants-v1',
     'lisnard-sante-prelevements-cabinets-sous-denses-v1',
+    'samis-exercice-medical-territoires-v1',
   ],
   'sante-remboursement-soins': [
     'franck-mesure-72-v1',
@@ -5430,6 +5440,7 @@ const additionalAnswers: Record<string, string[]> = {
     'lalanne-institutions-ric-v1',
     'dlf-ric-millions-inscrits-v1',
     'place-publique-droit-initiative-referendum-v1',
+    'samis-referendum-initiative-citoyenne-v2',
   ],
   'europe-participation-union': [
     'nda-cooperations-entre-nations-apres-ue-v1',
@@ -5770,6 +5781,7 @@ const additionalAnswers: Record<string, string[]> = {
     'mathieu-convention-controle-impartialite-v1',
     'mlekuz-garants-constituante-v1',
     'mlekuz-constituante-apres-refus-v2',
+    'samis-constitution-decisions-conventions-v1',
   ],
   'institutions-contributions-citoyennes': [
     'glucksmann-referendum-initiative-citoyenne-deliberatif-v1',
@@ -5888,6 +5900,7 @@ const additionalAnswers: Record<string, string[]> = {
     'attal-interessement-vers-epargne-retraite-v1',
     'philippe-plan-epargne-premier-emploi-v1',
     'riner-retraites-repartition-v2',
+    'samis-financement-retraites-2035-v2',
   ],
   'logement-regulation-loyers': [
     'polony-plafonner-geler-loyers-v1',
@@ -5900,6 +5913,7 @@ const additionalAnswers: Record<string, string[]> = {
     'delmur-encadrement-loyers-v1',
     'melenchon-blocage-loyers-urgence-sociale-v1',
     'philippe-donner-aux-maires-la-decision-sur-lencadrement-des-loyers-v1',
+    'samis-offre-et-encadrement-loyers-v1',
   ],
   'social-garde-jeunes-enfants': [
     'agnelli-pr-673cbe-v1',
@@ -5942,6 +5956,7 @@ const additionalAnswers: Record<string, string[]> = {
     'philippot-europe-organisations-v1',
     'legendre-maintenir-renforcer-alliances-dont-otan-v1',
     'roussel-paix-sortie-commandement-integre-otan-v2',
+    'samis-maintien-otan-defense-europeenne-v1',
   ],
   'retraites-regimes-particuliers': [
     'agnelli-pr-d534ee-v1',
@@ -5995,6 +6010,7 @@ const additionalAnswers: Record<string, string[]> = {
     'groupe-rn-moratoire-eolien-et-solaire-2025-v1',
     'darboux-investir-solaire-eolien-hydroelectricite-2035-v1',
     'rohou-encadrer-renouvellement-eoliennes-decret-v1',
+    'samis-eolien-solaire-industrie-europeenne-v1',
   ],
   'regroupement-familial': [
     'lisnard-nov29-soumettre-regroupement-familial-referendum-v1',
@@ -6115,6 +6131,7 @@ const additionalAnswers: Record<string, string[]> = {
     'melenchon-garantir-droit-du-sol-integral-v1',
     'lepen-supprimer-droit-du-sol-parti-v1',
     'zemmour-supprimer-droit-du-sol-v1',
+    'samis-maintien-droit-du-sol-v1',
   ],
   'immigration-aide-medicale-etat': [
     'franck-mesure-223-v1',
@@ -6125,6 +6142,7 @@ const additionalAnswers: Record<string, string[]> = {
     'philippe-maintenir-ame-avec-controles-v1',
     'lisnard-remplacer-ame-par-aide-medicale-urgence-v1',
     'dupont-aignan-immigration-prestations-v2',
+    'samis-maintien-ame-v1',
   ],
   'education-eleves-par-classe': [
     'agnelli-pr-6340d4-v1',
@@ -6339,6 +6357,7 @@ const additionalAnswers: Record<string, string[]> = {
     'branco-voie-arreter-livraisons-armes-ukraine-v1',
     'attal-nov28-saisir-avoirs-russes-geles-v1',
     'lalanne-cesser-envois-fonds-ukraine-v1',
+    'samis-poursuite-soutien-ukraine-v1',
   ],
   'europe-accord-mercosur': [
     'agnelli-pr-5fa873-v1',
@@ -6466,6 +6485,7 @@ const additionalAnswers: Record<string, string[]> = {
     'pic-publier-evaluation-et-donnees-jalons-transition-v1',
     'dubuisson-suivi-open-data-contrats-publics-v1',
     'dubuisson-comites-suivi-reformes-v1',
+    'samis-evaluation-depenses-v2',
   ],
   'institutions-liberte-medias': [
     'roussel-programme-sanctuariser-financement-france-televisions-radio-france-v1',
@@ -6559,6 +6579,7 @@ const additionalAnswers: Record<string, string[]> = {
     'lepen-outremer-soutenir-jeunes-entrepreneurs-v1',
     'labib-exiger-restitution-aides-publiques-grandes-entreprises-v1',
     'collovati-supprimer-subventions-entreprises-v1',
+    'samis-aides-artisans-pme-v1',
   ],
   'institutions-dissolution-assemblee': [
     'mlekuz-ecarter-nouvelle-dissolution-v1',
@@ -7139,6 +7160,7 @@ const additionalAnswers: Record<string, string[]> = {
     'lisnard-fusion-declarations-viticoles-pac-v1',
     'lisnard-derogation-pac-secheresse-v1',
     'lisnard-aligner-zones-non-traitement-et-vente-conseil-v1',
+    'samis-pesticides-accompagnement-v1',
   ],
   'travail-commande-publique': [
     'agnelli-pr-f0ae7f-v1',
@@ -7725,6 +7747,7 @@ const additionalAnswers: Record<string, string[]> = {
     'groupe-rn-france-entreprend-concerter-lissage-cotisations-sociales-v1',
     'place-publique-indexer-point-indice-fonction-publique-inflation-v1',
     'retailleau-refondre-forfait-social-v2',
+    'samis-salaire-net-v2',
   ],
   'travail-representation': [
     'agnelli-pr-2806af-v1',
@@ -8125,6 +8148,7 @@ const additionalAnswers: Record<string, string[]> = {
     'lisnard-revaloriser-financierement-enqueteurs-v1',
     'lisnard-confier-taches-administratives-police-civils-v1',
     'lepen-police-municipale-trafic-tabac-v1',
+    'samis-recepisse-controle-identite-v1',
   ],
   'securite-cannabis': [
     'agnelli-pr-31f9f3-v1',
@@ -8134,6 +8158,7 @@ const additionalAnswers: Record<string, string[]> = {
     'melenchon-sante-cannabis-v1',
     'philippe-maintenir-interdiction-cannabis-et-moduler-amendes-v1',
     'tinland-cannabis-therapeutique-v1',
+    'samis-cannabis-convention-v1',
   ],
   'securite-detention-et-peines': [
     'franck-mesure-29-v1',
@@ -8186,6 +8211,7 @@ const additionalAnswers: Record<string, string[]> = {
     'renaissance-privilegier-la-detention-a-domicile-pour-certaines-premieres-condamnations-v1',
     'retailleau-supprimer-fonction-juge-application-peines-v1',
     'retailleau-supprimer-amenagements-automatiques-prison-v1',
+    'samis-justice-moyens-independance-v2',
   ],
   'institutions-services-outre-mer': [
     'lepen-octroi-mer-importations-concurrentes-v1',
@@ -8842,6 +8868,7 @@ const additionalAnswers: Record<string, string[]> = {
     'branco-voie-conseil-executif-elus-locaux-cultes-v1',
     'attal-nov28-trois-cent-cinquante-deputes-v1',
     'renaissance-consacrer-10-du-temps-parlementaire-a-la-simplification-legislative-v1',
+    'samis-dose-proportionnelle-v1',
   ],
   'institutions-service-civique-obligatoire': [
     'mourguy-udg-service-civil-neuf-mois-v1',
@@ -8864,6 +8891,7 @@ const additionalAnswers: Record<string, string[]> = {
     'attal-lci-privilegier-le-travail-dans-les-services-essentiels-pour-lattribution-de-no-v1',
     'zemmour-nationalite-logement-social-v1',
     'bonnal-priorite-nationale-prestations-logement-social-v1',
+    'samis-logement-social-priorite-nationale-v1',
   ],
   'securite-surveillance-et-urgence': [
     'franck-mesure-321-v1',
@@ -9495,6 +9523,7 @@ const additionalAnswers: Record<string, string[]> = {
     'renaissance-climat-garages-solidaires-reconditionnement-v1',
     'renaissance-climat-zones-faibles-emissions-volontaires-v1',
     'renaissance-climat-prix-kwh-bornes-recharge-v1',
+    'samis-voitures-thermiques-2035-batteries-v1',
   ],
   'climat-matieres-premieres-recyclage': [
     'agnelli-pr-9349bd-v1',
@@ -9708,6 +9737,7 @@ const additionalAnswers: Record<string, string[]> = {
     'groupe-rassemblement-national-exiger-un-pointage-mensuel-a-france-travail-pour-toucher-l-v1',
     'revillon-apreval-garantir-emploi-par-operateurs-publics-v3',
     'tinland-revenu-universel-v1',
+    'samis-assurance-chomage-partenaires-sociaux-v1',
   ],
   'numerique-cybersecurite': [
     'agnelli-pr-dd510e-v1',
@@ -10045,6 +10075,7 @@ const additionalAnswers: Record<string, string[]> = {
     'melenchon-instaurer-neuf-mois-de-conscription-citoyenne-v2',
     'saforcada-charte-service-militaire-volontaire-dix-mois-v1',
     'branco-voie-referendum-service-national-obligatoire-v1',
+    'samis-service-militaire-illettrisme-v1',
   ],
   'climat-puits-carbone': [
     'agnelli-pr-a52ae7-v1',
@@ -11035,6 +11066,7 @@ const additionalAnswers: Record<string, string[]> = {
     'tinland-gratuit-scolaire-universitaire-v1',
     'glucksmann-conditionner-subventions-prive-mixite-v1',
     'roussel-congres-fin-financement-ecoles-privees-sous-contrat-v1',
+    'samis-moyens-ecole-public-prive-v1',
   ],
   'sante-indemnites-arrets-travail': [
     'franck-mesure-224-v1',
@@ -11116,6 +11148,7 @@ const additionalAnswers: Record<string, string[]> = {
     'marchal-sortie-progressive-otan-v1',
     'rohou-defense-europeenne-autonome-v1',
     'glucksmann-otan-garantie-securite-autonomie-europeenne-v1',
+    'samis-maintien-otan-defense-europeenne-v1',
   ],
   'sante-ehpad-qualite': [
     'agnelli-pr-81b09d-v1',
@@ -11392,6 +11425,7 @@ const additionalAnswers: Record<string, string[]> = {
     'branco-voie-prendre-en-compte-vote-blanc-et-nul-v1',
     'ps-societe-invalider-scrutin-vote-blanc-majoritaire-v1',
     'hatchikian-vote-blanc-rejouer-election-v1',
+    'samis-vote-blanc-v2',
   ],
   'logement-droit-au-logement-opposable': [
     'herlin-abroger-droit-logement-opposable-v2',
@@ -11611,6 +11645,7 @@ const additionalAnswers: Record<string, string[]> = {
   'agriculture-controles-importations': [
     'agnelli-pr-1fc30e-v1',
     'agnelli-pr-6eb56c-v1',
+    'samis-normes-importations-agricoles-v1',
   ],
   'climat-bruit-environnement': [
     'agnelli-pr-050868-v1',

@@ -22475,9 +22475,10 @@
     ]
   },
   "samis-referendum-initiative-citoyenne": {
-    "from": "4a8ea2c824c81dce86ef0cfd6ff6a21dde798b28c3538e846830b68ac5fac6de",
+    "from": "63bd15582ffea6516bcee4ec21d782bf718f4a5530863ce5d5a70e054987ffe5",
     "edition": "Une Autre Voix 2027 · Campaign approach",
     "locators": [
+      "Democracy and institutions, passage on citizens’ initiative referendums.",
       "Section on the first task, passage on how citizens would initiate a convention or referendum."
     ]
   },
@@ -22490,9 +22491,11 @@
     ]
   },
   "samis-vote-blanc": {
-    "from": "a42239f749121686aa2e7906223be800abc2f57d245daea4a3d3e9167c1bcc3a",
+    "from": "3b30ef6b1e30d8d1e4776e4d8b10cd666b12ab2317ebc978b4fba7c8fe9d9612",
     "edition": "Une Autre Voix 2027 · Personal ideas for discussion",
-    "locators": ["Participatory democracy section, candidate’s ideas."]
+    "locators": [
+      "Democracy and institutions, passages on blank ballots and compulsory voting."
+    ]
   },
   "samis-decentralisation": {
     "from": "c08368621f0e3941085c85d305d54f411c3edf663ddaffcfca1eb295feffe559",
@@ -22531,11 +22534,22 @@
     "locators": ["Culture section, candidate’s ideas."]
   },
   "samis-salaire-net": {
-    "from": "ddbe566eeb0b668b8b7bd2cb5c2e76d79dea0eb6a8900ff36b984f8e20a35c81",
+    "from": "ce3ce8b627a30da8a92c56d40e82e82ac681896987ac2a65c9470925f277b0cf",
     "edition": "Une Autre Voix 2027 · Campaign approach",
-    "locators": ["Paragraph on the president’s role as arbiter."],
-    "beneficiaries": "Employees on low and middle incomes. The threshold remains open.",
-    "timing": "Announced as his first request to the government."
+    "locators": [
+      "Purchasing power, passage on raising take-home pay.",
+      "Paragraph on the president’s role as arbiter.",
+      "Raising take-home pay, texts and sources."
+    ],
+    "beneficiaries": "Employees earning up to €3,000 net a month, with contributions removed up to €2,300 and reduced above that threshold.",
+    "timing": "Announced as his first request to the government.",
+    "financing": "The campaign proposes funding the change mainly through contributions from capital income.",
+    "amounts": [
+      {
+        "label": "Campaign estimate of the pay increase at the minimum wage",
+        "unit": "€"
+      }
+    ]
   },
   "samis-negociation-salaires-branches": {
     "from": "a88480bb31c45d14d69f8b23f7009d52ac6a5b6550374db7fb1edc6ace81638a",
@@ -22564,9 +22578,11 @@
     "locators": ["Public finances and debt section, candidate’s ideas."]
   },
   "samis-evaluation-depenses": {
-    "from": "ef9e2f67ca5edc39e5650209900fe779de7701a12f4cd522b3b6429cf3ad9202",
+    "from": "86056fde16eaa51c3c5c685c88cc58289950f9b98be681cfe5932f24dfc06cc9",
     "edition": "Une Autre Voix 2027 · Personal ideas for discussion",
-    "locators": ["Public finances and debt section, candidate’s ideas."]
+    "locators": [
+      "Public spending and debt, passage on assessing public spending."
+    ]
   },
   "samis-taux-tva": {
     "from": "1f551ec1cef761fda438a1660d50207bc7542671908eba01c8fcb7fb18253d99",
@@ -22579,11 +22595,13 @@
     "locators": ["Public finances and debt section, candidate’s ideas."]
   },
   "samis-retraites-62-ans-42-annuites": {
-    "from": "fe1c74cf14afcb3936ec41045a4a2b0f522df3352b661287d176d6803d5c260d",
-    "edition": "Une Autre Voix 2027 · Personal ideas for discussion",
+    "from": "60230b94f4e17515b2347f14cac71b2d6e20aa0f0c08a058a92eb1a439266274",
+    "edition": "Une Autre Voix 2027 · Decisions announced on 28 December 2026",
     "locators": [
-      "Pensions and independent living section, first idea.",
-      "My proposal section, passages on changes and provisions that would stay in place."
+      "Who decides? and My proposal.",
+      "Pensions and independent living, passage on retirement age and contribution period.",
+      "Paragraph on the president’s role as arbiter.",
+      "Pensions, texts and sources."
     ],
     "metrics": {
       "age-legal": {
@@ -22598,10 +22616,11 @@
         "label": "Required period in credited quarters",
         "unit": "quarters"
       }
-    }
+    },
+    "timing": "At the start of the term, according to the candidate."
   },
   "samis-financement-retraites-2035": {
-    "from": "17dce391342d0bd10a8aa270b53cef3c334154907858030b7d942abdc4497ab4",
+    "from": "9ad820843f143fee815ebbe5c6319fbec66492c53bfc0d31b5c83ec23dd0f9b0",
     "edition": "Une Autre Voix 2027 · Personal ideas for discussion",
     "locators": [
       "Sections on the proposal, the simulator and how to interpret the results."
@@ -22616,9 +22635,13 @@
     "financing": "Additional contributions would come primarily from capital and the wealthiest households."
   },
   "samis-convention-retraites-apres-2035": {
-    "from": "6211310dd3c700aee42e7967f36ab66b37f0b88edaebef47cdcbc7220bbc862d",
-    "edition": "Une Autre Voix 2027 · Personal ideas for discussion",
-    "locators": ["Section on what would happen after 2035."]
+    "from": "8f65e5a8658ef34f6840446215322aad31ef8da9fbf0c0ee14899d99c4bf2018",
+    "edition": "Une Autre Voix 2027 · Decisions announced on 28 December 2026",
+    "locators": [
+      "Who decides? and What happens after 2035?",
+      "Paragraph on the president’s role as arbiter."
+    ],
+    "timing": "The assembly would work during the interim funding period on the rules to apply after 2035."
   },
   "samis-evaluation-ehpad-publics": {
     "from": "b7d159f50611d99d0e105c5b96bc9b057a044fc58518d992edea6d656547f075",
@@ -22650,9 +22673,11 @@
     "locators": ["Policing and justice section, candidate’s ideas."]
   },
   "samis-justice-moyens-independance": {
-    "from": "b3201bd6db052d212f4d5a15b933ea7dc31a28bd197805d621e1dd5d5c79a1f4",
+    "from": "30d8c6e79edef16de0cd6716070a92be75bc16682ea80b9a646918e02fb0ae9b",
     "edition": "Une Autre Voix 2027 · Personal ideas for discussion",
-    "locators": ["Policing and justice section, candidate’s ideas."]
+    "locators": [
+      "Security and justice, passages on court resources and minimum sentences."
+    ]
   },
   "samis-protection-femmes-enfants": {
     "from": "81fab8fcad89f14779375aaf90ff3b487630889753bdbd4a770c2f685836d563",
