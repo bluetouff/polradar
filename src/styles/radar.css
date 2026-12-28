@@ -363,6 +363,33 @@
   font-size: 1rem;
   text-overflow: ellipsis;
 }
+@supports (appearance: base-select) and selector(::picker(select)) {
+  @media (max-width: 38rem) and (forced-colors: none) {
+    .radar-home select,
+    .radar-home select::picker(select) {
+      appearance: base-select;
+    }
+    .radar-home select,
+    .radar-home select :is(option, optgroup) {
+      white-space: normal;
+      overflow-wrap: anywhere;
+    }
+    .radar-home select {
+      text-overflow: clip;
+    }
+    .radar-home select::picker-icon {
+      display: none;
+    }
+    .radar-home select::picker(select) {
+      inline-size: anchor-size(width);
+      max-inline-size: calc(100vw - 2 * var(--content-gutter));
+      min-inline-size: 0;
+      border: 1px solid var(--line);
+      background: var(--white);
+      color: var(--ink);
+    }
+  }
+}
 .radar-selector:has(+ noscript a) {
   display: none;
 }

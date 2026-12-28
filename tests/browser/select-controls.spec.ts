@@ -69,3 +69,54 @@ test('les options des filtres du Radar tiennent à 320 px en FR et EN', async ({
     }
   }
 });
+
+test('les titres longs du Radar restent entiers dans le filtre et ses options à 320 px', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 844 });
+  for (const colorScheme of ['light', 'dark'] as const) {
+    await page.emulateMedia({ colorScheme });
+    for (const path of ['/radar/', '/en/radar/']) {
+      await page.goto(path);
+      const filter = page.locator('#chron-evenement');
+      await filter.scrollIntoViewIfNeeded();
+      await expect(filter).toBeEnabled();
+      await page.evaluate(() => document.fonts.ready);
+      const longest = await filter.evaluate(
+        (select: HTMLSelectElement) =>
+          Array.from(select.options).reduce((a, b) =>
+            a.label.length >= b.label.length ? a : b,
+          ).value,
+      );
+      const singleLineHeight = (await filter.boundingBox())!.height;
+      await filter.selectOption(longest);
+      await expect(filter).toHaveValue(longest);
+      expect((await filter.boundingBox())!.height).toBeGreaterThan(
+        singleLineHeight,
+      );
+      await filter.press('Space');
+      await expect(page.locator('#chron-evenement:open')).toBeVisible();
+      const option = filter.locator('option:checked');
+      const title = await option.evaluate((el) => {
+        const range = document.createRange();
+        range.selectNodeContents(el);
+        const box = el.getBoundingClientRect();
+        const lines = [...range.getClientRects()];
+        return {
+          lines: lines.length,
+          fits: lines.every(
+            (line) => line.left >= box.left && line.right <= box.right,
+          ),
+        };
+      });
+      expect(title.lines).toBeGreaterThan(1);
+      expect(title.fits).toBe(true);
+      await page.keyboard.press('Escape');
+      await expect(page.locator('#chron-evenement:open')).toHaveCount(0);
+      await expect(filter).toBeFocused();
+      expect(
+        await page.evaluate(() => document.documentElement.scrollWidth),
+      ).toBe(320);
+    }
+  }
+});
