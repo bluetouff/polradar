@@ -60,6 +60,7 @@
     }
   }
   :root[data-appearance='dark'] {
+    --select-chevron-image: url('../assets/chevron-down-light.svg?no-inline');
     color-scheme: dark;
     background: var(--paper);
     --paper: #303238;
@@ -196,11 +197,6 @@
     [fill='#466da5'] {
       fill: var(--carbon-signal);
     }
-  }
-  [data-appearance='dark'] select {
-    appearance: auto;
-    background-image: none;
-    padding-inline-end: 0.6rem;
   }
   [data-appearance='dark'] :is(input, textarea)::placeholder {
     color: var(--carbon-gray);

@@ -119,7 +119,8 @@
 .studio-controls select {
   font: inherit;
   font-size: 0.9rem;
-  padding: 0.63rem 2rem 0.63rem 0.65rem;
+  padding-block: 0.63rem;
+  padding-inline-start: 0.65rem;
   min-height: 44px;
 }
 .studio-controls textarea {
@@ -240,11 +241,12 @@
 .studio-zoom button {
   min-height: 44px;
   max-width: 100%;
-  padding: 0.4rem 0.7rem;
+  padding-block: 0.4rem;
+  padding-inline: 0.7rem var(--select-padding-end, 0.7rem);
   border: 1px solid var(--carbon-edge, #93b2b7);
   border-radius: 0.35rem;
   color: var(--carbon-bright, #173543);
-  background: var(--carbon-surface, #f9fcfc);
+  background-color: var(--carbon-surface, #f9fcfc);
   font: inherit;
 }
 .studio-enlarge button,

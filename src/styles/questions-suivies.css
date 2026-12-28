@@ -183,7 +183,8 @@
   color: var(--ink);
   background-color: var(--white);
   font: inherit;
-  padding: 0.4rem;
+  padding-block: 0.4rem;
+  padding-inline-start: 0.4rem;
   max-width: 100%;
   min-height: 44px;
 }

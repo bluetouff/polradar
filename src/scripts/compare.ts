@@ -294,15 +294,14 @@ function start() {
     const questionPath = subject
       ? '/questions/' + subject.value + '/'
       : '/questions/';
-    const subjectTheme = subject
-      ? Array.from(themeSelect.options).find(
-          (option) => option.value === subject.dataset.theme,
-        )
-      : undefined;
+    const subjectThemeId = subject?.closest('optgroup')?.dataset.theme;
+    const subjectTheme = Array.from(themeSelect.options).find(
+      (option) => option.value === subjectThemeId,
+    );
     themeSelect.disabled = Boolean(subject);
     archives.disabled = Boolean(subject);
     archives.parentElement!.hidden = Boolean(subject);
-    const themeId = subject?.dataset.theme ?? theme.value;
+    const themeId = subjectThemeId ?? theme.value;
     gallery.refresh(active, themeId);
     const includeArchives = !subject && archives.checked;
     heading.textContent = subject?.text ?? theme.text;

@@ -566,15 +566,15 @@
   width: 100%;
   min-width: 0;
   min-height: 2.75rem;
-  appearance: auto;
   border-radius: 0.2rem;
   border: 1px solid var(--line);
   margin-top: 0.12rem;
-  background: var(--sheet);
+  background-color: var(--sheet);
   color: var(--ink);
   font-weight: 620;
   font-size: 1rem;
-  padding: 0.36rem;
+  padding-block: 0.36rem;
+  padding-inline-start: 0.36rem;
 }
 .rf .rf-top {
   background: var(--rf-wash);

@@ -115,7 +115,8 @@
   background-color: var(--white);
   color: var(--ink);
   font-size: 1rem;
-  padding: 0.35rem 2.45rem 0.35rem 0.5rem;
+  padding-block: 0.35rem;
+  padding-inline-start: 0.5rem;
   text-overflow: ellipsis;
   margin-top: 0.22rem;
 }

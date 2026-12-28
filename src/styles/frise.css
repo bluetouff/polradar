@@ -295,11 +295,12 @@
 .fil form :is(select, input, button) {
   min-width: 0;
   max-width: 100%;
-  background: var(--white);
+  background-color: var(--white);
   color: var(--ink);
   border: 1px solid var(--muted);
   border-radius: 0.32rem;
-  padding: 0.5rem;
+  padding-block: 0.5rem;
+  padding-inline: 0.5rem var(--select-padding-end, 0.5rem);
   min-height: 44px;
   font-size: 1rem;
   font-weight: 450;

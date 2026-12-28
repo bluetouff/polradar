@@ -36,9 +36,10 @@
 #rm :is(select, button, input[type='date']) {
   border: 1px solid var(--carbon-edge, #799597);
   border-radius: 0.28rem;
-  background: var(--sheet);
+  background-color: var(--sheet);
   min-height: 44px;
-  padding: 0.48rem 0.6rem;
+  padding-block: 0.48rem;
+  padding-inline: 0.6rem var(--select-padding-end, 0.6rem);
   font-weight: 600;
   line-height: 1.25;
   font-size: 1rem;

@@ -150,10 +150,11 @@ const en = language === 'en';
   select {
     min-width: 0;
     max-width: 100%;
-    padding: 0.55rem 0.7rem;
+    padding-block: 0.55rem;
+    padding-inline: 0.7rem var(--select-padding-end, 0.7rem);
     border: 1px solid var(--line);
     border-radius: 0.3rem;
-    background: var(--sheet);
+    background-color: var(--sheet);
     color: var(--ink);
     min-height: 2.75rem;
   }

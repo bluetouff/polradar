@@ -73,7 +73,8 @@
 .cq-form select,
 .cq-form button {
   min-height: 2.75rem;
-  padding: 0.38rem 0.55rem;
+  padding-block: 0.38rem;
+  padding-inline: 0.55rem var(--select-padding-end, 0.55rem);
   border: 1px solid var(--carbon-edge, #849ca4);
   border-radius: 0.26rem;
   font-family: inherit;
@@ -81,7 +82,7 @@
   font-size: 1rem;
   min-width: 0;
   width: 100%;
-  background: var(--carbon-surface, #fff);
+  background-color: var(--carbon-surface, #fff);
   color: var(--ink);
   text-overflow: ellipsis;
   cursor: pointer;

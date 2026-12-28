@@ -261,7 +261,8 @@
 .scope-filter select {
   min-height: 2.5rem;
   max-width: 100%;
-  padding: 0.4rem 2.6rem 0.4rem 0.75rem;
+  padding-block: 0.4rem;
+  padding-inline-start: 0.75rem;
   background-color: var(--carbon-surface, #fff);
   border-radius: 0.35rem;
 }

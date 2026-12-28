@@ -129,7 +129,8 @@
 }
 .rx-field select,
 .rx-field input {
-  padding: 0.48rem 0.4rem;
+  padding-block: 0.48rem;
+  padding-inline: 0.4rem var(--select-padding-end, 0.4rem);
   min-width: 0;
   width: 100%;
   max-width: 100%;
@@ -141,7 +142,7 @@
   accent-color: var(--sea);
   border: 1px solid var(--carbon-edge, #748987);
   border-radius: 0.2rem;
-  background: var(--carbon-surface, white);
+  background-color: var(--carbon-surface, white);
   min-height: 2.6rem;
 }
 .rx-field input[type='range'] {
@@ -424,7 +425,7 @@
     margin-top: 0.45rem;
   }
   .rx-field select {
-    padding-inline: 0.25rem;
+    padding-inline-start: 0.25rem;
   }
   .rx-matrix table {
     font-size: 0.86rem;

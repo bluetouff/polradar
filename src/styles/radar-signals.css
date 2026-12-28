@@ -78,12 +78,13 @@
 .rs :is(button, select) {
   font: inherit;
   color: var(--rb-ink);
-  padding: 0.52rem 0.7rem;
+  padding-block: 0.52rem;
+  padding-inline: 0.7rem var(--select-padding-end, 0.7rem);
   max-width: 100%;
   min-width: 0;
   border: 1px solid var(--carbon-edge, #88999b);
   border-radius: 0.22rem;
-  background: var(--carbon-surface, #fff);
+  background-color: var(--carbon-surface, #fff);
   cursor: pointer;
   min-height: 2.55rem;
 }
@@ -264,7 +265,7 @@
     grid-column: 1/-1;
   }
   .rs select {
-    padding-inline: 0.25rem;
+    padding-inline-start: 0.25rem;
   }
   .rs-map th:first-child {
     min-width: 6.7rem;
