@@ -8,6 +8,7 @@ import RadarVariationLink from '../../components/RadarVariationLink.astro';
 import RadarPairs from '../../components/RadarPairs.astro';
 import RadarChronology from '../../components/RadarChronology.astro';
 import RadarContext from '../../components/RadarContext.astro';
+import RadarSelectFallback from '../../components/RadarSelectFallback.astro';
 import { formatDate } from '../../lib/data';
 import {
   asOf,
@@ -80,6 +81,7 @@ const previous = radarCore.archives.find(
     href="/radar/rss.xml"
   />
   <div class="radar radar-home">
+    <RadarSelectFallback />
     <header class="radar-intro radar-overview radar-mast">
       <div class="radar-edition">
         <h1>Le Radar</h1>

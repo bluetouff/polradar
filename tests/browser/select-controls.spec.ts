@@ -120,3 +120,67 @@ test('les titres longs du Radar restent entiers dans le filtre et ses options à
     }
   }
 });
+
+test('le sélecteur de secours du Radar conserve les titres et les liens à 320 px', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 844 });
+  await page.addInitScript(() => {
+    const supports = CSS.supports.bind(CSS);
+    CSS.supports = (...args: [string, string?]) =>
+      args[0] === 'appearance: base-select'
+        ? false
+        : args[1] === undefined
+          ? supports(args[0])
+          : supports(args[0], args[1]);
+  });
+  for (const [path, name] of [
+    ['/radar/', 'Événement ou document (facultatif)'],
+    ['/en/radar/', 'Event or document (optional)'],
+  ]) {
+    for (const colorScheme of ['light', 'dark'] as const) {
+      await page.emulateMedia({ colorScheme });
+      await page.goto(path + '#chronologie');
+      const source = page.locator('#chron-evenement');
+      const trigger = page.locator(
+        '#chron-evenement + [data-radar-legacy-select]',
+      );
+      await expect(trigger).toBeEnabled();
+      await expect(source).toBeHidden();
+      const start = await source.inputValue();
+      const longest = await source.evaluate(
+        (select: HTMLSelectElement) =>
+          Array.from(select.options)
+            .map(({ label, value }) => ({ label, value }))
+            .sort((a, b) => b.label.length - a.label.length)[0],
+      );
+      await trigger.press('Enter');
+      const dialog = page.getByRole('dialog', { name, exact: true });
+      await expect(dialog).toBeVisible();
+      const choice = dialog.getByRole('button', {
+        name: longest.label,
+        exact: true,
+      });
+      const lines = await choice.evaluate((button) => {
+        const range = document.createRange();
+        range.selectNodeContents(button);
+        const bounds = button.getBoundingClientRect();
+        return [...range.getClientRects()].filter(
+          (line) => line.left >= bounds.left && line.right <= bounds.right,
+        ).length;
+      });
+      expect(lines).toBeGreaterThan(1);
+      await choice.press('Enter');
+      await expect(dialog).toBeHidden();
+      await expect(source).toHaveValue(longest.value);
+      await expect(trigger).toHaveText(longest.label);
+      await expect(trigger).toBeFocused();
+      await page.goBack();
+      await expect(source).toHaveValue(start);
+      await expect(trigger).not.toHaveText(longest.label);
+      expect(
+        await page.evaluate(() => document.documentElement.scrollWidth),
+      ).toBe(320);
+    }
+  }
+});
