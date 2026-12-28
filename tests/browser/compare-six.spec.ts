@@ -374,7 +374,9 @@ test('les menus des comparateurs réservent le même espace au chevron sur mobil
         await expect(menu).toHaveCSS('padding-inline-end', '44.8px');
         await expect(menu).toHaveCSS(
           'background-image',
-          colorScheme === 'dark' ? /chevron-down-light/ : /chevron-down[._-]/,
+          colorScheme === 'dark'
+            ? /data:image\/svg\+xml.*fafafa/i
+            : /data:image\/svg\+xml.*202a32/i,
         );
       }
     }

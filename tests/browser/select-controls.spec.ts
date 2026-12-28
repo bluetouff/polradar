@@ -18,11 +18,17 @@ test('les menus natifs réservent la même place au chevron en FR et EN', async 
     await expect(select).toBeVisible();
     await expect(select).toHaveCSS('padding-inline-end', '44.8px');
     await expect(select).toHaveCSS('background-position-x', /14\.4px/);
-    await expect(select).toHaveCSS('background-image', /chevron-down-light/);
+    await expect(select).toHaveCSS(
+      'background-image',
+      /data:image\/svg\+xml.*fafafa/i,
+    );
   }
   const select = page.locator(controls.at(-1)![1]);
   await page.emulateMedia({ colorScheme: 'light' });
-  await expect(select).toHaveCSS('background-image', /chevron-down[._-]/);
+  await expect(select).toHaveCSS(
+    'background-image',
+    /data:image\/svg\+xml.*202a32/i,
+  );
   await page.emulateMedia({ forcedColors: 'active' });
   await expect(select).toHaveCSS('appearance', 'auto');
   await expect(select).toHaveCSS('background-image', 'none');

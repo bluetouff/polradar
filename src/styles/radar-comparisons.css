@@ -220,6 +220,8 @@
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
+  min-inline-size: 0;
+  max-inline-size: 100%;
   min-height: 2.5rem;
   line-height: 1.25;
   cursor: pointer;
