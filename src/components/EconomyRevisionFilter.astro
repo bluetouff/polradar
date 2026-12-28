@@ -68,6 +68,22 @@ const unavailable = en
     ),
 )}
 
+<script>
+  if (new URLSearchParams(location.search).get('view') === 'revised') {
+    const revised = document.querySelector<HTMLInputElement>(
+      '.economy-filter input[value="revised"]',
+    );
+    const target = document.getElementById(location.hash.slice(1));
+    if (
+      revised &&
+      (!location.hash || target?.matches('.economy-card[data-revised] h4'))
+    ) {
+      revised.checked = true;
+      target?.focus();
+    }
+  }
+</script>
+
 <style>
   .economy-filter {
     display: none;

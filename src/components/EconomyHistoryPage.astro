@@ -5,7 +5,11 @@ import EconomyChangeRows from './EconomyChangeRows.astro';
 import { economy } from '../lib/economy-data';
 import { sameEconomyScope } from '../lib/economy-changes.mjs';
 import { englishEconomyTitle } from '../lib/english-economy';
-import { readEconomyRevisionHistory } from '../lib/economy-history.mjs';
+import {
+  economyCardId,
+  economyRevisionIds,
+  readEconomyRevisionHistory,
+} from '../lib/economy-history.mjs';
 
 interface Props {
   language?: 'fr' | 'en';
@@ -107,9 +111,19 @@ const interval =
                 {title}
               </h2>
               {series.has(id) && (
-                <a class="revision-series" href={`${root}${id}/`}>
-                  {t('Voir la série', 'View series')} <Icon name="arrow" />
-                </a>
+                <div class="revision-actions">
+                  <a
+                    class="revision-back"
+                    href={`${root}${economyRevisionIds.has(id) ? '?view=revised' : ''}#${economyCardId(id)}`}
+                    aria-describedby={id}
+                  >
+                    <Icon name="arrow" />{' '}
+                    {t('Retour à la carte', 'Back to card')}
+                  </a>
+                  <a href={`${root}${id}/`}>
+                    {t('Voir la série', 'View series')} <Icon name="arrow" />
+                  </a>
+                </div>
               )}
             </header>
             <EconomyChangeRows changes={revisions.slice(0, limit)} {language} />
@@ -232,17 +246,27 @@ const interval =
   h2 {
     font-size: 1.03rem;
   }
-  .revision-series {
+  .revision-actions {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 0.8rem;
+  }
+  .revision-actions a {
     display: inline-flex;
     align-items: center;
     gap: 0.32rem;
+    min-block-size: 1.65rem;
     color: var(--ink);
     font-size: 0.82rem;
     text-underline-offset: 0.18em;
   }
-  .revision-series .icon {
+  .revision-actions :global(.icon) {
     width: 0.85rem;
     height: 0.85rem;
+    flex: none;
+  }
+  .revision-back :global(.icon) {
+    rotate: 180deg;
   }
   summary {
     min-height: 2.75rem;
