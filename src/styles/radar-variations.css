@@ -107,8 +107,9 @@
   font-size: 1rem;
   border-radius: 0.32rem;
   border: 1px solid var(--carbon-edge, #758f97);
-  padding: 0.43rem 0.62rem;
-  background: var(--carbon-surface, white);
+  padding-block: 0.43rem;
+  padding-inline: 0.62rem var(--select-padding-end, 0.62rem);
+  background-color: var(--carbon-surface, white);
   min-width: 0;
   width: 100%;
   max-width: 100%;

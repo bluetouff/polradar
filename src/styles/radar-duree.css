@@ -81,10 +81,11 @@
   color: inherit;
   font-size: 1rem;
   font-weight: 500;
-  background: var(--carbon-surface, #fff);
+  background-color: var(--carbon-surface, #fff);
   border: 1px solid var(--carbon-edge, #77919a);
   border-radius: 0.3rem;
-  padding: 0.46rem 0.4rem;
+  padding-block: 0.46rem;
+  padding-inline-start: 0.4rem;
   cursor: pointer;
   text-overflow: ellipsis;
 }

@@ -696,7 +696,6 @@
     .dossier-select select {
       width: 100%;
       min-width: 0;
-      padding-inline-end: 2.6rem;
     }
     main > :is(.page-title, .registry-heading, .divergence-heading) {
       padding: 1rem 0.8rem;

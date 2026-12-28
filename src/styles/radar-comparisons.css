@@ -226,8 +226,8 @@
 }
 .radar-table-controls select {
   inline-size: auto;
-  padding: 0.35rem 2rem 0.35rem 0.58rem;
-  background-position: right 0.55rem center;
+  padding-block: 0.35rem;
+  padding-inline-start: 0.58rem;
   min-block-size: 2.35rem;
   color: var(--ink);
   font-weight: 600;

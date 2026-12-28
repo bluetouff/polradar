@@ -247,10 +247,11 @@ const t = (fr: string, en: string) => (language === 'en' ? en : fr);
     width: 100%;
     min-width: 0;
     min-height: 2.75rem;
-    padding: 0.45rem 0.62rem;
+    padding-block: 0.45rem;
+    padding-inline: 0.62rem var(--select-padding-end, 0.62rem);
     border: 1px solid var(--carbon-edge, #a3b6b0);
     border-radius: 0.4rem;
-    background: var(--carbon-surface, #f9fbf8);
+    background-color: var(--carbon-surface, #f9fbf8);
     color: var(--ink);
     font: inherit;
   }

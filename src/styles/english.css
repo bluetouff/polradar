@@ -117,7 +117,8 @@
     background-color: var(--sheet);
     border: 1px solid var(--carbon-edge, #91aeb2);
     border-radius: var(--surface-radius);
-    padding: 0.3rem 0.55rem;
+    padding-block: 0.3rem;
+    padding-inline: 0.55rem var(--select-padding-end, 0.55rem);
     font: 400 1rem/1.25 var(--sans);
   }
   .en-sources {

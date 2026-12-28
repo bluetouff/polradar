@@ -49,12 +49,13 @@
 .rv button {
   font-size: 1rem;
   min-height: 44px;
-  background: var(--carbon-surface, white);
+  background-color: var(--carbon-surface, white);
   color: var(--ink);
   border: 1px solid var(--carbon-edge, #769392);
   border-radius: 0.28rem;
   font-weight: 400;
-  padding: 0.5rem 0.7rem;
+  padding-block: 0.5rem;
+  padding-inline: 0.7rem var(--select-padding-end, 0.7rem);
   max-width: 100%;
 }
 .rv select {

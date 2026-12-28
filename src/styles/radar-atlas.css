@@ -419,11 +419,12 @@
   font-weight: 600;
 }
 .ba-select select {
-  background: var(--carbon-surface, white);
+  background-color: var(--carbon-surface, white);
   border: 1px solid var(--carbon-edge, #718787);
   border-radius: 0.32rem;
   color: var(--ink);
-  padding: 0.6rem;
+  padding-block: 0.6rem;
+  padding-inline-start: 0.6rem;
   max-width: 100%;
   min-height: 2.85rem;
 }

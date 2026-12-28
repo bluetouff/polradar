@@ -47,6 +47,9 @@
 
 @layer base {
   :root {
+    --select-chevron-inset: 0.9rem;
+    --select-chevron-size: 14px;
+    --select-chevron-image: url('../assets/chevron-down.svg?no-inline');
     --paper: #f6f3eb;
     --white: #fff;
     --ink: #173746;
@@ -137,18 +140,22 @@
   }
   select {
     width: 100%;
+  }
+  select:where(:not([multiple], [size]:not([size='1']))) {
+    --select-padding-end: 2.8rem;
     appearance: none;
-    padding-inline: 0.9rem 2.8rem;
-    background-image: url('../assets/chevron-down.svg?no-inline');
+    padding-inline: 0.9rem var(--select-padding-end);
+    background-image: var(--select-chevron-image);
     background-repeat: no-repeat;
-    background-position: right 0.9rem center;
-    background-size: 14px 14px;
+    background-position: right var(--select-chevron-inset) center;
+    background-size: var(--select-chevron-size) var(--select-chevron-size);
+    text-overflow: ellipsis;
   }
   @media (forced-colors: active) {
-    select {
+    select:where(:not([multiple], [size]:not([size='1']))) {
+      --select-padding-end: 0.9rem;
       appearance: auto;
       background-image: none;
-      padding-inline-end: 0.9rem;
     }
   }
   hr {

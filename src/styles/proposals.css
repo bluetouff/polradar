@@ -52,7 +52,8 @@
     font: inherit;
     min-width: 0;
     width: 100%;
-    padding: 12px 42px 12px 12px;
+    padding-block: 12px;
+    padding-inline-start: 12px;
   }
   .evidence-picker > a {
     display: flex;
@@ -933,7 +934,6 @@
     border-color: var(--carbon-edge, #9db4bf);
     border-radius: 0.4rem;
     min-height: 2.75rem;
-    padding-inline-end: 2.7rem;
   }
   .comparison-reading {
     margin: 1rem 0;
