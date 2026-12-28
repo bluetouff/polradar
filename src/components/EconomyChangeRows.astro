@@ -6,7 +6,12 @@ import {
   printedNumber,
 } from '../lib/economy.mjs';
 import type { compareEconomySnapshots } from '../lib/economy-changes.mjs';
-import { newEconomyFigureId } from '../lib/economy-history.mjs';
+import {
+  economyCardId,
+  economyRevisionIds,
+  newEconomyFigureId,
+} from '../lib/economy-history.mjs';
+import Icon from './Icon.astro';
 import {
   englishEconomyTitle,
   englishObservationFlag,
@@ -24,6 +29,7 @@ const { changes, language = 'fr' } = Astro.props;
 const en = language === 'en';
 const t = (fr: string, english: string) => (en ? english : fr);
 const locale = t('fr-FR', 'en-GB');
+const cardLabel = t('Retour à la carte', 'Back to card');
 const date = new Intl.DateTimeFormat(locale, {
   dateStyle: 'medium',
   timeZone: 'Europe/Paris',
@@ -41,6 +47,7 @@ const flag = en ? englishObservationFlag : observationFlag;
       const title = en && englishEconomyTitle(definition.id);
       const target =
         kind === 'new' ? newEconomyFigureId(definition.id, period) : undefined;
+      const newOnly = target && !economyRevisionIds.has(definition.id);
       const newStatus =
         old?.value != null &&
         next?.value != null &&
@@ -107,6 +114,26 @@ const flag = en ? englishObservationFlag : observationFlag;
             ) : (
               currentStatus && <p>{currentStatus}</p>
             )}
+            {target && (
+              <a
+                class:list={[
+                  'change-return',
+                  { 'change-return-new-only': newOnly },
+                ]}
+                href={`#${economyCardId(definition.id)}`}
+                aria-label={`${cardLabel} · ${title || definition.title}`}
+              >
+                <Icon name="arrow" /> {cardLabel}
+              </a>
+            )}
+            {newOnly && (
+              <a
+                class="change-return change-return-index"
+                href={t('#indicateurs', '#indicators')}
+              >
+                <Icon name="arrow" /> {t('Retour aux cartes', 'Back to cards')}
+              </a>
+            )}
           </div>
         </li>
       );
@@ -141,6 +168,27 @@ const flag = en ? englishObservationFlag : observationFlag;
     font-weight: 600;
     font-size: 0.88rem;
     text-underline-offset: 0.18em;
+  }
+  .change-return {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    min-block-size: 1.5rem;
+    font-size: 0.78rem;
+  }
+  .change-return :global(.icon) {
+    inline-size: 0.75rem;
+    block-size: 0.75rem;
+    transform: rotate(180deg);
+  }
+  .change-return-index,
+  :global(.economy-atlas:has(.economy-filter [value='revised']:checked))
+    .change-return-new-only {
+    display: none;
+  }
+  :global(.economy-atlas:has(.economy-filter [value='revised']:checked))
+    .change-return-index {
+    display: inline-flex;
   }
   .change-date {
     color: var(--ink);

@@ -424,7 +424,7 @@ test('Économie place les finances publiques avant les courbes et relie l’hist
   ).toBeLessThanOrEqual(320);
 });
 
-test('les filtres et badges mènent aux nouveaux chiffres et révisions du relevé en FR et EN', async ({
+test('les badges mènent aux chiffres et le retour à la carte conserve le filtre en FR et EN', async ({
   page,
 }) => {
   for (const {
@@ -437,6 +437,9 @@ test('les filtres et badges mènent aux nouveaux chiffres et révisions du relev
     newLabel,
     newBadgeLabel,
     newGroup,
+    backLabel,
+    backToCatalogue,
+    catalogueAnchor,
     noResults,
     noNewResults,
   } of [
@@ -450,6 +453,9 @@ test('les filtres et badges mènent aux nouveaux chiffres et révisions du relev
       newLabel: 'Nouveaux',
       newBadgeLabel: 'Nouveau',
       newGroup: 'Nouveaux chiffres',
+      backLabel: 'Retour à la carte',
+      backToCatalogue: 'Retour aux cartes',
+      catalogueAnchor: '#indicateurs',
       noResults: /Aucun indicateur révisé|Aucune comparaison fiable/,
       noNewResults: /Aucun nouveau chiffre|Aucune comparaison fiable/,
     },
@@ -463,6 +469,9 @@ test('les filtres et badges mènent aux nouveaux chiffres et révisions du relev
       newLabel: 'New',
       newBadgeLabel: 'New',
       newGroup: 'New figures',
+      backLabel: 'Back to card',
+      backToCatalogue: 'Back to cards',
+      catalogueAnchor: '#indicators',
       noResults: /No indicators were revised|No reliable comparison available/,
       noNewResults: /No new figures|No reliable comparison available/,
     },
@@ -576,6 +585,10 @@ test('les filtres et badges mènent aux nouveaux chiffres et révisions du relev
         ).toBeVisible();
       }
       const badge = newBadges.first();
+      const cardHeading = visibleCards
+        .first()
+        .getByRole('heading', { level: 4 });
+      const cardId = await cardHeading.getAttribute('id');
       await expect(badge).toHaveText(newBadgeLabel);
       const fragment = (await badge.getAttribute('href'))!;
       await badge.press('Enter');
@@ -583,6 +596,15 @@ test('les filtres et badges mènent aux nouveaux chiffres et révisions du relev
       const target = newFigures.locator(`[id="${fragment.slice(1)}"]`);
       await expect(target).toBeFocused();
       await expect(target.locator('.change-value strong')).toHaveText(/^-?\d/);
+      const back = target.getByRole('link', {
+        name: new RegExp(`^${backLabel} ·`),
+      });
+      await expect(back).toHaveAttribute('href', `#${cardId}`);
+      await back.press('Enter');
+      await expect(page).toHaveURL(`${root}#${cardId}`);
+      await expect(cardHeading).toBeFocused();
+      await expect(newRadio).toBeChecked();
+      await expect(visibleCards).toHaveCount(newSeriesLinks.length);
     } else {
       await expect(emptyResult).toHaveText(noNewResults);
     }
@@ -592,6 +614,22 @@ test('les filtres et badges mènent aux nouveaux chiffres et révisions du relev
     await expect(visibleCards).toHaveCount(economy.series.length);
     await expect(page.locator('.economy-toc')).toBeVisible();
     await allRadio.press('ArrowRight');
+
+    const newOnly = newSeriesLinks.find(
+      (href) => !ids.includes(href.split('/').at(-2)),
+    );
+    if (newOnly) {
+      const target = newFigures.locator(
+        `[id="${newAnchors[newOnly].slice(1)}"]`,
+      );
+      await target
+        .getByRole('link', { name: backToCatalogue, exact: true })
+        .press('Enter');
+      await expect(page).toHaveURL(`${root}${catalogueAnchor}`);
+      await expect(page.locator(catalogueAnchor)).toBeFocused();
+      await expect(revisedRadio).toBeChecked();
+      await expect(visibleCards).toHaveCount(destinations.length);
+    }
 
     if (destinations.length) {
       const badge = catalogueBadges.first();
