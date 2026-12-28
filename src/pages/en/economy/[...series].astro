@@ -9,6 +9,7 @@ import EconomyObservations from '../../../components/EconomyObservations.astro';
 import EconomyRevisionBadge from '../../../components/EconomyRevisionBadge.astro';
 import EconomyRevisionFilter from '../../../components/EconomyRevisionFilter.astro';
 import {
+  economyCardId,
   economyNewPeriods,
   economyRevisionIds,
 } from '../../../lib/economy-history.mjs';
@@ -204,7 +205,7 @@ const chart = row && studioItems.find(({ id }) => id === 'economie-' + row.id);
                     }
                   >
                     <div class="economy-card-heading">
-                      <h4>
+                      <h4 id={economyCardId(item.id)} tabindex="-1">
                         <a href={'/en/economy/' + item.id + '/'}>
                           {item.title} <Icon name="arrow" />
                         </a>

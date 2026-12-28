@@ -132,6 +132,12 @@ export function navigationFor(path: string, section: string) {
   };
 }
 
+const communeNavigation = {
+  url: '/territoires/',
+  label: 'Ma commune',
+  sections: ['/territoires/'],
+};
+
 export const primaryNavigation = [
   {
     url: '/candidats/',
@@ -177,6 +183,7 @@ export const primaryNavigation = [
     label: 'Votes et faits',
     sections: ['/votes/', '/dossiers/'],
   },
+  communeNavigation,
   { url: '/suivi/', label: 'Mon suivi', sections: ['/suivi/'] },
 ];
 
@@ -195,5 +202,5 @@ export const frontNavigation = [
   { url: '/radar/', label: 'Le Radar' },
   { url: '/economie/', label: 'Économie' },
   { url: '/votes/', label: 'Votes' },
-  { url: '/territoires/', label: 'Ma commune' },
+  communeNavigation,
 ];

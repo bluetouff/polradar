@@ -83,6 +83,10 @@ export function newEconomyFigureId(id, period) {
   return `nouveau-${id}-${period}`;
 }
 
+export function economyCardId(id) {
+  return `carte-${id}`;
+}
+
 export function readEconomyRevisionHistory() {
   return economyRevisionHistory(current, trackedEconomySnapshots());
 }

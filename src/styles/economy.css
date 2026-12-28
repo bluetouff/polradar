@@ -532,6 +532,7 @@
 }
 .economy-card .economy-card-heading h4 {
   margin: 0;
+  scroll-margin-block-start: 0.8rem;
 }
 .economy-atlas .economy-card :is(h3, h4) a {
   color: var(--carbon-bright, #153644);

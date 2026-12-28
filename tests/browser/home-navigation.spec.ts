@@ -346,6 +346,40 @@ test('Explorer indique la page actuelle sans JavaScript à 320 × 568', async ({
   }
 });
 
+test('Ma commune est accessible depuis les pages intérieures au clavier et sans JavaScript', async ({
+  browser,
+  baseURL,
+}) => {
+  const page = await browser.newPage({ baseURL, javaScriptEnabled: false });
+  try {
+    for (const width of [320, 768, 1440]) {
+      await page.setViewportSize({ width, height: 800 });
+      await page.goto('/economie/');
+      const mobile = width === 320;
+      const explorer = page.locator('.site-directory summary');
+      const navigation = page.getByRole('navigation', {
+        name: mobile ? 'Rubriques et outils' : 'Navigation principale',
+      });
+      if (mobile) await explorer.press('Enter');
+      const commune = navigation.getByRole('link', {
+        name: 'Ma commune',
+        exact: true,
+      });
+      await expect(commune).toHaveAttribute('href', '/territoires/');
+      await expect(commune).toBeVisible();
+      await commune.press('Enter');
+      await expect(page).toHaveURL('/territoires/');
+      if (mobile) await explorer.press('Enter');
+      await expect(commune).toHaveAttribute('aria-current', 'page');
+      expect(
+        await page.evaluate(() => document.documentElement.scrollWidth),
+      ).toBeLessThanOrEqual(width);
+    }
+  } finally {
+    await page.close();
+  }
+});
+
 test('Explorer complète les liens principaux et donne accès à l’annuaire', async ({
   page,
 }) => {
