@@ -383,6 +383,7 @@
     .radar-home select::picker(select) {
       inline-size: anchor-size(width);
       max-inline-size: calc(100vw - 2 * var(--content-gutter));
+      max-block-size: min(22rem, 45dvh);
       min-inline-size: 0;
       border: 1px solid var(--line);
       background: var(--white);
