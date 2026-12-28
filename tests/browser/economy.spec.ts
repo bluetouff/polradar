@@ -635,15 +635,84 @@ test('les badges mènent aux chiffres et le retour à la carte conserve le filtr
       const badge = catalogueBadges.first();
       await expect(badge).toHaveText(label);
       const target = (await badge.getAttribute('href'))!;
+      const cardId = `carte-${target.split('#')[1]}`;
       await badge.press('Enter');
       await expect(page).toHaveURL(target);
-      await expect(
-        page.locator(`[id="${target.split('#')[1]}"]`),
-      ).toBeFocused();
+      const revisionHeading = page.locator(`[id="${target.split('#')[1]}"]`);
+      await expect(revisionHeading).toBeFocused();
+      const back = page
+        .getByRole('region', { name: await revisionHeading.innerText() })
+        .getByRole('link', { name: backLabel, exact: true });
+      await back.press('Enter');
+      await expect(page).toHaveURL(`${root}?view=revised#${cardId}`);
+      await expect(page.locator(`[id="${cardId}"]`)).toBeFocused();
     } else {
       await expect(emptyResult).toHaveText(noResults);
     }
   }
+});
+
+test.describe('retour depuis l’historique des révisions', () => {
+  test.use({ javaScriptEnabled: true });
+
+  test('le lien restaure le filtre Révisés et le focus sur la carte en FR et EN', async ({
+    page,
+  }) => {
+    for (const [root, archive, backLabel, width] of [
+      ['/economie/', 'historique/', 'Retour à la carte', 320],
+      ['/en/economy/', 'history/', 'Back to card', 1440],
+    ] as const) {
+      await page.setViewportSize({ width, height: 840 });
+      await page.goto(root);
+      const catalogue = page.locator('.economy-catalogue-section');
+      const revised = catalogue.locator('input[value="revised"]');
+      const all = catalogue.locator('input[value="all"]');
+      const visibleCards = catalogue.locator('.economy-card:visible');
+      await revised.check();
+      const count = await visibleCards.count();
+      if (count) {
+        const card = visibleCards.last();
+        const heading = card.getByRole('heading', { level: 4 });
+        const cardId = await heading.getAttribute('id');
+        const title = await heading.innerText();
+        const badge = card.locator('.revision-badge');
+        const destination = (await badge.getAttribute('href'))!;
+        await badge.press('Enter');
+        await expect(page).toHaveURL(destination);
+        const back = page
+          .getByRole('region', { name: title, exact: true })
+          .getByRole('link', { name: backLabel, exact: true });
+        await expect(back).toBeVisible();
+        expect(
+          await page.evaluate(() => document.documentElement.scrollWidth),
+        ).toBeLessThanOrEqual(width);
+        await back.press('Enter');
+        await expect(page).toHaveURL(`${root}?view=revised#${cardId}`);
+        await expect(revised).toBeChecked();
+        await expect(visibleCards).toHaveCount(count);
+        const target = page.locator(`[id="${cardId}"]`);
+        await expect(target).toBeFocused();
+        await expect(target).toBeInViewport();
+        await revised.press('ArrowLeft');
+        await expect(all).toBeChecked();
+        await expect(visibleCards).toHaveCount(economy.series.length);
+      }
+
+      await page.goto(`${root}${archive}`);
+      const historical = page
+        .getByRole('link', { name: backLabel, exact: true })
+        .and(page.locator(`[href^="${root}#carte-"]`))
+        .first();
+      if (await historical.count()) {
+        const destination = (await historical.getAttribute('href'))!;
+        await historical.press('Enter');
+        await expect(page).toHaveURL(destination);
+        await expect(all).toBeChecked();
+        await expect(page.locator('h4:target')).toBeFocused();
+        await expect(page.locator('h4:target')).toBeInViewport();
+      }
+    }
+  });
 });
 
 test('l’édition anglaise donne accès aux mêmes graphiques et révisions', async ({
