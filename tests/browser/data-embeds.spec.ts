@@ -315,6 +315,7 @@ test('les rubriques complètes restent accessibles au clavier depuis une fiche s
       'Économie',
       'Campagne',
       'Votes et faits',
+      'Ma commune',
       'Mon suivi',
     ]);
     const summary = page.locator('.site-directory summary');
