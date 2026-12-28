@@ -652,8 +652,64 @@ test('les badges mènent aux chiffres et le retour à la carte conserve le filtr
   }
 });
 
-test.describe('retour depuis l’historique des révisions', () => {
+test.describe('filtres Économie et historique des révisions', () => {
   test.use({ javaScriptEnabled: true });
+
+  test('les vues Révisés et Nouveaux survivent au rechargement et au partage en FR et EN', async ({
+    page,
+    context,
+  }) => {
+    for (const [root, anchor, width] of [
+      ['/economie/', '#indicateurs', 320],
+      ['/en/economy/', '#indicators', 1440],
+    ] as const) {
+      await page.setViewportSize({ width, height: 840 });
+      await page.goto(`${root}?source=partage${anchor}`);
+      const catalogue = page.locator('.economy-catalogue-section');
+      const cards = catalogue.locator('.economy-card:visible');
+      const all = catalogue.locator('input[value="all"]');
+      await expect(all).toBeChecked();
+      const shared = await context.newPage();
+      try {
+        await shared.setViewportSize({ width, height: 840 });
+        for (const view of ['revised', 'new']) {
+          const selector = `input[value="${view}"]`;
+          const radio = catalogue.locator(selector);
+          const expected = await catalogue
+            .locator(`.economy-card[data-${view}]`)
+            .count();
+          await radio.check();
+          await expect(page).toHaveURL(
+            `${root}?source=partage&view=${view}${anchor}`,
+          );
+          await expect(cards).toHaveCount(expected);
+          await page.reload();
+          await expect(radio).toBeChecked();
+          await expect(cards).toHaveCount(expected);
+          await shared.goto(page.url());
+          await expect(shared.locator(selector)).toBeChecked();
+          await expect(shared.locator('.economy-card:visible')).toHaveCount(
+            expected,
+          );
+        }
+      } finally {
+        await shared.close();
+      }
+      await all.check();
+      await expect(page).toHaveURL(`${root}?source=partage${anchor}`);
+      await expect(cards).toHaveCount(economy.series.length);
+
+      const revisedURL = `${root}?view=revised${anchor}`;
+      await page.goto(revisedURL);
+      await page.locator('.economy-change-jump').press('Enter');
+      await catalogue.locator('input[value="new"]').check();
+      await page.goBack();
+      await expect(page).toHaveURL(revisedURL);
+      await expect(catalogue.locator('input[value="revised"]')).toBeChecked();
+      await page.goForward();
+      await expect(catalogue.locator('input[value="new"]')).toBeChecked();
+    }
+  });
 
   test('le lien restaure le filtre Révisés et le focus sur la carte en FR et EN', async ({
     page,
@@ -695,6 +751,7 @@ test.describe('retour depuis l’historique des révisions', () => {
         await expect(target).toBeInViewport();
         await revised.press('ArrowLeft');
         await expect(all).toBeChecked();
+        await expect(page).toHaveURL(`${root}#${cardId}`);
         await expect(visibleCards).toHaveCount(economy.series.length);
       }
 

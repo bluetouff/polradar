@@ -69,17 +69,37 @@ const unavailable = en
 )}
 
 <script>
-  if (new URLSearchParams(location.search).get('view') === 'revised') {
-    const revised = document.querySelector<HTMLInputElement>(
-      '.economy-filter input[value="revised"]',
-    );
+  const filter = document.querySelector<HTMLFieldSetElement>('.economy-filter');
+  if (filter) {
+    const radios = [
+      ...filter.querySelectorAll<HTMLInputElement>('input[type="radio"]'),
+    ];
+
+    function restoreView() {
+      const view = new URLSearchParams(location.search).get('view');
+      const selected =
+        radios.find((radio) => radio.value === view) ?? radios[0];
+      if (selected) selected.checked = true;
+    }
+
+    restoreView();
+    window.addEventListener('popstate', restoreView);
+
+    filter.addEventListener('change', (event) => {
+      if (
+        !(event.target instanceof HTMLInputElement) ||
+        !radios.includes(event.target)
+      )
+        return;
+      const url = new URL(location.href);
+      if (event.target.value === 'all') url.searchParams.delete('view');
+      else url.searchParams.set('view', event.target.value);
+      history.replaceState(history.state, '', url);
+    });
+
     const target = document.getElementById(location.hash.slice(1));
-    if (
-      revised &&
-      (!location.hash || target?.matches('.economy-card[data-revised] h4'))
-    ) {
-      revised.checked = true;
-      target?.focus();
+    if (target?.matches('.economy-card h4') && target.getClientRects().length) {
+      target.focus();
     }
   }
 </script>
