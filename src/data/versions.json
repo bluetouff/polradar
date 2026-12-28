@@ -433140,5 +433140,144 @@
       "edition": "Une Autre Voix 2027 · Pistes personnelles à débattre",
       "checked": "2026-12-28"
     }
+  },
+  {
+    "id": "lisnard-retablir-septennat-presidentiel-v3",
+    "measureId": "lisnard-retablir-septennat-presidentiel",
+    "number": 3,
+    "kind": "enrichissement",
+    "observedOn": "2026-12-28",
+    "recordedAt": "2026-12-28T18:40:22.993Z",
+    "summary": "L’entretien publié le 28 décembre précise que le septennat serait renouvelable une fois.",
+    "snapshot": {
+      "title": "Rétablir un mandat présidentiel de sept ans renouvelable une fois",
+      "description": "David Lisnard propose de rétablir le septennat. Après avoir évoqué un mandat renouvelable lors du direct du 21 décembre, il précise dans l’entretien publié le 28 décembre qu’il serait renouvelable une fois.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "lisnard-discours-bayeux-2026",
+          "locator": "Page 8 du discours. Passage sur la durée du mandat présidentiel.",
+          "fragment": "page=8"
+        },
+        {
+          "sourceId": "lisnard-dlive-noel-20261222-1467s",
+          "locator": "À 24 min 27 s. Précision sur le renouvellement du mandat."
+        },
+        {
+          "sourceId": "grand-continent-lisnard-institutions-20261228",
+          "locator": "Réponse à la question sur le rôle du président de la République · Durée et renouvellement du mandat.",
+          "fragment": ":~:text=septennat%2C%20renouvelable%20une%20fois"
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Le Grand Continent · Entretien publié le 28 décembre 2026",
+      "checked": "2026-12-28"
+    }
+  },
+  {
+    "id": "lisnard-referendum-initiative-populaire-v3",
+    "measureId": "lisnard-referendum-initiative-populaire",
+    "number": 3,
+    "kind": "enrichissement",
+    "observedOn": "2026-12-28",
+    "recordedAt": "2026-12-28T18:40:22.993Z",
+    "summary": "L’entretien du 28 décembre précise la représentativité de la demande et propose un quorum pour la validité du résultat.",
+    "snapshot": {
+      "title": "Instaurer un référendum d’initiative populaire",
+      "description": "David Lisnard propose un référendum d’initiative populaire et un élargissement du champ de l’article 11. Selon l’entretien publié le 28 décembre, la demande devrait répondre à des critères de représentativité démographique et géographique. Le résultat serait valide si le quorum atteint au moins la moitié du corps électoral. Le candidat ne fixe aucun seuil de signatures dans cet entretien.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [
+        {
+          "key": "quorum-referendum-initiative-populaire",
+          "label": "Quorum minimal pour valider le résultat",
+          "value": 50,
+          "unit": "%",
+          "condition": "Part du corps électoral. La demande doit aussi avoir une représentativité démographique et géographique suffisante.",
+          "sourceId": "grand-continent-lisnard-institutions-20261228"
+        }
+      ],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "lisnard-video-farhpyvt18y-5134",
+          "locator": "1:25:34 à 1:25:56 · David Lisnard cite le modèle suisse et confirme sa proposition."
+        },
+        {
+          "sourceId": "lisnard-lancement-saint-raphael-2026",
+          "locator": "Section « Reprendre le contrôle de nos institutions », discours du 3 juillet 2026.",
+          "fragment": ":~:text=r%C3%A9f%C3%A9rendum%20d%E2%80%99initiative%20populaire"
+        },
+        {
+          "sourceId": "grand-continent-lisnard-institutions-20261228",
+          "locator": "Passage sur le référendum d’initiative populaire · Représentativité de la demande et quorum pour valider le résultat.",
+          "fragment": ":~:text=la%20moiti%C3%A9%20du%20corps%20%C3%A9lectoral"
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Le Grand Continent · Entretien publié le 28 décembre 2026",
+      "checked": "2026-12-28"
+    }
+  },
+  {
+    "id": "lisnard-ordonnances-ete-2027-v1",
+    "measureId": "lisnard-ordonnances-ete-2027",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-28",
+    "recordedAt": "2026-12-28T18:40:22.993Z",
+    "summary": "Première fiche sur le recours aux ordonnances annoncé dans l’entretien publié le 28 décembre.",
+    "snapshot": {
+      "beneficiaries": null,
+      "timing": "Dès l’été 2027, selon le calendrier annoncé par David Lisnard.",
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "scope": "campagne",
+      "title": "Recourir aux ordonnances dès l’été 2027 pour les premières réformes économiques",
+      "description": "David Lisnard dit vouloir gouverner largement par ordonnances dès l’été 2027. Il indique que les lois d’habilitation sont en préparation. Il cite d’abord le redressement des comptes publics et la réduction des contraintes juridiques, administratives et financières sur la production.",
+      "edition": "Le Grand Continent · Entretien publié le 28 décembre 2026",
+      "sourceRefs": [
+        {
+          "sourceId": "grand-continent-lisnard-institutions-20261228",
+          "locator": "Passages sur les instruments constitutionnels et les premières réformes · Ordonnances et lois d’habilitation.",
+          "fragment": ":~:text=d%C3%A8s%20l%E2%80%99%C3%A9t%C3%A9%202027",
+          "fields": ["timing"]
+        }
+      ],
+      "checked": "2026-12-28"
+    }
+  },
+  {
+    "id": "melenchon-demander-presence-marine-caraibes-francaises-v1",
+    "measureId": "melenchon-demander-presence-marine-caraibes-francaises",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-28",
+    "recordedAt": "2026-12-28T18:40:22.993Z",
+    "summary": "Première fiche sur la déclaration de Jean-Luc Mélenchon, filmée place de la République.",
+    "snapshot": {
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "scope": "campagne",
+      "title": "Demander une présence de la Marine nationale près des îles françaises des Caraïbes",
+      "description": "Lors du rassemblement de soutien à Cuba du 28 décembre à Paris, Jean-Luc Mélenchon dit qu’il demanderait, s’il en avait les moyens, une présence de la Marine nationale autour des îles françaises des Caraïbes. Il présente cette présence comme une affirmation de l’autonomie française.",
+      "edition": "Rassemblement place de la République, Paris · 28 décembre 2026",
+      "sourceRefs": [
+        {
+          "sourceId": "franceinfo-melenchon-cuba-caraibes-20261228",
+          "locator": "De 2:38 à 3:00 · Jean-Luc Mélenchon évoque la Marine nationale et le but de cette présence."
+        }
+      ],
+      "checked": "2026-12-28"
+    }
   }
 ]

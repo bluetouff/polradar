@@ -3807,7 +3807,6 @@
     "title": "David Lisnard présente ses propositions dans son DLive de Noël",
     "description": "Dans son direct du 21 décembre, David Lisnard annonce des publications thématiques à partir de janvier, dont un livret sur l’éducation. Il évoque le choix de l’établissement et les bourses. Il précise aussi que le mandat présidentiel de sept ans qu’il propose serait renouvelable.",
     "intervention": {
-      "passages": ["lisnard-dlive-noel-20261222-1467s"],
       "replay": "lisnard-dlive-noel-20261222-integral"
     }
   },
@@ -3960,7 +3959,10 @@
       "grand-continent-lisnard-institutions-20261228",
       "bfmtv-lisnard-septennat-20261228"
     ],
-    "publicationBrief": "2026-12-28"
+    "publicationBrief": "2026-12-28",
+    "intervention": {
+      "passages": ["grand-continent-lisnard-institutions-20261228"]
+    }
   },
   {
     "id": "hollande-presidentielle-2027-engagement-contrechamp",
@@ -3977,5 +3979,19 @@
       "lemonde-hollande-presidentielle-20261228"
     ],
     "publicationBrief": "2026-12-28"
+  },
+  {
+    "id": "melenchon-rassemblement-cuba-paris-20261228",
+    "date": "2026-12-28",
+    "title": "Jean-Luc Mélenchon s’exprime au rassemblement de soutien à Cuba à Paris",
+    "description": "Place de la République, il évoque une présence de la Marine nationale autour des îles françaises des Caraïbes.",
+    "kind": "past",
+    "category": "programme",
+    "dateKind": "evenement",
+    "candidates": ["melenchon"],
+    "sources": ["franceinfo-melenchon-cuba-caraibes-20261228"],
+    "intervention": {
+      "passages": ["franceinfo-melenchon-cuba-caraibes-20261228"]
+    }
   }
 ]

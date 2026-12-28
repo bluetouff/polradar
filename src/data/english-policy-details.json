@@ -22452,11 +22452,12 @@
     ]
   },
   "lisnard-retablir-septennat-presidentiel": {
-    "from": "357470097fd9433f99d91f8e069f3155fa3c9346526ef2250e831ec1952e2a7c",
-    "edition": "Bayeux speech on 17 June and livestream on 21 December 2026",
+    "from": "562a78d5e043692090d861dc0f3db6432cd179298cce84adfe1eec4225e32364",
+    "edition": "Le Grand Continent · Interview published on 28 December 2026",
     "locators": [
       "Speech, p. 8 · Passage on the length of the presidential term",
-      "At 24 minutes 27 seconds, on whether the term would be renewable."
+      "At 24 minutes 27 seconds, on whether the term would be renewable.",
+      "Question about the president’s role · Length and renewal of the term."
     ]
   },
   "samis-conventions-tirage-au-sort": {
@@ -22950,5 +22951,36 @@
     "from": "b9b09cbe6bc119a13fb72313de237f0225820cd9477dd4c9e1ef38578d84f2ce",
     "edition": "Une Autre Voix 2027 · Personal ideas for discussion",
     "locators": ["Work and employment, passage on unemployment insurance."]
+  },
+  "lisnard-referendum-initiative-populaire": {
+    "from": "ed8e0fcf68eb1116b78193f2c68532dc97e872bd1f2ab759bbbd981a9229427d",
+    "edition": "Le Grand Continent · Interview published on 28 December 2026",
+    "locators": [
+      "1:25:34–1:25:56 · David Lisnard cites Switzerland as an example and confirms his proposal.",
+      "“Regaining control of our institutions” · Speech of 3 July 2026.",
+      "Passage on citizen-initiated referendums · Representation criteria and quorum for a valid result."
+    ],
+    "metrics": {
+      "quorum-referendum-initiative-populaire": {
+        "label": "Minimum quorum for a valid result",
+        "unit": "%",
+        "condition": "Share of the electorate. The request must also meet demographic and geographic representation criteria."
+      }
+    }
+  },
+  "lisnard-ordonnances-ete-2027": {
+    "from": "3f6947b59cdc39f415848e80f4b86a3735e218158bfe755de4ce3a1dea5995d3",
+    "edition": "Le Grand Continent · Interview published on 28 December 2026",
+    "locators": [
+      "Passages on constitutional tools and early reforms · Government ordinances and authorising legislation."
+    ],
+    "timing": "From summer 2027, under the timetable announced by David Lisnard."
+  },
+  "melenchon-demander-presence-marine-caraibes-francaises": {
+    "from": "78377da1ec28df960b9df8e937d6ca839408b1af0425e613814d91efe7c53a9c",
+    "edition": "Rally at Place de la République, Paris · 28 December 2026",
+    "locators": [
+      "2:38 to 3:00 · Jean-Luc Mélenchon discusses the French Navy and the purpose of its presence."
+    ]
   }
 }
