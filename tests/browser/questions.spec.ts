@@ -13,6 +13,7 @@ const csgCandidates = [
   'retailleau',
   'roussel',
   'saforcada',
+  'samis',
   'tondelier',
   'villepin',
   'zemmour',
