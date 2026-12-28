@@ -36,11 +36,7 @@ const mobileSections = primaryNavigation.filter(
           <p id={'navigation-directory-' + index}>{label}</p>
           <ul role="list" aria-labelledby={'navigation-directory-' + index}>
             {links.map(({ url, label }) => (
-              <li
-                class:list={{
-                  'territory-in-nav': path === '/' && url === '/territoires/',
-                }}
-              >
+              <li>
                 <a href={url} aria-current={path === url ? 'page' : undefined}>
                   {label}
                 </a>

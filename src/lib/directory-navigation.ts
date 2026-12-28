@@ -21,7 +21,6 @@ export const directorySections = [
     links: [
       '/questions/',
       '/economie/simulateurs/',
-      '/territoires/',
       '/economie/declarations/',
     ].map(linkFor),
   },

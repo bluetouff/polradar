@@ -74,11 +74,6 @@
 .site-directory[open] > summary {
   background: var(--light);
 }
-@media screen and (width > 760px) {
-  .site-directory .territory-in-nav {
-    display: none;
-  }
-}
 @media screen and (760px < width <= 940px) {
   .site-navigation {
     column-gap: 1.7vw;
