@@ -1,0 +1,21 @@
+---
+const { language = 'fr' } = Astro.props as { language?: 'fr' | 'en' };
+---
+
+<dialog id="radar-select-dialog" aria-labelledby="radar-select-title">
+  <header>
+    <h2 id="radar-select-title"></h2>
+    <form method="dialog">
+      <button type="submit">{language === 'en' ? 'Close' : 'Fermer'}</button>
+    </form>
+  </header>
+  <div data-radar-select-options></div>
+</dialog>
+
+<script>
+  import { enhanceRadarSelectFallback } from '../scripts/radar-select-fallback';
+
+  const home = document.querySelector<HTMLElement>('.radar-home');
+  const dialog = home?.querySelector<HTMLDialogElement>('#radar-select-dialog');
+  if (home && dialog) enhanceRadarSelectFallback(home, dialog);
+</script>

@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import RadarSignals from '../../components/RadarSignals.astro';
+import RadarSelectFallback from '../../components/RadarSelectFallback.astro';
 import Icon from '../../components/Icon.astro';
 import '../../styles/radar.css';
 import EnglishPollTable from '../../components/EnglishPollTable.astro';
@@ -80,6 +81,7 @@ const paths = [
   description="Explore first-round scenarios and run-off matchups in the polls for France’s 2027 presidential election. Read the official notices filed by pollsters."
   mainClass="radar en-shell radar-home"
 >
+  <RadarSelectFallback language="en" />
   <header class="radar-intro radar-overview radar-mast">
     <div class="radar-edition">
       <h1>Polling Radar</h1>

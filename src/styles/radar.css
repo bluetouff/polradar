@@ -391,6 +391,99 @@
     }
   }
 }
+.radar-home .radar-select-trigger {
+  display: none;
+}
+.radar-select-field {
+  display: contents;
+}
+@media (max-width: 38rem) {
+  .radar-home .radar-select-source {
+    display: none;
+  }
+  .radar-home .radar-select-field {
+    display: block;
+    min-inline-size: 0;
+  }
+  .radar-home .rf-select > .radar-select-field {
+    flex: 1;
+  }
+  .radar-home .radar-select-trigger {
+    display: block;
+    inline-size: 100%;
+    min-block-size: 2.75rem;
+    padding: 0.45rem 2.8rem 0.45rem 0.55rem;
+    border: 1px solid var(--carbon-edge, var(--line));
+    border-radius: 0.35rem;
+    background: var(--white) var(--select-chevron-image) no-repeat right
+      var(--select-chevron-inset) center / var(--select-chevron-size);
+    color: var(--ink);
+    font: inherit;
+    line-height: 1.35;
+    text-align: start;
+    overflow-wrap: anywhere;
+  }
+  .radar-home label[hidden] + .radar-select-trigger {
+    display: none;
+  }
+}
+#radar-select-dialog {
+  inline-size: min(calc(100% - 2rem), 30rem);
+  max-block-size: 75dvh;
+  padding: 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 0.45rem;
+  background: var(--white);
+  color: var(--ink);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+#radar-select-dialog::backdrop {
+  background: rgb(0 0 0 / 45%);
+}
+#radar-select-dialog header {
+  position: sticky;
+  inset-block-start: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 0.6rem;
+  padding-block-end: 0.6rem;
+  background: var(--white);
+}
+#radar-select-dialog :is(h2, h3) {
+  margin: 0;
+  font-size: 1rem;
+  overflow-wrap: anywhere;
+}
+#radar-select-dialog button {
+  min-block-size: 2.75rem;
+  padding: 0.4rem 0.6rem;
+  background: var(--white);
+  color: var(--ink);
+  font: inherit;
+  line-height: 1.35;
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+#radar-select-dialog form button {
+  border: 1px solid var(--line);
+  border-radius: 0.35rem;
+}
+#radar-select-dialog [data-radar-select-options] button {
+  display: block;
+  inline-size: 100%;
+  border: 0;
+  border-block-start: 1px solid var(--line);
+}
+#radar-select-dialog [data-radar-select-options] h3 {
+  padding-block: 0.55rem 0.25rem;
+}
+#radar-select-dialog button[aria-current='true'] {
+  border-inline-start: 3px solid var(--ink);
+  background: var(--light);
+  font-weight: 680;
+}
 .radar-selector:has(+ noscript a) {
   display: none;
 }
