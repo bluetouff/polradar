@@ -110,8 +110,9 @@
   }
   .support-heart {
     color: var(--carbon-signal, #ffa5c3);
+    /* Keep the decorative heart in a text font on iOS. */
     font:
-      1.25rem/1 system-ui,
+      1.25rem/1 Arial,
       sans-serif;
   }
   .masthead-actions .support-link {
