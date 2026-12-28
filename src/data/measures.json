@@ -351290,9 +351290,9 @@
     "parentId": "samis-2027-institutions",
     "candidate": "samis",
     "theme": "institutions",
-    "revision": 1,
+    "revision": 2,
     "title": "Permettre à une pétition de déclencher une convention ou un référendum",
-    "description": "La démarche prévoit une initiative par pétition. Tristan Samis évoque un million de signataires à titre d’exemple. La première convention aurait la charge de fixer le seuil et les modalités.",
+    "description": "Tristan Samis veut qu’une initiative citoyenne remplissant les critères déclenche automatiquement un référendum. Sa démarche prévoit une pétition et évoque un million de signataires à titre d’exemple. La première convention aurait la charge de fixer le seuil et les modalités.",
     "beneficiaries": null,
     "timing": null,
     "financing": null,
@@ -351300,13 +351300,17 @@
     "amounts": [],
     "sourceRefs": [
       {
+        "sourceId": "samis-idees-par-theme",
+        "locator": "Rubrique « Démocratie et institutions », passage sur le référendum d’initiative citoyenne."
+      },
+      {
         "sourceId": "samis-conventions",
         "locator": "Section « Le premier chantier », passage sur le déclenchement par les citoyens."
       }
     ],
     "scope": "campagne",
     "edition": "Une Autre Voix 2027 · Démarche de candidature",
-    "checked": "2026-12-26"
+    "checked": "2026-12-28"
   },
   {
     "id": "samis-president-arbitre",
@@ -351340,9 +351344,9 @@
     "parentId": "samis-2027-institutions",
     "candidate": "samis",
     "theme": "institutions",
-    "revision": 1,
-    "title": "Donner un poids au vote blanc",
-    "description": "Tristan Samis veut donner un effet au vote blanc. Il laisse à la première convention le soin de décider de sa prise en compte dans les suffrages exprimés et de ses conséquences.",
+    "revision": 2,
+    "title": "Reconnaître le vote blanc et conserver le vote facultatif",
+    "description": "Tristan Samis se dit opposé au vote obligatoire et favorable à donner un effet au vote blanc. Il laisse à la première convention le soin de décider de sa prise en compte dans les suffrages exprimés et de ses conséquences.",
     "beneficiaries": null,
     "timing": null,
     "financing": null,
@@ -351351,12 +351355,12 @@
     "sourceRefs": [
       {
         "sourceId": "samis-idees-par-theme",
-        "locator": "Rubrique « Démocratie participative », idées du candidat."
+        "locator": "Rubrique « Démocratie et institutions », passages sur le vote blanc et le vote obligatoire."
       }
     ],
     "scope": "orientation",
     "edition": "Une Autre Voix 2027 · Pistes personnelles à débattre",
-    "checked": "2026-12-26"
+    "checked": "2026-12-28"
   },
   {
     "id": "samis-decentralisation",
@@ -351509,24 +351513,42 @@
     "parentId": "samis-2027-travail",
     "candidate": "samis",
     "theme": "travail",
-    "revision": 1,
+    "revision": 2,
     "title": "Demander une hausse du salaire net des salariés modestes et moyens",
-    "description": "Le candidat présente comme sa première demande au gouvernement une hausse des salaires nets modestes et moyens sans augmentation du coût pour l’employeur. Le communiqué laisse ouverts le montant et le mécanisme.",
-    "beneficiaries": "Salariés aux rémunérations modestes et moyennes, sans seuil précisé.",
+    "description": "Tristan Samis en ferait sa première demande au gouvernement. Il propose de supprimer la CSG et la CRDS jusqu’à 2 300 € nets par mois, puis de les alléger jusqu’à 3 000 € nets. Il estime le gain à environ 181 € par mois au niveau du SMIC, sans surcoût pour l’employeur.",
+    "beneficiaries": "Salariés jusqu’à 3 000 € nets mensuels, avec une suppression des contributions jusqu’à 2 300 € et un allègement au-delà.",
     "timing": "Première demande annoncée au gouvernement.",
-    "financing": null,
+    "financing": "La campagne prévoit de faire contribuer principalement les revenus du capital.",
     "metrics": [],
-    "amounts": [],
+    "amounts": [
+      {
+        "label": "Hausse de salaire estimée par la campagne au niveau du SMIC",
+        "value": 181,
+        "unit": "€",
+        "period": "mois",
+        "basis": "net",
+        "sourceId": "samis-idees-par-theme"
+      }
+    ],
     "sourceRefs": [
+      {
+        "sourceId": "samis-idees-par-theme",
+        "locator": "Rubrique « Pouvoir d’achat », passage sur la hausse du salaire net.",
+        "fields": ["beneficiaries", "financing"]
+      },
       {
         "sourceId": "samis-communique-20261226",
         "locator": "Paragraphe « Un président arbitre ».",
-        "fields": ["beneficiaries", "timing"]
+        "fields": ["timing"]
+      },
+      {
+        "sourceId": "samis-videos-campagne",
+        "locator": "Rubrique « Hausse du salaire net », textes et sources."
       }
     ],
     "scope": "campagne",
     "edition": "Une Autre Voix 2027 · Démarche de candidature",
-    "checked": "2026-12-26"
+    "checked": "2026-12-28"
   },
   {
     "id": "samis-negociation-salaires-branches",
@@ -351633,9 +351655,9 @@
     "parentId": "samis-2027-fiscalite",
     "candidate": "samis",
     "theme": "fiscalite",
-    "revision": 1,
+    "revision": 2,
     "title": "Évaluer publiquement l’efficacité des dépenses",
-    "description": "Tristan Samis souhaite rendre systématique et publique l’évaluation de l’efficacité des dépenses publiques.",
+    "description": "Tristan Samis veut évaluer publiquement l’efficacité des dépenses avant de fixer les priorités budgétaires. Il refuse de faire de leur baisse un objectif en soi et critique les réductions de moyens qui précèdent une privatisation.",
     "beneficiaries": null,
     "timing": null,
     "financing": null,
@@ -351644,12 +351666,12 @@
     "sourceRefs": [
       {
         "sourceId": "samis-idees-par-theme",
-        "locator": "Rubrique « Argent public et dette », idées du candidat."
+        "locator": "Rubrique « Argent public et dette », passage sur l’évaluation de la dépense publique."
       }
     ],
     "scope": "orientation",
     "edition": "Une Autre Voix 2027 · Pistes personnelles à débattre",
-    "checked": "2026-12-26"
+    "checked": "2026-12-28"
   },
   {
     "id": "samis-taux-tva",
@@ -351702,11 +351724,11 @@
     "parentId": "samis-2027-retraites",
     "candidate": "samis",
     "theme": "retraites",
-    "revision": 1,
-    "title": "Soumettre au débat un départ à 62 ans avec 42 annuités",
-    "description": "Sa piste fixe l’âge légal à 62 ans et la durée requise pour le taux plein à 168 trimestres validés. Elle maintient les possibilités actuelles de départ anticipé. La page thématique indique que les partenaires sociaux et les conventions citoyennes auraient à en décider.",
+    "revision": 2,
+    "title": "Rétablir l’âge légal de départ à 62 ans avec 42 annuités pour le taux plein",
+    "description": "Tristan Samis dit vouloir rétablir l’âge légal à 62 ans et exiger 168 trimestres validés pour le taux plein. Il maintiendrait les départs anticipés existants. Il présente ce changement comme sa décision pour le début du mandat, à mettre en œuvre avec les partenaires sociaux.",
     "beneficiaries": null,
-    "timing": null,
+    "timing": "Dès le début du mandat, selon le candidat.",
     "financing": null,
     "metrics": [
       {
@@ -351734,26 +351756,35 @@
     "amounts": [],
     "sourceRefs": [
       {
-        "sourceId": "samis-idees-par-theme",
-        "locator": "Rubrique « Retraites et autonomie », première piste."
+        "sourceId": "samis-piste-retraites",
+        "locator": "Passage « Qui décide ? » et section « Ma proposition ».",
+        "fields": ["timing"]
       },
       {
-        "sourceId": "samis-piste-retraites",
-        "locator": "Section « Ma proposition », passages « Ce qui change » et « Ce qui ne change pas »."
+        "sourceId": "samis-idees-par-theme",
+        "locator": "Rubrique « Retraites et autonomie », passage sur l’âge de départ et la durée de cotisation."
+      },
+      {
+        "sourceId": "samis-communique-20261226",
+        "locator": "Paragraphe « Un président arbitre »."
+      },
+      {
+        "sourceId": "samis-videos-campagne",
+        "locator": "Rubrique « Retraites », textes et sources."
       }
     ],
-    "scope": "orientation",
-    "edition": "Une Autre Voix 2027 · Pistes personnelles à débattre",
-    "checked": "2026-12-26"
+    "scope": "campagne",
+    "edition": "Une Autre Voix 2027 · Décisions annoncées le 28 décembre 2026",
+    "checked": "2026-12-28"
   },
   {
     "id": "samis-financement-retraites-2035",
     "parentId": "samis-2027-retraites",
     "candidate": "samis",
     "theme": "retraites",
-    "revision": 1,
+    "revision": 2,
     "title": "Faire davantage contribuer le capital au financement des retraites jusqu’en 2035",
-    "description": "Sa piste de financement écarte une hausse de TVA, une baisse ou sous-indexation des pensions, une hausse générale des cotisations patronales et de nouveaux prélèvements sur les salaires jusqu’à 4 000 € nets mensuels. La campagne présente ses simulations comme des ordres de grandeur à expertiser.",
+    "description": "Pour financer le retour à 62 ans et 42 annuités jusqu’en 2035, Tristan Samis propose de faire davantage contribuer le capital et les très hauts patrimoines. Il écarte une hausse de TVA, une baisse ou sous-indexation des pensions, une hausse générale des cotisations patronales et de nouveaux prélèvements sur les salaires jusqu’à 4 000 € nets mensuels. Le simulateur de campagne donne des ordres de grandeur qui dépendent des hypothèses retenues.",
     "beneficiaries": null,
     "timing": "Financement visé jusqu’en 2035, avec une mise en place souhaitée au début du mandat.",
     "financing": "Contribution supplémentaire concentrée sur le capital et les très hauts patrimoines.",
@@ -351777,30 +351808,35 @@
     ],
     "scope": "orientation",
     "edition": "Une Autre Voix 2027 · Pistes personnelles à débattre",
-    "checked": "2026-12-26"
+    "checked": "2026-12-28"
   },
   {
     "id": "samis-convention-retraites-apres-2035",
     "parentId": "samis-2027-retraites",
     "candidate": "samis",
     "theme": "retraites",
-    "revision": 1,
-    "title": "Faire examiner plusieurs scénarios de retraite pour l’après-2035",
-    "description": "Une convention citoyenne sur les retraites étudierait des scénarios chiffrés et contradictoires. Le candidat cite notamment l’âge, la durée de cotisation, la contribution du capital et l’emploi des seniors.",
+    "revision": 2,
+    "title": "Confier les choix sur les retraites après 2035 à une convention citoyenne et aux partenaires sociaux",
+    "description": "Tristan Samis confie les choix pour l’après-2035 à des citoyens tirés au sort et aux partenaires sociaux. La convention examinerait des scénarios chiffrés et des avis contradictoires sur l’âge de départ, la durée de cotisation, la contribution du capital, l’emploi des seniors et l’automatisation.",
     "beneficiaries": null,
-    "timing": null,
+    "timing": "La convention travaillerait pendant la période de financement transitoire, sur les règles à appliquer après 2035.",
     "financing": null,
     "metrics": [],
     "amounts": [],
     "sourceRefs": [
       {
         "sourceId": "samis-piste-retraites",
-        "locator": "Section « Et après 2035 ? »."
+        "locator": "Passage « Qui décide ? » et section « Et après 2035 ? ».",
+        "fields": ["timing"]
+      },
+      {
+        "sourceId": "samis-communique-20261226",
+        "locator": "Paragraphe « Un président arbitre »."
       }
     ],
-    "scope": "orientation",
-    "edition": "Une Autre Voix 2027 · Pistes personnelles à débattre",
-    "checked": "2026-12-26"
+    "scope": "campagne",
+    "edition": "Une Autre Voix 2027 · Décisions annoncées le 28 décembre 2026",
+    "checked": "2026-12-28"
   },
   {
     "id": "samis-evaluation-ehpad-publics",
@@ -351922,9 +351958,9 @@
     "parentId": "samis-2027-securite",
     "candidate": "samis",
     "theme": "securite",
-    "revision": 1,
+    "revision": 2,
     "title": "Renforcer les moyens et l’indépendance de la justice",
-    "description": "Il associe cette orientation à des jugements plus rapides et à des peines éducatives pour les petits délits.",
+    "description": "Tristan Samis privilégie des moyens supplémentaires et une plus grande indépendance de la justice pour accélérer les jugements. Il se prononce contre les peines minimales automatiques et propose des peines éducatives pour les petits délits.",
     "beneficiaries": null,
     "timing": null,
     "financing": null,
@@ -351933,12 +351969,12 @@
     "sourceRefs": [
       {
         "sourceId": "samis-idees-par-theme",
-        "locator": "Rubrique « Sécurité et justice », idées du candidat."
+        "locator": "Rubrique « Sécurité et justice », passages sur les moyens de la justice et les peines minimales."
       }
     ],
     "scope": "orientation",
     "edition": "Une Autre Voix 2027 · Pistes personnelles à débattre",
-    "checked": "2026-12-26"
+    "checked": "2026-12-28"
   },
   {
     "id": "samis-protection-femmes-enfants",
@@ -352282,5 +352318,715 @@
     "scope": "campagne",
     "edition": "Teddy Riner · Premier meeting de campagne en Guadeloupe, 26 décembre 2026",
     "checked": "2026-12-27"
+  },
+  {
+    "id": "samis-panier-prix-plafonnes",
+    "parentId": "samis-2027-social",
+    "candidate": "samis",
+    "theme": "social",
+    "revision": 1,
+    "title": "Soumettre le plafonnement des prix des produits essentiels à une convention",
+    "description": "Tristan Samis est favorable à un panier de produits de première nécessité à prix plafonnés. Il confierait la décision à des citoyens tirés au sort et dit vouloir porter leur choix jusqu’à la loi, avec un référendum si nécessaire.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "samis-idees-par-theme",
+        "locator": "Rubrique « Pouvoir d’achat », passage sur les produits de première nécessité."
+      },
+      {
+        "sourceId": "samis-videos-campagne",
+        "locator": "Rubrique « Prix des produits essentiels », textes et sources."
+      }
+    ],
+    "scope": "orientation",
+    "edition": "Une Autre Voix 2027 · Pistes personnelles à débattre",
+    "checked": "2026-12-28"
+  },
+  {
+    "id": "samis-offre-et-encadrement-loyers",
+    "parentId": "samis-2027-logement",
+    "candidate": "samis",
+    "theme": "logement",
+    "revision": 1,
+    "title": "Accroître l’offre de logements et décider localement de l’encadrement des loyers",
+    "description": "Tristan Samis privilégie l’augmentation de l’offre pour contenir les loyers. Il juge l’encadrement utile dans certains cas et souhaite que cette décision soit prise localement.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "samis-idees-par-theme",
+        "locator": "Rubrique « Logement », passage sur l’offre et les loyers."
+      }
+    ],
+    "scope": "orientation",
+    "edition": "Une Autre Voix 2027 · Pistes personnelles à débattre",
+    "checked": "2026-12-28"
+  },
+  {
+    "id": "samis-logement-social-priorite-nationale",
+    "parentId": "samis-2027-logement",
+    "candidate": "samis",
+    "theme": "logement",
+    "revision": 1,
+    "title": "Écarter la priorité nationale pour l’accès au logement social",
+    "description": "Tristan Samis s’oppose à une priorité fondée sur la nationalité pour accéder au logement social. Dans la rubrique immigration, il étend cette position aux aides.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "samis-idees-par-theme",
+        "locator": "Rubrique « Logement », passage sur le logement social."
+      },
+      {
+        "sourceId": "samis-idees-par-theme",
+        "locator": "Rubrique « Immigration et intégration », première position."
+      }
+    ],
+    "scope": "orientation",
+    "edition": "Une Autre Voix 2027 · Pistes personnelles à débattre",
+    "checked": "2026-12-28"
+  },
+  {
+    "id": "samis-maintien-ame",
+    "parentId": "samis-2027-immigration",
+    "candidate": "samis",
+    "theme": "immigration",
+    "revision": 1,
+    "title": "Maintenir l’aide médicale de l’État",
+    "description": "Tristan Samis se prononce pour le maintien de l’aide médicale de l’État. Il demande également de recouvrer auprès des assureurs et États concernés les impayés de soins de patients étrangers non résidents.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "samis-idees-par-theme",
+        "locator": "Rubrique « Santé et déserts médicaux », passage sur l’AME et le recouvrement des soins."
+      },
+      {
+        "sourceId": "samis-idees-par-theme",
+        "locator": "Rubrique « Immigration et intégration », première position."
+      }
+    ],
+    "scope": "orientation",
+    "edition": "Une Autre Voix 2027 · Pistes personnelles à débattre",
+    "checked": "2026-12-28"
+  },
+  {
+    "id": "samis-exercice-medical-territoires",
+    "parentId": "samis-2027-sante",
+    "candidate": "samis",
+    "theme": "sante",
+    "revision": 1,
+    "title": "Prévoir une période d’exercice en zone sous-dotée pendant les études de médecine",
+    "description": "Tristan Samis propose de rendre cette période obligatoire et de former davantage d’étudiants en médecine issus des territoires qui manquent de médecins.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "samis-idees-par-theme",
+        "locator": "Rubrique « Santé et déserts médicaux », passage sur les études de médecine."
+      }
+    ],
+    "scope": "orientation",
+    "edition": "Une Autre Voix 2027 · Pistes personnelles à débattre",
+    "checked": "2026-12-28"
+  },
+  {
+    "id": "samis-aide-a-mourir",
+    "parentId": "samis-2027-sante",
+    "candidate": "samis",
+    "theme": "sante",
+    "revision": 1,
+    "title": "Soutenir l’aide à mourir dans un cadre strict",
+    "description": "Tristan Samis se dit favorable à l’aide à mourir dans un cadre strict et demande un suivi de son application.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "samis-idees-par-theme",
+        "locator": "Rubrique « Santé et déserts médicaux », passage sur l’aide à mourir."
+      }
+    ],
+    "scope": "orientation",
+    "edition": "Une Autre Voix 2027 · Pistes personnelles à débattre",
+    "checked": "2026-12-28"
+  },
+  {
+    "id": "samis-controle-public-activites-strategiques",
+    "parentId": "samis-2027-institutions",
+    "candidate": "samis",
+    "theme": "institutions",
+    "revision": 1,
+    "title": "Reprendre le contrôle public d’activités stratégiques",
+    "description": "Tristan Samis cite les autoroutes, l’énergie et les EHPAD. Il propose de mesurer l’efficacité de ce contrôle du point de vue des usagers.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "samis-idees-par-theme",
+        "locator": "Rubrique « Services publics de proximité », passage sur le contrôle public."
+      }
+    ],
+    "scope": "orientation",
+    "edition": "Une Autre Voix 2027 · Pistes personnelles à débattre",
+    "checked": "2026-12-28"
+  },
+  {
+    "id": "samis-cannabis-convention",
+    "parentId": "samis-2027-securite",
+    "candidate": "samis",
+    "theme": "securite",
+    "revision": 1,
+    "title": "Soumettre la légalisation du cannabis à une convention citoyenne",
+    "description": "Tristan Samis propose de débattre d’une vente réservée aux adultes, sans publicité, avec contrôle des produits et publication annuelle des résultats. Il laisserait aux citoyens tirés au sort le choix d’autoriser ou non la légalisation et, le cas échéant, d’en fixer les règles.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "samis-idees-par-theme",
+        "locator": "Rubrique « Cannabis »."
+      },
+      {
+        "sourceId": "samis-videos-campagne",
+        "locator": "Rubrique « Cannabis », textes et sources."
+      }
+    ],
+    "scope": "orientation",
+    "edition": "Une Autre Voix 2027 · Pistes personnelles à débattre",
+    "checked": "2026-12-28"
+  },
+  {
+    "id": "samis-recepisse-controle-identite",
+    "parentId": "samis-2027-securite",
+    "candidate": "samis",
+    "theme": "securite",
+    "revision": 1,
+    "title": "Proposer un récépissé à chaque contrôle d’identité",
+    "description": "Tristan Samis est favorable à la remise d’un récépissé. Il confierait à une convention citoyenne les règles sur le motif consigné, le contrôle des pratiques et les contrôles répétés, après audition des personnes concernées, des policiers et des juristes.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "samis-idees-par-theme",
+        "locator": "Rubrique « Contrôles d’identité »."
+      },
+      {
+        "sourceId": "samis-videos-campagne",
+        "locator": "Rubrique « Contrôles d’identité », textes et sources."
+      }
+    ],
+    "scope": "orientation",
+    "edition": "Une Autre Voix 2027 · Pistes personnelles à débattre",
+    "checked": "2026-12-28"
+  },
+  {
+    "id": "samis-dose-proportionnelle",
+    "parentId": "samis-2027-institutions",
+    "candidate": "samis",
+    "theme": "institutions",
+    "revision": 1,
+    "title": "Introduire une part de proportionnelle aux législatives",
+    "description": "Tristan Samis souhaite l’accompagner d’un mécanisme qui facilite la formation d’une majorité à l’Assemblée nationale. Il cite la possibilité d’une prime au parti arrivé en tête.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "samis-idees-par-theme",
+        "locator": "Rubrique « Démocratie et institutions », passage sur la proportionnelle."
+      }
+    ],
+    "scope": "orientation",
+    "edition": "Une Autre Voix 2027 · Pistes personnelles à débattre",
+    "checked": "2026-12-28"
+  },
+  {
+    "id": "samis-constitution-decisions-conventions",
+    "parentId": "samis-2027-institutions",
+    "candidate": "samis",
+    "theme": "institutions",
+    "revision": 1,
+    "title": "Inscrire dans la Constitution l’obligation d’appliquer les décisions des conventions",
+    "description": "Tristan Samis envisage une révision constitutionnelle pour donner un effet obligatoire aux décisions des conventions citoyennes. Selon lui, ce changement conduirait probablement à une VIe République.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "samis-idees-par-theme",
+        "locator": "Rubrique « Démocratie et institutions », passage sur la modification de la Constitution."
+      }
+    ],
+    "scope": "orientation",
+    "edition": "Une Autre Voix 2027 · Pistes personnelles à débattre",
+    "checked": "2026-12-28"
+  },
+  {
+    "id": "samis-laicite-voile",
+    "parentId": "samis-2027-institutions",
+    "candidate": "samis",
+    "theme": "institutions",
+    "revision": 1,
+    "title": "Conserver le cadre de la laïcité sans élargir les interdictions du voile",
+    "description": "Tristan Samis juge le cadre actuel suffisant et souhaite qu’il s’applique de la même façon à tous.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "samis-idees-par-theme",
+        "locator": "Rubrique « Démocratie et institutions », passage sur la laïcité."
+      }
+    ],
+    "scope": "orientation",
+    "edition": "Une Autre Voix 2027 · Pistes personnelles à débattre",
+    "checked": "2026-12-28"
+  },
+  {
+    "id": "samis-aides-artisans-pme",
+    "parentId": "samis-2027-travail",
+    "candidate": "samis",
+    "theme": "travail",
+    "revision": 1,
+    "title": "Cibler les aides aux entreprises sur les artisans et les PME",
+    "description": "Tristan Samis souhaite conditionner ces aides à des engagements en matière d’emploi et d’investissement en France.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "samis-idees-par-theme",
+        "locator": "Rubrique « Argent public et dette », passage sur les aides aux entreprises."
+      }
+    ],
+    "scope": "orientation",
+    "edition": "Une Autre Voix 2027 · Pistes personnelles à débattre",
+    "checked": "2026-12-28"
+  },
+  {
+    "id": "samis-grosses-successions",
+    "parentId": "samis-2027-fiscalite",
+    "candidate": "samis",
+    "theme": "fiscalite",
+    "revision": 1,
+    "title": "Taxer davantage les très grosses transmissions",
+    "description": "Tristan Samis écarte une baisse des droits de succession et propose d’évaluer l’efficacité des avantages fiscaux, dont le pacte Dutreil.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "samis-idees-par-theme",
+        "locator": "Rubrique « Argent public et dette », passage sur les droits de succession."
+      }
+    ],
+    "scope": "orientation",
+    "edition": "Une Autre Voix 2027 · Pistes personnelles à débattre",
+    "checked": "2026-12-28"
+  },
+  {
+    "id": "samis-regles-budgetaires-europeennes",
+    "parentId": "samis-2027-fiscalite",
+    "candidate": "samis",
+    "theme": "fiscalite",
+    "revision": 1,
+    "title": "Respecter les règles budgétaires européennes en distinguant investissement et dépenses courantes",
+    "description": "Tristan Samis souhaite identifier séparément les investissements de long terme et les dépenses courantes dans le respect des règles européennes.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "samis-idees-par-theme",
+        "locator": "Rubrique « Argent public et dette », passage sur les règles européennes."
+      }
+    ],
+    "scope": "orientation",
+    "edition": "Une Autre Voix 2027 · Pistes personnelles à débattre",
+    "checked": "2026-12-28"
+  },
+  {
+    "id": "samis-moyens-ecole-public-prive",
+    "parentId": "samis-2027-education",
+    "candidate": "samis",
+    "theme": "education",
+    "revision": 1,
+    "title": "Renforcer les moyens de l’école publique et évaluer le financement du privé sous contrat",
+    "description": "Tristan Samis propose plus de moyens pour les établissements publics et les enseignants. Pour l’enseignement privé sous contrat, il souhaite maintenir le financement public et en évaluer l’efficacité.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "samis-idees-par-theme",
+        "locator": "Rubrique « École et éducation », passage sur les moyens des établissements."
+      }
+    ],
+    "scope": "orientation",
+    "edition": "Une Autre Voix 2027 · Pistes personnelles à débattre",
+    "checked": "2026-12-28"
+  },
+  {
+    "id": "samis-nucleaire-complement-renouvelables",
+    "parentId": "samis-2027-climat",
+    "candidate": "samis",
+    "theme": "climat",
+    "revision": 1,
+    "title": "Construire de nouveaux réacteurs nucléaires en complément des renouvelables",
+    "description": "Tristan Samis propose de nouveaux réacteurs pour compléter la production lorsque les filières renouvelables produisent moins.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "samis-idees-par-theme",
+        "locator": "Rubrique « Environnement et énergie », passage sur les nouveaux réacteurs."
+      }
+    ],
+    "scope": "orientation",
+    "edition": "Une Autre Voix 2027 · Pistes personnelles à débattre",
+    "checked": "2026-12-28"
+  },
+  {
+    "id": "samis-eolien-solaire-industrie-europeenne",
+    "parentId": "samis-2027-climat",
+    "candidate": "samis",
+    "theme": "climat",
+    "revision": 1,
+    "title": "Développer l’éolien et le solaire avec une filière industrielle européenne",
+    "description": "Tristan Samis souhaite accélérer le développement des deux filières et bâtir à l’échelle européenne un groupe ou une filière commune, sur le modèle d’Airbus.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "samis-idees-par-theme",
+        "locator": "Rubrique « Environnement et énergie », passage sur l’éolien et le solaire."
+      }
+    ],
+    "scope": "orientation",
+    "edition": "Une Autre Voix 2027 · Pistes personnelles à débattre",
+    "checked": "2026-12-28"
+  },
+  {
+    "id": "samis-normes-climatiques-importations",
+    "parentId": "samis-2027-climat",
+    "candidate": "samis",
+    "theme": "climat",
+    "revision": 1,
+    "title": "Renforcer les règles climatiques et les étendre aux importations",
+    "description": "Tristan Samis soutient des règles plus contraignantes contre le changement climatique, y compris si elles entraînent des coûts. Il souhaite appliquer ces exigences aux produits importés.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "samis-idees-par-theme",
+        "locator": "Rubrique « Environnement et énergie », passage sur les règles climatiques."
+      }
+    ],
+    "scope": "orientation",
+    "edition": "Une Autre Voix 2027 · Pistes personnelles à débattre",
+    "checked": "2026-12-28"
+  },
+  {
+    "id": "samis-voitures-thermiques-2035-batteries",
+    "parentId": "samis-2027-climat",
+    "candidate": "samis",
+    "theme": "climat",
+    "revision": 1,
+    "title": "Maintenir l’objectif de 2035 pour les voitures neuves à essence et diesel",
+    "description": "Tristan Samis souhaite conserver l’échéance de 2035 pour la fin de leur vente. Il propose de développer le recyclage des batteries et de soutenir la mise au point de batteries moins polluantes, même si leurs performances sont inférieures.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "samis-idees-par-theme",
+        "locator": "Rubrique « Environnement et énergie », passage sur les voitures neuves et les batteries."
+      }
+    ],
+    "scope": "orientation",
+    "edition": "Une Autre Voix 2027 · Pistes personnelles à débattre",
+    "checked": "2026-12-28"
+  },
+  {
+    "id": "samis-pesticides-accompagnement",
+    "parentId": "samis-2027-climat",
+    "candidate": "samis",
+    "theme": "climat",
+    "revision": 1,
+    "title": "Restreindre davantage les pesticides et accompagner les exploitations",
+    "description": "Tristan Samis envisage des restrictions même si les rendements diminuent. Il souhaite différencier l’accompagnement des petites exploitations et des très grandes.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "samis-idees-par-theme",
+        "locator": "Rubrique « Agriculture », passage sur les restrictions de pesticides."
+      }
+    ],
+    "scope": "orientation",
+    "edition": "Une Autre Voix 2027 · Pistes personnelles à débattre",
+    "checked": "2026-12-28"
+  },
+  {
+    "id": "samis-normes-importations-agricoles",
+    "parentId": "samis-2027-climat",
+    "candidate": "samis",
+    "theme": "climat",
+    "revision": 1,
+    "title": "Refuser les importations agricoles qui ne respectent pas les normes environnementales",
+    "description": "Tristan Samis souhaite maintenir les exigences environnementales et écarter les produits importés qui ne s’y conforment pas.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "samis-idees-par-theme",
+        "locator": "Rubrique « Agriculture », passage sur les normes et les importations."
+      }
+    ],
+    "scope": "orientation",
+    "edition": "Une Autre Voix 2027 · Pistes personnelles à débattre",
+    "checked": "2026-12-28"
+  },
+  {
+    "id": "samis-service-militaire-illettrisme",
+    "parentId": "samis-2027-securite",
+    "candidate": "samis",
+    "theme": "securite",
+    "revision": 1,
+    "title": "Écarter le retour du service militaire obligatoire",
+    "description": "Tristan Samis souhaite qu’une convention citoyenne examine un dispositif pour repérer les jeunes ayant quitté l’école sans maîtriser la lecture ou l’écriture, les aider à acquérir ces compétences et à trouver un métier.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "samis-idees-par-theme",
+        "locator": "Rubrique « Jeunesse », passage sur le service militaire et l’illettrisme."
+      }
+    ],
+    "scope": "orientation",
+    "edition": "Une Autre Voix 2027 · Pistes personnelles à débattre",
+    "checked": "2026-12-28"
+  },
+  {
+    "id": "samis-regularisation-travailleurs-sans-papiers",
+    "parentId": "samis-2027-immigration",
+    "candidate": "samis",
+    "theme": "immigration",
+    "revision": 1,
+    "title": "Régulariser des travailleurs sans papiers",
+    "description": "Tristan Samis propose de régulariser les personnes sans papiers qui travaillent, cotisent et paient leurs impôts en France.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "samis-idees-par-theme",
+        "locator": "Rubrique « Immigration et intégration », passage sur la régularisation des travailleurs."
+      }
+    ],
+    "scope": "orientation",
+    "edition": "Une Autre Voix 2027 · Pistes personnelles à débattre",
+    "checked": "2026-12-28"
+  },
+  {
+    "id": "samis-maintien-droit-du-sol",
+    "parentId": "samis-2027-immigration",
+    "candidate": "samis",
+    "theme": "immigration",
+    "revision": 1,
+    "title": "Conserver le droit du sol",
+    "description": "Tristan Samis se dit opposé à sa suppression ou à sa restriction. Il indique qu’une convention citoyenne trancherait ce sujet.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "samis-idees-par-theme",
+        "locator": "Rubrique « Immigration et intégration », passage sur le droit du sol."
+      }
+    ],
+    "scope": "orientation",
+    "edition": "Une Autre Voix 2027 · Pistes personnelles à débattre",
+    "checked": "2026-12-28"
+  },
+  {
+    "id": "samis-convention-niveau-immigration",
+    "parentId": "samis-2027-immigration",
+    "candidate": "samis",
+    "theme": "immigration",
+    "revision": 1,
+    "title": "Confier le niveau d’immigration à une convention citoyenne",
+    "description": "Tristan Samis confierait cette décision à des citoyens tirés au sort. Il affirme son attachement au respect de la Convention européenne des droits de l’homme.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "samis-idees-par-theme",
+        "locator": "Rubrique « Immigration et intégration », introduction et passage sur la Convention européenne des droits de l’homme."
+      }
+    ],
+    "scope": "orientation",
+    "edition": "Une Autre Voix 2027 · Pistes personnelles à débattre",
+    "checked": "2026-12-28"
+  },
+  {
+    "id": "samis-maintien-otan-defense-europeenne",
+    "parentId": "samis-2027-europe",
+    "candidate": "samis",
+    "theme": "europe",
+    "revision": 1,
+    "title": "Rester dans l’OTAN et bâtir une défense européenne autonome",
+    "description": "Tristan Samis présente le maintien dans l’Alliance comme sa décision. Il souhaite une défense européenne capable d’agir de façon autonome et une hausse continue du budget de la défense, surtout dans ce cadre européen.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "samis-idees-par-theme",
+        "locator": "Rubrique « Europe et défense », passages sur l’OTAN, le budget de la défense et les décisions du candidat."
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Une Autre Voix 2027 · Décisions annoncées le 28 décembre 2026",
+    "checked": "2026-12-28"
+  },
+  {
+    "id": "samis-poursuite-soutien-ukraine",
+    "parentId": "samis-2027-europe",
+    "candidate": "samis",
+    "theme": "europe",
+    "revision": 1,
+    "title": "Poursuivre le soutien à l’Ukraine",
+    "description": "Tristan Samis présente la poursuite du soutien à l’Ukraine comme sa décision en matière de diplomatie et de défense. La page thématique ne précise ni la forme ni le montant du soutien.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "samis-idees-par-theme",
+        "locator": "Rubrique « Europe et défense », passages sur l’Ukraine et les décisions du candidat."
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Une Autre Voix 2027 · Décisions annoncées le 28 décembre 2026",
+    "checked": "2026-12-28"
+  },
+  {
+    "id": "samis-duree-legale-35-heures",
+    "parentId": "samis-2027-travail",
+    "candidate": "samis",
+    "theme": "travail",
+    "revision": 1,
+    "title": "Maintenir la durée légale du travail à 35 heures",
+    "description": "Tristan Samis resterait ouvert à des aménagements négociés par les partenaires sociaux au niveau de la branche.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "samis-idees-par-theme",
+        "locator": "Rubrique « Travail et emploi », passage sur la durée légale du travail."
+      }
+    ],
+    "scope": "orientation",
+    "edition": "Une Autre Voix 2027 · Pistes personnelles à débattre",
+    "checked": "2026-12-28"
+  },
+  {
+    "id": "samis-assurance-chomage-partenaires-sociaux",
+    "parentId": "samis-2027-travail",
+    "candidate": "samis",
+    "theme": "travail",
+    "revision": 1,
+    "title": "Écarter un durcissement de l’assurance chômage",
+    "description": "Tristan Samis souhaite laisser les partenaires sociaux décider des règles de l’assurance chômage.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "samis-idees-par-theme",
+        "locator": "Rubrique « Travail et emploi », passage sur l’assurance chômage."
+      }
+    ],
+    "scope": "orientation",
+    "edition": "Une Autre Voix 2027 · Pistes personnelles à débattre",
+    "checked": "2026-12-28"
   }
 ]

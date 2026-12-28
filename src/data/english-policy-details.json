@@ -22475,9 +22475,10 @@
     ]
   },
   "samis-referendum-initiative-citoyenne": {
-    "from": "4a8ea2c824c81dce86ef0cfd6ff6a21dde798b28c3538e846830b68ac5fac6de",
+    "from": "63bd15582ffea6516bcee4ec21d782bf718f4a5530863ce5d5a70e054987ffe5",
     "edition": "Une Autre Voix 2027 · Campaign approach",
     "locators": [
+      "Democracy and institutions, passage on citizens’ initiative referendums.",
       "Section on the first task, passage on how citizens would initiate a convention or referendum."
     ]
   },
@@ -22490,9 +22491,11 @@
     ]
   },
   "samis-vote-blanc": {
-    "from": "a42239f749121686aa2e7906223be800abc2f57d245daea4a3d3e9167c1bcc3a",
+    "from": "3b30ef6b1e30d8d1e4776e4d8b10cd666b12ab2317ebc978b4fba7c8fe9d9612",
     "edition": "Une Autre Voix 2027 · Personal ideas for discussion",
-    "locators": ["Participatory democracy section, candidate’s ideas."]
+    "locators": [
+      "Democracy and institutions, passages on blank ballots and compulsory voting."
+    ]
   },
   "samis-decentralisation": {
     "from": "c08368621f0e3941085c85d305d54f411c3edf663ddaffcfca1eb295feffe559",
@@ -22531,11 +22534,22 @@
     "locators": ["Culture section, candidate’s ideas."]
   },
   "samis-salaire-net": {
-    "from": "ddbe566eeb0b668b8b7bd2cb5c2e76d79dea0eb6a8900ff36b984f8e20a35c81",
+    "from": "ce3ce8b627a30da8a92c56d40e82e82ac681896987ac2a65c9470925f277b0cf",
     "edition": "Une Autre Voix 2027 · Campaign approach",
-    "locators": ["Paragraph on the president’s role as arbiter."],
-    "beneficiaries": "Employees on low and middle incomes. The threshold remains open.",
-    "timing": "Announced as his first request to the government."
+    "locators": [
+      "Purchasing power, passage on raising take-home pay.",
+      "Paragraph on the president’s role as arbiter.",
+      "Raising take-home pay, texts and sources."
+    ],
+    "beneficiaries": "Employees earning up to €3,000 net a month, with contributions removed up to €2,300 and reduced above that threshold.",
+    "timing": "Announced as his first request to the government.",
+    "financing": "The campaign proposes funding the change mainly through contributions from capital income.",
+    "amounts": [
+      {
+        "label": "Campaign estimate of the pay increase at the minimum wage",
+        "unit": "€"
+      }
+    ]
   },
   "samis-negociation-salaires-branches": {
     "from": "a88480bb31c45d14d69f8b23f7009d52ac6a5b6550374db7fb1edc6ace81638a",
@@ -22564,9 +22578,11 @@
     "locators": ["Public finances and debt section, candidate’s ideas."]
   },
   "samis-evaluation-depenses": {
-    "from": "ef9e2f67ca5edc39e5650209900fe779de7701a12f4cd522b3b6429cf3ad9202",
+    "from": "86056fde16eaa51c3c5c685c88cc58289950f9b98be681cfe5932f24dfc06cc9",
     "edition": "Une Autre Voix 2027 · Personal ideas for discussion",
-    "locators": ["Public finances and debt section, candidate’s ideas."]
+    "locators": [
+      "Public spending and debt, passage on assessing public spending."
+    ]
   },
   "samis-taux-tva": {
     "from": "1f551ec1cef761fda438a1660d50207bc7542671908eba01c8fcb7fb18253d99",
@@ -22579,11 +22595,13 @@
     "locators": ["Public finances and debt section, candidate’s ideas."]
   },
   "samis-retraites-62-ans-42-annuites": {
-    "from": "fe1c74cf14afcb3936ec41045a4a2b0f522df3352b661287d176d6803d5c260d",
-    "edition": "Une Autre Voix 2027 · Personal ideas for discussion",
+    "from": "60230b94f4e17515b2347f14cac71b2d6e20aa0f0c08a058a92eb1a439266274",
+    "edition": "Une Autre Voix 2027 · Decisions announced on 28 December 2026",
     "locators": [
-      "Pensions and independent living section, first idea.",
-      "My proposal section, passages on changes and provisions that would stay in place."
+      "Who decides? and My proposal.",
+      "Pensions and independent living, passage on retirement age and contribution period.",
+      "Paragraph on the president’s role as arbiter.",
+      "Pensions, texts and sources."
     ],
     "metrics": {
       "age-legal": {
@@ -22598,10 +22616,11 @@
         "label": "Required period in credited quarters",
         "unit": "quarters"
       }
-    }
+    },
+    "timing": "At the start of the term, according to the candidate."
   },
   "samis-financement-retraites-2035": {
-    "from": "17dce391342d0bd10a8aa270b53cef3c334154907858030b7d942abdc4497ab4",
+    "from": "9ad820843f143fee815ebbe5c6319fbec66492c53bfc0d31b5c83ec23dd0f9b0",
     "edition": "Une Autre Voix 2027 · Personal ideas for discussion",
     "locators": [
       "Sections on the proposal, the simulator and how to interpret the results."
@@ -22616,9 +22635,13 @@
     "financing": "Additional contributions would come primarily from capital and the wealthiest households."
   },
   "samis-convention-retraites-apres-2035": {
-    "from": "6211310dd3c700aee42e7967f36ab66b37f0b88edaebef47cdcbc7220bbc862d",
-    "edition": "Une Autre Voix 2027 · Personal ideas for discussion",
-    "locators": ["Section on what would happen after 2035."]
+    "from": "8f65e5a8658ef34f6840446215322aad31ef8da9fbf0c0ee14899d99c4bf2018",
+    "edition": "Une Autre Voix 2027 · Decisions announced on 28 December 2026",
+    "locators": [
+      "Who decides? and What happens after 2035?",
+      "Paragraph on the president’s role as arbiter."
+    ],
+    "timing": "The assembly would work during the interim funding period on the rules to apply after 2035."
   },
   "samis-evaluation-ehpad-publics": {
     "from": "b7d159f50611d99d0e105c5b96bc9b057a044fc58518d992edea6d656547f075",
@@ -22650,9 +22673,11 @@
     "locators": ["Policing and justice section, candidate’s ideas."]
   },
   "samis-justice-moyens-independance": {
-    "from": "b3201bd6db052d212f4d5a15b933ea7dc31a28bd197805d621e1dd5d5c79a1f4",
+    "from": "30d8c6e79edef16de0cd6716070a92be75bc16682ea80b9a646918e02fb0ae9b",
     "edition": "Une Autre Voix 2027 · Personal ideas for discussion",
-    "locators": ["Policing and justice section, candidate’s ideas."]
+    "locators": [
+      "Security and justice, passages on court resources and minimum sentences."
+    ]
   },
   "samis-protection-femmes-enfants": {
     "from": "81fab8fcad89f14779375aaf90ff3b487630889753bdbd4a770c2f685836d563",
@@ -22749,5 +22774,181 @@
       "Passage on using a referendum to convene a constituent assembly."
     ],
     "edition": "L’Avenir en commun · 2027 programme"
+  },
+  "samis-panier-prix-plafonnes": {
+    "from": "52c1475418aaaf8eaf74a14b0988eb8e7dedfb45c1d4c4544db197bcb5d6bf12",
+    "edition": "Une Autre Voix 2027 · Personal ideas for discussion",
+    "locators": [
+      "Purchasing power, passage on essential goods.",
+      "Prices of essential goods, texts and sources."
+    ]
+  },
+  "samis-offre-et-encadrement-loyers": {
+    "from": "b1c8bd3ee4b86542f064a89307f9aa4d6df38012838a9ba92d6a4fab49a411f8",
+    "edition": "Une Autre Voix 2027 · Personal ideas for discussion",
+    "locators": ["Housing, passage on supply and rents."]
+  },
+  "samis-logement-social-priorite-nationale": {
+    "from": "5825b6798c921b05ed3dedf6b5f6aaa05716442890a2977740b10b4004ac5e66",
+    "edition": "Une Autre Voix 2027 · Personal ideas for discussion",
+    "locators": [
+      "Housing, passage on social housing.",
+      "Immigration and integration, first position."
+    ]
+  },
+  "samis-maintien-ame": {
+    "from": "88600bc40f358b3c471f0cab35a59cfc2fba1c4f2ed6a6c3f65d429216149ad5",
+    "edition": "Une Autre Voix 2027 · Personal ideas for discussion",
+    "locators": [
+      "Health and underserved areas, passage on State Medical Aid and recovery of unpaid healthcare bills.",
+      "Immigration and integration, first position."
+    ]
+  },
+  "samis-exercice-medical-territoires": {
+    "from": "7721bbeb919873be6b1316824dbfc5acc1728259fbed783ece5b06cde29cab65",
+    "edition": "Une Autre Voix 2027 · Personal ideas for discussion",
+    "locators": ["Health and underserved areas, passage on medical studies."]
+  },
+  "samis-aide-a-mourir": {
+    "from": "1654729f1804eb7be2a22509f7dc2d70fb39d58a41437723f62f02d740e9fcf7",
+    "edition": "Une Autre Voix 2027 · Personal ideas for discussion",
+    "locators": ["Health and underserved areas, passage on assisted dying."]
+  },
+  "samis-controle-public-activites-strategiques": {
+    "from": "71deb4af1fcee7829647d379185f508c823d5e266d5c44a3b9c385fea4d95343",
+    "edition": "Une Autre Voix 2027 · Personal ideas for discussion",
+    "locators": ["Local public services, passage on public control."]
+  },
+  "samis-cannabis-convention": {
+    "from": "63c6177d75f269bcfa2bdfa26dfa6eac33efdaac89131144db13847fe1a4b360",
+    "edition": "Une Autre Voix 2027 · Personal ideas for discussion",
+    "locators": ["Cannabis section.", "Cannabis, texts and sources."]
+  },
+  "samis-recepisse-controle-identite": {
+    "from": "ca4ba765f4339cb9e1303c03a1e4284528102f78b06b51f12418dc47059a7a9a",
+    "edition": "Une Autre Voix 2027 · Personal ideas for discussion",
+    "locators": [
+      "Identity checks section.",
+      "Identity checks, texts and sources."
+    ]
+  },
+  "samis-dose-proportionnelle": {
+    "from": "e4ae7c4c6dc4a970785577c4858b621a3db1f3f4d3f8a380f1bad7d45f356ad0",
+    "edition": "Une Autre Voix 2027 · Personal ideas for discussion",
+    "locators": [
+      "Democracy and institutions, passage on proportional representation."
+    ]
+  },
+  "samis-constitution-decisions-conventions": {
+    "from": "22f15cec25222ea1aa0bfb55fb50d77e9a46ef0201ca0c243b0613d9f6731592",
+    "edition": "Une Autre Voix 2027 · Personal ideas for discussion",
+    "locators": [
+      "Democracy and institutions, passage on amending the Constitution."
+    ]
+  },
+  "samis-laicite-voile": {
+    "from": "48687da30ed33256f211d0b97b38952e40dc169a27e4074e854a2d14845f4c65",
+    "edition": "Une Autre Voix 2027 · Personal ideas for discussion",
+    "locators": ["Democracy and institutions, passage on secularism."]
+  },
+  "samis-aides-artisans-pme": {
+    "from": "9a65070f0c52aa1e31effbd6d70a98a3c7010e65374e59d18fea8ff09ec48c96",
+    "edition": "Une Autre Voix 2027 · Personal ideas for discussion",
+    "locators": ["Public spending and debt, passage on business support."]
+  },
+  "samis-grosses-successions": {
+    "from": "90283ccf46e3304eb1c308135a894b3a366dd2e425f9d9d960db9851fbca15ac",
+    "edition": "Une Autre Voix 2027 · Personal ideas for discussion",
+    "locators": ["Public spending and debt, passage on inheritance tax."]
+  },
+  "samis-regles-budgetaires-europeennes": {
+    "from": "d4b809cd8bdf0a260b86398fcca5d3024c1e31751f64d45905464e2525a59218",
+    "edition": "Une Autre Voix 2027 · Personal ideas for discussion",
+    "locators": ["Public spending and debt, passage on EU rules."]
+  },
+  "samis-moyens-ecole-public-prive": {
+    "from": "bbf6d814c4592d8c97e9c8d7e7c59013b97c2a4f8ec1a2ea30bbb101deef8f61",
+    "edition": "Une Autre Voix 2027 · Personal ideas for discussion",
+    "locators": ["Schools and education, passage on school resources."]
+  },
+  "samis-nucleaire-complement-renouvelables": {
+    "from": "494fa01af9e9b67419b57d17927e39f277892f47e98cb79f5f628afd48a8bcac",
+    "edition": "Une Autre Voix 2027 · Personal ideas for discussion",
+    "locators": ["Environment and energy, passage on new reactors."]
+  },
+  "samis-eolien-solaire-industrie-europeenne": {
+    "from": "4d15be8f27e9812d4e3ba3c14048bf1e799fac134b4aaa440f4d76c7d5442dd3",
+    "edition": "Une Autre Voix 2027 · Personal ideas for discussion",
+    "locators": ["Environment and energy, passage on wind and solar power."]
+  },
+  "samis-normes-climatiques-importations": {
+    "from": "2f765256cbd97196b66e3f974f19886fde8ab3d1b9510626efff3ef8947bbb4e",
+    "edition": "Une Autre Voix 2027 · Personal ideas for discussion",
+    "locators": ["Environment and energy, passage on climate rules."]
+  },
+  "samis-voitures-thermiques-2035-batteries": {
+    "from": "06b0f5364fe4cb3514bbbce284c0fd93c89d613f6fc2a0b4d5b629d4366300ca",
+    "edition": "Une Autre Voix 2027 · Personal ideas for discussion",
+    "locators": ["Environment and energy, passage on new cars and batteries."]
+  },
+  "samis-pesticides-accompagnement": {
+    "from": "5ca67330123c2c44efd44aa03482e6896776723a5d483dd1d00d951e49af22fc",
+    "edition": "Une Autre Voix 2027 · Personal ideas for discussion",
+    "locators": ["Agriculture, passage on pesticide restrictions."]
+  },
+  "samis-normes-importations-agricoles": {
+    "from": "52b01fda858eee307a850b896b1902c86d7fc36219b6504a8959d05401a5cb6b",
+    "edition": "Une Autre Voix 2027 · Personal ideas for discussion",
+    "locators": ["Agriculture, passage on standards and imports."]
+  },
+  "samis-service-militaire-illettrisme": {
+    "from": "9bd2a9b77b2ce706ff3b0373d49c02d3c4576d147bacb12aae03806fba157d2d",
+    "edition": "Une Autre Voix 2027 · Personal ideas for discussion",
+    "locators": ["Young people, passage on military service and literacy."]
+  },
+  "samis-regularisation-travailleurs-sans-papiers": {
+    "from": "519a3489907528cb7d6aaca83f2d147785e2c0eeb2dce9f6157bccf1857040b0",
+    "edition": "Une Autre Voix 2027 · Personal ideas for discussion",
+    "locators": [
+      "Immigration and integration, passage on regularising workers’ status."
+    ]
+  },
+  "samis-maintien-droit-du-sol": {
+    "from": "c82fde79fdb23a9e0bb588892044e77fcecdc04f306f3a11194145de8a333e3a",
+    "edition": "Une Autre Voix 2027 · Personal ideas for discussion",
+    "locators": [
+      "Immigration and integration, passage on birthright citizenship."
+    ]
+  },
+  "samis-convention-niveau-immigration": {
+    "from": "437ef6ff0042bd33f42f2575049772f1518103596908078d206697dc1969dc26",
+    "edition": "Une Autre Voix 2027 · Personal ideas for discussion",
+    "locators": [
+      "Immigration and integration, introduction and passage on the European Convention on Human Rights."
+    ]
+  },
+  "samis-maintien-otan-defense-europeenne": {
+    "from": "7fe0a021aebe0d1dcbce5b01c941757bd67194e5da9c7d14dcb3300e773e77e5",
+    "edition": "Une Autre Voix 2027 · Decisions announced on 28 December 2026",
+    "locators": [
+      "Europe and defence, passages on NATO, defence spending and the candidate’s own decisions."
+    ]
+  },
+  "samis-poursuite-soutien-ukraine": {
+    "from": "3dbfa44a40745f505911afd2e39e84a5e3ca1d93008affb538d3f2b43a80fb61",
+    "edition": "Une Autre Voix 2027 · Decisions announced on 28 December 2026",
+    "locators": [
+      "Europe and defence, passages on Ukraine and the candidate’s own decisions."
+    ]
+  },
+  "samis-duree-legale-35-heures": {
+    "from": "5bca098a33305ad5e1f8e6ac0ff5935556eea92a46679271682b4ee3426bf634",
+    "edition": "Une Autre Voix 2027 · Personal ideas for discussion",
+    "locators": ["Work and employment, passage on the statutory working week."]
+  },
+  "samis-assurance-chomage-partenaires-sociaux": {
+    "from": "b9b09cbe6bc119a13fb72313de237f0225820cd9477dd4c9e1ef38578d84f2ce",
+    "edition": "Une Autre Voix 2027 · Personal ideas for discussion",
+    "locators": ["Work and employment, passage on unemployment insurance."]
   }
 }
