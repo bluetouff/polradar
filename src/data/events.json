@@ -3901,14 +3901,16 @@
       "riner-extrait-plan-eau-gosier-20261227",
       "rci-riner-plan-eau-prix-20261227",
       "franceinfo-riner-mesures-gosier-20261227",
-      "lemonde-riner-meeting-guadeloupe-20261227"
+      "lemonde-riner-meeting-guadeloupe-20261227",
+      "franceinfo-riner-narcotrafic-gosier-20261227"
     ],
     "publicationBrief": "2026-12-27",
     "eventDate": "2026-12-26",
     "intervention": {
       "passages": [
         "riner-extrait-plan-eau-gosier-20261227",
-        "franceinfo-riner-mesures-gosier-20261227"
+        "franceinfo-riner-mesures-gosier-20261227",
+        "franceinfo-riner-narcotrafic-gosier-20261227"
       ]
     }
   },
@@ -3989,9 +3991,15 @@
     "category": "programme",
     "dateKind": "evenement",
     "candidates": ["melenchon"],
-    "sources": ["franceinfo-melenchon-cuba-caraibes-20261228"],
+    "sources": [
+      "franceinfo-melenchon-cuba-caraibes-20261228",
+      "melenchon-discours-cuba-coalition-20261228"
+    ],
     "intervention": {
-      "passages": ["franceinfo-melenchon-cuba-caraibes-20261228"]
+      "passages": [
+        "franceinfo-melenchon-cuba-caraibes-20261228",
+        "melenchon-discours-cuba-coalition-20261228"
+      ]
     }
   }
 ]

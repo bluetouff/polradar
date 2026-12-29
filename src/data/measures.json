@@ -270395,9 +270395,9 @@
     "candidate": "melenchon",
     "theme": "europe",
     "parentId": "melenchon-europe-programme",
-    "revision": 1,
+    "revision": 2,
     "title": "Proposer à d’autres États de former un front de pays non alignés",
-    "description": "Jean-Luc Mélenchon propose de réunir les pays volontaires dans un front de non-alignement et de s’appuyer sur l’ONU et le droit international. Il ne définit ni structure institutionnelle ni liste de membres.",
+    "description": "À Berlin le 27 novembre, Jean-Luc Mélenchon propose de réunir des États volontaires dans un front de non-alignement qui s’appuierait sur l’ONU et le droit international. Au rassemblement de soutien à Cuba du 28 décembre, à Paris, il renouvelle cet appel en citant les pays riverains des Caraïbes, le Mexique et le Brésil. Il n’annonce aucune adhésion et ne détaille pas le fonctionnement de la coalition.",
     "beneficiaries": null,
     "timing": null,
     "financing": null,
@@ -270407,11 +270407,15 @@
       {
         "sourceId": "melenchon-mdgt3vebfey-4551s",
         "locator": "1:15:51 à 1:16:32 · Jean-Luc Mélenchon, passage sur la proposition d’un front de pays non alignés."
+      },
+      {
+        "sourceId": "melenchon-discours-cuba-coalition-20261228",
+        "locator": "3:14–3:42 · Jean-Luc Mélenchon appelle à une coalition de non-alignés et cite les pays riverains des Caraïbes, le Mexique et le Brésil."
       }
     ],
     "scope": "campagne",
-    "edition": "Conférence et point presse à Berlin · 27 novembre 2026",
-    "checked": "2026-11-29"
+    "edition": "Rassemblement place de la République, Paris · 28 décembre 2026",
+    "checked": "2026-12-29"
   },
   {
     "id": "melenchon-maintenir-politique-chine-unique-dialogue-pekin",
@@ -353095,5 +353099,28 @@
       }
     ],
     "checked": "2026-12-28"
+  },
+  {
+    "id": "riner-cibler-financement-narcotrafic",
+    "parentId": "riner-propositions-securite",
+    "candidate": "riner",
+    "theme": "securite",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "scope": "campagne",
+    "revision": 1,
+    "title": "S’attaquer aux circuits financiers du narcotrafic",
+    "description": "Au Gosier, Teddy Riner dit vouloir s’attaquer aux circuits financiers du narcotrafic. Dans l’extrait diffusé par franceinfo, il ne précise ni les moyens d’enquête ni les changements de loi envisagés.",
+    "edition": "Teddy Riner · Premier meeting de campagne en Guadeloupe, 26 décembre 2026",
+    "sourceRefs": [
+      {
+        "sourceId": "franceinfo-riner-narcotrafic-gosier-20261227",
+        "locator": "1:36–1:49 · Passage du meeting consacré au narcotrafic et à ses circuits financiers."
+      }
+    ],
+    "checked": "2026-12-29"
   }
 ]

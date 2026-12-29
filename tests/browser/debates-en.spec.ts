@@ -9,7 +9,6 @@ test('recorded interventions preserve their dates, evidence links and replay lab
     (row: { event?: { id: string } }) =>
       row.event?.id === 'riner-guadeloupe-plan-eau-prix-produits-essentiels',
   );
-  expect(riner).toHaveLength(2);
   for (const row of riner) {
     expect(row).toMatchObject({
       date: '2026-12-26',
@@ -17,9 +16,21 @@ test('recorded interventions preserve their dates, evidence links and replay lab
       source: { published: '2026-12-27' },
     });
   }
+  expect(riner.map((row: { source: { id: string } }) => row.source.id)).toEqual(
+    expect.arrayContaining([
+      'franceinfo-riner-mesures-gosier-20261227',
+      'riner-extrait-plan-eau-gosier-20261227',
+      'franceinfo-riner-narcotrafic-gosier-20261227',
+    ]),
+  );
   expect(
     riner.map((row: { source: { url: string } }) => row.source.url),
-  ).toContain('https://www.youtube.com/watch?v=iHMVaraXVt8&t=59s');
+  ).toEqual(
+    expect.arrayContaining([
+      'https://www.youtube.com/watch?v=iHMVaraXVt8&t=59s',
+      'https://www.youtube.com/watch?v=A3cxgBOING4&t=96s',
+    ]),
+  );
   const melenchon = items.find(
     (row: { source: { id: string } }) =>
       row.source.id === 'grand-continent-melenchon-20261221',
