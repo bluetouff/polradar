@@ -157,6 +157,31 @@ func TestToolsAndPrivacy(t *testing.T) {
 		}
 	}
 }
+func TestJSONRequestHeaders(t *testing.T) {
+	h := handler(&store{root: fixture(t)}, openUsage(t.TempDir(), time.Now()))
+	for _, path := range []string{endpoint, answerPath} {
+		for _, headers := range []http.Header{
+			{"Content-Type": {"application/json", "application/json"}},
+			{"Content-Type": {"application/json; charset=iso-8859-1"}},
+			{"Content-Type": {"application/json"}, "Content-Encoding": {"", "gzip"}},
+		} {
+			r := httptest.NewRequest(http.MethodPost, site+path, strings.NewReader("{}"))
+			r.Header = headers
+			r.Header.Set("Accept", "application/json, text/event-stream")
+			w := httptest.NewRecorder()
+			h.ServeHTTP(w, r)
+			if w.Code != http.StatusUnsupportedMediaType {
+				t.Errorf("%s: expected 415, got %d", path, w.Code)
+			}
+		}
+	}
+	for _, media := range []string{"application/json", "application/json; charset=UTF-8"} {
+		if !acceptsJSONBody(http.Header{"Content-Type": {media}}) {
+			t.Errorf("valid JSON type rejected: %s", media)
+		}
+	}
+}
+
 func TestHTTPBoundaries(t *testing.T) {
 	h := handler(&store{root: fixture(t)}, openUsage(t.TempDir(), time.Now()))
 	for _, c := range []struct {

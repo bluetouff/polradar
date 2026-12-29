@@ -19,7 +19,7 @@ func registerPublicResources(server *mcp.Server, data *store) {
 		}
 		snapshot, release, err := data.borrow(ctx)
 		if err != nil {
-			return nil, err
+			return nil, publicCorpusError(err)
 		}
 		defer release()
 		value, empty, err := snapshot.resource(path, query)
@@ -27,7 +27,7 @@ func registerPublicResources(server *mcp.Server, data *store) {
 			return nil, mcp.ResourceNotFoundError(uri)
 		}
 		if err != nil {
-			return nil, err
+			return nil, publicCorpusError(err)
 		}
 		raw, err := json.Marshal(snapshot.envelope(value, false))
 		if err != nil || len(raw) > maxOutput {

@@ -2,7 +2,6 @@ package main
 
 import (
 	"encoding/json"
-	"errors"
 	"net/url"
 	"sort"
 	"strconv"
@@ -90,7 +89,7 @@ func (c *snapshot) publicData(a dataArgs) (any, bool, error) {
 	}
 	def, ok := collections[a.Collection]
 	if !ok || len(a.ID) > collectionIDLimit(a.Collection) || a.Offset < 0 || a.Offset > maxPageOffset || (a.ID != "" && a.Offset != 0) {
-		return nil, false, errors.New("Collection, identifiant ou pagination invalide.")
+		return nil, false, parameterError("Collection, identifiant ou pagination invalide.")
 	}
 	if err := c.contract.check(a.Collection); err != nil {
 		return nil, false, err

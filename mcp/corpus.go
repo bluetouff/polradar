@@ -536,7 +536,7 @@ func (c *snapshot) matchMeasuresWhere(a searchArgs, keep func(measure) bool) (an
 	switch a.CandidateStatus {
 	case "", "toutes", "actives", "retirees":
 	default:
-		return nil, false, errors.New("Filtre de candidature inconnu.")
+		return nil, false, parameterError("Filtre de candidature inconnu.")
 	}
 	defaultLimit, maxLimit := 10, maxSearchLimit
 	switch a.Mode {
@@ -547,10 +547,10 @@ func (c *snapshot) matchMeasuresWhere(a searchArgs, keep func(measure) bool) (an
 		return nil, false, errFilter
 	}
 	if len([]rune(a.Query)) > maxSearchQueryLength || len(a.Candidate) > 96 || len(a.Theme) > 96 || a.Offset < 0 || a.Offset > maxPageOffset || a.Limit < 0 || a.Limit > maxLimit {
-		return nil, false, errors.New("Vérifiez les filtres et les limites de pagination.")
+		return nil, false, parameterError("Vérifiez les filtres et les limites de pagination.")
 	}
 	if a.Scope != "" && a.Scope != "campagne" && a.Scope != "parti" && a.Scope != "orientation" && a.Scope != "archive" {
-		return nil, false, errors.New("Statut inconnu.")
+		return nil, false, parameterError("Statut inconnu.")
 	}
 	if a.Sort != "" && a.Sort != "pertinence" && a.Sort != "alphabetique" {
 		return nil, false, errFilter
@@ -559,7 +559,7 @@ func (c *snapshot) matchMeasuresWhere(a searchArgs, keep func(measure) bool) (an
 	query := measureQuery(normalized)
 	terms := lexicalTerms(query)
 	if normalized != "" && len(terms) == 0 {
-		return nil, false, errors.New("Précisez le terme recherché.")
+		return nil, false, parameterError("Précisez le terme recherché.")
 	}
 	if a.Limit == 0 {
 		a.Limit = defaultLimit
@@ -645,7 +645,7 @@ func (c *snapshot) detail(a measureArgs) (any, bool, error) {
 		return c.measureBatch(a)
 	}
 	if a.ID == "" || len(a.ID) > 160 || a.Version < 0 {
-		return nil, false, errors.New("Identifiant de fiche invalide.")
+		return nil, false, parameterError("Identifiant de fiche invalide.")
 	}
 	i, ok := c.byID[a.ID]
 	if !ok {

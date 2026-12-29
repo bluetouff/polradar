@@ -1,7 +1,10 @@
 package main
 
 import (
+	"context"
 	"encoding/json"
+	"errors"
+	"fmt"
 	"os"
 	"path/filepath"
 	"strings"
@@ -89,6 +92,50 @@ func TestPublicAPIBoundaries(t *testing.T) {
 	}
 	if r := call(h, "HEAD", "/api/v1/mesures/inconnue", "", nil); r.Code != 404 || r.Body.Len() != 0 {
 		t.Fatal(r.Code)
+	}
+}
+
+func TestPublicErrorMessages(t *testing.T) {
+	for _, cause := range []error{context.Canceled, context.DeadlineExceeded, invalidCorpus} {
+		if publicCorpusError(fmt.Errorf("internal detail: %w", cause)) != cause {
+			t.Fatal("expected only the public corpus error")
+		}
+	}
+	if parameterMessage(errors.New("internal detail")) != errFilter.Error() {
+		t.Fatal("unexpected error detail exposed")
+	}
+	public := parameterError("Statut inconnu.")
+	if parameterMessage(fmt.Errorf("internal detail: %w", public)) != public.Error() {
+		t.Fatal("expected only the public validation message")
+	}
+	root := fixture(t)
+	if err := os.WriteFile(filepath.Join(root, "api", "contrat-donnees.json"), []byte("{}"), 0600); err != nil {
+		t.Fatal(err)
+	}
+	h := handler(&store{root: root}, openUsage(t.TempDir(), time.Now()))
+	r := call(h, "GET", restPrefix+"corpus", "", nil)
+	var result map[string]string
+	if r.Code != 503 || json.Unmarshal(r.Body.Bytes(), &result) != nil || result["erreur"] != invalidCorpus.Error() {
+		t.Fatal("unexpected public REST error")
+	}
+	response := runTool(h, "polradar_corpus", map[string]any{})
+	var reply struct {
+		Result struct {
+			IsError bool
+			Content []struct{ Text string }
+		}
+	}
+	if response.Code != 200 || json.Unmarshal(response.Body.Bytes(), &reply) != nil ||
+		!reply.Result.IsError || len(reply.Result.Content) != 1 || reply.Result.Content[0].Text != invalidCorpus.Error() {
+		t.Fatal("unexpected public MCP error")
+	}
+	resource := rpc(h, "resources/read", map[string]string{"uri": site + restPrefix + "corpus"})
+	var failure struct {
+		Error struct{ Message string }
+	}
+	if resource.Code != 200 || json.Unmarshal(resource.Body.Bytes(), &failure) != nil ||
+		failure.Error.Message != invalidCorpus.Error() {
+		t.Fatal("unexpected public MCP resource error")
 	}
 }
 
