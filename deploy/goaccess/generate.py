@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Rebuild private GoAccess reports and preserve qualified daily totals."""
+from collections import Counter
 from contextlib import closing, contextmanager
 from datetime import datetime, timedelta, timezone
 from functools import lru_cache
@@ -435,12 +436,18 @@ def batch_records(path, day, scope):
         if panel not in ('browsers', 'status_codes') and section:
             if len(data) != count(section['metadata']['data']['total']['value']):
                 raise UnsupportedDailyBatch('Daily GoAccess panel is incomplete')
+        # Keep the existing key for unambiguous rows so older days stay reusable.
+        identities = []
         for item in data:
-            row = qualified_row(item, panel)
-            # The native request key includes method and protocol. Preserve
-            # distinct keys without retaining the raw label or those fields.
             key = json.dumps([item['data'], item.get('method'), item.get('protocol')], separators=(',', ':'))
-            identity = sha256(key.encode('utf-8')).digest()
+            identities.append(sha256(key.encode('utf-8')).digest())
+        occurrences = Counter(identities)
+        for index, (item, identity) in enumerate(zip(data, identities, strict=True)):
+            row = qualified_row(item, panel)
+            if occurrences[identity] > 1:
+                # The export cannot distinguish these rows across days. Keep each
+                # native row separate, including the first, without adding profiles.
+                identity += day.encode('ascii') + index.to_bytes(4, 'big')
             yield day, scope, panel, identity, row['label'], row['hits'], row['profiles'], row['bytes']
 
 

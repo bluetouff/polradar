@@ -1,3 +1,4 @@
+from contextlib import closing
 from datetime import datetime, timezone
 import gzip
 import importlib.util
@@ -5,6 +6,7 @@ import json
 import os
 from pathlib import Path
 import shutil
+import sqlite3
 import subprocess
 import tempfile
 import unittest
@@ -416,6 +418,105 @@ class GoAccessUpdateTests(unittest.TestCase):
                 self.assertEqual([call.kwargs['timeout'] for call in run.call_args_list], [277, 130])
             self.assertEqual(report.read_bytes(), original)
             self.assertEqual(next((root / 'history').glob('*.sqlite3')).read_bytes(), history)
+
+    def test_duplicate_panel_rows_survive_refresh_without_replaying_other_days(self):
+        fixture = GoAccessTests()
+        line = b'192.0.2.1 - - [18/Nov/2026:12:00:00 +0100] "GET / HTTP/1.1" 200 15 "-" "Fixture"\n'
+        now = datetime(2026, 11, 18, 15, tzinfo=timezone.utc)
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            logs = root / 'logs'
+            logs.mkdir()
+            live = logs / 'access.log'
+            old = line.replace(b'18/Nov', b'17/Nov')
+            (logs / 'access.log.1.gz').write_bytes(gzip.compress(old))
+            live.write_bytes(line)
+            report = root / 'report.json'
+            engine = root / 'engine'
+            engine.write_bytes(b'engine')
+            invalid_filtered = False
+
+            def aggregate(spool, output, filtered, *, daily, paris_dates, deadline):
+                self.assertTrue(daily and paris_dates)
+                spool.seek(0)
+                records = spool.readlines()
+                day = records[0].split(b'[')[1][:8].decode()
+                hits = len(records)
+                if filtered and hits > 1:
+                    hits -= 1
+                visitor = fixture.row(day, hits)
+                visitor['bytes']['count'] = hits * 15
+                paths = [fixture.row('/same', 1) for _ in range(hits)]
+                for path in paths:
+                    path['bytes']['count'] = 15
+                if filtered and invalid_filtered:
+                    paths[-1]['hits']['count'] = -1
+                raw = {'general': {'valid_requests': hits, 'unique_visitors': 1},
+                       'visitors': {'metadata': {'data': {'total': {'value': 1}}}, 'data': [visitor]},
+                       'requests': {'metadata': {'data': {'total': {'value': hits}}}, 'data': paths}}
+                output.write_text(json.dumps(raw))
+
+            def collect():
+                return generator.generate(logs, report, root, now=now)
+
+            def metrics():
+                cache = root / 'history' / 'goaccess-rollup-v1.sqlite3'
+                with closing(sqlite3.connect(cache)) as db:
+                    return db.execute('SELECT * FROM metric ORDER BY day, scope, panel, identity').fetchall()
+
+            with patch.object(generator, 'GOACCESS', engine), \
+                    patch.object(generator, 'run_aggregate', side_effect=aggregate) as run, \
+                    patch.object(generator, 'full_reports', side_effect=AssertionError('unexpected full replay')):
+                previous = collect()
+                self.assertEqual(len(previous['all']['panels']['requests']), 1)
+                original = metrics()
+                live.write_bytes(line * 3)
+                invalid_filtered = True
+                with self.assertRaisesRegex(ValueError, 'Invalid GoAccess metric'):
+                    collect()
+                self.assertEqual(json.loads(report.read_text()), previous)
+                self.assertEqual(metrics(), original)
+
+                invalid_filtered = False
+                run.reset_mock()
+                result = collect()
+                self.assertEqual([call.args[2] for call in run.call_args_list], [False, True])
+                self.assertEqual(result['history']['days'][0], previous['history']['days'][0])
+                for scope, hits in [('all', 3), ('withoutKnownBots', 2)]:
+                    view = result[scope]
+                    self.assertEqual(view['requests'], 1 + hits)
+                    self.assertEqual(view['dailyProfiles'], 2)
+                    self.assertEqual(view['bytes'], (1 + hits) * 15)
+                    self.assertEqual(result['history']['days'][1][scope],
+                                     {'hits': hits, 'profiles': 1, 'bytes': hits * 15})
+                    self.assertEqual(view['panels']['requests'],
+                                     [{'label': '/same', 'hits': 1, 'profiles': 1, 'bytes': 15}] * (1 + hits))
+                self.assertEqual(json.loads(report.read_text()), result)
+                refreshed = metrics()
+                run.reset_mock()
+                self.assertEqual(collect(), result)
+                self.assertEqual(metrics(), refreshed)
+                run.assert_not_called()
+
+    def test_duplicate_keys_are_local_to_their_panel_and_day(self):
+        fixture = GoAccessTests()
+        with tempfile.TemporaryDirectory() as temp:
+            output = Path(temp) / 'daily.json'
+            raw = {'general': {'valid_requests': 0, 'unique_visitors': 0}}
+            first = dict(fixture.row('/test/?private=value', 3), method='GET', protocol='HTTP/1.1')
+            second = dict(first, hits={'count': 2})
+            other = dict(first, method='HEAD')
+            raw['requests'] = {'metadata': {'data': {'total': {'value': 3}}}, 'data': [first, second, other]}
+            raw['static_requests'] = {'metadata': {'data': {'total': {'value': 1}}}, 'data': [first]}
+            output.write_text(json.dumps(raw))
+            rows = list(generator.batch_records(output, '20261118', 0))
+            following = list(generator.batch_records(output, '20261119', 0))
+            self.assertEqual([r[5] for r in rows], [3, 2, 3, 3])
+            self.assertEqual(len({r[3] for r in rows}), 4)
+            self.assertTrue({r[3] for r in rows[:2]}.isdisjoint(r[3] for r in following))
+            self.assertEqual(rows[2][3], following[2][3])
+            self.assertEqual(rows[3][3], following[3][3])
+            self.assertTrue(all(r[4] == '/test/' and b'private' not in r[3] for r in rows))
 
     def test_partial_warmup_keeps_the_report_and_resumes_at_the_next_day(self):
         with tempfile.TemporaryDirectory() as temp:
