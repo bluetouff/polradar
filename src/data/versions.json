@@ -433374,5 +433374,61 @@
       "edition": "Rassemblement place de la République, Paris · 28 décembre 2026",
       "checked": "2026-12-29"
     }
+  },
+  {
+    "id": "lisnard-inscrire-charte-immigration-preambule-constitution-v1",
+    "measureId": "lisnard-inscrire-charte-immigration-preambule-constitution",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-29",
+    "recordedAt": "2026-12-29T18:33:50.886Z",
+    "summary": "Première fiche sur la charte de l’immigration proposée par David Lisnard dans cet entretien.",
+    "snapshot": {
+      "title": "Inscrire une charte de l’immigration dans le préambule de la Constitution",
+      "description": "David Lisnard propose d’ajouter une charte de l’immigration au préambule de la Constitution. Selon lui, elle permettrait de fixer des quotas et de modifier les règles du regroupement familial. Il ne chiffre pas ces quotas dans ce passage.",
+      "edition": "Le Grand Continent · Entretien publié le 28 décembre 2026",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "scope": "campagne",
+      "sourceRefs": [
+        {
+          "sourceId": "grand-continent-lisnard-institutions-20261228",
+          "locator": "Réponse à la question sur les garanties des droits individuels · Passage sur la charte de l’immigration.",
+          "fragment": ":~:text=une%20charte%20de%20l%E2%80%99immigration"
+        }
+      ],
+      "checked": "2026-12-29"
+    }
+  },
+  {
+    "id": "lisnard-interdire-voile-filles-mineures-espace-public-v1",
+    "measureId": "lisnard-interdire-voile-filles-mineures-espace-public",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-29",
+    "recordedAt": "2026-12-29T18:33:50.886Z",
+    "summary": "Première fiche sur la position de David Lisnard concernant le voile des filles mineures dans l’espace public.",
+    "snapshot": {
+      "title": "Interdire le port du voile aux filles mineures dans l’espace public",
+      "description": "David Lisnard dit souhaiter une interdiction du port du voile par les filles mineures dans l’espace public. Dans la même réponse, il juge inefficace une interdiction visant les femmes qui le portent par usage traditionnel.",
+      "edition": "Le Grand Continent · Entretien publié le 28 décembre 2026",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "scope": "campagne",
+      "sourceRefs": [
+        {
+          "sourceId": "grand-continent-lisnard-institutions-20261228",
+          "locator": "Réponse à la question sur le port du voile à l’université ou dans la rue · Paragraphe sur les mineures.",
+          "fragment": ":~:text=Pour%20les%20mineures%2C%20la%20question%20est%20diff%C3%A9rente."
+        }
+      ],
+      "checked": "2026-12-29"
+    }
   }
 ]
