@@ -1,5 +1,24 @@
 [
   {
+    "run": "52420396069",
+    "attempt": 1,
+    "at": "2026-12-29T00:52:45.144Z",
+    "scope": "sondages",
+    "rows": [
+      {
+        "id": "sondages",
+        "checked": "2026-12-29T00:52:43Z",
+        "dataDate": "2026-12-17",
+        "lastChange": "2026-12-19T13:17:29.979Z",
+        "lastSuccessAt": "2026-12-18T14:00:18Z",
+        "status": "partial",
+        "changes": [],
+        "review": [],
+        "incidents": ["Notice 10423 · format non reconnu"]
+      }
+    ]
+  },
+  {
     "run": "52364958531",
     "attempt": 1,
     "at": "2026-12-28T19:07:27.709Z",
@@ -47546,25 +47565,6 @@
         "dataDate": "2026-09",
         "lastChange": null,
         "lastSuccessAt": "2026-12-14T09:33:41.092938+01:00",
-        "status": "verified",
-        "changes": [],
-        "review": [],
-        "incidents": []
-      }
-    ]
-  },
-  {
-    "run": "49231247982",
-    "attempt": 1,
-    "at": "2026-12-14T06:58:22.963Z",
-    "scope": "sondages",
-    "rows": [
-      {
-        "id": "sondages",
-        "checked": "2026-12-14T06:58:21Z",
-        "dataDate": "2026-12-11",
-        "lastChange": null,
-        "lastSuccessAt": "2026-12-14T06:58:21Z",
         "status": "verified",
         "changes": [],
         "review": [],
