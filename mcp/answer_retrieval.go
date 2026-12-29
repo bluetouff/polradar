@@ -30,6 +30,7 @@ type retrievalIndex struct {
 	postings  map[string][]uint32
 	publicIDs map[string]int
 	passages  map[string][]int
+	debates   map[string][]int
 }
 
 // Rebuilt with the immutable snapshot. Retirement rejects new users while

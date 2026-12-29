@@ -76,6 +76,14 @@ func (entry retrievalItem) publicID() string {
 }
 
 func (index *retrievalIndex) appendRankItem(entry retrievalItem) {
+	if (entry.collection == "debats" || entry.collection == "archives" && strings.HasPrefix(entry.item.ID, entry.item.Version+"--")) &&
+		entry.item.Person != "" && len(entry.item.Sources) == 1 &&
+		timedDebateSource(entry.item.Sources[0]) {
+		if index.debates == nil {
+			index.debates = map[string][]int{}
+		}
+		index.debates[entry.item.Person] = append(index.debates[entry.item.Person], len(index.items))
+	}
 	if entry.collection == "passages" {
 		if index.passages == nil {
 			index.passages = map[string][]int{}
@@ -176,9 +184,9 @@ func (c *snapshot) catalogueQuestion(question string) (string, bool) {
 }
 
 func (c *snapshot) discoverDocumentPage(ctx context.Context, question, key string, exact bool, offset int) (documentaryAnswer, error) {
-	return c.discoverFilteredDocuments(ctx, question, key, exact, offset, nil, nil)
+	return c.discoverFilteredDocuments(ctx, question, key, exact, offset, nil, nil, nil)
 }
-func (c *snapshot) discoverFilteredDocuments(ctx context.Context, question, key string, exact bool, offset int, filters *answerConstraints, discovery *englishDiscovery) (documentaryAnswer, error) {
+func (c *snapshot) discoverFilteredDocuments(ctx context.Context, question, key string, exact bool, offset int, filters *answerConstraints, discovery *englishDiscovery, debate *debateQuery) (documentaryAnswer, error) {
 	result := newDocumentaryAnswer("recherche")
 	result.Constraints = filters
 	people, topic := c.answerCandidates(normalize(question))
@@ -211,6 +219,7 @@ func (c *snapshot) discoverFilteredDocuments(ctx context.Context, question, key 
 		ranked := index.rank(query)
 		var opening *documentPassage
 		openingParent := -1
+		debateFirst := -1
 		if exact || len(ranked) == 1 && normalize(index.items[ranked[0]].item.Title) == normalize(question) {
 			// The first result remains the original catalogue record, even when
 			// the document has multiple pages of passages.
@@ -250,6 +259,14 @@ func (c *snapshot) discoverFilteredDocuments(ctx context.Context, question, key 
 			}
 			index.preferEditorialKind(ranked, question)
 			index.spreadDocuments(ranked)
+			if debate != nil && (len(ranked) == 0 || normalize(index.items[ranked[0]].item.Title) != normalize(question)) {
+				if id, found := c.rankDebatePassage(index, *debate); found {
+					debateFirst = id
+					page := pageOfDebate(index.items[id].item.URL)
+					ranked = slices.DeleteFunc(slices.Clone(ranked), func(other int) bool { return pageOfDebate(index.items[other].item.URL) == page })
+					ranked = append([]int{id}, ranked...)
+				}
+			}
 		}
 		if len(people) > 1 && !index.sharedStoryFirst(ranked, stories, people) {
 			first := make([]int, 0, len(people))
@@ -277,6 +294,9 @@ func (c *snapshot) discoverFilteredDocuments(ctx context.Context, question, key 
 			}
 			if opening != nil && id == openingParent {
 				item.Passage = opening
+			}
+			if id == debateFirst {
+				item = c.debateAnswerItem(item)
 			}
 			result.Results = append(result.Results, item)
 		}

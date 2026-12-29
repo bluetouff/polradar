@@ -46,6 +46,7 @@ type source struct {
 	ID                   string  `json:"id"`
 	Kind                 string  `json:"kind"`
 	Title                string  `json:"title"`
+	Publisher            string  `json:"publisher,omitempty"`
 	URL                  string  `json:"url"`
 	Published            *string `json:"published"`
 	PublishedYear        *string `json:"publishedYear"`

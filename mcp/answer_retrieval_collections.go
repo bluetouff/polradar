@@ -85,7 +85,7 @@ func (c *snapshot) appendRetrievalDebate(row record, add func(string, answerItem
 	base, _, _ := strings.Cut(passage.URL, "#")
 	reference, _, _ := strings.Cut(source.URL, "#")
 	page := answerPageURL(row.str("url"))
-	if source.ID == "" || base != reference || page == "" {
+	if source.ID == "" || !sameDebateVideo(base, reference) || page == "" {
 		return
 	}
 	item := newAnswerItem(row.str("id"), row.str("title"), page)
@@ -94,7 +94,7 @@ func (c *snapshot) appendRetrievalDebate(row record, add func(string, answerItem
 	if dayOK(row.str("date")) {
 		item.Date, item.Kind = row.str("date"), row.str("dateType")
 	}
-	item.addSource(answerSource{ID: source.ID, Document: passage.Title, URL: answerDocumentURL(passage.URL), Passage: passage.Passage,
+	item.addSource(answerSource{ID: source.ID, Document: passage.Title, URL: answerDocumentURL(debateVideoCue(passage.URL, passage.Passage)), Passage: passage.Passage,
 		Publication: passage.Published, Consultation: passage.Checked})
 	collection := "debats"
 	if item.Status == "archive" || c.people[item.Person].WithdrawnOn != "" {

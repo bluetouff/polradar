@@ -484,7 +484,8 @@ func (c *snapshot) answerContext(ctx context.Context, a answerArgs) (any, bool, 
 			}
 		}
 	}
-	value, empty, err := c.answerQuestionContext(ctx, resolved, offset, discovery)
+	debate := c.prepareDebateQuery(a, resolved.Language)
+	value, empty, err := c.answerQuestionContext(ctx, resolved, offset, discovery, debate)
 	if result, ok := value.(documentaryAnswer); ok && len(a.Include) != 0 {
 		value, empty, err = c.answerIncluded(ctx, resolved, result)
 	}
@@ -495,14 +496,14 @@ func (c *snapshot) answerContext(ctx context.Context, a answerArgs) (any, bool, 
 	return c.presentAnswer(value, empty, err, resolved.Language, false)
 }
 
-func (c *snapshot) answerQuestionContext(ctx context.Context, a answerArgs, offset int, discovery *englishDiscovery) (any, bool, error) {
+func (c *snapshot) answerQuestionContext(ctx context.Context, a answerArgs, offset int, discovery *englishDiscovery, debate *debateQuery) (any, bool, error) {
 	subject := strings.TrimSpace(a.Question)
 	navigation := navigateToDocument.FindStringSubmatch(subject)
 	if navigation != nil {
 		subject = strings.Trim(navigation[1], " \t«»\"?!.")
 	}
 	if key, exact := c.catalogueQuestion(subject); exact || a.Mode == "recherche" || navigation != nil {
-		result, err := c.discoverFilteredDocuments(ctx, subject, key, exact, offset, a.Constraints, discovery)
+		result, err := c.discoverFilteredDocuments(ctx, subject, key, exact, offset, a.Constraints, discovery, debate)
 		if err != nil {
 			return nil, false, err
 		}
@@ -805,6 +806,11 @@ func (c *snapshot) answerQuestionContext(ctx context.Context, a answerArgs, offs
 	}
 	if err := c.recoverDocumentaryPiecesContext(ctx, &result, a.Question, people); err != nil {
 		return nil, false, err
+	}
+	if debate != nil {
+		if err := c.recoverDebatePassage(ctx, &result, *debate); err != nil {
+			return nil, false, err
+		}
 	}
 	if result.Intent == "proposition" {
 		c.recoverMetricEvidence(&result, a.Question, topic, people)
