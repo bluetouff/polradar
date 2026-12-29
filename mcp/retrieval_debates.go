@@ -102,7 +102,7 @@ type debateQuery struct {
 }
 
 var debateQuestionNoise = wordSet(`
-  cas avis position idee sujet mesure solution methode selon dont propos propose proposer proposee proposition question ferait serait seraient veut voudrait garderait demanderait
+  apres following cas avis position idee sujet mesure solution methode selon dont propos propose proposer proposee proposition question ferait serait seraient veut voudrait garderait demanderait
   moment partir attendre donner rendre prend prendre place met mettre laisserait voudrais faudrait devrait souhaite aimerait concerne proposait agissait disposition outil
   take put make making made keep let help deal use set look happen plan propose proposed proposal suggest suggested involve involved call bring aim expect way means part idea issue talk speaks spoke speak decide become available tool
 `)
@@ -121,6 +121,9 @@ var debateArchiveContext = strings.NewReplacer("avant son retrait", "", "before 
 var debateLexicalFamily = func() map[string]string {
 	out := map[string]string{}
 	for _, group := range []string{
+		"consider considering", "condamnation condamner condemn condemnation", "sanction sanctionner sanctionne penalize penalise",
+		"ambassadeur ambassador", "convoquer convocation summon summoned", "rappel rappeler recall recalling",
+		"frappe attaque strike attack", "europe europeen europeenne european",
 		"ia ai", "marine naval navale navy ship warship navire", "ukraine kyiv kiev ukrainien ukrainienne ukrainian",
 		"militaire military soldat troop", "aide appui soutien aid support assistance", "otan nato",
 		"eau water canalisation pipe pipeline", "prix cout price tarif cost", "sargasse sargassum algue seaweed",
@@ -164,7 +167,7 @@ func debateTerms(text, language string) []string {
 	text = debatePhraseTerms.Replace(" " + normalize(text) + " ")
 	var terms []string
 	if language == "en" {
-		terms = englishProseTerms(text)
+		terms = englishProseTerms(strings.ReplaceAll(text, " un ", " onu "))
 	} else {
 		terms = retrievalTerms(text)
 	}
@@ -221,10 +224,11 @@ func (c *snapshot) rankDebatePassage(index *retrievalIndex, query debateQuery) (
 		score       float64
 	}
 	byTerm := make([]int, len(query.terms))
-	var hits []match
+	orientationTerms := make([]int, len(query.terms))
+	var hits, orientations []match
 	for _, id := range ids {
 		item := index.items[id].item
-		if item.Status != "campagne" && !(query.archive && item.Status == "archive") {
+		if item.Status != "campagne" && item.Status != "orientation" && !(query.archive && item.Status == "archive") {
 			continue
 		}
 		title, summary := item.Title, item.Summary
@@ -243,6 +247,10 @@ func (c *snapshot) rankDebatePassage(index *retrievalIndex, query debateQuery) (
 		if publisher := c.bySource[source.ID]; publisher.Kind == "presse" && answerHas(query.topic, normalize(publisher.Publisher)) {
 			m.score = 7
 		}
+		frequency := byTerm
+		if item.Status == "orientation" {
+			frequency = orientationTerms
+		}
 		for j, term := range query.terms {
 			switch {
 			case head[term]:
@@ -255,12 +263,21 @@ func (c *snapshot) rankDebatePassage(index *retrievalIndex, query debateQuery) (
 			default:
 				continue
 			}
-			byTerm[j]++
+			frequency[j]++
 			m.hits++
 		}
-		if m.hits >= 2 && (m.title != 0 || m.hits >= 3) {
+		if item.Status == "orientation" {
+			if m.title > 0 && m.hits >= 2 {
+				orientations = append(orientations, m)
+			}
+		} else if m.hits >= 2 && (m.title != 0 || m.hits >= 3) {
 			hits = append(hits, m)
 		}
+	}
+	// The orientation index is a fallback. A nearby interview on the
+	// same topic must not displace or reweight a campaign proposal.
+	if len(hits) == 0 {
+		hits, byTerm = orientations, orientationTerms
 	}
 	for i, m := range hits {
 		for j, weight := range m.weights {
@@ -281,13 +298,23 @@ func (c *snapshot) rankDebatePassage(index *retrievalIndex, query debateQuery) (
 	bestURL := index.items[best.id].item.URL
 	for _, m := range hits[1:] {
 		if pageOfDebate(bestURL) != pageOfDebate(index.items[m.id].item.URL) {
-			if m.score >= best.score*.92 {
+			if m.score >= best.score*.92 || index.items[best.id].item.Status == "orientation" && !distinguishesDebate(best.weights, m.weights) {
 				return 0, false
 			}
-			break
 		}
 	}
 	return best.id, true
+}
+
+// Do not choose an orientation based solely on words shared by several
+// extracts (e.g. the place and event from a single interview).
+func distinguishesDebate(best, other []int) bool {
+	for j, w := range best {
+		if w != 0 && other[j] == 0 {
+			return true
+		}
+	}
+	return false
 }
 
 func pageOfDebate(link string) string {
@@ -311,7 +338,7 @@ func (c *snapshot) recoverDebatePassage(ctx context.Context, result *documentary
 	topic := debateArchiveContext.Replace(query.topic)
 	if result.Absence != nil || result.specificScope ||
 		strings.ContainsFunc(topic, unicode.IsDigit) || programmeMetricQuestion.MatchString(topic) ||
-		answerHas(topic, "sans", "sauf", "hors", "uniquement", "seulement", "apres", "avant", "en cas de", "a condition", "a titre personnel", "without", "except", "only", "after", "before", "unless", "how many", "how much") ||
+		answerHas(topic, "sans", "sauf", "hors", "uniquement", "seulement", "avant", "en cas de", "a condition", "a titre personnel", "without", "except", "only", "before", "unless", "how many", "how much") ||
 		!answerHas(result.Intent, "proposition", "source", "territoire") ||
 		!answerHas(result.Reason, "aucune_correspondance", "sujet_a_preciser", "mesure_a_preciser", "commune_a_preciser", "passage_pertinent") {
 		return nil
@@ -322,11 +349,18 @@ func (c *snapshot) recoverDebatePassage(ctx context.Context, result *documentary
 			return
 		}
 		item := c.debateAnswerItem(index.items[id].item)
+		if answerHas(topic, "apres", "after") && !debateEventMatches(topic, item) {
+			return
+		}
+		covered := result.Intent == "proposition" && c.coversDebatePosition(query, item)
 		if len(result.Results) != 0 {
 			first := &result.Results[0]
 			if pageOfDebate(first.URL) == pageOfDebate(item.URL) {
 				first.Sources = slices.Clone(first.Sources)
 				first.addSource(item.Sources[0])
+				if covered && len(result.Results) == 1 && first.Version == item.Version && first.Summary == item.Summary {
+					result.finish(1, debatePositionExplanation)
+				}
 				return
 			}
 			if result.Reason != "passage_pertinent" || len(result.Results) != 1 || first.Person != query.person.ID {
@@ -335,9 +369,73 @@ func (c *snapshot) recoverDebatePassage(ctx context.Context, result *documentary
 			result.addRelatedDocument(*first, strings.Join(query.terms, " "))
 			result.Results = result.Results[:0]
 		}
+		// A retrieved source cannot simultaneously be an unverified lead.
+		result.Leads = slices.DeleteFunc(result.Leads, func(link answerLink) bool {
+			return pageOfDebate(link.URL) == pageOfDebate(item.URL)
+		})
 		result.Results = append(result.Results, item)
 		result.Coverage.URL = item.URL
-		result.finish(1, "")
-		result.describe("partiel", "passage_pertinent", "La fiche renvoie au passage filmé le plus proche de la question. Vérifiez le repère et les précisions données dans l’intervention.")
+		result.finish(1, debatePositionExplanation)
+		if !covered {
+			result.describe("partiel", "passage_pertinent", "La fiche renvoie au passage filmé le plus proche de la question. Vérifiez le repère et les précisions données dans l’intervention.")
+		}
 	})
+}
+
+const debatePositionExplanation = "La fiche et le passage cité documentent cette prise de position."
+
+// Ranking alone is not evidence. Only restate an open question about a
+// current, personally attributed position supported by one timed reference.
+// The reviewed translation is for matching, never for replacing the source.
+func (c *snapshot) coversDebatePosition(query debateQuery, item answerItem) bool {
+	n, ok := c.byID[item.ID]
+	if !ok || item.Status != "orientation" || len(item.Sources) != 1 || len(query.terms) < 3 ||
+		!strings.HasPrefix(query.topic, "que ") && !strings.HasPrefix(query.topic, "quel ") && !strings.HasPrefix(query.topic, "what ") && !strings.HasPrefix(query.topic, "which ") ||
+		answerHas(query.topic, "pas", "non", "jamais", "not", "never", "if", "si", "condition", "conditions", "why", "pourquoi", "quand", "when") {
+		return false
+	}
+	m := c.Measures[n]
+	if !programmeAuthorMatches(m, query.person, "personnel") || m.Scope != item.Status || len(m.SourceRefs) != 1 ||
+		item.URL != measureURL(m.ID, m.Revision) || m.Description == "" || item.Summary != m.Description {
+		return false
+	}
+	source := c.answerCitation(m.SourceRefs[0])
+	if source.ID != item.Sources[0].ID || source.URL != item.Sources[0].URL || source.Passage != item.Sources[0].Passage || !timedDebateSource(source) {
+		return false
+	}
+	text := m.Title + " " + m.Description
+	if query.language == "en" {
+		edition, err := c.englishEdition()
+		if err != nil {
+			return false
+		}
+		policy := edition.policies[item.Version]
+		if policy.ID != m.ID || policy.Review != "editorial" {
+			return false
+		}
+		text = policy.Title + " " + policy.Summary
+	}
+	words := tokenSet(debateTerms(text, query.language))
+	return !slices.ContainsFunc(query.terms, func(term string) bool { return !words[term] })
+}
+
+// A past event can identify the interview. Keep the temporal guard for
+// deadlines, eligibility and anything not found in the cited position.
+const debateAttackPlace = `(?:frappes?|attaques?) (?:sur |contre |a |en |de |au )`
+
+var debateAttackLocation = regexp.MustCompile(`\b` + debateAttackPlace + `([a-z]+)\b`)
+var debateAttackContext = regexp.MustCompile(`\b(?:apres (?:les |l )?` + debateAttackPlace + `|after (?:the )?(?:strikes?|attacks?) (?:on |against |in ))([a-z]+)$`)
+
+func debateEventMatches(topic string, item answerItem) bool {
+	event := debateAttackContext.FindStringSubmatch(topic)
+	if event == nil || item.Status != "orientation" || answerHas(strings.TrimSuffix(topic, event[0]), "after", "apres") {
+		return false
+	}
+	text := normalize(item.Title + " " + item.Summary)
+	for _, match := range debateAttackLocation.FindAllStringSubmatch(text, -1) {
+		if match[1] == event[1] {
+			return true
+		}
+	}
+	return false
 }
