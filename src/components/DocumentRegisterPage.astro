@@ -56,6 +56,11 @@ const facetLabel = (item: DocumentFacet) => {
 const title = facet.path
   ? 'Documents · ' + facetLabel(facet)
   : t('Registre des documents', 'Document register');
+const frenchProfile =
+  page === 1 &&
+  (facet.path === 'candidats/lisnard' || facet.path === 'candidats/philippot')
+    ? '/' + facet.path + '/'
+    : undefined;
 const groupLabels: Record<string, string> = {
   Candidatures: 'Candidates',
   Thèmes: 'Topics',
@@ -100,6 +105,16 @@ const names = new Map(
       {t('Télécharger le registre (JSON)', 'Download the register (JSON)')}
     </a>
   </header>
+  {frenchProfile && (
+    <p>
+      <a href={frenchProfile} hreflang="fr">
+        {t(
+          'Le dossier de ' + facet.label + ' pour la présidentielle de 2027',
+          facet.label + '’s 2027 profile and proposals in French',
+        )}
+      </a>
+    </p>
+  )}
   <p>
     <a href={t('/documents/couverture/', '/en/documents/coverage/')}>
       {t(

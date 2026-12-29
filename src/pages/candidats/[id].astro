@@ -95,18 +95,35 @@ const durif = candidate.id === 'durif';
 const lead = durif
   ? 'Sylvain Durif a déclaré sa candidature à la présidentielle de 2027. Le 15 septembre 2026, son site ELVITA a publié les premiers axes du programme « Zéro Défaut » et indiqué que le texte complet était en cours de rédaction.'
   : candidate.note;
+const searchProfiles: Partial<
+  Record<string, { title: string; description: string }>
+> = {
+  lisnard: {
+    title: 'David Lisnard · Propositions pour 2027',
+    description:
+      'David Lisnard, candidat de Nouvelle Énergie à la présidentielle de 2027. Retrouvez ses propositions sur le septennat et la retraite par capitalisation.',
+  },
+  philippot: {
+    title: 'Florian Philippot · Propositions 2027 et votes passés',
+    description:
+      'Florian Philippot, candidat des Patriotes à la présidentielle de 2027. Ses positions sur l’UE et l’OTAN, ses votes au Parlement européen et les sources.',
+  },
+};
+const searchProfile = searchProfiles[candidate.id];
 ---
 
 <Base
   title={
-    durif
+    searchProfile?.title ??
+    (durif
       ? 'Sylvain Durif : candidature et programme Zéro Défaut'
-      : candidate.name
+      : candidate.name)
   }
   description={
-    durif
+    searchProfile?.description ??
+    (durif
       ? lead
-      : `${candidate.party} : engagements documentés, textes consultés et sources pour la présidentielle 2027.`
+      : `${candidate.party} : engagements documentés, textes consultés et sources pour la présidentielle 2027.`)
   }
   section="/candidats/"
   mainClass="candidate-dossier"
@@ -126,6 +143,7 @@ const lead = durif
     {candidate}
     party={candidate.party}
     status={candidate.status}
+    summary={searchProfile?.description}
   >
     <a href={statusSource.url} rel="noreferrer">
       Source du statut

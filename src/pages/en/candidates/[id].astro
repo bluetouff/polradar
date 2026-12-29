@@ -57,6 +57,10 @@ const status = englishSource(candidate.statusSource);
 const background = englishBackground(candidate);
 const note = englishCandidateNote(candidate);
 const frenchPath = '/candidats/' + candidate.id + '/';
+const philippot = candidate.id === 'philippot';
+const summary = philippot
+  ? 'Florian Philippot is running for Les Patriotes in France’s 2027 presidential election. Read his positions on the European Union and NATO with the original sources.'
+  : undefined;
 const hasAssetDeclarations = patrimoineProfiles.some(
   ({ id }) => id === candidate.id,
 );
@@ -97,11 +101,15 @@ const measuresById = new Map(measures.map((measure) => [measure.id, measure]));
 
 <Base
   language="en"
-  title={candidate.name + ' · French presidential election'}
-  description={
-    'Candidacy status, background and original sources for ' +
+  title={
     candidate.name +
-    ' in the 2027 French presidential election.'
+    (philippot ? ' · 2027 policy proposals' : ' · French presidential election')
+  }
+  description={
+    summary ??
+    'Candidacy status, background and original sources for ' +
+      candidate.name +
+      ' in the 2027 French presidential election.'
   }
   mainClass="en-shell en-candidate-dossier candidate-dossier"
 >
@@ -118,8 +126,17 @@ const measuresById = new Map(measures.map((measure) => [measure.id, measure]));
     party={affiliation.name}
     partyLanguage={affiliation.lang}
     status={englishStatus(candidate)}
+    {summary}
   >
     <a href="#candidacy-status">Status and source</a>
+    {philippot && (
+      <>
+        {' · '}
+        <a href={frenchPath} hreflang="fr">
+          Florian Philippot’s profile in French
+        </a>
+      </>
+    )}
   </CandidateProfileHeading>
   <CandidateProfileNav
     {candidate}

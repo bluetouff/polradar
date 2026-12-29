@@ -30,11 +30,12 @@ const draftCount = records.filter(
 const frenchCount = records.filter(({ lang }) => lang === 'fr').length;
 const reviewedCount = records.length - draftCount - frenchCount;
 const title = candidate.name + ' · ' + topic.label;
+const frenchProfile = '/candidats/' + candidate.id + '/';
 ---
 
 <Base
   language="en"
-  frenchPath={'/candidats/' + candidate.id + '/#mesures-du-profil'}
+  frenchPath={frenchProfile + '#mesures-du-profil'}
   title={title}
   description={
     'Current policies and original sources for ' +
@@ -58,6 +59,13 @@ const title = candidate.name + ' · ' + topic.label;
       {' · '}
       <a href="/en/method/#evidence-and-translations">Translation method</a>
     </p>
+    {candidate.id === 'lisnard' && topic.id === 'europe' && (
+      <p>
+        <a href={frenchProfile} hreflang="fr">
+          David Lisnard’s 2027 profile and proposals in French
+        </a>
+      </p>
+    )}
     <div>
       <a
         class="en-action"
