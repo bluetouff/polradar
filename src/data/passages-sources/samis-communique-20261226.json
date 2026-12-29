@@ -1,0 +1,38 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://uneautrevoix2027.fr/presse.html",
+  "sha256Original": "a8921d2c0a0595ddfcfde11abcc059a488d3a1216093be386ff785e875fac308",
+  "passages": [
+    {
+      "texte": "Des citoyens tirés au sort, éclairés par des experts",
+      "repere": "Paragraphe « Des citoyens tirés au sort, éclairés par des experts ».",
+      "fragment": "t-cp"
+    },
+    {
+      "texte": "SMIC), sans surcoût pour l'employeur",
+      "repere": "Paragraphe « Un président arbitre ».",
+      "fragment": "t-cp"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "samis-conventions-tirage-au-sort",
+      "version": 1,
+      "repere": "Paragraphe « Des citoyens tirés au sort, éclairés par des experts ».",
+      "ancreFiche": "",
+      "fragment": "t-cp",
+      "empreinte": "590dc1794cf63d6d2a9040a40367ba1996955f634cd2013714855542f772861b",
+      "termes": ["citoyens", "experts", "sort", "tirés", "éclairés"]
+    },
+    {
+      "fiche": "samis-salaire-net",
+      "version": 2,
+      "repere": "Paragraphe « Un président arbitre ».",
+      "ancreFiche": "",
+      "fragment": "t-cp",
+      "empreinte": "6443a90e83132c1359f3532ef75fa6cdeff1312070642012aed7f3f727efb89b",
+      "termes": ["employeur", "sans", "smic", "surcoût"]
+    }
+  ]
+}
