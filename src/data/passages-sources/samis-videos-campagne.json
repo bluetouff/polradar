@@ -1,0 +1,48 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://uneautrevoix2027.fr/videos.html",
+  "sha256Original": "a419d9183f9e93f848ec31f4026e2241244628b6bff77539994c678f59b382a5",
+  "passages": [
+    {
+      "texte": "Je propose de supprimer la CSG et la CRDS jusqu’à 2 300 euros nets par mois.",
+      "repere": "Rubrique « Hausse du salaire net », textes et sources.",
+      "fragment": "texte-YCPIM39ex4E"
+    },
+    {
+      "texte": "Prix des produits essentiels : 2 vidéos",
+      "repere": "Rubrique « Prix des produits essentiels », textes et sources.",
+      "fragment": "prix-essentiels"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "samis-salaire-net",
+      "version": 2,
+      "repere": "Rubrique « Hausse du salaire net », textes et sources.",
+      "ancreFiche": "",
+      "fragment": "texte-YCPIM39ex4E",
+      "empreinte": "bf0646b9d9513819e5b64b4ce0ecdd20ce3207c58167e4addcd66d9708a630b5",
+      "termes": [
+        "300",
+        "crds",
+        "csg",
+        "euros",
+        "jusqu",
+        "mois",
+        "nets",
+        "propose",
+        "supprimer"
+      ]
+    },
+    {
+      "fiche": "samis-panier-prix-plafonnes",
+      "version": 1,
+      "repere": "Rubrique « Prix des produits essentiels », textes et sources.",
+      "ancreFiche": "",
+      "fragment": "prix-essentiels",
+      "empreinte": "c6c872d5dc525267e59eedd4c54a061863735bdb2afa50595bf04fbf94bf8675",
+      "termes": ["essentiels", "prix", "produits", "vidéos"]
+    }
+  ]
+}
