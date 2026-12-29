@@ -1,0 +1,75 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://legrandcontinent.eu/fr/2026/12/28/comment-david-lisnard-veut-presider-la-france-entretien-exclusif/",
+  "sha256Original": "0adc9339d3abe9b2f80f9bcf900b635663d1c93ed871b8696208f357671bff3b",
+  "passages": [
+    {
+      "texte": "la moitié du corps électoral",
+      "repere": "Passage sur le référendum d’initiative populaire · Représentativité de la demande et quorum pour valider le résultat.",
+      "fragment": ":~:text=la%20moiti%C3%A9%20du%20corps%20%C3%A9lectoral"
+    },
+    {
+      "texte": "Parce que le quinquennat a dénaturé la présidence, je rétablirai le septennat, renouvelable une fois.",
+      "repere": "Réponse à la question sur le rôle du président de la République · Durée et renouvellement du mandat.",
+      "fragment": ":~:text=septennat%2C%20renouvelable%20une%20fois"
+    },
+    {
+      "texte": "Je gouvernerai largement par ordonnances, comme l’a fait le Général, dès l’été 2027, et les lois d’habilitation sont en préparation.",
+      "repere": "Passages sur les instruments constitutionnels et les premières réformes · Ordonnances et lois d’habilitation.",
+      "fragment": ":~:text=d%C3%A8s%20l%E2%80%99%C3%A9t%C3%A9%202027"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "lisnard-referendum-initiative-populaire",
+      "version": 3,
+      "repere": "Passage sur le référendum d’initiative populaire · Représentativité de la demande et quorum pour valider le résultat.",
+      "ancreFiche": ":~:text=la%20moiti%C3%A9%20du%20corps%20%C3%A9lectoral",
+      "fragment": ":~:text=la%20moiti%C3%A9%20du%20corps%20%C3%A9lectoral",
+      "empreinte": "096acaa774e281698ca7131ab69cbc230e83c8a52e92efb1080f38c191d8c5fe",
+      "termes": ["corps", "moitié", "électoral"]
+    },
+    {
+      "fiche": "lisnard-retablir-septennat-presidentiel",
+      "version": 3,
+      "repere": "Réponse à la question sur le rôle du président de la République · Durée et renouvellement du mandat.",
+      "ancreFiche": ":~:text=septennat%2C%20renouvelable%20une%20fois",
+      "fragment": ":~:text=septennat%2C%20renouvelable%20une%20fois",
+      "empreinte": "f5596d437003828a9c647e5784900169265e7afd8e85bf2ee7b3d547a11df63c",
+      "termes": [
+        "dénaturé",
+        "fois",
+        "parce",
+        "présidence",
+        "quinquennat",
+        "renouvelable",
+        "rétablirai",
+        "septennat"
+      ]
+    },
+    {
+      "fiche": "lisnard-ordonnances-ete-2027",
+      "version": 1,
+      "repere": "Passages sur les instruments constitutionnels et les premières réformes · Ordonnances et lois d’habilitation.",
+      "ancreFiche": ":~:text=d%C3%A8s%20l%E2%80%99%C3%A9t%C3%A9%202027",
+      "fragment": ":~:text=d%C3%A8s%20l%E2%80%99%C3%A9t%C3%A9%202027",
+      "empreinte": "9b519231628704449eed62aacc8f486103d69cbf94cf69775d71fac64b0575da",
+      "termes": [
+        "2027",
+        "comme",
+        "dès",
+        "fait",
+        "gouvernerai",
+        "général",
+        "habilitation",
+        "largement",
+        "lois",
+        "ordonnances",
+        "préparation",
+        "sont",
+        "été"
+      ]
+    }
+  ]
+}

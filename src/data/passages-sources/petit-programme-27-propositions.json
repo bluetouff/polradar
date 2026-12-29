@@ -1,0 +1,93 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://petit2027.fr/27-propositions-pour-une-france-plus-forte/",
+  "sha256Original": "2d0a086211c97c309983da5291f19a8ccf36eb88a9fed1c730e45c94b53c8c42",
+  "passages": [
+    {
+      "texte": "compensation à déterminer par la collectivité concernée sous",
+      "repere": "Proposition 27, déchets plastiques, ramassage manuel bimestriel.",
+      "fragment": "une-planete-qui-respire"
+    },
+    {
+      "texte": "Brigade de protection scolaire dans chaque académie-région",
+      "repere": "Proposition 4, protection et brigades scolaires.",
+      "fragment": "ecole"
+    },
+    {
+      "texte": "Prêt à taux zéro jusqu'à 100 000€",
+      "repere": "Proposition 7, objectif de rénovation et instruments fiscaux.",
+      "fragment": "post-8581"
+    },
+    {
+      "texte": "Limiter la portée du motif de « trouble à l’ordre public »",
+      "repere": "Proposition 18, motifs et contrôle de l’appel.",
+      "fragment": "tolerance-zero"
+    },
+    {
+      "texte": "Etudier les courants d’évacuation dans la conception des ports",
+      "repere": "Proposition 27, sargasses.",
+      "fragment": "une-planete-qui-respire"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "petit-nettoyage-plages-bimestriel",
+      "version": 1,
+      "repere": "Proposition 27, déchets plastiques, ramassage manuel bimestriel.",
+      "ancreFiche": "",
+      "fragment": "une-planete-qui-respire",
+      "empreinte": "adc9f97c323a7160a670ebbd0877964ef967538051ae29be0a02cba9246745ae",
+      "termes": [
+        "collectivité",
+        "compensation",
+        "concernée",
+        "déterminer",
+        "sous"
+      ]
+    },
+    {
+      "fiche": "petit-protection-scolaire",
+      "version": 2,
+      "repere": "Proposition 4, protection et brigades scolaires.",
+      "ancreFiche": "",
+      "fragment": "ecole",
+      "empreinte": "4d32fb55375bb570260f952eee4c2425fa9469afdc1a567d5feb70d3d6c7fbfa",
+      "termes": [
+        "académie",
+        "brigade",
+        "chaque",
+        "protection",
+        "région",
+        "scolaire"
+      ]
+    },
+    {
+      "fiche": "petit-renovation-logements",
+      "version": 1,
+      "repere": "Proposition 7, objectif de rénovation et instruments fiscaux.",
+      "ancreFiche": "",
+      "fragment": "post-8581",
+      "empreinte": "965c0f2408754068ea29c161150ac86d0aba6b67bb55672cf2f9655c88c2d58a",
+      "termes": ["000", "100", "jusqu", "prêt", "taux", "zéro"]
+    },
+    {
+      "fiche": "petit-revoir-execution-provisoire",
+      "version": 2,
+      "repere": "Proposition 18, motifs et contrôle de l’appel.",
+      "ancreFiche": "",
+      "fragment": "tolerance-zero",
+      "empreinte": "81623d667d30ce97d5fd4d9557f9541dbe4ef961eacae83f46d3b4d1cf510021",
+      "termes": ["limiter", "motif", "ordre", "portée", "public", "trouble"]
+    },
+    {
+      "fiche": "petit-gestion-sargasses",
+      "version": 2,
+      "repere": "Proposition 27, sargasses.",
+      "ancreFiche": "",
+      "fragment": "une-planete-qui-respire",
+      "empreinte": "db3f573942d83152153ad0d9d2537fa30ef22b6b70b67d50ef319e395584df76",
+      "termes": ["conception", "courants", "etudier", "ports", "évacuation"]
+    }
+  ]
+}
