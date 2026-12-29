@@ -125,16 +125,26 @@ test('Une paire vérifiable et les deux seuils restent lisibles sans script', as
   });
   try {
     const p = await contexte.newPage();
-    await p.goto('/radar/citations/cite-progression-20261215/');
+    const ref = 'cite-progression-20261215';
+    await p.goto(`/radar/citations/${ref}/`);
+    const response = await p.request.get('/api/radar/citations.json');
+    expect(response.ok()).toBe(true);
+    const { citations } = await response.json();
+    const progression = citations.find((c: { ref: string }) => c.ref === ref);
+    const total = progression.actuel.paires.length;
+    expect(total).toBeGreaterThan(1);
     const bloc = p.locator('#verification');
     await bloc.locator(':scope > summary').press('Enter');
     await expect(
-      bloc.getByText(/Paire 1 sur 6 .*Mêmes candidatures/),
+      bloc.getByText(new RegExp(`Paire 1 sur ${total} .*Mêmes candidatures`)),
     ).toBeVisible();
     const suite = bloc.locator('details');
     await suite.locator('summary').press('Enter');
-    await expect(suite.getByText(/Paire 6 sur 6/)).toHaveCount(2);
-    await expect(suite.getByText(/Paire 6 sur 6/).last()).toBeVisible();
+    const derniere = suite.getByText(
+      new RegExp(`Paire ${Math.min(total, 12)} sur ${total} ·`),
+    );
+    await expect(derniere).toHaveCount(2);
+    await expect(derniere.last()).toBeVisible();
     expect(
       await p.evaluate(() => document.documentElement.scrollWidth),
     ).toBeLessThanOrEqual(320);
