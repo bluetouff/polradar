@@ -358,7 +358,8 @@ func (c *snapshot) recoverDebatePassage(ctx context.Context, result *documentary
 			if pageOfDebate(first.URL) == pageOfDebate(item.URL) {
 				first.Sources = slices.Clone(first.Sources)
 				first.addSource(item.Sources[0])
-				if covered && len(result.Results) == 1 && first.Version == item.Version && first.Summary == item.Summary {
+				if covered && len(result.Results) == 1 && first.ID == item.ID && first.Version == item.Version &&
+					first.Summary == item.Summary && len(first.Sources) == 1 && sameDebateCitation(first.Sources[0], item.Sources[0]) {
 					result.finish(1, debatePositionExplanation)
 				}
 				return
@@ -384,39 +385,44 @@ func (c *snapshot) recoverDebatePassage(ctx context.Context, result *documentary
 
 const debatePositionExplanation = "La fiche et le passage cité documentent cette prise de position."
 
-// Ranking alone is not evidence. Only restate an open question about a
-// current, personally attributed position supported by one timed reference.
-// The reviewed translation is for matching, never for replacing the source.
+// The video export may omit the separate, un-timed publication link.
+func sameDebateCitation(a, b answerSource) bool {
+	return a.ID != "" && a.ID == b.ID && a.URL == b.URL && a.Passage == b.Passage &&
+		a.Document == b.Document && a.Publication == b.Publication && a.Consultation == b.Consultation
+}
+
+// Ranking alone is not evidence. Only restate a current, personally
+// attributed position supported by one timed reference. The reviewed
+// translation is for matching, never for replacing the source.
 func (c *snapshot) coversDebatePosition(query debateQuery, item answerItem) bool {
 	n, ok := c.byID[item.ID]
-	if !ok || item.Status != "orientation" || len(item.Sources) != 1 || len(query.terms) < 3 ||
-		!strings.HasPrefix(query.topic, "que ") && !strings.HasPrefix(query.topic, "quel ") && !strings.HasPrefix(query.topic, "what ") && !strings.HasPrefix(query.topic, "which ") ||
-		answerHas(query.topic, "pas", "non", "jamais", "not", "never", "if", "si", "condition", "conditions", "why", "pourquoi", "quand", "when") {
+	if !ok || query.archive || item.Status != "orientation" || len(item.Sources) != 1 ||
+		answerHas(query.topic, "pas", "non", "jamais", "not", "never", "if", "si", "condition", "conditions", "quand", "when") {
 		return false
 	}
 	m := c.Measures[n]
 	if !programmeAuthorMatches(m, query.person, "personnel") || m.Scope != item.Status || len(m.SourceRefs) != 1 ||
+		m.Candidate != query.person.ID || item.Person != m.Candidate || item.Version != m.ID+"-v"+strconv.Itoa(m.Revision) ||
 		item.URL != measureURL(m.ID, m.Revision) || m.Description == "" || item.Summary != m.Description {
 		return false
 	}
 	source := c.answerCitation(m.SourceRefs[0])
-	if source.ID != item.Sources[0].ID || source.URL != item.Sources[0].URL || source.Passage != item.Sources[0].Passage || !timedDebateSource(source) {
+	if !sameDebateCitation(source, item.Sources[0]) || !timedDebateSource(source) {
 		return false
 	}
-	text := m.Title + " " + m.Description
+	title, summary := m.Title, m.Description
 	if query.language == "en" {
 		edition, err := c.englishEdition()
 		if err != nil {
 			return false
 		}
 		policy := edition.policies[item.Version]
-		if policy.ID != m.ID || policy.Review != "editorial" {
+		if policy.ID != m.ID || policy.Review != "editorial" || policy.Summary == "" {
 			return false
 		}
-		text = policy.Title + " " + policy.Summary
+		title, summary = policy.Title, policy.Summary
 	}
-	words := tokenSet(debateTerms(text, query.language))
-	return !slices.ContainsFunc(query.terms, func(term string) bool { return !words[term] })
+	return debatePositionSupported(query, title, summary, m.Description, source.Passage)
 }
 
 // A past event can identify the interview. Keep the temporal guard for
