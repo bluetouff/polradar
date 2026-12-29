@@ -407,6 +407,9 @@ func answerIntent(text string, people []candidate, ballot string) string {
 			!answerHas(text, "propose", "proposent", "proposition", "propositions", "programme", "programmes") ||
 		answerHas(text, "lcen") && answerHas(text, "article", "droit", "loi"):
 		return "juridique"
+	case len(people) == 1 && answerHas(text, "financement") && !asksFundingAmount(text) &&
+		answerHas(strings.Join(lexicalTerms(text), " "), "circuits financiers narcotrafic"):
+		return "proposition"
 	case asksSavingsHorizon(text) || answerHas(text, "financement", "financements", "chiffrage", "chiffrages", "cout de la mesure", "cout de cette mesure"):
 		return "financement"
 	case answerHas(text, "propose", "proposent", "proposition", "propositions", "programme", "programmes") ||

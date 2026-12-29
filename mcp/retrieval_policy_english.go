@@ -3,6 +3,7 @@ package main
 import (
 	"cmp"
 	"math"
+	"regexp"
 	"slices"
 	"strings"
 )
@@ -10,14 +11,21 @@ import (
 // Keep the vocabulary and frequencies of short records separate from long
 // articles. English terms select original records, never translated evidence.
 type englishDiscovery struct {
-	edition englishEdition
-	stories []englishStory
-	topic   string
-	terms   []string
+	edition          englishEdition
+	stories          []englishStory
+	topic            string
+	terms            []string
+	proposalQuestion bool
 }
 
+var englishProposalQuestion = regexp.MustCompile(`\b(?:what|which)\b.*\b(?:propose|proposed|proposals)\b`)
+
 func (ed englishEdition) discover(question, topic string, named bool) *englishDiscovery {
-	d := &englishDiscovery{edition: ed, stories: ed.findStories(question), topic: topic}
+	stories := ed.findStories(question)
+	normalized := normalize(question)
+	exactStory := len(stories) > 0 && normalize(stories[0].Title) == normalized
+	d := &englishDiscovery{edition: ed, stories: stories, topic: topic,
+		proposalQuestion: named && !exactStory && englishProposalQuestion.MatchString(normalized)}
 	if !named {
 		if !englishTopicOnly(question) {
 			d.terms = englishProseTerms(question)

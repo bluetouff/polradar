@@ -20,7 +20,7 @@ func compareRelatedPassages(a, b relatedPassage) int {
 }
 
 var personalPassageFraming = wordSet("programme programmes volet question dossier annonce annonces campagne " +
-	"serait seraient est sont davantage partir mention passage conditions textes original")
+	"serait seraient est sont davantage partir mention passage conditions textes original evoque")
 
 func (c *snapshot) answerRelatedPersonalPassages(result *documentaryAnswer, person candidate, topic string) {
 	// This fallback identifies documents. A quantified answer still requires
@@ -108,9 +108,6 @@ func (c *snapshot) matchRelatedPassage(m measure, originalRefs int, terms []stri
 			titleMatches++
 		}
 	}
-	if titleMatches < minTitle {
-		return relatedPassage{}, false
-	}
 	best := 0
 	var evidence []reference
 	for _, ref := range m.SourceRefs {
@@ -121,6 +118,25 @@ func (c *snapshot) matchRelatedPassage(m measure, originalRefs int, terms []stri
 		passage := ref.Locator
 		if ref.Fact != nil {
 			passage += " " + ref.Fact.Subject + " " + ref.Fact.Label
+		}
+		if titleMatches < minTitle {
+			// A personal proposal can have a general title while one reviewed
+			// passage names the entities asked for. Require three matching
+			// terms on that fact and keep collective matching title-bound.
+			if minTitle != 1 || ref.Fact == nil {
+				continue
+			}
+			fact := indexedTerms(ref.Fact.Subject + " " + ref.Fact.Value)
+			matches := 0
+			for _, term := range terms {
+				if programmePassageTerm(fact, term) {
+					matches++
+				}
+			}
+			if matches < 3 || matches*4 < len(terms)*3 {
+				continue
+			}
+			passage += " " + ref.Fact.Value
 		}
 		if originalRefs == 1 {
 			passage += " " + m.Description

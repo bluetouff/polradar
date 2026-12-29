@@ -238,8 +238,13 @@ func (c *snapshot) discoverFilteredDocuments(ctx context.Context, question, key 
 		if !exact && openingParent < 0 {
 			if discovery != nil && (len(ranked) == 0 || normalize(index.items[ranked[0]].item.Title) != normalize(question)) {
 				stories = discovery.stories
-				ranked = discovery.mergePolicies(index, ranked, query, filters)
-				if len(stories) != 0 {
+				if discovery.proposalQuestion && len(people) == 1 {
+					// An explicit question about a candidate's proposal leads with
+					// a matching record, with reporting still reachable below it.
+					ranked = index.mergeStories(ranked, stories, query, filters)
+					ranked = discovery.mergePolicies(index, ranked, query, filters)
+				} else {
+					ranked = discovery.mergePolicies(index, ranked, query, filters)
 					ranked = index.mergeStories(ranked, stories, query, filters)
 				}
 			}

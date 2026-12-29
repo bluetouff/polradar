@@ -68,6 +68,7 @@ var englishDiscoveryPhrases = []englishAlias{
 	alias("nis 2", "nis2"),
 	alias("(?:keep|keeps|keeping|kept) pace with", "track"),
 	alias("(?:backs?|backed|backing) (?:a |the )?(?:presidential )?(?:hopeful|candidate|contender)s?", "endorse candidate"),
+	alias(`(?:financial networks? behind drug trafficking|money (?:made by|from) drug (?:gangs?|traffickers?)|drug traffickers?['’](?:s)? money)`, "financial networks drug trafficking"),
 }
 
 // Bind the unit to its value before tokenization. A single digit would be

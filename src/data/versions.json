@@ -433337,5 +433337,42 @@
       "edition": "Rassemblement place de la République, Paris · 28 décembre 2026",
       "checked": "2026-12-29"
     }
+  },
+  {
+    "id": "melenchon-proposer-front-pays-non-alignes-v3",
+    "measureId": "melenchon-proposer-front-pays-non-alignes",
+    "number": 3,
+    "kind": "enrichissement",
+    "observedOn": "2026-12-29",
+    "recordedAt": "2026-12-29T05:44:17.357Z",
+    "summary": "Le passage du rassemblement de soutien à Cuba distingue l’appel à une coalition des pays cités dans le discours.",
+    "snapshot": {
+      "title": "Proposer à d’autres États de former un front de pays non alignés",
+      "description": "À Berlin le 27 novembre, Jean-Luc Mélenchon propose de réunir des États volontaires dans un front de non-alignement qui s’appuierait sur l’ONU et le droit international. Au rassemblement de soutien à Cuba du 28 décembre, à Paris, après les frappes américaines, il renouvelle son appel à une coalition. Il cite les pays riverains des Caraïbes, le Mexique et le Brésil sans annoncer d’adhésion ni détailler le fonctionnement de la coalition.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "melenchon-mdgt3vebfey-4551s",
+          "locator": "1:15:51 à 1:16:32 · Jean-Luc Mélenchon, passage sur la proposition d’un front de pays non alignés."
+        },
+        {
+          "sourceId": "melenchon-discours-cuba-coalition-20261228",
+          "locator": "3:14–3:42 · Jean-Luc Mélenchon appelle à une coalition de non-alignés et cite les pays riverains des Caraïbes, le Mexique et le Brésil.",
+          "fact": {
+            "label": "Coalition évoquée au rassemblement de soutien à Cuba",
+            "subject": "coalition Cuba",
+            "value": "Une coalition de pays non alignés, en citant les pays riverains des Caraïbes, le Mexique et le Brésil.",
+            "condition": "Pays cités dans le discours, sans annonce d’adhésion ni description du fonctionnement de la coalition."
+          }
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Rassemblement place de la République, Paris · 28 décembre 2026",
+      "checked": "2026-12-29"
+    }
   }
 ]

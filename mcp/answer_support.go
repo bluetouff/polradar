@@ -250,7 +250,7 @@ func exactDocumentSubject(item answerItem, question, topic string) bool {
 	return len(terms) >= 2 && !slices.ContainsFunc(terms, func(term string) bool { return !programmePassageTerm(key, term) })
 }
 
-var explicitProgrammeCondition = regexp.MustCompile(`\b(?:si|sauf|a condition que|en cas de) ([\p{L}0-9 ]+)$`)
+var explicitProgrammeCondition = regexp.MustCompile(`\b(?:si|sauf|sans|a condition que|en cas de) ([\p{L}0-9 ]+)$`)
 
 type programmeClaim struct {
 	quantities []answerQuantity
