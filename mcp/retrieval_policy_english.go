@@ -18,7 +18,7 @@ type englishDiscovery struct {
 	proposalQuestion bool
 }
 
-var englishProposalQuestion = regexp.MustCompile(`\b(?:what|which)\b.*\b(?:propose|proposed|proposals)\b`)
+var englishProposalQuestion = regexp.MustCompile(`\b(?:(?:what|which)\b.*\b(?:propose|proposed|proposals|call for|called for|say|said)\b|how (?:would|will)\b)`)
 
 func (ed englishEdition) discover(question, topic string, named bool) *englishDiscovery {
 	stories := ed.findStories(question)

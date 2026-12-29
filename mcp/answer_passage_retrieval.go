@@ -56,6 +56,18 @@ func (c *snapshot) answerRelatedPersonalPassages(result *documentaryAnswer, pers
 	}
 	for _, hit := range best[:min(total, answerLimit)] {
 		item := c.measureAnswer(hit.measure)
+		if total == 1 && personalStatementCovered(hit.measure, item, topic, terms) {
+			// The ranked passage supports the answer. The current fiche and its
+			// translation can also describe other passages: keep their citations.
+			for _, ref := range c.Measures[c.byID[hit.ID]].SourceRefs {
+				item.addSource(c.answerCitation(ref))
+			}
+			result.Results = append(result.Results, item)
+			result.Coverage.URL = item.URL
+			result.Coverage.Scope = "Passage sourcé de la fiche du candidat"
+			result.finish(1, "La fiche et le passage cité documentent cette prise de position.")
+			return
+		}
 		item.Facts = item.Facts[:0]
 		result.Results = append(result.Results, item)
 	}
@@ -66,6 +78,39 @@ func (c *snapshot) answerRelatedPersonalPassages(result *documentaryAnswer, pers
 		return
 	}
 	result.describe("partiel", "passage_pertinent", "La fiche cite un passage sur ce sujet. Le document original permet de vérifier les précisions demandées.")
+}
+
+// Restate only an open question about what was said. The supporting words
+// must be found in one source and its description, or in one reviewed fact.
+func personalStatementCovered(m measure, item answerItem, topic string, terms []string) bool {
+	if len(item.Sources) != 1 || len(m.SourceRefs) != 1 ||
+		answerHas(topic, "condition", "conditions", "quel moyen", "quels moyens", "quelle methode", "quelles methodes") {
+		return false
+	}
+	source := item.Sources[0]
+	text := ""
+	switch {
+	case (strings.HasPrefix(topic, "que cite ") || strings.HasPrefix(topic, "que dit ")) && m.Description != "":
+		// A nonempty description is kept only when the supporting reference
+		// also covers the entire original fiche.
+		text = item.Title + " " + item.Summary + " " + source.Document + " " + source.Passage
+	case strings.HasPrefix(topic, "quel rapprochement "), strings.HasPrefix(topic, "quelle cooperation "), strings.HasPrefix(topic, "que propose cooperation "):
+		if len(item.Facts) != 1 || answerFactURL(item.Facts[0], item.Sources) != source.URL {
+			return false
+		}
+		value := item.Facts[0].Value
+		if !answerHas(normalize(value), "coalition", "accord", "cooperation") {
+			return false
+		}
+		text = value
+		terms = slices.DeleteFunc(slices.Clone(terms), func(term string) bool { return term == "cooperation" })
+	default:
+		return false
+	}
+	words := indexedTerms(text)
+	return len(terms) >= 3 && !slices.ContainsFunc(terms, func(term string) bool {
+		return !programmePassageTerm(words, term)
+	})
 }
 
 // Find evidence in the stated signatory's documents after strict matching has

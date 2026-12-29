@@ -390,7 +390,10 @@ export function matchesSearchFilters(entry, filters, byBirth = false) {
 export function parseSearchQuery(value) {
   const input = normalize(value || '').slice(0, 200);
   if (!input) return { input, query: '', tokens: [], literal: false };
-  const question = questionOpeners.has(input.match(/^[a-z]+/)?.[0] ?? '');
+  const question =
+    questionOpeners.has(input.match(/^[a-z]+/)?.[0] ?? '') ||
+    /,\s*qu['’]a propose\b/u.test(input);
+  const asksProposal = /^que propose(?:nt)?\s/u.test(input);
   // Operator-like input and punctuation-only queries remain literal text.
   const literal = /[+*|[\]{}^$@\\]|[?!]\(/.test(input);
   const query = input
@@ -405,6 +408,7 @@ export function parseSearchQuery(value) {
       '',
     )
     .replace(/^comment (?:mieux )?/u, '')
+    .replace(/^(?:quel rapprochement|quelle cooperation) avec\s+/u, '')
     .replace(/^(?:quels?|quelles?|identifier|trouver) /u, '')
     .replace(/\bque (?:veut|souhaite|compte|entend)\b/gu, '')
     .replace(/\?$/, '')
@@ -414,7 +418,8 @@ export function parseSearchQuery(value) {
       searchTokens(normalize(query)).filter(
         (word) =>
           !grammaticalWords.has(word) &&
-          (!question || !questionWords.has(word)),
+          (!question || (!questionWords.has(word) && word !== 'evoque')) &&
+          (!asksProposal || word !== 'contre'),
       ),
     ),
   ];

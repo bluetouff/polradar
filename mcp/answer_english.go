@@ -116,6 +116,7 @@ var englishPhrases = []englishAlias{
 	alias(`platform|manifesto|programme|program`, "programme"),
 	alias(`between`, "entre"),
 	alias(`on|about`, "sur"),
+	alias(`in`, "en"),
 	alias(`and`, "et"),
 	alias(`of`, "de"),
 }

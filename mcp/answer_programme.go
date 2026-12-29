@@ -95,6 +95,7 @@ func naturalProgrammeTopic(topic, qualifier string) string {
 	}
 	topic = strings.TrimPrefix(topic, "d apres ")
 	topic = strings.TrimPrefix(topic, "a la lecture du programme ")
+	topic = strings.TrimPrefix(topic, "que propose contre ")
 	topic = strings.TrimSuffix(topic, " d apres")
 	text := " " + programmeObjectQuestion.ReplaceAllString(topic, " ") + " "
 	return strings.Join(strings.Fields(programmeNaturalPhrases.Replace(text)), " ")

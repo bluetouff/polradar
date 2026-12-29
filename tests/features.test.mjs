@@ -773,6 +773,21 @@ test('la recherche retrouve les formulations ordinaires avec leur source dans le
       'Envoyer des soldats français en Ukraine selon Riner',
     ],
     [
+      'riner-cibler-financement-narcotrafic',
+      'Teddy Riner',
+      'Que propose Teddy Riner contre les circuits financiers du narcotrafic ?',
+    ],
+    [
+      'riner-cibler-financement-narcotrafic',
+      'Teddy Riner',
+      'Au Gosier, qu’a proposé Teddy Riner sur le financement des réseaux de drogue ?',
+    ],
+    [
+      'melenchon-proposer-front-pays-non-alignes',
+      'Jean-Luc Mélenchon',
+      'Quel rapprochement avec le Mexique et le Brésil Jean-Luc Mélenchon évoque-t-il aux côtés des pays des Caraïbes ?',
+    ],
+    [
       'billetdoux-capitalisme-service-public',
       'Augustin Billetdoux',
       'En quoi consiste le capitalisme de service public de Billetdoux ?',
@@ -792,6 +807,11 @@ test('la recherche retrouve les formulations ordinaires avec leur source dans le
     };
     assert.ok(measure.sourceRefs[0].locator);
     assert.deepEqual(filterEntries([entry], { q }), [entry], q);
+    assert.deepEqual(
+      readCompactSearch(buildCompactSearch([entry]))({ q }),
+      [entry],
+      q,
+    );
   }
 });
 
