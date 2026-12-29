@@ -787,9 +787,19 @@ test('Carbone suit le système puis conserve le choix au clavier entre les pages
   const toggle = page.getByRole('button', { name: 'Mode sombre Carbone' });
   const paper = page.locator('.page-column');
   const drawing = page.locator('.election-cover img.feature-drawing');
+  const cover = page.locator('.election-cover');
+  const expectTransparentCover = async () => {
+    for (const part of [
+      drawing,
+      cover.locator('.cover-art'),
+      cover.locator('.cover-copy'),
+    ]) {
+      await expect(part).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+    }
+  };
   await expect(toggle).toHaveAttribute('aria-pressed', 'true');
   await expect(drawing).toHaveCSS('filter', /invert\(1\)/);
-  await expect(drawing).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+  await expectTransparentCover();
   await expect(page.locator('.masthead .brand-signature')).toHaveCSS(
     'content',
     /polradar-carbone\.svg/,
@@ -817,7 +827,7 @@ test('Carbone suit le système puis conserve le choix au clavier entre les pages
   );
   await page.emulateMedia({ colorScheme: 'light' });
   await expect(toggle).toHaveAttribute('aria-pressed', 'false');
-  await expect(drawing).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+  await expectTransparentCover();
   await toggle.press('Space');
   await expect(toggle).toBeFocused();
   await expect(toggle).not.toHaveCSS('outline-style', 'none');

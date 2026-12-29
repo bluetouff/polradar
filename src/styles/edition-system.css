@@ -98,14 +98,8 @@
     border-block-start: 2px solid var(--editorial-rule);
   }
 
-  [data-front] .election-cover:has(.feature-drawing) .cover-art {
-    /* Keep the background outside the drawing's dark-mode filter. */
-    background: var(--editorial-wash);
-  }
-
   [data-front] .election-cover:has(.feature-drawing) .cover-copy {
     padding-inline: clamp(0.65rem, 2.3vw, 1.65rem);
-    background: var(--editorial-wash);
   }
 
   @media (forced-colors: active) {
