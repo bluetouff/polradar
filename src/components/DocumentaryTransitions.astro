@@ -1,4 +1,5 @@
 ---
+import { sourceDestination } from '../lib/source-destination.mjs';
 import { documentaryEvolution as indicator } from '../lib/documentary-indicators';
 import { formatDate } from '../lib/data';
 import '../styles/documentary-indicators.css';
@@ -56,7 +57,9 @@ const ordered = [
                   <span>· {state.dateLabel}</span>
                 </h4>
                 <p>{state.text}</p>
-                <a href={state.source.url}>{state.edition} ↗</a>
+                <a href={sourceDestination(state.source.url)}>
+                  {state.edition} ↗
+                </a>
                 <span class="documentary-locator">{state.source.passage}</span>
               </div>
             ))}

@@ -1,4 +1,5 @@
 ---
+import { sourceDestination } from '../lib/source-destination.mjs';
 import Icon from './Icon.astro';
 import { searchIcon, searchResultLabel } from '../lib/search-kinds';
 import type { SearchEntry } from '../lib/search';
@@ -17,7 +18,7 @@ const { entries } = Astro.props;
       <p class="result-meta">{searchResultLabel(entry)}</p>
       <h2>
         <a
-          href={entry.url}
+          href={sourceDestination(entry.url)}
           target={entry.url.startsWith('https:') ? '_blank' : undefined}
           rel={
             entry.url.startsWith('https:') ? 'noopener noreferrer' : undefined

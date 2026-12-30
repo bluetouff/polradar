@@ -1,4 +1,5 @@
 ---
+import { sourceDestination } from '../lib/source-destination.mjs';
 import Base from '../layouts/Base.astro';
 import BriefCards from './BriefCards.astro';
 import Icon from './Icon.astro';
@@ -392,7 +393,7 @@ const contents = [
             <a href={t('/agenda/#', '/en/campaign-agenda/#') + e.id}>
               {t('Agenda', 'Campaign agenda')}
             </a>{' '}
-            · <a href={sourceById(e.source).url}>Source</a>
+            · <a href={sourceDestination(sourceById(e.source).url)}>Source</a>
           </li>
         ))}
       </ul>

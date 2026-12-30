@@ -1,4 +1,5 @@
 ---
+import { sourceDestination } from '../../lib/source-destination.mjs';
 import { historyPath } from '../../lib/selection-links.mjs';
 import { recordsToRender } from '../../../scripts/measure-cache.mjs';
 import {
@@ -330,7 +331,7 @@ const related = [
             return (
               <li id={first ? referenceId(ref.sourceId) : undefined}>
                 <a
-                  href={sourceHref(ref)}
+                  href={sourceDestination(sourceHref(ref))}
                   target="_blank"
                   rel="noopener noreferrer"
                 >
@@ -497,7 +498,10 @@ const related = [
                     {refs.length ? (
                       refs.map((ref) => (
                         <p>
-                          <a href={sourceHref(ref)} rel="noreferrer">
+                          <a
+                            href={sourceDestination(sourceHref(ref))}
+                            rel="noreferrer"
+                          >
                             {sourceById(ref.sourceId).title} · {ref.locator}
                           </a>
                         </p>

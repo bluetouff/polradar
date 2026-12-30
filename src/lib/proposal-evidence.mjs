@@ -1,3 +1,4 @@
+import { nfpLegislativeAgreementUrl } from './source-destination.mjs';
 import { z } from 'astro/zod';
 import { idSchema, dateSchema, publicUrlSchema } from './schema.mjs';
 const text = z.string().min(1).max(1600);
@@ -181,9 +182,11 @@ export function validateProposalReferences(
       source &&
       (['institution', 'parti', 'campagne'].includes(source.kind) ||
         (source.kind === 'archive' &&
-          ['www.cnccep.fr', 'melenchon2027.fr'].includes(
+          (['www.cnccep.fr', 'melenchon2027.fr'].includes(
             new URL(source.url).hostname,
-          )))
+          ) ||
+            (source.id === 'nfp-2024-contrat' &&
+              source.url === nfpLegislativeAgreementUrl))))
     );
   };
   for (const track of evolution.tracks) {

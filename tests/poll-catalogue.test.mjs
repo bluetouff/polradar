@@ -439,3 +439,11 @@ test('Le rattrapage reste attaché à la notice et sa relecture survit aux passa
     }),
   );
 });
+
+test('La notice Elabe 10410 conserve son ancien identifiant et ouvre le dépôt actuel', () => {
+  const ancienne = snapshot.rows.find((row) => row.downloadId === '2439');
+  const actuelle = snapshot.rows.find((row) => row.downloadId === '2448');
+  assert.equal(ancienne.number, '10410');
+  assert.equal(ancienne.number, actuelle.number);
+  assert.equal(noticeUrl(ancienne.downloadId), noticeUrl(actuelle.downloadId));
+});

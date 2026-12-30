@@ -2,6 +2,7 @@
 import type { Lecture, Piece } from '../lib/radar/citations-data';
 import { verdicts } from '../lib/radar/affirmations.mjs';
 import { formatDate } from '../lib/data';
+import { commissionNoticeLink } from '../lib/commission-notice-link.mjs';
 interface Props {
   lecture: Lecture;
   changement?: string;
@@ -133,7 +134,7 @@ const cases = duel
           <div>
             <b>{p.last.institut}</b>
             <a
-              href={p.first.source}
+              href={commissionNoticeLink(p.first.source)}
               rel="noreferrer"
               aria-label={
                 p.first.titre +
@@ -147,7 +148,7 @@ const cases = duel
             </a>
             <span>→</span>
             <a
-              href={p.last.source}
+              href={commissionNoticeLink(p.last.source)}
               rel="noreferrer"
               aria-label={
                 p.last.titre +
@@ -191,11 +192,11 @@ const cases = duel
             </div>
             <span>{p.description}</span>
             <span>
-              <a href={p.source} rel="noreferrer">
+              <a href={commissionNoticeLink(p.source)} rel="noreferrer">
                 {linkText(p.source)}
               </a>
               {p.notice !== p.source && (
-                <a href={p.notice} rel="noreferrer">
+                <a href={commissionNoticeLink(p.notice)} rel="noreferrer">
                   Notice ↗
                 </a>
               )}

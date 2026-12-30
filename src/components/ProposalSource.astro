@@ -1,4 +1,5 @@
 ---
+import { sourceDestination } from '../lib/source-destination.mjs';
 import { formatDate } from '../lib/data';
 import Icon from './Icon.astro';
 import type { evolution } from '../lib/proposal-data';
@@ -13,7 +14,11 @@ const { state } = Astro.props;
     <Icon name="source" /> Document officiel <Icon name="chevron" />
   </summary>
   <div>
-    <a href={state.source.url} target="_blank" rel="noopener noreferrer">
+    <a
+      href={sourceDestination(state.source.url)}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
       {state.source.title} ↗
     </a>
     <blockquote>« {state.source.quote} »</blockquote>

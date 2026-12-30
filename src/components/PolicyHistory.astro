@@ -1,4 +1,5 @@
 ---
+import { sourceDestination } from '../lib/source-destination.mjs';
 import { historyMenus } from '../lib/history-packs';
 import { historyPath } from '../lib/selection-links.mjs';
 import PagedResults from './PagedResults.astro';
@@ -327,7 +328,7 @@ const documents = new Map(
                     </a>
                   )}
                   <a
-                    href={sourceUrl}
+                    href={sourceDestination(sourceUrl)}
                     title={
                       english
                         ? readingNote(reference.locator).text
