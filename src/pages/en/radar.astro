@@ -10,6 +10,8 @@ import RadarSeries from '../../components/RadarSeries.astro';
 import RadarChronology from '../../components/RadarChronology.astro';
 import RadarMediaTimeline from '../../components/RadarMediaTimeline.astro';
 import EnglishRadarContext from '../../components/EnglishRadarContext.astro';
+import RadarEconomicClaims from '../../components/RadarEconomicClaims.astro';
+import { hasEconomicClaims } from '../../lib/radar/economic-claims';
 import { englishDate } from '../../lib/english';
 import { pollCommissioner } from '../../lib/poll-commissioner';
 import {
@@ -73,6 +75,13 @@ const paths = [
     detail: 'Fieldwork dates, official notices and survey records',
   },
 ];
+if (hasEconomicClaims)
+  paths.push({
+    href: '#economic-claims',
+    icon: 'euro',
+    label: 'Economic claims',
+    detail: 'Public spending, deficit and debt',
+  });
 ---
 
 <Base
@@ -186,6 +195,7 @@ const paths = [
 
   <RadarSeries language="en" />
   <RadarChronology language="en" />
+  <RadarEconomicClaims language="en" />
   <section class="radar-section" aria-labelledby="radar-airtime">
     <h2 id="radar-airtime">Media airtime</h2>
     <p>

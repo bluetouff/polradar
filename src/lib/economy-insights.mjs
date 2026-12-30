@@ -70,6 +70,35 @@ const debateIndicators = {
 };
 export const debateClaims = Object.keys(debateIndicators);
 
+// The speech timeline uses the releases available at the debate. The other
+// two cards also need the later annual accounts to be public at the cutoff.
+export function radarClaimAvailable(row, asOf) {
+  const day = row.statement.date;
+  const reference = row.reference.date;
+  if (
+    !day ||
+    !/^\d{4}-\d{2}-\d{2}$/.test(day) ||
+    day > asOf ||
+    !reference ||
+    reference >= day.slice(0, reference.length) ||
+    row.unit !== '% du PIB' ||
+    !row.period.includes(String(budget.year))
+  )
+    return false;
+  if (row.id === 'labib-depenses-publiques-2025')
+    return (
+      row.indicatorId === 'depenses-publiques' &&
+      row.assessment === 'comparable' &&
+      budget.published <= asOf
+    );
+  if (!debateClaims.includes(row.id)) return false;
+  const { releases } = fiscalTimeline(row);
+  return (
+    releases.every(({ date }) => date <= asOf) &&
+    (row.id === 'mercier-dette-2025' || budget.published <= asOf)
+  );
+}
+
 export function fiscalTimeline(claim) {
   const key = claim.indicatorId;
   if (

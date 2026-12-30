@@ -5,7 +5,42 @@ import {
   accountYears,
   fiscalTimeline,
   perHundred,
+  radarClaimAvailable,
 } from '../src/lib/economy-insights.mjs';
+
+test('le Radar attend la déclaration et les données de chaque carte', () => {
+  const selected = (day) =>
+    claims
+      .filter((row) => radarClaimAvailable(row, day))
+      .map((row) => row.id)
+      .sort();
+  const spending = claims.find(
+    (row) => row.id === 'labib-depenses-publiques-2025',
+  );
+  const deficit = 'juvin-deficit-2025';
+  const debt = 'mercier-dette-2025';
+  assert.deepEqual(selected('2026-06-08'), []);
+  assert.deepEqual(selected('2026-06-09'), [debt]);
+  assert.deepEqual(selected('2026-08-27'), [debt]);
+  assert.deepEqual(selected('2026-08-28'), [deficit, debt]);
+  assert.deepEqual(selected('2026-10-25'), [deficit, debt]);
+  assert.deepEqual(selected('2026-10-26'), [deficit, spending.id, debt]);
+  for (const change of [
+    { id: 'autre-declaration' },
+    { indicatorId: 'dette-publique' },
+    { assessment: 'perimetre' },
+    { unit: 'Md€' },
+    { period: 'France · 2019' },
+    { statement: { date: null } },
+    { statement: { date: '2026-10' } },
+    { reference: { date: '2026-10' } },
+    { reference: { date: '2026-10-27' } },
+  ])
+    assert.equal(
+      radarClaimAvailable({ ...spending, ...change }, '2026-12-01'),
+      false,
+    );
+});
 
 test('le financement de 100 € utilise les montants Insee non arrondis en part de PIB', () => {
   assert.deepEqual(

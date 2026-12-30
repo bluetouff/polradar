@@ -234,4 +234,17 @@ function amount(value: string) {
       font-size: 1.14rem;
     }
   }
+  @container (max-width:12rem) {
+    .speech-events li {
+      grid-template-columns: 1.75rem minmax(0, 1fr);
+      padding-block: 0.38rem;
+    }
+    .marker {
+      grid-row: 1/4;
+    }
+    .speech-events b {
+      grid-area: 3/2;
+      white-space: normal;
+    }
+  }
 </style>

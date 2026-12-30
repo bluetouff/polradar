@@ -3,11 +3,13 @@ import EconomyInsight from './EconomyInsight.astro';
 import Icon from './Icon.astro';
 import accounts from '../data/economy-accounts.json';
 import { accountYears } from '../lib/economy-insights.mjs';
+import type { QuotedStatement } from '../lib/economy-context';
 interface Props {
+  quote?: QuotedStatement;
   language?: 'fr' | 'en';
   contextual?: boolean;
 }
-const { language = 'fr', contextual = false } = Astro.props;
+const { language = 'fr', contextual = false, quote } = Astro.props;
 const t = (fr: string, en: string) => (language === 'en' ? en : fr);
 const locale = t('fr-FR', 'en-GB');
 const id = t('sur-100-euros', 'per-100-euros');
@@ -27,6 +29,7 @@ const published = date.format(new Date(accounts.published));
 ---
 
 <EconomyInsight
+  {quote}
   {id}
   title={t('Sur 100 €', 'For every €100')}
   icon="euro"
@@ -34,12 +37,14 @@ const published = date.format(new Date(accounts.published));
   {language}
 >
   <p class="insight-subject">
-    {t(
-      contextual
-        ? 'Comment la France finance-t-elle ses dépenses publiques ?'
-        : 'Comment sont financées les dépenses ?',
-      'How does France fund public spending?',
-    )}
+    {quote
+      ? t('Quelle part vient des recettes ?', 'How much comes from revenue?')
+      : t(
+          contextual
+            ? 'Comment la France finance-t-elle ses dépenses publiques ?'
+            : 'Comment sont financées les dépenses ?',
+          'How does France fund public spending?',
+        )}
   </p>
   <fieldset
     class="insight-picker years"
@@ -257,5 +262,21 @@ const published = date.format(new Date(accounts.published));
     font-size: 0.74rem;
     color: var(--quiet);
     margin-top: 0.22rem;
+  }
+  @container (max-width: 12rem) {
+    fieldset.years {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-rows: auto auto 1fr;
+    }
+    .years label:nth-of-type(n + 4) {
+      grid-row: 2;
+    }
+    fieldset.years .insight-view {
+      grid-row: 3;
+    }
+    .breakdown {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.55rem;
+    }
   }
 </style>

@@ -74,6 +74,7 @@ function datedClaim(candidate: string, id: string, published?: string) {
 }
 
 export type DatedClaim = NonNullable<ReturnType<typeof datedClaim>>;
+export type QuotedStatement = Pick<DatedClaim, 'row' | 'en'>;
 export type EconomyContext =
   | DatedClaim
   | {

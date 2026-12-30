@@ -5,7 +5,9 @@ import { statements } from '../lib/economy-data';
 import { economyCurve } from '../lib/economy.mjs';
 import Icon from './Icon.astro';
 import EconomyInsight from './EconomyInsight.astro';
+import type { QuotedStatement } from '../lib/economy-context';
 interface Props {
+  quote?: QuotedStatement;
   language?: 'fr' | 'en';
   contextual?: boolean;
 }
@@ -32,6 +34,7 @@ const published = new Intl.DateTimeFormat(locale, {
 ---
 
 <EconomyInsight
+  quote={Astro.props.quote}
   {id}
   title={t('Deux chiffres, deux discours', 'Two figures, two stories')}
   icon="markets"
@@ -40,7 +43,7 @@ const published = new Intl.DateTimeFormat(locale, {
 >
   <p class="insight-subject">
     {t(
-      'Moins de déficit, plus de dette ?',
+      'Moins de déficit, plus de dette ?',
       'A smaller deficit, but more debt?',
     )}
   </p>
@@ -317,6 +320,17 @@ const published = new Intl.DateTimeFormat(locale, {
     }
     .trend-values {
       font-size: 0.94rem;
+    }
+  }
+  @container (max-width:12rem) {
+    .trends {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .axis {
+      grid-column: 1;
+    }
+    .trend-values {
+      flex-wrap: wrap;
     }
   }
 </style>

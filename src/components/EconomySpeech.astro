@@ -1,6 +1,6 @@
 ---
 import { statements } from '../lib/economy-data';
-import type { DatedClaim } from '../lib/economy-context';
+import type { DatedClaim, QuotedStatement } from '../lib/economy-context';
 import { debateClaims } from '../lib/economy-insights.mjs';
 import Icon from './Icon.astro';
 import EconomyInsight from './EconomyInsight.astro';
@@ -8,18 +8,25 @@ import EconomySpeechTimeline from './EconomySpeechTimeline.astro';
 interface Props {
   language?: 'fr' | 'en';
   statement?: DatedClaim;
+  debateQuote?: QuotedStatement;
 }
-const { language = 'fr', statement } = Astro.props;
+const { language = 'fr', statement, debateQuote } = Astro.props;
+const selected = debateQuote ?? statement;
 const t = (fr: string, en: string) => (language === 'en' ? en : fr);
 const id = t('chiffre-du-discours', 'figure-at-the-time');
-const copy = statement && (language === 'en' ? statement.en : statement.row);
+const copy = selected && (language === 'en' ? selected.en : selected.row);
 const claimsUrl = t('/economie/declarations/', '/en/economy/claims/');
+const question = t(
+  'Que savait-on le 9 juin 2026 ?',
+  'What was known on 9 June 2026?',
+);
 const claims = debateClaims.map((key) =>
   statements.find((item) => item.id === key)!,
 );
 ---
 
 <EconomyInsight
+  quote={debateQuote}
   {id}
   title={t(
     'Le chiffre au moment du discours',
@@ -29,7 +36,12 @@ const claims = debateClaims.map((key) =>
   icon="microphone"
   {language}
 >
-  {statement && copy ? (
+  {debateQuote ? (
+    <>
+      <p class="insight-subject">{question}</p>
+      <EconomySpeechTimeline claim={debateQuote.row} {language} />
+    </>
+  ) : statement && copy ? (
     <>
       <div>
         <p class="insight-subject">{copy.title}</p>
@@ -46,9 +58,7 @@ const claims = debateClaims.map((key) =>
     </>
   ) : (
     <>
-      <p class="insight-subject">
-        {t('Que savait-on le 9 juin 2026 ?', 'What was known on 9 June 2026?')}
-      </p>
+      <p class="insight-subject">{question}</p>
       <fieldset
         class="insight-picker speeches"
         aria-label={t('Débat à l’Assemblée', 'Parliamentary debate')}
@@ -83,18 +93,20 @@ const claims = debateClaims.map((key) =>
     </>
   )}
   <Fragment slot="sources">
-    {statement && copy ? (
+    {selected && copy ? (
       <>
         <p>{copy.context}</p>
-        <a href={statement.row.reference.url} rel="noreferrer">
+        <a href={selected.row.reference.url} rel="noreferrer">
           {language === 'fr'
-            ? statement.row.reference.title
+            ? selected.row.reference.title
             : 'Reference publication (in French)'}{' '}
           ↗
         </a>
-        <a href={statement.row.statement.url} rel="noreferrer">
-          {t('Déclaration originale', 'Original statement (in French)')} ↗
-        </a>
+        {statement && (
+          <a href={statement.row.statement.url} rel="noreferrer">
+            {t('Déclaration originale', 'Original statement (in French)')} ↗
+          </a>
+        )}
       </>
     ) : (
       <>
@@ -116,9 +128,9 @@ const claims = debateClaims.map((key) =>
   </Fragment>
   <a
     slot="next"
-    href={statement ? claimsUrl + '#' + statement.row.id : claimsUrl}
+    href={selected ? claimsUrl + '#' + selected.row.id : claimsUrl}
   >
-    {statement
+    {selected
       ? t('Voir le détail', 'Full check')
       : t('Déclarations', 'Check claims')}{' '}
     <Icon name="arrow" />

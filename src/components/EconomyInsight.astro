@@ -1,5 +1,7 @@
 ---
 import Icon from './Icon.astro';
+import EconomyQuote from './EconomyQuote.astro';
+import type { QuotedStatement } from '../lib/economy-context';
 
 interface Props {
   id: string;
@@ -7,8 +9,10 @@ interface Props {
   icon: string;
   tone: 'mint' | 'blue' | 'plum';
   language: 'fr' | 'en';
+  quote?: QuotedStatement;
 }
-const { id, title, icon, tone, language } = Astro.props;
+const { id, title, icon, tone, language, quote } = Astro.props;
+const Heading = quote ? 'h3' : 'h2';
 const en = language === 'en';
 const link = Astro.url.pathname + '#' + id;
 const copy = (en ? 'Copy link to ' : 'Copier le lien vers ') + title;
@@ -21,11 +25,12 @@ const copy = (en ? 'Copy link to ' : 'Copier le lien vers ') + title;
   tabindex="-1"
   aria-labelledby={id + '-title'}
 >
+  {quote && <EconomyQuote {quote} {language} />}
   <div class="insight-heading">
     <span class="symbol">
       <Icon name={icon} />
     </span>
-    <h2 id={id + '-title'}>{title}</h2>
+    <Heading id={id + '-title'}>{title}</Heading>
     <a
       class="permalink"
       href={link}
@@ -48,6 +53,15 @@ const copy = (en ? 'Copy link to ' : 'Copier le lien vers ') + title;
         <Icon name="chevron" />
       </summary>
       <div class="proof">
+        {quote && (
+          <>
+            {en && <p lang="fr">« {quote.row.quote} »</p>}
+            <a href={quote.row.statement.url} rel="noreferrer" hreflang="fr">
+              {en ? 'Original statement (in French)' : 'Déclaration originale'}{' '}
+              ↗
+            </a>
+          </>
+        )}
         <slot name="sources" />
       </div>
     </details>
@@ -113,7 +127,8 @@ const copy = (en ? 'Copy link to ' : 'Copier le lien vers ') + title;
     container-type: inline-size;
     display: flex;
     flex-direction: column;
-    padding: clamp(0.85rem, 1.35vw, 1.2rem);
+    padding: min(4.5vw, clamp(0.85rem, 1.35vw, 1.2rem));
+    overflow-wrap: anywhere;
     background: linear-gradient(145deg, var(--wash), var(--white) 74%);
     border: 1px solid var(--border);
     border-radius: 0.85rem;
@@ -136,7 +151,8 @@ const copy = (en ? 'Copy link to ' : 'Copier le lien vers ') + title;
     gap: 0.6rem;
     margin-bottom: 0.95rem;
   }
-  h2 {
+  h2,
+  h3 {
     margin: 0;
     font-family: var(--sans);
     flex: 1;
@@ -337,6 +353,20 @@ const copy = (en ? 'Copy link to ' : 'Copier le lien vers ') + title;
   @container (max-width: 16rem) {
     .insight-body :global(.insight-picker label) {
       font-size: 0.68rem;
+    }
+  }
+  @container (max-width: 12rem) {
+    .permalink {
+      margin-inline-end: 0;
+    }
+    .insight-heading {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 0.3rem;
+    }
+    h2,
+    h3 {
+      grid-area: 2 / 1 / 3 / -1;
     }
   }
   @supports not selector(:has(*)) {

@@ -1,0 +1,83 @@
+---
+import {
+  spending,
+  deficit,
+  debt,
+  hasEconomicClaims,
+} from '../lib/radar/economic-claims';
+import EconomyHundred from './EconomyHundred.astro';
+import EconomyPerspectives from './EconomyPerspectives.astro';
+import EconomySpeech from './EconomySpeech.astro';
+import Icon from './Icon.astro';
+
+interface Props {
+  language: 'fr' | 'en';
+}
+const { language } = Astro.props;
+const en = language === 'en';
+const id = en ? 'economic-claims' : 'declarations-chiffrees';
+---
+
+{hasEconomicClaims && (
+  <section
+    class="radar-claims"
+    {id}
+    tabindex="-1"
+    aria-labelledby={id + '-title'}
+  >
+    <header>
+      <h2 id={id + '-title'}>
+        {en ? 'Economic claims' : 'Déclarations chiffrées'}
+      </h2>
+      <a href={en ? '/en/economy/claims/' : '/economie/declarations/'}>
+        {en ? 'All fact checks' : 'Toutes les vérifications'}{' '}
+        <Icon name="arrow" />
+      </a>
+    </header>
+    <div class="claims">
+      {spending && <EconomyHundred {language} quote={spending} />}
+      {deficit && <EconomyPerspectives {language} contextual quote={deficit} />}
+      {debt && <EconomySpeech {language} debateQuote={debt} />}
+    </div>
+  </section>
+)}
+<style>
+  .radar-claims {
+    container-type: inline-size;
+    scroll-margin-top: 1rem;
+    margin-block: 1.4rem 2rem;
+    min-width: 0;
+  }
+  header {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.25rem 1rem;
+    margin-bottom: 0.7rem;
+  }
+  h2 {
+    margin: 0;
+    font: 600 1.45rem/1.2 var(--serif);
+    letter-spacing: -0.025em;
+  }
+  header a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: 2rem;
+    color: var(--accent);
+    font-size: 0.86rem;
+    font-weight: 600;
+  }
+  .claims {
+    display: grid;
+    gap: 0.8rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  }
+  @container (width < 58.6rem) {
+    .claims > :global(:last-child:nth-child(odd)) {
+      grid-column: 1/-1;
+    }
+  }
+</style>
