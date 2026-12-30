@@ -1,4 +1,5 @@
 ---
+import { sourceDestination } from '../../lib/source-destination.mjs';
 import Base from '../../layouts/Base.astro';
 import QuestionWatch from '../../components/QuestionWatch.astro';
 import VerifierPhrase from '../../components/VerifierPhrase.astro';
@@ -133,7 +134,7 @@ const changes = {
                 <blockquote>« {s.source.quote} »</blockquote>
                 <p>{s.source.locator}</p>
               </details>
-              <a href={s.source.url} rel="noreferrer">
+              <a href={sourceDestination(s.source.url)} rel="noreferrer">
                 {s.source.title} ↗
               </a>
             </div>
@@ -203,7 +204,7 @@ const changes = {
       </a>
       {d.sources.map((s) => (
         <p>
-          <a href={s.url} rel="noreferrer">
+          <a href={sourceDestination(s.url)} rel="noreferrer">
             {s.title} ↗
           </a>
           <br />

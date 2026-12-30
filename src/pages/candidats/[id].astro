@@ -1,4 +1,5 @@
 ---
+import { sourceDestination } from '../../lib/source-destination.mjs';
 import ReadingIndex from '../../components/ReadingIndex.astro';
 import PagedResults from '../../components/PagedResults.astro';
 import Base from '../../layouts/Base.astro';
@@ -307,8 +308,12 @@ const searchProfile = searchProfiles[candidate.id];
                   <ol>
                     {review.units.map((unit) => (
                       <li>
-                        <a href={unit.sourceUrl} rel="noreferrer">
-                          {unit.title} ↗
+                        <a
+                          href={sourceDestination(unit.sourceUrl)}
+                          rel="noreferrer"
+                        >
+                          {unit.title}
+                          {sourceDestination(unit.sourceUrl) && ' ↗'}
                         </a>
                         {unit.review === 'sans-engagement-precis' && (
                           <small>Sans engagement précis</small>

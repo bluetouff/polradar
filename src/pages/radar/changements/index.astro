@@ -1,4 +1,5 @@
 ---
+import { sourceDestination } from '../../../lib/source-destination.mjs';
 import Base from '../../../layouts/Base.astro';
 import FriseDuel from '../../../components/FriseDuel.astro';
 import { registre, parRef } from '../../../lib/veille/registre';
@@ -138,7 +139,7 @@ const court = (d: string) =>
                       <ul>
                         {e.pieces.map((p) => (
                           <li>
-                            <a href={p.url} rel="noreferrer">
+                            <a href={sourceDestination(p.url)} rel="noreferrer">
                               {p.titre}
                             </a>{' '}
                             · {p.passage}

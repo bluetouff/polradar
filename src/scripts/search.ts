@@ -1,3 +1,4 @@
+import { sourceDestination } from '../lib/source-destination.mjs';
 import { municipalSearch } from './municipal-search';
 import { catalogue } from './catalogue';
 import { compactSearch } from './search-worker-client';
@@ -424,14 +425,19 @@ const selection = catalogue<SearchEntry>({
     const article = el('article', undefined, 'advanced-result');
     const symbol = el('span', undefined, 'result-symbol');
     symbol.append(icon(searchIcon(entry.type, entry.theme)));
-    const body = el('div'),
-      h2 = el('h2'),
-      link = anchor(entry.title, entry.url);
-    if (entry.url.startsWith('https:')) {
-      link.target = '_blank';
-      link.rel = 'noopener noreferrer';
+    const body = el('div');
+    const h2 = el('h2');
+    const href = sourceDestination(entry.url);
+    if (href) {
+      const link = anchor(entry.title, href);
+      if (href.startsWith('https:')) {
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+      }
+      h2.append(link);
+    } else {
+      h2.textContent = entry.title;
     }
-    h2.append(link);
     const summary = entry.summary ?? entry.text;
     body.append(
       el('p', searchResultLabel(entry), 'result-meta'),
@@ -440,7 +446,8 @@ const selection = catalogue<SearchEntry>({
     );
     const arrow = el('span', '↗');
     arrow.setAttribute('aria-hidden', 'true');
-    article.append(symbol, body, arrow);
+    article.append(symbol, body);
+    if (href) article.append(arrow);
     return article;
   },
 });

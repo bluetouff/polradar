@@ -304,8 +304,13 @@ const names = new Map(
                   : { text: u.title, lang: 'fr' };
                 return (
                   <li>
-                    <a href={u.sourceUrl} rel="noreferrer" lang={heading.lang}>
-                      {heading.text} ↗
+                    <a
+                      href={sourceDestination(u.sourceUrl)}
+                      rel="noreferrer"
+                      lang={heading.lang}
+                    >
+                      {heading.text}
+                      {sourceDestination(u.sourceUrl) && ' ↗'}
                     </a>{' '}
                     {u.measureIds.length ? (
                       u.measureIds.map((id, i) => {
