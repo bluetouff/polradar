@@ -33,6 +33,11 @@ const copy = (value: string) => (english ? englishDigitalCopy(value) : value);
 const title = t('Propositions sur le numérique', 'Digital policy proposals');
 const base = t('/numerique/', '/en/digital/');
 const candidatesPath = base + t('candidats/', 'candidates/');
+const sections = [
+  { href: '#sujets', label: t('Sujets', 'Topics'), icon: 'layers' },
+  { href: candidatesPath, label: t('Candidats', 'Candidates'), icon: 'people' },
+  { href: '#droit', label: t('Droit', 'Current law'), icon: 'securite' },
+];
 const compare = english ? englishDigitalComparePath : digitalComparePath;
 const eu = 'https://digital-strategy.ec.europa.eu/' + language + '/news/';
 const decisionDate = t('17 décembre 2026', '17 December 2026');
@@ -105,16 +110,26 @@ const examples = [
   <header class="digital-mast">
     <h1>{title}</h1>
     <nav aria-label={t('Explorer le numérique', 'Explore digital policy')}>
-      <a href="#sujets">{t('Sujets', 'Topics')}</a>
-      <a href={candidatesPath}>{t('Candidats', 'Candidates')}</a>
-      <a href="#droit">{t('Droit', 'Current law')}</a>
+      {sections.map(({ href, label, icon }) => (
+        <a class="mast-card" {href}>
+          <span class="mast-card-icon" aria-hidden="true">
+            <Icon name={icon} />
+          </span>
+          <span>{label}</span>
+          <span class="mast-card-direction" aria-hidden="true">
+            <Icon name={href.startsWith('#') ? 'chevron' : 'arrow'} />
+          </span>
+        </a>
+      ))}
       <a
+        class="mast-search"
         href={t(
           '/recherche/#type=mesure&theme=numerique',
           '/en/search/#q-local=digital+policy',
         )}
       >
-        <Icon name="search" /> {t('Recherche', 'Search')}
+        <Icon name="search" />
+        <span>{t('Recherche', 'Search')}</span>
       </a>
     </nav>
   </header>
@@ -478,8 +493,6 @@ const examples = [
 
 <style>
   .digital-mast,
-  .digital-mast nav,
-  .digital-mast a,
   .sources,
   .compare nav {
     display: flex;
@@ -489,11 +502,81 @@ const examples = [
   }
   .digital-mast {
     justify-content: space-between;
-    padding-bottom: 0.55rem;
+    row-gap: 0.8rem;
+    padding-bottom: 0.65rem;
     border-bottom: 2px solid var(--ink);
   }
-  .digital-mast a {
-    gap: 0.4rem;
+  .digital-mast nav {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(max-content, 1fr)) auto;
+    align-items: stretch;
+    gap: 0.5rem;
+  }
+  .mast-card {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.55rem;
+    min-height: 3.125rem;
+    padding: 0.35rem 0.62rem 0.35rem 0.35rem;
+    border: 1px solid var(--line);
+    border-radius: 0.4rem;
+    background: var(--sheet);
+    color: var(--ink);
+    font-size: 0.9rem;
+    font-weight: 650;
+    line-height: 1.18;
+    text-decoration: none;
+  }
+  .mast-card-icon {
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 0.28rem;
+    background: var(--light);
+    color: var(--blue);
+  }
+  .mast-card-icon :global(.icon) {
+    width: 1.22rem;
+    height: 1.22rem;
+  }
+  .mast-card-direction {
+    display: flex;
+    color: var(--carmine);
+  }
+  .mast-card-direction :global(.icon) {
+    width: 0.82rem;
+    height: 0.82rem;
+  }
+  .mast-card:is(:hover, :focus-visible) {
+    border-color: var(--carmine);
+    background: var(--light);
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .mast-card:is(:hover, :focus-visible) .mast-card-icon {
+    background: var(--sheet);
+    color: var(--carmine);
+  }
+  .mast-search {
+    display: inline-flex;
+    align-items: center;
+    align-self: center;
+    justify-content: center;
+    gap: 0.42rem;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    padding-inline: 0.55rem;
+    border-radius: 0.4rem;
+    color: var(--blue);
+    font-size: 0.9rem;
+    font-weight: 560;
+    text-decoration: none;
+  }
+  .digital-mast nav a:focus-visible {
+    outline: 2px solid var(--carmine);
+    outline-offset: 3px;
   }
   h1,
   h2,
@@ -501,7 +584,6 @@ const examples = [
     font: 560 clamp(1.5rem, 2.1vw, 1.75rem)/1.14 var(--serif);
     letter-spacing: -0.025em;
   }
-  .digital-mast a,
   .compare a,
   .sources a {
     display: inline-flex;
@@ -512,9 +594,6 @@ const examples = [
     font-weight: 560;
     text-decoration-thickness: 1px;
     text-decoration-color: var(--line);
-  }
-  .digital-mast a {
-    text-decoration: none;
   }
   .feature,
   .guide {
@@ -717,6 +796,9 @@ const examples = [
     }
   }
   @media (max-width: 61rem) {
+    .digital-mast nav {
+      width: 100%;
+    }
     .feature,
     .guide {
       grid-template-columns: minmax(0, 1fr);
@@ -755,12 +837,37 @@ const examples = [
   }
   @media (max-width: 40rem) {
     .digital-mast nav {
-      width: 100%;
-      justify-content: space-between;
-      gap: 0 0.45rem;
+      grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+      gap: 0.35rem;
     }
-    .digital-mast a {
-      font-size: 0.88rem;
+    .mast-card {
+      grid-template-columns: minmax(0, 1fr);
+      align-content: center;
+      justify-items: center;
+      gap: 0.28rem;
+      min-height: 3.65rem;
+      padding: 0.38rem 0.18rem;
+      font-size: 0.82rem;
+      text-align: center;
+      overflow-wrap: anywhere;
+    }
+    .mast-card-icon {
+      width: 1.75rem;
+      height: 1.75rem;
+    }
+    .mast-card-direction {
+      display: none;
+    }
+    .mast-search {
+      padding-inline: 0;
+    }
+    .mast-search span {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
     }
     .opening,
     .positions ul {
