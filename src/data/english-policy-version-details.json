@@ -568,5 +568,18 @@
         "unit": "%"
       }
     }
+  },
+  "riner-plan-eau-outre-mer-cinq-ans-v1": {
+    "from": "3986b0adaa2beba2f1fe134db735efb1be29c2f366c30ce31bc8e022dcf1209a",
+    "edition": "Teddy Riner · First campaign rally in Guadeloupe, 26 December 2026",
+    "locators": [
+      "Rally excerpt and caption posted by Teddy Riner about the overseas territories.",
+      "Section on the five-year water plan, with his remarks on when it would start and the public-private partnership."
+    ],
+    "beneficiaries": "The overseas territories, as presented in the candidate’s clip.",
+    "timing": "He said he would launch the plan at the start of his term, for five years.",
+    "metrics": {
+      "duree-plan-eau": { "label": "Length of the water plan", "unit": "years" }
+    }
   }
 }

@@ -433710,5 +433710,149 @@
       "edition": "Site de campagne · Présentation de la Banque nationale pour le logement, 27 décembre 2026",
       "checked": "2026-12-30"
     }
+  },
+  {
+    "id": "riner-plan-eau-outre-mer-cinq-ans-v2",
+    "measureId": "riner-plan-eau-outre-mer-cinq-ans",
+    "number": 2,
+    "kind": "enrichissement",
+    "observedOn": "2026-12-30",
+    "recordedAt": "2026-12-30T18:39:10.520Z",
+    "summary": "Ajout du chiffrage annoncé au journal de Guadeloupe La 1ère le 27 décembre 2026.",
+    "snapshot": {
+      "title": "Lancer un plan de cinq ans pour l’accès à l’eau dans les outre-mer",
+      "description": "Au Gosier le 26 décembre, Teddy Riner propose un plan de cinq ans pour l’eau, avec un partenariat public-privé. Le 27 décembre sur Guadeloupe La 1ère, il estime son plan pour les outre-mer, dont la Guadeloupe, à 2 à 2,5 milliards d’euros. Il ne détaille ni les travaux, ni la répartition des crédits par territoire, ni leur financement.",
+      "beneficiaries": "Territoires ultramarins, selon l’extrait publié par le candidat.",
+      "timing": "Lancement annoncé dès le début du quinquennat, pour cinq ans.",
+      "financing": null,
+      "metrics": [
+        {
+          "key": "duree-plan-eau",
+          "label": "Durée du plan pour l’eau",
+          "value": 5,
+          "unit": "ans",
+          "sourceId": "rci-riner-plan-eau-prix-20261227"
+        }
+      ],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "riner-extrait-plan-eau-gosier-20261227",
+          "locator": "Extrait du meeting et légende publiée par Teddy Riner sur le périmètre ultramarin.",
+          "fields": ["beneficiaries"]
+        },
+        {
+          "sourceId": "rci-riner-plan-eau-prix-20261227",
+          "locator": "Section « Un plan national pour l’eau sur cinq ans », déclaration sur le lancement, la durée et le partenariat public-privé.",
+          "fragment": ":~:text=je%20lancerai%20un%20grand%20plan",
+          "fields": ["timing"],
+          "fact": {
+            "label": "Durée du plan pour l’eau",
+            "subject": "plan pour l’eau",
+            "value": "5",
+            "unit": "ans",
+            "basis": "Lancement annoncé dès le début du quinquennat, avec un partenariat public-privé."
+          }
+        },
+        {
+          "sourceId": "riner-jt-guadeloupe-premiere-20261227-170s",
+          "locator": "2:50–3:03 · Interrogé sur le chiffrage, Teddy Riner donne une fourchette de 2 à 2,5 milliards d’euros pour les outre-mer, en citant la Guadeloupe.",
+          "fact": {
+            "label": "Enveloppe estimée par Teddy Riner pour son plan pour l’eau",
+            "subject": "Plan pour l’eau dans les outre-mer",
+            "value": "2 à 2,5",
+            "unit": "milliards d’euros",
+            "basis": "Estimation annoncée dans l’entretien du 27 décembre 2026, sans ventilation par territoire."
+          }
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Teddy Riner · Premier meeting de campagne en Guadeloupe, 26 décembre 2026",
+      "checked": "2026-12-30"
+    }
+  },
+  {
+    "id": "riner-developper-poles-universitaires-formation-outre-mer-v1",
+    "measureId": "riner-developper-poles-universitaires-formation-outre-mer",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-30",
+    "recordedAt": "2026-12-30T18:44:31.898Z",
+    "summary": "Première fiche sur le développement des pôles universitaires et de formation dans les outre-mer.",
+    "snapshot": {
+      "title": "Développer les pôles universitaires et de formation dans les outre-mer",
+      "description": "Sur Martinique La 1ère, Teddy Riner lie le développement de ces pôles à celui de l’activité industrielle dans les outre-mer. Il veut que les jeunes puissent y suivre leurs études, travailler et entreprendre. L’entretien ne précise ni les implantations, ni le financement.",
+      "edition": "Martinique La 1ère · Entretien du 28 décembre 2026",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "scope": "campagne",
+      "sourceRefs": [
+        {
+          "sourceId": "martinique-premiere-riner-jt-20261228",
+          "locator": "Section « Plus de formations et d’emplois dans les Outre-mer », déclaration sur les pôles universitaires, la formation et l’industrie.",
+          "fragment": ":~:text=p%C3%B4les%20universitaires"
+        }
+      ],
+      "checked": "2026-12-30"
+    }
+  },
+  {
+    "id": "riner-demander-reunion-urgence-onu-cuba-v1",
+    "measureId": "riner-demander-reunion-urgence-onu-cuba",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-30",
+    "recordedAt": "2026-12-30T18:44:31.898Z",
+    "summary": "Première fiche sur la réponse diplomatique souhaitée par Teddy Riner après les frappes à Cuba.",
+    "snapshot": {
+      "title": "Demander une réunion d’urgence avec l’ONU après les frappes à Cuba",
+      "description": "Teddy Riner condamne les frappes américaines à Cuba. Dans son entretien à Martinique La 1ère, il demande que la France prenne l’initiative d’une réunion d’urgence avec l’ONU pour engager un dialogue. Il ne désigne pas d’organe précis de l’ONU.",
+      "edition": "Martinique La 1ère · Entretien du 28 décembre 2026",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "scope": "orientation",
+      "sourceRefs": [
+        {
+          "sourceId": "martinique-premiere-riner-jt-20261228",
+          "locator": "Section « Un appel au respect du droit international », réponse à la question sur les frappes à Cuba.",
+          "fragment": ":~:text=d%C3%A9clencher%20une%20r%C3%A9union"
+        }
+      ],
+      "checked": "2026-12-30"
+    }
+  },
+  {
+    "id": "riner-interlocuteur-communal-indemnisation-chlordecone-v1",
+    "measureId": "riner-interlocuteur-communal-indemnisation-chlordecone",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-30",
+    "recordedAt": "2026-12-30T18:44:31.898Z",
+    "summary": "Première fiche sur l’accompagnement local des personnes touchées par le chlordécone.",
+    "snapshot": {
+      "title": "Prévoir un interlocuteur local pour les demandes d’indemnisation liées au chlordécone",
+      "description": "Lors de son premier meeting de campagne, Teddy Riner souhaite que les personnes touchées par le chlordécone trouvent dans leur commune quelqu’un qui les renseigne sur leurs droits à indemnisation. Le passage ne donne ni barème ni conditions d’indemnisation.",
+      "edition": "Guadeloupe La 1ère · Compte rendu du premier meeting du 26 décembre 2026",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "scope": "campagne",
+      "sourceRefs": [
+        {
+          "sourceId": "guadeloupe-premiere-riner-meeting-chlordecone-20261226",
+          "locator": "Section « Chlordécone et éducation parmi les autres priorités », passage sur l’accompagnement des familles dans les démarches d’indemnisation.",
+          "fragment": ":~:text=un%20interlocuteur%20capable"
+        }
+      ],
+      "checked": "2026-12-30"
+    }
   }
 ]

@@ -22737,19 +22737,17 @@
     "locators": ["Europe and defence section, candidate’s ideas."]
   },
   "riner-plan-eau-outre-mer-cinq-ans": {
-    "from": "3986b0adaa2beba2f1fe134db735efb1be29c2f366c30ce31bc8e022dcf1209a",
+    "from": "1929591e151687631a3af3b7f7e9d2de7dbc8ad232560ca185f22155a835068e",
     "edition": "Teddy Riner · First campaign rally in Guadeloupe, 26 December 2026",
     "locators": [
       "Rally excerpt and caption posted by Teddy Riner about the overseas territories.",
-      "Section on the five-year water plan, with his remarks on when it would start and the public-private partnership."
+      "Section on the five-year water plan, with his remarks on when it would start and the public-private partnership.",
+      "2:50–3:03 · Asked for a cost estimate, Teddy Riner puts the plan at €2 billion to €2.5 billion for the overseas territories, citing Guadeloupe."
     ],
     "beneficiaries": "The overseas territories, as presented in the candidate’s clip.",
     "timing": "He said he would launch the plan at the start of his term, for five years.",
     "metrics": {
-      "duree-plan-eau": {
-        "label": "Length of the water plan",
-        "unit": "years"
-      }
+      "duree-plan-eau": { "label": "Length of the water plan", "unit": "years" }
     }
   },
   "riner-plafonner-prix-dix-produits-outre-mer": {
@@ -23070,6 +23068,27 @@
     "edition": "Le Grand Continent · Interview published on 28 December 2026",
     "locators": [
       "Local government, passage on subsidiarity, Article 72 and the role of the state."
+    ]
+  },
+  "riner-developper-poles-universitaires-formation-outre-mer": {
+    "from": "747b39a15ed870d7cd9a4f20fc7fa3b38d2bae2c9325275f4a2cf93718ab7d11",
+    "edition": "Martinique La 1ère · Interview on 28 December 2026",
+    "locators": [
+      "Section on more training and jobs in the overseas territories, remarks on university centres, training and industry."
+    ]
+  },
+  "riner-demander-reunion-urgence-onu-cuba": {
+    "from": "1e5a7f35fe260373baa0e7912bf9556d179383236333b118368e5a9d3bf48c5a",
+    "edition": "Martinique La 1ère · Interview on 28 December 2026",
+    "locators": [
+      "Section on respect for international law, response to the question about the strikes in Cuba."
+    ]
+  },
+  "riner-interlocuteur-communal-indemnisation-chlordecone": {
+    "from": "9121dce55eb671023013948a298b493224616829eba5a417b311235e9cc061db",
+    "edition": "Guadeloupe La 1ère · Report on the first rally on 26 December 2026",
+    "locators": [
+      "Section on chlordecone and education, passage on helping families with compensation enquiries."
     ]
   }
 }
