@@ -3,6 +3,7 @@ import { englishDocumentAuthor } from '../lib/english-document-author.mjs';
 import { attributionLabel } from '../lib/attribution.mjs';
 import Base from '../layouts/Base.astro';
 import Icon from './Icon.astro';
+import DigitalSectionNav from './DigitalSectionNav.astro';
 import PagedResults from './PagedResults.astro';
 import {
   activeCandidates as candidates,
@@ -60,6 +61,7 @@ const reviewed = cards.filter((c) => c.sources.length > 0).length;
     <span>/</span>
     <span>{t('Candidats', 'Candidates')}</span>
   </nav>
+  <DigitalSectionNav {language} active="candidates" />
   <header class="page-title feature-title">
     <span class="feature-emblem">
       <Icon name="people" />

@@ -5,6 +5,7 @@ import { englishDocumentAuthor } from '../lib/english-document-author.mjs';
 import { collectiveLabel } from '../lib/attribution.mjs';
 import Base from '../layouts/Base.astro';
 import Icon from './Icon.astro';
+import DigitalSectionNav from './DigitalSectionNav.astro';
 import CandidatePortrait from './CandidatePortrait.astro';
 import DigitalComparisonIcon from './DigitalComparisonIcon.astro';
 import EncryptionParliament from './EncryptionParliament.astro';
@@ -70,6 +71,7 @@ const languageOf = (text: string) =>
     <span>/</span>
     <span>{t('Comparer', 'Compare')}</span>
   </div>
+  <DigitalSectionNav {language} active="topics" />
   <header class="digital-compare-intro">
     <div>
       <p class="digital-compare-kicker">
