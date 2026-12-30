@@ -3,7 +3,7 @@ title: 'Logements sociaux dans les communes, de l’inventaire au quota'
 description: 'Comment lire un taux de logements sociaux et le comparer au seuil de la loi SRU. Deux villes et des propositions qui changeraient la règle.'
 category: Comprendre
 published: '2026-11-25'
-updated: '2026-11-25'
+updated: '2026-12-30'
 sources:
   [
     cch-obligation-logements-sociaux,
@@ -12,6 +12,8 @@ sources:
     lfi-droit-logement-2027,
     rn-lettre-logement-2026,
     herlin-programme,
+    senat-dossier-relance-decentralisation-logement-2026,
+    senat-logement-texte-transmis-287-20261217,
   ]
 themes: [logement]
 ---
@@ -38,6 +40,10 @@ Le seuil de **25 %** concerne notamment les communes d’au moins 3 500 habita
 ## Que veut dire « déficitaire » ?
 
 Une commune **déficitaire** est sous son seuil. La **carence** est une décision prise par le préfet au terme d’une procédure qui tient compte du rattrapage sur trois ans. Elle peut conduire à majorer le prélèvement sur la commune. L’inventaire consulté indique Lyon déficitaire au 1ᵉʳ janvier 2025 et sans arrêté de carence au titre de 2023–2025. Vérifiez aussi les dates du fichier si vous cherchez votre commune. La situation dans le dispositif est mesurée au 1ᵉʳ janvier 2026. [Notice et CSV du 11 août 2026](https://www.data.gouv.fr/datasets/communes-et-inventaire-sru) · [Consulter les chiffres de sa commune](/questions/logement-obligations-parc-social/)
+
+## Où en est le projet de loi logement ?
+
+L’Assemblée nationale a adopté le projet de loi visant la relance et la décentralisation du logement en nouvelle lecture le **16 décembre 2026**. Le texte transmis au Sénat prévoit notamment un troisième programme national de renouvellement urbain pour **2026 à 2040**. Cette programmation concerne des opérations de rénovation et d’aménagement. Les seuils de l’inventaire présentés ci-dessus relèvent de l’article L. 302-5 du code de la construction et de l’habitation. Le Sénat prévoit d’examiner le projet le **13 janvier 2027**. [Texte transmis au Sénat, article 1ᵉʳ](https://www.senat.fr/leg/pjl26-287.html) · [Suivre le projet et les votes](/breves/lecornu-logement-nouvelle-lecture-senat/).
 
 ## Quelle règle les programmes changeraient-ils ?
 

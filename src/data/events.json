@@ -3334,7 +3334,11 @@
     "category": "justice",
     "dateKind": "evenement",
     "candidates": ["attal"],
-    "sources": ["ed-src-c618ade2575bf6d44045", "ed-src-e84670458ffb3867c42e"]
+    "sources": [
+      "ed-src-c618ade2575bf6d44045",
+      "ed-src-e84670458ffb3867c42e",
+      "conseil-constitutionnel-plf-2027-saisine-epr-contrats-solaires"
+    ]
   },
   {
     "id": "macron-patrimoine-second-mandat",
@@ -4005,14 +4009,20 @@
   {
     "id": "veille-81ba6379475d3ec4911b",
     "date": "2026-12-29",
-    "title": "« Une PAC de l'intelligence artificielle : on vous explique la proposition de Gabriel Attal »",
-    "description": "Publication de attalpresident.fr.",
+    "title": "Gabriel Attal défend une politique européenne commune de l’intelligence artificielle",
+    "description": "La campagne rappelle son modèle de financement et l’objectif de porter à 20 % la part européenne de la puissance de calcul mondiale.",
     "kind": "past",
     "category": "programme",
     "dateKind": "publication",
     "candidates": ["attal"],
-    "sources": ["ed-src-81ba6379475d3ec4911b"],
-    "briefProposedOn": "2026-12-29"
+    "sources": [
+      "ed-src-81ba6379475d3ec4911b",
+      "attal-ia-europeenne",
+      "attal-calcul-europeen",
+      "eurohpc-2026-appel-offres-capacite-ia"
+    ],
+    "briefProposedOn": "2026-12-29",
+    "publicationBrief": "2026-12-30"
   },
   {
     "id": "cuba-frappes-reactions-candidats-presidentielle",
@@ -4106,5 +4116,62 @@
       "lefigaro-kasbarian-lisnard-knafo-20261229"
     ],
     "publicationBrief": "2026-12-30"
+  },
+  {
+    "id": "lecornu-logement-nouvelle-lecture-senat",
+    "date": "2026-12-29",
+    "title": "Sébastien Lecornu souhaite une loi sur le logement avant la fin de l’hiver",
+    "description": "Le Sénat prévoit un examen le 13 janvier. L’Assemblée a voté le texte en nouvelle lecture le 16 décembre, après l’échec de la commission mixte paritaire.",
+    "kind": "past",
+    "category": "programme",
+    "dateKind": "publication",
+    "candidates": [],
+    "sources": [
+      "ouest-france-lecornu-tribune-logement-20261229",
+      "senat-dossier-relance-decentralisation-logement-2026",
+      "assemblee-logement-scrutin-10502-20261216",
+      "senat-logement-texte-transmis-287-20261217"
+    ],
+    "briefProposedOn": "2026-12-30",
+    "publicationBrief": "2026-12-30"
+  },
+  {
+    "id": "senat-logement-nouvelle-lecture-20270113",
+    "date": "2027-01-13",
+    "title": "Projet de loi logement au Sénat en nouvelle lecture",
+    "description": "Le Sénat prévoit d’examiner le texte en séance publique le soir. Le dossier parlementaire indique que la procédure est en cours.",
+    "kind": "announced",
+    "category": "calendrier",
+    "dateKind": "evenement",
+    "candidates": [],
+    "sources": [
+      "senat-dossier-relance-decentralisation-logement-2026",
+      "senat-logement-texte-transmis-287-20261217"
+    ]
+  },
+  {
+    "id": "conseil-constitutionnel-budgets-2027-saisines-complementaires",
+    "date": "2026-12-23",
+    "title": "Deux nouvelles saisines sur les budgets 2027",
+    "description": "Le Conseil constitutionnel enregistre une saisine supplémentaire sur chacun des deux textes. Le registre en compte sept pour l’État et quatre pour la Sécurité sociale.",
+    "kind": "past",
+    "category": "justice",
+    "dateKind": "evenement",
+    "candidates": [],
+    "sources": ["conseil-constitutionnel-budgets-2027-saisines"]
+  },
+  {
+    "id": "conseil-constitutionnel-protection-enfants-119",
+    "date": "2026-12-28",
+    "title": "Le Conseil constitutionnel est saisi sur la protection des enfants",
+    "description": "Des députés contestent l’article qui retire à France enfance protégée la mission légale de gérer le service national joignable au 119.",
+    "kind": "past",
+    "category": "justice",
+    "dateKind": "evenement",
+    "candidates": [],
+    "sources": [
+      "conseil-constitutionnel-protection-enfants-saisine-20261228",
+      "senat-dossier-protection-enfants-2026"
+    ]
   }
 ]

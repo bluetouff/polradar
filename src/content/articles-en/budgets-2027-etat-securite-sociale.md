@@ -1,12 +1,14 @@
 ---
-from: 8937ab34d06a55bf8645daaf9800b8d0471e5f8f0e1e995bad7f0cc593f4e401
+from: 05131f432f17a486240dcf6d4a92588e6627f06c43a6c8a1a273cede3d5368d5
 title: 'France’s 2027 state and social security budgets in Parliament'
-description: 'After the National Assembly rejected four no-confidence motions on 18 December, the Constitutional Council registered six referrals on the state budget and three on the social security budget.'
+description: 'After the National Assembly rejected four no-confidence motions on 18 December, the Constitutional Council registered seven referrals on the state budget and four on the social security budget.'
 ---
 
-On **21 December**, France’s Constitutional Council registered **six referrals on the state budget** (case **2026-919 DC**) and **three on the social security budget** (case **2026-918 DC**). Both bills were under review on 22 December. [Register of pending cases](https://www.conseil-constitutionnel.fr/decisions/affaires-en-instances?id=32246).
+On **21 and 23 December**, France’s Constitutional Council registered **seven referrals on the state budget** (case **2026-919 DC**) and **four on the social security budget** (case **2026-918 DC**). Both cases were still listed as pending on 30 December. [Register of pending cases](https://www.conseil-constitutionnel.fr/decisions/affaires-en-instances?id=32246).
 
 The prime minister asked the Council to review whether the new limit on tax exemptions for payments on termination of employment can apply to **payments received in 2026**. Socialist MPs challenged, among other provisions of the social security budget, a one-year residence requirement for some foreign nationals lawfully living in France to qualify for family benefits. [Prime minister’s referral, p. 1](https://www.conseil-constitutionnel.fr/sites/default/files/2026-12/2026_919_dc_saisine-pm.pdf#page=1) · [Socialist MPs’ referral, p. 7](https://www.conseil-constitutionnel.fr/sites/default/files/2026-12/2026918dc_saisinedep-2.pdf#page=7).
+
+MPs from Ensemble pour la République and other MPs filed a referral on **21 December**. Among other measures, they challenged the early termination of older solar power purchase contracts. [Referral filed with the Constitutional Council, p. 7](https://www.conseil-constitutionnel.fr/sites/default/files/2026-12/2026919dc_saisinedep-3.pdf#page=7) · [Details of the proposal and the contracts](/en/briefs/budget-2027-pannier-runacher-contrats-solaires/).
 
 On **22 December**, the Budget Directorate published a circular raising the standard reserve for eligible non-payroll appropriations from **5.5% to 6.5%** and asking ministries to defer spending commitments that shape future budgets until after the presidential election. [The circular, exceptions and timing](/en/briefs/budget-2027-reserve-precaution-bercy/) · [Circular, p. 1](https://www.budget.gouv.fr/documentation/file-download/34643#page=1).
 

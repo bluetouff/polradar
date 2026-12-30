@@ -433511,5 +433511,165 @@
       ],
       "checked": "2026-12-29"
     }
+  },
+  {
+    "id": "attal-europe-politique-ia-commune-v2",
+    "measureId": "attal-europe-politique-ia-commune",
+    "number": 2,
+    "kind": "enrichissement",
+    "observedOn": "2026-12-30",
+    "recordedAt": "2026-12-30T12:55:14.297Z",
+    "summary": "La fiche documente le modèle de la PAC et renseigne les modes de financement annoncés.",
+    "snapshot": {
+      "title": "Créer une politique européenne commune pour l’IA",
+      "description": "Le programme propose de mutualiser les investissements européens dans l’IA en s’inspirant de la politique agricole commune. La présentation de la campagne ne donne pas d’enveloppe pour cette politique européenne.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": "Budget de l’Union européenne et emprunt commun.",
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "attal-ia-europeenne",
+          "locator": "Présentation de la politique commune de l’IA"
+        },
+        {
+          "sourceId": "ed-src-81ba6379475d3ec4911b",
+          "locator": "Politique commune de l’IA sur le modèle de la PAC."
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Campagne présidentielle 2027",
+      "checked": "2026-12-30"
+    }
+  },
+  {
+    "id": "attal-travail-puissance-calcul-v3",
+    "measureId": "attal-travail-puissance-calcul",
+    "number": 3,
+    "kind": "enrichissement",
+    "observedOn": "2026-12-30",
+    "recordedAt": "2026-12-30T12:55:14.297Z",
+    "summary": "La fiche cite la présentation du 29 décembre et précise que la cible n’est pas assortie d’une échéance.",
+    "snapshot": {
+      "title": "Viser 20 % de la puissance de calcul mondiale pour l’Europe",
+      "description": "Gabriel Attal vise une part européenne de 20 % de la puissance de calcul mondiale. Sa campagne propose d’appuyer cet objectif sur le budget et un emprunt communs, de stabiliser le prix de l’électricité cinq ans et de soutenir l’indépendance en semi-conducteurs, notamment via les entreprises SiPearl et Arago. La campagne ne fixe pas d’échéance pour atteindre l’objectif de 20 %.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [
+        {
+          "key": "part-calcul-europeen",
+          "label": "Part mondiale visée pour l’Europe",
+          "value": 20,
+          "unit": "%",
+          "sourceId": "attal-calcul-europeen"
+        }
+      ],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "attal-calcul-europeen",
+          "locator": "Objectif et conditions du développement de la capacité de calcul.",
+          "fragment": ":~:text=porter%20cette%20part%20%C3%A0%2020"
+        },
+        {
+          "sourceId": "attal-calcul-europeen",
+          "locator": "Objectif de la mesure sur la puissance de calcul européenne"
+        },
+        {
+          "sourceId": "ed-src-81ba6379475d3ec4911b",
+          "locator": "Objectif de part mondiale, prix de l’électricité et indépendance en semi-conducteurs."
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Campagne présidentielle 2027",
+      "checked": "2026-12-30"
+    }
+  },
+  {
+    "id": "attal-regulation-internationale-ia-v2",
+    "measureId": "attal-regulation-internationale-ia",
+    "number": 2,
+    "kind": "enrichissement",
+    "observedOn": "2026-12-30",
+    "recordedAt": "2026-12-30T12:55:14.297Z",
+    "summary": "La fiche explicite l’agence et son rôle dans la prévention des risques, déjà mentionnés dans le programme.",
+    "snapshot": {
+      "title": "Négocier des règles internationales pour l’intelligence artificielle",
+      "description": "Gabriel Attal propose une agence internationale de l’IA chargée de prévenir les risques pour la sécurité mondiale. Il propose également des règles communes, en prenant pour exemple la coopération internationale dans le domaine nucléaire.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "attal-regulation-internationale-ia",
+          "locator": "Fiche officielle de campagne, présentation de la mesure."
+        },
+        {
+          "sourceId": "ed-src-81ba6379475d3ec4911b",
+          "locator": "Révision de l’AI Act et agence internationale de l’IA."
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Campagne présidentielle 2027",
+      "checked": "2026-12-30"
+    }
+  },
+  {
+    "id": "lisnard-consulter-elus-provinces-referendum-v1",
+    "measureId": "lisnard-consulter-elus-provinces-referendum",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-30",
+    "recordedAt": "2026-12-30T12:55:14.297Z",
+    "summary": "Première fiche de cette proposition de campagne à partir de l’entretien.",
+    "snapshot": {
+      "title": "Préparer un découpage en provinces avec les élus locaux et le soumettre à référendum",
+      "description": "David Lisnard propose de consulter les élus locaux dès son élection et de soumettre l’organisation en provinces à la décision des Français. Il cite la carte de Michel Debré de 1947 comme point de départ. Le périmètre des provinces reste à préciser.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "grand-continent-lisnard-institutions-20261228",
+          "locator": "Organisation des pouvoirs locaux, passage sur la carte de Michel Debré et la consultation des élus."
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Le Grand Continent · Entretien publié le 28 décembre 2026",
+      "checked": "2026-12-30"
+    }
+  },
+  {
+    "id": "lisnard-article-72-reglements-application-v1",
+    "measureId": "lisnard-article-72-reglements-application",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-30",
+    "recordedAt": "2026-12-30T12:55:14.297Z",
+    "summary": "Première fiche de cette proposition de campagne à partir de l’entretien.",
+    "snapshot": {
+      "title": "Modifier l’article 72 pour confier aux collectivités les règlements d’application",
+      "description": "David Lisnard souhaite confier par principe aux collectivités les règlements d’application des lois, hors fonctions régaliennes. L’État garderait la définition des principes généraux et interviendrait en cas de non-application par la collectivité.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "grand-continent-lisnard-institutions-20261228",
+          "locator": "Organisation des pouvoirs locaux, passage sur la subsidiarité, l’article 72 et le rôle de l’État."
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Le Grand Continent · Entretien publié le 28 décembre 2026",
+      "checked": "2026-12-30"
+    }
   }
 ]

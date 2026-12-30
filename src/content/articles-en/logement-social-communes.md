@@ -1,5 +1,5 @@
 ---
-from: f513aef398432e2fc69a5f0d70d171b3319c1f1fa96fc4a487b5ce663d9be50b
+from: dc5562b2c95f279c604f8b46598d7477ac1b4f31d6df81a3f3d1e5081c1b0f75
 title: 'Social housing quotas in France, from the census to the legal target'
 description: 'Read a municipality’s share of social housing against the SRU law’s threshold. Two cities illustrate the rule and what campaign proposals would change.'
 ---
@@ -26,6 +26,10 @@ The **25%** threshold applies, among others, to municipalities with at least 3,5
 ## What happens when a municipality misses the target?
 
 A municipality with a **shortfall** is below its quota. A formal **finding of non-compliance** is a decision by the prefect, the state’s local representative, after a review of progress over three years. It can raise the levy the municipality pays. The inventory shows Lyon below its quota on 1 January 2025 and records no formal order for 2023–2025. Check the dates when looking up your own municipality. Its status under the scheme is measured on 1 January 2026. [Inventory notes and CSV, 11 August 2026](https://www.data.gouv.fr/datasets/communes-et-inventaire-sru) · [Figures and map by municipality (French)](/questions/logement-obligations-parc-social/)
+
+## Where does the housing bill stand?
+
+The National Assembly passed the housing and decentralisation bill at its new reading on **16 December 2026**. The text sent to the Senate includes a third national urban renewal programme for **2026 to 2040**. The programme covers renovation and development projects. The census thresholds above are set out in Article L. 302-5 of the Construction and Housing Code. The Senate plans to examine the bill on **13 January 2027**. [Text sent to the Senate, Article 1](https://www.senat.fr/leg/pjl26-287.html) · [Track the bill and the votes (French)](/breves/lecornu-logement-nouvelle-lecture-senat/).
 
 ## Which rule would the campaigns change?
 
