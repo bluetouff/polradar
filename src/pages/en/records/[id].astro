@@ -6,6 +6,8 @@ import EvidenceLinks from '../../../components/EvidenceLinks.astro';
 import MeasureLegalPath from '../../../components/MeasureLegalPath.astro';
 import MeasureCosting from '../../../components/MeasureCosting.astro';
 import MeasureFigures from '../../../components/MeasureFigures.astro';
+import EconomyContext from '../../../components/EconomyContext.astro';
+import { measureEconomy } from '../../../lib/economy-context';
 import { relationsFor } from '../../../lib/documentary-relations';
 import Base from '../../../layouts/Base.astro';
 import ProposalHeading from '../../../components/ProposalHeading.astro';
@@ -50,6 +52,7 @@ export function getStaticPaths() {
 type Props = ReturnType<typeof getStaticPaths>[number]['props'];
 const { measure, detail, policy } = Astro.props;
 const candidate = candidateById(measure.candidate);
+const context = measureEconomy(measure, candidate);
 const collective = collectiveLabel(measure);
 const author = englishDocumentAuthor(collective ?? candidate.name);
 const topic = englishTopics.find(({ id }) => id === measure.theme);
@@ -227,6 +230,7 @@ const edition = detail
       <p class="measure-lead" data-offline-description>
         {policy.summary}
       </p>
+      {context && <EconomyContext {context} language="en" onMeasure />}
       {edition.lang === 'en' ? (
         <p class="en-note">{edition.text}</p>
       ) : (

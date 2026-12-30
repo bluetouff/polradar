@@ -1,4 +1,4 @@
-import { budget, type Candidate, type Measure } from './data';
+import { budget, sourceById, type Candidate, type Measure } from './data';
 import accounts from '../data/economy-accounts.json';
 import { statements } from './economy-data';
 import { englishEconomicStatement } from './english-economic-statements';
@@ -36,13 +36,40 @@ const proposals = new Map<string, AccountsCard>([
   ['melenchon-budget-2027-reduire-deficit-de-24-7-milliards', 'perspectives'],
 ]);
 
+const herlinLevies = 'herlin-prelevements-obligatoires-2025';
 const quotes = new Map([
   ['labib', 'labib-depenses-publiques-2025'],
   ['lisnard', 'lisnard-dette-publique-t1-2026'],
   ['lepen', 'lepen-depenses-retraite-2025'],
   ['zemmour', 'zemmour-emploi-jeunes-t3-2026'],
   ['polony', 'polony-jeunes-neet-reunion-2025'],
-  ['herlin', 'herlin-prelevements-obligatoires-2025'],
+  ['herlin', herlinLevies],
+]);
+
+// Only these quantified versions have been reviewed in the context of the
+// proposal itself. Reassess the link when the underlying proposal changes.
+const measureCards = new Map<string, AccountsCard | { claim: string }>([
+  ['retailleau-trajectoire-depenses-2032-v1', 'hundred'],
+  [
+    'becht-appliquer-au-depart-un-abattement-de-3-sur-toutes-les-depenses-publiques-v1',
+    'hundred',
+  ],
+  ['lisnard-economies-premiere-annee-regime-v1', 'hundred'],
+  ['lepen-140-milliards-economies-nettes-2032-v2', 'hundred'],
+  ['zemmour-equilibre-budgetaire-2032-v1', 'hundred'],
+  ['zemmour-septembre-depenses-publiques-50-pourcent-pib-v1', 'hundred'],
+  ['philippe-fiscalite-1-v5', 'perspectives'],
+  ['attal-deficit-sous-trois-pour-cent-v1', 'perspectives'],
+  ['villepin-objectif-deficit-v1', 'perspectives'],
+  ['platret-dette-sous-cent-pib-v1', 'perspectives'],
+  ['brant-trajectoire-deficit-dette-v1', 'perspectives'],
+  ['polony-deficit-public-2032-v1', 'perspectives'],
+  ['petit-plan-financement-v1', 'perspectives'],
+  [
+    'melenchon-budget-2027-reduire-deficit-de-24-7-milliards-v1',
+    'perspectives',
+  ],
+  ['herlin-prelevements-obligatoires-v1', { claim: herlinLevies }],
 ]);
 
 const briefs = new Map<string, AccountsCard>([
@@ -81,6 +108,31 @@ export type EconomyContext =
       kind: AccountsCard;
       proposal?: { href: string; title: string };
     };
+
+export function measureEconomy(
+  measure: Measure,
+  candidate: Candidate,
+): EconomyContext | undefined {
+  const card = measureCards.get(measure.id + '-v' + measure.revision);
+  if (
+    !card ||
+    candidate.withdrawnOn ||
+    candidate.id !== measure.candidate ||
+    !['campagne', 'orientation'].includes(measure.scope) ||
+    !englishPolicy(measure).recordHref
+  )
+    return;
+  if (typeof card === 'string') return { kind: card };
+  const claim = datedClaim(candidate.id, card.claim);
+  if (
+    claim &&
+    claim.row.relatedMeasures?.includes(measure.id) &&
+    measure.sourceRefs.some(
+      ({ sourceId }) => sourceById(sourceId).url === claim.row.statement.url,
+    )
+  )
+    return claim;
+}
 
 export function candidateEconomy(
   candidate: Candidate,

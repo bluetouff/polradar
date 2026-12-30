@@ -152,11 +152,12 @@ function catalogue() {
     history.get(v.measureId).push(v);
   }
   const statementsByMeasure = new Map();
-  for (const { id, title, relatedMeasures } of data('economic-statements')) {
-    for (const measureId of relatedMeasures ?? []) {
+  // A linked timeline also embeds the values, dates and source URLs.
+  for (const statement of data('economic-statements')) {
+    for (const measureId of statement.relatedMeasures ?? []) {
       if (!statementsByMeasure.has(measureId))
         statementsByMeasure.set(measureId, []);
-      statementsByMeasure.get(measureId).push({ id, title });
+      statementsByMeasure.get(measureId).push(statement);
     }
   }
   const signatures = Object.create(null);

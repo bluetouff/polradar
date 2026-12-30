@@ -19,6 +19,8 @@ import Icon from '../../components/Icon.astro';
 import FollowButton from '../../components/FollowButton.astro';
 import MeasureVotes from '../../components/MeasureVotes.astro';
 import EconomicStatementLinks from '../../components/EconomicStatementLinks.astro';
+import EconomyContext from '../../components/EconomyContext.astro';
+import { measureEconomy } from '../../lib/economy-context';
 import { statements } from '../../lib/economy-data';
 import EvidenceLinks from '../../components/EvidenceLinks.astro';
 import MeasureLegalPath from '../../components/MeasureLegalPath.astro';
@@ -163,6 +165,7 @@ const voteRecords = voteCases.filter(
 const candidate = candidateById(measure.candidate),
   theme = themeById(measure.theme),
   versions = measureVersions(measure.id);
+const context = measureEconomy(measure, candidate);
 const comparisons = new Map(
   versions.flatMap((version) => {
     const previous = versions.find(
@@ -422,6 +425,7 @@ const related = [
       </nav>
       <div class="measure-intro">
         <p class="measure-lead">{lead}</p>
+        {context && <EconomyContext {context} language="fr" onMeasure />}
         {relatedReading && (
           <p>
             <a href={relatedReading.href}>{relatedReading.label}</a>
@@ -518,8 +522,10 @@ const related = [
         </dl>
       )}
       <EconomicStatementLinks
-        rows={statements.filter((row) =>
-          row.relatedMeasures?.includes(measure.id),
+        rows={statements.filter(
+          (row) =>
+            row.relatedMeasures?.includes(measure.id) &&
+            !(context?.kind === 'speech' && context.row.id === row.id),
         )}
       />
       {proofRelations.length > 0 && (
