@@ -20,6 +20,19 @@ const snapshot = catalogueSchema.parse(read('poll-catalogue')),
   sources = read('sources'),
   audits = read('poll-notice-audits');
 
+test('les six notices de décembre sur la confiance, les préférences et la compétence restent hors intentions de vote en FR et EN', () => {
+  const coverage = catalogueCoverage(snapshot, polls, sources, audits);
+  const english = read('english-poll-notice-audits');
+  for (const number of ['10437', '10443', '10444', '10445', '10446', '10447']) {
+    const row = coverage.find((r) => r.number === number);
+    assert.equal(row.status, 'non_pertinente', number);
+    assert.deepEqual(row.scenarios, []);
+    assert.ok(row.audit.evidencePages.length);
+    assert.equal(english[row.downloadId].source, row.audit.reason);
+    assert.ok(english[row.downloadId].text.length);
+  }
+});
+
 test('la notice 10428 garde le périmètre occitan pour les deux territoires évalués', () => {
   const coverage = catalogueCoverage(snapshot, polls, sources, audits);
   const row = coverage.find((n) => n.downloadId === '2458');
