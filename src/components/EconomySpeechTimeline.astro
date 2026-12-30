@@ -7,43 +7,72 @@ interface Props {
   claim: (typeof statements)[number];
   language: 'fr' | 'en';
   linked?: boolean;
+  statementCopy?: { speaker: string; result: { label: string } };
 }
-const { claim, language, linked = false } = Astro.props;
+const { claim, language, linked = false, statementCopy } = Astro.props;
 const t = (fr: string, en: string) => (language === 'en' ? en : fr);
 const locale = t('fr-FR', 'en-GB');
-const { releases, matches, previousEstimate } = fiscalTimeline(claim);
+const debate = statementCopy ? undefined : fiscalTimeline(claim);
+const matches = debate ? debate.matches : claim.result.tone === 'match';
+const publisher = claim.reference.title.split(' · ')[0];
 const date = new Intl.DateTimeFormat(locale, {
   day: 'numeric',
   month: 'short',
+  year: statementCopy ? 'numeric' : undefined,
   timeZone: 'UTC',
 });
-const events = [
-  {
-    ...releases[0],
-    icon: 'source',
-    label: t('Première estimation', 'First estimate'),
-  },
-  {
-    ...releases[1],
-    icon: 'historique',
-    label:
-      releases[0].value === releases[1].value
-        ? t('Chiffre confirmé', 'Figure confirmed')
-        : t('Révision de l’Insee', 'Insee revision'),
-  },
-  {
-    date: claim.statement.date!,
-    icon: 'microphone',
-    value: claim.claimed,
-    label: claim.speaker.split(' · ')[0],
-    url: linked
-      ? t('/economie/declarations/', '/en/economy/claims/') + '#' + claim.id
-      : claim.statement.url,
-  },
-];
+const events = debate
+  ? [
+      {
+        ...debate.releases[0],
+        icon: 'source',
+        label: t('Première estimation', 'First estimate'),
+      },
+      {
+        ...debate.releases[1],
+        icon: 'historique',
+        label:
+          debate.releases[0].value === debate.releases[1].value
+            ? t('Chiffre confirmé', 'Figure confirmed')
+            : t('Révision de l’Insee', 'Insee revision'),
+      },
+      {
+        date: claim.statement.date!,
+        icon: 'microphone',
+        value: claim.claimed,
+        label: claim.speaker.split(' · ')[0],
+        url: linked
+          ? t('/economie/declarations/', '/en/economy/claims/') + '#' + claim.id
+          : claim.statement.url,
+      },
+    ]
+  : [
+      {
+        date: claim.reference.date!,
+        icon: 'source',
+        value: claim.observed,
+        label:
+          publisher === 'Conseil d’orientation des retraites'
+            ? 'COR'
+            : publisher,
+        url: claim.reference.url,
+      },
+      {
+        date: claim.statement.date!,
+        icon: 'microphone',
+        value: claim.claimed,
+        label: statementCopy!.speaker,
+        url: claim.statement.url,
+      },
+    ];
+function amount(value: string) {
+  const number = printedNumber(value, locale);
+  if (claim.unit === 'Md€') return t(number + ' Md€', '€' + number + 'bn');
+  return number + t(' %', '%');
+}
 ---
 
-<div class="speech">
+<div class="speech" class:list={{ dated: !!statementCopy }}>
   <ol class="speech-events" role="list">
     {events.map((event) => (
       <li>
@@ -54,27 +83,29 @@ const events = [
         <a href={event.url} rel="noreferrer">
           {event.label}
         </a>
-        <b>{printedNumber(event.value, locale) + t(' %', '%')}</b>
+        <b>{amount(event.value)}</b>
       </li>
     ))}
   </ol>
   <div class="finding" data-matches={matches}>
     <Icon name={matches ? 'check' : 'historique'} />
     <p>
-      {matches
-        ? t(
-            'Le chiffre cité à l’Assemblée correspondait à la dernière estimation de l’Insee.',
-            'The figure quoted in parliament matched the latest Insee estimate.',
-          )
-        : previousEstimate
+      {statementCopy
+        ? statementCopy.result.label
+        : matches
           ? t(
-              'La députée a cité le chiffre de mars. L’Insee l’avait déjà révisé en mai.',
-              'The MP quoted the March figure. Insee had already revised it in May.',
+              'Le chiffre cité à l’Assemblée correspondait à la dernière estimation de l’Insee.',
+              'The figure quoted in parliament matched the latest Insee estimate.',
             )
-          : t(
-              'Le chiffre cité différait de la dernière estimation publiée.',
-              'The figure differed from the latest published estimate.',
-            )}
+          : debate?.previousEstimate
+            ? t(
+                'La députée a cité le chiffre de mars. L’Insee l’avait déjà révisé en mai.',
+                'The MP quoted the March figure. Insee had already revised it in May.',
+              )
+            : t(
+                'Le chiffre cité différait de la dernière estimation publiée.',
+                'The figure differed from the latest published estimate.',
+              )}
     </p>
   </div>
 </div>
@@ -104,6 +135,9 @@ const events = [
     min-height: 2.72rem;
     font-size: 0.85rem;
     line-height: 1.2;
+  }
+  .dated .speech-events li {
+    grid-template-columns: 1.75rem 6.2rem minmax(0, 1fr) auto;
   }
   .speech-events li:not(:last-child)::after {
     content: '';
@@ -167,8 +201,9 @@ const events = [
     margin: 0;
     font: 550 0.84rem/1.35 var(--sans);
   }
-  @container (max-width:19rem) {
-    .speech-events li {
+  @container (max-width:22rem) {
+    .speech-events li,
+    .dated .speech-events li {
       grid-template-columns: 1.75rem 1fr auto;
       gap: 0.05rem 0.5rem;
       min-height: 3rem;
@@ -184,6 +219,19 @@ const events = [
     }
     .speech-events b {
       grid-column: 3;
+    }
+  }
+  @container (max-width:17rem) {
+    .dated .speech-events li {
+      grid-template-columns: 1.75rem minmax(0, 1fr);
+      padding-block: 0.38rem;
+    }
+    .dated .marker {
+      grid-row: 1/4;
+    }
+    .dated .speech-events b {
+      grid-area: 3/2;
+      font-size: 1.14rem;
     }
   }
 </style>

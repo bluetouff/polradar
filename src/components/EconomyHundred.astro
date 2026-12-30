@@ -5,8 +5,9 @@ import accounts from '../data/economy-accounts.json';
 import { accountYears } from '../lib/economy-insights.mjs';
 interface Props {
   language?: 'fr' | 'en';
+  contextual?: boolean;
 }
-const { language = 'fr' } = Astro.props;
+const { language = 'fr', contextual = false } = Astro.props;
 const t = (fr: string, en: string) => (language === 'en' ? en : fr);
 const locale = t('fr-FR', 'en-GB');
 const id = t('sur-100-euros', 'per-100-euros');
@@ -34,7 +35,9 @@ const published = date.format(new Date(accounts.published));
 >
   <p class="insight-subject">
     {t(
-      'Comment sont financées les dépenses ?',
+      contextual
+        ? 'Comment la France finance-t-elle ses dépenses publiques ?'
+        : 'Comment sont financées les dépenses ?',
       'How does France fund public spending?',
     )}
   </p>
@@ -155,6 +158,7 @@ const published = date.format(new Date(accounts.published));
       </>
     ))}
   </fieldset>
+  <slot />
   <Fragment slot="sources">
     <p>
       {t(

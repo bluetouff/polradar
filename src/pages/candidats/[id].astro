@@ -5,6 +5,8 @@ import PagedResults from '../../components/PagedResults.astro';
 import Base from '../../layouts/Base.astro';
 import MeasureCard from '../../components/MeasureCard.astro';
 import CandidateProgrammeOverview from '../../components/CandidateProgrammeOverview.astro';
+import EconomyContext from '../../components/EconomyContext.astro';
+import { candidateEconomy } from '../../lib/economy-context';
 import CandidateProfileHeading from '../../components/CandidateProfileHeading.astro';
 import CandidateProfileNav from '../../components/CandidateProfileNav.astro';
 import SourceLinks from '../../components/SourceLinks.astro';
@@ -54,6 +56,7 @@ const records = measures.filter(
   (measure) => measure.candidate === candidate.id,
 );
 const current = records.filter((record) => record.scope !== 'archive');
+const economyContext = candidateEconomy(candidate, current, 'fr');
 const archives = records.filter((record) => record.scope === 'archive');
 const currentScopes = [
   ['campagne', 'campagne'],
@@ -151,6 +154,7 @@ const searchProfile = searchProfiles[candidate.id];
     </a>
   </CandidateProfileHeading>
   <CandidateProfileNav
+    hasEconomy={!!economyContext}
     {candidate}
     proposalsHref="#mesures-du-candidat"
     compareHref={`/comparer/?c=${candidate.id}${candidate.withdrawnOn ? '&archives=1' : ''}`}
@@ -425,6 +429,9 @@ const searchProfile = searchProfiles[candidate.id];
           </div>
         </dl>
       </div>
+      {economyContext && (
+        <EconomyContext context={economyContext} language="fr" />
+      )}
       <CandidateProgrammeOverview records={current} />
       {internationalQuestions.length > 0 && (
         <details class="profile-topic-index">

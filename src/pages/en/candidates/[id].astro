@@ -2,6 +2,8 @@
 import { sourceDestination } from '../../../lib/source-destination.mjs';
 import Base from '../../../layouts/Base.astro';
 import CandidateProgrammeOverview from '../../../components/CandidateProgrammeOverview.astro';
+import EconomyContext from '../../../components/EconomyContext.astro';
+import { candidateEconomy } from '../../../lib/economy-context';
 import CandidateProfileHeading from '../../../components/CandidateProfileHeading.astro';
 import CandidateProfileNav from '../../../components/CandidateProfileNav.astro';
 import { consultationData } from '../../../lib/consultation-data';
@@ -74,6 +76,7 @@ const coverage = englishTopics
 const firstTopic = coverage.find(({ excerpts }) => excerpts.length)?.id;
 const currentCount = coverage.reduce((count, topic) => count + topic.count, 0);
 const records = measures.filter(({ candidate: id }) => id === candidate.id);
+const economyContext = candidateEconomy(candidate, records, 'en');
 const archives = records.filter(({ scope }) => scope === 'archive');
 const answers = englishQuestions.filter(({ original }) =>
   original.candidateIds.includes(candidate.id),
@@ -140,6 +143,7 @@ const measuresById = new Map(measures.map((measure) => [measure.id, measure]));
     )}
   </CandidateProfileHeading>
   <CandidateProfileNav
+    hasEconomy={!!economyContext}
     {candidate}
     language="en"
     proposalsHref="#topics"
@@ -257,6 +261,9 @@ const measuresById = new Map(measures.map((measure) => [measure.id, measure]));
           French dossier
         </a>
       </div>
+      {economyContext && (
+        <EconomyContext context={economyContext} language="en" />
+      )}
       <CandidateProgrammeOverview records={records} language="en" />
       <section class="en-panel en-stack">
         <h2 id="background">Background</h2>

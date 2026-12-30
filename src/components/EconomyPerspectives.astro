@@ -7,8 +7,9 @@ import Icon from './Icon.astro';
 import EconomyInsight from './EconomyInsight.astro';
 interface Props {
   language?: 'fr' | 'en';
+  contextual?: boolean;
 }
-const { language = 'fr' } = Astro.props;
+const { language = 'fr', contextual = false } = Astro.props;
 const t = (fr: string, en: string) => (language === 'en' ? en : fr);
 const id = t('deux-chiffres-deux-discours', 'two-figures-two-stories');
 const locale = t('fr-FR', 'en-GB');
@@ -179,6 +180,7 @@ const published = new Intl.DateTimeFormat(locale, {
       'The deficit is the annual shortfall. Even when it shrinks, borrowing to cover it can still push up the total debt.',
     )}
   </p>
+  <slot />
   <Fragment slot="sources">
     <p>
       {t(
@@ -189,24 +191,30 @@ const published = new Intl.DateTimeFormat(locale, {
     <a href={source.url} rel="noreferrer">
       Insee · {published} ↗
     </a>
-    <p>
-      {t(
-        'Le 9 juin 2026 à l’Assemblée, Philippe Juvin et Estelle Mercier ont tous deux cité un déficit de 5,1 % du PIB. Pour la dette, Estelle Mercier et le ministre David Amiel ont repris l’estimation de mars (115,6 %).',
-        'In parliament on 9 June 2026, Philippe Juvin and Estelle Mercier both cited a deficit of 5.1% of GDP. For debt, Estelle Mercier and minister David Amiel both used the March estimate (115.6%).',
-      )}
-    </p>
-    {claims.map((claim) => (
-      <a
-        href={
-          t('/economie/declarations/', '/en/economy/claims/') + '#' + claim.id
-        }
-      >
-        {claim.indicatorId === 'dette-publique'
-          ? t('Dette', 'Debt')
-          : t('Déficit', 'Deficit')}{' '}
-        · {claim.speaker.split(' · ')[0]} <Icon name="arrow" />
-      </a>
-    ))}
+    {!contextual && (
+      <>
+        <p>
+          {t(
+            'Le 9 juin 2026 à l’Assemblée, Philippe Juvin et Estelle Mercier ont tous deux cité un déficit de 5,1 % du PIB. Pour la dette, Estelle Mercier et le ministre David Amiel ont repris l’estimation de mars (115,6 %).',
+            'In parliament on 9 June 2026, Philippe Juvin and Estelle Mercier both cited a deficit of 5.1% of GDP. For debt, Estelle Mercier and minister David Amiel both used the March estimate (115.6%).',
+          )}
+        </p>
+        {claims.map((claim) => (
+          <a
+            href={
+              t('/economie/declarations/', '/en/economy/claims/') +
+              '#' +
+              claim.id
+            }
+          >
+            {claim.indicatorId === 'dette-publique'
+              ? t('Dette', 'Debt')
+              : t('Déficit', 'Deficit')}{' '}
+            · {claim.speaker.split(' · ')[0]} <Icon name="arrow" />
+          </a>
+        ))}
+      </>
+    )}
   </Fragment>
   <a
     slot="next"
@@ -300,6 +308,15 @@ const published = new Intl.DateTimeFormat(locale, {
     }
     .trend-metric strong {
       font-size: 0.76rem;
+    }
+  }
+  @container (max-width:16rem) {
+    .trends {
+      grid-template-columns: minmax(6.6rem, 1fr) minmax(0, 1.1fr);
+      column-gap: 0.3rem;
+    }
+    .trend-values {
+      font-size: 0.94rem;
     }
   }
 </style>

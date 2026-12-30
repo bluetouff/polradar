@@ -1,0 +1,70 @@
+---
+import type { EconomyContext } from '../lib/economy-context';
+import EconomyHundred from './EconomyHundred.astro';
+import EconomyPerspectives from './EconomyPerspectives.astro';
+import EconomySpeech from './EconomySpeech.astro';
+import Icon from './Icon.astro';
+
+interface Props {
+  context: EconomyContext;
+  language: 'fr' | 'en';
+}
+const { context, language } = Astro.props;
+const en = language === 'en';
+const Card = context.kind === 'hundred' ? EconomyHundred : EconomyPerspectives;
+---
+
+<div
+  class="economy-context"
+  id={en ? 'economic-context' : 'repere-economique'}
+  tabindex="-1"
+>
+  {context.kind === 'speech' ? (
+    <EconomySpeech {language} statement={context} />
+  ) : (
+    <Card {language} contextual>
+      {context.proposal && (
+        <a class="proposal" href={context.proposal.href}>
+          <span>
+            {en ? 'Related policy' : 'Mesure liée'} <Icon name="arrow" />
+          </span>
+          {context.proposal.title}
+        </a>
+      )}
+    </Card>
+  )}
+</div>
+<style>
+  .economy-context {
+    min-width: 0;
+    scroll-margin-top: 1rem;
+  }
+  :global(article) > .economy-context {
+    clear: both;
+    width: min(100%, 34rem);
+    margin: 1.4rem auto;
+  }
+  :global(aside) > .economy-context :global(.insight) {
+    padding: 0.8rem;
+  }
+  .proposal {
+    display: block;
+    border-top: 1px solid var(--border);
+    padding-top: 0.6rem;
+    color: var(--ink);
+    font: 550 0.83rem/1.35 var(--sans);
+    text-decoration: none;
+  }
+  .proposal span {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: var(--spot);
+    font-size: 0.76rem;
+    font-weight: 650;
+    margin-bottom: 0.15rem;
+  }
+  .proposal:is(:hover, :focus-visible) {
+    text-decoration: underline;
+  }
+</style>

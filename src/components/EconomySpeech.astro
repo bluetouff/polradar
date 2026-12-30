@@ -1,15 +1,19 @@
 ---
 import { statements } from '../lib/economy-data';
+import type { DatedClaim } from '../lib/economy-context';
 import { debateClaims } from '../lib/economy-insights.mjs';
 import Icon from './Icon.astro';
 import EconomyInsight from './EconomyInsight.astro';
 import EconomySpeechTimeline from './EconomySpeechTimeline.astro';
 interface Props {
   language?: 'fr' | 'en';
+  statement?: DatedClaim;
 }
-const { language = 'fr' } = Astro.props;
+const { language = 'fr', statement } = Astro.props;
 const t = (fr: string, en: string) => (language === 'en' ? en : fr);
 const id = t('chiffre-du-discours', 'figure-at-the-time');
+const copy = statement && (language === 'en' ? statement.en : statement.row);
+const claimsUrl = t('/economie/declarations/', '/en/economy/claims/');
 const claims = debateClaims.map((key) =>
   statements.find((item) => item.id === key)!,
 );
@@ -25,56 +29,107 @@ const claims = debateClaims.map((key) =>
   icon="microphone"
   {language}
 >
-  <p class="insight-subject">
-    {t('Que savait-on le 9 juin 2026 ?', 'What was known on 9 June 2026?')}
-  </p>
-  <fieldset
-    class="insight-picker speeches"
-    aria-label={t('Débat à l’Assemblée', 'Parliamentary debate')}
-  >
-    {claims.map((claim, index) => (
-      <>
-        <label>
-          <input
-            type="radio"
-            name={id}
-            value={claim.id}
-            checked={index === 0}
-          />
-          <span>
-            {claim.indicatorId === 'dette-publique'
-              ? t('Dette publique', 'Public debt')
-              : t('Déficit public', 'Public deficit')}
-          </span>
-        </label>
-        <div class="insight-view">
-          <p class="period">
-            {t(
-              'Assemblée nationale · 2025 en % du PIB',
-              'National Assembly · 2025, % of GDP',
-            )}
-          </p>
-          <EconomySpeechTimeline {claim} {language} linked />
-        </div>
-      </>
-    ))}
-  </fieldset>
+  {statement && copy ? (
+    <>
+      <div>
+        <p class="insight-subject">{copy.title}</p>
+        <p class="scope">
+          {copy.period}
+          {statement.row.unit === '% du PIB' && t(' · % du PIB', ' · % of GDP')}
+        </p>
+      </div>
+      <EconomySpeechTimeline
+        claim={statement.row}
+        {language}
+        statementCopy={copy}
+      />
+    </>
+  ) : (
+    <>
+      <p class="insight-subject">
+        {t('Que savait-on le 9 juin 2026 ?', 'What was known on 9 June 2026?')}
+      </p>
+      <fieldset
+        class="insight-picker speeches"
+        aria-label={t('Débat à l’Assemblée', 'Parliamentary debate')}
+      >
+        {claims.map((claim, index) => (
+          <>
+            <label>
+              <input
+                type="radio"
+                name={id}
+                value={claim.id}
+                checked={index === 0}
+              />
+              <span>
+                {claim.indicatorId === 'dette-publique'
+                  ? t('Dette publique', 'Public debt')
+                  : t('Déficit public', 'Public deficit')}
+              </span>
+            </label>
+            <div class="insight-view">
+              <p class="period">
+                {t(
+                  'Assemblée nationale · 2025 en % du PIB',
+                  'National Assembly · 2025, % of GDP',
+                )}
+              </p>
+              <EconomySpeechTimeline {claim} {language} linked />
+            </div>
+          </>
+        ))}
+      </fieldset>
+    </>
+  )}
   <Fragment slot="sources">
-    <p>
-      {t(
-        'Ces deux extraits sont comparés aux chiffres de l’Insee disponibles le 9 juin 2026. Estelle Mercier a aussi cité le déficit de 5,1 % du PIB. Le ministre David Amiel a lui aussi repris l’estimation de mars pour la dette.',
-        'These two excerpts are compared with the Insee figures available on 9 June 2026. Estelle Mercier also cited the deficit of 5.1% of GDP. David Amiel, the minister for public accounts, also used the March estimate for debt.',
-      )}
-    </p>
-    <a href={claims[0].statement.url} rel="noreferrer">
-      {t('Compte rendu de la séance', 'Parliamentary transcript (in French)')} ↗
-    </a>
+    {statement && copy ? (
+      <>
+        <p>{copy.context}</p>
+        <a href={statement.row.reference.url} rel="noreferrer">
+          {language === 'fr'
+            ? statement.row.reference.title
+            : 'Reference publication (in French)'}{' '}
+          ↗
+        </a>
+        <a href={statement.row.statement.url} rel="noreferrer">
+          {t('Déclaration originale', 'Original statement (in French)')} ↗
+        </a>
+      </>
+    ) : (
+      <>
+        <p>
+          {t(
+            'Ces deux extraits sont comparés aux chiffres de l’Insee disponibles le 9 juin 2026. Estelle Mercier a aussi cité le déficit de 5,1 % du PIB. Le ministre David Amiel a lui aussi repris l’estimation de mars pour la dette.',
+            'These two excerpts are compared with the Insee figures available on 9 June 2026. Estelle Mercier also cited the deficit of 5.1% of GDP. David Amiel, the minister for public accounts, also used the March estimate for debt.',
+          )}
+        </p>
+        <a href={claims[0].statement.url} rel="noreferrer">
+          {t(
+            'Compte rendu de la séance',
+            'Parliamentary transcript (in French)',
+          )}{' '}
+          ↗
+        </a>
+      </>
+    )}
   </Fragment>
-  <a slot="next" href={t('/economie/declarations/', '/en/economy/claims/')}>
-    {t('Déclarations', 'Check claims')} <Icon name="arrow" />
+  <a
+    slot="next"
+    href={statement ? claimsUrl + '#' + statement.row.id : claimsUrl}
+  >
+    {statement
+      ? t('Voir le détail', 'Full check')
+      : t('Déclarations', 'Check claims')}{' '}
+    <Icon name="arrow" />
   </a>
 </EconomyInsight>
 <style>
+  .insight-subject + .scope {
+    font-size: 0.79rem;
+    color: var(--quiet);
+    margin-top: 0.25rem;
+  }
   .speeches {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }

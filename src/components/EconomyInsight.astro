@@ -138,6 +138,7 @@ const copy = (en ? 'Copy link to ' : 'Copier le lien vers ') + title;
   }
   h2 {
     margin: 0;
+    font-family: var(--sans);
     flex: 1;
     font-size: clamp(1rem, 5cqi, 1.18rem);
     line-height: 1.18;
@@ -326,12 +327,14 @@ const copy = (en ? 'Copy link to ' : 'Copier le lien vers ') + title;
     color: var(--spot);
     font-weight: 600;
   }
-  @container (max-width: 16rem) {
+  @container (max-width: 14rem) {
     .next {
       position: static;
       max-inline-size: none;
       text-align: start;
     }
+  }
+  @container (max-width: 16rem) {
     .insight-body :global(.insight-picker label) {
       font-size: 0.68rem;
     }
