@@ -886,6 +886,7 @@ const additions: Definition[] = [
       'glucksmann-renforcer-pret-a-taux-zero-acces-propriete-v1',
       'glucksmann-developper-bail-reel-solidaire-acces-propriete-v1',
       'bouamrane-baisser-tva-construction-accession-v1',
+      'attal-achat-en-deux-temps-v2',
       'attal-ref-faciliter-achat-logement-social-locataire-v1',
     ],
   },
@@ -2052,6 +2053,7 @@ const additions: Definition[] = [
       'crédit immobilier prêt taux portabilité transfert achat résidence principale accession bancaire banque emprunt',
     versions: [
       'retailleau-campagne-transfert-credit-entre-logements-familles-v1',
+      'attal-achat-en-deux-temps-v2',
     ],
   },
   {
@@ -9408,6 +9410,7 @@ const additionalAnswers: Record<string, string[]> = {
     'retailleau-campagne-deployer-brs-location-accession-v1',
     'place-publique-developper-bail-reel-solidaire-a-grande-echelle-v1',
     'villepin-banque-publique-logement-v1',
+    'attal-achat-en-deux-temps-v2',
     'philippe-exonerer-de-droits-de-mutation-le-premier-achat-immobilier-avant-35-ans-v1',
     'dlf-pret-accession-classes-moyennes-v2',
     'melenchon-credit-acquisition-clauses-antispeculatives-v1',

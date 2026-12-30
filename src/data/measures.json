@@ -18011,23 +18011,35 @@
     "parentId": "attal-logement-prises-de-position",
     "candidate": "attal",
     "theme": "logement",
-    "revision": 1,
+    "revision": 2,
     "title": "Financer l’achat d’un logement en deux temps",
-    "description": "Il propose de créer une banque nationale d’investissement pour le logement. Le ménage pourrait acheter une première moitié du bien et la banque financerait l’autre moitié.",
-    "beneficiaries": null,
+    "description": "Gabriel Attal propose une banque publique qui achèterait avec le ménage jusqu’à 50 % du prix de sa première résidence. Le ménage financerait le reste et pourrait racheter progressivement la part de la banque après le remboursement de son crédit, ou solder cette part à la revente. Cette présentation ne chiffre pas le coût public du dispositif et ne précise pas comment serait calculé le prix de rachat.",
+    "beneficiaries": "Jeunes et ménages des classes moyennes qui achètent leur première résidence.",
     "timing": null,
     "financing": null,
-    "metrics": [],
+    "metrics": [
+      {
+        "key": "part-prix-logement-banque-publique",
+        "label": "Part maximale du prix financée par la banque publique",
+        "value": 50,
+        "unit": "%",
+        "sourceId": "attal-campagne-banque-nationale-pour-le-logement-20261227"
+      }
+    ],
     "amounts": [],
     "sourceRefs": [
       {
         "sourceId": "lci-restos-debat-16-novembre",
         "locator": "Direct du 16 novembre, 21 h 28 (heure de Paris), intervention de Gabriel Attal."
+      },
+      {
+        "sourceId": "attal-campagne-banque-nationale-pour-le-logement-20261227",
+        "locator": "Fonctionnement de la banque du logement, financement et rachat de sa part."
       }
     ],
     "scope": "campagne",
-    "edition": "Présidentielle 2027 · débat LCI et Restos du Cœur du 16 novembre 2026",
-    "checked": "2026-11-20"
+    "edition": "Site de campagne · Présentation de la Banque nationale pour le logement, 27 décembre 2026",
+    "checked": "2026-12-30"
   },
   {
     "id": "attal-petites-retraites-inflation",
