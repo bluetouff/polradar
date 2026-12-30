@@ -1,7 +1,7 @@
 export const nfpLegislativeAgreementUrl =
   'https://lfi04.fr/wp-content/uploads/2025/03/PROGRAMME-FRONT-POPULAIRE.pdf';
 
-const nfpOriginal =
+export const nfpOriginal =
   'https://melenchon2027.fr/wp-content/uploads/2026/04/PROGRAMME-FRONT-POPULAIRE.pdf';
 const retired = new Set([
   'https://parti-equinoxe.fr/12734-2/',

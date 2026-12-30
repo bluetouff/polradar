@@ -1013,7 +1013,10 @@ test('La chronologie conserve les liens et ne charge les titres vérifiés qu’
   expect(requests).toBe(0);
   const urls = () =>
     links.evaluateAll((items) => items.map((a) => a.getAttribute('href')));
-  const expected = events.flatMap((e) => e.sources.map((ref) => ref.url));
+  const retired = 'https://parti-equinoxe.fr/12734-2/';
+  const expected = events.flatMap((e) =>
+    e.sources.map(({ url }) => (url === retired ? null : url)),
+  );
   expect(await urls()).toEqual(expected);
   const initial = await links.allTextContents();
   expect(initial.every((label) => label.trim())).toBe(true);

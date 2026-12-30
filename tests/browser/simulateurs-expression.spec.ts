@@ -199,9 +199,11 @@ test('un calcul et ses sources restent lisibles sans JavaScript', async ({
     await expect(
       page.getByText('Amendement rejeté le 2 novembre 2026'),
     ).toBeVisible();
-    await expect(page.getByRole('link', { name: /DGEC/ })).toHaveAttribute(
+    await expect(
+      page.getByRole('link', { name: /DGEC.*20 novembre 2026/ }),
+    ).toHaveAttribute(
       'href',
-      /#page=6$/,
+      'https://www.ecologie.gouv.fr/sites/default/files/documents/Prix%20HTT%20et%20TTC%20depuis%20janvier%202020_0.xlsx',
     );
     const registry = page.locator('[data-simulator-proposals]');
     await expect(registry.locator('[data-proposal-filter]')).toBeHidden();

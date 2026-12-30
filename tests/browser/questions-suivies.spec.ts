@@ -36,10 +36,15 @@ test('La liste rejoint chaque dossier, son état de référence et ses réserves
       await expect(page.locator('#mandat')).toContainText('aucune évaluation');
       if (d.answer)
         await expect(page.locator('.qs-answer')).toHaveText(d.answer);
-      for (const s of d.states)
+      for (const s of d.states) {
+        const href =
+          s.source.id === 'nfp-2024-contrat'
+            ? 'https://lfi04.fr/wp-content/uploads/2025/03/PROGRAMME-FRONT-POPULAIRE.pdf'
+            : s.source.url;
         await expect(
           page.locator('#textes a').filter({ hasText: s.source.title }).first(),
-        ).toHaveAttribute('href', s.source.url);
+        ).toHaveAttribute('href', href);
+      }
       if (d.id === 'groupe-rn-aide-medicale') {
         expect(d.author).toContain('Groupe');
         expect(d.votes).toHaveLength(0);

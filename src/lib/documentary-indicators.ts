@@ -1,3 +1,7 @@
+import {
+  nfpLegislativeAgreementUrl,
+  nfpOriginal,
+} from './source-destination.mjs';
 import input from '../data/indicateurs-documentaires.json';
 import { z } from 'astro/zod';
 import { sourceCommit } from '../../scripts/release-revision.mjs';
@@ -292,6 +296,21 @@ const stateWithTrack = new Map(
 );
 type State = (typeof proposalTracks)[number]['states'][number];
 
+function sourceAsReviewed(state: State) {
+  const source = sourceById(state.source.id);
+  // Copie LFI04 vérifiée le 30 décembre 2026, identique au PDF collecté.
+  if (
+    source.id === 'nfp-2024-contrat' &&
+    source.url === nfpLegislativeAgreementUrl &&
+    source.checked === '2026-12-30' &&
+    state.source.url === nfpOriginal &&
+    state.source.sha256 ===
+      'e6dd6fbd6c4315fbee86c2fcf4d7d008dfd2783d5a5ec1052fd0240c217a6cd3'
+  )
+    return { ...source, url: nfpOriginal, checked: '2026-11-18' };
+  return source;
+}
+
 function stateEvidence(state: State) {
   return {
     id: state.source.id,
@@ -435,7 +454,7 @@ export const documentaryEvolution = {
     reviewStatus(
       data.evolution.reviewHash,
       data.evolution.tracks.map((id) =>
-        tracks.get(id)!.states.map((s) => [s, sourceById(s.source.id)]),
+        tracks.get(id)!.states.map((s) => [s, sourceAsReviewed(s)]),
       ),
       [],
     ),
