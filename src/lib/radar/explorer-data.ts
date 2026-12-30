@@ -1,5 +1,4 @@
 import relocatedNotices from '../../data/commission-notice-relocations.json';
-import { commissionNoticeLink } from '../commission-notice-link.mjs';
 import {
   asOf,
   observations,
@@ -15,14 +14,15 @@ import { canonicalInstitute, digest, radarPollTitle } from './polls.mjs';
 import { personId, points, rankedResults } from './exploration.mjs';
 import { pairNoiseThreshold } from './presentation.mjs';
 
-const legacyNoticeUrls = new Map(
-  relocatedNotices.map((url) => [commissionNoticeLink(url), url]),
-);
+const noticeHistory: Record<string, { previous: string; current: string }> =
+  relocatedNotices;
 
-function fingerprintUrl(current: string) {
-  const [documentUrl] = current.split('#', 1);
-  const legacy = legacyNoticeUrls.get(documentUrl);
-  return legacy ? legacy + current.slice(documentUrl.length) : current;
+function fingerprintUrl({ id, url }: { id: string; url: string }) {
+  const [documentUrl] = url.split('#', 1);
+  const move = noticeHistory[id];
+  return move?.current === documentUrl
+    ? move.previous + url.slice(documentUrl.length)
+    : url;
 }
 
 const names = new Map<string, string>();
@@ -53,8 +53,8 @@ const rows = observations
     // Verified moves of the same official document preserve the observation fingerprint.
     const stamp = digest({
       ...row,
-      source: fingerprintUrl(row.source),
-      notice: fingerprintUrl(row.notice),
+      source: fingerprintUrl(proof.result),
+      notice: fingerprintUrl(proof.notice),
     }).slice(0, 20);
     return { ...row, stamp };
   })

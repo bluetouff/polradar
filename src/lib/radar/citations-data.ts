@@ -1,3 +1,4 @@
+import relocatedNotices from '../../data/commission-notice-relocations.json';
 import { radarCore } from './data';
 import withdrawals from '../../data/radar-archive-withdrawals.json';
 import originals from '../../data/radar-citations-20261215.json';
@@ -71,13 +72,28 @@ function controle(l: Lecture) {
   return l;
 }
 
+const currentNoticeByArchive = new Map(
+  Object.values(relocatedNotices).map(({ previous, current }) => [
+    previous,
+    current,
+  ]),
+);
+
+export function citationNoticeLink(url: string) {
+  const [documentUrl] = url.split('#', 1);
+  const current = currentNoticeByArchive.get(documentUrl);
+  return current
+    ? current + url.slice(documentUrl.length)
+    : commissionNoticeLink(url);
+}
+
 function digestLecture(lecture: Lecture) {
   return digest({
     ...lecture,
     observations: lecture.observations.map((observation) => ({
       ...observation,
-      source: commissionNoticeLink(observation.source),
-      notice: commissionNoticeLink(observation.notice),
+      source: citationNoticeLink(observation.source),
+      notice: citationNoticeLink(observation.notice),
     })),
   });
 }
