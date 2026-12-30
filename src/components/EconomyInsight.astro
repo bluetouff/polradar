@@ -1,0 +1,356 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  id: string;
+  title: string;
+  icon: string;
+  tone: 'mint' | 'blue' | 'plum';
+  language: 'fr' | 'en';
+}
+const { id, title, icon, tone, language } = Astro.props;
+const en = language === 'en';
+const link = Astro.url.pathname + '#' + id;
+const copy = (en ? 'Copy link to ' : 'Copier le lien vers ') + title;
+---
+
+<section
+  class="insight"
+  data-insight={tone}
+  id={id}
+  tabindex="-1"
+  aria-labelledby={id + '-title'}
+>
+  <div class="insight-heading">
+    <span class="symbol">
+      <Icon name={icon} />
+    </span>
+    <h2 id={id + '-title'}>{title}</h2>
+    <a
+      class="permalink"
+      href={link}
+      aria-label={(en ? 'Permalink to ' : 'Lien permanent vers ') + title}
+      data-copy-label={copy}
+      data-copied={en ? 'Link copied' : 'Lien copié'}
+    >
+      <Icon name="share" />
+    </a>
+    <span role="status"></span>
+  </div>
+  <div class="insight-body">
+    <slot />
+  </div>
+  <div class="insight-footer">
+    <details>
+      <summary>
+        <Icon name="source" />
+        Sources
+        <Icon name="chevron" />
+      </summary>
+      <div class="proof">
+        <slot name="sources" />
+      </div>
+    </details>
+    <div class="next">
+      <slot name="next" />
+    </div>
+  </div>
+</section>
+<script>
+  for (const card of document.querySelectorAll<HTMLElement>('[data-insight]')) {
+    const link = card.querySelector<HTMLAnchorElement>('.permalink')!;
+    const status = card.querySelector<HTMLElement>('[role="status"]')!;
+    const choices = [
+      ...card.querySelectorAll<HTMLInputElement>('input[type="radio"]'),
+    ];
+    const url = new URL(link.href);
+    const requested = new URLSearchParams(location.search).get(card.id);
+    const selected = choices.find((input) => input.value === requested);
+    if (selected) selected.checked = true;
+
+    function updateLink() {
+      const current = choices.find((input) => input.checked);
+      if (current) url.searchParams.set(card.id, current.value);
+      link.href = url.href;
+      status.textContent = '';
+    }
+    updateLink();
+    card.addEventListener('change', updateLink);
+    if (navigator.clipboard?.writeText) {
+      link.setAttribute('aria-label', link.dataset.copyLabel!);
+      link.title = link.dataset.copyLabel!;
+      let timeout: number;
+      link.addEventListener('click', async (event) => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)
+          return;
+        event.preventDefault();
+        try {
+          await navigator.clipboard.writeText(link.href);
+          status.textContent = link.dataset.copied!;
+          window.clearTimeout(timeout);
+          timeout = window.setTimeout(() => {
+            status.textContent = '';
+          }, 2500);
+        } catch {
+          location.assign(link.href);
+        }
+      });
+    }
+  }
+</script>
+
+<style>
+  .insight {
+    --teal: light-dark(#046e64, #83e3d4);
+    --amber: light-dark(#b14a1c, #ffb389);
+    --blue-ink: light-dark(#245991, #a5ceff);
+    --purple: light-dark(#604492, #d6bcff);
+    --spot: var(--teal);
+    --quiet: light-dark(#46616b, #cedde3);
+    --border: color-mix(in srgb, var(--spot) 22%, var(--sheet));
+    --wash: color-mix(in srgb, var(--spot) 9%, var(--white));
+    min-width: 0;
+    container-type: inline-size;
+    display: flex;
+    flex-direction: column;
+    padding: clamp(0.85rem, 1.35vw, 1.2rem);
+    background: linear-gradient(145deg, var(--wash), var(--white) 74%);
+    border: 1px solid var(--border);
+    border-radius: 0.85rem;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.4;
+    scroll-margin-top: 1rem;
+    box-shadow: 0 2px 4px #16334508;
+  }
+  .insight[data-insight='blue'] {
+    --spot: var(--blue-ink);
+  }
+  .insight[data-insight='plum'] {
+    --spot: var(--purple);
+  }
+  .insight-heading {
+    display: flex;
+    align-items: center;
+    position: relative;
+    gap: 0.6rem;
+    margin-bottom: 0.95rem;
+  }
+  h2 {
+    margin: 0;
+    flex: 1;
+    font-size: clamp(1rem, 5cqi, 1.18rem);
+    line-height: 1.18;
+    letter-spacing: -0.03em;
+  }
+  .symbol,
+  .permalink {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 2.1rem;
+    height: 2.1rem;
+    color: var(--spot);
+    border-radius: 0.6rem;
+  }
+  .symbol {
+    background: color-mix(in srgb, var(--spot) 13%, var(--white));
+  }
+  .symbol :global(.icon) {
+    width: 1.28rem;
+    height: 1.28rem;
+  }
+  .permalink {
+    margin-inline-end: -0.28rem;
+    color: var(--quiet);
+  }
+  .permalink:is(:hover, :focus-visible) {
+    background: var(--wash);
+    color: var(--spot);
+  }
+  .permalink :global(.icon) {
+    width: 1.1rem;
+    height: 1.1rem;
+  }
+  [role='status']:not(:empty) {
+    position: absolute;
+    inset-inline-end: 2.2rem;
+    background: var(--ink);
+    color: var(--white);
+    padding: 0.3rem 0.6rem;
+    font-size: 0.8rem;
+    border-radius: 0.4rem;
+  }
+  [role='status']:empty {
+    position: absolute;
+  }
+  .insight-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    min-width: 0;
+  }
+  .insight-body :global(p) {
+    margin: 0;
+    font-size: 0.88rem;
+    line-height: 1.4;
+  }
+  .insight-body :global(.insight-subject) {
+    font-size: 0.93rem;
+    font-weight: 620;
+    letter-spacing: -0.012em;
+  }
+  .insight-body :global(.insight-picker) {
+    display: grid;
+    align-items: start;
+    grid-template-rows: auto 1fr;
+    flex: 1;
+    gap: 0.16rem;
+    padding: 0;
+    border: 0;
+    min-inline-size: 0;
+    margin: 0;
+  }
+  .insight-body :global(.insight-picker .insight-view) {
+    grid-row: 2;
+    grid-column: 1/-1;
+    padding-top: 0.7rem;
+    display: flex;
+    flex-direction: column;
+    align-self: stretch;
+  }
+  .insight-body
+    :global(.insight-picker label:has(input:not(:checked)) + .insight-view) {
+    display: none;
+  }
+  .insight-body :global(.insight-picker label) {
+    grid-row: 1;
+    position: relative;
+    text-align: center;
+    cursor: pointer;
+    font-size: clamp(0.72rem, 3.8cqi, 0.82rem);
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--quiet);
+  }
+  .insight-body :global(.insight-picker label span) {
+    display: grid;
+    background: var(--wash);
+    align-items: center;
+    min-height: 2rem;
+    border-radius: 0.37rem;
+    padding: 0.22rem 0;
+  }
+  .insight-body :global(.insight-picker input) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+    opacity: 0;
+    margin: 0;
+  }
+  .insight-body :global(.insight-picker input:hover + span) {
+    background: color-mix(in srgb, var(--spot) 18%, var(--white));
+  }
+  .insight-body :global(.insight-picker input:checked + span) {
+    background: var(--spot);
+    color: var(--white);
+  }
+  .insight-body :global(.insight-picker input:focus-visible + span) {
+    outline: 2px solid var(--spot);
+    outline-offset: 2px;
+  }
+  .insight-footer {
+    margin-top: 0.9rem;
+    border-top: 1px solid var(--border);
+    padding-top: 0.55rem;
+    position: relative;
+    font-size: 0.8rem;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+  .insight-footer summary,
+  .next :global(a) {
+    display: inline-flex;
+    align-items: center;
+    min-height: 1.9rem;
+    gap: 0.32rem;
+  }
+  .insight-footer summary {
+    color: var(--quiet);
+    list-style: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  .insight-footer :global(.icon) {
+    width: 0.95rem;
+    height: 0.95rem;
+    flex: none;
+  }
+  summary :global(.i-chevron) {
+    width: 0.78rem;
+  }
+  details[open] :global(.i-chevron) {
+    rotate: 180deg;
+  }
+  .next {
+    position: absolute;
+    inset: 0.55rem 0 auto auto;
+    max-inline-size: 60%;
+    text-align: right;
+  }
+  .next :global(a) {
+    text-decoration: none;
+    color: var(--spot);
+  }
+  .next :global(a:hover),
+  summary:hover {
+    text-decoration: underline;
+  }
+  .proof {
+    display: grid;
+    gap: 0.45rem;
+    color: var(--quiet);
+    font-weight: 450;
+    line-height: 1.45;
+    padding-top: 0.45rem;
+    overflow-wrap: anywhere;
+  }
+  .proof :global(p) {
+    margin: 0;
+  }
+  .proof :global(a) {
+    color: var(--spot);
+    font-weight: 600;
+  }
+  @container (max-width: 16rem) {
+    .next {
+      position: static;
+      max-inline-size: none;
+      text-align: start;
+    }
+    .insight-body :global(.insight-picker label) {
+      font-size: 0.68rem;
+    }
+  }
+  @supports not selector(:has(*)) {
+    .insight-body :global(.insight-picker) {
+      display: block;
+    }
+    .insight-body :global(.insight-picker label) {
+      display: block;
+      margin-top: 0.7rem;
+    }
+    .insight-body :global(.insight-picker input) {
+      display: none;
+    }
+  }
+  @media (forced-colors: active) {
+    .insight-body :global(.insight-picker input:checked + span) {
+      outline: 2px solid Highlight;
+    }
+  }
+</style>

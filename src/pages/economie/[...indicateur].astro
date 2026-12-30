@@ -7,6 +7,7 @@ import { studioDataPath } from '../../lib/studio';
 import EconomyCurve from '../../components/EconomyCurve.astro';
 import EconomyChanges from '../../components/EconomyChanges.astro';
 import EconomyDebates from '../../components/EconomyDebates.astro';
+import EconomyInsights from '../../components/EconomyInsights.astro';
 import EconomyShortcuts from '../../components/EconomyShortcuts.astro';
 import EconomyObservations from '../../components/EconomyObservations.astro';
 import EconomyRevisionBadge from '../../components/EconomyRevisionBadge.astro';
@@ -187,6 +188,7 @@ const flaggedLatest = series?.latest[2];
     ) : (
       <>
         <EconomyShortcuts />
+        <EconomyInsights />
         <EconomyDebates />
         <EconomyChanges />
         <section

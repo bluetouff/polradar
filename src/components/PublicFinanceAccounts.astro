@@ -2,6 +2,8 @@
 import Base from '../layouts/Base.astro';
 import Icon from './Icon.astro';
 import PublicAccountsChart from './PublicAccountsChart.astro';
+import EconomyHundred from './EconomyHundred.astro';
+import EconomyPerspectives from './EconomyPerspectives.astro';
 import { budget, measures, formatDate, sourceById } from '../lib/data';
 import { englishDate } from '../lib/english';
 
@@ -109,6 +111,10 @@ const shortcuts = [
       </a>
     ))}
   </nav>
+  <div class="account-insights">
+    <EconomyHundred {language} />
+    <EconomyPerspectives {language} />
+  </div>
   <section class="accounts" aria-labelledby="accounts-title">
     <div class="accounts-sub">
       <h2 id="accounts-title">
@@ -445,6 +451,12 @@ const shortcuts = [
     display: grid;
     grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
     gap: 0.9rem;
+  }
+  .account-insights {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
+    gap: 0.9rem;
+    margin-block: 1rem;
   }
   .accounts article {
     min-width: 0;

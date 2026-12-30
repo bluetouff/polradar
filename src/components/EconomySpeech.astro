@@ -1,0 +1,86 @@
+---
+import { statements } from '../lib/economy-data';
+import { debateClaims } from '../lib/economy-insights.mjs';
+import Icon from './Icon.astro';
+import EconomyInsight from './EconomyInsight.astro';
+import EconomySpeechTimeline from './EconomySpeechTimeline.astro';
+interface Props {
+  language?: 'fr' | 'en';
+}
+const { language = 'fr' } = Astro.props;
+const t = (fr: string, en: string) => (language === 'en' ? en : fr);
+const id = t('chiffre-du-discours', 'figure-at-the-time');
+const claims = debateClaims.map((key) =>
+  statements.find((item) => item.id === key)!,
+);
+---
+
+<EconomyInsight
+  {id}
+  title={t(
+    'Le chiffre au moment du discours',
+    'The figure at the time of the speech',
+  )}
+  tone="plum"
+  icon="microphone"
+  {language}
+>
+  <p class="insight-subject">
+    {t('Que savait-on le 9 juin 2026 ?', 'What was known on 9 June 2026?')}
+  </p>
+  <fieldset
+    class="insight-picker speeches"
+    aria-label={t('Débat à l’Assemblée', 'Parliamentary debate')}
+  >
+    {claims.map((claim, index) => (
+      <>
+        <label>
+          <input
+            type="radio"
+            name={id}
+            value={claim.id}
+            checked={index === 0}
+          />
+          <span>
+            {claim.indicatorId === 'dette-publique'
+              ? t('Dette publique', 'Public debt')
+              : t('Déficit public', 'Public deficit')}
+          </span>
+        </label>
+        <div class="insight-view">
+          <p class="period">
+            {t(
+              'Assemblée nationale · 2025 en % du PIB',
+              'National Assembly · 2025, % of GDP',
+            )}
+          </p>
+          <EconomySpeechTimeline {claim} {language} linked />
+        </div>
+      </>
+    ))}
+  </fieldset>
+  <Fragment slot="sources">
+    <p>
+      {t(
+        'Dette en fin d’année et déficit annuel des administrations publiques. La comparaison repose sur les chiffres publiés par l’Insee avant la séance du 9 juin 2026. Les révisions ultérieures sont exclues.',
+        'Year-end debt and annual deficit for general government. The comparison uses the figures Insee released before the sitting on 9 June 2026. Later revisions are excluded.',
+      )}
+    </p>
+    <a href={claims[0].statement.url} rel="noreferrer">
+      {t('Compte rendu de la séance', 'Parliamentary transcript (in French)')} ↗
+    </a>
+  </Fragment>
+  <a slot="next" href={t('/economie/declarations/', '/en/economy/claims/')}>
+    {t('Déclarations', 'Check claims')} <Icon name="arrow" />
+  </a>
+</EconomyInsight>
+<style>
+  .speeches {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .speeches .period {
+    font-size: 0.78rem;
+    color: var(--quiet);
+    margin-bottom: 0.24rem;
+  }
+</style>

@@ -1,0 +1,189 @@
+---
+import { fiscalTimeline } from '../lib/economy-insights.mjs';
+import type { statements } from '../lib/economy-data';
+import { printedNumber } from '../lib/economy.mjs';
+import Icon from './Icon.astro';
+interface Props {
+  claim: (typeof statements)[number];
+  language: 'fr' | 'en';
+  linked?: boolean;
+}
+const { claim, language, linked = false } = Astro.props;
+const t = (fr: string, en: string) => (language === 'en' ? en : fr);
+const locale = t('fr-FR', 'en-GB');
+const { releases, matches, previousEstimate } = fiscalTimeline(claim);
+const date = new Intl.DateTimeFormat(locale, {
+  day: 'numeric',
+  month: 'short',
+  timeZone: 'UTC',
+});
+const events = [
+  {
+    ...releases[0],
+    icon: 'source',
+    label: t('Première estimation', 'First estimate'),
+  },
+  {
+    ...releases[1],
+    icon: 'historique',
+    label:
+      releases[0].value === releases[1].value
+        ? t('Chiffre confirmé', 'Figure confirmed')
+        : t('Révision de l’Insee', 'Insee revision'),
+  },
+  {
+    date: claim.statement.date!,
+    icon: 'microphone',
+    value: claim.claimed,
+    label: claim.speaker.split(' · ')[0],
+    url: linked
+      ? t('/economie/declarations/', '/en/economy/claims/') + '#' + claim.id
+      : claim.statement.url,
+  },
+];
+---
+
+<div class="speech">
+  <ol class="speech-events" role="list">
+    {events.map((event) => (
+      <li>
+        <span class="marker">
+          <Icon name={event.icon} />
+        </span>
+        <time datetime={event.date}>{date.format(new Date(event.date))}</time>
+        <a href={event.url} rel="noreferrer">
+          {event.label}
+        </a>
+        <b>{printedNumber(event.value, locale) + t(' %', '%')}</b>
+      </li>
+    ))}
+  </ol>
+  <div class="finding" data-matches={matches}>
+    <Icon name={matches ? 'check' : 'historique'} />
+    <p>
+      {matches
+        ? t(
+            'Le chiffre cité à l’Assemblée correspondait à la dernière estimation de l’Insee.',
+            'The figure quoted in parliament matched the latest Insee estimate.',
+          )
+        : previousEstimate
+          ? t(
+              'La députée a cité le chiffre de mars. L’Insee l’avait déjà révisé en mai.',
+              'The MP quoted the March figure. Insee had already revised it in May.',
+            )
+          : t(
+              'Le chiffre cité différait de la dernière estimation publiée.',
+              'The figure differed from the latest published estimate.',
+            )}
+    </p>
+  </div>
+</div>
+<style>
+  .speech {
+    --plum: light-dark(#604492, #d6bcff);
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+    container-type: inline-size;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+  .speech-events {
+    padding: 0;
+    margin: 0 0 0.65rem;
+    list-style: none;
+    display: grid;
+    flex: 1;
+  }
+  .speech-events li {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1.75rem 3.2rem 1fr auto;
+    align-items: center;
+    gap: 0.45rem;
+    min-height: 2.72rem;
+    font-size: 0.85rem;
+    line-height: 1.2;
+  }
+  .speech-events li:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    inset-inline-start: 0.85rem;
+    top: calc(50% + 0.81rem);
+    height: calc(100% - 1.62rem);
+    border-inline-start: 1.5px dashed var(--plum);
+    opacity: 0.5;
+  }
+  .marker {
+    display: grid;
+    place-items: center;
+    width: 1.7rem;
+    height: 1.7rem;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--plum) 11%, var(--white));
+    color: var(--plum);
+  }
+  li:last-child .marker {
+    background: var(--plum);
+    color: var(--white);
+  }
+  .speech :global(.icon) {
+    width: 1rem;
+    height: 1rem;
+    flex: none;
+  }
+  .speech-events a {
+    text-decoration-color: color-mix(in srgb, var(--plum) 45%, transparent);
+    font-weight: 550;
+  }
+  .speech-events time {
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+  .speech-events b {
+    font-weight: 660;
+    letter-spacing: -0.03em;
+    font-size: clamp(0.95rem, 5cqi, 1.14rem);
+    color: var(--plum);
+    white-space: nowrap;
+  }
+  .finding {
+    --result: light-dark(#92420d, #ffcda8);
+    display: flex;
+    align-items: flex-start;
+    gap: 0.45rem;
+    padding: 0.6rem 0.65rem;
+    background: color-mix(in srgb, var(--result) 8%, var(--white));
+    color: var(--result);
+    border-radius: 0.5rem;
+  }
+  .finding[data-matches='true'] {
+    --result: light-dark(#01665e, #85e6d3);
+  }
+  .finding :global(.icon) {
+    margin-top: 0.1rem;
+  }
+  .finding p {
+    margin: 0;
+    font: 550 0.84rem/1.35 var(--sans);
+  }
+  @container (max-width:19rem) {
+    .speech-events li {
+      grid-template-columns: 1.75rem 1fr auto;
+      gap: 0.05rem 0.5rem;
+      min-height: 3rem;
+      padding-block: 0.2rem;
+    }
+    .marker,
+    .speech-events b {
+      grid-row: 1/3;
+    }
+    .speech-events time,
+    .speech-events a {
+      grid-column: 2;
+    }
+    .speech-events b {
+      grid-column: 3;
+    }
+  }
+</style>

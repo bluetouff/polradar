@@ -4,6 +4,7 @@ import Icon from '../../../components/Icon.astro';
 import EconomyCurve from '../../../components/EconomyCurve.astro';
 import EconomyChanges from '../../../components/EconomyChanges.astro';
 import EconomyDebates from '../../../components/EconomyDebates.astro';
+import EconomyInsights from '../../../components/EconomyInsights.astro';
 import EconomyShortcuts from '../../../components/EconomyShortcuts.astro';
 import EconomyObservations from '../../../components/EconomyObservations.astro';
 import EconomyRevisionBadge from '../../../components/EconomyRevisionBadge.astro';
@@ -144,6 +145,7 @@ const chart = row && studioItems.find(({ id }) => id === 'economie-' + row.id);
     ) : (
       <>
         <EconomyShortcuts language="en" />
+        <EconomyInsights language="en" />
         <EconomyDebates language="en" />
         <EconomyChanges language="en" />
         <section class="economy-catalogue-section" aria-labelledby="indicators">
