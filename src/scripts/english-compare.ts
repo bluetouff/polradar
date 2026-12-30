@@ -1,4 +1,5 @@
 import { englishSourceList } from './english-source-list';
+import { comparisonInsight } from './comparison-insight';
 import type { ComparisonPolicy } from '../lib/english-compare';
 import { bindComparisonTabs } from './comparison-tabs';
 import { initializeComparePicker } from './compare-picker';
@@ -146,7 +147,10 @@ function renderPolicy(item: ComparisonPolicy) {
     record.append(link, ' · ');
   }
   record.append('Checked ' + item.checked);
-  article.append(badges, title, summary, details, record);
+  article.append(badges, title, summary);
+  const context = comparisonInsight(item.versionId);
+  if (context) article.append(context);
+  article.append(details, record);
   return article;
 }
 

@@ -1,4 +1,5 @@
 import { initGallery } from './compare-gallery';
+import { comparisonInsight } from './comparison-insight';
 import {
   el,
   anchor,
@@ -579,17 +580,22 @@ function start() {
       body.append(el('summary', 'Propositions et sources'));
       if (items.length) {
         available++;
-        for (const measure of items)
+        for (const measure of items) {
+          const version = vByMeasure.get(measure.id);
           body.append(
             measureCard(
               measure,
               cardData,
               true,
               'h4',
-              vByMeasure.get(measure.id),
-              reading?.scopeNotes?.[vByMeasure.get(measure.id)?.id ?? ''],
+              version,
+              reading?.scopeNotes?.[version?.id ?? ''],
+              comparisonInsight(
+                version?.id ?? measure.id + '-v' + measure.revision,
+              ),
             ),
           );
+        }
       } else {
         const reviews =
           reading?.reviews.filter(({ candidate }) => candidate === id) ?? [];
@@ -651,7 +657,15 @@ function start() {
       for (const { measure, version, justification } of extra) {
         body.append(
           el('p', 'Complément · ' + justification, 'compare-complement'),
-          measureCard(measure, cardData, true, 'h4', version),
+          measureCard(
+            measure,
+            cardData,
+            true,
+            'h4',
+            version,
+            undefined,
+            comparisonInsight(version.id),
+          ),
         );
       }
       const footer = el('footer');
