@@ -114,6 +114,12 @@ var debatePhraseTerms = strings.NewReplacer(
 	" batiments militaires ", " caserne ",
 	" net land take ", " artificialisation ",
 	" coup de pouce ", " aide ",
+	" minimum legal ", " smic ",
+	" apres prelevements ", " nets ",
+	" equipe ministerielle ", " gouvernement ministres ",
+	" in place of ", " replace ",
+	" dernier mot ", " decision ",
+	" final say ", " authority ",
 )
 
 var debateArchiveContext = strings.NewReplacer("avant son retrait", "", "before withdrawing", "")
@@ -146,13 +152,16 @@ var debateLexicalFamily = func() map[string]string {
 		"pret emprunt loan lending", "banque bancaire banking bank", "depot deposit", "achat payer buy purchasing purchase acheteur",
 		"voiture automobile car vehicule vehicle", "batterie electrique electric battery", "industrie industriel manufacturing fabriquer fabrique produced",
 		"medical medicale sante health", "derogation exception exemption souplesse flexibilite temporary temporarily experimental",
-		"etablir definir fix determine setting", "paix peace", "regle rule regulation reglement",
+		"etablir definir fix determine setting", "paix peace", "regle rule regulation reglement norme standard",
 		"transport trajet deplacement travel trip", "chauffage heating chauffe", "emettre emission allowance quota",
 		"public publique state", "quitter retire retirer withdraw leave sortir retrait", "moratoire moratorium suspend suspendre",
 		"vent wind eolien eolienne", "caserne barrack", "vacant inoccupe desaffecte vide disused unused empty",
 		"artificialisation urbanisation development urbaniser", "sol soil land", "territoire area",
 		"barrage dam hydroelectric", "prive private privatiser privatisation privatise", "envoi colis package parcel paquet shipment",
 		"confiance confidence censure censurer renverser topple", "reseau network", "programme program",
+		"gouvernement government cabinet", "nommer nommerait appoint", "victoire elected won",
+		"reexamen revue review reviewing", "confier confierait",
+		"construction construire chantier building", "permis permit autoriser approving", "remplacer replace",
 		"divulguer disclose publier transparence transparent", "adherer adhesion join membership membre member",
 	} {
 		terms := strings.Fields(group)
@@ -336,19 +345,27 @@ func (c *snapshot) recoverDebatePassage(ctx context.Context, result *documentary
 	// Ranking a nearby video cannot resolve an explicit number, exclusion,
 	// comparison or condition left unanswered by the documentary selectors.
 	topic := debateArchiveContext.Replace(query.topic)
+	referendum := result.Intent == "scrutin" && answerHas(topic, "public vote", "referendum") && answerHas(topic, "would", "propose", "proposes")
 	if result.Absence != nil || result.specificScope ||
-		strings.ContainsFunc(topic, unicode.IsDigit) || programmeMetricQuestion.MatchString(topic) ||
-		answerHas(topic, "sans", "sauf", "hors", "uniquement", "seulement", "avant", "en cas de", "a condition", "a titre personnel", "without", "except", "only", "before", "unless", "how many", "how much") ||
-		!answerHas(result.Intent, "proposition", "source", "territoire") ||
+		!referendum && !answerHas(result.Intent, "proposition", "source", "territoire") ||
 		!answerHas(result.Reason, "aucune_correspondance", "sujet_a_preciser", "mesure_a_preciser", "commune_a_preciser", "passage_pertinent") {
 		return nil
 	}
+	restricted := strings.ContainsFunc(topic, unicode.IsDigit) || programmeMetricQuestion.MatchString(topic) ||
+		answerHas(topic, "sans", "sauf", "hors", "uniquement", "seulement", "avant", "en cas de", "a condition", "a titre personnel", "without", "except", "only", "before", "unless", "how many", "how much")
 	return c.retrieval.withIndex(ctx, c, func(index *retrievalIndex) {
 		id, found := c.rankDebatePassage(index, query)
 		if !found {
 			return
 		}
 		item := c.debateAnswerItem(index.items[id].item)
+		if (result.Intent == "proposition" || referendum || result.Intent == "territoire" && query.archive) &&
+			c.completeCampaignVideo(result, query, item) {
+			return
+		}
+		if restricted || referendum {
+			return
+		}
 		if answerHas(topic, "apres", "after") && !debateEventMatches(topic, item) {
 			return
 		}
