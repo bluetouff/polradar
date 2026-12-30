@@ -1,6 +1,7 @@
 package main
 
 import (
+	"regexp"
 	"slices"
 	"strings"
 )
@@ -16,11 +17,15 @@ var campaignGrammar = wordSet(`
   how what who which kind want wants say said propose proposed proposal suggest mention get make making take put use deal or let help seek involved
 `)
 
-// Only equivalent expressions in the relevant context. A retrieval synonym
-// such as "foreigner" for a named country cannot establish a fact.
+// Reserve both word boundaries so adjacent phrases can match without
+// a replacement consuming the next phrase’s leading space.
+func campaignPhraseInput(text string) string {
+	return " " + strings.ReplaceAll(text, " ", "  ") + " "
+}
+
 func campaignReplacer(pairs ...string) *strings.Replacer {
 	for i := 0; i < len(pairs); i++ {
-		pairs[i] = " " + strings.ReplaceAll(pairs[i], " ", "  ") + " "
+		pairs[i] = campaignPhraseInput(pairs[i])
 	}
 	return strings.NewReplacer(pairs...)
 }
@@ -51,59 +56,32 @@ var campaignPhrases = campaignReplacer(
 var campaignLexicon = func() map[string]string {
 	families := map[string]string{}
 	for _, group := range []string{
-		"gouvernement government cabinet", "nommer appoint nommerait nomination",
-		"victory victoire elected won gagne", "regle norme regulation rule standard",
-		"reexamen review revue reviewing", "confier confierait",
-		"construction construire building chantier", "permis permit autoriser approving",
-		"remplacer replace", "annual annuel annuelle annually",
-		"president presidentiel presidential elysee presidency presidentielle presidence", "mandat term",
-		"depute parlement assemblee parliament parliamentary assembly mp mps", "dissoudre dissolution dissolve",
-		"electeur voter votation referendum elector", "constitution constitutionnel constitutional",
-		"election legislative", "ia ai",
-		"ukraine ukrainien ukrainienne ukrainian kyiv", "militaire military soldat soldier troop",
-		"aide soutien support aid assistance", "enseignement enseignant professeur teacher",
-		"jeune pupil eleve student etudiant etudient", "baccalaureat bac baccalaureate",
-		"juge magistrat judge judicial", "interdire interdiction ban outlaw banning",
-		"syndicat union", "critere criterion criteria",
-		"transparence transparent disclose devoilent divulguer", "famille family household",
-		"enfant child children pediatrique paediatric", "emploi job salarie worker employee ouvrier employment",
-		"fermeture ferme close closure closes", "indemniser indemnisation compensation",
-		"logement habitation loger housing house home", "pret emprunt loan lending", "expedie shipped sent",
-		"banque bancaire bank banking", "eau water canalisation pipe",
-		"cout prix price cost", "produit goods good",
-		"essentiel essential basic", "outremer ultramarin overseas",
-		"antillais antillaise antilles caribbean caraibes", "sargasse sargassum",
-		"voiture automobile car vehicule vehicle", "achat payer buy buying purchasing purchase",
-		"succession heritage heriter heritent inherit inheritance", "eolien eolienne wind",
-		"chauffage chauffer heating", "transport deplacement deplacer travel",
-		"quota allowance", "emettre emission",
-		"decarbone decarbonee lowcarbon", "electricite electricity",
-		"barrage dam", "sanction sanctionner penalty",
-		"contrat contract", "promesse engagement commitment promise",
-		"perdre losing lose", "voile veil headscarf headscarves",
-		"obtenir gain", "requirement require",
-		"ecole education schooling school scolaire etablissement", "prive privatisation privatise privatiser privatising",
-		"new nouvelle nouveaux neuve", "republic republique",
-		"handicap handicape disability",
-		"vide vacant empty inoccupe desaffecte", "passer repasser",
-		"examen epreuve exam assessment", "atteindre reaching reaches arrivee",
-		"littoral cote plage shore beach beaches", "impot taxe tax taxation",
-		"colis paquet package parcel", "production output generation produire produite fabriquee",
-		"ressource revenu", "admission admitting selection recruter candidature candidat application applicant",
-		"formation instruction training", "continuer poursuivre poursuite continue maintiendrait maintenir",
-		"financier financiere financial", "access acces available",
-		"europeen europeenne european", "withdraw retrait retire quitter",
-		"terme condition case circumstance", "opposent opposaient clash clashed",
-		"notaire notarie notarised notarized notary", "menace risqueraient risk exposerait",
-		"gerer gestion", "decision deciderait decide definir",
-		"exception exemption derogation souplesse", "medical medicale medicaux",
-		"entrainement entrainer", "change changement",
-		"renverser censure topple", "prevoir inclure provision",
-		"projet project", "failed fail",
-		"renovation renover rehabilitation rehabilite renovate renovated refurbished repair fixing", "net nets",
-		"individual chacun everyone", "repartir split allocate",
-		"usage faire reconvertir repurpose convert", "ouvrir creer open",
-		"agrement accreditation approval", "demander demanderait",
+		// Institutions and actions. Do not equate an elector to a
+		// referendum, a country to its capital or a ministry to a minister.
+		"government cabinet", "nommer nommerait nomination", "victory victoire gagne", "elected won",
+		"regle norme", "regulation standard rule", "reexamen revue", "review reviewing", "confier confierait",
+		"construction chantier", "president presidentiel elysee presidentielle presidence presidential presidency",
+		"constitution constitutionnel constitutional", "juge magistrat", "judge judicial", "ban outlaw banning",
+		"transparence transparent devoilent divulguer disclose", "decision deciderait decide definir",
+		"privatisation privatiser privatise privatising", "sanction sanctionner",
+		"gerer gestion", "derogation souplesse", "exception exemption", "medical medicale medicaux",
+		"entrainement entrainer", "opposent opposaient", "clash clashed", "demander demanderait",
+		"notaire notarie", "notary notarised notarized", "promesse engagement", "voile veil headscarf headscarves",
+		// Schooling, benefits and services. A generic establishment, for
+		// example, is not necessarily a school.
+		"aide soutien", "aid support assistance", "enseignant professeur", "election legislative",
+		"etudiant etudient", "ecole education schooling scolaire school", "baccalaureat bac baccalaureate",
+		"examen epreuve", "exam assessment", "passer repasser", "candidature candidat", "application applicant",
+		"selection admission recruter admitting", "formation instruction", "ouvrir creer", "handicap handicape",
+		"requirement require", "employee worker", "ouvrier salarie", "condition circumstance", "failed fail", "retire retrait quitter",
+		"continuer poursuivre poursuite maintiendrait maintenir", "financier financiere", "pret emprunt", "loan lending",
+		"achat acheter", "buy buying", "succession heritage heriter heritent", "inherit inheritance", "fabriquee produite",
+		// Infrastructure and geography.
+		"antillais antillaise antilles", "plage cote littoral", "shore beach beaches", "atteindre arrivee", "reaching reaches",
+		"logement habitation loger", "housing house home", "vide vacant inoccupe desaffecte", "repair fixing",
+		"renovation rehabilitation rehabilite renovated refurbished", "parcel package", "paquet colis",
+		"shipped sent", "basic essential", "chauffage chauffer", "deplacement deplacer", "emettre emission",
+		"allocate split", "individual everyone", "repurpose convert", "output generation",
 	} {
 		ws := strings.Fields(group)
 		for _, w := range ws {
@@ -115,7 +93,7 @@ var campaignLexicon = func() map[string]string {
 
 func campaignWords(text string) []string {
 	var words []string
-	for _, w := range strings.Fields(normalize(campaignPhrases.Replace(" " + strings.ReplaceAll(text, " ", "  ") + " "))) {
+	for _, w := range strings.Fields(normalize(campaignPhrases.Replace(campaignPhraseInput(text)))) {
 		if campaignGrammar[w] {
 			continue
 		}
@@ -134,10 +112,7 @@ func campaignWords(text string) []string {
 }
 
 func campaignConceptsCovered(topic string, item answerItem, en englishItemPresentation, publisher string) bool {
-	text := normalize(item.Title + " " + item.Summary)
-	if en.Title != "" {
-		text = normalize(en.Title + " " + en.Summary)
-	}
+	text := campaignAssertions(item, en)
 	words := campaignWords(topic)
 	evidence := campaignEvidence(text, publisher)
 	return len(words) >= 2 && !slices.ContainsFunc(words, func(w string) bool { return !slices.Contains(evidence, w) })
@@ -156,8 +131,29 @@ func campaignEvidence(text, publisher string) []string {
 		}
 	}
 	add("francais sitesmilitaires naval ships", "marine nationale", "french navy")
+	add("canalisations pipes", "reseau d eau", "water network")
+	add("cout", "plafonner le prix")
+	add("kyiv", "soutien financier et militaire a l ukraine")
+	add("militaires troops", "soldats", "soldiers")
+	add("eleves", "jeunes et aux enseignants")
+	add("etablissements", "agrement des ecoles")
+	add("accreditation", "school approval")
+	add("parliament mps", "national assembly")
+	add("parliamentary", "elections")
+	add("deputes", "assemblee nationale", "vote de confiance de l assemblee")
+	add("renverser", "motion de censure")
+	add("electeurs voter", "votations", "referendum")
+	add("constitution", "constitutionnel")
+	add("annuel", "annuelles")
+	add("termes", "conditions d une paix")
+	add("jeunes", "logement etudiant")
+	add("emploi job", "salaries", "workers")
+	add("risqueraient", "exposeraient", "exposerait")
+	add("prevoir", "inclure")
+	add("nouveaux projets", "moratoire immediat sur les eoliennes")
+	add("military", "barracks")
 	add("role confier", "presence de la marine")
-	add("appel ask pay", "emprunt", "borrow", "funds")
+	add("appel ask pay", "emprunt aupres", "borrow from")
 	add("empecher keep", "avant leur arrivee", "before it reaches", "before it washes")
 	add("contenir achats down keep", "plafonner", "maximum price", "cap the price")
 	add("decide sending keep", "continue supporting", "continue financial")
@@ -172,6 +168,7 @@ func campaignEvidence(text, publisher string) []string {
 	add("produits exterieur venus soumis laisserait", "sur les importations")
 	add("tax subject", "dock dues")
 	add("sick soigner malades", "pediatrique", "paediatric")
+	add("etablissement", "hopital")
 	add("tous deviendrait", "sans acces initial")
 	add("all joined moment union part", "eu membership")
 	add("pupils", "young people and teachers")
@@ -179,7 +176,7 @@ func campaignEvidence(text, publisher string) []string {
 	add("fois plusieurs", "a volonte")
 	add("information", "criteria", "algorithms")
 	add("universities", "higher education")
-	add("eleves", "entree de l universite", "university admissions")
+	add("etudiants students", "entree de l universite", "university admissions")
 	add("builds", "new homes")
 	add("settlement decide", "peace treaty")
 	add("payer arrivent expedies", "taxation a l entree du marche")
@@ -190,20 +187,22 @@ func campaignEvidence(text, publisher string) []string {
 	add("devant electeurs renverrait", "dissoudre")
 	add("donnees protection regles", "rgpd")
 	add("data protection", "gdpr")
-	add("temporary", "two or three years")
-	add("sitesmilitaires militaire usage", "casernes", "barracks")
+	if campaignTermDuration.MatchString(text) || answerHas(text, "months", "years") {
+		add("temporary", "exemptions", "exceptions")
+	}
+	add("sitesmilitaires militaire usage", "casernes")
 	add("organisme", "pole bancaire public")
 	add("impliquer payer partie cout", "prendre en charge une part des interets")
 	add("institution", "banking network")
-	add("people", "buy a french made", "deposits and lending")
+	add("people", "buy", "deposits")
 	add("paient reserve sort", "droits de succession")
 	add("asset pay", "inheritance tax")
 	add("protection perdent lose", "indemniser", "unemployment benefit")
 	add("cas out", "retrait", "withdraw")
 	add("electricite production vent", "eolien", "eoliennes")
-	add("new", "moratorium", "moratoire")
+	add("new projects", "moratorium on wind power")
 	add("sols", "artificialisation")
-	add("identical rules", "flexibility in how areas meet")
+	add("identical rules", "give local councils flexibility")
 	add("argent depose clients", "depots")
 	add("prets", "depots et les credits")
 	add("remplissent", "respectent pas")
@@ -231,4 +230,54 @@ func campaignEvidence(text, publisher string) []string {
 	b.WriteByte(' ')
 	b.WriteString(normalize(publisher))
 	return campaignWords(b.String())
+}
+
+// A caveat must remain visible to the reader but must not supply a
+// missing detail. Split before normalization so that a later sentence
+// with affirmative evidence can still support the answer.
+var campaignMissing = regexp.MustCompile(`\b(?:ne (?:precise|chiffre|detaille|donne|fixe|nomme|mentionne|decrit|fournit|liste)` +
+	`|sans (?:preciser|indiquer|detailler|donner|dire|mentionner|fixer)` +
+	`|(?:does|do|did) not (?:specify|name|give|provide|detail|list|say|state|set|describe)` +
+	`|(?:gives?|gave|provides?|sets?) no|without (?:saying|specifying|giving|listing|detailing))\b`)
+
+func campaignAssertions(item answerItem, en englishItemPresentation) string {
+	title, summary := item.Title, item.Summary
+	if en.Title != "" {
+		title, summary = en.Title, en.Summary
+	}
+	var evidence strings.Builder
+	evidence.WriteString(normalize(title))
+	for _, sentence := range strings.FieldsFunc(summary, func(r rune) bool { return r == '.' || r == '!' || r == '?' || r == ';' }) {
+		text := normalize(sentence)
+		if absent := campaignMissing.FindStringIndex(text); absent != nil {
+			text = text[:absent[0]]
+		}
+		evidence.WriteByte(' ')
+		evidence.WriteString(strings.TrimSpace(text))
+	}
+	return strings.TrimSpace(evidence.String())
+}
+
+// A question about identities cannot be answered with a headcount.
+// Excluded groups and details mentioned only in a caveat must not
+// satisfy either the normal proposal selector or video recovery.
+func campaignUnsupportedDetail(topic string, item answerItem, en englishItemPresentation) bool {
+	original := normalize(item.Title + " " + item.Summary)
+	if answerHas(topic, "quels ministres", "quel ministre", "which ministers", "which minister", "what ministers", "noms", "names") &&
+		campaignCabinetSize.MatchString(original) {
+		return true
+	}
+	if answerHas(original, "non cadre", "non cadres") && answerHas(topic, "cadres", "cadre", "managers", "managerial") && !answerHas(topic, "non cadre", "non cadres", "non managerial") {
+		return true
+	}
+	full := original
+	if en.Title != "" {
+		full = normalize(en.Title + " " + en.Summary)
+	}
+	if !campaignMissing.MatchString(full) {
+		return false
+	}
+	asserted := tokenSet(campaignEvidence(campaignAssertions(item, en), ""))
+	all := tokenSet(campaignWords(full))
+	return slices.ContainsFunc(campaignWords(topic), func(w string) bool { return all[w] && !asserted[w] })
 }

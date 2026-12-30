@@ -297,6 +297,11 @@ func (c *snapshot) discoverFilteredDocuments(ctx context.Context, question, key 
 			}
 			if id == debateFirst {
 				item = c.debateAnswerItem(item)
+				// Do not display a superseded summary when a later edition
+				// retains the cited passage and documents a clarification.
+				if current, _, ok := c.campaignVideoEvidence(*debate, item); ok {
+					item = current
+				}
 			}
 			result.Results = append(result.Results, item)
 		}

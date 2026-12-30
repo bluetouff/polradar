@@ -203,6 +203,8 @@ func englishPresentation(intent, state, reason string) *englishAnswerPresentatio
 		guidance = "Coverage is partial. Check the original explanation and cite only the evidence each result supports."
 	}
 	switch reason {
+	case "precision_non_etablie":
+		guidance = "The record documents the proposal but does not establish the requested detail."
 	case "seuil_non_precise":
 		guidance = "The proposal concerns small parcels. The candidate gives no value threshold."
 	case "competence_non_precisee":

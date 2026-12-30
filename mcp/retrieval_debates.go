@@ -345,6 +345,25 @@ func (c *snapshot) recoverDebatePassage(ctx context.Context, result *documentary
 	// Ranking a nearby video cannot resolve an explicit number, exclusion,
 	// comparison or condition left unanswered by the documentary selectors.
 	topic := debateArchiveContext.Replace(query.topic)
+	// A lexical proposal match may predate video recovery. Keep the
+	// record and its citations, but never certify a missing detail.
+	if result.Intent == "proposition" && result.State == "documente" && len(result.Results) == 1 {
+		first := result.Results[0]
+		if first.Status == "campagne" && first.Person == query.person.ID && slices.ContainsFunc(first.Sources, timedDebateSource) {
+			var translated englishItemPresentation
+			if query.language == "en" {
+				ed, err := c.englishEdition()
+				if err != nil {
+					return err
+				}
+				translated = ed.policies[first.Version]
+			}
+			if campaignUnsupportedDetail(topic, first, translated) {
+				result.describe("partiel", "precision_non_etablie", "La fiche documente la proposition mais ne permet pas de confirmer la précision demandée.")
+			}
+		}
+		return nil
+	}
 	referendum := result.Intent == "scrutin" && answerHas(topic, "public vote", "referendum") && answerHas(topic, "would", "propose", "proposes")
 	if result.Absence != nil || result.specificScope ||
 		!referendum && !answerHas(result.Intent, "proposition", "source", "territoire") ||

@@ -3,6 +3,7 @@ package main
 import (
 	"regexp"
 	"slices"
+	"strconv"
 	"strings"
 	"unicode"
 )
@@ -20,9 +21,16 @@ func (c *snapshot) campaignVideoRecord(q debateQuery, hit answerItem) (answerIte
 	m := c.Measures[n]
 	version, ok := findAnswerEdition(c.history[m.ID], hit.Version)
 	if !ok || m.ID != hit.ID || version.MeasureID != m.ID || version.Number < 1 || version.Number > m.Revision || version.Author != hit.Author ||
+		version.ID != m.ID+"-v"+strconv.Itoa(version.Number) || version.Snapshot.Scope != m.Scope ||
 		hit.URL != measureURL(m.ID, version.Number) || hit.Title != version.Snapshot.Title || hit.Summary != version.Snapshot.Description ||
 		m.Scope != "campagne" || m.Candidate != hit.Person || m.DisplayAuthor != hit.Author || m.Description == "" ||
 		len(m.SourceRefs) > answerSourceLimit {
+		return answerItem{}, false
+	}
+	current, ok := findAnswerEdition(c.history[m.ID], m.ID+"-v"+strconv.Itoa(m.Revision))
+	if !ok || current.Number != m.Revision || current.MeasureID != m.ID || current.Author != m.DisplayAuthor ||
+		current.Snapshot.Scope != m.Scope || current.Snapshot.Title != m.Title || current.Snapshot.Description != m.Description ||
+		!slices.EqualFunc(current.Snapshot.SourceRefs, m.SourceRefs, sameReference) {
 		return answerItem{}, false
 	}
 	video := hit.Sources[0]
@@ -69,25 +77,23 @@ func (c *snapshot) campaignVideoRecord(q debateQuery, hit answerItem) (answerIte
 	if !found || len(item.Sources) != len(m.SourceRefs) {
 		return answerItem{}, false
 	}
-	if version.Number == m.Revision && (item.Title != hit.Title || item.Summary != hit.Summary) {
-		return answerItem{}, false
-	}
 	if version.Number != m.Revision {
-		current := c.measureAnswer(m)
-		if current.Version == "" || current.Version == hit.Version || q.archive || len(m.SourceRefs) <= len(version.Snapshot.SourceRefs) ||
-			slices.ContainsFunc(version.Snapshot.SourceRefs, func(old reference) bool {
-				return !slices.ContainsFunc(m.SourceRefs, func(ref reference) bool { return old.SourceID == ref.SourceID && old.Locator == ref.Locator })
-			}) {
+		if q.archive || len(m.SourceRefs) <= len(version.Snapshot.SourceRefs) || !dayOK(m.Checked) {
 			return answerItem{}, false
 		}
-		item.Version = current.Version
-		item.Date, item.Kind = current.Date, current.Kind
+		for _, old := range version.Snapshot.SourceRefs {
+			if !slices.ContainsFunc(m.SourceRefs, func(ref reference) bool { return sameReference(ref, old) }) {
+				return answerItem{}, false
+			}
+		}
+		item.Version = current.ID
+		item.Date, item.Kind = m.Checked, "consultation"
 	}
 	return item, true
 }
 
 func (c *snapshot) completeCampaignVideo(result *documentaryAnswer, q debateQuery, hit answerItem) bool {
-	if len(result.Results) > 1 || len(result.Parts) > 0 || len(result.Clarifications) > 0 || result.Constraints != nil {
+	if len(result.Results) > 1 || len(result.Parts) > 0 || len(result.Clarifications) > 0 || result.Constraints != nil || len(result.Indicators) > 0 || result.PollClaim != nil {
 		return false
 	}
 	if len(hit.Sources) != 1 {
@@ -112,21 +118,9 @@ func (c *snapshot) completeCampaignVideo(result *documentaryAnswer, q debateQuer
 			previous = &prev
 		}
 	}
-	item, ok := c.campaignVideoRecord(q, hit)
+	item, translated, ok := c.campaignVideoEvidence(q, hit)
 	if !ok {
 		return false
-	}
-	var translated englishItemPresentation
-	if q.language == "en" {
-		ed, err := c.englishEdition()
-		if err != nil {
-			return false
-		}
-		translated = ed.policies[item.Version]
-		if translated.ID != item.ID || translated.Version != item.Version || translated.Review != "editorial" ||
-			translated.Title == "" || translated.Summary == "" {
-			return false
-		}
 	}
 	if result.Intent == "scrutin" && !answerHas(normalize(item.Title+" "+item.Summary), "referendum") {
 		return false
@@ -137,7 +131,7 @@ func (c *snapshot) completeCampaignVideo(result *documentaryAnswer, q debateQuer
 			return false
 		}
 	}
-	limit := campaignVideoLimit(q, item)
+	limit := campaignVideoLimit(q, item, translated)
 	if limit == "" && !campaignQuestionCovered(q, item, translated, c.bySource[item.Sources[0].ID].Publisher) {
 		return false
 	}
@@ -164,21 +158,41 @@ func (c *snapshot) completeCampaignVideo(result *documentaryAnswer, q debateQuer
 	return true
 }
 
-// Do not promote a narrower premise to a fact. Only explain a limit
-// when the actual record and its locator identify that precise issue.
-func campaignVideoLimit(q debateQuery, item answerItem) string {
-	text := normalize(item.Title + " " + item.Summary)
-	cue := normalize(item.Sources[0].Passage)
-	if q.archive || strings.ContainsFunc(q.topic, unicode.IsDigit) || answerHas(q.topic, "sans", "sauf", "only", "without", "except", "before", "avant") {
+var campaignLimitQualifier = campaignReplacer(
+	"faible valeur", "", "low value", "", "dernier mot", "", "final say", "",
+	"d apres", "", "according to", "",
+)
+
+// Do not promote a narrower premise to a fact. Explain a limit only
+// when both the record and its locator identify that precise issue.
+func campaignVideoLimit(q debateQuery, item answerItem, en englishItemPresentation) string {
+	if q.archive || !answerHas(q.topic, "faible valeur", "low value", "dernier mot", "final say") {
 		return ""
 	}
+	text := normalize(item.Title + " " + item.Summary)
+	cue := normalize(item.Sources[0].Passage)
+	var reason string
 	switch {
-	case answerHas(q.topic, "faible valeur", "low value") && answerHas(q.topic, "colis", "packages", "parcels") && answerHas(text, "petits colis") && answerHas(text, "ni montant ni seuil") && answerHas(cue, "petits colis"):
-		return "seuil_non_precise"
-	case answerHas(q.topic, "dernier mot", "final say") && answerHas(q.topic, "constructions", "building", "permis") && answerHas(text, "commune decide") && answerHas(text, "renforcer le role des maires") && answerHas(cue, "permis de construire") && !answerHas(text, "dernier mot", "exclusif"):
-		return "competence_non_precisee"
+	case answerHas(q.topic, "faible valeur", "low value") && answerHas(q.topic, "colis", "packages", "parcels") &&
+		answerHas(text, "petits colis") && answerHas(text, "ni montant ni seuil") && answerHas(cue, "petits colis"):
+		reason = "seuil_non_precise"
+	case answerHas(q.topic, "dernier mot", "final say") && answerHas(q.topic, "constructions", "building", "permis") &&
+		answerHas(text, "commune decide") && answerHas(text, "renforcer le role des maires") &&
+		answerHas(cue, "permis de construire") && !answerHas(text, "dernier mot", "exclusif"):
+		reason = "competence_non_precisee"
+	default:
+		return ""
 	}
-	return ""
+	// Check the remaining qualifications, including any named country.
+	rest := campaignLimitQualifier.Replace(campaignPhraseInput(q.topic))
+	words := tokenSet(campaignWords(campaignAssertions(item, en)))
+	for _, w := range campaignWords(normalize(rest)) {
+		if words[w] || reason == "competence_non_precisee" && answerHas(w, "approving", "new", "project", "autoriser", "construction", "nouvelle", "avoir") {
+			continue
+		}
+		return ""
+	}
+	return reason
 }
 
 var (
@@ -195,22 +209,22 @@ func campaignQuestionCovered(q debateQuery, item answerItem, en englishItemPrese
 	if q.archive {
 		topic = strings.TrimSpace(debateArchiveContext.Replace(topic))
 	}
-	if answerHas(topic, "sans", "sauf", "hors", "uniquement", "en cas de", "a condition", "a titre personnel",
+	if answerHas(topic, "liste", "list", "sans", "sauf", "hors", "uniquement", "en cas de", "a condition", "a titre personnel",
 		"without", "except", "unless", "how many", "how much", "combien", "pourquoi", "why", "not", "never", "jamais",
 		"non", "aucun", "neither", "no", "instead of", "rather than", "quelle date", "what date", "what year",
 		"conditions", "financement", "financing", "funding", "budget", "cout total", "total cost", "exactement", "exactly",
 		"quel prix", "quel cout", "what price", "what cost", "what is the cost", "what is the price", "quel seuil", "quel taux", "what rate", "what threshold") {
 		return false
 	}
-	text := normalize(item.Title + " " + item.Summary)
-	if q.language == "en" {
-		text = normalize(en.Title + " " + en.Summary)
-	}
+	text := campaignAssertions(item, en)
 	cue := normalize(item.Sources[0].Passage)
+	if campaignUnsupportedDetail(topic, item, en) {
+		return false
+	}
 	if answerHas(topic, "ne", "pas") && !(answerHas(topic, "ne remplissent pas", "ne respectent pas") && answerHas(text, "ne respectent pas")) {
 		return false
 	}
-	if answerHas(topic, "ou") && !answerHas(topic, "ou seulement", "ou laisser") {
+	if answerHas(topic, "ou", "or") && !answerHas(topic, "ou seulement", "ou laisser", "or only", "or leave") {
 		return false
 	}
 	if answerHas(topic, "where", "lieux") && !answerHas(text, "universites", "universities", "universite", "public places", "lieux publics") {
@@ -230,13 +244,16 @@ func campaignQuestionCovered(q debateQuery, item answerItem, en englishItemPrese
 			}
 		}
 	}
+	if answerHas(topic, "take home pay", "net wages", "net pay", "salaire net", "montant net") && !campaignMonthlyPay(item, en) {
+		return false
+	}
 	if programmeMetricQuestion.MatchString(topic) {
 		if programmeMetricNext.MatchString(topic) {
 			return false
 		}
 		switch {
 		case answerHas(topic, "quelle duree") && campaignTermDuration.MatchString(text) && answerHas(cue, "mandat"):
-		case answerHas(topic, "quel montant") && answerHas(text, "euros nets par mois") && answerHas(topic, "mensuel", "par mois") && answerHas(cue, "smic") && slices.ContainsFunc(item.Sources[1:], func(s answerSource) bool { return answerHas(normalize(s.Passage), "salarial", "salaire", "smic") }):
+		case answerHas(topic, "quel montant") && answerHas(topic, "mensuel", "par mois") && campaignMonthlyPay(item, en):
 		default:
 			return false
 		}
@@ -266,7 +283,7 @@ func campaignQuestionCovered(q debateQuery, item answerItem, en englishItemPrese
 		}
 		topic = strings.NewReplacer("ou seulement", "ou", "or only", "or").Replace(topic)
 	}
-	if answerHas(topic, "si", "if") && !answerHas(text, "si", "if", "en cas de victoire", "hypothese", "exposeraient") {
+	if answerHas(topic, "si", "if") && !answerHas(text, "si", "if", "en cas de victoire", "hypothese") {
 		return false
 	}
 	if answerHas(topic, "quand", "when") {
@@ -284,4 +301,40 @@ func campaignQuestionCovered(q debateQuery, item answerItem, en englishItemPrese
 		}
 	}
 	return campaignConceptsCovered(topic, item, en, publisher)
+}
+
+func (c *snapshot) campaignVideoEvidence(q debateQuery, hit answerItem) (answerItem, englishItemPresentation, bool) {
+	item, ok := c.campaignVideoRecord(q, hit)
+	if !ok {
+		return answerItem{}, englishItemPresentation{}, false
+	}
+	var translated englishItemPresentation
+	if q.language == "en" {
+		ed, err := c.englishEdition()
+		if err != nil {
+			return answerItem{}, englishItemPresentation{}, false
+		}
+		translated = ed.policies[item.Version]
+		if translated.ID != item.ID || translated.Version != item.Version || translated.Review != "editorial" ||
+			translated.Title == "" || translated.Summary == "" {
+			return answerItem{}, englishItemPresentation{}, false
+		}
+	}
+	return item, translated, true
+}
+
+var netMonthlyAmount = regexp.MustCompile(`\b[0-9]+ euros? nets? par mois\b`)
+
+// A monthly gain in the interview is not the target take-home pay.
+// Require the original document supporting the salary as well.
+func campaignMonthlyPay(item answerItem, en englishItemPresentation) bool {
+	if en.Title != "" && (!answerHas(normalize(en.Summary), "after payroll deductions") || !strings.ContainsFunc(en.Title, unicode.IsDigit)) {
+		return false
+	}
+	if len(item.Sources) < 2 || !netMonthlyAmount.MatchString(normalize(item.Title)) || !answerHas(normalize(item.Sources[0].Passage), "smic") {
+		return false
+	}
+	return slices.ContainsFunc(item.Sources[1:], func(s answerSource) bool {
+		return s.ID != item.Sources[0].ID && answerHas(normalize(s.Passage), "salarial", "salaire", "smic")
+	})
 }
