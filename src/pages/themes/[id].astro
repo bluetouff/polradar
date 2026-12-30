@@ -1,12 +1,14 @@
 ---
 import Base from '../../layouts/Base.astro';
 import MeasureCard from '../../components/MeasureCard.astro';
+import EconomyPreview from '../../components/EconomyPreview.astro';
+import { measureEconomy } from '../../lib/economy-context';
 import MetricPlot from '../../components/MetricPlot.astro';
 import EconomicStatementLinks from '../../components/EconomicStatementLinks.astro';
 import { statements } from '../../lib/economy-data';
 import FollowButton from '../../components/FollowButton.astro';
 import Icon from '../../components/Icon.astro';
-import { themes, measures } from '../../lib/data';
+import { candidateById, themes, measures } from '../../lib/data';
 import PagedResults from '../../components/PagedResults.astro';
 import { englishTopics } from '../../lib/english';
 import { pagePath, pageRange } from '../../lib/pagination';
@@ -168,9 +170,23 @@ const everydayTool = everydayTools[theme.id];
     page={page}
   >
     <div class="measure-list">
-      {records.slice(range.start, range.end).map((item) => (
-        <MeasureCard measure={item} showAuthor />
-      ))}
+      {records.slice(range.start, range.end).map((measure) => {
+        const context = measureEconomy(
+          measure,
+          candidateById(measure.candidate),
+        );
+        return (
+          <MeasureCard {measure} showAuthor linkable>
+            {context && (
+              <EconomyPreview
+                language="fr"
+                {context}
+                href={`/mesures/${measure.id}/#repere-economique`}
+              />
+            )}
+          </MeasureCard>
+        );
+      })}
     </div>
   </PagedResults>
   <aside class="notice section-space">

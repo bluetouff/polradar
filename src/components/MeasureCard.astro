@@ -9,6 +9,7 @@ interface Props {
   measure: Measure;
   compact?: boolean;
   showAuthor?: boolean;
+  linkable?: boolean;
   sourceFirst?: boolean;
   level?: 'h3' | 'h4';
 }
@@ -16,6 +17,7 @@ const {
   measure,
   compact = false,
   showAuthor = false,
+  linkable = false,
   sourceFirst = false,
   level = 'h3',
 } = Astro.props;
@@ -26,7 +28,11 @@ const candidate = candidateById(measure.candidate),
 const portrait = showAuthor && !collective;
 ---
 
-<article class:list={['measure-row', { compact }]} data-scope={measure.scope}>
+<article
+  class:list={['measure-row', { compact }]}
+  data-scope={measure.scope}
+  id={linkable ? measure.id + '-v' + measure.revision : undefined}
+>
   {portrait ? (
     <a
       class="measure-symbol measure-author"
@@ -90,6 +96,7 @@ const portrait = showAuthor && !collective;
         ))}
       </div>
     )}
+    <slot />
     {!sourceFirst && <MeasureCardLinks {measure} />}
   </div>
 </article>

@@ -21,6 +21,7 @@ const { item, linkable = false, author, sourceFirst = false } = Astro.props;
   <h3 lang={item.lang}>{item.title}</h3>
   {sourceFirst && <EnglishPolicySources sources={item.sources} />}
   <p lang={item.lang}>{item.summary}</p>
+  <slot />
   {!sourceFirst && <EnglishPolicySources sources={item.sources} />}
   <p class="en-note">
     {item.recordHref && (

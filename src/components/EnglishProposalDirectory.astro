@@ -2,6 +2,8 @@
 import { referenceDigest } from '../lib/english-source-index';
 import { englishDocumentAuthor } from '../lib/english-document-author.mjs';
 import EnglishPolicy from './EnglishPolicy.astro';
+import EconomyPreview from './EconomyPreview.astro';
+import { measureEconomy } from '../lib/economy-context';
 import Icon from './Icon.astro';
 import PagedResults from './PagedResults.astro';
 import { candidateById, candidates, type Measure } from '../lib/data';
@@ -18,17 +20,18 @@ interface Props {
   base: string;
   page: number;
   records: Measure[];
+  showEconomy?: boolean;
 }
-const { title, description, icon, base, page, records } = Astro.props;
+const { title, description, icon, base, page, records, showEconomy } =
+  Astro.props;
 const range = pageRange(records.length, page);
 const visible = records.slice(range.start, range.end).map((measure) => {
-  const author = attributionLabel(
-    measure,
-    candidateById(measure.candidate).name,
-  );
+  const candidate = candidateById(measure.candidate);
+  const author = attributionLabel(measure, candidate.name);
   return {
     policy: englishPolicy(measure),
     author: englishDocumentAuthor(author),
+    context: showEconomy ? measureEconomy(measure, candidate) : undefined,
   };
 });
 ---
@@ -113,8 +116,16 @@ const visible = records.slice(range.start, range.end).map((measure) => {
     class="en-columns"
     id={base === '/en/proposals/' ? 'en-proposal-results' : undefined}
   >
-    {visible.map(({ policy, author }) => (
-      <EnglishPolicy item={policy} author={author} linkable />
+    {visible.map(({ policy, author, context }) => (
+      <EnglishPolicy item={policy} author={author} linkable>
+        {context && policy.recordHref && (
+          <EconomyPreview
+            language="en"
+            {context}
+            href={policy.recordHref + '#economic-context'}
+          />
+        )}
+      </EnglishPolicy>
     ))}
   </div>
 </PagedResults>
