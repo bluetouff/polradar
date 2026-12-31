@@ -1,4 +1,10 @@
 ---
+import DossierChartFilter from '../../../components/DossierChartFilter.astro';
+import {
+  currentDossiers,
+  illustratedDossiers,
+  dossierBase,
+} from '../../../lib/dossier-charts';
 import Base from '../../../layouts/Base.astro';
 import PagedResults from '../../../components/PagedResults.astro';
 import EnglishDossierCard from '../../../components/EnglishDossierCard.astro';
@@ -6,24 +12,37 @@ import { engagements } from '../../../lib/data';
 import { englishPolicyDossier } from '../../../lib/english-policy-dossiers';
 import { pagePath, pageRange, pagesFor } from '../../../lib/pagination';
 
-const current = engagements.filter(({ scope }) => scope !== 'archive');
 const archives = engagements.filter(({ scope }) => scope === 'archive');
 export function getStaticPaths() {
-  const count = engagements.filter(({ scope }) => scope !== 'archive').length;
-  return pagesFor(count).map((page) => ({
-    params: { page: page === 1 ? undefined : 'page/' + page },
-    props: { page },
-  }));
+  return [false, true].flatMap((chartsOnly) => {
+    const rows = chartsOnly ? illustratedDossiers : currentDossiers;
+    if (!rows.length) return [];
+    return pagesFor(rows.length).map((page) => ({
+      params: {
+        page:
+          [chartsOnly && 'with-charts', page > 1 && 'page/' + page]
+            .filter(Boolean)
+            .join('/') || undefined,
+      },
+      props: { page, chartsOnly },
+    }));
+  });
 }
-const { page } = Astro.props;
+const { page, chartsOnly } = Astro.props;
+const current = chartsOnly ? illustratedDossiers : currentDossiers;
 const range = pageRange(current.length, page);
 const visible = current.slice(range.start, range.end).map(englishPolicyDossier);
 ---
 
 <Base
   language="en"
-  alternatePath={pagePath('/engagements/', page)}
-  title={'Candidate commitments' + (page > 1 ? ' · page ' + page : '')}
+  noindex={chartsOnly}
+  alternatePath={pagePath(dossierBase('fr', chartsOnly), page)}
+  title={
+    'Candidate commitments' +
+    (chartsOnly ? ' with charts' : '') +
+    (page > 1 ? ' · page ' + page : '')
+  }
   description="Read groups of documented campaign proposals and party positions, and browse the 2022 archive separately."
 >
   <header class="page-title feature-title">
@@ -41,9 +60,15 @@ const visible = current.slice(range.start, range.end).map(englishPolicyDossier);
   <PagedResults
     total={current.length}
     {page}
-    base="/en/policy-dossiers/"
+    base={dossierBase('en', chartsOnly)}
     language="en"
   >
+    <DossierChartFilter
+      slot="filters"
+      language="en"
+      {page}
+      active={chartsOnly}
+    />
     <div class="engagement-grid three">
       {visible.map((item) => (
         <EnglishDossierCard {item} />

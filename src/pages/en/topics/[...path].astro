@@ -2,7 +2,7 @@
 import Base from '../../../layouts/Base.astro';
 import FollowButton from '../../../components/FollowButton.astro';
 import EnglishProposalDirectory from '../../../components/EnglishProposalDirectory.astro';
-import TopicChartFilter from '../../../components/TopicChartFilter.astro';
+import PagedChartFilter from '../../../components/PagedChartFilter.astro';
 import { topicBase, topicCharts } from '../../../lib/topic-charts';
 import { englishTopicDirectories } from '../../../lib/english-topic-directories';
 import { pagePath, pagesFor } from '../../../lib/pagination';
@@ -54,10 +54,10 @@ const frenchPath = pagePath(topicBase('fr', topic.id, chartsOnly), page);
     records={chartsOnly ? charts : topic.records}
     showEconomy
   >
-    <TopicChartFilter
+    <PagedChartFilter
       slot="filters"
       language="en"
-      slug={topic.slug}
+      destination={topicBase('en', topic.slug, !chartsOnly)}
       {page}
       total={topic.records.length}
       count={charts.length}

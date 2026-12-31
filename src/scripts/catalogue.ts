@@ -164,6 +164,15 @@ export function catalogue<T>({
     }
     return p;
   };
+  // The static chart directory carries the unfiltered page through pagination.
+  const returnPages = Number(
+    root.querySelector<HTMLElement>('[data-paged-charts]')?.dataset.pages,
+  );
+  const from = Number(new URLSearchParams(location.search).get('fromPage'));
+  const returnQuery =
+    Number.isSafeInteger(from) && from > 1 && from <= returnPages
+      ? '?fromPage=' + from
+      : '';
   const href = (page: number, filters: URLSearchParams, anchor = false) => {
     const p = new URLSearchParams(filters);
     if (p.size) {
@@ -177,7 +186,7 @@ export function catalogue<T>({
         p.set('fromPage', String(previousPage));
       return base + '#' + p;
     }
-    return pagePath(base, page) + (anchor ? '#resultats' : '');
+    return pagePath(base, page) + returnQuery + (anchor ? '#resultats' : '');
   };
   let selection = new URLSearchParams();
   let renderedPage = initial;

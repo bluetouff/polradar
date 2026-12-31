@@ -140,6 +140,10 @@ export async function buildCatalogues(root) {
   );
   const shared = await pack(other);
   const edition = { revision: book.sourceCommit };
+  const engagements = await compressed({
+    ...context,
+    engagements: data.engagements.filter((row) => row.scope !== 'archive'),
+  });
   return {
     mesures: await manifest(original, data.measures, context),
     'en/proposals': await manifest(english, data.measures, edition),
@@ -162,9 +166,7 @@ export async function buildCatalogues(root) {
         label: sourceTitle(row.title, 'en'),
       })),
     ),
-    engagements: await compressed({
-      ...context,
-      engagements: data.engagements.filter((row) => row.scope !== 'archive'),
-    }),
+    engagements,
+    'engagements/avec-graphique': engagements,
   };
 }

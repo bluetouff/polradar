@@ -1,4 +1,5 @@
 ---
+import DossierChartFilter from '../../../components/DossierChartFilter.astro';
 import Base from '../../../layouts/Base.astro';
 import ArticleCard from '../../../components/ArticleCard.astro';
 import Icon from '../../../components/Icon.astro';
@@ -25,6 +26,7 @@ const articles = await englishExplainers();
       </p>
     </div>
   </header>
+  <DossierChartFilter language="en" />
   <div class="article-grid digest-grid">
     {articles.map((item) => (
       <ArticleCard article={item.original} translation={item} />

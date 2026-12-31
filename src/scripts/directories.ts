@@ -15,6 +15,7 @@ function directory<T>(
   load: () => Promise<T[]>,
   text: (row: T) => string,
   card: (row: T) => HTMLElement,
+  onResults?: (rows: T[]) => void,
 ) {
   catalogue({
     form: document.querySelector<HTMLFormElement>('#' + id + '-filters')!,
@@ -22,6 +23,7 @@ function directory<T>(
     count: document.getElementById(id + '-count')!,
     load,
     card,
+    onResults,
     select: (rows, params) => {
       const q = normalize(params.get('q') || '');
       return q ? rows.filter((row) => normalize(text(row)).includes(q)) : rows;
@@ -148,7 +150,25 @@ if (document.getElementById('sources-list')) {
     },
   );
 }
-if (document.getElementById('engagement-list')) {
+const engagementList = document.getElementById('engagement-list');
+if (engagementList) {
+  const chartsOnly = engagementList.hasAttribute('data-charts-only');
+  const charts = new Map(
+    Array.from(
+      document.querySelectorAll<HTMLTemplateElement>(
+        'template[data-dossier-charts]',
+      ),
+      (template) =>
+        [template.dataset.dossierCharts!, template.content] as const,
+    ),
+  );
+  const filter = document.querySelector<HTMLAnchorElement>(
+    '#dossier-chart-filter',
+  );
+  const destination = filter?.href;
+  const query = document.querySelector<HTMLInputElement>(
+    '#engagement-list-filters input',
+  )!;
   type Directory = {
     candidates: Pick<Corpus['candidates'][number], 'id' | 'name'>[];
     themes: Pick<Corpus['themes'][number], 'id' | 'label'>[];
@@ -164,7 +184,9 @@ if (document.getElementById('engagement-list')) {
     'engagement-list',
     async () => {
       data = packed ? await readDirectory<Directory>() : await corpus();
-      return data.engagements.filter((e) => e.scope !== 'archive');
+      return data.engagements.filter(
+        (e) => e.scope !== 'archive' && (!chartsOnly || charts.has(e.id)),
+      );
     },
     (e) => [author(e), dossier(e), theme(e), e.title, ...e.bullets].join(' '),
     (e) => {
@@ -185,8 +207,31 @@ if (document.getElementById('engagement-list')) {
           : anchor(author(e), '/candidats/' + e.candidate + '/'),
         link,
       );
-      card.append(meta, h, el('p', e.bullets[0]), footer);
+      card.append(meta, h, el('p', e.bullets[0]));
+      const badges = charts.get(e.id);
+      if (badges) card.append(badges.cloneNode(true));
+      card.append(footer);
       return card;
+    },
+    (rows) => {
+      if (!filter || !destination) return;
+      const link = new URL(destination);
+      const q = query.value.slice(0, 200);
+      if (q) {
+        link.search = '';
+        link.hash = new URLSearchParams({ q }).toString();
+      }
+      const count = q
+        ? rows.filter((row) => charts.has(row.id)).length
+        : charts.size;
+      filter.href = link.href;
+      filter.hidden = !count && !chartsOnly;
+      filter.querySelector('span')!.textContent = String(count);
+      if (chartsOnly)
+        filter.setAttribute(
+          'aria-label',
+          'Avec graphique ' + count + ' · Retirer le filtre',
+        );
     },
   );
 }

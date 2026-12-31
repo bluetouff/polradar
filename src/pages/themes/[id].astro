@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro';
 import MeasureCard from '../../components/MeasureCard.astro';
 import EconomyPreview from '../../components/EconomyPreview.astro';
 import { measurePreviews } from '../../lib/measure-previews';
-import TopicChartFilter from '../../components/TopicChartFilter.astro';
+import PagedChartFilter from '../../components/PagedChartFilter.astro';
 import { topicBase, topicCharts } from '../../lib/topic-charts';
 import MetricPlot from '../../components/MetricPlot.astro';
 import EconomicStatementLinks from '../../components/EconomicStatementLinks.astro';
@@ -176,10 +176,10 @@ const everydayTool = everydayTools[theme.id];
     total={records.length}
     page={page}
   >
-    <TopicChartFilter
+    <PagedChartFilter
       slot="filters"
       language="fr"
-      slug={theme.id}
+      destination={topicBase('fr', theme.id, !chartsOnly)}
       {page}
       total={all.length}
       count={charts.length}

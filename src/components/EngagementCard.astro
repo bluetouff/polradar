@@ -1,4 +1,5 @@
 ---
+import DossierChartLinks from './DossierChartLinks.astro';
 import { collectiveLabel } from '../lib/attribution.mjs';
 import { candidateById, themeById, scopes, type Engagement } from '../lib/data';
 import Icon from './Icon.astro';
@@ -23,6 +24,7 @@ const candidate = candidateById(item.candidate);
     <a href={`/engagements/${item.id}/`}>{item.title}</a>
   </h3>
   <p>{item.bullets[0]}</p>
+  <DossierChartLinks id={item.id} language="fr" />
   <div class="engagement-author">
     {collective ? (
       <strong>{collective}</strong>
