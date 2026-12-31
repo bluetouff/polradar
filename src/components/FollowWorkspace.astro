@@ -4,6 +4,7 @@ import QuestionWatch from './QuestionWatch.astro';
 import Icon from './Icon.astro';
 import FollowButton from './FollowButton.astro';
 import FollowChanges from './FollowChanges.astro';
+import EconomyTemplates from './ComparisonEconomy.astro';
 import CandidatePortrait from './CandidatePortrait.astro';
 import PagedResults from './PagedResults.astro';
 import { activeCandidates as candidates, themes } from '../lib/data';
@@ -209,12 +210,19 @@ const themeLabel = (theme: (typeof themes)[number]) =>
       </PagedResults>
     </section>
     <section class="section-space">
-      <div class="register-heading">
+      <div class="register-heading follow-records-heading">
         <h2 id="fiches-suivies">{t('Fiches suivies', 'Followed records')}</h2>
+        <label id="follow-chart-filter" hidden>
+          <input type="checkbox" aria-controls="follow-results" />
+          <Icon name="markets" />
+          {t('Avec graphique', 'With charts')}
+          <span></span>
+        </label>
         <button id="follow-clear" type="button" class="button small" disabled>
           {t('Effacer mon suivi', 'Clear my watchlist')}
         </button>
       </div>
+      <EconomyTemplates {language} />
       <PagedResults
         {language}
         id="follow-measure-pages"
@@ -378,6 +386,49 @@ const themeLabel = (theme: (typeof themes)[number]) =>
 </script>
 
 <style>
+  .follow-records-heading {
+    align-items: center;
+  }
+  #follow-chart-filter {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-inline-end: auto;
+    min-height: 2.5rem;
+    padding: 0.35rem 0.6rem;
+    border: 1px solid var(--line);
+    border-radius: 0.55rem;
+    background: var(--light);
+    color: var(--ink);
+    font: 600 0.87rem/1.3 var(--sans);
+    cursor: pointer;
+  }
+  #follow-chart-filter:has(:checked) {
+    background: #143b43;
+    color: white;
+  }
+  #follow-chart-filter input {
+    margin: 0;
+    inline-size: 1rem;
+    block-size: 1rem;
+    accent-color: #046e64;
+  }
+  #follow-chart-filter:focus-within {
+    outline: 2px solid var(--ink);
+    outline-offset: 3px;
+  }
+  #follow-chart-filter span {
+    border-radius: 0.3rem;
+    background: #d7eee6;
+    color: #174e43;
+    padding: 0.1rem 0.4rem;
+    font-variant-numeric: tabular-nums;
+  }
+  @media (max-width: 40rem) {
+    #follow-chart-filter {
+      order: 1;
+    }
+  }
   .follow-dossiers-link {
     gap: 0.55rem;
   }

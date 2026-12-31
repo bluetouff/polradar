@@ -21,7 +21,7 @@ import {
   savedViewsKey,
 } from './saved-views';
 import { localPager } from './pager';
-import type { PageRange } from '../lib/pagination';
+import { pageSize, type PageRange } from '../lib/pagination';
 import { english, t } from './browser-copy';
 import { collectiveLabel, unspecifiedCollective } from '../lib/attribution.mjs';
 
@@ -39,8 +39,11 @@ function englishCard(
   measure: Awaited<ReturnType<typeof corpus>>['measures'][number],
   name: string,
   record?: EnglishRecord,
+  chart?: HTMLAnchorElement,
 ) {
   const article = el('article', undefined, 'measure-row compact');
+  const symbol = el('span', undefined, 'measure-symbol');
+  symbol.append(icon(measure.theme));
   const content = el('div', undefined, 'measure-content');
   const heading = el('h3');
   const author = collectiveLabel(measure);
@@ -73,7 +76,8 @@ function englishCard(
   );
   content.append(details, heading);
   if (translated) content.append(el('p', translated.summary));
-  article.append(content);
+  if (chart) content.append(chart);
+  article.append(symbol, content);
   return article;
 }
 
@@ -371,6 +375,8 @@ async function start() {
   }
   let drawMeasures: ((range: PageRange) => void) | undefined;
   const measurePages = document.getElementById('follow-measure-pages');
+  const chartFilter = document.getElementById('follow-chart-filter');
+  const chartsOnly = chartFilter?.querySelector('input');
   const paginateMeasures =
     measurePages && localPager(measurePages, (range) => drawMeasures?.(range));
   const feedPages = document.getElementById('follow-selected-feed-pages');
@@ -420,6 +426,11 @@ async function start() {
     const result = document.querySelector<HTMLElement>('#follow-results')!,
       feeds = document.querySelector<HTMLElement>('#follow-feeds')!;
     drawMeasures = undefined;
+    if (chartFilter && chartsOnly) {
+      chartFilter.hidden = true;
+      chartsOnly.onchange = null;
+      chartsOnly.checked = false;
+    }
     paginateMeasures?.(0);
     selectedFeeds = [];
     paginateFeeds?.(0);
@@ -459,7 +470,7 @@ async function start() {
             );
       return;
     }
-    let data;
+    let data, economy;
     result.replaceChildren();
     feeds.replaceChildren();
     if (status)
@@ -468,7 +479,10 @@ async function start() {
         'Loading followed records…',
       );
     try {
-      data = await corpus();
+      [data, economy] = await Promise.all([
+        corpus(),
+        import('./comparison-insight').catch(() => undefined),
+      ]);
     } catch {
       if (turn === generation && status)
         status.textContent = t(
@@ -503,9 +517,36 @@ async function start() {
     }
     const names = new Map(data.candidates.map(({ id, name }) => [id, name]));
     if (rows.length) {
-      drawMeasures = ({ start, end }) => {
+      // Only reviewed versions in this edition can contribute to the filter.
+      const charts = new Map<string, HTMLAnchorElement>();
+      for (const measure of rows) {
+        const version = measure.id + '-v' + measure.revision;
+        const chart = economy?.comparisonInsight(version);
+        if (!chart) continue;
+        if (
+          english &&
+          translations?.get(version)?.detailUrl !==
+            '/en/records/' + measure.id + '/'
+        )
+          continue;
+        charts.set(measure.id, chart);
+      }
+      let visible = rows;
+      let allPage = 1;
+      if (chartFilter && chartsOnly && charts.size && rows.length > pageSize) {
+        chartFilter.querySelector('span')!.textContent = String(charts.size);
+        chartFilter.hidden = false;
+        chartsOnly.onchange = () => {
+          visible = chartsOnly.checked
+            ? rows.filter((m) => charts.has(m.id))
+            : rows;
+          paginateMeasures?.(visible.length, chartsOnly.checked ? 1 : allPage);
+        };
+      }
+      drawMeasures = ({ start, end, page }) => {
+        if (visible === rows) allPage = page;
         result.replaceChildren(
-          ...rows
+          ...visible
             .slice(start, end)
             .map((measure) =>
               english
@@ -513,8 +554,17 @@ async function start() {
                     measure,
                     names.get(measure.candidate)!,
                     translations?.get(measure.id + '-v' + measure.revision),
+                    charts.get(measure.id),
                   )
-                : measureCard(measure, data, true),
+                : measureCard(
+                    measure,
+                    data,
+                    true,
+                    'h3',
+                    undefined,
+                    undefined,
+                    charts.get(measure.id),
+                  ),
             ),
         );
       };
