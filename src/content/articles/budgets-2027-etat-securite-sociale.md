@@ -1,11 +1,15 @@
 ---
 title: Budgets 2027 de l’État et de la Sécurité sociale au Parlement
-description: 'Après le rejet de quatre motions de censure le 18 décembre, le Conseil constitutionnel a enregistré sept saisines sur le budget de l’État et quatre sur celui de la Sécurité sociale.'
+description: 'Les deux budgets 2027 ont paru au Journal officiel le 31 décembre après les décisions de conformité partielle du Conseil constitutionnel. Retrouvez les textes et les scrutins qui ont précédé leur adoption.'
 category: Économie
 published: '2026-12-09'
-updated: '2026-12-30'
+updated: '2026-12-31'
 sources:
   [
+    jorf-loi-finances-2027,
+    jorf-loi-financement-securite-sociale-2027,
+    conseil-constitutionnel-decision-plf-2027,
+    conseil-constitutionnel-decision-plfss-2027,
     conseil-constitutionnel-budgets-2027-saisines,
     conseil-constitutionnel-plf-2027-saisine-premier-ministre,
     conseil-constitutionnel-plf-2027-saisine-epr-contrats-solaires,
@@ -84,7 +88,9 @@ sources:
 themes: [fiscalite, institutions, sante, retraites]
 ---
 
-Les **21 et 23 décembre**, le Conseil constitutionnel a enregistré **sept saisines sur le budget de l’État** (affaire **2026-919 DC**) et **quatre sur le budget de la Sécurité sociale** (affaire **2026-918 DC**). Au 30 décembre, les deux affaires figurent au registre des affaires en instance. [Registre des affaires en instance](https://www.conseil-constitutionnel.fr/decisions/affaires-en-instances?id=32246).
+La **loi de finances pour 2027 (n° 2026-1330)** et la **loi de financement de la Sécurité sociale pour 2027 (n° 2026-1331)** sont datées du **30 décembre 2026** et ont paru au **Journal officiel du 31 décembre**. Le Conseil constitutionnel a déclaré les textes partiellement conformes le 30 décembre. [Loi de finances](https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055398620) · [Loi de financement de la Sécurité sociale](https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055399939) · [Décision sur le budget de l’État](https://www.conseil-constitutionnel.fr/decision/2026/2026919DC.htm) · [Décision sur le budget de la Sécurité sociale](https://www.conseil-constitutionnel.fr/decision/2026/2026918DC.htm).
+
+Les **21 et 23 décembre**, le Conseil constitutionnel a enregistré **sept saisines sur le budget de l’État** (affaire **2026-919 DC**) et **quatre sur le budget de la Sécurité sociale** (affaire **2026-918 DC**). [Registre des saisines](https://www.conseil-constitutionnel.fr/decisions/affaires-en-instances?id=32246).
 
 Sur le budget de l’État, le Premier ministre demande notamment au Conseil de vérifier que le nouveau plafond d’exonération fiscale des indemnités de rupture du contrat de travail peut s’appliquer aux **indemnités perçues en 2026**. Sur celui de la Sécurité sociale, des députés socialistes contestent notamment la condition d’un an de résidence pour l’accès aux prestations familiales prévue pour certaines personnes étrangères en situation régulière. [Saisine du Premier ministre, p. 1](https://www.conseil-constitutionnel.fr/sites/default/files/2026-12/2026_919_dc_saisine-pm.pdf#page=1) · [Saisine des députés socialistes, p. 7](https://www.conseil-constitutionnel.fr/sites/default/files/2026-12/2026918dc_saisinedep-2.pdf#page=7).
 

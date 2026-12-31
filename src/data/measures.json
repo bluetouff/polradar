@@ -353398,5 +353398,101 @@
       }
     ],
     "checked": "2026-12-30"
+  },
+  {
+    "id": "riner-renforcer-controles-frontieres-guyane",
+    "parentId": "riner-propositions-securite",
+    "theme": "securite",
+    "candidate": "riner",
+    "revision": 1,
+    "title": "Renforcer les contrôles aux frontières de la Guyane",
+    "description": "Au journal de Guyane La 1ère, Teddy Riner demande des moyens terrestres, maritimes et aériens pour sécuriser les frontières guyanaises. Il évoque les drones et les scanners pour lutter contre le trafic d’armes. Il ne chiffre ni les moyens ni leur coût.",
+    "edition": "Guyane La 1ère · Entretien du 29 décembre 2026",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "scope": "campagne",
+    "sourceRefs": [
+      {
+        "sourceId": "guyane-premiere-riner-jt-20261229",
+        "locator": "Ouverture de l’entretien, réponse sur la sécurisation des frontières et passage sur les drones et les scanners contre le trafic d’armes.",
+        "fragment": ":~:text=Il%20faut%20imm%C3%A9diatement%20s%C3%A9curiser%20les%20fronti%C3%A8res"
+      }
+    ],
+    "checked": "2026-12-31"
+  },
+  {
+    "id": "riner-cooperation-bresil-suriname-frontieres-guyane",
+    "parentId": "riner-sources-campagne-2027-europe",
+    "theme": "europe",
+    "candidate": "riner",
+    "revision": 1,
+    "title": "Renforcer la coopération avec le Brésil et le Suriname sur les frontières guyanaises",
+    "description": "Interrogé sur la sécurité aux frontières de la Guyane, Teddy Riner propose de réunir les pays voisins, le Brésil et le Suriname, autour de la table pour définir une nouvelle politique frontalière. Il ne détaille ni accord ni mécanisme de coopération.",
+    "edition": "Guyane La 1ère · Entretien du 29 décembre 2026",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "scope": "campagne",
+    "sourceRefs": [
+      {
+        "sourceId": "guyane-premiere-riner-jt-20261229",
+        "locator": "Ouverture de l’entretien, réponse sur la coopération diplomatique avec les pays frontaliers.",
+        "fragment": ":~:text=se%20mettre%20en%20face%20autour%20d%27une%20table%20avec%20les%20pays%20frontaliers"
+      }
+    ],
+    "checked": "2026-12-31"
+  },
+  {
+    "id": "riner-fonds-developpement-outre-mer",
+    "parentId": "riner-travail",
+    "theme": "travail",
+    "candidate": "riner",
+    "revision": 1,
+    "title": "Créer un fonds de développement pour les outre-mer",
+    "description": "Teddy Riner propose un fonds réservé aux territoires ultramarins pour soutenir les initiatives locales et faciliter le financement des entreprises. Dans cet entretien, il ne précise ni la dotation du fonds, ni son financement, ni son calendrier.",
+    "edition": "Guyane La 1ère · Entretien du 29 décembre 2026",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "scope": "campagne",
+    "sourceRefs": [
+      {
+        "sourceId": "guyane-premiere-riner-jt-20261229",
+        "locator": "Intertitre « Un fonds de développement pour les outre-mer », réponse sur le financement des projets locaux.",
+        "fragment": ":~:text=Un%20fonds%20de%20d%C3%A9veloppement%20pour%20les%20outre%2Dmer"
+      }
+    ],
+    "checked": "2026-12-31"
+  },
+  {
+    "id": "riner-activite-miniere-legale-guyane",
+    "parentId": "riner-campagne-2027-climat",
+    "theme": "climat",
+    "candidate": "riner",
+    "revision": 1,
+    "title": "Se dire favorable au développement d’une activité minière légale en Guyane",
+    "description": "Questionné sur l’activité minière légale en Guyane face à l’orpaillage clandestin, Teddy Riner se dit ouvert à l’exploitation des ressources minières du territoire et la relie au développement industriel et à l’emploi. Il ne présente ni projet minier, ni site, ni conditions d’exploitation.",
+    "edition": "Guyane La 1ère · Entretien du 29 décembre 2026",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "scope": "orientation",
+    "sourceRefs": [
+      {
+        "sourceId": "guyane-premiere-riner-jt-20261229",
+        "locator": "Intertitre « Favorable au développement d’une activité minière légale », réponse à la question sur l’orpaillage clandestin.",
+        "fragment": ":~:text=Favorable%20au%20d%C3%A9veloppement%20d%27une%20activit%C3%A9%20mini%C3%A8re%20l%C3%A9gale"
+      }
+    ],
+    "checked": "2026-12-31"
   }
 ]
