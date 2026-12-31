@@ -4,6 +4,7 @@ import {
 } from '../lib/english-simulators.mjs';
 import { isPublicSourceUrl } from '../lib/source-url.mjs';
 import { anchor, el } from './ui';
+import { answerInsights } from './search-insight';
 
 const canonical = 'https://polradar.fr';
 export const record = (value: unknown) =>
@@ -145,6 +146,7 @@ export function evidenceCard(
   translations: Map<string, Record<string, unknown>>,
   supplementary = false,
   fieldLanguage: 'fr' | 'en' = 'fr',
+  insight?: HTMLAnchorElement,
 ) {
   const article = el(
     'article',
@@ -202,6 +204,7 @@ export function evidenceCard(
     if (!copy) p.lang = fieldLanguage;
     article.append(p);
   }
+  if (insight) article.append(insight);
   const exact = record(entry.passageIndexe);
   const excerpt = text(exact.texte);
   if (excerpt) {
@@ -447,8 +450,11 @@ export function renderEnglishAnswer(payload: unknown, question: string) {
   const translations = new Map(
     rows(presentation.items).map((item) => [lookupKey(item), item]),
   );
+  const insight = answerInsights(revision);
   for (const entry of hits)
-    content.append(evidenceCard(entry, translations, false, fieldLanguage));
+    content.append(
+      evidenceCard(entry, translations, false, fieldLanguage, insight(entry)),
+    );
 
   return {
     content,

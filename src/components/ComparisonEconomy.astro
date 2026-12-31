@@ -1,21 +1,13 @@
 ---
-import { candidateById, measures } from '../lib/data';
-import { measureEconomy } from '../lib/economy-context';
+import { measurePreviews } from '../lib/measure-previews';
 import EconomyPreview from './EconomyPreview.astro';
 
 interface Props {
   language: 'fr' | 'en';
 }
 const { language } = Astro.props;
-// The same reviewed version and source checks apply in both comparators.
-// Render a single inert template for each distinct card, even for six candidates.
-const records = measures.flatMap((measure) => {
-  const context = measureEconomy(measure, candidateById(measure.candidate));
-  return context
-    ? [{ version: measure.id + '-v' + measure.revision, context }]
-    : [];
-});
-const groups = Map.groupBy(records, ({ context }) =>
+// One inert template per distinct card for comparison and search results.
+const groups = Map.groupBy(measurePreviews.values(), ({ context }) =>
   context.kind === 'speech' ? context.row.id : context.kind,
 );
 ---

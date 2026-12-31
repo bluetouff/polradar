@@ -1,5 +1,6 @@
 import { isPublicSourceUrl } from '../lib/source-url.mjs';
 import { focusResults } from './pager';
+import { answerInsights } from './search-insight';
 import { anchor, date, el, number } from './ui';
 
 const site = 'https://polradar.fr';
@@ -220,6 +221,7 @@ function renderResult(
   entry: Record<string, unknown>,
   index: number,
   titleInHeader: boolean,
+  insight?: HTMLAnchorElement,
 ) {
   const row = el('li', undefined, 'answer-result');
   row.id = `answer-result-${index}`;
@@ -380,6 +382,7 @@ function renderResult(
     }
     row.append(list);
   }
+  if (insight) row.append(insight);
   const [main, ...others] = proofs;
   if (main) row.append(main.element);
   if (others.length) {
@@ -559,9 +562,15 @@ export function documentaryAnswer() {
       answer.intention === 'comparaison' && items.length === 2
         ? 'comparison'
         : 'list';
+    const insight = answerInsights(revision);
     results.replaceChildren(
       ...items.map((entry, index) =>
-        renderResult(entry, index, items.length === 1 && entry.titre === title),
+        renderResult(
+          entry,
+          index,
+          items.length === 1 && entry.titre === title,
+          insight(entry),
+        ),
       ),
     );
     results.start = 1 + (last?.options.offset ?? 0);

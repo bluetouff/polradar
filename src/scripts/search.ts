@@ -2,6 +2,7 @@ import { sourceDestination } from '../lib/source-destination.mjs';
 import { municipalSearch } from './municipal-search';
 import { catalogue } from './catalogue';
 import { compactSearch } from './search-worker-client';
+import { catalogueInsight } from './search-insight';
 import { documentaryAnswer } from './answer-results';
 import { takeSearchHandoff } from './search-handoff';
 import { searchContext, searchStep, serializedFilters } from './search-context';
@@ -16,6 +17,7 @@ import {
   searchResultLabel,
 } from '../lib/search-kinds';
 import type { SearchEntry } from '../lib/search';
+import type { Measure } from '../lib/data';
 const form = document.querySelector<HTMLFormElement>('#search-form')!,
   results = document.querySelector<HTMLElement>('#search-results')!,
   count = document.querySelector<HTMLElement>('#search-count')!;
@@ -407,12 +409,21 @@ const selection = catalogue<SearchEntry>({
           const { filterIndex, filterPage, selection } =
             await import('./filter-data');
           const index = await filterIndex();
-          const result = await filterPage<{ fr: SearchEntry }>(
-            index,
-            selection(index, filters),
-            page,
-          );
-          return { ...result, rows: result.rows.map((row) => row.fr) };
+          const result = await filterPage<
+            { fr: SearchEntry } & Partial<
+              Pick<Measure, 'scope' | 'description'>
+            >
+          >(index, selection(index, filters), page);
+          // Filtered measures share their block with the full proposal. The
+          // short search excerpt omits its scope and can cut off the figure.
+          return {
+            ...result,
+            rows: result.rows.map(({ fr, scope, description }) =>
+              fr.type === 'mesure' && scope
+                ? { ...fr, scope, summary: description }
+                : fr,
+            ),
+          };
         }
       : undefined,
   loadPage: compactSearch(),
@@ -439,15 +450,22 @@ const selection = catalogue<SearchEntry>({
       h2.textContent = entry.title;
     }
     const summary = entry.summary ?? entry.text;
+    const insight = catalogueInsight(entry);
     body.append(
       el('p', searchResultLabel(entry), 'result-meta'),
       h2,
-      el('p', summary.slice(0, 220) + (summary.length > 220 ? '…' : '')),
+      el(
+        'p',
+        insight || summary.length <= 220
+          ? summary
+          : summary.slice(0, 220) + '…',
+      ),
     );
     const arrow = el('span', '↗');
     arrow.setAttribute('aria-hidden', 'true');
     article.append(symbol, body);
     if (href) article.append(arrow);
+    if (insight) article.append(insight);
     return article;
   },
 });

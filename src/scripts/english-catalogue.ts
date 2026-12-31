@@ -1,6 +1,7 @@
 import { csvValue, matchesSearchFilters } from '../lib/features.mjs';
 import { pageRange } from '../lib/pagination';
 import { englishSearchKinds } from '../lib/search-kinds';
+import { catalogueInsight } from './search-insight';
 import type { SearchEntry } from '../lib/search';
 import { download, el, publicData } from './ui';
 import { record, rows, safeAnswerLink, text } from './english-answer-view';
@@ -165,6 +166,8 @@ export async function englishCatalogue(
   const count = el('p', undefined, 'en-note');
   count.setAttribute('role', 'status');
   const list = el('ul', undefined, 'en-sources');
+  const proposals = filters.get('type') === 'mesure';
+  if (proposals) list.classList.add('en-proposal-results');
   const navigation = el('div', undefined, 'en-evidence-actions');
   const previous = el('button', 'Previous page', 'en-action');
   const next = el('button', 'Next page', 'en-action');
@@ -185,6 +188,8 @@ export async function englishCatalogue(
         const title =
           safeAnswerLink(entry.title, entry.url) ?? el('span', entry.title);
         title.lang = entry.language;
+        const label = proposals ? el('h3') : title;
+        if (proposals) label.append(title);
         item.append(
           el(
             'p',
@@ -193,13 +198,15 @@ export async function englishCatalogue(
               .join(' · '),
             'en-note',
           ),
-          title,
+          label,
         );
         if (entry.summary) {
           const summary = el('p', entry.summary);
           summary.lang = entry.language;
           item.append(summary);
         }
+        const insight = catalogueInsight(entry);
+        if (insight) item.append(insight);
         return item;
       }),
     );

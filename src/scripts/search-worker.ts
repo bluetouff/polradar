@@ -107,7 +107,9 @@ worker.addEventListener(
           rows: rows.slice(range.start, range.end).map((row) => ({
             ...row,
             text: row.text.slice(0, 221),
-            summary: row.summary?.slice(0, 221),
+            // The page keeps the whole proposal when it has a reviewed chart.
+            summary:
+              row.type === 'mesure' ? row.summary : row.summary?.slice(0, 221),
           })),
           range,
           types: [...totals],

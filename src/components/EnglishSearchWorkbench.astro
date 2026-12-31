@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Icon from './Icon.astro';
+import EconomyTemplates from './ComparisonEconomy.astro';
 import { candidates } from '../lib/data';
 import { englishQuestionTopics } from '../lib/english-questions';
 import { searchEntries } from '../lib/search';
@@ -163,6 +164,7 @@ const examples = [
       <a href="/en/privacy/#recherche">Search privacy</a>.
     </p>
     <p class="en-note" role="status" data-en-search-status></p>
+    {!ask && <EconomyTemplates language="en" />}
     <noscript>
       <p>
         Live questions require JavaScript. Browse the{' '}

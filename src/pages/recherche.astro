@@ -8,6 +8,7 @@ import { searchEntries } from '../lib/search';
 import PagedResults from '../components/PagedResults.astro';
 import Pager from '../components/Pager.astro';
 import SearchResultCards from '../components/SearchResultCards.astro';
+import EconomyTemplates from '../components/ComparisonEconomy.astro';
 import AnswerResults from '../components/AnswerResults.astro';
 import SearchQuery from '../components/SearchQuery.astro';
 import LookupArt from '../components/LookupArt.astro';
@@ -141,6 +142,7 @@ const recent = current
     </button>
   </form>
   <AnswerResults queryId="search-query" catalogueId="resultats" />
+  <EconomyTemplates language="fr" />
   <section
     id="search-discovery"
     class="search-discovery"

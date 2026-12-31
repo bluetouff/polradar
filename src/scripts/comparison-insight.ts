@@ -8,6 +8,10 @@ for (const template of document.querySelectorAll<HTMLTemplateElement>(
     cards.set(id, template);
 }
 
+export function reviewedVersions() {
+  return cards.keys();
+}
+
 export function comparisonInsight(versionId: string) {
   const template = cards.get(versionId);
   if (!template) return;
