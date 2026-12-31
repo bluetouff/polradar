@@ -14,6 +14,81 @@ for (const en of [false, true]) {
   const anchor = en ? '#economic-claims' : '#declarations-chiffrees';
   const id = en ? 'per-100-euros' : 'sur-100-euros';
 
+  for (const javaScriptEnabled of [true, false]) {
+    test.describe(path + ' · Avec graphique · JS ' + javaScriptEnabled, () => {
+      test.use({
+        javaScriptEnabled,
+        viewport: { width: javaScriptEnabled ? 1280 : 320, height: 820 },
+      });
+      test('isole les graphiques, garde la période et rétablit les liens au clavier', async ({
+        page,
+      }) => {
+        await page.goto(path + anchor);
+        const section = page.locator(anchor);
+        const filter = section.getByRole('checkbox', {
+          name: (en ? 'With charts ' : 'Avec graphique ') + selection.length,
+          exact: true,
+        });
+        const list = section.locator(anchor + '-list');
+        await expect(filter).toHaveAttribute(
+          'aria-controls',
+          anchor.slice(1) + '-list',
+        );
+        await expect(filter).not.toBeChecked();
+        const links = list.locator('.recent-checks a');
+        await expect(links).toHaveCount(3);
+        const hrefs = await links.evaluateAll((nodes) =>
+          nodes.map((node) => node.getAttribute('href')!),
+        );
+        expect(new Set(hrefs).size).toBe(3);
+        for (const [index, href] of hrefs.entries()) {
+          expect(href.startsWith(checks + '#')).toBe(true);
+          const key = href.slice(checks.length + 1);
+          const item = statements.find((row) => row.id === key)!;
+          expect(selection.some(([id]) => id === key)).toBe(false);
+          await expect(links.nth(index).locator('time')).toHaveAttribute(
+            'datetime',
+            item.statement.date!,
+          );
+          await expect(links.nth(index).locator('strong')).toHaveText(
+            en
+              ? translations[key as keyof typeof translations].title
+              : item.title,
+          );
+        }
+        const spending = section.locator('#' + id);
+        await spending.getByRole('radio', { name: '2025' }).press('ArrowLeft');
+        await filter.press('Space');
+        await expect(filter).toBeFocused();
+        await expect(filter).toBeChecked();
+        await expect(links.first()).toBeHidden();
+        await expect(list.locator('[data-insight]:visible')).toHaveCount(
+          selection.length,
+        );
+        await expect(
+          spending.getByRole('radio', { name: '2024' }),
+        ).toBeChecked();
+        await expect(
+          section.locator('header a[href="' + checks + '"]'),
+        ).toBeVisible();
+        await filter.press('Space');
+        await expect(list.locator('.recent-checks a:visible')).toHaveCount(
+          hrefs.length,
+        );
+        await expect(
+          spending.getByRole('radio', { name: '2024' }),
+        ).toBeChecked();
+        expect(
+          await section.evaluate((el) => el.scrollWidth <= el.clientWidth),
+        ).toBe(true);
+        await links.first().press('Enter');
+        await expect(
+          page.locator('#' + hrefs[0].split('#')[1]),
+        ).toBeInViewport();
+      });
+    });
+  }
+
   test.describe(path + ' · Déclarations chiffrées sans JavaScript', () => {
     test.use({
       javaScriptEnabled: false,

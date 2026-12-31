@@ -6,9 +6,10 @@ interface Props {
   id?: string;
   controls?: string;
   form?: string;
+  count?: number;
   link?: { href: string; active: boolean; count: number };
 }
-const { language, id, controls, form, link } = Astro.props;
+const { language, id, controls, form, link, count } = Astro.props;
 const label = language === 'en' ? 'With charts' : 'Avec graphique';
 const remove = language === 'en' ? 'Remove filter' : 'Retirer le filtre';
 ---
@@ -28,7 +29,7 @@ const remove = language === 'en' ? 'Remove filter' : 'Retirer le filtre';
     {link.active && <b aria-hidden="true">×</b>}
   </a>
 ) : (
-  <label class="chart-filter" {id} hidden>
+  <label class="chart-filter" {id} hidden={count === undefined}>
     <input
       type="checkbox"
       {form}
@@ -38,7 +39,7 @@ const remove = language === 'en' ? 'Remove filter' : 'Retirer le filtre';
     />
     <Icon name="markets" />
     {label}
-    <span></span>
+    <span>{count}</span>
     <slot />
   </label>
 )}
