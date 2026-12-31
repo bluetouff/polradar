@@ -11,6 +11,7 @@ const prefix = language === 'en' ? 'en-proposal' : 'measure';
 ---
 
 <div data-chart-positions={measureChartPositions.join(' ')}>
+  <slot />
   <ChartFilter
     id="measure-chart-filter"
     {language}
@@ -21,7 +22,14 @@ const prefix = language === 'en' ? 'en-proposal' : 'measure';
 <ComparisonEconomy {language} />
 
 <style>
-  [data-chart-positions]:has(:global(label:not([hidden]))) {
-    margin-block-end: 0.75rem;
+  [data-chart-positions] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem 1rem;
+    margin-block: 0.5rem;
+  }
+  [data-chart-positions] :global([role='status']) {
+    margin: 0;
   }
 </style>

@@ -1,6 +1,7 @@
 ---
 import { referenceDigest } from '../lib/english-source-index';
 import { englishDocumentAuthor } from '../lib/english-document-author.mjs';
+import MeasureChartFilter from './MeasureChartFilter.astro';
 import EnglishPolicy from './EnglishPolicy.astro';
 import EconomyPreview from './EconomyPreview.astro';
 import { measureEconomy } from '../lib/economy-context';
@@ -108,7 +109,9 @@ const visible = records.slice(range.start, range.end).map((measure) => {
         Clear filters
       </button>
     </form>
-    <p id="en-proposal-count" class="en-note" role="status"></p>
+    <MeasureChartFilter language="en">
+      <p id="en-proposal-count" class="en-note" role="status"></p>
+    </MeasureChartFilter>
   </>
 )}
 <PagedResults base={base} page={page} total={records.length} language="en">

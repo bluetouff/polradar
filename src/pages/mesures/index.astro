@@ -99,11 +99,12 @@ const max = Math.max(
       Filtrer
     </button>
   </form>
-  <p class="results-meta" id="measure-count" role="status">
-    {current.length} résultats
-  </p>
+  <MeasureChartFilter language="fr">
+    <p class="results-meta" id="measure-count" role="status">
+      {current.length} résultats
+    </p>
+  </MeasureChartFilter>
   <PagedResults base="/mesures/" total={current.length} page={page}>
-    <MeasureChartFilter slot="filters" language="fr" />
     <div id="measure-results" class="measure-list">
       {current.slice(range.start, range.end).map((measure) => {
         const context = measurePreviews.get('mesure-' + measure.id)?.context;

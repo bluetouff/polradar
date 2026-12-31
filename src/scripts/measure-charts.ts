@@ -41,7 +41,7 @@ export function measureCharts<T extends Row>() {
   const label = document.querySelector<HTMLLabelElement>(
     '#measure-chart-filter',
   )!;
-  const root = label.closest<HTMLElement>('[data-paged-results]')!;
+  const root = document.querySelector<HTMLElement>('#resultats')!;
   return {
     refinement: label.querySelector('input')!,
     select(rows: T[], filters: URLSearchParams) {
