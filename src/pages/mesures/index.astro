@@ -1,6 +1,9 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Icon from '../../components/Icon.astro';
+import MeasureChartFilter from '../../components/MeasureChartFilter.astro';
+import EconomyPreview from '../../components/EconomyPreview.astro';
+import { measurePreviews } from '../../lib/measure-previews';
 import MeasureCard from '../../components/MeasureCard.astro';
 import { measures, candidates, themes } from '../../lib/data';
 import PagedResults from '../../components/PagedResults.astro';
@@ -100,10 +103,22 @@ const max = Math.max(
     {current.length} résultats
   </p>
   <PagedResults base="/mesures/" total={current.length} page={page}>
+    <MeasureChartFilter slot="filters" language="fr" />
     <div id="measure-results" class="measure-list">
-      {current.slice(range.start, range.end).map((measure) => (
-        <MeasureCard measure={measure} />
-      ))}
+      {current.slice(range.start, range.end).map((measure) => {
+        const context = measurePreviews.get('mesure-' + measure.id)?.context;
+        return (
+          <MeasureCard {measure}>
+            {context && (
+              <EconomyPreview
+                language="fr"
+                {context}
+                href={'/mesures/' + measure.id + '/#repere-economique'}
+              />
+            )}
+          </MeasureCard>
+        );
+      })}
     </div>
   </PagedResults>
   {page === 1 && (

@@ -1,5 +1,6 @@
 ---
 import Base from '../../../layouts/Base.astro';
+import MeasureChartFilter from '../../../components/MeasureChartFilter.astro';
 import EnglishProposalDirectory from '../../../components/EnglishProposalDirectory.astro';
 import { currentProgrammeRecords } from '../../../lib/english-topic-directories';
 import { measures } from '../../../lib/data';
@@ -36,5 +37,8 @@ const description =
     base="/en/proposals/"
     page={page}
     records={currentProgrammeRecords}
-  />
+    showEconomy
+  >
+    <MeasureChartFilter slot="filters" language="en" />
+  </EnglishProposalDirectory>
 </Base>

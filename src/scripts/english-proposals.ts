@@ -2,7 +2,11 @@ import { englishSourceList } from './english-source-list';
 
 import { catalogue } from './catalogue';
 import { corpus, el, anchor, publicData } from './ui';
-import { filterEntries } from '../lib/features.mjs';
+import {
+  measureChartPositions,
+  measureCharts,
+  measureInsight,
+} from './measure-charts';
 import { DataEditionError } from './data-edition-error';
 import {
   proposalEntries,
@@ -36,7 +40,7 @@ if (form)
           const index = await filterIndex(form.dataset.revision);
           return filterPage<ProposalEntry>(
             index,
-            selection(index, filters),
+            selection(index, filters, measureChartPositions),
             page,
           );
         }
@@ -56,8 +60,7 @@ if (form)
         throw new DataEditionError('Translation edition changed');
       return proposalEntries(data, book);
     },
-    select: (records, filters) =>
-      filterEntries(records, Object.fromEntries(filters)),
+    ...measureCharts<ProposalEntry>(),
     card(record) {
       const article = el('article', undefined, 'en-policy en-stack');
       const heading = el('h3');
@@ -76,6 +79,8 @@ if (form)
         summary,
         details,
       );
+      const chart = measureInsight(record);
+      if (chart) summary.after(chart);
       return article;
     },
   });

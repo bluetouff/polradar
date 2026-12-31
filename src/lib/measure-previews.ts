@@ -10,3 +10,8 @@ export const measurePreviews = new Map(
     return [['mesure-' + measure.id, { version, context }] as const];
   }),
 );
+
+// Both catalogue indexes keep source order, including archived records.
+export const measureChartPositions = measures.flatMap((measure, index) =>
+  measurePreviews.has('mesure-' + measure.id) ? [index] : [],
+);

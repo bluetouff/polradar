@@ -168,6 +168,13 @@ export function catalogue<T>({
     const p = new URLSearchParams(filters);
     if (p.size) {
       if (page > 1) p.set('page', String(page));
+      if (
+        !localHistory &&
+        refinement &&
+        p.get('charts') === '1' &&
+        previousPage > 1
+      )
+        p.set('fromPage', String(previousPage));
       return base + '#' + p;
     }
     return pagePath(base, page) + (anchor ? '#resultats' : '');
@@ -367,6 +374,8 @@ export function catalogue<T>({
         el.checked = params.get(el.name) === el.value;
       else el.value = (params.get(el.name) ?? '').slice(0, 200);
     }
+    if (!localHistory && refinement?.checked)
+      previousPage = pageRange(initialTotal, params.get('fromPage')).page;
     onRestore?.(read());
     const pathPage =
       location.pathname.slice(base.length).match(/^page\/(\d+)\/$/)?.[1] ?? '1';
@@ -378,10 +387,12 @@ export function catalogue<T>({
     if (refinement.checked) previousPage = renderedPage;
     const page = refinement.checked ? 1 : previousPage;
     if (localHistory) remember(page, read());
+    else history.pushState(null, '', href(page, read()));
     void show(page);
   });
   function filter(push: boolean, focus = false) {
-    if (refinement) refinement.checked = false;
+    if (refinement && localHistory) refinement.checked = false;
+    else previousPage = 1;
     const params = read();
     if (localHistory) {
       if (push) remember(1, params);

@@ -196,7 +196,7 @@ for (const en of [false, true]) {
       }
     });
 
-    test('la déclaration datée reste distincte de l’objectif et absente du catalogue général', async ({
+    test('la déclaration datée reste distincte de l’objectif dans le thème et le catalogue', async ({
       page,
     }) => {
       const id = 'herlin-prelevements-obligatoires';
@@ -215,7 +215,13 @@ for (const en of [false, true]) {
       await expect(
         page.locator('a[href="' + record(id).split('#')[0] + '"]').first(),
       ).toBeVisible();
-      await expect(page.locator('[data-economy]')).toHaveCount(0);
+      const preview = page.locator(
+        'a[data-economy="speech"][href="' + record(id) + '"]',
+      );
+      await expect(preview).toBeVisible();
+      await expect(preview.locator('.figure b')).toHaveText(
+        en ? ['43.6%', '48%'] : ['43,6 %', '48 %'],
+      );
     });
   });
 }
