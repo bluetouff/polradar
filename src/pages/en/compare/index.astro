@@ -6,6 +6,7 @@ import Icon from '../../../components/Icon.astro';
 import EnglishPolicy from '../../../components/EnglishPolicy.astro';
 import ComparePicker from '../../../components/ComparePicker.astro';
 import ComparisonEconomy from '../../../components/ComparisonEconomy.astro';
+import ChartFilter from '../../../components/ChartFilter.astro';
 import { maxComparisonCandidates } from '../../../lib/compare-selection';
 import { englishQuestionTopics } from '../../../lib/english-questions';
 import { sourceCommit } from '../../../../scripts/release-revision.mjs';
@@ -273,6 +274,11 @@ const slots = Array.from(
       Comparison link
       <input readonly />
     </label>
+    <ChartFilter
+      language="en"
+      id="comparison-chart-filter"
+      controls="comparison-cards"
+    />
     <div
       class="comparison-tabs"
       role="tablist"
@@ -293,7 +299,7 @@ const slots = Array.from(
         </button>
       ))}
     </div>
-    <div class="en-columns">
+    <div class="en-columns" id="comparison-cards">
       {slots.map((entry, i) => (
         <section
           class="en-panel en-stack"

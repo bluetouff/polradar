@@ -13,8 +13,84 @@ for (const en of [false, true]) {
       : '/mesures/' + id + '/#repere-economique';
   const compare = root + '#comparaison?';
   const policy = en ? '.en-policy' : '.measure-content';
+  const filterName = en ? 'With charts' : 'Avec graphique';
 
   test.describe(root + ' · Cartes Économie', () => {
+    test('le filtre compte aussi les graphiques au-delà des premiers extraits et restaure les fiches', async ({
+      page,
+    }) => {
+      await page.goto(
+        compare + 'theme=' + theme + '&c=herlin%2Cphilippe&archives=1',
+      );
+      const filter = page.getByRole('checkbox', { name: filterName + ' 2' });
+      const rows = page.locator('#comparison-cards ' + policy + ':visible');
+      const more = page.locator('[data-compare-more] a').first();
+      const body = page.locator('.comparison-body').first();
+      await expect(filter).toBeVisible();
+      await expect(filter).toHaveAttribute('aria-controls', 'comparison-cards');
+      if (en) {
+        await expect(more).toBeVisible();
+        await expect(page.locator('[data-economy="speech"]')).toHaveCount(0);
+      } else {
+        await body.locator('summary').first().click();
+        await expect(body).toHaveJSProperty('open', false);
+      }
+      const original = await rows.count();
+      await filter.press('Space');
+      await expect(filter).toBeFocused();
+      await expect(filter).toBeChecked();
+      await expect(rows).toHaveCount(2);
+      await expect(rows.first().locator('.comparison-insight')).toHaveAttribute(
+        'href',
+        record(levies),
+      );
+      await expect(rows.last().locator('.comparison-insight')).toHaveAttribute(
+        'href',
+        record(deficit),
+      );
+      await expect(
+        page.locator(
+          '[data-compare-more]:visible, [data-scope="archive"]:visible',
+        ),
+      ).toHaveCount(0);
+      await filter.uncheck();
+      await expect(rows).toHaveCount(original);
+      if (en) {
+        await more.click();
+        await expect(page.locator('[data-economy="speech"]')).toBeVisible();
+        const expanded = await rows.count();
+        await filter.check();
+        await expect(rows).toHaveCount(2);
+        await filter.uncheck();
+        await expect(rows).toHaveCount(expanded);
+      } else {
+        await expect(body).toHaveJSProperty('open', false);
+      }
+    });
+
+    test('le compteur suit la sélection et disparaît quand la question ne contient aucun graphique', async ({
+      page,
+    }) => {
+      await page.goto(
+        compare + 'theme=' + theme + '&c=zemmour%2Cherlin%2Cphilippe',
+      );
+      const filter = page.locator('#comparison-chart-filter input');
+      await expect(filter).toHaveAccessibleName(filterName + ' 4');
+      await filter.check();
+      await expect(page.locator('.comparison-insight:visible')).toHaveCount(4);
+      await page.goto(
+        compare + 'question=climat-production-nucleaire&c=melenchon%2Clisnard',
+      );
+      await expect(
+        page.locator('#comparison-cards ' + policy).first(),
+      ).toBeVisible();
+      await expect(page.locator('#comparison-chart-filter')).toBeHidden();
+      await expect(page.locator('.comparison-insight')).toHaveCount(0);
+      await page.goBack();
+      await expect(filter).toBeVisible();
+      await expect(filter).not.toBeChecked();
+    });
+
     test('deux propositions de déficit gardent leur propre lien vers le graphique', async ({
       page,
     }) => {
@@ -72,6 +148,22 @@ for (const en of [false, true]) {
       const tabs = page.getByRole('tab');
       await tabs.last().click();
       await expect(card).toBeHidden();
+      const filter = page.getByRole('checkbox', { name: filterName + ' 1' });
+      await filter.press('Space');
+      await expect(tabs.first()).toHaveAttribute('aria-selected', 'true');
+      await expect(card).toBeVisible();
+      await expect(tabs.last()).toContainText('· 0');
+      await tabs.first().press('ArrowRight');
+      await expect(page.getByRole('tabpanel')).toContainText(
+        en ? 'No policies with charts' : 'Aucune mesure avec graphique',
+      );
+      await expect(
+        page.locator('#comparison-cards ' + policy + ':visible'),
+      ).toHaveCount(0);
+      await tabs.last().press('ArrowLeft');
+      await filter.press('Space');
+      await expect(tabs.last()).toHaveAttribute('aria-selected', 'true');
+      await expect(tabs.last()).not.toContainText('· 0');
       await tabs.first().click();
       await expect(card).toBeVisible();
     });
@@ -120,6 +212,34 @@ for (const en of [false, true]) {
   });
 }
 
+test('un chargement anglais en cours ne réintroduit pas de fiches sous le filtre', async ({
+  page,
+}) => {
+  const pending = Promise.withResolvers<void>();
+  const started = Promise.withResolvers<void>();
+  await page.route('**/en/compare/budget/herlin.json', async (route) => {
+    started.resolve();
+    await pending.promise;
+    await route.continue();
+  });
+  await page.goto('/en/compare/#comparaison?theme=budget&c=herlin%2Cphilippe');
+  const filter = page.getByRole('checkbox', { name: 'With charts 2' });
+  const panel = page.locator('[data-compare-panel]').first();
+  const more = panel.locator('[data-compare-more] a');
+  await expect(filter).toBeVisible();
+  await more.click();
+  await started.promise;
+  await filter.check();
+  pending.resolve();
+  await expect(panel.locator('[role=status]')).toHaveText('');
+  await expect(panel.locator('.en-policy')).toHaveCount(1);
+  await expect(filter).toBeFocused();
+  await filter.uncheck();
+  await expect(panel.locator('.en-policy')).toHaveCount(2);
+  await more.click();
+  await expect(panel.locator('[data-economy="speech"]')).toBeVisible();
+});
+
 test('une version antérieure ou une clé inconnue ne reprend pas la carte actuelle', async ({
   page,
 }) => {
@@ -136,4 +256,5 @@ test('une version antérieure ou une clé inconnue ne reprend pas la carte actue
   await expect(page.locator('[data-compare-status]')).toContainText('Showing');
   await expect(page.locator('.en-policy h3').first()).toContainText('2.5%');
   await expect(page.locator('.comparison-insight')).toHaveCount(0);
+  await expect(page.locator('#comparison-chart-filter')).toBeHidden();
 });

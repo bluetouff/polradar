@@ -4,6 +4,7 @@ import Base from '../layouts/Base.astro';
 import CandidatePortrait from '../components/CandidatePortrait.astro';
 import ComparePicker from '../components/ComparePicker.astro';
 import ComparisonEconomy from '../components/ComparisonEconomy.astro';
+import ChartFilter from '../components/ChartFilter.astro';
 import Icon from '../components/Icon.astro';
 import { candidates, themes, meta } from '../lib/data';
 import { questions, questionThemes } from '../lib/questions';
@@ -371,6 +372,11 @@ import '../styles/documentary-indicators.css';
     ></section>
     <div id="comparison-positions" hidden></div>
     <div id="comparison-metrics" class="metric-plots"></div>
+    <ChartFilter
+      language="fr"
+      id="comparison-chart-filter"
+      controls="comparison-cards"
+    />
     <nav class="comparison-jumps" aria-label="Candidats comparés" hidden></nav>
     <div
       id="comparison-tabs"
@@ -1030,6 +1036,9 @@ import '../styles/documentary-indicators.css';
     .comparison-grid :global(.comparison-card[data-inactive-candidate]) {
       display: none;
     }
+  }
+  #comparaison :global(#comparison-chart-filter) {
+    margin-block-start: 0.85rem;
   }
   #comparison-tabs {
     margin-block: 0.9rem 0.55rem;

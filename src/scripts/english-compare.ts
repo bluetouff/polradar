@@ -1,5 +1,6 @@
 import { englishSourceList } from './english-source-list';
-import { comparisonInsight } from './comparison-insight';
+import { comparisonInsight, reviewedVersions } from './comparison-insight';
+import { setupChartFilter } from './compare-chart-filter';
 import type { ComparisonPolicy } from '../lib/english-compare';
 import { bindComparisonTabs } from './comparison-tabs';
 import { initializeComparePicker } from './compare-picker';
@@ -22,6 +23,7 @@ type Selection = {
 type Records = {
   count: number;
   excerpts: ComparisonPolicy[];
+  additionalCharts?: ComparisonPolicy[];
   archives?: ComparisonPolicy[];
 };
 type QuestionResults = {
@@ -39,6 +41,7 @@ type More = {
   loading: boolean;
 };
 const policyPageSize = 12;
+const reviewed = new Set(reviewedVersions());
 
 const form = document.querySelector<HTMLFormElement>('[data-en-compare]')!;
 const choices = Array.from(
@@ -212,6 +215,11 @@ async function appendPolicies(panel: HTMLElement) {
   try {
     const records = await allPolicies(current);
     if (moreByPanel.get(panel) !== current) return;
+    // The filter may have been enabled while "Show more" was loading.
+    if (box.hidden) {
+      status.textContent = '';
+      return;
+    }
     const start = current.rendered;
     const cards = records
       .slice(start, start + policyPageSize)
@@ -256,23 +264,45 @@ function renderPanel(
   const positives = selection.question
     ? records.excerpts.filter((item) => !item.supplementary).length
     : records.count;
-  panel.querySelector<HTMLElement>('[data-compare-count]')!.textContent =
-    selection.question
-      ? positives
-        ? `${positives} ${positives === 1 ? 'documented answer' : 'documented answers'}`
-        : 'No documented answer to this question.'
-      : (records.count
-          ? records.count +
-            ' current ' +
-            (records.count === 1 ? 'record' : 'records') +
-            ' in the corpus'
-          : 'No current record for this topic.') +
-        (archived.length ? ` · ${archived.length} from the 2022 archive` : '');
-  panel
-    .querySelector<HTMLElement>('[data-compare-items]')!
-    .replaceChildren(...records.excerpts.map(renderPolicy));
+  const counter = panel.querySelector<HTMLElement>('[data-compare-count]')!;
+  counter.textContent = selection.question
+    ? positives
+      ? `${positives} ${positives === 1 ? 'documented answer' : 'documented answers'}`
+      : 'No documented answer to this question.'
+    : (records.count
+        ? records.count +
+          ' current ' +
+          (records.count === 1 ? 'record' : 'records') +
+          ' in the corpus'
+        : 'No current record for this topic.') +
+      (archived.length ? ` · ${archived.length} from the 2022 archive` : '');
+  const items = panel.querySelector<HTMLElement>('[data-compare-items]')!;
+  items.replaceChildren(...records.excerpts.map(renderPolicy));
   setMore(panel, id, selection, records.count + archived.length, records);
   tabs[index].textContent = name;
+  const charts = [
+    ...records.excerpts,
+    ...(records.additionalCharts ?? []),
+  ].filter((item) => reviewed.has(item.versionId));
+  const more = panel.querySelector<HTMLElement>('[data-compare-more]')!;
+  let original: Element[] = [];
+  let moreHidden: HTMLElement['hidden'] = true;
+  return {
+    counter,
+    tab: tabs[index],
+    matches: charts.length,
+    toggle(filtered: boolean) {
+      if (filtered) {
+        original = Array.from(items.children);
+        moreHidden = more.hidden;
+        items.replaceChildren(...charts.map(renderPolicy));
+        more.hidden = true;
+      } else {
+        items.replaceChildren(...original);
+        more.hidden = moreHidden;
+      }
+    },
+  };
 }
 
 function syncTabs() {
@@ -389,14 +419,18 @@ async function compare(selection: Selection, updateLocation: boolean) {
     const candidates = selection.candidates;
     if (data && candidates.some((id) => !data[id]))
       throw new Error('Candidate unavailable');
-    for (const [index, id] of candidates.entries()) {
+    const columns = candidates.map((id, index) => {
       const entries = subject?.candidates[id] ?? [];
-      renderPanel(
+      return renderPanel(
         index,
         id,
         selection,
         data?.[id] ?? { count: entries.length, excerpts: entries },
       );
+    });
+    for (const panel of panels.slice(candidates.length, visible)) {
+      moreByPanel.delete(panel);
+      panel.querySelector('[data-compare-items]')!.replaceChildren();
     }
     heading.textContent = label;
     summary.replaceChildren();
@@ -415,6 +449,14 @@ async function compare(selection: Selection, updateLocation: boolean) {
     visible = candidates.length;
     active = 0;
     syncTabs();
+    setupChartFilter(
+      columns,
+      () => active,
+      (index) => {
+        active = index;
+        syncTabs();
+      },
+    );
     const names = new Intl.ListFormat('en-GB').format(
       candidates.map((id) => candidateNames.get(id)!),
     );
