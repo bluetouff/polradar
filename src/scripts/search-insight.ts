@@ -10,9 +10,11 @@ const versions = new Map(
   ]),
 );
 
-export function catalogueInsight(
-  entry: Pick<SearchEntry, 'id' | 'type' | 'scope' | 'url'>,
-) {
+export const chartIds = new Set(versions.keys());
+
+type ChartEntry = Pick<SearchEntry, 'id' | 'type' | 'scope' | 'url'>;
+
+function catalogueVersion(entry: ChartEntry) {
   const version = versions.get(entry.id);
   if (
     !version ||
@@ -23,7 +25,16 @@ export function catalogueInsight(
   const root =
     document.documentElement.lang === 'en' ? '/en/records/' : '/mesures/';
   if (entry.url !== root + entry.id.slice('mesure-'.length) + '/') return;
-  return comparisonInsight(version);
+  return version;
+}
+
+export function hasChart(entry: ChartEntry) {
+  return !!catalogueVersion(entry);
+}
+
+export function catalogueInsight(entry: ChartEntry) {
+  const version = catalogueVersion(entry);
+  if (version) return comparisonInsight(version);
 }
 
 // A documentary answer may cite past versions or several passages from the

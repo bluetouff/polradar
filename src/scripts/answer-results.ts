@@ -1,5 +1,6 @@
 import { isPublicSourceUrl } from '../lib/source-url.mjs';
 import { focusResults } from './pager';
+import { answerChartFilter } from './search-charts';
 import { answerInsights } from './search-insight';
 import { anchor, date, el, number } from './ui';
 
@@ -573,6 +574,11 @@ export function documentaryAnswer() {
         ),
       ),
     );
+    const filter = answerChartFilter(
+      [...results.querySelectorAll<HTMLElement>(':scope > .answer-result')],
+      results.id,
+    );
+    if (filter) results.before(filter.label);
     results.start = 1 + (last?.options.offset ?? 0);
     correction.hidden = !items.length;
     if (absenceProof) paths.append(absenceProof);
@@ -752,6 +758,7 @@ export function documentaryAnswer() {
     retry.hidden = true;
     cancel.hidden = true;
     notice.textContent = '';
+    panel.querySelector('#answer-chart-filter')?.remove();
     results.replaceChildren();
     paths.replaceChildren();
     paths.hidden = true;

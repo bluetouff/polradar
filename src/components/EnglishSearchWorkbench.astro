@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Icon from './Icon.astro';
+import SearchChartTemplate from './SearchChartTemplate.astro';
 import EconomyTemplates from './ComparisonEconomy.astro';
 import { candidates } from '../lib/data';
 import { englishQuestionTopics } from '../lib/english-questions';
@@ -165,6 +166,7 @@ const examples = [
     </p>
     <p class="en-note" role="status" data-en-search-status></p>
     {!ask && <EconomyTemplates language="en" />}
+    {!ask && <SearchChartTemplate language="en" />}
     <noscript>
       <p>
         Live questions require JavaScript. Browse the{' '}
@@ -189,6 +191,7 @@ const examples = [
 
   <section
     class="en-stack"
+    id="en-search-results"
     data-en-answer
     aria-label="Search results"
     hidden

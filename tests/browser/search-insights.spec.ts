@@ -14,6 +14,98 @@ for (const en of [false, true]) {
   const row = en ? 'li' : '.advanced-result';
 
   test.describe(base + ' · Repères économiques', () => {
+    test('le filtre compte toute la sélection et restaure la page précédente', async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width: 320, height: 800 });
+      const full: string[] = [];
+      page.on('request', (request) => {
+        if (request.url().endsWith('/api/recherche.json'))
+          full.push(request.url());
+      });
+      await page.goto(base + '#type=mesure');
+      const results = page.locator(list);
+      const filter = page.getByRole('checkbox', {
+        name: en ? /With charts/ : /Avec graphique/,
+      });
+      const total = await page
+        .locator('template[data-economic-versions]')
+        .evaluateAll(
+          (nodes) =>
+            nodes.flatMap((node) =>
+              node.getAttribute('data-economic-versions')!.split(' '),
+            ).length,
+        );
+      expect(total).toBeGreaterThan(pageSize);
+      await expect(filter).toHaveAccessibleName(
+        (en ? 'With charts ' : 'Avec graphique ') + total,
+      );
+      const next = en
+        ? page.getByRole('button', { name: 'Next page' })
+        : page
+            .locator('#resultats [data-pager]')
+            .first()
+            .getByRole('link', { name: 'Page suivante' });
+      const titles = results.locator(en ? 'h3' : 'h2');
+      const first = await titles.first().innerText();
+      await next.press('Enter');
+      await expect(titles.first()).not.toHaveText(first);
+      const previous = await titles.allTextContents();
+      await filter.press('Space');
+      const cards = results.locator('[data-economy]');
+      await expect(cards).toHaveCount(pageSize);
+      await expect(filter).toBeFocused();
+      expect(
+        await page.evaluate(
+          () => document.documentElement.scrollWidth <= innerWidth,
+        ),
+      ).toBe(true);
+      const links = () =>
+        cards.evaluateAll((nodes) =>
+          nodes.map((node) => node.getAttribute('href')),
+        );
+      const unique = new Set(await links());
+      for (let start = pageSize; start < total; start += pageSize) {
+        const firstLink = await cards.first().getAttribute('href');
+        await next.press('Enter');
+        await expect(cards.first()).not.toHaveAttribute('href', firstLink!);
+        await expect(cards).toHaveCount(Math.min(pageSize, total - start));
+        for (const link of await links()) unique.add(link);
+      }
+      expect(unique.size).toBe(total);
+      for (const id of [spending, deficit, levies])
+        expect(unique.has(record(id) + fragment)).toBe(true);
+      await filter.press('Space');
+      await expect(titles).toHaveText(previous);
+      expect(full).toEqual([]);
+    });
+
+    test('le catalogue complet garde le même filtre sans décompression', async ({
+      page,
+    }) => {
+      await page.addInitScript(() => {
+        Object.defineProperty(window, 'DecompressionStream', {
+          value: undefined,
+        });
+      });
+      await page.goto(
+        base +
+          '#candidate=philippe&theme=fiscalite&type=mesure' +
+          (en ? '' : '&q=déficit'),
+      );
+      const filter = page.locator('#search-chart-filter input');
+      await expect(filter).toHaveAccessibleName(
+        en ? 'With charts 1' : 'Avec graphique 1',
+      );
+      await filter.check();
+      const results = page.locator(list);
+      await expect(results.locator(row)).toHaveCount(1);
+      await expect(results.locator('[data-economy]')).toHaveAttribute(
+        'href',
+        record(deficit) + fragment,
+      );
+    });
+
     test('les filtres et le retour à la liste conservent le bon graphique', async ({
       page,
     }) => {
@@ -73,6 +165,7 @@ for (const en of [false, true]) {
       await page.goto(base + '#type=source');
       await expect(results.locator(row).first()).toBeVisible();
       await expect(results.locator('[data-economy]')).toHaveCount(0);
+      await expect(page.locator('#search-chart-filter')).toBeHidden();
     });
 
     test('les passages répétés, archives et autres éditions ne dupliquent pas la carte', async ({
@@ -136,14 +229,46 @@ for (const en of [false, true]) {
         'href',
         record(deficit) + fragment,
       );
+      const filter = page.locator('#answer-chart-filter input');
+      await expect(filter).toHaveAccessibleName(
+        en ? 'With charts 1 On this page' : 'Avec graphique 1 Sur cette page',
+      );
+      await filter.press('Space');
+      await expect(answers.filter({ visible: true })).toHaveCount(1);
+      await expect(answers.nth(3)).toBeVisible();
+      await filter.press('Space');
+      await expect(answers.filter({ visible: true })).toHaveCount(5);
       edition = (sourceCommit[0] === 'a' ? 'b' : 'a').repeat(40);
       await query.fill('déficit public');
       await run.click();
       await expect(answers).toHaveCount(5);
       await expect(answers.locator('[data-economy]')).toHaveCount(0);
+      await expect(filter).toHaveCount(0);
     });
   });
 }
+
+test('les mots-clés filtrent aussi les graphiques hors de la première page', async ({
+  page,
+}) => {
+  await page.goto('/recherche/#q=déficit');
+  const results = page.locator('#search-results .advanced-result');
+  const filter = page.locator('#search-chart-filter input');
+  await expect(filter).toBeVisible();
+  const total = Number(
+    await page.locator('#search-chart-filter span').innerText(),
+  );
+  expect(total).toBeGreaterThan(0);
+  await filter.check();
+  await expect(results).toHaveCount(Math.min(pageSize, total));
+  await expect(results.locator('[data-economy]')).toHaveCount(
+    Math.min(pageSize, total),
+  );
+  await page.locator('#search-query').fill('zzzzzzzzzzzz');
+  await expect(page.locator('#search-count')).toHaveText('Aucun résultat');
+  await expect(filter).not.toBeChecked();
+  await expect(filter).toBeHidden();
+});
 
 test('la recherche par mots-clés conserve le contexte après le chiffre', async ({
   page,
@@ -154,6 +279,11 @@ test('la recherche par mots-clés conserve le contexte après le chiffre', async
   const proposal = page.locator('#search-results .advanced-result').filter({
     has: page.locator('[data-economy="perspectives"]'),
   });
+  const filter = page.locator('#search-chart-filter input');
+  await filter.check();
+  await expect(
+    page.locator('#search-results .advanced-result:not(:has([data-economy]))'),
+  ).toHaveCount(0);
   await expect(proposal).toContainText(
     'Les investissements du pôle bancaire sont présentés séparément.',
   );

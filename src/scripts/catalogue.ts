@@ -6,6 +6,7 @@ export interface CataloguePage<T> {
   rows: T[];
   range: PageRange;
   types: [string, number][];
+  chartCount?: number;
 }
 
 export type CatalogueProgress = 'loading' | 'preparing' | 'searching';
@@ -59,7 +60,12 @@ interface Options<T> {
   noun?: string;
   empty?: () => Node;
   discovery?: HTMLElement;
-  onResults?: (rows: T[], types?: [string, number][]) => void;
+  refinement?: HTMLInputElement;
+  onResults?: (
+    rows: T[],
+    types?: [string, number][],
+    chartCount?: number,
+  ) => void;
   onState?: (state: CatalogueState) => void;
   onSubmit?: (
     filters: URLSearchParams,
@@ -84,6 +90,7 @@ export function catalogue<T>({
   noun,
   empty,
   discovery,
+  refinement,
   onResults,
   onState,
   onSubmit,
@@ -311,7 +318,7 @@ export function catalogue<T>({
               : ' · Catalogue de secours'
             : ''),
       );
-      onResults?.(filtered ?? [], compact?.types);
+      onResults?.(filtered ?? [], compact?.types, compact?.chartCount);
       draw(range, (n) =>
         localHistory && filters.size
           ? base + '#resultats'
@@ -348,7 +355,9 @@ export function catalogue<T>({
       );
     }
   }
+  let previousPage = 1;
   function restore() {
+    previousPage = 1;
     const key = history.state?.searchStep;
     const stored = remembered(key);
     const params =
@@ -363,7 +372,16 @@ export function catalogue<T>({
       location.pathname.slice(base.length).match(/^page\/(\d+)\/$/)?.[1] ?? '1';
     void show(stored?.page ?? params.get('page') ?? pathPage);
   }
+  // A refinement outside the form changes only this list. Restore the
+  // reader's page when they return to the complete selection.
+  refinement?.addEventListener('change', () => {
+    if (refinement.checked) previousPage = renderedPage;
+    const page = refinement.checked ? 1 : previousPage;
+    if (localHistory) remember(page, read());
+    void show(page);
+  });
   function filter(push: boolean, focus = false) {
+    if (refinement) refinement.checked = false;
     const params = read();
     if (localHistory) {
       if (push) remember(1, params);

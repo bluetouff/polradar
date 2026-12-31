@@ -8,6 +8,8 @@ import { searchEntries } from '../lib/search';
 import PagedResults from '../components/PagedResults.astro';
 import Pager from '../components/Pager.astro';
 import SearchResultCards from '../components/SearchResultCards.astro';
+import ChartFilter from '../components/ChartFilter.astro';
+import SearchChartTemplate from '../components/SearchChartTemplate.astro';
 import EconomyTemplates from '../components/ComparisonEconomy.astro';
 import AnswerResults from '../components/AnswerResults.astro';
 import SearchQuery from '../components/SearchQuery.astro';
@@ -143,6 +145,7 @@ const recent = current
   </form>
   <AnswerResults queryId="search-query" catalogueId="resultats" />
   <EconomyTemplates language="fr" />
+  <SearchChartTemplate language="fr" />
   <section
     id="search-discovery"
     class="search-discovery"
@@ -255,6 +258,12 @@ const recent = current
     <p id="search-count" class="results-meta" role="status" aria-live="polite">
       {current.length} résultats
     </p>
+    <ChartFilter
+      language="fr"
+      id="search-chart-filter"
+      controls="search-results"
+      form="search-form"
+    />
     <div>
       <button
         type="button"
@@ -335,6 +344,9 @@ const recent = current
     padding-block: 0.6rem;
     cursor: pointer;
     font-weight: 600;
+  }
+  .search-toolbar {
+    flex-wrap: wrap;
   }
   .search-toolbar button:is(#export-csv, #export-json) {
     gap: 0.25rem;

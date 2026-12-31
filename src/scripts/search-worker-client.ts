@@ -8,6 +8,7 @@ export interface SearchWorkerRequest {
   id: number;
   fingerprint: string;
   filters: Record<string, string>;
+  chartIds: Set<string>;
   page: string | number | null;
 }
 export type SearchWorkerResponse =
@@ -18,7 +19,7 @@ export type SearchWorkerResponse =
 const idleLimit = 15000;
 const jobLimit = 60000;
 
-export function compactSearch() {
+export function compactSearch(chartIds: Set<string>) {
   const stamp = document.querySelector<HTMLMetaElement>(
     `meta[name="polradar-data"][data-path="/${compactSearchPath}"]`,
   );
@@ -122,6 +123,7 @@ export function compactSearch() {
         if (!worker) start();
         const request = {
           id: ++counter,
+          chartIds,
           fingerprint,
           filters: {
             ...Object.fromEntries(filters),

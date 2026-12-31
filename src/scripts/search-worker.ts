@@ -96,7 +96,9 @@ worker.addEventListener(
       if (index.fingerprint !== fingerprint)
         throw new DataEditionError('Édition de recherche différente');
       const select = await index.ready;
-      const rows = select(filters);
+      const matches = select(filters);
+      const charts = matches.filter((row) => event.data.chartIds.has(row.id));
+      const rows = filters.charts === '1' ? charts : matches;
       const range = pageRange(rows.length, page);
       const totals = new Map<string, number>();
       for (const { type } of rows)
@@ -113,6 +115,7 @@ worker.addEventListener(
           })),
           range,
           types: [...totals],
+          chartCount: charts.length,
         },
       } satisfies SearchWorkerResponse);
     } catch (error) {
