@@ -116,6 +116,7 @@
   }
   main .topic-atlas > .topic-card {
     display: grid;
+    grid-template-rows: auto 1fr auto;
     grid-template-columns: minmax(0, 1fr) auto;
     align-content: start;
     align-items: center;
@@ -189,7 +190,7 @@
   .topic-atlas .atlas-value {
     fill: var(--carbon-rule, #a1d6c9);
   }
-  .topic-atlas > a:focus-visible {
+  .topic-atlas .atlas-link:focus-visible::after {
     outline: 3px solid var(--carbon-signal, #1f667b);
     outline-offset: 3px;
   }

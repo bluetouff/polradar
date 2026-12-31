@@ -1,5 +1,7 @@
 ---
 import Icon from './Icon.astro';
+import ChartFilter from './ChartFilter.astro';
+import { topicBase, topicCharts } from '../lib/topic-charts';
 
 interface Props {
   entries: {
@@ -7,25 +9,71 @@ interface Props {
     label: string;
     short: string;
     count: number;
-    href: string;
+    slug: string;
   }[];
   language?: 'en' | 'fr';
 }
 const { entries, language = 'fr' } = Astro.props;
+const en = language === 'en';
 const maximum = Math.max(1, ...entries.map(({ count }) => count));
+const topics = entries.map((entry) => ({
+  ...entry,
+  charts: topicCharts.get(entry.id)?.length ?? 0,
+}));
+const total = topics.filter(({ charts }) => charts > 0).length;
 ---
 
-<div class="topic-grid topic-atlas">
-  {entries.map(({ id, label, short, count, href }) => (
-    <a class="topic-card" href={href}>
+{total > 0 && (
+  <div class="atlas-filter">
+    <ChartFilter
+      language={language}
+      id="atlas-chart-filter"
+      controls="topic-list"
+      count={total}
+    />
+    <span role="status">
+      <span class="atlas-all">
+        {entries.length} {en ? 'topics' : 'thèmes'}
+      </span>
+      <span class="atlas-filtered">
+        {en
+          ? `${total} of ${entries.length} topics`
+          : `${total} thème${total > 1 ? 's' : ''} sur ${entries.length}`}
+      </span>
+    </span>
+  </div>
+)}
+<div id="topic-list" class="topic-grid topic-atlas">
+  {topics.map(({ id, label, short, count, slug, charts }) => (
+    <article class="topic-card" data-with-charts={charts > 0 ? '' : undefined}>
       <div class="atlas-heading">
         <Icon name={id} />
-        <h2>{label}</h2>
+        <h2 id={'title-' + id}>
+          <a
+            class="atlas-link"
+            href={topicBase(language, slug)}
+            aria-labelledby={`title-${id} summary-${id} count-${id}`}
+          >
+            {label}
+          </a>
+        </h2>
       </div>
-      <p>{short}</p>
-      <span class="atlas-count">
-        <b>{count}</b>{' '}
-        {language === 'en' ? (count === 1 ? 'record' : 'records') : 'fiches'}
+      <p>
+        <span id={'summary-' + id}>{short}</span>
+        {charts > 0 && (
+          <a
+            class="atlas-charts"
+            href={topicBase(language, slug, true) + '#resultats'}
+            aria-describedby={'title-' + id}
+          >
+            <Icon name="markets" />
+            {charts} {en ? 'with charts' : 'avec graphique'}
+            <Icon name="arrow" />
+          </a>
+        )}
+      </p>
+      <span class="atlas-count" id={'count-' + id}>
+        <b>{count}</b> {en ? (count === 1 ? 'record' : 'records') : 'fiches'}
       </span>
       <svg
         viewBox={`0 0 ${maximum} 4`}
@@ -36,6 +84,94 @@ const maximum = Math.max(1, ...entries.map(({ count }) => count));
         <rect class="atlas-track" width={maximum} height="4" />
         <rect class="atlas-value" width={count} height="4" />
       </svg>
-    </a>
+    </article>
   ))}
 </div>
+
+<script>
+  const filter = document.querySelector<HTMLInputElement>(
+    '#atlas-chart-filter input',
+  );
+  if (filter) {
+    const restore = () => {
+      filter.checked =
+        new URLSearchParams(location.hash.slice(1)).get('charts') === '1';
+    };
+    filter.addEventListener('change', () => {
+      const url = new URL(location.href);
+      url.hash = filter.checked ? 'charts=1' : '';
+      history.pushState(null, '', url);
+    });
+    window.addEventListener('popstate', restore);
+    window.addEventListener('hashchange', restore);
+    restore();
+  }
+</script>
+
+<style>
+  .atlas-filter {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem 1rem;
+    margin-block: 0.8rem;
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+  .atlas-filter :global(.chart-filter) {
+    margin: 0;
+  }
+  @supports not selector(:has(*)) {
+    .atlas-filter {
+      display: none;
+    }
+  }
+  .atlas-filtered,
+  .atlas-filter:has(:global(input:checked)) .atlas-all,
+  .atlas-filter:has(:global(input:checked))
+    + .topic-atlas
+    > .topic-card:not([data-with-charts]) {
+    display: none;
+  }
+  .atlas-filter:has(:global(input:checked)) .atlas-filtered {
+    display: inline;
+  }
+  .topic-card {
+    position: relative;
+  }
+  .atlas-link {
+    color: inherit;
+    text-decoration: none;
+  }
+  .atlas-link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: var(--card-radius);
+  }
+  .atlas-charts {
+    position: relative;
+    display: flex;
+    width: fit-content;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    align-items: center;
+    gap: 0.35rem;
+    margin-top: 0.5rem;
+    padding: 0.36rem 0.5rem;
+    border-radius: 0.4rem;
+    background: #d7eee6;
+    color: #174e43;
+    text-decoration: none;
+    font: 600 0.8rem/1.3 var(--sans);
+    font-variant-numeric: tabular-nums;
+  }
+  .atlas-charts :global(.icon) {
+    flex: none;
+    width: 1rem;
+    height: 1rem;
+  }
+  .atlas-charts:is(:hover, :focus-visible) {
+    text-decoration: underline;
+  }
+</style>

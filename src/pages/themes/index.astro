@@ -11,7 +11,7 @@ for (const measure of measures) {
 const entries = themes.map((theme) => ({
   ...theme,
   count: counts.get(theme.id) ?? 0,
-  href: '/themes/' + theme.id + '/',
+  slug: theme.id,
 }));
 ---
 
