@@ -1,6 +1,7 @@
 ---
 import PagedResults from '../../components/PagedResults.astro';
 import Base from '../../layouts/Base.astro';
+import ChartFilter from '../../components/ChartFilter.astro';
 import CandidateCard from '../../components/CandidateCard.astro';
 import Icon from '../../components/Icon.astro';
 import {
@@ -80,7 +81,14 @@ const statuses = [
         </label>
       </div>
     </details>
-    <p role="status" data-candidate-status aria-live="polite"></p>
+    <div class="registry-summary">
+      <ChartFilter
+        language="fr"
+        id="registry-chart-filter"
+        controls="candidate-list"
+      />
+      <p role="status" data-candidate-status aria-live="polite"></p>
+    </div>
     <div
       class="registry-view"
       role="group"
