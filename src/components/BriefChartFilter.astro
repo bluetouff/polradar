@@ -1,0 +1,111 @@
+---
+import ChartFilter from './ChartFilter.astro';
+import EconomyPreview from './EconomyPreview.astro';
+import { briefEconomy } from '../lib/economy-context';
+import { formatDate } from '../lib/data';
+import { englishDate } from '../lib/english';
+
+interface Props {
+  language: 'fr' | 'en';
+  items: {
+    article: { id: string; data: { published: string; title: string } };
+    event: { candidates: string[] };
+    href: string;
+  }[];
+}
+const { language, items } = Astro.props;
+const en = language === 'en';
+const date = en ? englishDate : formatDate;
+const fragment = en ? '#economic-context' : '#repere-economique';
+const charts = items.flatMap(({ article, event, href }) => {
+  const { published, title } = article.data;
+  const context = briefEconomy(article.id, event.candidates, published);
+  return context ? [{ title, published, href, context }] : [];
+});
+---
+
+{charts.length ? (
+  <div class="brief-views">
+    <ChartFilter
+      {language}
+      id="brief-chart-filter"
+      controls="brief-standard brief-charts"
+      count={charts.length}
+    />
+    <div id="brief-standard">
+      <slot />
+    </div>
+    <ul id="brief-charts" role="list">
+      {charts.map(({ title, published, href, context }) => (
+        <li>
+          <a href={href}>
+            <time datetime={published}>{date(published)}</time>
+            {title}
+          </a>
+          <EconomyPreview
+            {language}
+            {context}
+            href={href + fragment}
+            title={
+              en
+                ? 'Open the chart and sources in the brief'
+                : 'Voir le graphique et ses sources dans la brève'
+            }
+          />
+        </li>
+      ))}
+    </ul>
+  </div>
+) : (
+  <slot />
+)}
+
+<style>
+  .brief-views :global(#brief-chart-filter) {
+    margin-bottom: 0.8rem;
+  }
+  @supports not selector(:has(*)) {
+    .brief-views :global(#brief-chart-filter) {
+      display: none;
+    }
+  }
+  #brief-charts,
+  .brief-views:has(:global(#brief-chart-filter input:checked)) #brief-standard {
+    display: none;
+  }
+  .brief-views:has(:global(#brief-chart-filter input:checked)) #brief-charts {
+    display: grid;
+  }
+  #brief-charts {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr));
+    gap: 1.15rem 1rem;
+  }
+  li {
+    display: grid;
+    grid-template-rows: 1fr auto;
+    gap: 0.65rem;
+    min-width: 0;
+    padding-top: 0.65rem;
+    border-top: 1px solid var(--line);
+  }
+  li > a {
+    color: var(--ink);
+    font: 550 1.15rem/1.22 var(--serif);
+    letter-spacing: -0.015em;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+  li > a:is(:hover, :focus-visible) {
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
+  time {
+    display: block;
+    color: var(--muted);
+    font: 550 0.8rem/1.4 var(--sans);
+    margin-bottom: 0.3rem;
+  }
+</style>

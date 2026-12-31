@@ -9,6 +9,7 @@ interface Props {
   context: EconomyContext;
   // The comparator supplies the link when it clones a template for a record.
   href?: string;
+  title?: string;
 }
 const { context, href } = Astro.props;
 const en = Astro.props.language === 'en';
@@ -68,10 +69,13 @@ const [heading, icon] = headings[kind];
   href={href}
   class="comparison-insight"
   data-economy={kind}
-  title={t(
-    'Voir la carte et ses sources sur la fiche',
-    'Open the chart and sources on the policy record',
-  )}
+  title={
+    Astro.props.title ??
+    t(
+      'Voir la carte et ses sources sur la fiche',
+      'Open the chart and sources on the policy record',
+    )
+  }
 >
   <span class="caption">
     <Icon name={icon} />
