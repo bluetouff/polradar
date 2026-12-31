@@ -18,10 +18,125 @@ for (const en of [false, true]) {
       ? '/en/records/' + id + '/#economic-context'
       : '/mesures/' + id + '/#repere-economique';
 
+  const charts = base + (en ? 'with-charts/' : 'avec-graphique/');
+  const filterName = en ? 'With charts' : 'Avec graphique';
+  const next = en ? 'Next page' : 'Page suivante';
+  const selector = en
+    ? '.en-columns > .en-policy'
+    : '.measure-list > .measure-row';
+
+  test(
+    base + ' · filtrer tout le thème et retrouver sa page de départ',
+    async ({ page }) => {
+      await page.setViewportSize({ width: 320, height: 800 });
+      const start = pagePath(base, 6);
+      await page.goto(start + '#resultats');
+      const results = page.locator('#resultats');
+      await expect(results).toBeFocused();
+      const filter = page.locator('#topic-chart-filter');
+      const rows = page.locator('#resultats').locator(selector);
+      const previous = await rows.locator('h3').allTextContents();
+      const total = Number(await filter.locator('span').innerText());
+      expect(total).toBeGreaterThan(pageSize);
+      await expect(filter).toHaveAccessibleName(filterName + ' ' + total);
+      await filter.press('Enter');
+      await expect(page).toHaveURL(charts + '?fromPage=6#resultats');
+      await expect(filter).toHaveAccessibleName(
+        new RegExp(en ? 'Remove filter' : 'Retirer le filtre'),
+      );
+      await expect(page.locator('meta[name=robots]')).toHaveAttribute(
+        'content',
+        /noindex/,
+      );
+      await expect(results).toBeFocused();
+      await expect(results).toHaveAttribute('data-total', String(total));
+      const links: (string | null)[] = [];
+      for (let offset = 0; offset < total; offset += pageSize) {
+        if (offset)
+          await results
+            .getByRole('link', { name: next })
+            .first()
+            .press('Enter');
+        const size = Math.min(pageSize, total - offset);
+        await expect(rows).toHaveCount(size);
+        await expect(results).toBeFocused();
+        const cards = rows.locator('a[data-economy]');
+        await expect(cards).toHaveCount(size);
+        links.push(
+          ...(await cards.evaluateAll((nodes) =>
+            nodes.map((node) => node.getAttribute('href')),
+          )),
+        );
+        await expect(filter).toHaveJSProperty(
+          'href',
+          new URL(start + '#resultats', page.url()).href,
+        );
+        expect(
+          await page.evaluate(
+            () => document.documentElement.scrollWidth <= innerWidth,
+          ),
+        ).toBe(true);
+      }
+      expect(new Set(links).size).toBe(total);
+      for (const id of [
+        'philippe-fiscalite-1',
+        'herlin-prelevements-obligatoires',
+        'retailleau-trajectoire-depenses-2032',
+      ])
+        expect(links).toContain(record(id));
+      await page.reload();
+      await filter.click();
+      await expect(page).toHaveURL(start + '#resultats');
+      await expect(rows.locator('h3')).toHaveText(previous);
+      await page.goto(en ? '/en/topics/pensions/' : '/themes/retraites/');
+      await expect(filter).toHaveCount(0);
+    },
+  );
+
+  test(base + ' · un retour invalide reste sur le thème', async ({ page }) => {
+    await page.goto(charts + '?fromPage=9999999');
+    await expect(page.locator('#topic-chart-filter')).toHaveAttribute(
+      'href',
+      base + '#resultats',
+    );
+  });
+
   test.describe(base + ' · Cartes Économie', () => {
     test.use({
       javaScriptEnabled: false,
       viewport: { width: 320, height: 800 },
+    });
+
+    test('le filtre et la langue suivent la pagination sans JavaScript', async ({
+      page,
+    }) => {
+      await page.goto(base);
+      await page.locator('#topic-chart-filter').press('Enter');
+      await expect(page).toHaveURL(charts + '#resultats');
+      // Wait for native fragment focus before moving it to the next link.
+      await expect(page.locator('#resultats')).toBeFocused();
+      const rows = page.locator('#resultats').locator(selector);
+      await expect(rows.locator('a[data-economy]')).toHaveCount(pageSize);
+      await page.getByRole('link', { name: next }).first().press('Enter');
+      await expect(page).toHaveURL(pagePath(charts, 2) + '#resultats');
+      await expect(page.locator('#resultats')).toBeFocused();
+      const ids = await rows.evaluateAll((items) =>
+        items.map((item) => item.id),
+      );
+      const other = en
+        ? '/themes/fiscalite/avec-graphique/'
+        : '/en/topics/budget/with-charts/';
+      await page.locator('.masthead-languages .language-switch').press('Enter');
+      await expect(page).toHaveURL(pagePath(other, 2));
+      expect(
+        await page
+          .locator('#resultats article[id]')
+          .evaluateAll((items) => items.map((item) => item.id)),
+      ).toEqual(ids);
+      await page.locator('#topic-chart-filter').press('Enter');
+      await expect(page).toHaveURL(
+        (en ? '/themes/fiscalite/' : '/en/topics/budget/') + '#resultats',
+      );
     });
 
     test('la carte suit le chiffre, puis le clavier ouvre le graphique de la fiche', async ({

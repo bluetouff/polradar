@@ -2,13 +2,15 @@
 import Base from '../../layouts/Base.astro';
 import MeasureCard from '../../components/MeasureCard.astro';
 import EconomyPreview from '../../components/EconomyPreview.astro';
-import { measureEconomy } from '../../lib/economy-context';
+import { measurePreviews } from '../../lib/measure-previews';
+import TopicChartFilter from '../../components/TopicChartFilter.astro';
+import { topicBase, topicCharts } from '../../lib/topic-charts';
 import MetricPlot from '../../components/MetricPlot.astro';
 import EconomicStatementLinks from '../../components/EconomicStatementLinks.astro';
 import { statements } from '../../lib/economy-data';
 import FollowButton from '../../components/FollowButton.astro';
 import Icon from '../../components/Icon.astro';
-import { candidateById, themes, measures } from '../../lib/data';
+import { themes, measures } from '../../lib/data';
 import PagedResults from '../../components/PagedResults.astro';
 import { englishTopics } from '../../lib/english';
 import { pagePath, pageRange } from '../../lib/pagination';
@@ -17,6 +19,7 @@ import { questions } from '../../lib/questions';
 interface Props {
   theme: (typeof themes)[number];
   page?: number;
+  chartsOnly?: boolean;
 }
 export function getStaticPaths() {
   return themes.map((theme) => ({
@@ -24,10 +27,12 @@ export function getStaticPaths() {
     props: { theme },
   }));
 }
-const { theme, page = 1 } = Astro.props;
-const records = measures.filter(
+const { theme, page = 1, chartsOnly = false } = Astro.props;
+const all = measures.filter(
   (e) => e.theme === theme.id && e.scope !== 'archive',
 );
+const charts = topicCharts.get(theme.id) ?? [];
+const records = chartsOnly ? charts : all;
 const range = pageRange(records.length, page);
 const englishTopic = englishTopics.find(({ id }) => id === theme.id);
 const retirementOverview = theme.id === 'retraites' && page === 1;
@@ -79,13 +84,15 @@ const everydayTool = everydayTools[theme.id];
 ---
 
 <Base
+  noindex={chartsOnly}
   alternatePath={
-    englishTopic && pagePath('/en/topics/' + englishTopic.slug + '/', page)
+    englishTopic &&
+    pagePath(topicBase('en', englishTopic.slug, chartsOnly), page)
   }
   title={
-    retirementOverview
+    retirementOverview && !chartsOnly
       ? 'Retraites : les propositions pour la présidentielle 2027'
-      : `${theme.label} : les propositions${page > 1 ? ' · page ' + page : ''}`
+      : `${theme.label} : les propositions${chartsOnly ? ' avec graphique' : ''}${page > 1 ? ' · page ' + page : ''}`
   }
   description={
     retirementOverview
@@ -163,18 +170,24 @@ const everydayTool = everydayTools[theme.id];
       showSpeaker
     />
   )}
-  {page === 1 && <MetricPlot measures={records} />}
+  {page === 1 && <MetricPlot measures={all} />}
   <PagedResults
-    base={`/themes/${theme.id}/`}
+    base={topicBase('fr', theme.id, chartsOnly)}
     total={records.length}
     page={page}
   >
+    <TopicChartFilter
+      slot="filters"
+      language="fr"
+      slug={theme.id}
+      {page}
+      total={all.length}
+      count={charts.length}
+      active={chartsOnly}
+    />
     <div class="measure-list">
       {records.slice(range.start, range.end).map((measure) => {
-        const context = measureEconomy(
-          measure,
-          candidateById(measure.candidate),
-        );
+        const context = measurePreviews.get('mesure-' + measure.id)?.context;
         return (
           <MeasureCard {measure} showAuthor linkable>
             {context && (

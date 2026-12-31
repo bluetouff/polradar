@@ -1,0 +1,19 @@
+---
+import Theme from '../../[id].astro';
+import { themes } from '../../../../lib/data';
+import { pagesFor } from '../../../../lib/pagination';
+import { topicCharts } from '../../../../lib/topic-charts';
+
+export function getStaticPaths() {
+  return themes.flatMap((theme) => {
+    const charts = topicCharts.get(theme.id);
+    if (!charts) return [];
+    return pagesFor(charts.length).map((page) => ({
+      params: { id: theme.id, page: page === 1 ? undefined : 'page/' + page },
+      props: { theme, page },
+    }));
+  });
+}
+---
+
+<Theme {...Astro.props} chartsOnly />

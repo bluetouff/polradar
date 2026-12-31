@@ -112,6 +112,7 @@ const visible = records.slice(range.start, range.end).map((measure) => {
   </>
 )}
 <PagedResults base={base} page={page} total={records.length} language="en">
+  <slot name="filters" slot="filters" />
   <div
     class="en-columns"
     id={base === '/en/proposals/' ? 'en-proposal-results' : undefined}

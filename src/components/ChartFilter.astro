@@ -6,23 +6,42 @@ interface Props {
   id?: string;
   controls?: string;
   form?: string;
+  link?: { href: string; active: boolean; count: number };
 }
-const { language, id, controls, form } = Astro.props;
+const { language, id, controls, form, link } = Astro.props;
+const label = language === 'en' ? 'With charts' : 'Avec graphique';
+const remove = language === 'en' ? 'Remove filter' : 'Retirer le filtre';
 ---
 
-<label class="chart-filter" {id} hidden>
-  <input
-    type="checkbox"
-    {form}
-    name={form ? 'charts' : undefined}
-    value="1"
-    aria-controls={controls}
-  />
-  <Icon name="markets" />
-  {language === 'en' ? 'With charts' : 'Avec graphique'}
-  <span></span>
-  <slot />
-</label>
+{link ? (
+  <a
+    {id}
+    class:list={['chart-filter', { active: link.active }]}
+    href={link.href}
+    aria-label={
+      link.active ? label + ' ' + link.count + ' · ' + remove : undefined
+    }
+  >
+    <Icon name="markets" />
+    {label}
+    <span>{link.count}</span>
+    {link.active && <b aria-hidden="true">×</b>}
+  </a>
+) : (
+  <label class="chart-filter" {id} hidden>
+    <input
+      type="checkbox"
+      {form}
+      name={form ? 'charts' : undefined}
+      value="1"
+      aria-controls={controls}
+    />
+    <Icon name="markets" />
+    {label}
+    <span></span>
+    <slot />
+  </label>
+)}
 
 <style>
   .chart-filter {
@@ -41,6 +60,16 @@ const { language, id, controls, form } = Astro.props;
     font: 600 0.87rem/1.3 var(--sans);
     cursor: pointer;
   }
+  a.chart-filter {
+    text-decoration: none;
+  }
+  a.chart-filter:hover {
+    border-color: currentColor;
+  }
+  .chart-filter b {
+    font: 500 1.15rem/1 var(--sans);
+  }
+  .chart-filter.active,
   .chart-filter:has(:checked) {
     background: #143b43;
     color: white;
