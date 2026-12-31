@@ -11,6 +11,7 @@ interface Props {
   showAuthor?: boolean;
   linkable?: boolean;
   sourceFirst?: boolean;
+  onProfile?: boolean;
   level?: 'h3' | 'h4';
 }
 const {
@@ -52,8 +53,8 @@ const portrait = showAuthor && !collective;
   )}
   <div class="measure-content">
     <div class="measure-meta">
-      {collective ? (
-        <strong>{collective}</strong>
+      {collective || Astro.props.onProfile ? (
+        <strong>{collective || candidate.name}</strong>
       ) : (
         <a href={`/candidats/${candidate.id}/`}>{candidate.name}</a>
       )}

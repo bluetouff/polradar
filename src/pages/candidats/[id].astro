@@ -6,6 +6,9 @@ import Base from '../../layouts/Base.astro';
 import MeasureCard from '../../components/MeasureCard.astro';
 import CandidateProgrammeOverview from '../../components/CandidateProgrammeOverview.astro';
 import EconomyContext from '../../components/EconomyContext.astro';
+import CandidateChartFilter from '../../components/CandidateChartFilter.astro';
+import EconomyPreview from '../../components/EconomyPreview.astro';
+import { measurePreviews } from '../../lib/measure-previews';
 import { candidateEconomy } from '../../lib/economy-context';
 import CandidateProfileHeading from '../../components/CandidateProfileHeading.astro';
 import CandidateProfileNav from '../../components/CandidateProfileNav.astro';
@@ -244,6 +247,11 @@ const searchProfile = searchProfiles[candidate.id];
       <span id="mesures-du-profil" aria-hidden="true"></span>
       {current.length ? (
         <PagedResults total={current.length} footerOnly>
+          <CandidateChartFilter
+            slot="filters"
+            language="fr"
+            controls="resultats"
+          />
           <div data-document-list>
             {documented.map((theme) => (
               <section
@@ -260,9 +268,27 @@ const searchProfile = searchProfiles[candidate.id];
                   </span>
                 </header>
                 <div class="measure-list">
-                  {theme.items.map((item) => (
-                    <MeasureCard measure={item} level="h4" sourceFirst />
-                  ))}
+                  {theme.items.map((item) => {
+                    const context = measurePreviews.get(
+                      'mesure-' + item.id,
+                    )?.context;
+                    return (
+                      <MeasureCard
+                        measure={item}
+                        level="h4"
+                        sourceFirst
+                        onProfile
+                      >
+                        {context && (
+                          <EconomyPreview
+                            language="fr"
+                            {context}
+                            href={`/mesures/${item.id}/#repere-economique`}
+                          />
+                        )}
+                      </MeasureCard>
+                    );
+                  })}
                 </div>
               </section>
             ))}

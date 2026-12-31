@@ -3,6 +3,9 @@ import { sourceDestination } from '../../../lib/source-destination.mjs';
 import Base from '../../../layouts/Base.astro';
 import CandidateProgrammeOverview from '../../../components/CandidateProgrammeOverview.astro';
 import EconomyContext from '../../../components/EconomyContext.astro';
+import CandidateChartFilter from '../../../components/CandidateChartFilter.astro';
+import EconomyPreview from '../../../components/EconomyPreview.astro';
+import { measurePreviews } from '../../../lib/measure-previews';
 import { candidateEconomy } from '../../../lib/economy-context';
 import CandidateProfileHeading from '../../../components/CandidateProfileHeading.astro';
 import CandidateProfileNav from '../../../components/CandidateProfileNav.astro';
@@ -67,15 +70,27 @@ const summary = philippot
 const hasAssetDeclarations = patrimoineProfiles.some(
   ({ id }) => id === candidate.id,
 );
+const records = measures.filter(({ candidate: id }) => id === candidate.id);
+const charts = records.flatMap((measure) => {
+  const preview = measurePreviews.get('mesure-' + measure.id);
+  return preview
+    ? [{ ...preview, theme: measure.theme, policy: englishPolicy(measure) }]
+    : [];
+});
 const coverage = englishTopics
-  .map((topic) => ({
-    ...topic,
-    ...englishPolicySelection(candidate.id, topic.id),
-  }))
+  .map((topic) => {
+    const { count, excerpts } = englishPolicySelection(candidate.id, topic.id);
+    // Keep the normal two excerpts, but make later reviewed policies available to the filter.
+    const extra = charts.filter(
+      ({ theme, version }) =>
+        theme === topic.id &&
+        !excerpts.some((item) => item.versionId === version),
+    );
+    return { ...topic, count, excerpts, extra };
+  })
   .filter(({ count }) => count > 0);
 const firstTopic = coverage.find(({ excerpts }) => excerpts.length)?.id;
 const currentCount = coverage.reduce((count, topic) => count + topic.count, 0);
-const records = measures.filter(({ candidate: id }) => id === candidate.id);
 const economyContext = candidateEconomy(candidate, records, 'en');
 const archives = records.filter(({ scope }) => scope === 'archive');
 const answers = englishQuestions.filter(({ original }) =>
@@ -187,9 +202,12 @@ const measuresById = new Map(measures.map((measure) => [measure.id, measure]));
           Policy record by topic
         </h2>
       </div>
+      {coverage.length > 0 && (
+        <CandidateChartFilter language="en" controls="policy-topic-list" />
+      )}
       {coverage.length ? (
         <ul id="policy-topic-list" class="en-list en-topics" role="list">
-          {coverage.map(({ id, slug, label, count, excerpts }) => (
+          {coverage.map(({ id, slug, label, count, excerpts, extra }) => (
             <li id={'theme-' + id}>
               {excerpts.length ? (
                 <details open={id === firstTopic}>
@@ -197,9 +215,28 @@ const measuresById = new Map(measures.map((measure) => [measure.id, measure]));
                     <Icon name={id} />
                     {label} <span class="en-chip">{count}</span>
                   </summary>
-                  {excerpts.map((item) => (
-                    <EnglishPolicy item={item} sourceFirst />
-                  ))}
+                  {[...excerpts, ...extra.map(({ policy }) => policy)].map(
+                    (item, index) => {
+                      const chart = charts.find(
+                        ({ version }) => version === item.versionId,
+                      );
+                      return (
+                        <EnglishPolicy
+                          {item}
+                          sourceFirst
+                          hidden={index >= excerpts.length}
+                        >
+                          {chart && item.recordHref && (
+                            <EconomyPreview
+                              language="en"
+                              context={chart.context}
+                              href={item.recordHref + '#economic-context'}
+                            />
+                          )}
+                        </EnglishPolicy>
+                      );
+                    },
+                  )}
                   {count > excerpts.length && (
                     <a
                       class="en-action"

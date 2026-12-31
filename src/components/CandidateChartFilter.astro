@@ -1,0 +1,94 @@
+---
+import ChartFilter from './ChartFilter.astro';
+
+interface Props {
+  language: 'fr' | 'en';
+  controls: string;
+}
+const { language, controls } = Astro.props;
+---
+
+<ChartFilter {language} {controls} id="candidate-chart-filter" />
+
+<script>
+  const label = document.querySelector<HTMLElement>('#candidate-chart-filter');
+  if (label) {
+    const input = label.querySelector('input')!;
+    const list = document.getElementById(input.getAttribute('aria-controls')!)!;
+    const total = list.querySelectorAll('.comparison-insight').length;
+    const groups = list.querySelectorAll<HTMLElement>(
+      '[data-page-group], :scope > li',
+    );
+    input.checked = false;
+    label.querySelector('span')!.textContent = String(total);
+    label.hidden = !total;
+
+    // Keep the French page and the English disclosures exactly as the reader left them.
+    const restore: (() => void)[] = [];
+    function clear() {
+      input.checked = false;
+      for (const reset of restore.splice(0)) reset();
+    }
+
+    function setHidden(node: HTMLElement, hidden: boolean) {
+      const previous = node.hidden;
+      if (previous === hidden) return;
+      restore.push(() => {
+        node.hidden = previous;
+      });
+      node.hidden = hidden;
+    }
+
+    input.addEventListener('change', () => {
+      if (!input.checked) return clear();
+      for (const pager of list.querySelectorAll<HTMLElement>(
+        ':scope > [data-pager]',
+      ))
+        setHidden(pager, true);
+      for (const group of groups) {
+        const count = group.querySelectorAll('.comparison-insight').length;
+        setHidden(group, !count);
+        if (!count) continue;
+        const details =
+          group.querySelector<HTMLDetailsElement>(':scope > details');
+        if (details) {
+          const open = details.open;
+          restore.push(() => {
+            details.open = open;
+          });
+          details.open = true;
+        }
+        const badge = group.querySelector<HTMLElement>(
+          '.candidate-theme-heading span, summary .en-chip',
+        )!;
+        const original = badge.textContent;
+        restore.push(() => {
+          badge.textContent = original;
+        });
+        badge.textContent = details
+          ? String(count)
+          : count + (count === 1 ? ' fiche' : ' fiches');
+        for (const row of group.querySelectorAll<HTMLElement>(
+          '.measure-row, .en-policy',
+        ))
+          setHidden(row, !row.querySelector('.comparison-insight'));
+      }
+    });
+
+    // Restore before document-pages and the English topic links resolve their target.
+    window.addEventListener('popstate', clear, true);
+    window.addEventListener('hashchange', clear, true);
+    document
+      .querySelector('.profile-theme-nav')
+      ?.addEventListener('click', (event) => {
+        if (event.target instanceof Element && event.target.closest('a'))
+          clear();
+      });
+  }
+</script>
+
+<style>
+  :global(.candidate-dossier #candidate-chart-filter) {
+    margin-block-start: 0.45rem;
+  }
+</style>
