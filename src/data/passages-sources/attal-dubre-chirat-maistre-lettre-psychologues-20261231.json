@@ -1,0 +1,65 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://attalpresident.fr/actualites/psychologues-courrier-gabriel-attal-sante-mentale",
+  "sha256Original": "71381cc8b7ba97183eef79a89c8f0b39fca90d00d14617acc7c1abcca24af6d7",
+  "passages": [
+    {
+      "texte": "déverrouiller les contraintes de Mon Soutien Psy",
+      "repere": "Premier point des propositions du courrier, sur l’accès à Mon Soutien Psy et le remboursement des consultations.",
+      "fragment": ":~:text=d%C3%A9verrouiller%20les%20contraintes%20de%20Mon%20Soutien%20Psy"
+    },
+    {
+      "texte": "recruter plus d'infirmières scolaires, pour repérer et dépister les troubles psychologiques ou psychiatriques, et orienter vers le bon professionnel ;",
+      "repere": "Troisième point des propositions du courrier, sur les infirmières scolaires et l’orientation vers un professionnel.",
+      "fragment": ":~:text=recruter%20plus%20d%27infirmi%C3%A8res%20scolaires"
+    },
+    {
+      "texte": "prélever 2 % des revenus des réseaux sociaux en France",
+      "repere": "Dernier point des propositions du courrier, sur le plan pour la psychiatrie et le prélèvement sur les réseaux sociaux.",
+      "fragment": ":~:text=pr%C3%A9lever%202%20%25%20des%20revenus%20des%20r%C3%A9seaux%20sociaux%20en%20France"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "attal-assouplir-mon-soutien-psy-remboursement",
+      "version": 1,
+      "repere": "Premier point des propositions du courrier, sur l’accès à Mon Soutien Psy et le remboursement des consultations.",
+      "ancreFiche": ":~:text=d%C3%A9verrouiller%20les%20contraintes%20de%20Mon%20Soutien%20Psy",
+      "fragment": ":~:text=d%C3%A9verrouiller%20les%20contraintes%20de%20Mon%20Soutien%20Psy",
+      "empreinte": "e1c3fd4e1d98c3fd263734cb271e488b36aaeb886481c07be00b28322224f2b9",
+      "termes": ["contraintes", "déverrouiller", "mon", "psy", "soutien"]
+    },
+    {
+      "fiche": "attal-recruter-infirmieres-scolaires-sante-mentale",
+      "version": 1,
+      "repere": "Troisième point des propositions du courrier, sur les infirmières scolaires et l’orientation vers un professionnel.",
+      "ancreFiche": ":~:text=recruter%20plus%20d%27infirmi%C3%A8res%20scolaires",
+      "fragment": ":~:text=recruter%20plus%20d%27infirmi%C3%A8res%20scolaires",
+      "empreinte": "a5c60185287419de27800f09b4535f5217c71409bae3e4ce2f014b90564481e6",
+      "termes": [
+        "bon",
+        "dépister",
+        "infirmières",
+        "orienter",
+        "professionnel",
+        "psychiatriques",
+        "psychologiques",
+        "recruter",
+        "repérer",
+        "scolaires",
+        "troubles",
+        "vers"
+      ]
+    },
+    {
+      "fiche": "attal-prelevement-reseaux-sociaux-sante-mentale-jeunes",
+      "version": 1,
+      "repere": "Dernier point des propositions du courrier, sur le plan pour la psychiatrie et le prélèvement sur les réseaux sociaux.",
+      "ancreFiche": ":~:text=pr%C3%A9lever%202%20%25%20des%20revenus%20des%20r%C3%A9seaux%20sociaux%20en%20France",
+      "fragment": ":~:text=pr%C3%A9lever%202%20%25%20des%20revenus%20des%20r%C3%A9seaux%20sociaux%20en%20France",
+      "empreinte": "14e683d1286ea5ff64b47b08d0fb2eb96b5368ff96d56640e3f3fb1fba99ed61",
+      "termes": ["france", "prélever", "revenus", "réseaux", "sociaux"]
+    }
+  ]
+}
