@@ -353494,5 +353494,159 @@
       }
     ],
     "checked": "2026-12-31"
+  },
+  {
+    "id": "attal-pouvoir-local-vtc-zones-gares-aeroports",
+    "parentId": "attal-travail",
+    "candidate": "attal",
+    "theme": "travail",
+    "revision": 1,
+    "title": "Donner davantage de pouvoir aux élus locaux sur les VTC",
+    "description": "Dans leur lettre aux chauffeurs de taxi, Gabriel Attal et Antoine Armand veulent renforcer le rôle des élus locaux dans l’organisation des VTC et prévoir des zones dédiées autour des gares et des aéroports. Ils ne précisent ni les compétences à transférer ni les règles d’accès à ces zones.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "attal-armand-lettre-taxis-20270101",
+        "locator": "Deuxième point du courrier, sur les élus locaux et les zones autour des gares et des aéroports.",
+        "fragment": ":~:text=redonner%20du%20pouvoir%20aux%20%C3%A9lus%20locaux"
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Lettre aux chauffeurs de taxi du 11 décembre 2026",
+    "checked": "2027-01-01"
+  },
+  {
+    "id": "attal-encadrer-licences-taxis-autonomes",
+    "parentId": "attal-travail",
+    "candidate": "attal",
+    "theme": "travail",
+    "revision": 1,
+    "title": "Encadrer l’attribution des licences de taxis autonomes",
+    "description": "Gabriel Attal et Antoine Armand proposent de réglementer l’obtention des licences de taxis autonomes pour protéger la valeur des licences de taxi. Le courrier ne fixe ni le nombre de licences, ni les conditions d’attribution, ni le calendrier.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "attal-armand-lettre-taxis-20270101",
+        "locator": "Dernier point du courrier, sur l’arrivée des robotaxis et l’obtention des licences.",
+        "fragment": ":~:text=anticiper%20l%27arriv%C3%A9e%20des%20robotaxis"
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Lettre aux chauffeurs de taxi du 11 décembre 2026",
+    "checked": "2027-01-01"
+  },
+  {
+    "id": "attal-concertation-transport-sanitaire-taxis",
+    "parentId": "attal-travail",
+    "candidate": "attal",
+    "theme": "travail",
+    "revision": 1,
+    "title": "Ouvrir une concertation sur le transport sanitaire",
+    "description": "Gabriel Attal et Antoine Armand veulent discuter avec les chauffeurs de taxi d’une réforme du transport sanitaire qui tiendrait davantage compte du rôle des mutuelles et des complémentaires santé. La lettre ne propose aucun barème de remboursement ni calendrier de réforme.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "attal-armand-lettre-taxis-20270101",
+        "locator": "Quatrième point du courrier, sur le transport sanitaire et le rôle des complémentaires santé.",
+        "fragment": ":~:text=le%20transport%20sanitaire%20%3A%20face%20%C3%A0%20la%20hausse%20de%20son%20co%C3%BBt"
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Lettre aux chauffeurs de taxi du 11 décembre 2026",
+    "checked": "2027-01-01"
+  },
+  {
+    "id": "attal-assouplir-mon-soutien-psy-remboursement",
+    "parentId": "attal-sante-declaration-fin-de-vie-2026",
+    "candidate": "attal",
+    "theme": "sante",
+    "revision": 1,
+    "title": "Assouplir Mon Soutien Psy et mieux rembourser les consultations",
+    "description": "Gabriel Attal, Nicole Dubré-Chirat et Caroline Maistre proposent de lever des contraintes d’accès à Mon Soutien Psy et d’améliorer le remboursement des consultations de psychologues. La lettre ne donne ni nouveau tarif, ni nombre de séances, ni règle d’accès précise.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "attal-dubre-chirat-maistre-lettre-psychologues-20261231",
+        "locator": "Premier point des propositions du courrier, sur l’accès à Mon Soutien Psy et le remboursement des consultations.",
+        "fragment": ":~:text=d%C3%A9verrouiller%20les%20contraintes%20de%20Mon%20Soutien%20Psy"
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Lettre aux psychologues du 11 décembre 2026",
+    "checked": "2027-01-01"
+  },
+  {
+    "id": "attal-recruter-infirmieres-scolaires-sante-mentale",
+    "parentId": "attal-sante-declaration-fin-de-vie-2026",
+    "candidate": "attal",
+    "theme": "sante",
+    "revision": 1,
+    "title": "Recruter davantage d’infirmières scolaires pour la santé mentale",
+    "description": "Gabriel Attal et ses cosignataires proposent davantage de recrutements pour repérer les troubles psychologiques ou psychiatriques à l’école et orienter les élèves vers les professionnels compétents. La lettre ne précise ni le nombre de postes, ni le coût, ni le calendrier.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "attal-dubre-chirat-maistre-lettre-psychologues-20261231",
+        "locator": "Troisième point des propositions du courrier, sur les infirmières scolaires et l’orientation vers un professionnel.",
+        "fragment": ":~:text=recruter%20plus%20d%27infirmi%C3%A8res%20scolaires"
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Lettre aux psychologues du 11 décembre 2026",
+    "checked": "2027-01-01"
+  },
+  {
+    "id": "attal-prelevement-reseaux-sociaux-sante-mentale-jeunes",
+    "parentId": "attal-sante-declaration-fin-de-vie-2026",
+    "candidate": "attal",
+    "theme": "sante",
+    "revision": 1,
+    "title": "Prélever 2 % des revenus des réseaux sociaux en France pour la santé mentale des jeunes",
+    "description": "Dans un courrier aux psychologues, Gabriel Attal et ses cosignataires proposent un plan pour la santé mentale et la psychiatrie et un prélèvement de 2 % sur les revenus des réseaux sociaux en France pour financer la santé mentale des jeunes. Le courrier ne chiffre ni le produit attendu ni le coût du plan.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": "Prélèvement proposé de 2 % sur les revenus des réseaux sociaux en France. Le produit attendu et le coût du plan ne sont pas chiffrés.",
+    "metrics": [
+      {
+        "key": "taux-prelevement-revenus-reseaux-sociaux",
+        "label": "Taux du prélèvement proposé",
+        "value": 2,
+        "unit": "%",
+        "condition": "Sur les revenus des réseaux sociaux en France.",
+        "sourceId": "attal-dubre-chirat-maistre-lettre-psychologues-20261231"
+      }
+    ],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "attal-dubre-chirat-maistre-lettre-psychologues-20261231",
+        "locator": "Dernier point des propositions du courrier, sur le plan pour la psychiatrie et le prélèvement sur les réseaux sociaux.",
+        "fragment": ":~:text=pr%C3%A9lever%202%20%25%20des%20revenus%20des%20r%C3%A9seaux%20sociaux%20en%20France",
+        "fields": ["financing"]
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Lettre aux psychologues du 11 décembre 2026",
+    "checked": "2027-01-01"
   }
 ]

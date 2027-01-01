@@ -3134,6 +3134,8 @@ const additions: Definition[] = [
       'polony-psychiatrie-remunerer-pairs-aidants-v1',
       'polony-psychiatrie-transition-jeunes-16-25-ans-v1',
       'renaissance-pouvoir-consulter-un-professionnel-de-sante-mentale-deux-fois-avant-ses-18-v1',
+      'attal-assouplir-mon-soutien-psy-remboursement-v1',
+      'attal-recruter-infirmieres-scolaires-sante-mentale-v1',
     ],
   },
   {
@@ -9471,6 +9473,7 @@ const additionalAnswers: Record<string, string[]> = {
     'renaissance-climat-caisse-amortissement-dette-ecologique-v1',
   ],
   'sante-sante-mentale': [
+    'attal-prelevement-reseaux-sociaux-sante-mentale-jeunes-v1',
     'agnelli-pr-20c813-v1',
     'agnelli-pr-b6ee02-v1',
     'mourguy-udg-service-public-pedopsychiatrie-entree-maternelle-v1',

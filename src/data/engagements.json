@@ -1361,12 +1361,13 @@
       "attal-index-horaires-adaptes-vie-de-famille",
       "attal-calcul-europeen",
       "attal-lci-replay-u2p-20261112-larochelle",
-      "ed-src-da1db9a8409876a7b58a"
+      "ed-src-da1db9a8409876a7b58a",
+      "attal-armand-lettre-taxis-20270101"
     ],
     "scope": "campagne",
     "edition": "Campagne 2027",
     "note": "",
-    "checked": "2026-12-15",
+    "checked": "2027-01-01",
     "id": "attal-travail",
     "history": [
       {
@@ -1393,6 +1394,11 @@
         "date": "2026-12-15",
         "event": "Vérification des sources originales",
         "summary": "Actualisation de l’exemple de salaire net publié le 14 décembre."
+      },
+      {
+        "date": "2027-01-01",
+        "event": "Ajout d’un courrier de campagne",
+        "summary": "Ajout des propositions du courrier aux chauffeurs de taxi du 11 décembre 2026."
       }
     ]
   },
@@ -22263,22 +22269,28 @@
     "id": "attal-sante-declaration-fin-de-vie-2026",
     "candidate": "attal",
     "theme": "sante",
-    "title": "La fin de vie après le vote définitif",
+    "title": "Accès aux soins, santé mentale et fin de vie",
     "bullets": ["Soutenir le droit à l’aide à mourir adopté par l’Assemblée"],
     "sources": [
       "attal-declaration-fin-de-vie-juillet-2026",
       "attal-programme-nov28-infertilite-au-coeur-du-debat",
-      "attal-debat-blois-bourges-20261005"
+      "attal-debat-blois-bourges-20261005",
+      "attal-dubre-chirat-maistre-lettre-psychologues-20261231"
     ],
     "scope": "orientation",
-    "edition": "Déclaration du 15 juillet 2026",
+    "edition": "Déclarations et propositions de campagne 2027",
     "note": "",
-    "checked": "2026-11-27",
+    "checked": "2027-01-01",
     "history": [
       {
         "date": "2026-11-27",
         "event": "Lecture de la déclaration",
         "summary": "Position datée du vote définitif."
+      },
+      {
+        "date": "2027-01-01",
+        "event": "Ajout d’un courrier de campagne",
+        "summary": "Ajout des propositions du courrier aux psychologues du 11 décembre 2026."
       }
     ]
   },

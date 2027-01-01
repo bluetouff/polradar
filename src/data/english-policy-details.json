@@ -23118,5 +23118,55 @@
     "locators": [
       "Section on support for developing legal mining, answer to the question on illegal gold mining."
     ]
+  },
+  "attal-pouvoir-local-vtc-zones-gares-aeroports": {
+    "from": "4b0c87ca183178ea421748c8c921912ecf79b11be4c140abbcf07cf065de05d7",
+    "edition": "Letter to taxi drivers dated 11 December 2026",
+    "locators": [
+      "Second point of the letter, on local elected officials and zones around railway stations and airports."
+    ]
+  },
+  "attal-encadrer-licences-taxis-autonomes": {
+    "from": "9937c2f721776fe9aa9216b12c3924df641b0a402544c5abaae93d9d56e0167e",
+    "edition": "Letter to taxi drivers dated 11 December 2026",
+    "locators": [
+      "Final point of the letter, on driverless taxis and licensing."
+    ]
+  },
+  "attal-concertation-transport-sanitaire-taxis": {
+    "from": "9ffe062be0b04f0483b8707f9915e2447a1c4c319e9fd75c246b25dceb083545",
+    "edition": "Letter to taxi drivers dated 11 December 2026",
+    "locators": [
+      "Fourth point of the letter, on patient transport and the role of supplementary health insurers."
+    ]
+  },
+  "attal-assouplir-mon-soutien-psy-remboursement": {
+    "from": "138323d5ba774714cf3b17de1605810adf4cd216b9988e976a0ed2353a1c4ca4",
+    "edition": "Letter to psychologists dated 11 December 2026",
+    "locators": [
+      "First proposal in the letter, on access to Mon Soutien Psy and reimbursement for consultations."
+    ]
+  },
+  "attal-recruter-infirmieres-scolaires-sante-mentale": {
+    "from": "82a21ba0a59dad0eff4ed5a49d046f4d24f7339c3861c0e4cebac54808bb6acc",
+    "edition": "Letter to psychologists dated 11 December 2026",
+    "locators": [
+      "Third proposal in the letter, on school nurses and referral to a professional."
+    ]
+  },
+  "attal-prelevement-reseaux-sociaux-sante-mentale-jeunes": {
+    "from": "ba6975eb97cf47cfa46d8afa07d0f94751e7633fac676f382b4bd35632c2be12",
+    "edition": "Letter to psychologists dated 11 December 2026",
+    "locators": [
+      "Final proposal in the letter, on the psychiatry plan and the social media levy."
+    ],
+    "financing": "Proposed levy of 2% on social media revenue in France. Revenue and the cost of the plan are not estimated.",
+    "metrics": {
+      "taux-prelevement-revenus-reseaux-sociaux": {
+        "label": "Proposed levy rate",
+        "unit": "%",
+        "condition": "On social media revenue in France."
+      }
+    }
   }
 }

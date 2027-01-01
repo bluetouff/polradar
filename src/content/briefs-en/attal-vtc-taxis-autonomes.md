@@ -1,5 +1,5 @@
 ---
-from: b08ad5ea82de478548e5b6c7fa8a1f5d00e11c89a8b55a1d8d14fa53158ebbc8
+from: 7d27a3a55f9a07a6f0cc66d993526de53828faa6c01b00c6b691247c52dbfdff
 alt: A taxi and a car waiting outside a railway station.
 ---
 
@@ -9,4 +9,4 @@ The signatories want to keep taxis and private-hire vehicles under distinct rule
 
 Attal and Armand also propose regulating licences for driverless taxis and opening talks on patient transport. The letter leaves the scope of local powers and the licensing criteria open.
 
-[Gabriel Attal’s programme](/en/candidates/attal/).
+[Proposals from the letter on taxis and private-hire vehicles](/en/policy-dossiers/attal-travail/) · [Gabriel Attal’s programme](/en/candidates/attal/).

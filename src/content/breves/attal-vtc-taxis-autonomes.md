@@ -12,4 +12,4 @@ Les signataires veulent maintenir la distinction entre taxis et VTC. Dans le ré
 
 Gabriel Attal et Antoine Armand proposent également d’encadrer l’attribution des licences de taxis autonomes et d’ouvrir une concertation sur le transport sanitaire. Le courrier laisse ouverts le détail des pouvoirs locaux et les critères de délivrance des licences.
 
-[Le programme de Gabriel Attal](/candidats/attal/).
+[Les propositions du courrier sur les taxis et VTC](/engagements/attal-travail/) · [Le programme de Gabriel Attal](/candidats/attal/).
