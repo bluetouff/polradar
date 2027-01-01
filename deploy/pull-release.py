@@ -542,12 +542,41 @@ def extract_release(path, destination, expected_sha):
         extract_static(read_local_asset(path, PARTITIONED_MAX_ARCHIVE), destination, expected_sha)
 
 
+LOCAL_CHECK_PATHS = frozenset(('', 'build.json', SEARCH_INDEX, CORPUS, 'rss.xml', 'api/v1/corpus'))
+PUBLIC_ORIGIN = 'https://polradar.fr/'
+
+
+def log_https_failure(path, outcome, *, status=None, timeout=None, curl_exit=None):
+    entry = {'event': 'deployment-https-check', 'outcome': outcome}
+    if path in LOCAL_CHECK_PATHS:
+        entry['url'] = PUBLIC_ORIGIN + path
+    if status is not None:
+        entry['httpStatus'] = status
+    if timeout is not None:
+        entry['timeoutSeconds'] = timeout
+    if curl_exit is not None:
+        entry['curlExit'] = curl_exit
+    try:
+        print(json.dumps(entry), flush=True)
+    except OSError:
+        # A logging failure must never replace a failed check or prevent its retry.
+        pass
+
+
 def check_live(sha, *, segmented=False):
     """Check the local Apache TLS vhost, without disabling certificate validation."""
-    marker = json.loads(local_request('build.json', 8192))
+    marker = local_json('build.json', 8192)
+    if not isinstance(marker, dict):
+        log_https_failure('build.json', 'invalid-manifest')
+        raise ValueError('Live manifest must be an object')
     if marker.get('sourceCommit') != sha:
+        log_https_failure('build.json', 'revision-mismatch')
         raise ValueError('Live commit mismatch')
-    hashes = surface_hashes(marker)
+    try:
+        hashes = surface_hashes(marker)
+    except ValueError:
+        log_https_failure('build.json', 'invalid-fingerprints')
+        raise
     if not hashes:
         local_request('', MAX_FILE)
     for name in ('index.html', SEARCH_INDEX, CORPUS, 'rss.xml') if hashes else ():
@@ -557,15 +586,42 @@ def check_live(sha, *, segmented=False):
             local_request(path, limit, response)
             response.seek(0)
             if digest_stream(response) != hashes[name]:
+                log_https_failure(path, 'fingerprint-mismatch')
                 raise ValueError(f'Live public surface mismatch: {name}')
 
 
 def local_request(path, limit, output=subprocess.PIPE, *, timeout=LOCAL_REQUEST_TIMEOUT):
-    return subprocess.run([
-        '/usr/bin/curl', '--fail', '--silent', '--show-error',
-        '--proto', '=https', '--max-time', str(timeout), '--max-filesize', str(limit),
-        '--resolve', 'polradar.fr:443:127.0.0.1', 'https://polradar.fr/' + path,
-    ], stdout=output, stderr=subprocess.PIPE, check=True, timeout=timeout + 2).stdout
+    try:
+        return subprocess.run([
+            '/usr/bin/curl', '--fail', '--silent', '--show-error',
+            '--proto', '=https', '--max-time', str(timeout), '--max-filesize', str(limit),
+            '--resolve', 'polradar.fr:443:127.0.0.1',
+            '--write-out', '%{stderr}\npolradar-http=%{http_code}\n',
+            PUBLIC_ORIGIN + path,
+        ], stdout=output, stderr=subprocess.PIPE, check=True, timeout=timeout + 2).stdout
+    except subprocess.TimeoutExpired:
+        log_https_failure(path, 'timeout', timeout=timeout + 2)
+        raise
+    except subprocess.CalledProcessError as error:
+        # Keep only curl's numeric write-out footer. Never emit stderr, stdout or argv.
+        match = re.search(rb'\npolradar-http=([1-5][0-9]{2})\n\Z', error.stderr or b'')
+        status = int(match[1]) if match else None
+        outcome = {28: 'timeout', 22: 'http-error'}.get(error.returncode, 'curl-error')
+        log_https_failure(path, outcome, status=status,
+                          timeout=timeout if outcome == 'timeout' else None, curl_exit=error.returncode)
+        raise
+    except OSError:
+        log_https_failure(path, 'curl-unavailable')
+        raise
+
+
+def local_json(path, limit, *, timeout=LOCAL_REQUEST_TIMEOUT):
+    raw = local_request(path, limit, timeout=timeout)
+    try:
+        return json.loads(raw)
+    except (ValueError, RecursionError):
+        log_https_failure(path, 'invalid-json')
+        raise
 
 
 def reader_requirements(release):
@@ -580,7 +636,10 @@ def reader_requirements(release):
 
 
 def partition_reader_revision(required, *, timeout=LOCAL_REQUEST_TIMEOUT):
-    response = json.loads(local_request('api/v1/corpus', 32768, timeout=timeout))
+    response = local_json('api/v1/corpus', 32768, timeout=timeout)
+    if not isinstance(response, dict):
+        log_https_failure('api/v1/corpus', 'invalid-reader-contract')
+        raise ValueError('Active service has no partitioned corpus reader')
     data = response.get('donnees')
     revision = response.get('revisionDuSite')
     service = response.get('revisionDuService')
@@ -588,10 +647,12 @@ def partition_reader_revision(required, *, timeout=LOCAL_REQUEST_TIMEOUT):
             or data['versionTransportCorpus'] != 1 or response.get('sansResultat') is not False
             or not isinstance(service, str) or not SHA.fullmatch(service)
             or not isinstance(revision, str) or not SHA.fullmatch(revision)):
+        log_https_failure('api/v1/corpus', 'invalid-reader-contract')
         raise ValueError('Active service has no partitioned corpus reader')
     for name, size in required.items():
         limit = data.get(READER_BUDGETS[name].capability)
         if type(limit) is not int or limit < size:
+            log_https_failure('api/v1/corpus', 'reader-capacity')
             raise ValueError(f'Active service cannot read {name}')
     return revision
 
@@ -602,6 +663,7 @@ def check_live_partitioned(sha, *, required, segmented=False):
     else:
         check_live(sha)
     if partition_reader_revision(required, timeout=CORPUS_ACTIVATION_TIMEOUT) != sha:
+        log_https_failure('api/v1/corpus', 'revision-mismatch')
         raise ValueError('Live service reads a different edition')
 
 
@@ -1161,7 +1223,10 @@ def synchronize(args):
                 print('Main changed during preparation. Waiting for the current release.')
                 return
             if needs_reader:
-                if not current.is_file() or partition_reader_revision(required) != json.loads(current.read_text()).get('sourceCommit'):
+                if not current.is_file():
+                    raise ValueError('Active service reads a different edition')
+                if partition_reader_revision(required) != json.loads(current.read_text()).get('sourceCommit'):
+                    log_https_failure('api/v1/corpus', 'revision-mismatch')
                     raise ValueError('Active service reads a different edition')
             os.rename(temporary, target)
             verify = partial(check_live_partitioned, required=required) if needs_reader else check_live

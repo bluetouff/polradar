@@ -234,7 +234,8 @@ class SegmentedReleaseTests(unittest.TestCase):
         sha256 = lambda raw: hashlib.sha256(raw).hexdigest()
         marker = {'sourceCommit': SHA, 'sha256': dict.fromkeys(deployment.PUBLIC_SURFACES, sha256(b'{}'))}
 
-        def request(path, limit, output=None):
+        def request(path, limit, output=None, *, timeout=deployment.LOCAL_REQUEST_TIMEOUT):
+            self.assertEqual(timeout, deployment.LOCAL_REQUEST_TIMEOUT)
             if path == 'build.json':
                 return json.dumps(marker).encode()
             if path == deployment.SEARCH_INDEX:

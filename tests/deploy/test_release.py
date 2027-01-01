@@ -1,3 +1,4 @@
+from contextlib import redirect_stdout
 import gzip
 import hashlib
 import importlib.util
@@ -510,6 +511,77 @@ class DeploymentTests(unittest.TestCase):
             deployment.activate(current, release, state, SHA, verify=lambda _: None)
             self.assertEqual(current.resolve(), release.resolve())
             self.assertTrue((state / 'original-document-root/old.txt').exists())
+
+    def test_https_transport_failure_logs_only_public_fields(self):
+        public = 'https://polradar.fr/api/v1/corpus'
+        private = b'private response and command details'
+        cases = [
+            (subprocess.CalledProcessError(22, ['private command'], output=private,
+                                           stderr=private + b'\npolradar-http=503\n'),
+             {'url': public, 'outcome': 'http-error', 'httpStatus': 503, 'curlExit': 22}),
+            (subprocess.CalledProcessError(28, ['private command'], stderr=b'\npolradar-http=000\n'),
+             {'url': public, 'outcome': 'timeout', 'timeoutSeconds': 16, 'curlExit': 28}),
+            (subprocess.TimeoutExpired(['private command'], 18, output=private, stderr=private),
+             {'url': public, 'outcome': 'timeout', 'timeoutSeconds': 18}),
+            (subprocess.CalledProcessError(60, ['private command'], stderr=private),
+             {'url': public, 'outcome': 'curl-error', 'curlExit': 60}),
+        ]
+        for error, fields in cases:
+            with (
+                self.subTest(error=type(error).__name__),
+                patch.object(deployment.subprocess, 'run', side_effect=error) as curl,
+                redirect_stdout(io.StringIO()) as log,
+            ):
+                with self.assertRaises(type(error)) as raised:
+                    deployment.local_request('api/v1/corpus', 32768, timeout=16)
+                self.assertEqual(json.loads(log.getvalue()),
+                                 {'event': 'deployment-https-check', **fields})
+                self.assertIn('%{stderr}\npolradar-http=%{http_code}\n', curl.call_args.args[0])
+                self.assertTrue(curl.call_args.kwargs['check'])
+                self.assertIs(raised.exception, error)
+
+    def test_https_log_failure_does_not_mask_transport_error(self):
+        error = subprocess.TimeoutExpired(['private command'], 18)
+        with (
+            patch.object(deployment.subprocess, 'run', side_effect=error),
+            patch.object(deployment, 'print', create=True, side_effect=BrokenPipeError),
+        ):
+            with self.assertRaises(subprocess.TimeoutExpired) as raised:
+                deployment.local_request('build.json', 8192, timeout=16)
+        self.assertIs(raised.exception, error)
+
+    def test_https_log_omits_any_unapproved_url(self):
+        error = subprocess.CalledProcessError(
+            22, ['private command'],
+            stderr=b'private path\npolradar-http=404\n',
+        )
+        with (
+            patch.object(deployment.subprocess, 'run', side_effect=error),
+            redirect_stdout(io.StringIO()) as log,
+        ):
+            with self.assertRaises(subprocess.CalledProcessError):
+                deployment.local_request('other?secret=value', 8192)
+            self.assertEqual(json.loads(log.getvalue()), {
+                'event': 'deployment-https-check', 'outcome': 'http-error',
+                'httpStatus': 404, 'curlExit': 22,
+            })
+
+    def test_https_contract_diagnostics_keep_validation_strict(self):
+        for body, outcome in [
+            (b'<private>invalid response</private>', 'invalid-json'),
+            (b'{"private":"body","sourceCommit":"wrong"}', 'revision-mismatch'),
+        ]:
+            with (
+                self.subTest(outcome=outcome),
+                patch.object(deployment, 'local_request', return_value=body),
+                redirect_stdout(io.StringIO()) as log,
+            ):
+                with self.assertRaises(ValueError):
+                    deployment.check_live(SHA)
+                self.assertEqual(json.loads(log.getvalue()), {
+                    'event': 'deployment-https-check', 'outcome': outcome,
+                    'url': 'https://polradar.fr/build.json',
+                })
 
     def test_existing_symlink_rollback(self):
         with tempfile.TemporaryDirectory() as temporary:
