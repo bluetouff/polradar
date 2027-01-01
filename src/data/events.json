@@ -4274,7 +4274,9 @@
     "candidates": ["riner"],
     "sources": ["guyane-premiere-riner-jt-20261229"],
     "eventDate": "2026-12-29",
-    "intervention": { "passages": ["guyane-premiere-riner-jt-20261229"] }
+    "intervention": {
+      "passages": ["guyane-premiere-riner-jt-20261229"]
+    }
   },
   {
     "id": "budgets-2027-parution-journal-officiel",
@@ -4290,6 +4292,22 @@
       "jorf-loi-financement-securite-sociale-2027",
       "conseil-constitutionnel-decision-plf-2027",
       "conseil-constitutionnel-decision-plfss-2027"
+    ]
+  },
+  {
+    "id": "presidentielle-2027-refere-fausses-informations",
+    "date": "2027-01-01",
+    "title": "Le référé contre les fausses informations s’ouvre pour la présidentielle",
+    "description": "Depuis le 1er janvier, un juge peut être saisi en urgence pour faire cesser la diffusion de certaines fausses informations en ligne susceptibles d’altérer la sincérité du scrutin.",
+    "kind": "past",
+    "category": "calendrier",
+    "dateKind": "evenement",
+    "candidates": [],
+    "sources": [
+      "senat-refere-electoral-rapport-20261014",
+      "conseil-constitutionnel-2018-773-dc-manipulation-information",
+      "elysee-scrutin-23-decembre-2026",
+      "lemonde-voeux-macron-scrutin-20261231"
     ]
   }
 ]
