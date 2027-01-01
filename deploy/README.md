@@ -89,6 +89,10 @@ Installer le déployeur et activer le lecteur MCP compatible pendant que les fic
 
 Au-delà de 10 Mio de corpus reconstitué, le MCP compatible doit déjà lire l’édition active avant la bascule. Qualifier aussi la commande de vérification d’un bundle réel sous le compte du déployeur périodique, avec son environnement et son accès aux racines Sigstore. [Ordre d’activation du lecteur](#activer-le-transport-partitionné)
 
+## Reprendre après un échec du contrôle HTTPS
+
+Si la commande de contrôle HTTPS échoue ou expire après la bascule et que le lien de l’édition précédente a été rétabli, le déployeur conserve la copie refusée dans un dossier privé et autorise un seul nouvel essai du même commit au prochain passage normal. Il revérifie la release GitHub, son intégrité et la provenance requise, puis refait les contrôles avant et après bascule. Un second échec maintient l’édition précédente et conserve la nouvelle copie refusée pour examen. Une copie préexistante et un échec d’un contrôle d’intégrité restent soumis à une revue opérateur.
+
 ## Retour arrière
 
 Pour une correction ordinaire, restaurer le contenu souhaité dans Git puis publier un nouveau commit de `main`. Cette méthode conserve l’historique et utilise les contrôles habituels.

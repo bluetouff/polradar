@@ -526,6 +526,127 @@ class DeploymentTests(unittest.TestCase):
                 deployment.activate(current, release, base, SHA, verify=fail)
             self.assertEqual(current.resolve(), previous.resolve())
 
+    def test_failed_https_activation_retries_once_with_verification(self):
+        packed = archive()
+        checksum = (hashlib.sha256(packed).hexdigest() + '  site.tar.gz\n').encode()
+        release = {
+            'tag_name': 'site-' + SHA,
+            'assets': [
+                {'name': 'site.tar.gz', 'size': len(packed), 'browser_download_url': 'archive'},
+                {'name': 'site.sha256', 'size': len(checksum), 'browser_download_url': 'checksum'},
+            ],
+        }
+        def api(_, endpoint):
+            if endpoint == 'releases/latest':
+                return release
+            if endpoint == 'commits/main':
+                return {'sha': SHA}
+            if endpoint.startswith('actions/workflows/site.yml/runs?'):
+                return {'workflow_runs': [SITE_RUN]}
+            raise AssertionError(endpoint)
+
+        for second_failure in (False, True):
+            with self.subTest(second_failure=second_failure), tempfile.TemporaryDirectory() as temporary:
+                base = Path(temporary).resolve()
+                releases = base / 'releases'
+                old_sha = 'b' * 40
+                previous = releases / old_sha
+                previous.mkdir(parents=True)
+                previous_marker = json.dumps({'sourceCommit': old_sha})
+                (previous / 'build.json').write_text(previous_marker)
+                current = base / 'site'
+                current.symlink_to(previous, target_is_directory=True)
+                state = base / 'state'
+                state.mkdir()
+                checkpoint = state / 'last-success.json'
+                checkpoint.write_text(previous_marker)
+                args = SimpleNamespace(repository='bluetouff/polradar', document_root=current,
+                                       state_root=state, releases_root=releases)
+                target = releases / SHA
+                rejected = releases / ('.rejected-' + SHA)
+                checked = []
+
+                def verify(sha):
+                    self.assertEqual(sha, SHA)
+                    self.assertEqual(current.resolve(), target)
+                    checked.append(sha)
+                    if len(checked) == 1 or second_failure:
+                        raise subprocess.CalledProcessError(28, ['curl'])
+
+                with (
+                    patch.object(deployment, 'api', side_effect=api),
+                    patch.object(deployment, 'download', side_effect=lambda url, _: {'checksum': checksum, 'archive': packed}[url]) as download,
+                    patch.object(deployment, 'check_live', side_effect=verify),
+                    patch.object(deployment, 'prune_releases'),
+                ):
+                    with self.assertRaises(subprocess.CalledProcessError):
+                        deployment.synchronize(args)
+                    self.assertEqual(current.resolve(), previous)
+                    self.assertEqual(checkpoint.read_text(), previous_marker)
+                    self.assertFalse(target.exists())
+                    self.assertTrue((rejected / 'release' / 'build.json').is_file())
+                    self.assertEqual(rejected.stat().st_mode & 0o777, 0o700)
+
+                    if second_failure:
+                        with self.assertRaises(subprocess.CalledProcessError):
+                            deployment.synchronize(args)
+                        self.assertEqual(current.resolve(), previous)
+                        self.assertEqual(checkpoint.read_text(), previous_marker)
+                        self.assertTrue(target.is_dir())
+                        with self.assertRaisesRegex(ValueError, 'Release directory already exists'):
+                            deployment.synchronize(args)
+                    else:
+                        deployment.synchronize(args)
+                        self.assertEqual(current.resolve(), target)
+                        self.assertEqual(json.loads(checkpoint.read_text())['rollback'], [old_sha])
+                    self.assertEqual(checked, [SHA, SHA])
+                    self.assertEqual(
+                        [call.args[0] for call in download.call_args_list],
+                        ['checksum', 'archive', 'checksum', 'archive'],
+                    )
+                    self.assertTrue((rejected / 'release' / 'build.json').is_file())
+
+    def test_failed_integrity_check_leaves_release_for_review(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            base = Path(temporary).resolve()
+            previous = base / ('b' * 40)
+            previous.mkdir()
+            current = base / 'site'
+            current.symlink_to(previous, target_is_directory=True)
+            release = base / SHA
+            release.mkdir()
+            (release / 'build.json').write_text(json.dumps({'sourceCommit': SHA}))
+
+            def fail(_):
+                raise ValueError('Live commit mismatch')
+
+            with self.assertRaisesRegex(ValueError, 'Live commit mismatch'):
+                deployment.activate(current, release, base, SHA, verify=fail,
+                                    retry_failed_check=True)
+            self.assertEqual(current.resolve(), previous)
+            self.assertTrue(release.is_dir())
+            self.assertFalse((base / ('.rejected-' + SHA)).exists())
+
+    def test_failed_activation_preserves_a_release_containing_the_rollback_root(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            base = Path(temporary).resolve()
+            release = base / SHA
+            previous = release / 'previous'
+            previous.mkdir(parents=True)
+            current = base / 'site'
+            current.symlink_to(previous, target_is_directory=True)
+            (release / 'build.json').write_text(json.dumps({'sourceCommit': SHA}))
+
+            def fail(_):
+                raise subprocess.TimeoutExpired(['curl'], 10)
+
+            with self.assertRaises(subprocess.TimeoutExpired):
+                deployment.activate(current, release, base, SHA, verify=fail,
+                                    retry_failed_check=True)
+            self.assertEqual(current.resolve(), previous)
+            self.assertTrue(previous.is_dir())
+            self.assertFalse((base / ('.rejected-' + SHA)).exists())
+
     def test_release_rejects_nonmatching_site_runs_before_downloading(self):
         mismatches = {
             'head_sha': 'b' * 40,

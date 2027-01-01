@@ -679,7 +679,28 @@ def check_activation_window(document_root, release, state_root, now=None):
 
 
 
-def activate(document_root, release, state_root, sha, verify=check_live):
+def retain_failed_activation(release, sha):
+    # The private directory also reserves the single automatic retry for this SHA.
+    if release.name != sha or local_release(release.parent, sha) is None:
+        return
+    rejected = release.parent / ('.rejected-' + sha)
+    try:
+        rejected.mkdir(mode=0o700)
+    except FileExistsError:
+        return
+    except OSError:
+        print('Retry preparation interrupted; operator review required.', flush=True)
+        return
+    try:
+        os.rename(release, rejected / 'release')
+    except OSError:
+        print('Retry preparation interrupted; operator review required.', flush=True)
+        return
+    print(f'Activation of {sha} rolled back; one scheduled retry allowed.', flush=True)
+
+
+def activate(document_root, release, state_root, sha, verify=check_live, *,
+             retry_failed_check=False):
     check_activation_window(document_root, release, state_root)
     previous_link = os.readlink(document_root) if document_root.is_symlink() else None
     backup = state_root / 'original-document-root'
@@ -688,17 +709,25 @@ def activate(document_root, release, state_root, sha, verify=check_live):
     temporary_link = document_root.parent / f'.polradar-switch-{os.getpid()}'
     if os.path.lexists(temporary_link):
         raise ValueError('Stale activation path')
+    checking = False
     try:
         temporary_link.symlink_to(release, target_is_directory=True)
         if previous_link is None:
             os.rename(document_root, backup)
         os.replace(temporary_link, document_root)
+        checking = True
         verify(sha)
-    except Exception:
+    except Exception as error:
         if previous_link is not None:
             rollback = document_root.parent / f'.polradar-rollback-{os.getpid()}'
             rollback.symlink_to(previous_link, target_is_directory=True)
             os.replace(rollback, document_root)
+            if retry_failed_check and checking and isinstance(error, subprocess.SubprocessError):
+                active = document_root.resolve()
+                rejected = release.resolve()
+                if (active.is_dir() and not active.is_relative_to(rejected)
+                        and not rejected.is_relative_to(active)):
+                    retain_failed_activation(release, sha)
         elif backup.is_dir():
             if document_root.is_symlink():
                 document_root.unlink()
@@ -1086,6 +1115,11 @@ def synchronize(args):
             for run in runs
         ):
             raise ValueError('Successful main workflow missing')
+        releases = Path(args.releases_root).absolute()
+        target = releases / sha
+        # A completed release is never overwritten. Avoid downloading it again.
+        if os.path.lexists(target):
+            raise ValueError('Release directory already exists; operator review required')
         release = complete_release_assets(args.repository, release)
         segmented = has_segmented_assets(release)
         if segmented:
@@ -1105,13 +1139,8 @@ def synchronize(args):
             archive = download(assets['site.tar.gz']['browser_download_url'], PARTITIONED_MAX_ARCHIVE)
             if hashlib.sha256(archive).hexdigest() != checksum[:64]:
                 raise ValueError('Release checksum mismatch')
-        releases = Path(args.releases_root).absolute()
         releases.mkdir(parents=True, exist_ok=True, mode=0o755)
         releases.chmod(0o755)
-        target = releases / sha
-        # A completed release is never overwritten. Failed extraction stays private.
-        if target.exists():
-            raise ValueError('Release directory already exists; operator review required')
         verified = time.monotonic()
         temporary = Path(tempfile.mkdtemp(prefix='.incoming-', dir=releases))
         try:
@@ -1140,7 +1169,8 @@ def synchronize(args):
                 verify = partial(verify, segmented=True)
             try:
                 prepared = time.monotonic()
-                activate(document_root, target, state, sha, verify=verify)
+                activate(document_root, target, state, sha, verify=verify,
+                         retry_failed_check=True)
             except PublicationPaused:
                 # The window began between the two checks, before the symlink switch.
                 os.rename(target, temporary)
