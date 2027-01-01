@@ -1,5 +1,606 @@
 [
   {
+    "id": "odoxa-retrospective-2026-projections-2027",
+    "category": "opinion",
+    "title": "Bilan de 2026 et priorités pour 2027",
+    "institute": "Odoxa",
+    "commissioner": "Le Figaro et Backbone",
+    "fieldworkStart": "2026-12-16",
+    "fieldworkEnd": "2026-12-17",
+    "population": "1 005 personnes représentatives de la population française âgée de 18 ans et plus.",
+    "method": "Questionnaire en ligne. Quotas de sexe, d’âge et de profession après stratification par région et catégorie d’agglomération. Le rapport donne des repères de marge d’erreur en page 3.",
+    "methodPage": 2,
+    "pdfUrl": "https://www.odoxa.fr/wp-content/uploads/2026/12/Odoxa-pour-Le-Figaro-et-Backbone-Retrospective-2026-et-projections-pour-2027.pdf",
+    "sha256": "486457ccebe3149dfc66dec84f87abab8dfd2a4e4cbe363474744dc65d8fb3b2",
+    "scope": "Odoxa interroge les Français sur leur bilan de 2026, leurs priorités pour 2027 et l’effet qu’ils attendraient de la victoire de huit personnalités à la présidentielle. Chaque personnalité est évaluée séparément.",
+    "publication": {
+      "label": "Résultats publiés par Odoxa",
+      "url": "https://www.odoxa.fr/sondage/88-des-francais-pensent-que-2026-a-ete-une-mauvaise-annee-et-ils-sont-nombreux-a-penser-que-le-futur-president-degradera-encore-la-situation/",
+      "date": "2026-12-31"
+    },
+    "tables": [
+      {
+        "title": "Priorités pour 2027",
+        "page": 18,
+        "question": "Parmi ces souhaits que l’on pourrait formuler pour le pays pour 2027, quels sont ceux qui seraient à vos yeux les plus prioritaires ?",
+        "base": "Ensemble des 1 005 répondants.",
+        "results": [
+          {
+            "label": "Augmenter le pouvoir d’achat",
+            "percentage": 50
+          },
+          {
+            "label": "Réduire l’insécurité et la délinquance",
+            "percentage": 38
+          },
+          {
+            "label": "Réduire la pauvreté et la précarité",
+            "percentage": 34
+          },
+          {
+            "label": "Réduire l’immigration",
+            "percentage": 29
+          },
+          {
+            "label": "Améliorer l’instruction et l’école",
+            "percentage": 25
+          },
+          {
+            "label": "Baisser les impôts et les taxes",
+            "percentage": 23
+          },
+          {
+            "label": "Mieux protéger l’environnement",
+            "percentage": 22
+          },
+          {
+            "label": "Mieux protéger l’industrie et l’agriculture françaises et européennes",
+            "percentage": 19
+          },
+          {
+            "label": "Réduire le chômage",
+            "percentage": 13
+          },
+          {
+            "label": "Réduire les normes et les règlements administratifs",
+            "percentage": 13
+          },
+          {
+            "label": "Renforcer les capacités militaires de défense",
+            "percentage": 11
+          }
+        ],
+        "note": "Trois réponses possibles par personne."
+      },
+      {
+        "title": "Effet attendu d’une victoire de Marine Le Pen",
+        "page": 20,
+        "question": "Si l’un des principaux candidats suivants à l’élection présidentielle venait à l’emporter en mai prochain, dites-nous si vous pensez que cela améliorerait, détériorerait ou ne changerait rien à la situation de la France ?",
+        "base": "Ensemble des 1 005 répondants.",
+        "results": [
+          {
+            "label": "Améliorerait la situation",
+            "percentage": 33
+          },
+          {
+            "label": "Ne changerait rien",
+            "percentage": 20
+          },
+          {
+            "label": "Détériorerait la situation",
+            "percentage": 46
+          },
+          {
+            "label": "Sans opinion",
+            "percentage": 1
+          }
+        ],
+        "note": "Le questionnaire dit « en mai prochain ». Le terrain précède l’annonce du nouveau calendrier présidentiel. Les pourcentages portent sur un effet attendu en cas de victoire."
+      },
+      {
+        "title": "Effet attendu d’une victoire de David Lisnard",
+        "page": 20,
+        "question": "Si l’un des principaux candidats suivants à l’élection présidentielle venait à l’emporter en mai prochain, dites-nous si vous pensez que cela améliorerait, détériorerait ou ne changerait rien à la situation de la France ?",
+        "base": "Ensemble des 1 005 répondants.",
+        "results": [
+          {
+            "label": "Améliorerait la situation",
+            "percentage": 25
+          },
+          {
+            "label": "Ne changerait rien",
+            "percentage": 38
+          },
+          {
+            "label": "Détériorerait la situation",
+            "percentage": 36
+          },
+          {
+            "label": "Sans opinion",
+            "percentage": 1
+          }
+        ],
+        "note": "Le questionnaire dit « en mai prochain ». Le terrain précède l’annonce du nouveau calendrier présidentiel. Les pourcentages portent sur un effet attendu en cas de victoire."
+      },
+      {
+        "title": "Effet attendu d’une victoire de Raphaël Glucksmann",
+        "page": 20,
+        "question": "Si l’un des principaux candidats suivants à l’élection présidentielle venait à l’emporter en mai prochain, dites-nous si vous pensez que cela améliorerait, détériorerait ou ne changerait rien à la situation de la France ?",
+        "base": "Ensemble des 1 005 répondants.",
+        "results": [
+          {
+            "label": "Améliorerait la situation",
+            "percentage": 16
+          },
+          {
+            "label": "Ne changerait rien",
+            "percentage": 47
+          },
+          {
+            "label": "Détériorerait la situation",
+            "percentage": 36
+          },
+          {
+            "label": "Sans opinion",
+            "percentage": 1
+          }
+        ],
+        "note": "Le questionnaire dit « en mai prochain ». Le terrain précède l’annonce du nouveau calendrier présidentiel. Les pourcentages portent sur un effet attendu en cas de victoire."
+      },
+      {
+        "title": "Effet attendu d’une victoire de Bruno Retailleau",
+        "page": 20,
+        "question": "Si l’un des principaux candidats suivants à l’élection présidentielle venait à l’emporter en mai prochain, dites-nous si vous pensez que cela améliorerait, détériorerait ou ne changerait rien à la situation de la France ?",
+        "base": "Ensemble des 1 005 répondants.",
+        "results": [
+          {
+            "label": "Améliorerait la situation",
+            "percentage": 16
+          },
+          {
+            "label": "Ne changerait rien",
+            "percentage": 48
+          },
+          {
+            "label": "Détériorerait la situation",
+            "percentage": 35
+          },
+          {
+            "label": "Sans opinion",
+            "percentage": 1
+          }
+        ],
+        "note": "Le questionnaire dit « en mai prochain ». Le terrain précède l’annonce du nouveau calendrier présidentiel. Les pourcentages portent sur un effet attendu en cas de victoire."
+      },
+      {
+        "title": "Effet attendu d’une victoire de Jean-Luc Mélenchon",
+        "page": 20,
+        "question": "Si l’un des principaux candidats suivants à l’élection présidentielle venait à l’emporter en mai prochain, dites-nous si vous pensez que cela améliorerait, détériorerait ou ne changerait rien à la situation de la France ?",
+        "base": "Ensemble des 1 005 répondants.",
+        "results": [
+          {
+            "label": "Améliorerait la situation",
+            "percentage": 16
+          },
+          {
+            "label": "Ne changerait rien",
+            "percentage": 17
+          },
+          {
+            "label": "Détériorerait la situation",
+            "percentage": 66
+          },
+          {
+            "label": "Sans opinion",
+            "percentage": 1
+          }
+        ],
+        "note": "Le questionnaire dit « en mai prochain ». Le terrain précède l’annonce du nouveau calendrier présidentiel. Les pourcentages portent sur un effet attendu en cas de victoire."
+      },
+      {
+        "title": "Effet attendu d’une victoire de Édouard Philippe",
+        "page": 20,
+        "question": "Si l’un des principaux candidats suivants à l’élection présidentielle venait à l’emporter en mai prochain, dites-nous si vous pensez que cela améliorerait, détériorerait ou ne changerait rien à la situation de la France ?",
+        "base": "Ensemble des 1 005 répondants.",
+        "results": [
+          {
+            "label": "Améliorerait la situation",
+            "percentage": 12
+          },
+          {
+            "label": "Ne changerait rien",
+            "percentage": 51
+          },
+          {
+            "label": "Détériorerait la situation",
+            "percentage": 36
+          },
+          {
+            "label": "Sans opinion",
+            "percentage": 1
+          }
+        ],
+        "note": "Le questionnaire dit « en mai prochain ». Le terrain précède l’annonce du nouveau calendrier présidentiel. Les pourcentages portent sur un effet attendu en cas de victoire."
+      },
+      {
+        "title": "Effet attendu d’une victoire de François Hollande",
+        "page": 20,
+        "question": "Si l’un des principaux candidats suivants à l’élection présidentielle venait à l’emporter en mai prochain, dites-nous si vous pensez que cela améliorerait, détériorerait ou ne changerait rien à la situation de la France ?",
+        "base": "Ensemble des 1 005 répondants.",
+        "results": [
+          {
+            "label": "Améliorerait la situation",
+            "percentage": 11
+          },
+          {
+            "label": "Ne changerait rien",
+            "percentage": 49
+          },
+          {
+            "label": "Détériorerait la situation",
+            "percentage": 39
+          },
+          {
+            "label": "Sans opinion",
+            "percentage": 1
+          }
+        ],
+        "note": "Le questionnaire dit « en mai prochain ». Le terrain précède l’annonce du nouveau calendrier présidentiel. Les pourcentages portent sur un effet attendu en cas de victoire."
+      },
+      {
+        "title": "Effet attendu d’une victoire de Gabriel Attal",
+        "page": 20,
+        "question": "Si l’un des principaux candidats suivants à l’élection présidentielle venait à l’emporter en mai prochain, dites-nous si vous pensez que cela améliorerait, détériorerait ou ne changerait rien à la situation de la France ?",
+        "base": "Ensemble des 1 005 répondants.",
+        "results": [
+          {
+            "label": "Améliorerait la situation",
+            "percentage": 10
+          },
+          {
+            "label": "Ne changerait rien",
+            "percentage": 54
+          },
+          {
+            "label": "Détériorerait la situation",
+            "percentage": 35
+          },
+          {
+            "label": "Sans opinion",
+            "percentage": 1
+          }
+        ],
+        "note": "Le questionnaire dit « en mai prochain ». Le terrain précède l’annonce du nouveau calendrier présidentiel. Les pourcentages portent sur un effet attendu en cas de victoire."
+      },
+      {
+        "title": "Amélioration attendue parmi les avis tranchés",
+        "page": 20,
+        "question": "Si l’un des principaux candidats suivants à l’élection présidentielle venait à l’emporter en mai prochain, dites-nous si vous pensez que cela améliorerait, détériorerait ou ne changerait rien à la situation de la France ?",
+        "base": "Pour chaque personnalité, seuls les répondants qui anticipent une amélioration ou une détérioration sont comptés. Effectifs par personnalité non indiqués dans ce tableau.",
+        "results": [
+          {
+            "label": "Marine Le Pen",
+            "percentage": 42
+          },
+          {
+            "label": "David Lisnard",
+            "percentage": 41
+          },
+          {
+            "label": "Raphaël Glucksmann",
+            "percentage": 31
+          },
+          {
+            "label": "Bruno Retailleau",
+            "percentage": 31
+          },
+          {
+            "label": "Jean-Luc Mélenchon",
+            "percentage": 20
+          },
+          {
+            "label": "Édouard Philippe",
+            "percentage": 25
+          },
+          {
+            "label": "François Hollande",
+            "percentage": 22
+          },
+          {
+            "label": "Gabriel Attal",
+            "percentage": 22
+          }
+        ]
+      },
+      {
+        "title": "Détérioration attendue parmi les avis tranchés",
+        "page": 20,
+        "question": "Si l’un des principaux candidats suivants à l’élection présidentielle venait à l’emporter en mai prochain, dites-nous si vous pensez que cela améliorerait, détériorerait ou ne changerait rien à la situation de la France ?",
+        "base": "Pour chaque personnalité, seuls les répondants qui anticipent une amélioration ou une détérioration sont comptés. Effectifs par personnalité non indiqués dans ce tableau.",
+        "results": [
+          {
+            "label": "Marine Le Pen",
+            "percentage": 58
+          },
+          {
+            "label": "David Lisnard",
+            "percentage": 59
+          },
+          {
+            "label": "Raphaël Glucksmann",
+            "percentage": 69
+          },
+          {
+            "label": "Bruno Retailleau",
+            "percentage": 69
+          },
+          {
+            "label": "Jean-Luc Mélenchon",
+            "percentage": 80
+          },
+          {
+            "label": "Édouard Philippe",
+            "percentage": 75
+          },
+          {
+            "label": "François Hollande",
+            "percentage": 78
+          },
+          {
+            "label": "Gabriel Attal",
+            "percentage": 78
+          }
+        ]
+      },
+      {
+        "title": "Bilan personnel de 2026",
+        "page": 13,
+        "question": "Diriez-vous que l’année 2026 a été une bonne ou une mauvaise année… ?",
+        "base": "Ensemble des 1 005 répondants.",
+        "results": [
+          {
+            "label": "Très bonne année",
+            "percentage": 7
+          },
+          {
+            "label": "Assez bonne année",
+            "percentage": 48
+          },
+          {
+            "label": "Assez mauvaise année",
+            "percentage": 32
+          },
+          {
+            "label": "Très mauvaise année",
+            "percentage": 12
+          },
+          {
+            "label": "Sans opinion",
+            "percentage": 1
+          }
+        ]
+      },
+      {
+        "title": "Bilan de 2026 pour la France",
+        "page": 13,
+        "question": "Diriez-vous que l’année 2026 a été une bonne ou une mauvaise année… ?",
+        "base": "Ensemble des 1 005 répondants.",
+        "results": [
+          {
+            "label": "Très bonne année",
+            "percentage": 3
+          },
+          {
+            "label": "Assez bonne année",
+            "percentage": 8
+          },
+          {
+            "label": "Assez mauvaise année",
+            "percentage": 45
+          },
+          {
+            "label": "Très mauvaise année",
+            "percentage": 43
+          },
+          {
+            "label": "Sans opinion",
+            "percentage": 1
+          }
+        ]
+      },
+      {
+        "title": "Bilan de 2026 pour l’Europe",
+        "page": 13,
+        "question": "Diriez-vous que l’année 2026 a été une bonne ou une mauvaise année… ?",
+        "base": "Ensemble des 1 005 répondants.",
+        "results": [
+          {
+            "label": "Très bonne année",
+            "percentage": 3
+          },
+          {
+            "label": "Assez bonne année",
+            "percentage": 12
+          },
+          {
+            "label": "Assez mauvaise année",
+            "percentage": 55
+          },
+          {
+            "label": "Très mauvaise année",
+            "percentage": 30
+          }
+        ]
+      },
+      {
+        "title": "Bilan de 2026 pour le monde",
+        "page": 13,
+        "question": "Diriez-vous que l’année 2026 a été une bonne ou une mauvaise année… ?",
+        "base": "Ensemble des 1 005 répondants.",
+        "results": [
+          {
+            "label": "Très bonne année",
+            "percentage": 2
+          },
+          {
+            "label": "Assez bonne année",
+            "percentage": 9
+          },
+          {
+            "label": "Assez mauvaise année",
+            "percentage": 39
+          },
+          {
+            "label": "Très mauvaise année",
+            "percentage": 49
+          },
+          {
+            "label": "Sans opinion",
+            "percentage": 1
+          }
+        ]
+      },
+      {
+        "title": "Événements marquants de 2026",
+        "page": 14,
+        "question": "Parmi les événements suivants survenus cette année, quels sont ceux qui vous ont le plus marqué(e) ?",
+        "base": "Ensemble des 1 005 répondants.",
+        "results": [
+          {
+            "label": "Canicules, sécheresse et incendies de l’été en France",
+            "percentage": 39
+          },
+          {
+            "label": "Violences du 17 octobre lors des manifestations lycéennes",
+            "percentage": 36
+          },
+          {
+            "label": "Difficultés de pouvoir d’achat",
+            "percentage": 32
+          },
+          {
+            "label": "Difficultés budgétaires et hausse de la dette publique en France",
+            "percentage": 26
+          },
+          {
+            "label": "Guerre en Iran et crise du détroit d’Ormuz",
+            "percentage": 24
+          },
+          {
+            "label": "Poursuite de la guerre en Ukraine",
+            "percentage": 21
+          },
+          {
+            "label": "Instabilité politique en France",
+            "percentage": 20
+          },
+          {
+            "label": "Situation à Gaza et crise humanitaire palestinienne",
+            "percentage": 16
+          },
+          {
+            "label": "Attentat raciste de Trappes et de La Verrière",
+            "percentage": 12
+          },
+          {
+            "label": "Mort de Quentin Deranque",
+            "percentage": 12
+          },
+          {
+            "label": "Développement de l’IA dans la vie quotidienne et au travail",
+            "percentage": 11
+          },
+          {
+            "label": "Visite du pape Léon XIV en France",
+            "percentage": 9
+          },
+          {
+            "label": "Condamnation en appel de Marine Le Pen et possibilité de se présenter à la présidentielle",
+            "percentage": 8
+          },
+          {
+            "label": "Éclipse solaire du 12 août",
+            "percentage": 5
+          },
+          {
+            "label": "Condamnation en appel de Nicolas Sarkozy",
+            "percentage": 4
+          },
+          {
+            "label": "Capture de Nicolás Maduro par les États-Unis",
+            "percentage": 3
+          },
+          {
+            "label": "Élections municipales en France",
+            "percentage": 3
+          }
+        ],
+        "note": "Trois réponses possibles par personne."
+      },
+      {
+        "title": "Personnalités marquantes de 2026",
+        "page": 16,
+        "question": "Parmi les personnalités suivantes, quelles sont celles qui vous ont le plus marqué(e) en 2026 ?",
+        "base": "Ensemble des 1 005 répondants.",
+        "results": [
+          {
+            "label": "Donald Trump",
+            "percentage": 33
+          },
+          {
+            "label": "Le pape Léon XIV",
+            "percentage": 29
+          },
+          {
+            "label": "Marine Le Pen",
+            "percentage": 23
+          },
+          {
+            "label": "Volodymyr Zelensky",
+            "percentage": 21
+          },
+          {
+            "label": "Vladimir Poutine",
+            "percentage": 19
+          },
+          {
+            "label": "David Lisnard",
+            "percentage": 17
+          },
+          {
+            "label": "Jean-Luc Mélenchon",
+            "percentage": 16
+          },
+          {
+            "label": "Emmanuel Macron",
+            "percentage": 15
+          },
+          {
+            "label": "Giorgia Meloni",
+            "percentage": 11
+          },
+          {
+            "label": "Benyamin Netanyahou",
+            "percentage": 10
+          },
+          {
+            "label": "Nicolas Sarkozy",
+            "percentage": 8
+          },
+          {
+            "label": "Ursula von der Leyen",
+            "percentage": 2
+          },
+          {
+            "label": "Sans opinion",
+            "percentage": 5
+          }
+        ],
+        "note": "Trois réponses possibles par personne."
+      }
+    ]
+  },
+  {
     "id": "toluna-harris-confiance-politique-20261224",
     "category": "opinion",
     "title": "Baromètre de confiance politique de décembre 2026",

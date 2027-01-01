@@ -1,4 +1,5 @@
 ---
+import LatestOpinionStudy from '../../components/LatestOpinionStudy.astro';
 import Base from '../../layouts/Base.astro';
 import Icon from '../../components/Icon.astro';
 import RadarSeries from '../../components/RadarSeries.astro';
@@ -95,6 +96,7 @@ const previous = radarCore.archives.find(
         </a>
       </p>
     </header>
+    <LatestOpinionStudy />
     <section
       id="bilan-radar"
       aria-label="Bilan personnel du Radar"
