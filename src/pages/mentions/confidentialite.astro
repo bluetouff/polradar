@@ -1,4 +1,5 @@
 ---
+import { editorialEmail, editorialMailto } from '../../lib/editorial-contact';
 import Base from '../../layouts/Base.astro';
 ---
 
@@ -19,7 +20,7 @@ import Base from '../../layouts/Base.astro';
       données personnelles publiées dans son corpus. Le responsable du
       traitement est Olivier Laurelli, entrepreneur individuel (EI), SIREN 809
       005 010. Vous pouvez le joindre à{' '}
-      <a href="mailto:olivier@l0g.fr">olivier@l0g.fr</a>
+      <a href={editorialMailto}>{editorialEmail}</a>
       ou aux coordonnées figurant dans les{' '}
       <a href="/mentions/#editeur">mentions légales</a>.
     </p>
@@ -273,13 +274,12 @@ import Base from '../../layouts/Base.astro';
       automatisée ayant un effet juridique ou un effet significatif comparable.
     </p>
     <p>
-      Adressez votre demande à{' '}
-      <a href="mailto:olivier@l0g.fr">olivier@l0g.fr</a>. Si elle concerne une
-      fiche ou un export, indiquez son adresse et les données visées. Un
-      justificatif d’identité peut être demandé en cas de doute raisonnable.
-      L’éditeur répond sous un mois. Ce délai peut être prolongé de deux mois en
-      raison de la complexité ou du nombre de demandes, avec une information
-      motivée dans le premier mois.
+      Adressez votre demande à <a href={editorialMailto}>{editorialEmail}</a>.
+      Si elle concerne une fiche ou un export, indiquez son adresse et les
+      données visées. Un justificatif d’identité peut être demandé en cas de
+      doute raisonnable. L’éditeur répond sous un mois. Ce délai peut être
+      prolongé de deux mois en raison de la complexité ou du nombre de demandes,
+      avec une information motivée dans le premier mois.
     </p>
     <p>
       Si vous estimez que le traitement porte atteinte à vos droits, vous pouvez

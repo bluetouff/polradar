@@ -1,4 +1,5 @@
 ---
+import { editorialMailto } from '../lib/editorial-contact';
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import {
@@ -256,7 +257,7 @@ const topics = {
       Pour signaler une erreur, indiquez l’adresse de la fiche, le passage
       concerné et une source permettant de le corriger.
     </p>
-    <a href="mailto:admin@toonux.com">Contacter la rédaction ↗</a>
+    <a href={editorialMailto}>Contacter la rédaction ↗</a>
   </div>
 </Base>
 

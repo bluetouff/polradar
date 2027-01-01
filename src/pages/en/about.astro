@@ -1,4 +1,6 @@
 ---
+import PublisherLinks from '../../components/PublisherLinks.astro';
+import { editorialEmail, editorialMailto } from '../../lib/editorial-contact';
 import Base from '../../layouts/Base.astro';
 import { sourceCommit } from '../../../scripts/release-revision.mjs';
 import {
@@ -42,6 +44,29 @@ const count = (value: number) => number.format(value);
       <a href="/en/licences/">How to reuse the code and data</a>.
     </p>
   </header>
+  <PublisherLinks language="en" />
+  <section class="panel" id="equipe" aria-labelledby="team-heading">
+    <h2 id="team-heading">Editorial team</h2>
+    <p>
+      <strong>Olivier Laurelli</strong> publishes Polradar and is responsible
+      for its editorial content. Polradar covers France’s 2027 presidential
+      election using campaign programmes, voting records, opinion polls and
+      public data.
+      <a href="/en/method/">Read our editorial method</a>.
+    </p>
+    <h3 id="contact">Contact the editorial team</h3>
+    <p>
+      <a href={editorialMailto}>Olivier Laurelli · {editorialEmail}</a>
+    </p>
+    <p>
+      To report an error, include the page and, if possible, a source we can use
+      to check it. The legal notice explains how to
+      <a href="/en/legal/#corrections">
+        request a correction or exercise a right of reply
+      </a>
+      .
+    </p>
+  </section>
   <div class="two-col">
     <article class="panel">
       <h2>What the corpus contains</h2>

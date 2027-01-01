@@ -29,7 +29,7 @@ test('le médiakit et les deux demandes restent utilisables sans JavaScript', as
         .getAttribute('href'))!,
     );
     expect(partnership.protocol).toBe('mailto:');
-    expect(partnership.pathname).toBe('admin@toonux.com');
+    expect(partnership.pathname).toBe('olivier@l0g.fr');
     expect(partnership.searchParams.get('subject')).toContain('Partenariat');
     expect(partnership.searchParams.get('body')).toContain('Format envisagé');
     const correction = new URL(
@@ -37,6 +37,7 @@ test('le médiakit et les deux demandes restent utilisables sans JavaScript', as
         .getByRole('link', { name: 'Écrire à la rédaction' })
         .getAttribute('href'))!,
     );
+    expect(correction.pathname).toBe('olivier@l0g.fr');
     expect(correction.searchParams.get('subject')).toContain('Correction');
     const note = await request.get('/presse/fiche-media.txt');
     expect(note.ok()).toBeTruthy();

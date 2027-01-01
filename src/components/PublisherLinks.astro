@@ -1,0 +1,57 @@
+---
+interface Props {
+  language?: 'fr' | 'en';
+}
+
+const { language = 'fr' } = Astro.props;
+const en = language === 'en';
+const about = en ? '/en/about/' : '/transparence/';
+const links = [
+  [about, en ? 'About' : 'À propos'],
+  [about + '#equipe', en ? 'Editorial team' : 'Équipe éditoriale'],
+  [en ? '/en/legal/' : '/mentions/', en ? 'Legal notice' : 'Mentions légales'],
+  [
+    en ? '/en/privacy/' : '/mentions/confidentialite/',
+    en ? 'Privacy and GDPR' : 'Confidentialité et RGPD',
+  ],
+  [about + '#contact', 'Contact'],
+];
+---
+
+<nav
+  class="publisher-links"
+  aria-label={en ? 'Publisher information' : 'Informations sur l’éditeur'}
+>
+  <ul role="list">
+    {links.map(([href, label]) => (
+      <li>
+        <a {href}>{label}</a>
+      </li>
+    ))}
+  </ul>
+</nav>
+
+<style>
+  .publisher-links {
+    border-block-start: 1px solid var(--line);
+    padding-block: 0.6rem;
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--target-size);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+  }
+</style>

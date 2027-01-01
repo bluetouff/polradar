@@ -1,4 +1,5 @@
 ---
+import { editorialMailto } from '../../../lib/editorial-contact';
 import EconomyPreview from '../../../components/EconomyPreview.astro';
 import { measurePreviews } from '../../../lib/measure-previews';
 import Base from '../../../layouts/Base.astro';
@@ -38,7 +39,8 @@ const links = [
   },
 ];
 const correction =
-  'mailto:admin@toonux.com?subject=' +
+  editorialMailto +
+  '?subject=' +
   encodeURIComponent('Polradar correction · ' + item.id);
 const workDossier = item.id === 'lisnard-campagne-2027-travail';
 const lead = workDossier

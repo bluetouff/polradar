@@ -1,4 +1,5 @@
 ---
+import { editorialEmail, editorialMailto } from '../../lib/editorial-contact';
 import Base from '../../layouts/Base.astro';
 ---
 
@@ -18,8 +19,7 @@ import Base from '../../layouts/Base.astro';
       This notice covers polradar.fr, its API and MCP server, and the personal
       data published in its corpus. The data controller is Olivier Laurelli, a
       registered French sole trader (EI), SIREN 809 005 010. Contact him at
-      <a href="mailto:olivier@l0g.fr">olivier@l0g.fr</a> or use the details in
-      the
+      <a href={editorialMailto}>{editorialEmail}</a> or use the details in the
       <a href="/en/legal/#editeur">legal notice</a>.
     </p>
     <nav aria-label="Privacy policy contents">
@@ -242,12 +242,12 @@ import Base from '../../layouts/Base.astro';
       similarly significant effects.
     </p>
     <p>
-      Send your request to <a href="mailto:olivier@l0g.fr">olivier@l0g.fr</a>.
-      If it concerns a record or export, include the URL and the data concerned.
-      The publisher may ask for proof of identity if there is reasonable doubt
-      and will respond within one month. That period can be extended by up to
-      two further months due to the complexity or number of requests. The
-      publisher will explain any extension within the first month.
+      Send your request to <a href={editorialMailto}>{editorialEmail}</a>. If it
+      concerns a record or export, include the URL and the data concerned. The
+      publisher may ask for proof of identity if there is reasonable doubt and
+      will respond within one month. That period can be extended by up to two
+      further months due to the complexity or number of requests. The publisher
+      will explain any extension within the first month.
     </p>
     <p>
       If you believe the processing infringes your rights, you can
