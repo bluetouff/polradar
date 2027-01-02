@@ -64,6 +64,25 @@ func TestServingStoreWarmsAndReusesEachEdition(t *testing.T) {
 	})
 }
 
+func TestRetrievalPreloadLeavesFallbackToRequests(t *testing.T) {
+	root := compiledFixture(t, strings.Repeat("a", 40))
+	if err := os.Remove(filepath.Join(root, compiledRetrievalPath)); err != nil {
+		t.Fatal(err)
+	}
+	c, err := (&store{root: root}).load()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := c.retrieval.preload(t.Context(), c, func(*retrievalIndex) {
+		t.Fatal("le préchargement ne doit pas reconstruire un index compilé absent")
+	}); err == nil || c.retrieval.index != nil {
+		t.Fatalf("préchargement inattendu : %v", err)
+	}
+	if _, err := c.retrieval.find(c, nil); err != nil || c.retrieval.index == nil {
+		t.Fatalf("le secours doit rester disponible sur une requête : %v", err)
+	}
+}
+
 func TestCompiledRetrievalRejectsCorruptIndexAndKeepsFallback(t *testing.T) {
 	root := compiledFixture(t, strings.Repeat("a", 40))
 	body, err := os.ReadFile(filepath.Join(root, corpusExport))

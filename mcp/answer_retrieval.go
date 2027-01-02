@@ -60,6 +60,14 @@ func (cache *retrievalCache) findContext(ctx context.Context, c *snapshot, queri
 }
 
 func (cache *retrievalCache) withIndex(ctx context.Context, c *snapshot, use func(*retrievalIndex)) error {
+	return cache.useIndex(ctx, c, use, false)
+}
+
+func (cache *retrievalCache) preload(ctx context.Context, c *snapshot, use func(*retrievalIndex)) error {
+	return cache.useIndex(ctx, c, use, true)
+}
+
+func (cache *retrievalCache) useIndex(ctx context.Context, c *snapshot, use func(*retrievalIndex), preloading bool) error {
 	if err := ctx.Err(); err != nil {
 		return err
 	}
@@ -91,7 +99,7 @@ func (cache *retrievalCache) withIndex(ctx context.Context, c *snapshot, use fun
 	cache.active++
 	cache.mu.Unlock()
 	defer cache.release()
-	index, err := cache.acquireIndex(ctx, c)
+	index, err := cache.acquireIndex(ctx, c, preloading)
 	if err != nil {
 		return err
 	}
@@ -111,7 +119,7 @@ func (cache *retrievalCache) release() {
 	}
 }
 
-func (cache *retrievalCache) acquireIndex(ctx context.Context, c *snapshot) (*retrievalIndex, error) {
+func (cache *retrievalCache) acquireIndex(ctx context.Context, c *snapshot, preloading bool) (*retrievalIndex, error) {
 	for {
 		if err := ctx.Err(); err != nil {
 			return nil, err
@@ -139,13 +147,21 @@ func (cache *retrievalCache) acquireIndex(ctx context.Context, c *snapshot) (*re
 		}
 		cache.building = make(chan struct{})
 		cache.mu.Unlock()
-		return cache.warmIndex(ctx, c)
+		return cache.warmIndex(ctx, c, preloading)
 	}
 }
 
-func (cache *retrievalCache) warmIndex(ctx context.Context, c *snapshot) (*retrievalIndex, error) {
-	index, err := c.readCompiledRetrievalIndex()
-	if err != nil {
+func (cache *retrievalCache) warmIndex(ctx context.Context, c *snapshot, preloading bool) (*retrievalIndex, error) {
+	// Requests share a single build. A client disconnect must not invalidate a
+	// compiled index other readers can use. Only the edition's preload is cancellable.
+	readContext := context.Background()
+	if preloading {
+		readContext = ctx
+	}
+	index, err := c.readCompiledRetrievalIndexContext(readContext)
+	// Reconstruction is reserved for actual requests, so a failed preload
+	// can't delay the next rotation by creating a second indexing workload.
+	if err != nil && !preloading {
 		if err = ctx.Err(); err == nil {
 			index, err = c.buildRetrievalIndex()
 		}

@@ -121,10 +121,10 @@ func passageFile(path, want string, limit int64) ([]byte, error) {
 }
 
 func (c *snapshot) addPublishedPassages(index *retrievalIndex) error {
-	return c.readPublishedPassages(index, index.add)
+	return c.readPublishedPassages(context.Background(), index, index.add)
 }
 
-func (c *snapshot) readPublishedPassages(index *retrievalIndex, appendItem func(retrievalItem)) error {
+func (c *snapshot) readPublishedPassages(ctx context.Context, index *retrievalIndex, appendItem func(retrievalItem)) error {
 	if c.passagesDigest == "" {
 		return nil
 	} // Earlier editions predate the passage export.
@@ -144,6 +144,9 @@ func (c *snapshot) readPublishedPassages(index *retrievalIndex, appendItem func(
 	count := 0
 	seen := map[string]bool{}
 	for _, digest := range manifest.Lots {
+		if err := ctx.Err(); err != nil {
+			return err
+		}
 		if len(digest) != 64 || seen[digest] {
 			return invalidCorpus
 		}
@@ -154,6 +157,9 @@ func (c *snapshot) readPublishedPassages(index *retrievalIndex, appendItem func(
 		}
 		scan := bufio.NewScanner(bytes.NewReader(data))
 		for scan.Scan() {
+			if err := ctx.Err(); err != nil {
+				return err
+			}
 			var row publishedPassage
 			if json.Unmarshal(scan.Bytes(), &row) != nil {
 				return invalidCorpus

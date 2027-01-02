@@ -136,6 +136,8 @@ type catalog struct {
 	Polls           []record
 }
 type snapshot struct {
+	cancelPreload context.CancelFunc
+
 	contract     *dataContract
 	extraMu      sync.Mutex
 	readersMu    sync.Mutex
@@ -174,7 +176,8 @@ type snapshot struct {
 type store struct {
 	root               string
 	build              bool
-	onLoad             func(*snapshot)
+	onLoad             func(context.Context, *snapshot)
+	preloadContext     context.Context
 	answerCursorSecret *cursorSigningKey
 	init               sync.Once
 	loadSlot           chan struct{}
@@ -295,6 +298,7 @@ func (s *store) loadSnapshot(ctx context.Context, borrow bool) (result *snapshot
 			return nil, err
 		}
 	}
+	reusedCatalog := false
 	if s.current != nil {
 		if c.corpusDigest != "" && verifyCatalog(root, c.commit, c.corpusDigest) != nil {
 			return nil, invalidCorpus
@@ -309,27 +313,59 @@ func (s *store) loadSnapshot(ctx context.Context, borrow bool) (result *snapshot
 				return nil, ctx.Err()
 			}
 		}
+		if err := ctx.Err(); err != nil {
+			return nil, err
+		}
+		// Only obsolete background work is cancelled. Borrowed requests drained above.
+		if s.current.cancelPreload != nil {
+			s.current.cancelPreload()
+		}
 		if err := s.current.retrieval.retire(ctx); err != nil {
 			return nil, err
+		}
+		// The digest check above validated the new file and its transport manifest.
+		// Share only data built from those identical bytes, never edition caches.
+		if c.corpusDigest != "" && c.corpusDigest == s.current.corpusDigest {
+			c.reuseCatalog(s.current)
+			reusedCatalog = true
 		}
 		// The signed release is immutable and rollback reopens it from disk.
 		// Drop the store's old snapshot before decoding the next catalogue.
 		s.release, s.current = "", nil
 		runtime.GC()
 	}
-	if c.corpusDigest != "" {
+	if c.corpusDigest != "" && !reusedCatalog {
 		if err := s.fillSnapshot(c); err != nil {
 			return nil, err
 		}
 	}
+	// These notices are bound to the edition, even if the core catalogue is identical.
+	c.pollNotices = readPollNoticeCatalogue(c.root, c.commit)
+	c.pollPassages = pollSourcePassages
 	if err := ctx.Err(); err != nil {
 		return nil, err
 	}
 	s.release, s.current = root, c
 	if s.onLoad != nil && c.compiledRetrievalDigest != "" {
-		go s.onLoad(c)
+		preload, cancel := context.WithCancel(s.preloadContext)
+		c.cancelPreload = cancel
+		go func() {
+			defer cancel()
+			s.onLoad(preload, c)
+		}()
 	}
 	return c, nil
+}
+
+// These fields are initialized by fillSnapshot and remain immutable while served.
+func (c *snapshot) reuseCatalog(previous *snapshot) {
+	c.catalog = previous.catalog
+	c.byID = previous.byID
+	c.bySource = previous.bySource
+	c.people = previous.people
+	c.history = previous.history
+	c.lexical = previous.lexical
+	c.searchIndex = previous.searchIndex
 }
 
 func (s *store) fillSnapshot(c *snapshot) error {
@@ -391,8 +427,6 @@ func (s *store) fillSnapshot(c *snapshot) error {
 		c.searchIndex.add(uint32(i), c.lexical[i], *m, c.people[m.Candidate].WithdrawnOn != "")
 	}
 	c.searchIndex.terms = slices.Sorted(maps.Keys(c.searchIndex.postings))
-	c.pollNotices = readPollNoticeCatalogue(c.root, c.commit)
-	c.pollPassages = pollSourcePassages
 	for i := range c.Versions {
 		v := &c.Versions[i]
 		at, ok := c.byID[v.MeasureID]

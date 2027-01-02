@@ -3,6 +3,7 @@ package main
 import (
 	"bufio"
 	"compress/gzip"
+	"context"
 	"crypto/sha256"
 	"encoding/base64"
 	"encoding/binary"
@@ -127,6 +128,13 @@ func (c *snapshot) writeCompiledRetrieval(w io.Writer, index retrievalIndex) err
 }
 
 func (c *snapshot) readCompiledRetrievalIndex() (retrievalIndex, error) {
+	return c.readCompiledRetrievalIndexContext(context.Background())
+}
+
+func (c *snapshot) readCompiledRetrievalIndexContext(ctx context.Context) (retrievalIndex, error) {
+	if err := ctx.Err(); err != nil {
+		return retrievalIndex{}, err
+	}
 	if c.compiledRetrievalDigest == "" {
 		return retrievalIndex{}, invalidCorpus
 	}
@@ -150,7 +158,9 @@ func (c *snapshot) readCompiledRetrievalIndex() (retrievalIndex, error) {
 	bounded := &io.LimitedReader{R: decoded, N: compiledRetrievalExpanded + 1}
 	scan := bufio.NewScanner(bounded)
 	scan.Buffer(make([]byte, 16<<10), compiledRetrievalLine)
-	read := func(value any) bool { return scan.Scan() && json.Unmarshal(scan.Bytes(), value) == nil }
+	read := func(value any) bool {
+		return ctx.Err() == nil && scan.Scan() && json.Unmarshal(scan.Bytes(), value) == nil
+	}
 	var header compiledRetrievalHeader
 	if !read(&header) || header.Version != compiledRetrievalVersion || header.Site != c.commit || header.Corpus != c.corpusDigest || header.Search != c.publicSearchDigest || header.Passages != c.passagesDigest ||
 		header.Lexicon != retrievalLexiconDigest() || header.Items <= 0 || header.Items > 100_000 || header.Terms <= 0 || header.Terms > 300_000 {
@@ -185,7 +195,7 @@ func (c *snapshot) readCompiledRetrievalIndex() (retrievalIndex, error) {
 	// Published rows are already ordered, size bounded and hashed in this
 	// edition. Reuse those bytes and the compiled postings instead of storing
 	// two copies of every paragraph, locator and publisher.
-	if err := c.readPublishedPassages(&index, func(entry retrievalItem) {
+	if err := c.readPublishedPassages(ctx, &index, func(entry retrievalItem) {
 		if entry.item.Person == "" {
 			p := entry.item.Passage
 			entry.text = normalize(strings.Join([]string{entry.item.Title, entry.item.ID, entry.item.Author, entry.item.Summary, entry.item.Date, entry.text, p.Source.Document, p.Source.Passage, p.Text}, " "))
@@ -210,7 +220,7 @@ func (c *snapshot) readCompiledRetrievalIndex() (retrievalIndex, error) {
 	if scan.Scan() || scan.Err() != nil || bounded.N == 0 || hex.EncodeToString(checksum.Sum(nil)) != c.compiledRetrievalDigest {
 		return retrievalIndex{}, invalidCorpus
 	}
-	return index, nil
+	return index, ctx.Err()
 }
 
 func (c *snapshot) compiledRankItem(packed compiledRetrievalItem) (answerItem, bool) {

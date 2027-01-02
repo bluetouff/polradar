@@ -309,6 +309,110 @@ func TestCatalogueRotationWaitsForPublishedDataReaders(t *testing.T) {
 	}
 }
 
+func TestCatalogueRotationCancelsObsoletePreloadAfterReadersDrain(t *testing.T) {
+	initial, target := strings.Repeat("a", 40), strings.Repeat("b", 40)
+	previous, next := compiledFixture(t, initial), retrievalReleaseFixture(t, 'b', "nouvelle-edition")
+	link := filepath.Join(t.TempDir(), "site")
+	switchRetrievalRelease(t, link, previous)
+	lifetime, stop := context.WithCancel(t.Context())
+	defer stop()
+	started, cancelled := make(chan struct{}), make(chan struct{})
+	s := &store{root: link, preloadContext: lifetime, onLoad: func(ctx context.Context, c *snapshot) {
+		_ = c.retrieval.preload(ctx, c, func(*retrievalIndex) {
+			close(started)
+			<-ctx.Done()
+			close(cancelled)
+		})
+	}}
+	_, release, err := s.borrow(t.Context())
+	if err != nil {
+		t.Fatal(err)
+	}
+	func() {
+		defer release()
+		awaitRetrieval(t, started, "préchargement commencé")
+		switchRetrievalRelease(t, link, next)
+		ctx, cancel := context.WithTimeout(t.Context(), 25*time.Millisecond)
+		defer cancel()
+		if _, err := s.loadContext(ctx); !errors.Is(err, context.DeadlineExceeded) {
+			t.Fatalf("le lecteur actif doit garder l’édition : %v", err)
+		}
+		select {
+		case <-cancelled:
+			t.Fatal("le préchargement appartient encore à l’édition active")
+		default:
+		}
+	}()
+	ctx, cancel := context.WithTimeout(t.Context(), 2*time.Second)
+	defer cancel()
+	live, err := s.loadContext(ctx)
+	if err != nil || live.commit != target {
+		t.Fatalf("le préchargement abandonné ne doit pas retarder la nouvelle édition : %v", err)
+	}
+	awaitRetrieval(t, cancelled, "préchargement annulé")
+}
+
+func TestCatalogueRotationReusesVerifiedBytesAndRefreshesEdition(t *testing.T) {
+	previous, next := fixture(t), fixture(t)
+	initial, target := strings.Repeat("a", 40), strings.Repeat("b", 40)
+	corpus := filepath.Join(next, corpusExport)
+	raw, err := os.ReadFile(corpus)
+	if err != nil {
+		t.Fatal(err)
+	}
+	put := func(root, path, value string) {
+		t.Helper()
+		if err := os.WriteFile(filepath.Join(root, path), []byte(value), 0600); err != nil {
+			t.Fatal(err)
+		}
+	}
+	markCorpusFixture(t, previous, initial, raw)
+	markCorpusFixture(t, next, target, raw)
+	put(next, "api/notices-sondages.json", fmt.Sprintf(`{"version":%d,"sourceCommit":%q,"notices":[]}`, dataMajor, target))
+	put(next, "api/contrat-donnees.json", fmt.Sprintf(`{"version":%d,"collections":{"corpus":%d}}`, dataMajor, dataMajor))
+	nextRoot, err := filepath.EvalSymlinks(next)
+	if err != nil {
+		t.Fatal(err)
+	}
+	link := filepath.Join(t.TempDir(), "site")
+	switchRetrievalRelease(t, link, previous)
+	s := &store{root: link}
+	old, err := s.load()
+	if err != nil || old.pollNotices != nil {
+		t.Fatalf("lecture initiale : %v", err)
+	}
+	switchRetrievalRelease(t, link, next)
+	manifest, err := os.ReadFile(filepath.Join(next, corpusPartsManifest))
+	if err != nil {
+		t.Fatal(err)
+	}
+	put(next, corpusPartsManifest, strings.Replace(string(manifest), target, initial, 1))
+	if _, err := s.load(); !errors.Is(err, invalidCorpus) || s.current != old || old.retrieval.isRetired() {
+		t.Fatalf("un manifeste d’une autre révision doit être refusé : %v", err)
+	}
+	put(next, corpusPartsManifest, string(manifest))
+	put(next, corpusExport, strings.Replace(string(raw), "Service public", "Service mutéx", 1))
+	if _, err := s.load(); !errors.Is(err, invalidCorpus) || s.current != old || old.retrieval.isRetired() {
+		t.Fatalf("la copie corrompue ne doit pas obtenir le catalogue déjà chargé : %v", err)
+	}
+	put(next, corpusExport, string(raw))
+	changed, err := s.load()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if changed.commit != target || changed.root != nextRoot || changed.pollNotices == nil || changed.contract == old.contract || !old.retrieval.isRetired() {
+		t.Fatal("le changement d’édition doit actualiser les données versionnées et retirer l’ancien index documentaire")
+	}
+	if &changed.Measures[0] != &old.Measures[0] || &changed.lexical[0] != &old.lexical[0] {
+		t.Fatal("la bascule doit conserver le catalogue et l’index lexical vérifiés")
+	}
+	switchRetrievalRelease(t, link, previous)
+	restored, err := s.load()
+	if err != nil || restored.commit != initial || restored.pollNotices != nil || &restored.Measures[0] != &old.Measures[0] {
+		t.Fatalf("le retour arrière doit rétablir les données de l’édition initiale : %v", err)
+	}
+}
+
 func TestRetrievalRotationBoundsIndexesAndCursor(t *testing.T) {
 	link := filepath.Join(t.TempDir(), "site")
 	s := &store{root: link}

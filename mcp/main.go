@@ -479,16 +479,16 @@ func serveUntilStopped(ctx context.Context, ln net.Listener, service http.Handle
 // Start loading before the first reader, then prepare each new edition once.
 // The same cache gate handles a racing search and drains on release changes.
 func servingStore(ctx context.Context, root string, key *cursorSigningKey) *store {
-	data := &store{root: root, answerCursorSecret: key}
-	data.onLoad = func(c *snapshot) {
-		err := c.retrieval.withIndex(ctx, c, func(*retrievalIndex) {
+	data := &store{root: root, answerCursorSecret: key, preloadContext: ctx}
+	data.onLoad = func(preload context.Context, c *snapshot) {
+		err := c.retrieval.preload(preload, c, func(*retrievalIndex) {
 			// Share the per-edition cache with the first English reader.
 			// Keep the snapshot alive until both indexes are ready.
-			if _, err := c.englishEdition(); err != nil && ctx.Err() == nil {
+			if _, err := c.englishEditionContext(preload); err != nil && preload.Err() == nil {
 				log.Print("Préchargement de la recherche anglaise indisponible.")
 			}
 		})
-		if err != nil && ctx.Err() == nil && !errors.Is(err, errRevision) {
+		if err != nil && preload.Err() == nil && !errors.Is(err, errRevision) {
 			log.Print("Préchargement des preuves indisponible.")
 		}
 	}

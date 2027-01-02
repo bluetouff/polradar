@@ -1,6 +1,7 @@
 package main
 
 import (
+	"context"
 	"crypto/sha256"
 	"encoding/hex"
 	"encoding/json"
@@ -111,23 +112,44 @@ type englishEdition struct {
 }
 
 type englishEditionCache struct {
-	once sync.Once
-	data englishEdition
-	err  error
+	mu    sync.Mutex
+	ready bool
+	data  englishEdition
+	err   error
 }
 
 func (c *snapshot) englishEdition() (englishEdition, error) {
+	return c.englishEditionContext(context.Background())
+}
+
+func (c *snapshot) englishEditionContext(ctx context.Context) (englishEdition, error) {
+	if err := ctx.Err(); err != nil {
+		return englishEdition{}, err
+	}
 	if c.contract.major("presentations-en") != dataMajor {
 		return englishEdition{}, nil
 	}
 	cache := &c.english
-	cache.once.Do(func() {
-		cache.data, cache.err = c.readEnglishEdition()
-	})
+	cache.mu.Lock()
+	defer cache.mu.Unlock()
+	if err := ctx.Err(); err != nil {
+		return englishEdition{}, err
+	}
+	if !cache.ready {
+		data, err := c.readEnglishEditionContext(ctx)
+		if cancelled := ctx.Err(); cancelled != nil {
+			return englishEdition{}, cancelled
+		}
+		cache.data, cache.err, cache.ready = data, err, true
+	}
 	return cache.data, cache.err
 }
 
 func (c *snapshot) readEnglishEdition() (englishEdition, error) {
+	return c.readEnglishEditionContext(context.Background())
+}
+
+func (c *snapshot) readEnglishEditionContext(ctx context.Context) (englishEdition, error) {
 	var doc struct {
 		Version       int                           `json:"version"`
 		Language      string                        `json:"language"`
@@ -153,6 +175,9 @@ func (c *snapshot) readEnglishEdition() (englishEdition, error) {
 	if err != nil || len(data) > englishEditionLimit {
 		return englishEdition{}, invalidCorpus
 	}
+	if err := ctx.Err(); err != nil {
+		return englishEdition{}, err
+	}
 	digest := sha256.Sum256(data)
 	if hex.EncodeToString(digest[:]) != c.englishDigest ||
 		json.Unmarshal(data, &doc) != nil || doc.Commit != c.commit ||
@@ -170,6 +195,9 @@ func (c *snapshot) readEnglishEdition() (englishEdition, error) {
 		law:            doc.RetirementLaw.Record,
 	}
 	for _, policy := range doc.Policies {
+		if err := ctx.Err(); err != nil {
+			return englishEdition{}, err
+		}
 		if policy.ID == "" || policy.Version == "" || policy.Title == "" || policy.Summary == "" ||
 			policy.Review != "editorial" && policy.Review != "machine" || result.policies[policy.Version].ID != "" {
 			return englishEdition{}, invalidCorpus
@@ -204,6 +232,9 @@ func (c *snapshot) readEnglishEdition() (englishEdition, error) {
 		result.policies[policy.Version] = policy
 	}
 	for _, indicator := range doc.Indicators {
+		if err := ctx.Err(); err != nil {
+			return englishEdition{}, err
+		}
 		if indicator.ID == "" || indicator.Version == "" || len(indicator.Conditions) == 0 ||
 			indicator.URL == "" || indicator.Method.URL != englishMethodPage+"#pension-criteria" || result.indicators[indicator.Version].ID != "" {
 			return englishEdition{}, invalidCorpus
@@ -215,12 +246,18 @@ func (c *snapshot) readEnglishEdition() (englishEdition, error) {
 	// The signed edition binds each translation to its original. Astro
 	// checks explainer versions and marks incomplete brief translations.
 	for _, e := range doc.Explainers {
+		if err := ctx.Err(); err != nil {
+			return englishEdition{}, err
+		}
 		if len(e.OriginalVersion) != sha256.Size*2 || strings.Trim(e.OriginalVersion, "0123456789abcdef") != "" ||
 			e.URL != "/en/explainers/"+e.ID+"/" || e.OriginalURL != "/dossiers/"+e.ID+"/" || !result.addStory(e) {
 			return englishEdition{}, invalidCorpus
 		}
 	}
 	for _, e := range doc.Briefs {
+		if err := ctx.Err(); err != nil {
+			return englishEdition{}, err
+		}
 		if e.Coverage == "summary" {
 			continue
 		}
@@ -229,6 +266,9 @@ func (c *snapshot) readEnglishEdition() (englishEdition, error) {
 		}
 	}
 	for _, q := range doc.Questions {
+		if err := ctx.Err(); err != nil {
+			return englishEdition{}, err
+		}
 		key := normalize(q.Title)
 		if !documentaryNodeID.MatchString(q.ID) || key == "" || q.Review != "editorial" ||
 			q.URL != "/en/questions/"+q.ID+"/" || q.OriginalURL != "/questions/"+q.ID+"/" ||
