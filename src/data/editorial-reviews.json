@@ -1,5 +1,1348 @@
 [
   {
+    "checkedAt": "2027-01-02T09:33:13.376Z",
+    "collection": {
+      "run": "53210376389",
+      "attempt": 1
+    },
+    "candidates": [
+      "arthaud",
+      "asselineau",
+      "attal",
+      "bascunana",
+      "batho",
+      "becht",
+      "billetdoux",
+      "bonnal",
+      "branco",
+      "cheve",
+      "collovati",
+      "delmur",
+      "dubuisson",
+      "dupont-aignan",
+      "durif",
+      "egger",
+      "glucksmann",
+      "herlin",
+      "kazib",
+      "labib",
+      "lalanne",
+      "lassalle",
+      "legendre",
+      "lepen",
+      "lisnard",
+      "marchal",
+      "markovic",
+      "mathieu",
+      "melenchon",
+      "mikolajczak",
+      "mlekuz",
+      "philippe",
+      "philippot",
+      "platret",
+      "polony",
+      "retailleau",
+      "revillon-apreval",
+      "riner",
+      "rohou",
+      "roussel",
+      "saforcada",
+      "tinland",
+      "villepin",
+      "zemmour",
+      "ncho",
+      "darboux",
+      "hatchikian",
+      "fauvergue",
+      "tonin",
+      "mourguy",
+      "agnelli",
+      "franck",
+      "barthassarady",
+      "brant",
+      "raeymaekers",
+      "petit",
+      "alric",
+      "henin",
+      "zieba",
+      "baramoto",
+      "biaut",
+      "dupuy",
+      "tranchant",
+      "samis"
+    ],
+    "sections": [
+      {
+        "id": "candidatures",
+        "status": "partiel",
+        "note": "9 résultats dans l’index d’actualité. 1 sur 2 références de la rubrique accessibles.",
+        "sources": ["lcp-candidatures-novembre", "cazeneuve-lettre"],
+        "changes": []
+      },
+      {
+        "id": "propositions",
+        "status": "partiel",
+        "note": "7 résultats dans l’index d’actualité. 10 sur 13 références de la rubrique accessibles.",
+        "sources": [
+          "villepin-chapitre-12",
+          "kazib-programme-campagne",
+          "lfi-health",
+          "lfi-school",
+          "lfi-climate",
+          "attal-school",
+          "attal-budget",
+          "philippe-pension",
+          "philippe-ecole",
+          "philippe-famille",
+          "retailleau-pension",
+          "retailleau-logement",
+          "retailleau-budget"
+        ],
+        "changes": []
+      },
+      {
+        "id": "agenda",
+        "status": "consulte",
+        "note": "6 résultats dans l’index d’actualité. 2 sur 2 références de la rubrique accessibles.",
+        "sources": ["agenda-kazib-paris", "pcf-loos-avion-decembre"],
+        "changes": []
+      },
+      {
+        "id": "breves",
+        "status": "consulte",
+        "note": "10 résultats dans l’index d’actualité. 6 sur 6 références de la rubrique accessibles.",
+        "sources": [
+          "lcp-candidatures-novembre",
+          "reconquete-paroles",
+          "npar-campagne-presidentielle",
+          "lo-actualites-presidentielle",
+          "attal-actualites-campagne",
+          "philippe-index"
+        ],
+        "changes": []
+      },
+      {
+        "id": "votes",
+        "status": "consulte",
+        "note": "0 résultat dans l’index d’actualité. 2 sur 2 références de la rubrique accessibles.",
+        "sources": ["an-index-scrutins", "senat-seance-20-novembre"],
+        "changes": []
+      },
+      {
+        "id": "financements",
+        "status": "consulte",
+        "note": "0 résultat dans l’index d’actualité. 2 sur 2 références de la rubrique accessibles.",
+        "sources": ["cnccfp", "senat-budget-2027-contexte"],
+        "changes": []
+      },
+      {
+        "id": "droit",
+        "status": "consulte",
+        "note": "0 résultat dans l’index d’actualité. 4 sur 4 références de la rubrique accessibles.",
+        "sources": [
+          "service-public-dates-scrutins",
+          "cnil-actualites",
+          "assurance-retraite-age",
+          "service-public-csg-salaires"
+        ],
+        "changes": []
+      },
+      {
+        "id": "reperes",
+        "status": "consulte",
+        "note": "0 résultat dans l’index d’actualité. 2 sur 2 références de la rubrique accessibles.",
+        "sources": ["interieur-resultats-2022-t1", "ches-catalogue-europe"],
+        "changes": []
+      },
+      {
+        "id": "donnees",
+        "status": "consulte",
+        "note": "0 résultat dans l’index d’actualité. 5 sur 5 références de la rubrique accessibles.",
+        "sources": [
+          "sondages",
+          "eurostat-euro-indicateurs",
+          "arcom-hors-elections",
+          "inventaire-sru-2026",
+          "drees-apl-premier-recours-2024"
+        ],
+        "changes": []
+      },
+      {
+        "id": "declarations",
+        "status": "consulte",
+        "note": "0 résultat dans l’index d’actualité. 2 sur 2 références de la rubrique accessibles.",
+        "sources": ["insee-chomage-t3-2026", "senat-budget-2027-contexte"],
+        "changes": []
+      }
+    ],
+    "hosted": {
+      "run": "53278659264",
+      "attempt": 1,
+      "since": "2026-12-30",
+      "queries": [
+        {
+          "id": "arthaud",
+          "count": 1,
+          "engine": "bing",
+          "leads": [
+            {
+              "title": "Nathalie Arthaud, candidate à l’élection présidentielle 2027",
+              "date": "2026-12-31",
+              "article": null,
+              "publisher": "www.ouest-france.fr"
+            }
+          ]
+        },
+        {
+          "id": "asselineau",
+          "count": 1,
+          "engine": "bing",
+          "leads": [
+            {
+              "title": "François Asselineau, tête de liste de l’UPR aux élections européennes de juin 2024",
+              "date": "2027-01-01",
+              "article": null,
+              "publisher": "www.ouest-france.fr"
+            }
+          ]
+        },
+        {
+          "id": "attal",
+          "count": 2,
+          "engine": "bing",
+          "leads": [
+            {
+              "title": "Gabriel Attal et son compagnon Stéphane Séjourné à l’heure de Noël, ce cliché attendrissant qui n’a pas laissé que des bons souvenirs : “C’était m”",
+              "date": "2026-12-31",
+              "article": null,
+              "publisher": "www.msn.com"
+            },
+            {
+              "title": "Présidentielle 2027 : « Il y aura un bulletin Gabriel Attal au premier tour », assure Prisca Thevenot",
+              "date": "2026-12-30",
+              "article": null,
+              "publisher": "www.leparisien.fr"
+            }
+          ]
+        },
+        {
+          "id": "bascunana",
+          "count": 0,
+          "engine": "bing",
+          "leads": []
+        },
+        {
+          "id": "batho",
+          "count": 0,
+          "engine": "bing",
+          "leads": []
+        },
+        {
+          "id": "becht",
+          "count": 0,
+          "engine": "bing",
+          "leads": []
+        },
+        {
+          "id": "billetdoux",
+          "count": 0,
+          "engine": "bing",
+          "leads": []
+        },
+        {
+          "id": "bonnal",
+          "count": 0,
+          "engine": "bing",
+          "leads": []
+        },
+        {
+          "id": "branco",
+          "count": 0,
+          "engine": "bing",
+          "leads": []
+        },
+        {
+          "id": "cheve",
+          "count": 1,
+          "engine": "bing",
+          "leads": []
+        },
+        {
+          "id": "collovati",
+          "count": 0,
+          "engine": "bing",
+          "leads": []
+        },
+        {
+          "id": "delmur",
+          "count": 0,
+          "engine": "bing",
+          "leads": []
+        },
+        {
+          "id": "dubuisson",
+          "count": 0,
+          "engine": "bing",
+          "leads": []
+        },
+        {
+          "id": "dupont-aignan",
+          "count": 0,
+          "engine": "bing",
+          "leads": []
+        },
+        {
+          "id": "durif",
+          "count": 0,
+          "engine": "bing",
+          "leads": []
+        },
+        {
+          "id": "egger",
+          "count": 0,
+          "engine": "bing",
+          "leads": []
+        },
+        {
+          "id": "glucksmann",
+          "count": 3,
+          "engine": "bing",
+          "leads": [
+            {
+              "title": "Présidentielle 2027 : pourquoi Raphaël Glucksmann a-t-il choisi l’Estonie pour sa rentrée politique ?",
+              "date": "2027-01-01",
+              "article": null,
+              "publisher": "www.cnews.fr"
+            },
+            {
+              "title": "Présidentielle 2027 : François Hollande «finira par rejoindre» Raphaël Glucksmann, assure le député socialiste Boris Vallaud",
+              "date": "2027-01-01",
+              "article": null,
+              "publisher": "www.lefigaro.fr"
+            }
+          ]
+        },
+        {
+          "id": "herlin",
+          "count": 0,
+          "engine": "bing",
+          "leads": []
+        },
+        {
+          "id": "kazib",
+          "count": 0,
+          "engine": "bing",
+          "leads": []
+        },
+        {
+          "id": "labib",
+          "count": 1,
+          "engine": "bing",
+          "leads": [
+            {
+              "title": "Qui est Selma Labib, candidate du NPA-Révolutionnaires à la présidentielle 2027 ?",
+              "date": "2027-01-01",
+              "article": null,
+              "publisher": "stephanelarue.com"
+            }
+          ]
+        },
+        {
+          "id": "lalanne",
+          "count": 1,
+          "engine": "bing",
+          "leads": [
+            {
+              "title": "« C'est une femme Brigitte Macron » : Francis Lalanne perd les pédales en interview, « complotisme » contre l’épouse d’Emmanuel Macron",
+              "date": "2026-12-31",
+              "article": null,
+              "publisher": "www.msn.com"
+            }
+          ]
+        },
+        {
+          "id": "lassalle",
+          "count": 1,
+          "engine": "bing",
+          "leads": [
+            {
+              "title": "Qui est Jean Lassalle, candidat de Résistons à la présidentielle 2027 ?",
+              "date": "2027-01-01",
+              "article": null,
+              "publisher": "stephanelarue.com"
+            }
+          ]
+        },
+        {
+          "id": "legendre",
+          "count": 0,
+          "engine": "bing",
+          "leads": []
+        },
+        {
+          "id": "lepen",
+          "count": 7,
+          "engine": "bing",
+          "leads": [
+            {
+              "title": "Aide militaire à l’Ukraine : pourquoi Giorgia Meloni suspend ses décisions au sort de Marine Le Pen",
+              "date": "2027-01-02",
+              "article": null,
+              "publisher": "www.lepoint.fr"
+            },
+            {
+              "title": "À 100 jours du premier tour de la présidentielle, la campagne à quitte ou double de Marine Le Pen",
+              "date": "2027-01-01",
+              "article": null,
+              "publisher": "www.lefigaro.fr"
+            }
+          ]
+        },
+        {
+          "id": "lisnard",
+          "count": 8,
+          "engine": "bing",
+          "leads": [
+            {
+              "title": "« Plus de temps à perdre, faisons bloc derrière David Lisnard… » : Daniel Fasquelle annonce son ralliement en appelant les LR à le suivre",
+              "date": "2027-01-01",
+              "article": null,
+              "publisher": "www.lefigaro.fr"
+            },
+            {
+              "title": "David Lisnard ou l’ubérisation de la communication politique",
+              "date": "2027-01-01",
+              "article": null,
+              "publisher": "www.letemps.ch"
+            }
+          ]
+        },
+        {
+          "id": "marchal",
+          "count": 0,
+          "engine": "bing",
+          "leads": []
+        },
+        {
+          "id": "markovic",
+          "count": 0,
+          "engine": "bing",
+          "leads": []
+        },
+        {
+          "id": "mathieu",
+          "count": 0,
+          "engine": "bing",
+          "leads": []
+        },
+        {
+          "id": "melenchon",
+          "count": 0,
+          "engine": "bing",
+          "leads": []
+        },
+        {
+          "id": "mikolajczak",
+          "count": 0,
+          "engine": "bing",
+          "leads": []
+        },
+        {
+          "id": "mlekuz",
+          "count": 1,
+          "engine": "bing",
+          "leads": []
+        },
+        {
+          "id": "philippe",
+          "count": 0,
+          "engine": "bing",
+          "leads": []
+        },
+        {
+          "id": "philippot",
+          "count": 1,
+          "engine": "bing",
+          "leads": [
+            {
+              "title": "Florian Philippot",
+              "date": "2027-01-01",
+              "article": null,
+              "publisher": "www.ouest-france.fr"
+            }
+          ]
+        },
+        {
+          "id": "platret",
+          "count": 0,
+          "engine": "bing",
+          "leads": []
+        },
+        {
+          "id": "polony",
+          "count": 0,
+          "engine": "bing",
+          "leads": []
+        },
+        {
+          "id": "retailleau",
+          "count": 5,
+          "engine": "bing",
+          "leads": [
+            {
+              "title": "Présidentielle 2027 : \"Chacun doit prendre ses responsabilités\"... En difficulté dans les sondages, Bruno Retailleau pourrait bientôt abandonner la course à l'Élysée ...",
+              "date": "2027-01-01",
+              "article": null,
+              "publisher": "www.lindependant.fr"
+            },
+            {
+              "title": "Présidentielle 2027 : \"Je me suis trompé...\" Pourquoi Bruno Retailleau pourrait bientôt annoncer le retrait de sa candidature",
+              "date": "2027-01-01",
+              "article": null,
+              "publisher": "www.ladepeche.fr"
+            }
+          ]
+        },
+        {
+          "id": "revillon-apreval",
+          "count": 0,
+          "engine": "bing",
+          "leads": []
+        },
+        {
+          "id": "riner",
+          "count": 2,
+          "engine": "bing",
+          "leads": [
+            {
+              "title": "Présidentielle 2027 : « Plus déterminé que jamais », Teddy Riner au défi de (re)trouver une dynamique après son déplacement outre-mer",
+              "date": "2026-12-30",
+              "article": null,
+              "publisher": "www.leparisien.fr"
+            },
+            {
+              "title": "Présidentielle 2027 : Teddy Riner, la grosse chute ! Le judoka star et candidat à l'élection perd 57 places au classement des personnalités préférées des Français",
+              "date": "2026-12-30",
+              "article": null,
+              "publisher": "www.ladepeche.fr"
+            }
+          ]
+        },
+        {
+          "id": "rohou",
+          "count": 0,
+          "engine": "bing",
+          "leads": []
+        },
+        {
+          "id": "roussel",
+          "count": 2,
+          "engine": "bing",
+          "leads": [
+            {
+              "title": "François-Xavier Bellamy, Jean-Luc Mélenchon, Fabien Roussel... Les réactions de la classe politique aux derniers vœux d'Emmanuel Macron",
+              "date": "2026-12-31",
+              "article": null,
+              "publisher": "www.cnews.fr"
+            },
+            {
+              "title": "\"Il y aura bien un bulletin de vote Fabien Roussel au premier tour\" de la présidentielle, assure Ian Brossat, directeur de campagne du communiste",
+              "date": "2026-12-31",
+              "article": null,
+              "publisher": "www.franceinfo.fr"
+            }
+          ]
+        },
+        {
+          "id": "saforcada",
+          "count": 0,
+          "engine": "bing",
+          "leads": []
+        },
+        {
+          "id": "tinland",
+          "count": 0,
+          "engine": "bing",
+          "leads": []
+        },
+        {
+          "id": "villepin",
+          "count": 0,
+          "engine": "bing",
+          "leads": []
+        },
+        {
+          "id": "zemmour",
+          "count": 0,
+          "engine": "bing",
+          "leads": []
+        },
+        {
+          "id": "ncho",
+          "count": 0,
+          "engine": "bing",
+          "leads": []
+        },
+        {
+          "id": "darboux",
+          "count": 0,
+          "engine": "bing",
+          "leads": []
+        },
+        {
+          "id": "hatchikian",
+          "count": 0,
+          "engine": "bing",
+          "leads": []
+        },
+        {
+          "id": "fauvergue",
+          "count": 0,
+          "engine": "bing",
+          "leads": []
+        },
+        {
+          "id": "tonin",
+          "count": 0,
+          "engine": "bing",
+          "leads": []
+        },
+        {
+          "id": "mourguy",
+          "count": 0,
+          "engine": "bing",
+          "leads": []
+        },
+        {
+          "id": "agnelli",
+          "count": 0,
+          "engine": "bing",
+          "leads": []
+        },
+        {
+          "id": "franck",
+          "count": 0,
+          "engine": "bing",
+          "leads": []
+        },
+        {
+          "id": "barthassarady",
+          "count": 0,
+          "engine": "bing",
+          "leads": []
+        },
+        {
+          "id": "brant",
+          "count": 0,
+          "engine": "bing",
+          "leads": []
+        },
+        {
+          "id": "raeymaekers",
+          "count": 0,
+          "engine": "bing",
+          "leads": []
+        },
+        {
+          "id": "petit",
+          "count": 0,
+          "engine": "bing",
+          "leads": []
+        },
+        {
+          "id": "alric",
+          "count": 0,
+          "engine": "bing",
+          "leads": []
+        },
+        {
+          "id": "henin",
+          "count": 0,
+          "engine": "bing",
+          "leads": []
+        },
+        {
+          "id": "zieba",
+          "count": 0,
+          "engine": "bing",
+          "leads": []
+        },
+        {
+          "id": "baramoto",
+          "count": 0,
+          "engine": "bing",
+          "leads": []
+        },
+        {
+          "id": "biaut",
+          "count": 0,
+          "engine": "bing",
+          "leads": []
+        },
+        {
+          "id": "dupuy",
+          "count": 0,
+          "engine": "bing",
+          "leads": []
+        },
+        {
+          "id": "tranchant",
+          "count": 0,
+          "engine": "bing",
+          "leads": []
+        },
+        {
+          "id": "samis",
+          "count": 0,
+          "engine": "bing",
+          "leads": []
+        },
+        {
+          "id": "candidatures",
+          "count": 9,
+          "engine": "bing",
+          "leads": [
+            {
+              "title": "Présidentielle 2027 : un candidat \"à la place, pas un de plus...\" Pourquoi Xavier Bertrand veut-il annoncer sa candidature dans les prochains jours ?",
+              "date": "2027-01-02",
+              "article": null,
+              "publisher": "www.ladepeche.fr"
+            },
+            {
+              "title": "Présidentielle 2027 : \"Chacun doit prendre ses responsabilités\"... En difficulté dans les sondages, Bruno Retailleau pourrait bientôt abandonner la course à l'Élysée ...",
+              "date": "2027-01-01",
+              "article": null,
+              "publisher": "www.lindependant.fr"
+            }
+          ]
+        },
+        {
+          "id": "propositions",
+          "count": 7,
+          "engine": "bing",
+          "leads": [
+            {
+              "title": "Présidentielle 2027 : un candidat \"à la place, pas un de plus...\" Pourquoi Xavier Bertrand veut-il annoncer sa candidature dans les prochains jours ?",
+              "date": "2027-01-02",
+              "article": null,
+              "publisher": "www.ladepeche.fr"
+            },
+            {
+              "title": "Présidentielle 2027 : pourquoi Raphaël Glucksmann a-t-il choisi l’Estonie pour sa rentrée politique ?",
+              "date": "2027-01-01",
+              "article": null,
+              "publisher": "www.cnews.fr"
+            }
+          ]
+        },
+        {
+          "id": "agenda",
+          "count": 6,
+          "engine": "bing",
+          "leads": [
+            {
+              "title": "Présidentielle 2027 : un candidat \"à la place, pas un de plus...\" Pourquoi Xavier Bertrand veut-il annoncer sa candidature dans les prochains jours ?",
+              "date": "2027-01-02",
+              "article": null,
+              "publisher": "www.ladepeche.fr"
+            },
+            {
+              "title": "Présidentielle 2027 : pourquoi Raphaël Glucksmann a-t-il choisi l’Estonie pour sa rentrée politique ?",
+              "date": "2027-01-01",
+              "article": null,
+              "publisher": "www.cnews.fr"
+            }
+          ]
+        },
+        {
+          "id": "breves",
+          "count": 10,
+          "engine": "bing",
+          "leads": [
+            {
+              "title": "Présidentielle 2027 : un candidat \"à la place, pas un de plus...\" Pourquoi Xavier Bertrand veut-il annoncer sa candidature dans les prochains jours ?",
+              "date": "2027-01-02",
+              "article": null,
+              "publisher": "www.ladepeche.fr"
+            },
+            {
+              "title": "Présidentielle 2027 : pourquoi Raphaël Glucksmann a-t-il choisi l’Estonie pour sa rentrée politique ?",
+              "date": "2027-01-01",
+              "article": null,
+              "publisher": "www.cnews.fr"
+            }
+          ]
+        },
+        {
+          "id": "votes",
+          "count": 0,
+          "engine": "bing",
+          "leads": []
+        },
+        {
+          "id": "financements",
+          "count": 0,
+          "engine": "bing",
+          "leads": []
+        },
+        {
+          "id": "droit",
+          "count": 0,
+          "engine": "bing",
+          "leads": []
+        },
+        {
+          "id": "reperes",
+          "count": 0,
+          "engine": "bing",
+          "leads": []
+        },
+        {
+          "id": "donnees",
+          "count": 0,
+          "engine": "bing",
+          "leads": []
+        },
+        {
+          "id": "declarations",
+          "count": 0,
+          "engine": "bing",
+          "leads": []
+        }
+      ],
+      "checks": [
+        {
+          "id": "arthaud-discours-2026",
+          "ok": true,
+          "url": "https://www.lutte-ouvriere.org/"
+        },
+        {
+          "id": "lo-actualites-presidentielle",
+          "ok": true,
+          "url": "https://www.lutte-ouvriere.org/portail/rubrique/presidentielle-2027-la-campagne-de-nathalie-arthaud.html"
+        },
+        {
+          "id": "upr",
+          "ok": true,
+          "url": "https://upr.fr/"
+        },
+        {
+          "id": "attal-work",
+          "ok": true,
+          "url": "https://attalpresident.fr/"
+        },
+        {
+          "id": "attal-actualites-campagne",
+          "ok": true,
+          "url": "https://attalpresident.fr/actualites"
+        },
+        {
+          "id": "pic-presse",
+          "ok": true,
+          "url": "https://pari-intelligence-collective.org/"
+        },
+        {
+          "id": "batho-investiture-ge",
+          "ok": true,
+          "url": "https://www.generationecologie.fr/"
+        },
+        {
+          "id": "becht-projet-france",
+          "ok": true,
+          "url": "https://becht2027.fr/"
+        },
+        {
+          "id": "billetdoux-declaration-2027",
+          "ok": true,
+          "url": "https://billetdoux2027.fr/"
+        },
+        {
+          "id": "bonnal-notice-auteur",
+          "ok": true,
+          "url": "https://www.librinova.com/librairie/sebastien-bonnal/un-chemin-2"
+        },
+        {
+          "id": "branco-projet",
+          "ok": true,
+          "url": "https://ruches.org/"
+        },
+        {
+          "id": "cheve-remontee-citoyenne",
+          "ok": false,
+          "url": "https://www.lafranceadulte.fr/"
+        },
+        {
+          "id": "collovati-projet-2027",
+          "ok": true,
+          "url": "https://www.xn--lepeuplefranais2027-hyb.fr/",
+          "issues": ["flux-indisponible"]
+        },
+        {
+          "id": "delmur-candidature-as-de-coeur",
+          "ok": true,
+          "url": "https://parti-asdecoeur.fr/"
+        },
+        {
+          "id": "dubuisson-declaration-2027",
+          "ok": true,
+          "url": "https://socialmedia-mediakit.dubuisson2027.fr/"
+        },
+        {
+          "id": "dlf-economie-2026",
+          "ok": true,
+          "url": "https://www.debout-la-france.fr/"
+        },
+        {
+          "id": "durif-elvita-programme-2027",
+          "ok": true,
+          "url": "https://elvita2027.com/"
+        },
+        {
+          "id": "egger-programme-2027",
+          "ok": true,
+          "url": "https://solutiondemocratique.fr/"
+        },
+        {
+          "id": "glucks-climate",
+          "ok": true,
+          "url": "https://glucks2027.fr/"
+        },
+        {
+          "id": "pp-home",
+          "ok": true,
+          "url": "https://place-publique.eu/"
+        },
+        {
+          "id": "ps-projet-2027-vivre-libres",
+          "ok": true,
+          "url": "https://projet-socialiste.fr/"
+        },
+        {
+          "id": "herlin-programme",
+          "ok": true,
+          "url": "https://www.herlin27.fr/"
+        },
+        {
+          "id": "herlin-declaration",
+          "ok": true,
+          "url": "https://www.herlin27.fr/"
+        },
+        {
+          "id": "kazib-programme-campagne",
+          "ok": true,
+          "url": "https://anasse2027.fr/"
+        },
+        {
+          "id": "kazib-premieres-mesures-2027",
+          "ok": true,
+          "url": "https://www.revolutionpermanente.fr/"
+        },
+        {
+          "id": "labib-campagne-2027",
+          "ok": true,
+          "url": "https://npa-revolutionnaires.org/"
+        },
+        {
+          "id": "npar-campagne-presidentielle",
+          "ok": true,
+          "url": "https://www.npa-revolutionnaires.org/campagnes-presidentielles"
+        },
+        {
+          "id": "lalanne-projet-2027",
+          "ok": true,
+          "url": "https://dieudolalanne2027.com/"
+        },
+        {
+          "id": "resistons-site",
+          "ok": true,
+          "url": "https://resistons-france.fr/"
+        },
+        {
+          "id": "legendre-projet-2027",
+          "ok": true,
+          "url": "https://www.anousmaintenant.fr/"
+        },
+        {
+          "id": "rn-ukraine-communique",
+          "ok": false,
+          "url": "https://rassemblementnational.fr/"
+        },
+        {
+          "id": "lisnard-project",
+          "ok": true,
+          "url": "https://www.unenouvelleenergie.fr/"
+        },
+        {
+          "id": "marchal-declaration-2027",
+          "ok": true,
+          "url": "https://nicolasmarchalpresident.fr/"
+        },
+        {
+          "id": "animaliste-markovic-2026",
+          "ok": true,
+          "url": "https://parti-animaliste.fr/"
+        },
+        {
+          "id": "mathieu-projet-2027",
+          "ok": true,
+          "url": "https://benoitmathieu2027.fr/"
+        },
+        {
+          "id": "lfi-social",
+          "ok": false,
+          "url": "https://melenchon2027.fr/"
+        },
+        {
+          "id": "equinoxe-programme-2027",
+          "ok": true,
+          "url": "https://parti-equinoxe.fr/"
+        },
+        {
+          "id": "mlekuz-programme-2027",
+          "ok": true,
+          "url": "https://trajectoire2027.fr/"
+        },
+        {
+          "id": "philippe-index",
+          "ok": true,
+          "url": "https://www.edouardphilippe.fr/"
+        },
+        {
+          "id": "patriotes-projet-2026-2027",
+          "ok": true,
+          "url": "https://les-patriotes.fr/",
+          "issues": ["article-indisponible"]
+        },
+        {
+          "id": "platret-sudradio-2026-11-06",
+          "ok": true,
+          "url": "https://www.sudradio.fr/emission/a-vous-de-le-dire-50"
+        },
+        {
+          "id": "polony-vision",
+          "ok": true,
+          "url": "https://www.npolony.fr/"
+        },
+        {
+          "id": "retailleau-index",
+          "ok": true,
+          "url": "https://www.avecretailleau.fr/"
+        },
+        {
+          "id": "revillon-apreval-declaration",
+          "ok": true,
+          "url": "https://2027.odanie.org/"
+        },
+        {
+          "id": "riner-production-locale",
+          "ok": false,
+          "url": null
+        },
+        {
+          "id": "riner-agenda-novembre-lcp",
+          "ok": true,
+          "url": "https://lcp.fr/actualites/presidentielle-2027-teddy-riner-devoile-ses-premiers-deplacements-de-campagne-445061"
+        },
+        {
+          "id": "mei-projet-2027",
+          "ok": true,
+          "url": "https://les-ecologistes-mei.org/"
+        },
+        {
+          "id": "roussel-pacte-2026",
+          "ok": true,
+          "url": "https://www.pcf.fr/"
+        },
+        {
+          "id": "saforcada-appel-aux-elus",
+          "ok": true,
+          "url": "https://www.davidsaforcada.fr/"
+        },
+        {
+          "id": "tinland-programme",
+          "ok": true,
+          "url": "https://www.sergetinland2027.fr/"
+        },
+        {
+          "id": "villepin-chapitre-1",
+          "ok": true,
+          "url": "https://lafrancehumaniste.fr/"
+        },
+        {
+          "id": "reconquete-paroles",
+          "ok": true,
+          "url": "https://www.parti-reconquete.fr/"
+        },
+        {
+          "id": "ncho-candidature-revelation-2027",
+          "ok": true,
+          "url": "https://www.revelation2027.fr/"
+        },
+        {
+          "id": "darboux-programme-2027-declaration",
+          "ok": true,
+          "url": "https://confluence-s.fr/"
+        },
+        {
+          "id": "hatchikian-candidature-2027",
+          "ok": true,
+          "url": "https://stephane-hatchikian.fr/"
+        },
+        {
+          "id": "fauvergue-europe1-declaration-20251025",
+          "ok": true,
+          "url": "https://www.dailymotion.com/video/x9so37a"
+        },
+        {
+          "id": "tonin-totale-democratie-candidature-2027",
+          "ok": true,
+          "url": "https://www.totaledemocratie.fr/"
+        },
+        {
+          "id": "mourguy-declaration-candidature-2027",
+          "ok": true,
+          "url": "https://www.udg.fr/"
+        },
+        {
+          "id": "agnelli-declaration-2027",
+          "ok": false,
+          "url": null
+        },
+        {
+          "id": "franck-candidature",
+          "ok": true,
+          "url": "https://france-2027.fr/"
+        },
+        {
+          "id": "barthassarady-campagne",
+          "ok": true,
+          "url": "https://www.gilbertpresident.fr/"
+        },
+        {
+          "id": "brant-campagne-2027",
+          "ok": true,
+          "url": "https://thomasbrant.fr/"
+        },
+        {
+          "id": "raeymaekers-declaration-20260702",
+          "ok": true,
+          "url": "https://www.24presse.com/"
+        },
+        {
+          "id": "petit-campagne-2027",
+          "ok": true,
+          "url": "https://petit2027.fr/"
+        },
+        {
+          "id": "alric-annonce-20260112",
+          "ok": false,
+          "url": null
+        },
+        {
+          "id": "henin-presentation-2027",
+          "ok": true,
+          "url": "https://2027presidentielle.fr/"
+        },
+        {
+          "id": "zieba-declaration-2027",
+          "ok": true,
+          "url": "https://2027presidentielle.fr/"
+        },
+        {
+          "id": "baramoto-declaration-linkedin",
+          "ok": true,
+          "url": "https://fr.linkedin.com/"
+        },
+        {
+          "id": "biaut-declaration-20261201",
+          "ok": true,
+          "url": "https://unnouvelespoir.fr/"
+        },
+        {
+          "id": "dupuy-repop-campagne",
+          "ok": true,
+          "url": "https://repop2027.fr/"
+        },
+        {
+          "id": "tranchant-campagne-2027",
+          "ok": true,
+          "url": "https://tranchant2027.fr/"
+        },
+        {
+          "id": "samis-communique-20261226",
+          "ok": true,
+          "url": "https://uneautrevoix2027.fr/"
+        },
+        {
+          "id": "lcp-candidatures-novembre",
+          "ok": true,
+          "url": "https://lcp.fr/actualites/presidentielle-2027-la-liste-des-candidats-declares-et-potentiels-444932"
+        },
+        {
+          "id": "cazeneuve-lettre",
+          "ok": false,
+          "url": "https://www.la-convention.fr/lettre"
+        },
+        {
+          "id": "villepin-chapitre-12",
+          "ok": true,
+          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-12.html"
+        },
+        {
+          "id": "agenda-kazib-paris",
+          "ok": true,
+          "url": "https://www.revolutionpermanente.fr/Ceux-qui-font-tourner-le-pays-doivent-decider-meeting-le-21-novembre-a-Paris-avec-Anasse-Kazib"
+        },
+        {
+          "id": "pcf-loos-avion-decembre",
+          "ok": true,
+          "url": "https://loos.pcf.fr/?page_id=847"
+        },
+        {
+          "id": "an-index-scrutins",
+          "ok": true,
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins"
+        },
+        {
+          "id": "senat-seance-20-novembre",
+          "ok": true,
+          "url": "https://www.senat.fr/seances/s202611/s20261120/st20261120000.html"
+        },
+        {
+          "id": "cnccfp",
+          "ok": true,
+          "url": "https://cnccfp.fr/elections/election-du-president-de-la-republique-2027/"
+        },
+        {
+          "id": "senat-budget-2027-contexte",
+          "ok": true,
+          "url": "https://www.senat.fr/rap/l26-156-1/l26-156-18.html"
+        },
+        {
+          "id": "service-public-dates-scrutins",
+          "ok": true,
+          "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F1939"
+        },
+        {
+          "id": "cnil-actualites",
+          "ok": true,
+          "url": "https://www.cnil.fr/fr/actualites"
+        },
+        {
+          "id": "assurance-retraite-age",
+          "ok": true,
+          "url": "https://www.lassuranceretraite.fr/portail-info/home/actif/age-depart/age-depart-retraite.html"
+        },
+        {
+          "id": "service-public-csg-salaires",
+          "ok": true,
+          "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F2971?quest6=0"
+        },
+        {
+          "id": "interieur-resultats-2022-t1",
+          "ok": true,
+          "url": "https://www.data.gouv.fr/datasets/election-presidentielle-des-10-et-24-avril-2022-resultats-definitifs-du-1er-tour"
+        },
+        {
+          "id": "ches-catalogue-europe",
+          "ok": true,
+          "url": "https://www.chesdata.eu/ches-europe/"
+        },
+        {
+          "id": "sondages",
+          "ok": true,
+          "url": "https://www.commission-des-sondages.fr/notices/"
+        },
+        {
+          "id": "eurostat-euro-indicateurs",
+          "ok": true,
+          "url": "https://ec.europa.eu/eurostat/web/products-euro-indicators"
+        },
+        {
+          "id": "arcom-hors-elections",
+          "ok": true,
+          "url": "https://www.arcom.fr/temps-parole/hors-elections"
+        },
+        {
+          "id": "inventaire-sru-2026",
+          "ok": true,
+          "url": "https://www.data.gouv.fr/datasets/communes-et-inventaire-sru"
+        },
+        {
+          "id": "drees-apl-premier-recours-2024",
+          "ok": true,
+          "url": "https://drees.solidarites-sante.gouv.fr/communique-de-presse-jeux-de-donnees/jeux-de-donnees/260722-accessibilite-aux-soins-de-premier-recours-en-2024"
+        },
+        {
+          "id": "insee-chomage-t3-2026",
+          "ok": true,
+          "url": "https://www.insee.fr/fr/statistiques/9118603"
+        },
+        {
+          "id": "lfi-health",
+          "ok": false,
+          "url": "https://melenchon2027.fr/programme/livre/le-gout-du-futur-aux-nouvelles-frontieres-de-l-humanite/chapitre4"
+        },
+        {
+          "id": "lfi-school",
+          "ok": false,
+          "url": "https://melenchon2027.fr/programme/livre/le-gout-du-futur-aux-nouvelles-frontieres-de-l-humanite/chapitre2"
+        },
+        {
+          "id": "lfi-climate",
+          "ok": false,
+          "url": "https://melenchon2027.fr/programme/livre/pour-une-bifurcation-ecologique-et-sociale/chapitre1"
+        },
+        {
+          "id": "attal-school",
+          "ok": true,
+          "url": "https://attalpresident.fr/programme/education"
+        },
+        {
+          "id": "attal-budget",
+          "ok": true,
+          "url": "https://attalpresident.fr/programme/dette-de-letat"
+        },
+        {
+          "id": "philippe-pension",
+          "ok": true,
+          "url": "https://www.edouardphilippe.fr/programme/retraites"
+        },
+        {
+          "id": "philippe-ecole",
+          "ok": true,
+          "url": "https://www.edouardphilippe.fr/programme/ecole"
+        },
+        {
+          "id": "philippe-famille",
+          "ok": true,
+          "url": "https://www.edouardphilippe.fr/programme/famille"
+        },
+        {
+          "id": "retailleau-pension",
+          "ok": true,
+          "url": "https://www.avecretailleau.fr/projet/theme/retraites"
+        },
+        {
+          "id": "retailleau-logement",
+          "ok": true,
+          "url": "https://www.avecretailleau.fr/projet/theme/logement"
+        },
+        {
+          "id": "retailleau-budget",
+          "ok": true,
+          "url": "https://www.avecretailleau.fr/projet/theme/comptes-publics"
+        }
+      ],
+      "publications": [
+        "ed-src-b63eecbadcd2285c51db",
+        "ed-src-b12c6c91c105e8cbd633",
+        "ed-src-1ac31235779730bcf6b9"
+      ],
+      "changes": []
+    }
+  },
+  {
     "checkedAt": "2027-01-01T22:34:17.599Z",
     "collection": {
       "run": "53119857981",
