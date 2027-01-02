@@ -9962,9 +9962,9 @@
     "parentId": "attal-travail",
     "candidate": "attal",
     "theme": "travail",
-    "revision": 2,
+    "revision": 3,
     "title": "Viser 20 % de la puissance de calcul mondiale pour l’Europe",
-    "description": "Gabriel Attal vise une part européenne de 20 % de la puissance de calcul mondiale. Sa campagne propose d’appuyer cet objectif sur le budget et un emprunt communs, de stabiliser le prix de l’électricité cinq ans et de soutenir l’indépendance en semi-conducteurs, notamment via les entreprises SiPearl et Arago.",
+    "description": "Gabriel Attal vise une part européenne de 20 % de la puissance de calcul mondiale. Sa campagne propose d’appuyer cet objectif sur le budget et un emprunt communs, de stabiliser le prix de l’électricité cinq ans et de soutenir l’indépendance en semi-conducteurs, notamment via les entreprises SiPearl et Arago. La campagne ne fixe pas d’échéance pour atteindre l’objectif de 20 %.",
     "beneficiaries": null,
     "timing": null,
     "financing": null,
@@ -9987,11 +9987,15 @@
       {
         "sourceId": "attal-calcul-europeen",
         "locator": "Objectif de la mesure sur la puissance de calcul européenne"
+      },
+      {
+        "sourceId": "ed-src-81ba6379475d3ec4911b",
+        "locator": "Objectif de part mondiale, prix de l’électricité et indépendance en semi-conducteurs."
       }
     ],
     "scope": "campagne",
     "edition": "Campagne présidentielle 2027",
-    "checked": "2026-11-29"
+    "checked": "2026-12-30"
   },
   {
     "id": "tondelier-climat-impact-centres-donnees",
@@ -10447,23 +10451,27 @@
     "parentId": "attal-europe",
     "candidate": "attal",
     "theme": "europe",
-    "revision": 1,
+    "revision": 2,
     "title": "Créer une politique européenne commune pour l’IA",
-    "description": "Le programme propose de mutualiser les investissements européens dans l’IA en mobilisant le budget européen et un emprunt commun.",
+    "description": "Le programme propose de mutualiser les investissements européens dans l’IA en s’inspirant de la politique agricole commune. La présentation de la campagne ne donne pas d’enveloppe pour cette politique européenne.",
     "beneficiaries": null,
     "timing": null,
-    "financing": null,
+    "financing": "Budget de l’Union européenne et emprunt commun.",
     "metrics": [],
     "amounts": [],
     "sourceRefs": [
       {
         "sourceId": "attal-ia-europeenne",
         "locator": "Présentation de la politique commune de l’IA"
+      },
+      {
+        "sourceId": "ed-src-81ba6379475d3ec4911b",
+        "locator": "Politique commune de l’IA sur le modèle de la PAC."
       }
     ],
     "scope": "campagne",
     "edition": "Campagne présidentielle 2027",
-    "checked": "2026-11-19"
+    "checked": "2026-12-30"
   },
   {
     "id": "attal-education-enseignants-ia",
@@ -18003,23 +18011,35 @@
     "parentId": "attal-logement-prises-de-position",
     "candidate": "attal",
     "theme": "logement",
-    "revision": 1,
+    "revision": 2,
     "title": "Financer l’achat d’un logement en deux temps",
-    "description": "Il propose de créer une banque nationale d’investissement pour le logement. Le ménage pourrait acheter une première moitié du bien et la banque financerait l’autre moitié.",
-    "beneficiaries": null,
+    "description": "Gabriel Attal propose une banque publique qui achèterait avec le ménage jusqu’à 50 % du prix de sa première résidence. Le ménage financerait le reste et pourrait racheter progressivement la part de la banque après le remboursement de son crédit, ou solder cette part à la revente. Cette présentation ne chiffre pas le coût public du dispositif et ne précise pas comment serait calculé le prix de rachat.",
+    "beneficiaries": "Jeunes et ménages des classes moyennes qui achètent leur première résidence.",
     "timing": null,
     "financing": null,
-    "metrics": [],
+    "metrics": [
+      {
+        "key": "part-prix-logement-banque-publique",
+        "label": "Part maximale du prix financée par la banque publique",
+        "value": 50,
+        "unit": "%",
+        "sourceId": "attal-campagne-banque-nationale-pour-le-logement-20261227"
+      }
+    ],
     "amounts": [],
     "sourceRefs": [
       {
         "sourceId": "lci-restos-debat-16-novembre",
         "locator": "Direct du 16 novembre, 21 h 28 (heure de Paris), intervention de Gabriel Attal."
+      },
+      {
+        "sourceId": "attal-campagne-banque-nationale-pour-le-logement-20261227",
+        "locator": "Fonctionnement de la banque du logement, financement et rachat de sa part."
       }
     ],
     "scope": "campagne",
-    "edition": "Présidentielle 2027 · débat LCI et Restos du Cœur du 16 novembre 2026",
-    "checked": "2026-11-20"
+    "edition": "Site de campagne · Présentation de la Banque nationale pour le logement, 27 décembre 2026",
+    "checked": "2026-12-30"
   },
   {
     "id": "attal-petites-retraites-inflation",
@@ -59250,9 +59270,9 @@
     "parentId": "attal-europe",
     "candidate": "attal",
     "theme": "europe",
-    "revision": 1,
+    "revision": 2,
     "title": "Négocier des règles internationales pour l’intelligence artificielle",
-    "description": "Gabriel Attal propose de s’inspirer de la coopération internationale sur le nucléaire pour convenir de règles communes au développement de l’IA.",
+    "description": "Gabriel Attal propose une agence internationale de l’IA chargée de prévenir les risques pour la sécurité mondiale. Il propose également des règles communes, en prenant pour exemple la coopération internationale dans le domaine nucléaire.",
     "beneficiaries": null,
     "timing": null,
     "financing": null,
@@ -59262,11 +59282,15 @@
       {
         "sourceId": "attal-regulation-internationale-ia",
         "locator": "Fiche officielle de campagne, présentation de la mesure."
+      },
+      {
+        "sourceId": "ed-src-81ba6379475d3ec4911b",
+        "locator": "Révision de l’AI Act et agence internationale de l’IA."
       }
     ],
     "scope": "campagne",
     "edition": "Campagne présidentielle 2027",
-    "checked": "2026-11-24"
+    "checked": "2026-12-30"
   },
   {
     "id": "attal-boitiers-e85",
@@ -352263,9 +352287,9 @@
     "parentId": "riner-campagne-2027-climat",
     "candidate": "riner",
     "theme": "climat",
-    "revision": 1,
+    "revision": 2,
     "title": "Lancer un plan de cinq ans pour l’accès à l’eau dans les outre-mer",
-    "description": "Lors de son premier meeting en Guadeloupe, Teddy Riner propose un plan de cinq ans pour l’eau, avec un partenariat public-privé. Son compte de campagne présente le plan pour les territoires ultramarins. L’annonce ne chiffre pas le financement et ne détaille pas les travaux.",
+    "description": "Au Gosier le 26 décembre, Teddy Riner propose un plan de cinq ans pour l’eau, avec un partenariat public-privé. Le 27 décembre sur Guadeloupe La 1ère, il estime son plan pour les outre-mer, dont la Guadeloupe, à 2 à 2,5 milliards d’euros. Il ne détaille ni les travaux, ni la répartition des crédits par territoire, ni leur financement.",
     "beneficiaries": "Territoires ultramarins, selon l’extrait publié par le candidat.",
     "timing": "Lancement annoncé dès le début du quinquennat, pour cinq ans.",
     "financing": null,
@@ -352297,11 +352321,22 @@
           "unit": "ans",
           "basis": "Lancement annoncé dès le début du quinquennat, avec un partenariat public-privé."
         }
+      },
+      {
+        "sourceId": "riner-jt-guadeloupe-premiere-20261227-170s",
+        "locator": "2:50–3:03 · Interrogé sur le chiffrage, Teddy Riner donne une fourchette de 2 à 2,5 milliards d’euros pour les outre-mer, en citant la Guadeloupe.",
+        "fact": {
+          "label": "Enveloppe estimée par Teddy Riner pour son plan pour l’eau",
+          "subject": "Plan pour l’eau dans les outre-mer",
+          "value": "2 à 2,5",
+          "unit": "milliards d’euros",
+          "basis": "Estimation annoncée dans l’entretien du 27 décembre 2026, sans ventilation par territoire."
+        }
       }
     ],
     "scope": "campagne",
     "edition": "Teddy Riner · Premier meeting de campagne en Guadeloupe, 26 décembre 2026",
-    "checked": "2026-12-27"
+    "checked": "2026-12-30"
   },
   {
     "id": "riner-plafonner-prix-dix-produits-outre-mer",
@@ -353128,5 +353163,490 @@
       }
     ],
     "checked": "2026-12-29"
+  },
+  {
+    "id": "lisnard-inscrire-charte-immigration-preambule-constitution",
+    "parentId": "lisnard-campagne-2027-immigration",
+    "candidate": "lisnard",
+    "theme": "immigration",
+    "revision": 1,
+    "title": "Inscrire une charte de l’immigration dans le préambule de la Constitution",
+    "description": "David Lisnard propose d’ajouter une charte de l’immigration au préambule de la Constitution. Selon lui, elle permettrait de fixer des quotas et de modifier les règles du regroupement familial. Il ne chiffre pas ces quotas dans ce passage.",
+    "edition": "Le Grand Continent · Entretien publié le 28 décembre 2026",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "scope": "campagne",
+    "sourceRefs": [
+      {
+        "sourceId": "grand-continent-lisnard-institutions-20261228",
+        "locator": "Réponse à la question sur les garanties des droits individuels · Passage sur la charte de l’immigration.",
+        "fragment": ":~:text=une%20charte%20de%20l%E2%80%99immigration"
+      }
+    ],
+    "checked": "2026-12-29"
+  },
+  {
+    "id": "lisnard-interdire-voile-filles-mineures-espace-public",
+    "parentId": "lisnard-campagne-2027-institutions",
+    "candidate": "lisnard",
+    "theme": "institutions",
+    "revision": 1,
+    "title": "Interdire le port du voile aux filles mineures dans l’espace public",
+    "description": "David Lisnard dit souhaiter une interdiction du port du voile par les filles mineures dans l’espace public. Dans la même réponse, il juge inefficace une interdiction visant les femmes qui le portent par usage traditionnel.",
+    "edition": "Le Grand Continent · Entretien publié le 28 décembre 2026",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "scope": "campagne",
+    "sourceRefs": [
+      {
+        "sourceId": "grand-continent-lisnard-institutions-20261228",
+        "locator": "Réponse à la question sur le port du voile à l’université ou dans la rue · Paragraphe sur les mineures.",
+        "fragment": ":~:text=Pour%20les%20mineures%2C%20la%20question%20est%20diff%C3%A9rente."
+      }
+    ],
+    "checked": "2026-12-29"
+  },
+  {
+    "id": "villepin-cuba-condamnation-conseil-securite-conseil-europeen",
+    "parentId": "villepin-europe-programme",
+    "candidate": "villepin",
+    "theme": "europe",
+    "revision": 1,
+    "title": "Demander au Conseil de sécurité et au Conseil européen de condamner les frappes à Cuba",
+    "description": "Dominique de Villepin appelle à mobiliser les dirigeants étrangers pour que le Conseil de sécurité de l’ONU et le Conseil européen condamnent les frappes américaines à Cuba. Il rappelle que les États-Unis peuvent opposer leur veto au Conseil de sécurité.",
+    "edition": "LCI · Intervention du 28 décembre 2026 sur les frappes à Cuba",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "scope": "orientation",
+    "sourceRefs": [
+      {
+        "sourceId": "lci-villepin-cuba-20261228-657s",
+        "locator": "10:57–11:30 · Appel à une condamnation dans les deux conseils. À 21:51–22:07, Dominique de Villepin rappelle la possibilité d’un veto américain à l’ONU."
+      }
+    ],
+    "checked": "2026-12-29"
+  },
+  {
+    "id": "villepin-cuba-etudier-sanctions-ciblees-responsables-americains",
+    "parentId": "villepin-europe-programme",
+    "candidate": "villepin",
+    "theme": "europe",
+    "revision": 1,
+    "title": "Étudier des sanctions ciblées contre des responsables américains après les frappes à Cuba",
+    "description": "Dominique de Villepin envisage que les Européens étudient des sanctions ciblées contre des responsables américains après les frappes à Cuba. Il ne précise ni les personnes visées ni la nature des sanctions.",
+    "edition": "LCI · Intervention du 28 décembre 2026 sur les frappes à Cuba",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "scope": "orientation",
+    "sourceRefs": [
+      {
+        "sourceId": "lci-villepin-cuba-20261228-944s",
+        "locator": "15:44–15:54 · Dominique de Villepin évoque la possibilité d’étudier des sanctions ciblées contre des responsables américains."
+      }
+    ],
+    "checked": "2026-12-29"
+  },
+  {
+    "id": "villepin-cuba-convoquer-ambassadeur-etats-unis-paris",
+    "parentId": "villepin-europe-programme",
+    "candidate": "villepin",
+    "theme": "europe",
+    "revision": 1,
+    "title": "Convoquer l’ambassadeur des États-Unis à Paris après les frappes à Cuba",
+    "description": "Interrogé sur une convocation de l’ambassadeur des États-Unis à Paris après les frappes à Cuba, Dominique de Villepin dit la souhaiter. Il évoque aussi la possibilité pour les pays européens de rappeler leurs ambassadeurs pour consultation.",
+    "edition": "LCI · Intervention du 28 décembre 2026 sur les frappes à Cuba",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "scope": "orientation",
+    "sourceRefs": [
+      {
+        "sourceId": "lci-villepin-cuba-20261228-954s",
+        "locator": "15:54–16:08 · Question sur la convocation à Paris, réponse de Dominique de Villepin et possibilité d’un rappel des ambassadeurs européens pour consultation."
+      }
+    ],
+    "checked": "2026-12-29"
+  },
+  {
+    "id": "lisnard-consulter-elus-provinces-referendum",
+    "parentId": "lisnard-campagne-2027-institutions",
+    "candidate": "lisnard",
+    "theme": "institutions",
+    "revision": 1,
+    "title": "Préparer un découpage en provinces avec les élus locaux et le soumettre à référendum",
+    "description": "David Lisnard propose de consulter les élus locaux dès son élection et de soumettre l’organisation en provinces à la décision des Français. Il cite la carte de Michel Debré de 1947 comme point de départ. Le périmètre des provinces reste à préciser.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "grand-continent-lisnard-institutions-20261228",
+        "locator": "Organisation des pouvoirs locaux, passage sur la carte de Michel Debré et la consultation des élus."
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Le Grand Continent · Entretien publié le 28 décembre 2026",
+    "checked": "2026-12-30"
+  },
+  {
+    "id": "lisnard-article-72-reglements-application",
+    "parentId": "lisnard-campagne-2027-institutions",
+    "candidate": "lisnard",
+    "theme": "institutions",
+    "revision": 1,
+    "title": "Modifier l’article 72 pour confier aux collectivités les règlements d’application",
+    "description": "David Lisnard souhaite confier par principe aux collectivités les règlements d’application des lois, hors fonctions régaliennes. L’État garderait la définition des principes généraux et interviendrait en cas de non-application par la collectivité.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "grand-continent-lisnard-institutions-20261228",
+        "locator": "Organisation des pouvoirs locaux, passage sur la subsidiarité, l’article 72 et le rôle de l’État."
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Le Grand Continent · Entretien publié le 28 décembre 2026",
+    "checked": "2026-12-30"
+  },
+  {
+    "id": "riner-developper-poles-universitaires-formation-outre-mer",
+    "parentId": "riner-propositions-education",
+    "theme": "education",
+    "candidate": "riner",
+    "revision": 1,
+    "title": "Développer les pôles universitaires et de formation dans les outre-mer",
+    "description": "Sur Martinique La 1ère, Teddy Riner lie le développement de ces pôles à celui de l’activité industrielle dans les outre-mer. Il veut que les jeunes puissent y suivre leurs études, travailler et entreprendre. L’entretien ne précise ni les implantations, ni le financement.",
+    "edition": "Martinique La 1ère · Entretien du 28 décembre 2026",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "scope": "campagne",
+    "sourceRefs": [
+      {
+        "sourceId": "martinique-premiere-riner-jt-20261228",
+        "locator": "Section « Plus de formations et d’emplois dans les Outre-mer », déclaration sur les pôles universitaires, la formation et l’industrie.",
+        "fragment": ":~:text=p%C3%B4les%20universitaires"
+      }
+    ],
+    "checked": "2026-12-30"
+  },
+  {
+    "id": "riner-demander-reunion-urgence-onu-cuba",
+    "parentId": "riner-sources-campagne-2027-europe",
+    "theme": "europe",
+    "candidate": "riner",
+    "revision": 1,
+    "title": "Demander une réunion d’urgence avec l’ONU après les frappes à Cuba",
+    "description": "Teddy Riner condamne les frappes américaines à Cuba. Dans son entretien à Martinique La 1ère, il demande que la France prenne l’initiative d’une réunion d’urgence avec l’ONU pour engager un dialogue. Il ne désigne pas d’organe précis de l’ONU.",
+    "edition": "Martinique La 1ère · Entretien du 28 décembre 2026",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "scope": "orientation",
+    "sourceRefs": [
+      {
+        "sourceId": "martinique-premiere-riner-jt-20261228",
+        "locator": "Section « Un appel au respect du droit international », réponse à la question sur les frappes à Cuba.",
+        "fragment": ":~:text=d%C3%A9clencher%20une%20r%C3%A9union"
+      }
+    ],
+    "checked": "2026-12-30"
+  },
+  {
+    "id": "riner-interlocuteur-communal-indemnisation-chlordecone",
+    "parentId": "riner-document-sante-orientation",
+    "theme": "sante",
+    "candidate": "riner",
+    "revision": 1,
+    "title": "Prévoir un interlocuteur local pour les demandes d’indemnisation liées au chlordécone",
+    "description": "Lors de son premier meeting de campagne, Teddy Riner souhaite que les personnes touchées par le chlordécone trouvent dans leur commune quelqu’un qui les renseigne sur leurs droits à indemnisation. Le passage ne donne ni barème ni conditions d’indemnisation.",
+    "edition": "Guadeloupe La 1ère · Compte rendu du premier meeting du 26 décembre 2026",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "scope": "campagne",
+    "sourceRefs": [
+      {
+        "sourceId": "guadeloupe-premiere-riner-meeting-chlordecone-20261226",
+        "locator": "Section « Chlordécone et éducation parmi les autres priorités », passage sur l’accompagnement des familles dans les démarches d’indemnisation.",
+        "fragment": ":~:text=un%20interlocuteur%20capable"
+      }
+    ],
+    "checked": "2026-12-30"
+  },
+  {
+    "id": "riner-renforcer-controles-frontieres-guyane",
+    "parentId": "riner-propositions-securite",
+    "theme": "securite",
+    "candidate": "riner",
+    "revision": 1,
+    "title": "Renforcer les contrôles aux frontières de la Guyane",
+    "description": "Au journal de Guyane La 1ère, Teddy Riner demande des moyens terrestres, maritimes et aériens pour sécuriser les frontières guyanaises. Il évoque les drones et les scanners pour lutter contre le trafic d’armes. Il ne chiffre ni les moyens ni leur coût.",
+    "edition": "Guyane La 1ère · Entretien du 29 décembre 2026",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "scope": "campagne",
+    "sourceRefs": [
+      {
+        "sourceId": "guyane-premiere-riner-jt-20261229",
+        "locator": "Ouverture de l’entretien, réponse sur la sécurisation des frontières et passage sur les drones et les scanners contre le trafic d’armes.",
+        "fragment": ":~:text=Il%20faut%20imm%C3%A9diatement%20s%C3%A9curiser%20les%20fronti%C3%A8res"
+      }
+    ],
+    "checked": "2026-12-31"
+  },
+  {
+    "id": "riner-cooperation-bresil-suriname-frontieres-guyane",
+    "parentId": "riner-sources-campagne-2027-europe",
+    "theme": "europe",
+    "candidate": "riner",
+    "revision": 1,
+    "title": "Renforcer la coopération avec le Brésil et le Suriname sur les frontières guyanaises",
+    "description": "Interrogé sur la sécurité aux frontières de la Guyane, Teddy Riner propose de réunir les pays voisins, le Brésil et le Suriname, autour de la table pour définir une nouvelle politique frontalière. Il ne détaille ni accord ni mécanisme de coopération.",
+    "edition": "Guyane La 1ère · Entretien du 29 décembre 2026",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "scope": "campagne",
+    "sourceRefs": [
+      {
+        "sourceId": "guyane-premiere-riner-jt-20261229",
+        "locator": "Ouverture de l’entretien, réponse sur la coopération diplomatique avec les pays frontaliers.",
+        "fragment": ":~:text=se%20mettre%20en%20face%20autour%20d%27une%20table%20avec%20les%20pays%20frontaliers"
+      }
+    ],
+    "checked": "2026-12-31"
+  },
+  {
+    "id": "riner-fonds-developpement-outre-mer",
+    "parentId": "riner-travail",
+    "theme": "travail",
+    "candidate": "riner",
+    "revision": 1,
+    "title": "Créer un fonds de développement pour les outre-mer",
+    "description": "Teddy Riner propose un fonds réservé aux territoires ultramarins pour soutenir les initiatives locales et faciliter le financement des entreprises. Dans cet entretien, il ne précise ni la dotation du fonds, ni son financement, ni son calendrier.",
+    "edition": "Guyane La 1ère · Entretien du 29 décembre 2026",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "scope": "campagne",
+    "sourceRefs": [
+      {
+        "sourceId": "guyane-premiere-riner-jt-20261229",
+        "locator": "Intertitre « Un fonds de développement pour les outre-mer », réponse sur le financement des projets locaux.",
+        "fragment": ":~:text=Un%20fonds%20de%20d%C3%A9veloppement%20pour%20les%20outre%2Dmer"
+      }
+    ],
+    "checked": "2026-12-31"
+  },
+  {
+    "id": "riner-activite-miniere-legale-guyane",
+    "parentId": "riner-campagne-2027-climat",
+    "theme": "climat",
+    "candidate": "riner",
+    "revision": 1,
+    "title": "Se dire favorable au développement d’une activité minière légale en Guyane",
+    "description": "Questionné sur l’activité minière légale en Guyane face à l’orpaillage clandestin, Teddy Riner se dit ouvert à l’exploitation des ressources minières du territoire et la relie au développement industriel et à l’emploi. Il ne présente ni projet minier, ni site, ni conditions d’exploitation.",
+    "edition": "Guyane La 1ère · Entretien du 29 décembre 2026",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "scope": "orientation",
+    "sourceRefs": [
+      {
+        "sourceId": "guyane-premiere-riner-jt-20261229",
+        "locator": "Intertitre « Favorable au développement d’une activité minière légale », réponse à la question sur l’orpaillage clandestin.",
+        "fragment": ":~:text=Favorable%20au%20d%C3%A9veloppement%20d%27une%20activit%C3%A9%20mini%C3%A8re%20l%C3%A9gale"
+      }
+    ],
+    "checked": "2026-12-31"
+  },
+  {
+    "id": "attal-pouvoir-local-vtc-zones-gares-aeroports",
+    "parentId": "attal-travail",
+    "candidate": "attal",
+    "theme": "travail",
+    "revision": 1,
+    "title": "Donner davantage de pouvoir aux élus locaux sur les VTC",
+    "description": "Dans leur lettre aux chauffeurs de taxi, Gabriel Attal et Antoine Armand veulent renforcer le rôle des élus locaux dans l’organisation des VTC et prévoir des zones dédiées autour des gares et des aéroports. Ils ne précisent ni les compétences à transférer ni les règles d’accès à ces zones.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "attal-armand-lettre-taxis-20270101",
+        "locator": "Deuxième point du courrier, sur les élus locaux et les zones autour des gares et des aéroports.",
+        "fragment": ":~:text=redonner%20du%20pouvoir%20aux%20%C3%A9lus%20locaux"
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Lettre aux chauffeurs de taxi du 11 décembre 2026",
+    "checked": "2027-01-01"
+  },
+  {
+    "id": "attal-encadrer-licences-taxis-autonomes",
+    "parentId": "attal-travail",
+    "candidate": "attal",
+    "theme": "travail",
+    "revision": 1,
+    "title": "Encadrer l’attribution des licences de taxis autonomes",
+    "description": "Gabriel Attal et Antoine Armand proposent de réglementer l’obtention des licences de taxis autonomes pour protéger la valeur des licences de taxi. Le courrier ne fixe ni le nombre de licences, ni les conditions d’attribution, ni le calendrier.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "attal-armand-lettre-taxis-20270101",
+        "locator": "Dernier point du courrier, sur l’arrivée des robotaxis et l’obtention des licences.",
+        "fragment": ":~:text=anticiper%20l%27arriv%C3%A9e%20des%20robotaxis"
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Lettre aux chauffeurs de taxi du 11 décembre 2026",
+    "checked": "2027-01-01"
+  },
+  {
+    "id": "attal-concertation-transport-sanitaire-taxis",
+    "parentId": "attal-travail",
+    "candidate": "attal",
+    "theme": "travail",
+    "revision": 1,
+    "title": "Ouvrir une concertation sur le transport sanitaire",
+    "description": "Gabriel Attal et Antoine Armand veulent discuter avec les chauffeurs de taxi d’une réforme du transport sanitaire qui tiendrait davantage compte du rôle des mutuelles et des complémentaires santé. La lettre ne propose aucun barème de remboursement ni calendrier de réforme.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "attal-armand-lettre-taxis-20270101",
+        "locator": "Quatrième point du courrier, sur le transport sanitaire et le rôle des complémentaires santé.",
+        "fragment": ":~:text=le%20transport%20sanitaire%20%3A%20face%20%C3%A0%20la%20hausse%20de%20son%20co%C3%BBt"
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Lettre aux chauffeurs de taxi du 11 décembre 2026",
+    "checked": "2027-01-01"
+  },
+  {
+    "id": "attal-assouplir-mon-soutien-psy-remboursement",
+    "parentId": "attal-sante-declaration-fin-de-vie-2026",
+    "candidate": "attal",
+    "theme": "sante",
+    "revision": 1,
+    "title": "Assouplir Mon Soutien Psy et mieux rembourser les consultations",
+    "description": "Gabriel Attal, Nicole Dubré-Chirat et Caroline Maistre proposent de lever des contraintes d’accès à Mon Soutien Psy et d’améliorer le remboursement des consultations de psychologues. La lettre ne donne ni nouveau tarif, ni nombre de séances, ni règle d’accès précise.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "attal-dubre-chirat-maistre-lettre-psychologues-20261231",
+        "locator": "Premier point des propositions du courrier, sur l’accès à Mon Soutien Psy et le remboursement des consultations.",
+        "fragment": ":~:text=d%C3%A9verrouiller%20les%20contraintes%20de%20Mon%20Soutien%20Psy"
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Lettre aux psychologues du 11 décembre 2026",
+    "checked": "2027-01-01"
+  },
+  {
+    "id": "attal-recruter-infirmieres-scolaires-sante-mentale",
+    "parentId": "attal-sante-declaration-fin-de-vie-2026",
+    "candidate": "attal",
+    "theme": "sante",
+    "revision": 1,
+    "title": "Recruter davantage d’infirmières scolaires pour la santé mentale",
+    "description": "Gabriel Attal et ses cosignataires proposent davantage de recrutements pour repérer les troubles psychologiques ou psychiatriques à l’école et orienter les élèves vers les professionnels compétents. La lettre ne précise ni le nombre de postes, ni le coût, ni le calendrier.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "attal-dubre-chirat-maistre-lettre-psychologues-20261231",
+        "locator": "Troisième point des propositions du courrier, sur les infirmières scolaires et l’orientation vers un professionnel.",
+        "fragment": ":~:text=recruter%20plus%20d%27infirmi%C3%A8res%20scolaires"
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Lettre aux psychologues du 11 décembre 2026",
+    "checked": "2027-01-01"
+  },
+  {
+    "id": "attal-prelevement-reseaux-sociaux-sante-mentale-jeunes",
+    "parentId": "attal-sante-declaration-fin-de-vie-2026",
+    "candidate": "attal",
+    "theme": "sante",
+    "revision": 1,
+    "title": "Prélever 2 % des revenus des réseaux sociaux en France pour la santé mentale des jeunes",
+    "description": "Dans un courrier aux psychologues, Gabriel Attal et ses cosignataires proposent un plan pour la santé mentale et la psychiatrie et un prélèvement de 2 % sur les revenus des réseaux sociaux en France pour financer la santé mentale des jeunes. Le courrier ne chiffre ni le produit attendu ni le coût du plan.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": "Prélèvement proposé de 2 % sur les revenus des réseaux sociaux en France. Le produit attendu et le coût du plan ne sont pas chiffrés.",
+    "metrics": [
+      {
+        "key": "taux-prelevement-revenus-reseaux-sociaux",
+        "label": "Taux du prélèvement proposé",
+        "value": 2,
+        "unit": "%",
+        "condition": "Sur les revenus des réseaux sociaux en France.",
+        "sourceId": "attal-dubre-chirat-maistre-lettre-psychologues-20261231"
+      }
+    ],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "attal-dubre-chirat-maistre-lettre-psychologues-20261231",
+        "locator": "Dernier point des propositions du courrier, sur le plan pour la psychiatrie et le prélèvement sur les réseaux sociaux.",
+        "fragment": ":~:text=pr%C3%A9lever%202%20%25%20des%20revenus%20des%20r%C3%A9seaux%20sociaux%20en%20France",
+        "fields": ["financing"]
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Lettre aux psychologues du 11 décembre 2026",
+    "checked": "2027-01-01"
   }
 ]

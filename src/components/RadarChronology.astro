@@ -1,4 +1,5 @@
 ---
+import { sourceDestination } from '../lib/source-destination.mjs';
 import Icon from './Icon.astro';
 import { radarCore, chronologySourceTitles } from '../lib/radar/data';
 import { digest } from '../lib/radar/polls.mjs';
@@ -359,7 +360,11 @@ const status = {
                     )}
                     <p class="radar-actions">
                       {sourceLabels(event).map(({ url, lang, text }) => (
-                        <a href={url} lang={lang} rel="noreferrer">
+                        <a
+                          href={sourceDestination(url)}
+                          lang={lang}
+                          rel="noreferrer"
+                        >
                           {text}
                         </a>
                       ))}

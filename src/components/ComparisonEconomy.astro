@@ -1,0 +1,21 @@
+---
+import { measurePreviews } from '../lib/measure-previews';
+import EconomyPreview from './EconomyPreview.astro';
+
+interface Props {
+  language: 'fr' | 'en';
+}
+const { language } = Astro.props;
+// One inert template per distinct card for comparison and search results.
+const groups = Map.groupBy(measurePreviews.values(), ({ context }) =>
+  context.kind === 'speech' ? context.row.id : context.kind,
+);
+---
+
+{Array.from(groups.values()).map((group) => (
+  <template
+    data-economic-versions={group.map(({ version }) => version).join(' ')}
+  >
+    <EconomyPreview {language} context={group[0].context} />
+  </template>
+))}

@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Icon from './Icon.astro';
+import DigitalSectionNav from './DigitalSectionNav.astro';
 import DigitalComparisonIcon from './DigitalComparisonIcon.astro';
 import { digitalLawAsOf, digitalLawSections } from '../lib/digital-law-data';
 import { formatDate, scopes } from '../lib/data';
@@ -86,6 +87,7 @@ const frenchHref = (href: string) =>
     <span>{lawTitle}</span>
   </div>
 
+  <DigitalSectionNav {language} active="law" />
   <header class="digital-compare-intro digital-law-intro">
     <div>
       <p class="digital-compare-kicker">{copy(section.title)}</p>

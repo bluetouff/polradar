@@ -141,7 +141,7 @@ test('le dernier sondage est sélectionné et un tiret Ifop reste une valeur abs
   await expect(arthaud.locator('svg')).toHaveCount(0);
   await expect(page.locator('#poll-method a').first()).toHaveAttribute(
     'href',
-    /\/add\/2406#page=9$/,
+    'https://www.commission-des-sondages.fr/files/notices/2026/novembre/10384-pres-iv-ifop-18-novembre.pdf#page=9',
   );
 });
 

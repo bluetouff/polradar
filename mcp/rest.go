@@ -15,6 +15,19 @@ import (
 var errResource = errors.New("Ressource introuvable.")
 var errFilter = errors.New("Paramètre de requête invalide.")
 
+// Only explicitly public validation messages may cross the REST boundary.
+type parameterError string
+
+func (e parameterError) Error() string { return string(e) }
+
+func parameterMessage(err error) string {
+	var message parameterError
+	if errors.As(err, &message) {
+		return message.Error()
+	}
+	return errFilter.Error()
+}
+
 func apiError(w http.ResponseWriter, r *http.Request, status int, message string) {
 	w.WriteHeader(status)
 	if r.Method != http.MethodHead {
@@ -147,7 +160,7 @@ func serveData(w http.ResponseWriter, r *http.Request, data *store) {
 	}
 	c, release, err := data.borrow(r.Context())
 	if err != nil {
-		apiError(w, r, 503, err.Error())
+		apiError(w, r, 503, invalidCorpus.Error())
 		return
 	}
 	defer release()
@@ -165,11 +178,11 @@ func serveData(w http.ResponseWriter, r *http.Request, data *store) {
 	v, empty, err := c.resource(strings.TrimPrefix(r.URL.Path, restPrefix), q)
 	switch {
 	case errors.Is(err, errResource):
-		apiError(w, r, 404, err.Error())
+		apiError(w, r, 404, errResource.Error())
 	case errors.Is(err, invalidCorpus):
-		apiError(w, r, 503, err.Error())
+		apiError(w, r, 503, invalidCorpus.Error())
 	case err != nil:
-		apiError(w, r, 400, err.Error())
+		apiError(w, r, 400, parameterMessage(err))
 	default:
 		if r.Method != http.MethodHead {
 			json.NewEncoder(w).Encode(c.envelope(v, empty))

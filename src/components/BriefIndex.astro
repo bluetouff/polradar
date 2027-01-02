@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import BriefCards from './BriefCards.astro';
+import BriefChartFilter from './BriefChartFilter.astro';
 import Icon from './Icon.astro';
 import Pager from './Pager.astro';
 import { campaignBriefs } from '../lib/briefs';
@@ -32,6 +33,7 @@ const briefs = translations
         ? [
             {
               article: {
+                id: article.id,
                 data: {
                   title: copy.title,
                   description: copy.description,
@@ -177,14 +179,16 @@ const olderEditions = editions.slice(recentEditions.length);
       </nav>
     )}
     <div id="resultats" tabindex="-1">
-      <BriefCards
-        items={briefs.slice(range.start, range.end)}
-        language={language}
-        list
-      />
-      {range.pages > 1 && (
-        <Pager range={range} base={root} language={language} />
-      )}
+      <BriefChartFilter {language} items={briefs}>
+        <BriefCards
+          items={briefs.slice(range.start, range.end)}
+          language={language}
+          list
+        />
+        {range.pages > 1 && (
+          <Pager range={range} base={root} language={language} />
+        )}
+      </BriefChartFilter>
     </div>
   </div>
 </Base>
@@ -197,7 +201,7 @@ const olderEditions = editions.slice(recentEditions.length);
   .brief-index-layout > * {
     min-inline-size: 0;
   }
-  #resultats > :global(.catalog-pager .pager-links) {
+  #resultats :global(.catalog-pager .pager-links) {
     flex-wrap: wrap;
     justify-content: center;
     row-gap: 0.3rem;

@@ -1,0 +1,21 @@
+---
+import ChartFilter from './ChartFilter.astro';
+import { measurePreviews } from '../lib/measure-previews';
+import { searchEntries } from '../lib/search';
+
+interface Props {
+  language: 'fr' | 'en';
+}
+const { language } = Astro.props;
+// The facet directory follows the search index, but omits IDs. Keep only
+// the positions of reviewed measures so counting never fetches other pages.
+const positions = (await searchEntries()).flatMap((entry, index) =>
+  entry.type === 'mesure' && measurePreviews.has(entry.id) ? [index] : [],
+);
+---
+
+<template id="search-chart-template" data-positions={positions.join(' ')}>
+  <ChartFilter {language}>
+    <small>{language === 'en' ? 'On this page' : 'Sur cette page'}</small>
+  </ChartFilter>
+</template>

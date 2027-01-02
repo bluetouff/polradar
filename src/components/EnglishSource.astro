@@ -1,4 +1,5 @@
 ---
+import { sourceDestination } from '../lib/source-destination.mjs';
 import EnglishReference from './EnglishReference.astro';
 import { sourceTitle } from '../lib/english-source-titles';
 
@@ -22,7 +23,7 @@ const title =
 ---
 
 <a
-  href={source.url}
+  href={sourceDestination(source.url)}
   lang={title.lang}
   title={title.text !== source.title ? source.title : undefined}
 >

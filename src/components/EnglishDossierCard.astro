@@ -1,4 +1,5 @@
 ---
+import DossierChartLinks from './DossierChartLinks.astro';
 import Icon from './Icon.astro';
 import { englishCandidatePath } from '../lib/english';
 import type { englishPolicyDossier } from '../lib/english-policy-dossiers';
@@ -21,6 +22,7 @@ const { item, archived = false } = Astro.props;
     <a href={item.url}>{item.title.text}</a>
   </h3>
   {item.lead && <p lang={item.lead.lang}>{item.lead.text}</p>}
+  <DossierChartLinks id={item.id} language="en" />
   <div class="engagement-author">
     {item.author === item.candidate.name ? (
       <a href={englishCandidatePath(item.candidate.id)}>{item.author}</a>

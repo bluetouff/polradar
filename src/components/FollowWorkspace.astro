@@ -2,8 +2,10 @@
 import Base from '../layouts/Base.astro';
 import QuestionWatch from './QuestionWatch.astro';
 import Icon from './Icon.astro';
+import ChartFilter from './ChartFilter.astro';
 import FollowButton from './FollowButton.astro';
 import FollowChanges from './FollowChanges.astro';
+import EconomyTemplates from './ComparisonEconomy.astro';
 import CandidatePortrait from './CandidatePortrait.astro';
 import PagedResults from './PagedResults.astro';
 import { activeCandidates as candidates, themes } from '../lib/data';
@@ -209,12 +211,18 @@ const themeLabel = (theme: (typeof themes)[number]) =>
       </PagedResults>
     </section>
     <section class="section-space">
-      <div class="register-heading">
+      <div class="register-heading follow-records-heading">
         <h2 id="fiches-suivies">{t('Fiches suivies', 'Followed records')}</h2>
+        <ChartFilter
+          id="follow-chart-filter"
+          controls="follow-results"
+          {language}
+        />
         <button id="follow-clear" type="button" class="button small" disabled>
           {t('Effacer mon suivi', 'Clear my watchlist')}
         </button>
       </div>
+      <EconomyTemplates {language} />
       <PagedResults
         {language}
         id="follow-measure-pages"
@@ -378,6 +386,14 @@ const themeLabel = (theme: (typeof themes)[number]) =>
 </script>
 
 <style>
+  .follow-records-heading {
+    align-items: center;
+  }
+  @media (max-width: 40rem) {
+    :global(#follow-chart-filter) {
+      order: 1;
+    }
+  }
   .follow-dossiers-link {
     gap: 0.55rem;
   }

@@ -67,8 +67,10 @@ func keepLegacyDocumentaryNotice(q *documentaryQuestion) {
 		return
 	}
 	archived := map[string]string{
-		"https://www.commission-des-sondages.fr/files/notices/2026/octobre/10333-pres-iv-opinionway-cnews-22-octobre.pdf":   "https://www.commission-des-sondages.fr/notices/medias/fichiers/add/2352",
-		"https://www.commission-des-sondages.fr/files/notices/2026/octobre/10323-pres-iv-yougov-le-huffpost-18-octobre.pdf": "https://www.commission-des-sondages.fr/notices/medias/fichiers/add/2346",
+		"https://www.commission-des-sondages.fr/files/notices/2026/juillet/10225-pres-iv-1er-tour-verian-lhemicycle-10-juillet.pdf": "https://www.commission-des-sondages.fr/notices/medias/fichiers/add/2230",
+		"https://www.commission-des-sondages.fr/files/notices/2026/septembre/10250-pres-iv-ipsos-bva-le-parisien-5-septembre.pdf":   "https://www.commission-des-sondages.fr/notices/medias/fichiers/add/2262",
+		"https://www.commission-des-sondages.fr/files/notices/2026/octobre/10333-pres-iv-opinionway-cnews-22-octobre.pdf":           "https://www.commission-des-sondages.fr/notices/medias/fichiers/add/2352",
+		"https://www.commission-des-sondages.fr/files/notices/2026/octobre/10323-pres-iv-yougov-le-huffpost-18-octobre.pdf":         "https://www.commission-des-sondages.fr/notices/medias/fichiers/add/2346",
 	}
 	for _, path := range []string{"/source/url", "/publications/0/notice"} {
 		value, _ := q.Attendus[path].(string)

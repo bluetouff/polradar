@@ -1,4 +1,10 @@
 ---
+import DossierChartFilter from '../../components/DossierChartFilter.astro';
+import {
+  currentDossiers,
+  illustratedDossiers,
+  dossierBase,
+} from '../../lib/dossier-charts';
 import Base from '../../layouts/Base.astro';
 import EngagementCard from '../../components/EngagementCard.astro';
 import Filter from '../../components/Filter.astro';
@@ -7,19 +13,21 @@ import PagedResults from '../../components/PagedResults.astro';
 import { pagePath, pageRange } from '../../lib/pagination';
 interface Props {
   page?: number;
+  chartsOnly?: boolean;
 }
-const { page = 1 } = Astro.props;
-const current = engagements.filter((item) => item.scope !== 'archive');
+const { page = 1, chartsOnly = false } = Astro.props;
+const current = chartsOnly ? illustratedDossiers : currentDossiers;
 const range = pageRange(current.length, page);
 const archives = engagements.filter((item) => item.scope === 'archive');
 ---
 
 <Base
-  alternatePath={pagePath('/en/policy-dossiers/', page)}
+  noindex={chartsOnly}
+  alternatePath={pagePath(dossierBase('en', chartsOnly), page)}
   title={
-    page === 1
-      ? 'Engagements des candidats'
-      : `Engagements des candidats · page ${page}`
+    'Engagements des candidats' +
+    (chartsOnly ? ' avec graphique' : '') +
+    (page > 1 ? ' · page ' + page : '')
   }
 >
   <header class="page-title">
@@ -34,8 +42,22 @@ const archives = engagements.filter((item) => item.scope === 'archive');
     total={current.length}
     label="Rechercher une mesure, un sujet ou une candidature"
   />
-  <PagedResults total={current.length} page={page} base="/engagements/">
-    <div class="engagement-grid three" id="engagement-list">
+  <PagedResults
+    total={current.length}
+    page={page}
+    base={dossierBase('fr', chartsOnly)}
+  >
+    <DossierChartFilter
+      slot="filters"
+      language="fr"
+      {page}
+      active={chartsOnly}
+    />
+    <div
+      class="engagement-grid three"
+      id="engagement-list"
+      data-charts-only={chartsOnly || undefined}
+    >
       {current.slice(range.start, range.end).map((item) => (
         <EngagementCard item={item} />
       ))}

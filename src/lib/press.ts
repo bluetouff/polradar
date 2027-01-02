@@ -1,3 +1,4 @@
+import { editorialEmail } from './editorial-contact';
 import { corpusCounts } from './corpus-counts.mjs';
 import { dataset, formatDate } from './data';
 
@@ -28,7 +29,7 @@ export const pressPublisher = {
 export const pressDescriptionDetails =
   'Il documente la présidentielle française de 2027 à partir des programmes, des scrutins nominatifs, des notices de sondage et des statistiques publiques.';
 export const pressDescription = `Polradar est un site indépendant édité par ${pressPublisher.name} (${pressPublisher.handle}). ${pressDescriptionDetails}`;
-export const pressAddress = 'admin@toonux.com';
+export const pressAddress = editorialEmail;
 export const partnerMail =
   'mailto:' +
   pressAddress +

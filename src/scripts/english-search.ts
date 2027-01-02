@@ -1,3 +1,4 @@
+import { answerChartFilter } from './search-charts';
 import { municipalSearch } from './municipal-search';
 import { saveView } from './saved-views';
 import {
@@ -227,7 +228,16 @@ if (form && result && notice && cancel && input && modeField) {
             'The link to this edition is in the address bar.';
         }
       });
-      const exports = englishAnswerExport(payload, view.revision);
+      const documents = [
+        ...view.content.querySelectorAll<HTMLElement>('.en-answer-document'),
+      ];
+      const filter = answerChartFilter(documents, result!.id);
+      if (filter) documents[0].before(filter.label);
+      const exports = englishAnswerExport(
+        payload,
+        view.revision,
+        filter?.visible,
+      );
       actions.append(pin);
       if (cursorPattern.test(view.next)) {
         const more = el('button', 'Next results', 'en-action');

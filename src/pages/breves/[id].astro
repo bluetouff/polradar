@@ -3,6 +3,8 @@ import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import { editorialByline, publication } from '../../lib/publication.mjs';
 import SourceLinks from '../../components/SourceLinks.astro';
+import EconomyContext from '../../components/EconomyContext.astro';
+import { briefEconomy } from '../../lib/economy-context';
 import { candidateById, formatDate } from '../../lib/data';
 import { englishBriefs } from '../../lib/english-briefs';
 import { campaignBriefs } from '../../lib/briefs';
@@ -23,6 +25,11 @@ export async function getStaticPaths() {
 }
 const { brief, translation } = Astro.props;
 const { article, event, entry, illustration } = brief;
+const economyContext = briefEconomy(
+  article.id,
+  event.candidates,
+  article.data.published,
+);
 const Content = entry ? (await render(entry)).Content : null;
 ---
 
@@ -122,6 +129,9 @@ const Content = entry ? (await render(entry)).Content : null;
         </p>
       )}
     </div>
+    {economyContext && (
+      <EconomyContext context={economyContext} language="fr" />
+    )}
     {entry && (
       <p class="brief-byline">
         <a rel="license" href="/licences/#editions">

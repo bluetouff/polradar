@@ -96,7 +96,9 @@ worker.addEventListener(
       if (index.fingerprint !== fingerprint)
         throw new DataEditionError('Édition de recherche différente');
       const select = await index.ready;
-      const rows = select(filters);
+      const matches = select(filters);
+      const charts = matches.filter((row) => event.data.chartIds.has(row.id));
+      const rows = filters.charts === '1' ? charts : matches;
       const range = pageRange(rows.length, page);
       const totals = new Map<string, number>();
       for (const { type } of rows)
@@ -107,10 +109,13 @@ worker.addEventListener(
           rows: rows.slice(range.start, range.end).map((row) => ({
             ...row,
             text: row.text.slice(0, 221),
-            summary: row.summary?.slice(0, 221),
+            // The page keeps the whole proposal when it has a reviewed chart.
+            summary:
+              row.type === 'mesure' ? row.summary : row.summary?.slice(0, 221),
           })),
           range,
           types: [...totals],
+          chartCount: charts.length,
         },
       } satisfies SearchWorkerResponse);
     } catch (error) {

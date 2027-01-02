@@ -1,4 +1,5 @@
 ---
+import { sourceDestination } from '../lib/source-destination.mjs';
 import Icon from './Icon.astro';
 import { events, formatDate, sources, type Candidate } from '../lib/data';
 import {
@@ -167,7 +168,11 @@ const groups = [
           (group.id === 'rendez-vous' && agendaCheck ? (
             <p class="activity-empty">
               {copy(agendaCheck.note)}{' '}
-              <a href={sourceById.get(agendaCheck.source)!.url}>
+              <a
+                href={sourceDestination(
+                  sourceById.get(agendaCheck.source)!.url,
+                )}
+              >
                 {t('Source consultée le', 'Source checked on')}{' '}
                 {date(agendaCheck.checked)} ↗
               </a>
@@ -229,7 +234,7 @@ const groups = [
                     <div class="activity-source">
                       {entry.detail && <span>{entry.detail}</span>}
                       <a
-                        href={entry.source}
+                        href={sourceDestination(entry.source)}
                         aria-label={t(
                           `Source de « ${entry.title} »`,
                           'Source for ' + entry.title,

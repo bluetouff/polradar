@@ -1,4 +1,5 @@
 ---
+import { sourceDestination } from '../lib/source-destination.mjs';
 import PagedResults from './PagedResults.astro';
 import Base from '../layouts/Base.astro';
 import Icon from './Icon.astro';
@@ -280,7 +281,7 @@ let stateOffset = 0;
             </div>
             <h3>
               <a
-                href={row.source.url}
+                href={sourceDestination(row.source.url)}
                 target="_blank"
                 rel="noopener noreferrer"
                 id={`watch-title-${row.sourceId}`}

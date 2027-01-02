@@ -20,7 +20,7 @@ Une exécution manuelle sans `--scheduled` interroge directement l’API. L’op
 
 ## Installation initiale
 
-L’opérateur vérifie la configuration Apache, le propriétaire des répertoires et les deux scripts avant installation. Le serveur doit disposer de Python 3.10+, curl, cron et d’un certificat HTTPS valide pour `polradar.fr`.
+L’opérateur vérifie la configuration Apache, le propriétaire des répertoires et les deux scripts avant installation. Le serveur doit disposer de Python 3.10+, curl 7.63 ou version ultérieure, cron et d’un certificat HTTPS valide pour `polradar.fr`.
 
 Les chemins d’installation sont définis par le profil privé de l’opérateur. Le fichier `layout.json` doit rester hors du dépôt et de la racine publique, en mode 0600. Seule son empreinte est incluse dans les outils. Une modification du profil impose une nouvelle revue et la mise à jour des empreintes de contrôle avant la publication des paquets. Les publications ordinaires du site utilisent le déployeur déjà installé.
 
@@ -88,6 +88,12 @@ Mettre à jour le déployeur installé avec `install-user.py --update-only` avan
 Installer le déployeur et activer le lecteur MCP compatible pendant que les fichiers respectent encore les anciens plafonds. Le déployeur compare la taille réelle de chaque export à la capacité annoncée dans `/api/v1/corpus` avant et après la bascule. Ce contrôle s’applique au-delà de 8 Mio pour les dossiers (`limiteDossiersOctets`) et de 10 Mio pour les relations (`limiteRelationsOctets`) et les présentations anglaises (`limitePresentationsEnOctets`). Une capacité requise absente ou insuffisante bloque l’activation ou déclenche le retour arrière.
 
 Au-delà de 10 Mio de corpus reconstitué, le MCP compatible doit déjà lire l’édition active avant la bascule. Qualifier aussi la commande de vérification d’un bundle réel sous le compte du déployeur périodique, avec son environnement et son accès aux racines Sigstore. [Ordre d’activation du lecteur](#activer-le-transport-partitionné)
+
+## Reprendre après un échec du contrôle HTTPS
+
+Une ligne JSON `deployment-https-check` identifie le contrôle en échec. Elle contient uniquement l’URL publique de la ressource vérifiée, le motif et, lorsque disponibles, le statut HTTP, le délai ou le code de sortie de curl. Les corps de réponse et les diagnostics bruts de curl restent hors du journal.
+
+Si la commande de contrôle HTTPS échoue ou expire après la bascule et que le lien de l’édition précédente a été rétabli, le déployeur conserve la copie refusée dans un dossier privé et autorise un seul nouvel essai du même commit au prochain passage normal. Il revérifie la release GitHub, son intégrité et la provenance requise, puis refait les contrôles avant et après bascule. Un second échec maintient l’édition précédente et conserve la nouvelle copie refusée pour examen. Une copie préexistante et un échec d’un contrôle d’intégrité restent soumis à une revue opérateur.
 
 ## Retour arrière
 

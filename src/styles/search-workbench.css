@@ -7,3 +7,28 @@
   background: var(--panel-gradient);
   box-shadow: inset 0 1px 0 var(--carbon-shadow, #ffffffba);
 }
+.advanced-result > .comparison-insight {
+  grid-column: 1 / -1;
+}
+:is(.answer-result, .en-answer-document, .en-sources > li)
+  > .comparison-insight {
+  max-inline-size: 37rem;
+}
+:is(.answer-result, .en-sources:not(.en-proposal-results) > li)
+  > .comparison-insight {
+  margin-block: 0.75rem;
+}
+.en-proposal-results {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+  gap: 0.9rem;
+}
+.en-proposal-results > li {
+  min-width: 0;
+  display: grid;
+  align-content: start;
+  gap: 0.45rem;
+  padding: clamp(0.65rem, 2vw, 1rem);
+  border: 1px solid var(--line);
+  border-radius: var(--surface-radius);
+  background: var(--white);
+}

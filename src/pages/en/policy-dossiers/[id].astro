@@ -1,4 +1,7 @@
 ---
+import { editorialMailto } from '../../../lib/editorial-contact';
+import EconomyPreview from '../../../components/EconomyPreview.astro';
+import { measurePreviews } from '../../../lib/measure-previews';
 import Base from '../../../layouts/Base.astro';
 import ArticleAside from '../../../components/ArticleAside.astro';
 import EnglishPolicy from '../../../components/EnglishPolicy.astro';
@@ -36,7 +39,8 @@ const links = [
   },
 ];
 const correction =
-  'mailto:admin@toonux.com?subject=' +
+  editorialMailto +
+  '?subject=' +
   encodeURIComponent('Polradar correction · ' + item.id);
 const workDossier = item.id === 'lisnard-campagne-2027-travail';
 const lead = workDossier
@@ -95,9 +99,21 @@ const lead = workDossier
       )}
       <h2>Proposals in this dossier</h2>
       <div class="en-stack">
-        {records.map((record) => (
-          <EnglishPolicy item={englishPolicy(record)} linkable />
-        ))}
+        {records.map((record) => {
+          const policy = englishPolicy(record);
+          const context = measurePreviews.get('mesure-' + record.id)?.context;
+          return (
+            <EnglishPolicy item={policy} linkable>
+              {context && policy.recordHref && (
+                <EconomyPreview
+                  language="en"
+                  {context}
+                  href={policy.recordHref + '#economic-context'}
+                />
+              )}
+            </EnglishPolicy>
+          );
+        })}
       </div>
       {note && (
         <aside class="notice">

@@ -3,8 +3,8 @@ import { incomeBrackets, progressiveTax } from './income-tax-scenario.mjs';
 
 const servicePublic =
   'https://www.service-public.gouv.fr/particuliers/vosdroits/';
-const fuelNote =
-  'https://www.ecologie.gouv.fr/sites/default/files/documents/NPG-2026.11.20.pdf#page=6';
+const fuelPriceHistory =
+  'https://www.ecologie.gouv.fr/sites/default/files/documents/Prix%20HTT%20et%20TTC%20depuis%20janvier%202020_0.xlsx';
 const consultationSource = {
   title: 'Assurance Maladie · remboursement des consultations',
   url: 'https://www.ameli.fr/assure/remboursements/rembourse/consultations-telemedecine/metropole',
@@ -15,7 +15,7 @@ const commutingSource = {
 };
 const childcareSource = {
   title: 'Caf · barème des participations familiales 2026',
-  url: 'https://www.caf.fr/sites/default/files/medias/661/Espace-Partenaires/Documents-Partenaires/2026-Baremes-Participation-Famille-Eaje.pdf',
+  url: 'https://www.caf.fr/sites/default/files/medias/031/partenaireslocaux/EAJE/INFOCAFPLAFONDPLANCHERPSU2026.pdf',
 };
 const transferTaxSource = {
   title: 'Finances publiques · taxe sur l’achat dans l’ancien',
@@ -238,7 +238,11 @@ export const householdSimulators = [
       },
     ],
     sources: [
-      { title: 'DGEC · prix TTC au 20 novembre 2026, page 6', url: fuelNote },
+      {
+        title:
+          'DGEC · prix TTC du SP95-E10 le 20 novembre 2026 (XLSX, onglet Carburants routiers)',
+        url: fuelPriceHistory,
+      },
     ],
     method:
       'Chaque proposition est appliquée séparément au même volume. La baisse de 40 centimes suppose une répercussion intégrale à la pompe. La simulation de TVA divise le prix saisi par 1,20 puis applique le taux de 5,5 % à la même base. Les plafonds supposent une application complète à la pompe. Si le prix saisi est déjà sous le plafond, le calcul conserve ce prix. Pour la fourchette de prix, le scénario suppose que les accises ramènent un prix extérieur à la fourchette à sa borne la plus proche.',

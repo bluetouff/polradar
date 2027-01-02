@@ -1,12 +1,16 @@
 ---
-from: 8937ab34d06a55bf8645daaf9800b8d0471e5f8f0e1e995bad7f0cc593f4e401
+from: f53312e2898081dda33c4c7bdba98acfbad89704eb0db50188f62f78550bd947
 title: 'France’s 2027 state and social security budgets in Parliament'
-description: 'After the National Assembly rejected four no-confidence motions on 18 December, the Constitutional Council registered six referrals on the state budget and three on the social security budget.'
+description: 'The 2027 state and social security budgets appeared in France’s Official Journal on 31 December after Constitutional Council rulings of partial conformity. Read the laws and the votes that preceded their adoption.'
 ---
 
-On **21 December**, France’s Constitutional Council registered **six referrals on the state budget** (case **2026-919 DC**) and **three on the social security budget** (case **2026-918 DC**). Both bills were under review on 22 December. [Register of pending cases](https://www.conseil-constitutionnel.fr/decisions/affaires-en-instances?id=32246).
+France’s **Finance Act for 2027 (No 2026-1330)** and **Social Security Financing Act for 2027 (No 2026-1331)** are dated **30 December 2026** and appeared in the **Official Journal on 31 December**. The Constitutional Council ruled on 30 December that parts of the texts were unconstitutional. [Finance Act](https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055398620) · [Social Security Financing Act](https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055399939) · [Ruling on the state budget](https://www.conseil-constitutionnel.fr/decision/2026/2026919DC.htm) · [Ruling on the social security budget](https://www.conseil-constitutionnel.fr/decision/2026/2026918DC.htm).
+
+On **21 and 23 December**, France’s Constitutional Council registered **seven referrals on the state budget** (case **2026-919 DC**) and **four on the social security budget** (case **2026-918 DC**). [Register of referrals](https://www.conseil-constitutionnel.fr/decisions/affaires-en-instances?id=32246).
 
 The prime minister asked the Council to review whether the new limit on tax exemptions for payments on termination of employment can apply to **payments received in 2026**. Socialist MPs challenged, among other provisions of the social security budget, a one-year residence requirement for some foreign nationals lawfully living in France to qualify for family benefits. [Prime minister’s referral, p. 1](https://www.conseil-constitutionnel.fr/sites/default/files/2026-12/2026_919_dc_saisine-pm.pdf#page=1) · [Socialist MPs’ referral, p. 7](https://www.conseil-constitutionnel.fr/sites/default/files/2026-12/2026918dc_saisinedep-2.pdf#page=7).
+
+MPs from Ensemble pour la République and other MPs filed a referral on **21 December**. Among other measures, they challenged the early termination of older solar power purchase contracts. [Referral filed with the Constitutional Council, p. 7](https://www.conseil-constitutionnel.fr/sites/default/files/2026-12/2026919dc_saisinedep-3.pdf#page=7) · [Details of the proposal and the contracts](/en/briefs/budget-2027-pannier-runacher-contrats-solaires/).
 
 On **22 December**, the Budget Directorate published a circular raising the standard reserve for eligible non-payroll appropriations from **5.5% to 6.5%** and asking ministries to defer spending commitments that shape future budgets until after the presidential election. [The circular, exceptions and timing](/en/briefs/budget-2027-reserve-precaution-bercy/) · [Circular, p. 1](https://www.budget.gouv.fr/documentation/file-download/34643#page=1).
 

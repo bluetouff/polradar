@@ -1,3 +1,4 @@
+from contextlib import redirect_stdout
 import gzip
 import hashlib
 import importlib.util
@@ -511,6 +512,77 @@ class DeploymentTests(unittest.TestCase):
             self.assertEqual(current.resolve(), release.resolve())
             self.assertTrue((state / 'original-document-root/old.txt').exists())
 
+    def test_https_transport_failure_logs_only_public_fields(self):
+        public = 'https://polradar.fr/api/v1/corpus'
+        private = b'private response and command details'
+        cases = [
+            (subprocess.CalledProcessError(22, ['private command'], output=private,
+                                           stderr=private + b'\npolradar-http=503\n'),
+             {'url': public, 'outcome': 'http-error', 'httpStatus': 503, 'curlExit': 22}),
+            (subprocess.CalledProcessError(28, ['private command'], stderr=b'\npolradar-http=000\n'),
+             {'url': public, 'outcome': 'timeout', 'timeoutSeconds': 16, 'curlExit': 28}),
+            (subprocess.TimeoutExpired(['private command'], 18, output=private, stderr=private),
+             {'url': public, 'outcome': 'timeout', 'timeoutSeconds': 18}),
+            (subprocess.CalledProcessError(60, ['private command'], stderr=private),
+             {'url': public, 'outcome': 'curl-error', 'curlExit': 60}),
+        ]
+        for error, fields in cases:
+            with (
+                self.subTest(error=type(error).__name__),
+                patch.object(deployment.subprocess, 'run', side_effect=error) as curl,
+                redirect_stdout(io.StringIO()) as log,
+            ):
+                with self.assertRaises(type(error)) as raised:
+                    deployment.local_request('api/v1/corpus', 32768, timeout=16)
+                self.assertEqual(json.loads(log.getvalue()),
+                                 {'event': 'deployment-https-check', **fields})
+                self.assertIn('%{stderr}\npolradar-http=%{http_code}\n', curl.call_args.args[0])
+                self.assertTrue(curl.call_args.kwargs['check'])
+                self.assertIs(raised.exception, error)
+
+    def test_https_log_failure_does_not_mask_transport_error(self):
+        error = subprocess.TimeoutExpired(['private command'], 18)
+        with (
+            patch.object(deployment.subprocess, 'run', side_effect=error),
+            patch.object(deployment, 'print', create=True, side_effect=BrokenPipeError),
+        ):
+            with self.assertRaises(subprocess.TimeoutExpired) as raised:
+                deployment.local_request('build.json', 8192, timeout=16)
+        self.assertIs(raised.exception, error)
+
+    def test_https_log_omits_any_unapproved_url(self):
+        error = subprocess.CalledProcessError(
+            22, ['private command'],
+            stderr=b'private path\npolradar-http=404\n',
+        )
+        with (
+            patch.object(deployment.subprocess, 'run', side_effect=error),
+            redirect_stdout(io.StringIO()) as log,
+        ):
+            with self.assertRaises(subprocess.CalledProcessError):
+                deployment.local_request('other?secret=value', 8192)
+            self.assertEqual(json.loads(log.getvalue()), {
+                'event': 'deployment-https-check', 'outcome': 'http-error',
+                'httpStatus': 404, 'curlExit': 22,
+            })
+
+    def test_https_contract_diagnostics_keep_validation_strict(self):
+        for body, outcome in [
+            (b'<private>invalid response</private>', 'invalid-json'),
+            (b'{"private":"body","sourceCommit":"wrong"}', 'revision-mismatch'),
+        ]:
+            with (
+                self.subTest(outcome=outcome),
+                patch.object(deployment, 'local_request', return_value=body),
+                redirect_stdout(io.StringIO()) as log,
+            ):
+                with self.assertRaises(ValueError):
+                    deployment.check_live(SHA)
+                self.assertEqual(json.loads(log.getvalue()), {
+                    'event': 'deployment-https-check', 'outcome': outcome,
+                    'url': 'https://polradar.fr/build.json',
+                })
+
     def test_existing_symlink_rollback(self):
         with tempfile.TemporaryDirectory() as temporary:
             base = Path(temporary)
@@ -525,6 +597,127 @@ class DeploymentTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 deployment.activate(current, release, base, SHA, verify=fail)
             self.assertEqual(current.resolve(), previous.resolve())
+
+    def test_failed_https_activation_retries_once_with_verification(self):
+        packed = archive()
+        checksum = (hashlib.sha256(packed).hexdigest() + '  site.tar.gz\n').encode()
+        release = {
+            'tag_name': 'site-' + SHA,
+            'assets': [
+                {'name': 'site.tar.gz', 'size': len(packed), 'browser_download_url': 'archive'},
+                {'name': 'site.sha256', 'size': len(checksum), 'browser_download_url': 'checksum'},
+            ],
+        }
+        def api(_, endpoint):
+            if endpoint == 'releases/latest':
+                return release
+            if endpoint == 'commits/main':
+                return {'sha': SHA}
+            if endpoint.startswith('actions/workflows/site.yml/runs?'):
+                return {'workflow_runs': [SITE_RUN]}
+            raise AssertionError(endpoint)
+
+        for second_failure in (False, True):
+            with self.subTest(second_failure=second_failure), tempfile.TemporaryDirectory() as temporary:
+                base = Path(temporary).resolve()
+                releases = base / 'releases'
+                old_sha = 'b' * 40
+                previous = releases / old_sha
+                previous.mkdir(parents=True)
+                previous_marker = json.dumps({'sourceCommit': old_sha})
+                (previous / 'build.json').write_text(previous_marker)
+                current = base / 'site'
+                current.symlink_to(previous, target_is_directory=True)
+                state = base / 'state'
+                state.mkdir()
+                checkpoint = state / 'last-success.json'
+                checkpoint.write_text(previous_marker)
+                args = SimpleNamespace(repository='bluetouff/polradar', document_root=current,
+                                       state_root=state, releases_root=releases)
+                target = releases / SHA
+                rejected = releases / ('.rejected-' + SHA)
+                checked = []
+
+                def verify(sha):
+                    self.assertEqual(sha, SHA)
+                    self.assertEqual(current.resolve(), target)
+                    checked.append(sha)
+                    if len(checked) == 1 or second_failure:
+                        raise subprocess.CalledProcessError(28, ['curl'])
+
+                with (
+                    patch.object(deployment, 'api', side_effect=api),
+                    patch.object(deployment, 'download', side_effect=lambda url, _: {'checksum': checksum, 'archive': packed}[url]) as download,
+                    patch.object(deployment, 'check_live', side_effect=verify),
+                    patch.object(deployment, 'prune_releases'),
+                ):
+                    with self.assertRaises(subprocess.CalledProcessError):
+                        deployment.synchronize(args)
+                    self.assertEqual(current.resolve(), previous)
+                    self.assertEqual(checkpoint.read_text(), previous_marker)
+                    self.assertFalse(target.exists())
+                    self.assertTrue((rejected / 'release' / 'build.json').is_file())
+                    self.assertEqual(rejected.stat().st_mode & 0o777, 0o700)
+
+                    if second_failure:
+                        with self.assertRaises(subprocess.CalledProcessError):
+                            deployment.synchronize(args)
+                        self.assertEqual(current.resolve(), previous)
+                        self.assertEqual(checkpoint.read_text(), previous_marker)
+                        self.assertTrue(target.is_dir())
+                        with self.assertRaisesRegex(ValueError, 'Release directory already exists'):
+                            deployment.synchronize(args)
+                    else:
+                        deployment.synchronize(args)
+                        self.assertEqual(current.resolve(), target)
+                        self.assertEqual(json.loads(checkpoint.read_text())['rollback'], [old_sha])
+                    self.assertEqual(checked, [SHA, SHA])
+                    self.assertEqual(
+                        [call.args[0] for call in download.call_args_list],
+                        ['checksum', 'archive', 'checksum', 'archive'],
+                    )
+                    self.assertTrue((rejected / 'release' / 'build.json').is_file())
+
+    def test_failed_integrity_check_leaves_release_for_review(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            base = Path(temporary).resolve()
+            previous = base / ('b' * 40)
+            previous.mkdir()
+            current = base / 'site'
+            current.symlink_to(previous, target_is_directory=True)
+            release = base / SHA
+            release.mkdir()
+            (release / 'build.json').write_text(json.dumps({'sourceCommit': SHA}))
+
+            def fail(_):
+                raise ValueError('Live commit mismatch')
+
+            with self.assertRaisesRegex(ValueError, 'Live commit mismatch'):
+                deployment.activate(current, release, base, SHA, verify=fail,
+                                    retry_failed_check=True)
+            self.assertEqual(current.resolve(), previous)
+            self.assertTrue(release.is_dir())
+            self.assertFalse((base / ('.rejected-' + SHA)).exists())
+
+    def test_failed_activation_preserves_a_release_containing_the_rollback_root(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            base = Path(temporary).resolve()
+            release = base / SHA
+            previous = release / 'previous'
+            previous.mkdir(parents=True)
+            current = base / 'site'
+            current.symlink_to(previous, target_is_directory=True)
+            (release / 'build.json').write_text(json.dumps({'sourceCommit': SHA}))
+
+            def fail(_):
+                raise subprocess.TimeoutExpired(['curl'], 10)
+
+            with self.assertRaises(subprocess.TimeoutExpired):
+                deployment.activate(current, release, base, SHA, verify=fail,
+                                    retry_failed_check=True)
+            self.assertEqual(current.resolve(), previous)
+            self.assertTrue(previous.is_dir())
+            self.assertFalse((base / ('.rejected-' + SHA)).exists())
 
     def test_release_rejects_nonmatching_site_runs_before_downloading(self):
         mismatches = {

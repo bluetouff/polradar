@@ -8,7 +8,12 @@ import {
 import { corpus, measureCard } from './ui';
 import { catalogue } from './catalogue';
 import { focusResults } from './pager';
-import { filterEntries, measureSearchText } from '../lib/features.mjs';
+import {
+  measureChartPositions,
+  measureCharts,
+  measureInsight,
+} from './measure-charts';
+import { measureSearchText } from '../lib/features.mjs';
 import type { Measure } from '../lib/data';
 let data: Parameters<typeof measureCard>[1];
 catalogue<Measure & { text?: string }>({
@@ -19,7 +24,11 @@ catalogue<Measure & { text?: string }>({
     ? async (filters, page) => {
         const index = await filterIndex();
         data = { ...index.context, sources: [] };
-        return filterPage<Measure>(index, selection(index, filters), page);
+        return filterPage<Measure>(
+          index,
+          selection(index, filters, measureChartPositions),
+          page,
+        );
       }
     : undefined,
   load: async () => {
@@ -40,8 +49,17 @@ catalogue<Measure & { text?: string }>({
       text: measureSearchText(m, names.get(m.candidate), themes.get(m.theme)),
     }));
   },
-  select: (rows, filters) => filterEntries(rows, Object.fromEntries(filters)),
-  card: (row) => measureCard(row, data),
+  ...measureCharts<Measure & { text?: string }>(),
+  card: (row) =>
+    measureCard(
+      row,
+      data,
+      false,
+      'h3',
+      undefined,
+      undefined,
+      measureInsight(row),
+    ),
 });
 
 document.querySelector('.coverage-bars')?.addEventListener('click', (event) => {

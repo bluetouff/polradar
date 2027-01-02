@@ -7,11 +7,16 @@ interface Props {
   linkable?: boolean;
   author?: string;
   sourceFirst?: boolean;
+  hidden?: boolean;
 }
 const { item, linkable = false, author, sourceFirst = false } = Astro.props;
 ---
 
-<article class="en-policy en-stack" id={linkable ? item.versionId : undefined}>
+<article
+  class="en-policy en-stack"
+  hidden={Astro.props.hidden}
+  id={linkable ? item.versionId : undefined}
+>
   <p class="en-chips">
     <span class="en-chip">{item.scope}</span>
     {author && <span>{author}</span>}
@@ -21,6 +26,7 @@ const { item, linkable = false, author, sourceFirst = false } = Astro.props;
   <h3 lang={item.lang}>{item.title}</h3>
   {sourceFirst && <EnglishPolicySources sources={item.sources} />}
   <p lang={item.lang}>{item.summary}</p>
+  <slot />
   {!sourceFirst && <EnglishPolicySources sources={item.sources} />}
   <p class="en-note">
     {item.recordHref && (

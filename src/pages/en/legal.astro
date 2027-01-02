@@ -1,4 +1,5 @@
 ---
+import { editorialEmail, editorialMailto } from '../../lib/editorial-contact';
 import Base from '../../layouts/Base.astro';
 ---
 
@@ -22,7 +23,7 @@ import Base from '../../layouts/Base.astro';
       010.
     </p>
     <address>
-      <a href="mailto:olivier@l0g.fr">olivier@l0g.fr</a> ·
+      <a href={editorialMailto}>{editorialEmail}</a> ·
       <a href="tel:+33695328721">+33 6 95 32 87 21</a>
     </address>
 
@@ -44,17 +45,17 @@ import Base from '../../layouts/Base.astro';
     <h2 id="corrections">Corrections and right of reply</h2>
     <p>
       To report an error, an outdated source or a rights issue, write to
-      <a href="mailto:olivier@l0g.fr">olivier@l0g.fr</a>. Include the page URL
-      and the passage concerned, and send a source we can check if available.
-      The <a href="/en/privacy/#vos-droits">privacy policy</a> explains how to
-      make a request concerning personal data.
+      <a href={editorialMailto}>{editorialEmail}</a>. Include the page URL and
+      the passage concerned, and send a source we can check if available. The{' '}
+      <a href="/en/privacy/#vos-droits">privacy policy</a> explains how to make
+      a request concerning personal data.
     </p>
     <p>
       Anyone named or identified in a publication may exercise their right of
       reply by contacting the publication director within three months of
       publication. Send a qualified electronic registered letter to
-      <a href="mailto:olivier@l0g.fr">olivier@l0g.fr</a>, or use another means
-      that verifies your identity and provides proof of receipt. Identify the
+      <a href={editorialMailto}>{editorialEmail}</a>, or use another means that
+      verifies your identity and provides proof of receipt. Identify the
       publication and the passages concerned, and include the proposed reply.
     </p>
     <ul>

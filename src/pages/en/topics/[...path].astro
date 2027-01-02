@@ -2,26 +2,46 @@
 import Base from '../../../layouts/Base.astro';
 import FollowButton from '../../../components/FollowButton.astro';
 import EnglishProposalDirectory from '../../../components/EnglishProposalDirectory.astro';
+import PagedChartFilter from '../../../components/PagedChartFilter.astro';
+import { topicBase, topicCharts } from '../../../lib/topic-charts';
 import { englishTopicDirectories } from '../../../lib/english-topic-directories';
 import { pagePath, pagesFor } from '../../../lib/pagination';
 
 export function getStaticPaths() {
-  return englishTopicDirectories.flatMap((topic) =>
-    pagesFor(topic.records.length).map((page) => ({
-      params: { path: topic.slug + (page > 1 ? '/page/' + page : '') },
-      props: { topic, page },
-    })),
-  );
+  return englishTopicDirectories.flatMap((topic) => {
+    const charts = topicCharts.get(topic.id) ?? [];
+    function pages(total: number, chartsOnly: boolean) {
+      return pagesFor(total).map((page) => ({
+        params: {
+          path:
+            topic.slug +
+            (chartsOnly ? '/with-charts' : '') +
+            (page > 1 ? '/page/' + page : ''),
+        },
+        props: { topic, page, chartsOnly },
+      }));
+    }
+    return [
+      ...pages(topic.records.length, false),
+      ...(charts.length ? pages(charts.length, true) : []),
+    ];
+  });
 }
-const { topic, page } = Astro.props;
-const base = '/en/topics/' + topic.slug + '/';
-const frenchPath = pagePath('/themes/' + topic.id + '/', page);
+const { topic, page, chartsOnly } = Astro.props;
+const charts = topicCharts.get(topic.id) ?? [];
+const base = topicBase('en', topic.slug, chartsOnly);
+const frenchPath = pagePath(topicBase('fr', topic.id, chartsOnly), page);
 ---
 
 <Base
   language="en"
+  noindex={chartsOnly}
   alternatePath={frenchPath}
-  title={topic.label + (page > 1 ? ' · page ' + page : ' · Campaign proposals')}
+  title={
+    topic.label +
+    (chartsOnly ? ' · Proposals with charts' : '') +
+    (page > 1 ? ' · page ' + page : chartsOnly ? '' : ' · Campaign proposals')
+  }
   description={topic.note}
   mainClass="en-shell"
 >
@@ -31,8 +51,18 @@ const frenchPath = pagePath('/themes/' + topic.id + '/', page);
     icon={topic.id}
     base={base}
     page={page}
-    records={topic.records}
+    records={chartsOnly ? charts : topic.records}
+    showEconomy
   >
+    <PagedChartFilter
+      slot="filters"
+      language="en"
+      destination={topicBase('en', topic.slug, !chartsOnly)}
+      {page}
+      total={topic.records.length}
+      count={charts.length}
+      active={chartsOnly}
+    />
     <a href={'/en/compare/?topic=' + topic.slug}>
       Compare candidates on this topic
     </a>

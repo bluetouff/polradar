@@ -1,4 +1,7 @@
 ---
+import { editorialMailto } from '../../lib/editorial-contact';
+import EconomyPreview from '../../components/EconomyPreview.astro';
+import { measurePreviews } from '../../lib/measure-previews';
 import {
   collectiveLabel,
   unspecifiedCollective,
@@ -71,9 +74,22 @@ const lead = workDossier
       <div class="measure-list">
         {measures
           .filter((measure) => measure.parentId === item.id)
-          .map((measure) => (
-            <MeasureCard measure={measure} />
-          ))}
+          .map((measure) => {
+            const context = measurePreviews.get(
+              'mesure-' + measure.id,
+            )?.context;
+            return (
+              <MeasureCard {measure} linkable={!!context}>
+                {context && (
+                  <EconomyPreview
+                    language="fr"
+                    {context}
+                    href={'/mesures/' + measure.id + '/#repere-economique'}
+                  />
+                )}
+              </MeasureCard>
+            );
+          })}
       </div>
       {item.note && (
         <aside class="notice">
@@ -118,7 +134,7 @@ const lead = workDossier
           icon: 'exchange',
         },
       ]}
-      correctionHref={`mailto:admin@toonux.com?subject=${encodeURIComponent(`Correction Polradar : ${item.id}`)}`}
+      correctionHref={`${editorialMailto}?subject=${encodeURIComponent(`Correction Polradar : ${item.id}`)}`}
     />
   </div>
 </Base>

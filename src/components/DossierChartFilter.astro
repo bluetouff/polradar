@@ -1,0 +1,59 @@
+---
+import ChartFilter from './ChartFilter.astro';
+import PagedChartFilter from './PagedChartFilter.astro';
+import DossierChartLinks from './DossierChartLinks.astro';
+import {
+  currentDossiers,
+  dossierBase,
+  illustratedDossiers,
+} from '../lib/dossier-charts';
+
+interface Props {
+  language: 'fr' | 'en';
+  page?: number;
+  active?: boolean;
+}
+const { language, page, active = false } = Astro.props;
+const destination = dossierBase(language, !active);
+const count = illustratedDossiers.length;
+---
+
+{count > 0 &&
+  (page ? (
+    <PagedChartFilter
+      {language}
+      {page}
+      {active}
+      {count}
+      {destination}
+      total={currentDossiers.length}
+      id="dossier-chart-filter"
+    />
+  ) : (
+    <div class="dossier-access">
+      <a href={dossierBase(language)}>
+        {language === 'en' ? 'Policy dossiers' : 'Dossiers de programme'}
+      </a>
+      <ChartFilter
+        {language}
+        link={{ href: destination + '#resultats', active: false, count }}
+      />
+    </div>
+  ))}
+{page &&
+  language === 'fr' &&
+  illustratedDossiers.map(({ id }) => (
+    <template data-dossier-charts={id}>
+      <DossierChartLinks {id} {language} />
+    </template>
+  ))}
+<style>
+  .dossier-access {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    margin-block: 0.8rem;
+    font: 600 0.9rem/1.4 var(--sans);
+  }
+</style>

@@ -1,0 +1,77 @@
+---
+import { formatDate } from '../lib/data';
+import { englishDate } from '../lib/english';
+import { englishStudyText } from '../lib/english-poll-studies';
+import { specialStudies } from '../lib/poll-catalogue-data';
+
+interface Props {
+  language?: 'fr' | 'en';
+}
+
+const { language = 'fr' } = Astro.props;
+const en = language === 'en';
+const study = specialStudies
+  .flatMap((study) =>
+    study.category === 'opinion' && study.publication?.date
+      ? [{ study, published: study.publication.date }]
+      : [],
+  )
+  .sort((a, b) => b.published.localeCompare(a.published))[0]?.study;
+const date = en ? englishDate : formatDate;
+const translated = en && study ? englishStudyText(study, 'title') : undefined;
+const path = en ? '/en/polls/other-studies/' : '/sondages/enquetes/';
+---
+
+{study?.publication?.date && (
+  <section class="latest-opinion" aria-labelledby="latest-opinion-title">
+    <h2 id="latest-opinion-title">
+      {en ? 'Latest opinion survey' : 'Dernière enquête d’opinion'}
+    </h2>
+    <a
+      class="latest-opinion-link"
+      href={path + '#' + study.id}
+      lang={translated ? 'en' : 'fr'}
+    >
+      {translated ?? study.title}
+    </a>
+    <p>
+      {study.institute} · {en ? 'Published' : 'Publication'}{' '}
+      <time datetime={study.publication.date}>
+        {date(study.publication.date)}
+      </time>
+      {' · '}
+      {en ? 'Fieldwork' : 'Terrain du'}{' '}
+      <time datetime={study.fieldworkStart}>{date(study.fieldworkStart)}</time>
+      {en ? ' to ' : ' au '}
+      <time datetime={study.fieldworkEnd}>{date(study.fieldworkEnd)}</time>
+    </p>
+  </section>
+)}
+
+<style>
+  .latest-opinion {
+    border-block: 1px solid var(--line);
+    margin-block: 1rem 1.5rem;
+    padding-block: 0.8rem;
+  }
+
+  h2 {
+    margin: 0;
+    color: var(--muted);
+    font: 600 0.875rem / 1.4 var(--sans);
+  }
+
+  .latest-opinion-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--target-size);
+    font: 600 1.4rem / 1.2 var(--serif);
+    text-underline-offset: 0.18em;
+  }
+
+  p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.875rem;
+  }
+</style>

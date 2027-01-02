@@ -1,5 +1,5 @@
 ---
-from: 4287ef75ef57d9cb50d5a5535ab40b91c46e13bf194f03fbf069ad71e3b487bd
+from: 9a1c9116fdfb94e0ac3f9ef764dfdefc533eb14c36858093cba74e4c77b7adc7
 alt: 'An open budget folder and a fountain pen.'
 ---
 
@@ -7,4 +7,4 @@ France’s Budget Directorate has instructed ministries to **wait until after th
 
 The standard reserve rises from **5.5% in 2026 to 6.5% in 2027** for the non-payroll appropriations it covers. It applies to both commitment authorisations and payment appropriations. The payroll reserve rate is **0.5%**, and some programmes are exempt or subject to lower rates. Funds placed in reserve are temporarily unavailable. The budget minister can release them. [Circular, pp. 1 and 2](https://www.budget.gouv.fr/documentation/file-download/34643#page=2) · [Rules for releasing funds, p. 4](https://www.budget.gouv.fr/documentation/file-download/34643#page=4).
 
-These rules are **conditional on the adoption of the initial finance act**. The Constitutional Council is reviewing the 2027 budget. [Track both budgets and the referrals](/en/explainers/budgets-2027-etat-securite-sociale/).
+The circular made these rules **conditional on the adoption of the initial finance act**. The Finance Act for 2027 appeared in the Official Journal on 31 December. [Track both budgets and read the acts](/en/explainers/budgets-2027-etat-securite-sociale/).

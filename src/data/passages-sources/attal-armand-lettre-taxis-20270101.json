@@ -1,0 +1,64 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://attalpresident.fr/actualites/taxis-courrier-gabriel-attal-antoine-armand",
+  "sha256Original": "67fd751942f84cf90badcf44bf13d6ec2d91a813a1bc7951b6d737911740e7af",
+  "passages": [
+    {
+      "texte": "redonner du pouvoir aux élus locaux",
+      "repere": "Deuxième point du courrier, sur les élus locaux et les zones autour des gares et des aéroports.",
+      "fragment": ":~:text=redonner%20du%20pouvoir%20aux%20%C3%A9lus%20locaux"
+    },
+    {
+      "texte": "anticiper l'arrivée des robotaxis : contrôler et réguler l'obtention des licences, pour protéger la valeur de votre investissement.",
+      "repere": "Dernier point du courrier, sur l’arrivée des robotaxis et l’obtention des licences.",
+      "fragment": ":~:text=anticiper%20l%27arriv%C3%A9e%20des%20robotaxis"
+    },
+    {
+      "texte": "le transport sanitaire : face à la hausse de son coût",
+      "repere": "Quatrième point du courrier, sur le transport sanitaire et le rôle des complémentaires santé.",
+      "fragment": ":~:text=le%20transport%20sanitaire%20%3A%20face%20%C3%A0%20la%20hausse%20de%20son%20co%C3%BBt"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "attal-pouvoir-local-vtc-zones-gares-aeroports",
+      "version": 1,
+      "repere": "Deuxième point du courrier, sur les élus locaux et les zones autour des gares et des aéroports.",
+      "ancreFiche": ":~:text=redonner%20du%20pouvoir%20aux%20%C3%A9lus%20locaux",
+      "fragment": ":~:text=redonner%20du%20pouvoir%20aux%20%C3%A9lus%20locaux",
+      "empreinte": "a0eef001fb1da45e5973ea238cda70b8e58cab987fcaf7decadfec5555226de7",
+      "termes": ["locaux", "pouvoir", "redonner", "élus"]
+    },
+    {
+      "fiche": "attal-encadrer-licences-taxis-autonomes",
+      "version": 1,
+      "repere": "Dernier point du courrier, sur l’arrivée des robotaxis et l’obtention des licences.",
+      "ancreFiche": ":~:text=anticiper%20l%27arriv%C3%A9e%20des%20robotaxis",
+      "fragment": ":~:text=anticiper%20l%27arriv%C3%A9e%20des%20robotaxis",
+      "empreinte": "b564ba0764c93e21666b6351435ee48b92f6b03c161de1d9c3df82704e961c1d",
+      "termes": [
+        "anticiper",
+        "arrivée",
+        "contrôler",
+        "investissement",
+        "licences",
+        "obtention",
+        "protéger",
+        "robotaxis",
+        "réguler",
+        "valeur",
+        "votre"
+      ]
+    },
+    {
+      "fiche": "attal-concertation-transport-sanitaire-taxis",
+      "version": 1,
+      "repere": "Quatrième point du courrier, sur le transport sanitaire et le rôle des complémentaires santé.",
+      "ancreFiche": ":~:text=le%20transport%20sanitaire%20%3A%20face%20%C3%A0%20la%20hausse%20de%20son%20co%C3%BBt",
+      "fragment": ":~:text=le%20transport%20sanitaire%20%3A%20face%20%C3%A0%20la%20hausse%20de%20son%20co%C3%BBt",
+      "empreinte": "9ca71e2bfe7593dd0f31de90861c6cdb5da49ebd279d6d97b8c7ebbbfc6c99bc",
+      "termes": ["coût", "face", "hausse", "sanitaire", "transport"]
+    }
+  ]
+}

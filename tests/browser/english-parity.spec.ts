@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { expectEmptySeries } from './radar-empty-series';
 import { readFile } from 'node:fs/promises';
 import type { Change } from '../../src/lib/follow-view';
 
@@ -257,7 +258,9 @@ test('English polls expose selectable scenarios and standalone publication tools
   expect(feed.ok()).toBe(true);
   expect(await feed.text()).toContain('<language>en</language>');
   await page.goto('/en/radar/');
-  await expect(page.locator('#series-group')).toBeEnabled();
+  const data = await (await request.get('/api/radar/v1.json')).json();
+  if (!data.series.length) await expectEmptySeries(page, data, 'en');
+  else await expect(page.locator('#series-group')).toBeEnabled();
   await page.locator('#chronologie').scrollIntoViewIfNeeded();
   await expect(page.locator('#chron-enquete')).toBeEnabled();
   await expect(page.locator('#radar-media-name')).toBeVisible();

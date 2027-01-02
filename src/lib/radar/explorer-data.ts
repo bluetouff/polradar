@@ -1,3 +1,4 @@
+import relocatedNotices from '../../data/commission-notice-relocations.json';
 import {
   asOf,
   observations,
@@ -12,6 +13,17 @@ import { civilDateInParis } from '../schema.mjs';
 import { canonicalInstitute, digest, radarPollTitle } from './polls.mjs';
 import { personId, points, rankedResults } from './exploration.mjs';
 import { pairNoiseThreshold } from './presentation.mjs';
+
+const noticeHistory: Record<string, { previous: string; current: string }> =
+  relocatedNotices;
+
+function fingerprintUrl({ id, url }: { id: string; url: string }) {
+  const [documentUrl] = url.split('#', 1);
+  const move = noticeHistory[id];
+  return move?.current === documentUrl
+    ? move.previous + url.slice(documentUrl.length)
+    : url;
+}
 
 const names = new Map<string, string>();
 const rows = observations
@@ -38,7 +50,13 @@ const rows = observations
       url: proof.url,
       results: rankedResults(poll.results, poll.round),
     };
-    return { ...row, stamp: digest(row).slice(0, 20) };
+    // Verified moves of the same official document preserve the observation fingerprint.
+    const stamp = digest({
+      ...row,
+      source: fingerprintUrl(proof.result),
+      notice: fingerprintUrl(proof.notice),
+    }).slice(0, 20);
+    return { ...row, stamp };
   })
   .reverse()
   .sort((a, b) => b.published.localeCompare(a.published));

@@ -1,4 +1,5 @@
 ---
+import PublisherLinks from './PublisherLinks.astro';
 import FooterShortcuts from './FooterShortcuts.astro';
 import Icon from './Icon.astro';
 import SupportLink from './SupportLink.astro';
@@ -12,6 +13,7 @@ const home = english ? '/en/' : '/';
 <footer class="publication-footer footer-index footer-compact" lang={language}>
   <div class="footer-inner">
     <FooterShortcuts {language} />
+    <PublisherLinks {language} />
     <nav
       class="footer-columns"
       aria-label={english ? 'Site directory' : 'Plan du site'}
@@ -21,14 +23,6 @@ const home = english ? '/en/' : '/';
       <a href={english ? '/en/directory/' : home + '#plan-du-site'}>
         <Icon name="menu" />
         {english ? 'Full site directory' : 'Plan du site complet'}
-      </a>
-      <a href={english ? '/en/legal/' : '/mentions/'}>
-        <Icon name="securite" />
-        {english ? 'Legal notice' : 'Mentions légales'}
-      </a>
-      <a href={english ? '/en/privacy/' : '/mentions/confidentialite/'}>
-        <Icon name="chiffrement" />
-        {english ? 'Privacy policy' : 'Confidentialité'}
       </a>
     </nav>
     <div class="footer-mini">

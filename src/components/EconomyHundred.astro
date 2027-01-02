@@ -1,0 +1,282 @@
+---
+import EconomyInsight from './EconomyInsight.astro';
+import Icon from './Icon.astro';
+import accounts from '../data/economy-accounts.json';
+import { accountYears } from '../lib/economy-insights.mjs';
+import type { QuotedStatement } from '../lib/economy-context';
+interface Props {
+  quote?: QuotedStatement;
+  language?: 'fr' | 'en';
+  contextual?: boolean;
+}
+const { language = 'fr', contextual = false, quote } = Astro.props;
+const t = (fr: string, en: string) => (language === 'en' ? en : fr);
+const locale = t('fr-FR', 'en-GB');
+const id = t('sur-100-euros', 'per-100-euros');
+const euro = new Intl.NumberFormat(locale, {
+  style: 'currency',
+  currency: 'EUR',
+});
+const billion = new Intl.NumberFormat(locale, {
+  maximumFractionDigits: 1,
+  minimumFractionDigits: 1,
+});
+const date = new Intl.DateTimeFormat(locale, {
+  dateStyle: 'long',
+  timeZone: 'UTC',
+});
+const published = date.format(new Date(accounts.published));
+---
+
+<EconomyInsight
+  {quote}
+  {id}
+  title={t('Sur 100 €', 'For every €100')}
+  icon="euro"
+  tone="mint"
+  {language}
+>
+  <p class="insight-subject">
+    {quote
+      ? t('Quelle part vient des recettes ?', 'How much comes from revenue?')
+      : t(
+          contextual
+            ? 'Comment la France finance-t-elle ses dépenses publiques ?'
+            : 'Comment sont financées les dépenses ?',
+          'How does France fund public spending?',
+        )}
+  </p>
+  <fieldset
+    class="insight-picker years"
+    aria-label={t('Année des comptes publics', 'Public accounts year')}
+  >
+    {accountYears.map(({ year, amounts, covered, gap, status }, index) => (
+      <>
+        <label>
+          <input
+            type="radio"
+            name={id}
+            value={year}
+            checked={index === accountYears.length - 1}
+          />
+          <span>{year}</span>
+        </label>
+        <div class="insight-view">
+          <div class="breakdown">
+            <div class="dial">
+              <svg viewBox="0 0 128 128" aria-hidden="true">
+                <g transform="rotate(-90 64 64)" fill="none">
+                  <circle
+                    cx="64"
+                    cy="64"
+                    r="52"
+                    stroke="var(--teal)"
+                    stroke-width="16"
+                  />
+                  {gap > 0 && (
+                    <circle
+                      cx="64"
+                      cy="64"
+                      r="52"
+                      pathLength="100"
+                      stroke="var(--amber)"
+                      stroke-width="16"
+                      stroke-dasharray={gap + ' 100'}
+                    />
+                  )}
+                  <circle
+                    cx="64"
+                    cy="64"
+                    r="58"
+                    pathLength="100"
+                    stroke="var(--white)"
+                    stroke-opacity=".72"
+                    stroke-width="4"
+                    stroke-dasharray=".22 .78"
+                  />
+                  <circle
+                    cx="64"
+                    cy="64"
+                    r="40"
+                    pathLength="100"
+                    stroke="var(--teal)"
+                    stroke-opacity=".42"
+                    stroke-width="2.6"
+                    stroke-dasharray=".32 4.68"
+                  />
+                  {gap > 0 && (
+                    <path
+                      d="M108 64H124"
+                      stroke="var(--white)"
+                      stroke-width="1.8"
+                    />
+                  )}
+                  {gap > 0 && (
+                    <path
+                      d="M108 64H124"
+                      stroke="var(--white)"
+                      stroke-width="1.8"
+                      transform={'rotate(' + gap * 3.6 + ' 64 64)'}
+                    />
+                  )}
+                </g>
+              </svg>
+              <span>
+                <b>{t('100 €', '€100')}</b>
+                {t('dépensés', 'spent')}
+              </span>
+            </div>
+            <dl>
+              <div>
+                <dt>{t('Recettes', 'Revenue')}</dt>
+                <dd>{euro.format(covered)}</dd>
+              </div>
+              <div>
+                <dt>{t('Déficit', 'Deficit')}</dt>
+                <dd>{euro.format(gap)}</dd>
+              </div>
+            </dl>
+          </div>
+          <p>
+            {t(
+              'En ' +
+                year +
+                ', les administrations publiques françaises ont dépensé ',
+              'In ' + year + ', French public bodies spent ',
+            )}
+            <strong>
+              {t(
+                billion.format(Math.abs(amounts.balance)) + ' Md€',
+                '€' + billion.format(Math.abs(amounts.balance)) + ' billion',
+              )}
+            </strong>
+            {t(' de plus que leurs recettes.', ' more than they took in.')}
+          </p>
+          <small>
+            {status === 'provisional'
+              ? t('Données provisoires', 'Provisional figures')
+              : status === 'semi-definitive'
+                ? t('Données semi-définitives', 'Semi-final figures')
+                : t('Données définitives', 'Final figures')}
+          </small>
+        </div>
+      </>
+    ))}
+  </fieldset>
+  <slot />
+  <Fragment slot="sources">
+    <p>
+      {t(
+        'France, ensemble des administrations publiques. Pour 100 € dépensés, on divise les recettes par les dépenses de la même année et on multiplie par 100. Le reste correspond au déficit. Arrondi au centime.',
+        'France, general government. Revenue divided by spending for the same year, multiplied by 100. The gap is the deficit. Rounded to the nearest cent.',
+      )}
+    </p>
+    <a href={accounts.source} rel="noreferrer">
+      Insee · {t('tableau', 'table')} {accounts.table} · {published} ↗
+    </a>
+  </Fragment>
+  <a
+    slot="next"
+    href={t(
+      '/economie/finances-publiques/#accounts-title',
+      '/en/economy/public-finances/#accounts-title',
+    )}
+  >
+    {t('Comptes publics', 'Public accounts')} <Icon name="arrow" />
+  </a>
+</EconomyInsight>
+<style>
+  .years {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .breakdown {
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 6%;
+    margin: 0.15rem auto 0.7rem;
+    width: 100%;
+    max-width: 25rem;
+    flex: 1;
+  }
+  .dial {
+    position: relative;
+    max-width: 10.6rem;
+    width: 100%;
+    justify-self: center;
+  }
+  .dial svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .dial span {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-content: center;
+    text-align: center;
+    color: var(--quiet);
+    font-size: clamp(0.65rem, 3.8cqi, 0.8rem);
+  }
+  .dial b {
+    color: var(--ink);
+    font: 680 clamp(1.15rem, 8.5cqi, 1.9rem)/1.1 var(--sans);
+    letter-spacing: -0.055em;
+  }
+  dl,
+  dd {
+    margin: 0;
+  }
+  dl div {
+    display: flex;
+    flex-direction: column-reverse;
+    color: var(--teal);
+  }
+  dl div + div {
+    margin-top: 0.7rem;
+    color: var(--amber);
+  }
+  dt {
+    font-size: 0.84rem;
+    color: var(--quiet);
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+  }
+  dt::before {
+    content: '';
+    width: 0.55rem;
+    height: 0.55rem;
+    background: var(--teal);
+    border-radius: 50%;
+  }
+  dl div + div dt::before {
+    background: var(--amber);
+  }
+  dd {
+    font: 640 clamp(1.25rem, 8.35cqi, 2rem)/1.15 var(--sans);
+    letter-spacing: -0.045em;
+  }
+  small {
+    font-size: 0.74rem;
+    color: var(--quiet);
+    margin-top: 0.22rem;
+  }
+  @container (max-width: 12rem) {
+    fieldset.years {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-rows: auto auto 1fr;
+    }
+    .years label:nth-of-type(n + 4) {
+      grid-row: 2;
+    }
+    fieldset.years .insight-view {
+      grid-row: 3;
+    }
+    .breakdown {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.55rem;
+    }
+  }
+</style>

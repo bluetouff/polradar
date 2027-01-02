@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { expectEmptySeries } from './radar-empty-series';
 
 test('le Radar explique les scénarios hors de son arrêté avec les mêmes comptes que son édition', async ({
   page,
@@ -420,18 +421,23 @@ test('les choix de la page et les anciens liens restent lisibles sans JavaScript
     }),
   ).toBeVisible();
 
-  const series = data.series.find(
-    (row: { legacyIds: string[]; observations: unknown[] }) =>
-      row.legacyIds.length > 0 && row.observations.length > 0,
-  );
-  await page.goto('/radar/#' + series.legacyIds[0]);
-  await expect(page.locator('#' + series.id)).toBeVisible();
-  await expect(
-    page
-      .locator('#' + series.id)
-      .getByRole('link', { name: /Résultats, page/ })
-      .first(),
-  ).toBeVisible();
+  if (!data.series.length) {
+    await page.goto('/radar/#series');
+    await expectEmptySeries(page, data, 'fr');
+  } else {
+    const series = data.series.find(
+      (row: { legacyIds: string[]; observations: unknown[] }) =>
+        row.legacyIds.length > 0 && row.observations.length > 0,
+    );
+    await page.goto('/radar/#' + series.legacyIds[0]);
+    await expect(page.locator('#' + series.id)).toBeVisible();
+    await expect(
+      page
+        .locator('#' + series.id)
+        .getByRole('link', { name: /Résultats, page/ })
+        .first(),
+    ).toBeVisible();
+  }
   const terrain = data.chronology.terrains[1];
   await page.goto('/radar/#terrain-' + terrain.id);
   await expect(page.locator('#terrain-' + terrain.id)).toBeVisible();
@@ -650,23 +656,27 @@ test('les séries et la frise conservent leurs observations, dates et sources', 
 }) => {
   const data = await (await request.get('/api/radar/v1.json')).json();
   await page.goto('/radar/#series');
-  const chosen = data.series.find(
-    (row: { candidateId: string; variation: { count: number } }) =>
-      row.candidateId === 'philippe' && row.variation.count > 0,
-  );
-  const person = page.locator('#series-group');
-  const config = page.getByLabel('Hypothèse testée', { exact: true });
-  await person.selectOption('philippe');
-  if (chosen) await config.selectOption(chosen.id);
-  const target = page.locator(new URL(page.url()).hash);
-  await expect(target).toBeVisible();
-  await expect(
-    target.getByRole('heading', { name: 'Édouard Philippe' }),
-  ).toBeVisible();
-  await target.getByText('Voir les données et les notices').click();
-  await expect(
-    target.getByRole('link', { name: /Résultats, page/ }).first(),
-  ).toBeVisible();
+  if (!data.series.length) {
+    await expectEmptySeries(page, data, 'fr');
+  } else {
+    const chosen = data.series.find(
+      (row: { candidateId: string; variation: { count: number } }) =>
+        row.candidateId === 'philippe' && row.variation.count > 0,
+    );
+    const person = page.locator('#series-group');
+    const config = page.getByLabel('Hypothèse testée', { exact: true });
+    await person.selectOption('philippe');
+    if (chosen) await config.selectOption(chosen.id);
+    const target = page.locator(new URL(page.url()).hash);
+    await expect(target).toBeVisible();
+    await expect(
+      target.getByRole('heading', { name: 'Édouard Philippe' }),
+    ).toBeVisible();
+    await target.getByText('Voir les données et les notices').click();
+    await expect(
+      target.getByRole('link', { name: /Résultats, page/ }).first(),
+    ).toBeVisible();
+  }
   await page
     .getByLabel('Média du relevé mensuel')
     .selectOption({ label: 'France 2' });
@@ -1013,7 +1023,10 @@ test('La chronologie conserve les liens et ne charge les titres vérifiés qu’
   expect(requests).toBe(0);
   const urls = () =>
     links.evaluateAll((items) => items.map((a) => a.getAttribute('href')));
-  const expected = events.flatMap((e) => e.sources.map((ref) => ref.url));
+  const retired = 'https://parti-equinoxe.fr/12734-2/';
+  const expected = events.flatMap((e) =>
+    e.sources.map(({ url }) => (url === retired ? null : url)),
+  );
   expect(await urls()).toEqual(expected);
   const initial = await links.allTextContents();
   expect(initial.every((label) => label.trim())).toBe(true);

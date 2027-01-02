@@ -1,0 +1,91 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://la1ere.franceinfo.fr/guyane/contenu-sans-titre-30-12-2026-1771862.html",
+  "sha256Original": "28cc5c85682451f1bc1dc5b94598fe8cc9169886f17273dd7319a6408e840599",
+  "passages": [
+    {
+      "texte": "La sécurité figure parmi les priorités affichées par Teddy Riner pour la Guyane : « Il faut immédiatement sécuriser les frontières.",
+      "repere": "Ouverture de l’entretien, réponse sur la sécurisation des frontières et passage sur les drones et les scanners contre le trafic d’armes.",
+      "fragment": ":~:text=Il%20faut%20imm%C3%A9diatement%20s%C3%A9curiser%20les%20fronti%C3%A8res"
+    },
+    {
+      "texte": "Donc, à un moment, se mettre en face autour d'une table avec les pays frontaliers et instaurer une nouvelle politique.",
+      "repere": "Ouverture de l’entretien, réponse sur la coopération diplomatique avec les pays frontaliers.",
+      "fragment": ":~:text=se%20mettre%20en%20face%20autour%20d%27une%20table%20avec%20les%20pays%20frontaliers"
+    },
+    {
+      "texte": "Un fonds de développement pour les outre-mer",
+      "repere": "Intertitre « Un fonds de développement pour les outre-mer », réponse sur le financement des projets locaux.",
+      "fragment": ":~:text=Un%20fonds%20de%20d%C3%A9veloppement%20pour%20les%20outre%2Dmer"
+    },
+    {
+      "texte": "Favorable au développement d'une activité minière légale",
+      "repere": "Intertitre « Favorable au développement d’une activité minière légale », réponse à la question sur l’orpaillage clandestin.",
+      "fragment": ":~:text=Favorable%20au%20d%C3%A9veloppement%20d%27une%20activit%C3%A9%20mini%C3%A8re%20l%C3%A9gale"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "riner-renforcer-controles-frontieres-guyane",
+      "version": 1,
+      "repere": "Ouverture de l’entretien, réponse sur la sécurisation des frontières et passage sur les drones et les scanners contre le trafic d’armes.",
+      "ancreFiche": ":~:text=Il%20faut%20imm%C3%A9diatement%20s%C3%A9curiser%20les%20fronti%C3%A8res",
+      "fragment": ":~:text=Il%20faut%20imm%C3%A9diatement%20s%C3%A9curiser%20les%20fronti%C3%A8res",
+      "empreinte": "3601bd661d84d7e83f07f8a122f987a1ce6f4276d3d6df2b4d02c091a5559f2a",
+      "termes": [
+        "affichées",
+        "faut",
+        "figure",
+        "frontières",
+        "guyane",
+        "immédiatement",
+        "parmi",
+        "priorités",
+        "riner",
+        "sécuriser",
+        "sécurité",
+        "teddy"
+      ]
+    },
+    {
+      "fiche": "riner-cooperation-bresil-suriname-frontieres-guyane",
+      "version": 1,
+      "repere": "Ouverture de l’entretien, réponse sur la coopération diplomatique avec les pays frontaliers.",
+      "ancreFiche": ":~:text=se%20mettre%20en%20face%20autour%20d%27une%20table%20avec%20les%20pays%20frontaliers",
+      "fragment": ":~:text=se%20mettre%20en%20face%20autour%20d%27une%20table%20avec%20les%20pays%20frontaliers",
+      "empreinte": "8ac36e466a75e338cf0a00c89d673c8d56567dea0e6a085230fe3f99dfd00f85",
+      "termes": [
+        "autour",
+        "donc",
+        "face",
+        "frontaliers",
+        "instaurer",
+        "mettre",
+        "moment",
+        "nouvelle",
+        "pays",
+        "politique",
+        "table"
+      ]
+    },
+    {
+      "fiche": "riner-fonds-developpement-outre-mer",
+      "version": 1,
+      "repere": "Intertitre « Un fonds de développement pour les outre-mer », réponse sur le financement des projets locaux.",
+      "ancreFiche": ":~:text=Un%20fonds%20de%20d%C3%A9veloppement%20pour%20les%20outre%2Dmer",
+      "fragment": ":~:text=Un%20fonds%20de%20d%C3%A9veloppement%20pour%20les%20outre%2Dmer",
+      "empreinte": "508ca326974842e5fa731c2367e28ed32fb6487aa4e1e7c8a1b67da9f1f557d3",
+      "termes": ["développement", "fonds", "mer", "outre"]
+    },
+    {
+      "fiche": "riner-activite-miniere-legale-guyane",
+      "version": 1,
+      "repere": "Intertitre « Favorable au développement d’une activité minière légale », réponse à la question sur l’orpaillage clandestin.",
+      "ancreFiche": ":~:text=Favorable%20au%20d%C3%A9veloppement%20d%27une%20activit%C3%A9%20mini%C3%A8re%20l%C3%A9gale",
+      "fragment": ":~:text=Favorable%20au%20d%C3%A9veloppement%20d%27une%20activit%C3%A9%20mini%C3%A8re%20l%C3%A9gale",
+      "empreinte": "da2915eb64907b0d535c2ffa63e9d56836ba8e9f336db83539e2e33e9988b009",
+      "termes": ["activité", "développement", "favorable", "légale", "minière"]
+    }
+  ]
+}

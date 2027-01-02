@@ -41,6 +41,7 @@ const range = pageRange(total, page);
     data-initial-page={range.page}
     data-total={total}
   >
+    <slot name="filters" />
     {!footerOnly && (
       <Pager range={range} base={base} language={language} label={label} />
     )}

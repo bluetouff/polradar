@@ -3,7 +3,9 @@ import { z } from 'astro/zod';
 export const commissionIndex =
   'https://www.commission-des-sondages.fr/medias/fichiers/bytag/14/2027-Presidentielle';
 const origin = new URL(commissionIndex).origin;
-export const noticeUrl = (id) => origin + '/medias/fichiers/open/' + id;
+// The Commission refiled notice 10410 under download ID 2448.
+export const noticeUrl = (id) =>
+  origin + '/medias/fichiers/open/' + (id === '2439' ? '2448' : id);
 export const legacyNoticeUrl = (id) =>
   origin + '/notices/medias/fichiers/add/' + id;
 const timestamp = z.iso.datetime({ offset: true });

@@ -5,9 +5,7 @@ import (
 	"encoding/json"
 	"errors"
 	"io"
-	"mime"
 	"net/http"
-	"strings"
 	"unicode/utf8"
 )
 
@@ -87,10 +85,7 @@ func serveAnswer(w http.ResponseWriter, r *http.Request, data *store) {
 		answerHTTPError(w, r, 400)
 		return
 	}
-	media, params, err := mime.ParseMediaType(r.Header.Get("Content-Type"))
-	if err != nil || media != "application/json" || len(r.Header.Values("Content-Type")) != 1 ||
-		len(params) > 1 || len(params) == 1 && !strings.EqualFold(params["charset"], "utf-8") ||
-		len(r.Header.Values("Content-Encoding")) != 0 {
+	if !acceptsJSONBody(r.Header) {
 		answerHTTPError(w, r, 415)
 		return
 	}

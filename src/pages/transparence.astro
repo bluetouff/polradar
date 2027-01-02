@@ -1,4 +1,6 @@
 ---
+import PublisherLinks from '../components/PublisherLinks.astro';
+import { editorialEmail, editorialMailto } from '../lib/editorial-contact';
 import Base from '../layouts/Base.astro';
 import { sourceCommit } from '../../scripts/release-revision.mjs';
 import {
@@ -32,6 +34,28 @@ const fmt = (n: number) => n.toLocaleString('fr-FR');
       <a href="/licences/">Réutiliser le code et les données</a>.
     </p>
   </header>
+  <PublisherLinks />
+  <section class="panel" id="equipe" aria-labelledby="titre-equipe">
+    <h2 id="titre-equipe">Équipe éditoriale</h2>
+    <p>
+      <strong>Olivier Laurelli</strong> édite Polradar et dirige la publication.
+      Polradar documente la présidentielle française de 2027 à partir de
+      programmes, de votes, de sondages et de données publiques.
+      <a href="/methode/">Lire la méthode éditoriale</a>.
+    </p>
+    <h3 id="contact">Contacter la rédaction</h3>
+    <p>
+      <a href={editorialMailto}>Olivier Laurelli · {editorialEmail}</a>
+    </p>
+    <p>
+      Pour signaler une erreur, indiquez la page concernée et, si possible, la
+      source qui permet de la vérifier. Les
+      <a href="/mentions/#corrections">
+        modalités de correction et de droit de réponse
+      </a>
+      figurent dans les mentions légales.
+    </p>
+  </section>
   <div class="two-col">
     <article class="panel">
       <h2>Contenu du corpus</h2>

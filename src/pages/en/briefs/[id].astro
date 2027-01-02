@@ -3,6 +3,8 @@ import { render } from 'astro:content';
 import Base from '../../../layouts/Base.astro';
 import { editorialByline } from '../../../lib/publication.mjs';
 import EnglishSource from '../../../components/EnglishSource.astro';
+import EconomyContext from '../../../components/EconomyContext.astro';
+import { briefEconomy } from '../../../lib/economy-context';
 import {
   briefIllustrationWidth,
   briefIllustrationHeight,
@@ -19,6 +21,11 @@ export async function getStaticPaths() {
   }));
 }
 const { brief } = Astro.props;
+const economyContext = briefEconomy(
+  brief.id,
+  brief.candidates,
+  brief.published,
+);
 const Content = brief.body ? (await render(brief.body)).Content : undefined;
 ---
 
@@ -88,6 +95,9 @@ const Content = brief.body ? (await render(brief.body)).Content : undefined;
           </p>
         )}
       </div>
+    )}
+    {economyContext && (
+      <EconomyContext context={economyContext} language="en" />
     )}
     {Content && (
       <p class="en-note">

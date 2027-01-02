@@ -6,6 +6,7 @@ export interface CataloguePage<T> {
   rows: T[];
   range: PageRange;
   types: [string, number][];
+  chartCount?: number;
 }
 
 export type CatalogueProgress = 'loading' | 'preparing' | 'searching';
@@ -59,7 +60,12 @@ interface Options<T> {
   noun?: string;
   empty?: () => Node;
   discovery?: HTMLElement;
-  onResults?: (rows: T[], types?: [string, number][]) => void;
+  refinement?: HTMLInputElement;
+  onResults?: (
+    rows: T[],
+    types?: [string, number][],
+    chartCount?: number,
+  ) => void;
   onState?: (state: CatalogueState) => void;
   onSubmit?: (
     filters: URLSearchParams,
@@ -84,6 +90,7 @@ export function catalogue<T>({
   noun,
   empty,
   discovery,
+  refinement,
   onResults,
   onState,
   onSubmit,
@@ -157,13 +164,29 @@ export function catalogue<T>({
     }
     return p;
   };
+  // The static chart directory carries the unfiltered page through pagination.
+  const returnPages = Number(
+    root.querySelector<HTMLElement>('[data-paged-charts]')?.dataset.pages,
+  );
+  const from = Number(new URLSearchParams(location.search).get('fromPage'));
+  const returnQuery =
+    Number.isSafeInteger(from) && from > 1 && from <= returnPages
+      ? '?fromPage=' + from
+      : '';
   const href = (page: number, filters: URLSearchParams, anchor = false) => {
     const p = new URLSearchParams(filters);
     if (p.size) {
       if (page > 1) p.set('page', String(page));
+      if (
+        !localHistory &&
+        refinement &&
+        p.get('charts') === '1' &&
+        previousPage > 1
+      )
+        p.set('fromPage', String(previousPage));
       return base + '#' + p;
     }
-    return pagePath(base, page) + (anchor ? '#resultats' : '');
+    return pagePath(base, page) + returnQuery + (anchor ? '#resultats' : '');
   };
   let selection = new URLSearchParams();
   let renderedPage = initial;
@@ -311,7 +334,7 @@ export function catalogue<T>({
               : ' · Catalogue de secours'
             : ''),
       );
-      onResults?.(filtered ?? [], compact?.types);
+      onResults?.(filtered ?? [], compact?.types, compact?.chartCount);
       draw(range, (n) =>
         localHistory && filters.size
           ? base + '#resultats'
@@ -348,7 +371,9 @@ export function catalogue<T>({
       );
     }
   }
+  let previousPage = 1;
   function restore() {
+    previousPage = 1;
     const key = history.state?.searchStep;
     const stored = remembered(key);
     const params =
@@ -358,12 +383,25 @@ export function catalogue<T>({
         el.checked = params.get(el.name) === el.value;
       else el.value = (params.get(el.name) ?? '').slice(0, 200);
     }
+    if (!localHistory && refinement?.checked)
+      previousPage = pageRange(initialTotal, params.get('fromPage')).page;
     onRestore?.(read());
     const pathPage =
       location.pathname.slice(base.length).match(/^page\/(\d+)\/$/)?.[1] ?? '1';
     void show(stored?.page ?? params.get('page') ?? pathPage);
   }
+  // A refinement outside the form changes only this list. Restore the
+  // reader's page when they return to the complete selection.
+  refinement?.addEventListener('change', () => {
+    if (refinement.checked) previousPage = renderedPage;
+    const page = refinement.checked ? 1 : previousPage;
+    if (localHistory) remember(page, read());
+    else history.pushState(null, '', href(page, read()));
+    void show(page);
+  });
   function filter(push: boolean, focus = false) {
+    if (refinement && localHistory) refinement.checked = false;
+    else previousPage = 1;
     const params = read();
     if (localHistory) {
       if (push) remember(1, params);

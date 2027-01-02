@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import CandidatePortrait from './CandidatePortrait.astro';
 import Icon from './Icon.astro';
+import DigitalSectionNav from './DigitalSectionNav.astro';
 import film from '../assets/edition/defilement-infini.webp';
 import { activeCandidates, candidateById, measureById } from '../lib/data';
 import { collectiveLabel } from '../lib/attribution.mjs';
@@ -104,19 +105,7 @@ const examples = [
 >
   <header class="digital-mast">
     <h1>{title}</h1>
-    <nav aria-label={t('Explorer le numérique', 'Explore digital policy')}>
-      <a href="#sujets">{t('Sujets', 'Topics')}</a>
-      <a href={candidatesPath}>{t('Candidats', 'Candidates')}</a>
-      <a href="#droit">{t('Droit', 'Current law')}</a>
-      <a
-        href={t(
-          '/recherche/#type=mesure&theme=numerique',
-          '/en/search/#q-local=digital+policy',
-        )}
-      >
-        <Icon name="search" /> {t('Recherche', 'Search')}
-      </a>
-    </nav>
+    <DigitalSectionNav {language} />
   </header>
 
   <section class="feature" aria-labelledby="scroll-title">
@@ -478,8 +467,6 @@ const examples = [
 
 <style>
   .digital-mast,
-  .digital-mast nav,
-  .digital-mast a,
   .sources,
   .compare nav {
     display: flex;
@@ -489,11 +476,9 @@ const examples = [
   }
   .digital-mast {
     justify-content: space-between;
-    padding-bottom: 0.55rem;
+    row-gap: 0.8rem;
+    padding-bottom: 0.65rem;
     border-bottom: 2px solid var(--ink);
-  }
-  .digital-mast a {
-    gap: 0.4rem;
   }
   h1,
   h2,
@@ -501,7 +486,6 @@ const examples = [
     font: 560 clamp(1.5rem, 2.1vw, 1.75rem)/1.14 var(--serif);
     letter-spacing: -0.025em;
   }
-  .digital-mast a,
   .compare a,
   .sources a {
     display: inline-flex;
@@ -512,9 +496,6 @@ const examples = [
     font-weight: 560;
     text-decoration-thickness: 1px;
     text-decoration-color: var(--line);
-  }
-  .digital-mast a {
-    text-decoration: none;
   }
   .feature,
   .guide {
@@ -754,14 +735,6 @@ const examples = [
     }
   }
   @media (max-width: 40rem) {
-    .digital-mast nav {
-      width: 100%;
-      justify-content: space-between;
-      gap: 0 0.45rem;
-    }
-    .digital-mast a {
-      font-size: 0.88rem;
-    }
     .opening,
     .positions ul {
       grid-template-columns: minmax(0, 1fr);

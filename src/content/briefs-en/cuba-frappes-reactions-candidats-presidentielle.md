@@ -1,0 +1,10 @@
+---
+from: 0683c82ba19cf3b46cd0e6a9b5275873530ca346c1286ae5af55fff5e9b4656c
+alt: 'A globe beside an open letter.'
+---
+
+After the US strikes on Cuba on 28 December, **four French lawmakers called on the government to explain its response to Parliament**. In a letter to Emmanuel Macron [reported by Le Parisien on 29 December](https://www.leparisien.fr/international/cuba/direct-frappes-americaines-a-cuba-le-conseil-de-securite-de-lonu-se-reunit-en-urgence-ce-mardi-la-chine-condamne-un-usage-arbitraire-de-la-force-29-12-2026-WXR7RLHHWJHL7KA6DVEETE3RUU.php), Stéphane Peu of the Democratic and Republican Left group, Cyrielle Chatelain of the Ecologist and Social group, Mathilde Panot of La France Insoumise, and Jean-Victor Castor, chair of the France–Cuba parliamentary friendship group, urged France to condemn the strikes explicitly and refer the matter to the UN Security Council. Macron had described the strikes as a breach of international law and called on Washington to show restraint. The Security Council met on 29 December.
+
+[La France Insoumise had already called for France to bring the matter before the Council and arrange humanitarian aid for Cuba](https://lafranceinsoumise.fr/2026/12/28/il-faut-stopper-lagression-americaine-contre-cuba/). [La Dépêche reports](https://www.ladepeche.fr/2026/12/29/direct-presidentielle-2027-emmanuel-macron-sapprete-a-faire-son-bilan-devant-les-francais-pour-ses-derniers-voeux-je-serai-jusqua-la-derniere-seconde-13723634.php) that Édouard Philippe also called on France to condemn the strikes and raise them at the Council. Marine Le Pen called for a condemnation and urged Paris to protect the French territories in the Caribbean.
+
+[Gabriel Attal stressed Europe’s need for greater economic and technological independence](https://attalpresident.fr/actualites/cuba-frappes-americaines-gabriel-attal-europe). In his view, the EU should be able to threaten to cut US access to its market and to certain strategic components unless Washington de-escalates. He described this as leverage Europe does not currently have.

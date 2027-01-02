@@ -1,0 +1,10 @@
+---
+from: 0a4bde1648468a109e9971395c7fd75cd9af3eb36fab204e41f71f8733fb67f5
+alt: 'A radio microphone in front of curved rows of parliamentary seats.'
+---
+
+Jean-Louis Thiériot has urged **David Lisnard and Bruno Retailleau** to join forces for France’s presidential election. [The Republicans MP for Seine-et-Marne](https://www.assemblee-nationale.fr/dyn/deputes/PA643089) told [Sud Radio on 30 December](https://www.sudradio.fr/sud-radio/jean-louis-thieriot-le-rapprochement-lisnard-retailleau-est-necessaire-et-inevitable) that he considered their platforms very similar and wanted a single candidate from that part of the political spectrum in the end. He also said Édouard Philippe should be part of the discussion. He left open how a single candidate should be selected and who it should be.
+
+A day earlier, two Lisnard allies had raised objections to closer ties with **Sarah Knafo**. [Speaking to RTL](https://www.rtl.fr/actu/politique/il-y-a-une-ligne-rouge-l-ancien-minstre-guillaume-kasbarian-soutien-de-david-lisnard-estime-sur-rtl-que-l-alliance-europeenne-de-sarah-knafo-empeche-tout-rapprochement-pour-2027-7900711404), MP Guillaume Kasbarian acknowledged some common ground on economic policy and pointed to her membership of a European Parliament group that includes members of Germany’s AfD as an obstacle. [On Sud Radio](https://www.sudradio.fr/linvite-politique/geoffroy-boulard-avec-sarah-knafo-il-y-a-des-idees-communes-mais-surtout-des-lignes-rouges), Nouvelle Énergie deputy leader Geoffroy Boulard also cited that affiliation and said Knafo wanted to unite the right with the National Rally.
+
+[The Europe of Sovereign Nations group’s membership list](https://esn-group.eu/our-members/) confirms that Knafo, an MEP for Reconquête, sits alongside AfD MEPs. [Le Figaro notes](https://www.lefigaro.fr/elections/presidentielles/presidentielle-2027-soutien-de-david-lisnard-guillaume-kasbarian-fixe-une-ligne-rouge-au-ralliement-de-sarah-knafo-20261229) that Lisnard himself had pointed to common ground with some of Knafo’s liberal economic ideas on 15 December.

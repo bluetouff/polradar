@@ -4,6 +4,7 @@ import {
   scellerDossier,
   tableauDossier,
 } from './dossier-data.mjs';
+import { commissionNoticeLink } from '../commission-notice-link.mjs';
 import '../../styles/radar-dossier.css';
 
 const jour = (value) => value?.split('-').reverse().join('/') ?? 'non daté';
@@ -216,8 +217,8 @@ function pageAutonome({ donnees: d, empreinte }, hash) {
     ])
       if (p[key]) add(section, 'p', label + ' · ' + p[key]);
     if (p.liste?.length) add(section, 'p', 'Liste · ' + p.liste.join(', '));
-    lien(section, 'Source', p.source);
-    lien(section, 'Notice', p.notice);
+    lien(section, 'Source', commissionNoticeLink(p.source));
+    lien(section, 'Notice', commissionNoticeLink(p.notice));
     lien(section, 'Fiche ' + p.id, p.url);
   }
   add(b, 'h2', 'Référence');

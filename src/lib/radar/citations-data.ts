@@ -1,7 +1,9 @@
+import relocatedNotices from '../../data/commission-notice-relocations.json';
 import { radarCore } from './data';
 import withdrawals from '../../data/radar-archive-withdrawals.json';
 import originals from '../../data/radar-citations-20261215.json';
 import { publicUrlSchema, dateSchema, idSchema } from '../schema.mjs';
+import { commissionNoticeLink } from '../commission-notice-link.mjs';
 import { analysisIndex } from './analyses';
 import { explorer } from './explorer-data';
 import { lienAffirmation } from './affirmations.mjs';
@@ -70,6 +72,32 @@ function controle(l: Lecture) {
   return l;
 }
 
+const currentNoticeByArchive = new Map(
+  Object.values(relocatedNotices).map(({ previous, current }) => [
+    previous,
+    current,
+  ]),
+);
+
+export function citationNoticeLink(url: string) {
+  const [documentUrl] = url.split('#', 1);
+  const current = currentNoticeByArchive.get(documentUrl);
+  return current
+    ? current + url.slice(documentUrl.length)
+    : commissionNoticeLink(url);
+}
+
+function digestLecture(lecture: Lecture) {
+  return digest({
+    ...lecture,
+    observations: lecture.observations.map((observation) => ({
+      ...observation,
+      source: citationNoticeLink(observation.source),
+      notice: citationNoticeLink(observation.notice),
+    })),
+  });
+}
+
 export const citations = originals
   .filter(
     (c) =>
@@ -119,7 +147,7 @@ export const citations = originals
         }
       : null;
     const relecture = jalons[dates.length - 1];
-    const rectification = digest(relecture) !== digest(origine);
+    const rectification = digestLecture(relecture) !== digestLecture(origine);
     return {
       ref,
       edition,

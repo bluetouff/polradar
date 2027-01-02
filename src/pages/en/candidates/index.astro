@@ -1,5 +1,6 @@
 ---
 import Base from '../../../layouts/Base.astro';
+import ChartFilter from '../../../components/ChartFilter.astro';
 import CandidateCard from '../../../components/CandidateCard.astro';
 import PagedResults from '../../../components/PagedResults.astro';
 import Icon from '../../../components/Icon.astro';
@@ -86,7 +87,14 @@ const topicLabels = new Map(englishTopics.map(({ id, label }) => [id, label]));
         ))}
       </select>
     </label>
-    <p role="status" data-candidate-status aria-live="polite"></p>
+    <div class="registry-summary">
+      <ChartFilter
+        language="en"
+        id="registry-chart-filter"
+        controls="candidate-list"
+      />
+      <p role="status" data-candidate-status aria-live="polite"></p>
+    </div>
   </div>
   <div class="registry-legend">
     <span>Alphabetical by surname</span>

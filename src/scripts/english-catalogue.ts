@@ -1,6 +1,8 @@
 import { csvValue, matchesSearchFilters } from '../lib/features.mjs';
 import { pageRange } from '../lib/pagination';
 import { englishSearchKinds } from '../lib/search-kinds';
+import { catalogueInsight, hasChart } from './search-insight';
+import { chartFilter, chartPositions } from './search-charts';
 import type { SearchEntry } from '../lib/search';
 import { download, el, publicData } from './ui';
 import { record, rows, safeAnswerLink, text } from './english-answer-view';
@@ -23,6 +25,7 @@ function exportActions(
   source: Entry[] | (() => Promise<Entry[]>),
   revision: string,
   label: string,
+  visible?: (index: number) => boolean,
 ) {
   const actions = el('div', undefined, 'en-evidence-actions');
   const status = el('span');
@@ -35,7 +38,12 @@ function exportActions(
       try {
         if (typeof source === 'function')
           status.textContent = 'Preparing export…';
-        const entries = typeof source === 'function' ? await source() : source;
+        const entries =
+          typeof source === 'function'
+            ? await source()
+            : visible
+              ? source.filter((_, index) => visible(index))
+              : source;
         status.textContent = '';
         const content =
           format === 'JSON'
@@ -92,7 +100,11 @@ function exportActions(
   return actions;
 }
 
-export function englishAnswerExport(payload: unknown, revision: string) {
+export function englishAnswerExport(
+  payload: unknown,
+  revision: string,
+  visible?: (index: number) => boolean,
+) {
   const data = record(record(payload).donnees);
   const translations = new Map(
     rows(record(data.presentation).items).map((item) => [
@@ -115,7 +127,7 @@ export function englishAnswerExport(payload: unknown, revision: string) {
     };
   });
   return entries.length
-    ? exportActions(entries, revision, 'Export this page')
+    ? exportActions(entries, revision, 'Export this page', visible)
     : undefined;
 }
 
@@ -124,19 +136,28 @@ export async function englishCatalogue(
   revision: string,
 ) {
   let total: number;
-  let load: (page: number) => Promise<Entry[]>;
+  let chartCount: number;
+  let only = false;
+  let load: (page: number, withCharts: boolean) => Promise<Entry[]>;
   let all: () => Promise<Entry[]>;
   if (packed) {
     const index = await filterIndex(revision);
-    const matches = selection(index, filters);
+    const matches = selection(index, filters, chartPositions);
     total = matches.positions.length;
+    chartCount = matches.charts.length;
+    const positions = (withCharts: boolean) =>
+      withCharts ? matches.charts : matches.positions;
     revision = index.context.revision ?? revision;
-    load = async (page) =>
-      (await filterPage<DocumentRow>(index, matches, page)).rows.map(
-        (row) => row.en,
-      );
+    load = async (page, withCharts) =>
+      (
+        await filterPage<DocumentRow>(
+          index,
+          { ...matches, positions: positions(withCharts) },
+          page,
+        )
+      ).rows.map((row) => row.en);
     all = async () =>
-      (await fullRows<DocumentRow>(index, matches.positions)).map(
+      (await fullRows<DocumentRow>(index, positions(only))).map(
         (row) => row.en,
       );
   } else {
@@ -153,11 +174,14 @@ export async function englishCatalogue(
       book,
     );
     total = entries.length;
-    load = async (page) => {
-      const { start, end } = pageRange(total, page);
-      return entries.slice(start, end);
+    const charts = entries.filter(hasChart);
+    chartCount = charts.length;
+    load = async (page, withCharts) => {
+      const rows = withCharts ? charts : entries;
+      const { start, end } = pageRange(rows.length, page);
+      return rows.slice(start, end);
     };
-    all = async () => entries;
+    all = async () => (only ? charts : entries);
   }
   const content = el('div', undefined, 'en-panel en-stack');
   const heading = el('h2', 'Document catalogue');
@@ -165,17 +189,23 @@ export async function englishCatalogue(
   const count = el('p', undefined, 'en-note');
   count.setAttribute('role', 'status');
   const list = el('ul', undefined, 'en-sources');
+  list.id = 'en-catalogue-results';
+  const filter = chartFilter(list.id, chartCount);
   const navigation = el('div', undefined, 'en-evidence-actions');
   const previous = el('button', 'Previous page', 'en-action');
   const next = el('button', 'Next page', 'en-action');
   navigation.append(previous, next);
   let page = 1;
-  async function show(value: number) {
-    const range = pageRange(total, value);
-    const entries = await load(range.page);
+  let previousPage = 1;
+  async function show(value: number, withCharts: boolean) {
+    const range = pageRange(withCharts ? chartCount : total, value);
+    const entries = await load(range.page, withCharts);
+    only = withCharts;
     page = range.page;
-    count.textContent = total
-      ? `${total.toLocaleString('en-GB')} documents · Page ${range.page} of ${range.pages}`
+    const proposals = only || filters.get('type') === 'mesure';
+    list.classList.toggle('en-proposal-results', proposals);
+    count.textContent = range.total
+      ? `${range.total.toLocaleString('en-GB')} document${range.total === 1 ? '' : 's'} · Page ${range.page} of ${range.pages}`
       : 'No documents match these filters.';
     previous.disabled = page <= 1;
     next.disabled = page >= range.pages;
@@ -185,6 +215,8 @@ export async function englishCatalogue(
         const title =
           safeAnswerLink(entry.title, entry.url) ?? el('span', entry.title);
         title.lang = entry.language;
+        const label = proposals ? el('h3') : title;
+        if (proposals) label.append(title);
         item.append(
           el(
             'p',
@@ -193,37 +225,69 @@ export async function englishCatalogue(
               .join(' · '),
             'en-note',
           ),
-          title,
+          label,
         );
         if (entry.summary) {
           const summary = el('p', entry.summary);
           summary.lang = entry.language;
           item.append(summary);
         }
+        const insight = catalogueInsight(entry);
+        if (insight) item.append(insight);
         return item;
       }),
     );
   }
   previous.type = next.type = 'button';
-  async function move(delta: number) {
+  let loading = false;
+  async function move(target: number, toggle = false) {
+    if (loading) {
+      if (filter) filter.input.checked = only;
+      return;
+    }
+    loading = true;
     const before = previous.disabled,
       after = next.disabled;
     previous.disabled = next.disabled = true;
     count.textContent = 'Loading documents…';
     try {
-      await show(page + delta);
-      heading.focus();
+      await show(target, filter?.input.checked ?? false);
+      if (content.isConnected) {
+        history.replaceState(
+          { ...history.state, catalogue: { only, page, previousPage } },
+          '',
+        );
+        if (!toggle) heading.focus();
+      }
     } catch {
+      if (filter) filter.input.checked = only;
       previous.disabled = before;
       next.disabled = after;
       count.textContent =
         'Could not load the requested page. The previous results are still available.';
+    } finally {
+      loading = false;
     }
   }
-  previous.addEventListener('click', () => void move(-1));
-  next.addEventListener('click', () => void move(1));
-  await show(1);
-  content.append(heading, count, list);
+  previous.addEventListener('click', () => void move(page - 1));
+  next.addEventListener('click', () => void move(page + 1));
+  const saved = history.state?.catalogue;
+  content.append(heading, count);
+  if (filter) {
+    content.append(filter.label);
+    filter.input.checked = saved?.only === true;
+    if (Number.isSafeInteger(saved?.previousPage))
+      previousPage = saved.previousPage;
+    filter.input.addEventListener('change', () => {
+      if (filter.input.checked) previousPage = page;
+      void move(filter.input.checked ? 1 : previousPage, true);
+    });
+  }
+  await show(
+    Number.isSafeInteger(saved?.page) ? saved.page : 1,
+    filter?.input.checked ?? false,
+  );
+  content.append(list);
   if (total)
     content.append(
       navigation,

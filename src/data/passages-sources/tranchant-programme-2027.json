@@ -1,0 +1,128 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://tranchant2027.fr/programme/",
+  "sha256Original": "05bed852bb50aa77780c9ea3d181eb78486bb1dff866e8add136e787f9bbe388",
+  "passages": [
+    {
+      "texte": "Au-delà d'une consommation normale, plus on consomme, plus on paie.",
+      "repere": "Chapitre 1, proposition 3.",
+      "fragment": "chapitre-1"
+    },
+    {
+      "texte": "•Aucun dividende aux actionnaires avant une part des bénéfices aux salariés.",
+      "repere": "Chapitre 5, proposition 2.",
+      "fragment": "chapitre-5"
+    },
+    {
+      "texte": "•Un emploi utile, payé au moins au SMIC, proposé à chaque chômeur de longue durée.",
+      "repere": "Chapitre 5, proposition 3.",
+      "fragment": "chapitre-5"
+    },
+    {
+      "texte": "•Un minimum vieillesse au-dessus du seuil de pauvreté.",
+      "repere": "Chapitre 6, proposition 3.",
+      "fragment": "chapitre-6"
+    },
+    {
+      "texte": "•Les cantines et les établissements publics achètent d'abord aux fermes les plus proches.",
+      "repere": "Chapitre 11, proposition 2.",
+      "fragment": "chapitre-11"
+    },
+    {
+      "texte": "•Réparer plutôt que jeter, avec un service public de la réparation.",
+      "repere": "Chapitre 15, proposition 2.",
+      "fragment": "chapitre-15"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "tranchant-tarification-eau-electricite-internet",
+      "version": 1,
+      "repere": "Chapitre 1, proposition 3.",
+      "ancreFiche": "chapitre-1",
+      "fragment": "chapitre-1",
+      "empreinte": "f2ce0758abd5f93493407629ecfdf2b02cc475e8659c5408ffe49d974afada53",
+      "termes": ["consommation", "consomme", "delà", "normale", "paie"]
+    },
+    {
+      "fiche": "tranchant-benefices-avant-dividendes",
+      "version": 1,
+      "repere": "Chapitre 5, proposition 2.",
+      "ancreFiche": "chapitre-5",
+      "fragment": "chapitre-5",
+      "empreinte": "03cbc3d39014f960a2abf97e37a202d4ac37fcfada1663ac699aa49ac3704d5d",
+      "termes": [
+        "actionnaires",
+        "aucun",
+        "avant",
+        "bénéfices",
+        "dividende",
+        "part",
+        "salariés"
+      ]
+    },
+    {
+      "fiche": "tranchant-emploi-chomage-longue-duree",
+      "version": 1,
+      "repere": "Chapitre 5, proposition 3.",
+      "ancreFiche": "chapitre-5",
+      "fragment": "chapitre-5",
+      "empreinte": "a591eb17221d3d83f45be4d0479510c78497a9976a3aba800690c63e82ad344e",
+      "termes": [
+        "chaque",
+        "chômeur",
+        "durée",
+        "emploi",
+        "longue",
+        "moins",
+        "payé",
+        "proposé",
+        "smic",
+        "utile"
+      ]
+    },
+    {
+      "fiche": "tranchant-minimum-vieillesse",
+      "version": 1,
+      "repere": "Chapitre 6, proposition 3.",
+      "ancreFiche": "chapitre-6",
+      "fragment": "chapitre-6",
+      "empreinte": "da306248ed5bb070360d188ec275fb3187ee3eab5e65012d3f951b40fd270e4a",
+      "termes": ["dessus", "minimum", "pauvreté", "seuil", "vieillesse"]
+    },
+    {
+      "fiche": "tranchant-cantines-fermes-locales",
+      "version": 1,
+      "repere": "Chapitre 11, proposition 2.",
+      "ancreFiche": "chapitre-11",
+      "fragment": "chapitre-11",
+      "empreinte": "5ff33025ef5869eb8080854e7a25162c7abe022b082926bc84de2e2da6764677",
+      "termes": [
+        "abord",
+        "achètent",
+        "cantines",
+        "fermes",
+        "proches",
+        "publics",
+        "établissements"
+      ]
+    },
+    {
+      "fiche": "tranchant-service-public-reparation",
+      "version": 1,
+      "repere": "Chapitre 15, proposition 2.",
+      "ancreFiche": "chapitre-15",
+      "fragment": "chapitre-15",
+      "empreinte": "25e92c5b803e022faf5325f27b7f44a5d4ec7f3f32838907ddc3c3985bbdee19",
+      "termes": [
+        "jeter",
+        "plutôt",
+        "public",
+        "réparation",
+        "réparer",
+        "service"
+      ]
+    }
+  ]
+}

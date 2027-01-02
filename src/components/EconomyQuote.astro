@@ -1,0 +1,88 @@
+---
+import type { QuotedStatement } from '../lib/economy-context';
+interface Props {
+  quote: QuotedStatement;
+  language: 'fr' | 'en';
+}
+const { quote, language } = Astro.props;
+const en = language === 'en';
+const { row } = quote;
+const copy = en ? quote.en : row;
+const date = row.statement.date!;
+const day = new Intl.DateTimeFormat(en ? 'en-GB' : 'fr-FR', {
+  day: 'numeric',
+  month: 'short',
+  year: 'numeric',
+  timeZone: 'UTC',
+}).format(new Date(date));
+const text = en ? '“' + copy.quote + '”' : '« ' + copy.quote + ' »';
+const parts = text.split(/(\d+(?:[,.]\d+)?\s*%)/);
+const check =
+  (en ? '/en/economy/claims/' : '/economie/declarations/') + '#' + row.id;
+---
+
+<div class="quote" data-claim={row.id}>
+  <div class="attribution">
+    <a href={row.statement.url} rel="noreferrer" hreflang="fr">
+      {copy.speaker.split(' · ')[0]} ↗
+    </a>
+    <time datetime={date}>{day}</time>
+  </div>
+  <a class="topic" href={check}>
+    {copy.title}
+  </a>
+  <blockquote cite={row.statement.url}>
+    {parts.map((part, index) => (index % 2 ? <strong>{part}</strong> : part))}
+  </blockquote>
+</div>
+<style>
+  .quote {
+    display: grid;
+    align-content: start;
+    gap: 0.25rem;
+    margin-bottom: 0.8rem;
+    padding-bottom: 0.85rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .attribution {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.15rem 0.5rem;
+    font-size: 0.82rem;
+  }
+  .attribution a {
+    font-weight: 650;
+    color: var(--spot);
+    text-decoration: none;
+  }
+  time,
+  .topic {
+    font-size: 0.77rem;
+    color: var(--quiet);
+  }
+  .topic {
+    width: fit-content;
+    text-underline-offset: 0.18em;
+    text-decoration-color: var(--border);
+  }
+  a:is(:hover, :focus-visible) {
+    text-decoration: underline;
+  }
+  blockquote {
+    margin: 0.35rem 0 0;
+    border: 0;
+    padding: 0;
+    font: 500 clamp(1.13rem, 5.7cqi, 1.44rem)/1.25 var(--serif);
+    min-height: 2lh;
+    letter-spacing: -0.016em;
+    text-wrap: balance;
+  }
+  strong {
+    white-space: nowrap;
+    color: var(--spot);
+    font: 670 1.04em/1 var(--sans);
+    letter-spacing: -0.04em;
+  }
+</style>

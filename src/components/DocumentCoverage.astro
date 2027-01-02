@@ -1,4 +1,5 @@
 ---
+import { sourceDestination } from '../lib/source-destination.mjs';
 import { programmeEdition } from '../lib/english-programme-editions';
 import Base from '../layouts/Base.astro';
 import { dataset, scopes, sourceKinds, formatDate } from '../lib/data';
@@ -259,7 +260,7 @@ const measuresByScope = [
                 : d.coverage.perimeter}
             </h3>
             <a
-              href={d.url}
+              href={sourceDestination(d.url)}
               rel="noreferrer"
               lang={sourceTitle(d.title, language).lang}
             >

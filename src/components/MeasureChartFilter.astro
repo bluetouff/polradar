@@ -1,0 +1,35 @@
+---
+import { measureChartPositions } from '../lib/measure-previews';
+import ChartFilter from './ChartFilter.astro';
+import ComparisonEconomy from './ComparisonEconomy.astro';
+
+interface Props {
+  language: 'fr' | 'en';
+}
+const { language } = Astro.props;
+const prefix = language === 'en' ? 'en-proposal' : 'measure';
+---
+
+<div data-chart-positions={measureChartPositions.join(' ')}>
+  <slot />
+  <ChartFilter
+    id="measure-chart-filter"
+    {language}
+    form={prefix + '-filters'}
+    controls={prefix + '-results'}
+  />
+</div>
+<ComparisonEconomy {language} />
+
+<style>
+  [data-chart-positions] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem 1rem;
+    margin-block: 0.5rem;
+  }
+  [data-chart-positions] :global([role='status']) {
+    margin: 0;
+  }
+</style>

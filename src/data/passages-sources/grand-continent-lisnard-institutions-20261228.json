@@ -2,7 +2,7 @@
   "couverture": "extraits",
   "origine": "collecte-verifiee",
   "urlOriginal": "https://legrandcontinent.eu/fr/2026/12/28/comment-david-lisnard-veut-presider-la-france-entretien-exclusif/",
-  "sha256Original": "0adc9339d3abe9b2f80f9bcf900b635663d1c93ed871b8696208f357671bff3b",
+  "sha256Original": "dc22224fa57048e786b09aad6dd9c61700910a8e554e4faaef19e590d3796629",
   "passages": [
     {
       "texte": "la moitié du corps électoral",
@@ -18,6 +18,16 @@
       "texte": "Je gouvernerai largement par ordonnances, comme l’a fait le Général, dès l’été 2027, et les lois d’habilitation sont en préparation.",
       "repere": "Passages sur les instruments constitutionnels et les premières réformes · Ordonnances et lois d’habilitation.",
       "fragment": ":~:text=d%C3%A8s%20l%E2%80%99%C3%A9t%C3%A9%202027"
+    },
+    {
+      "texte": "une charte de l’immigration",
+      "repere": "Réponse à la question sur les garanties des droits individuels · Passage sur la charte de l’immigration.",
+      "fragment": ":~:text=une%20charte%20de%20l%E2%80%99immigration"
+    },
+    {
+      "texte": "Pour les mineures, la question est différente.",
+      "repere": "Réponse à la question sur le port du voile à l’université ou dans la rue · Paragraphe sur les mineures.",
+      "fragment": ":~:text=Pour%20les%20mineures%2C%20la%20question%20est%20diff%C3%A9rente."
     }
   ],
   "rattachements": [
@@ -70,6 +80,24 @@
         "sont",
         "été"
       ]
+    },
+    {
+      "fiche": "lisnard-inscrire-charte-immigration-preambule-constitution",
+      "version": 1,
+      "repere": "Réponse à la question sur les garanties des droits individuels · Passage sur la charte de l’immigration.",
+      "ancreFiche": ":~:text=une%20charte%20de%20l%E2%80%99immigration",
+      "fragment": ":~:text=une%20charte%20de%20l%E2%80%99immigration",
+      "empreinte": "856a64d7ca415bcc0b82385f077d8dc9f00c525eb9213e2c6e15f3871dd56138",
+      "termes": ["charte", "immigration"]
+    },
+    {
+      "fiche": "lisnard-interdire-voile-filles-mineures-espace-public",
+      "version": 1,
+      "repere": "Réponse à la question sur le port du voile à l’université ou dans la rue · Paragraphe sur les mineures.",
+      "ancreFiche": ":~:text=Pour%20les%20mineures%2C%20la%20question%20est%20diff%C3%A9rente.",
+      "fragment": ":~:text=Pour%20les%20mineures%2C%20la%20question%20est%20diff%C3%A9rente.",
+      "empreinte": "6664c913b863b53c9ff7f0c12a19fc7193870a08495e9acee379553226bd3757",
+      "termes": ["différente", "mineures", "question"]
     }
   ]
 }

@@ -7,7 +7,6 @@ import {
   date,
   download,
 } from './ui';
-import { comparableMetricGroups } from '../lib/comparable-metrics.mjs';
 import { shareLinks } from '../lib/sharing.mjs';
 import {
   comparisonFragment,
@@ -309,6 +308,11 @@ function start() {
       ? ''
       : theme.dataset.note || '';
     container.dataset.count = String(active.length);
+    const filter = document.querySelector<HTMLElement>(
+      '#comparison-chart-filter',
+    )!;
+    filter.hidden = true;
+    filter.querySelector('input')!.onchange = null;
     resultPanels = [];
     container.replaceChildren();
     positions.replaceChildren();
@@ -378,14 +382,14 @@ function start() {
     )
       history.pushState(null, '', address);
     let manifest: ComparisonManifest | undefined;
-    let loader: typeof import('./compare-data') | undefined;
+    let loader: typeof import('./compare-results') | undefined;
     if (subject || active.length >= 2) {
       feedback.textContent = subject
         ? 'Chargement des réponses à cette question…'
         : 'Chargement des propositions…';
       document.querySelector('#comparison-metrics')!.replaceChildren();
       try {
-        loader = await import('./compare-data');
+        loader = await import('./compare-results');
         manifest = await loader.comparisonManifest(
           form.dataset.catalogue,
           subject ? 'questions' : 'themes',
@@ -439,6 +443,8 @@ function start() {
       return;
     }
     if (ticket !== generation) return;
+    const { comparisonInsight, comparableMetricGroups, setupResultCharts } =
+      loader!;
     const versionIds = new Set(reading?.versions ?? []);
     const vByMeasure = new Map<string, Corpus['versions'][number]>();
     const versionsById = new Map(
@@ -566,30 +572,36 @@ function start() {
         header.append(el('p', coverageLabels[state], 'compare-coverage'));
       const alert = reading?.alerts[id];
       if (alert) header.append(el('p', alert, 'compare-coverage'));
-      if (items.length)
-        header.append(
-          el(
-            'p',
-            `${items.length} fiche${items.length === 1 ? '' : 's'}`,
-            'comparison-count',
-          ),
-        );
+      const counter = el(
+        'p',
+        items.length
+          ? `${items.length} fiche${items.length === 1 ? '' : 's'}`
+          : '',
+        'comparison-count',
+      );
+      counter.hidden = !items.length;
+      header.append(counter);
       const body = el('details', undefined, 'comparison-body');
       body.open = true;
       body.append(el('summary', 'Propositions et sources'));
       if (items.length) {
         available++;
-        for (const measure of items)
+        for (const measure of items) {
+          const version = vByMeasure.get(measure.id);
           body.append(
             measureCard(
               measure,
               cardData,
               true,
               'h4',
-              vByMeasure.get(measure.id),
-              reading?.scopeNotes?.[vByMeasure.get(measure.id)?.id ?? ''],
+              version,
+              reading?.scopeNotes?.[version?.id ?? ''],
+              comparisonInsight(
+                version?.id ?? measure.id + '-v' + measure.revision,
+              ),
             ),
           );
+        }
       } else {
         const reviews =
           reading?.reviews.filter(({ candidate }) => candidate === id) ?? [];
@@ -651,7 +663,15 @@ function start() {
       for (const { measure, version, justification } of extra) {
         body.append(
           el('p', 'Complément · ' + justification, 'compare-complement'),
-          measureCard(measure, cardData, true, 'h4', version),
+          measureCard(
+            measure,
+            cardData,
+            true,
+            'h4',
+            version,
+            undefined,
+            comparisonInsight(version.id),
+          ),
         );
       }
       const footer = el('footer');
@@ -739,6 +759,14 @@ function start() {
       brief.hidden = false;
     }
     updateResultLayout();
+    setupResultCharts(
+      resultPanels,
+      () => active.indexOf(activeCandidate),
+      (index) => {
+        activeCandidate = active[index];
+        updateResultLayout();
+      },
+    );
     const sourceIds = new Set(
       [
         ...relevant,

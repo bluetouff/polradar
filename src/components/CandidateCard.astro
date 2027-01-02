@@ -2,6 +2,8 @@
 import { candidates, measures, themes, type Candidate } from '../lib/data';
 import { portraitLinks } from '../lib/portrait-links.mjs';
 import { portraitFor } from '../lib/portraits';
+import { measurePreviews } from '../lib/measure-previews';
+import Icon from './Icon.astro';
 import CandidatePortrait from './CandidatePortrait.astro';
 import { registryStatus } from '../lib/candidature-status';
 import {
@@ -34,6 +36,7 @@ const externalPortrait =
 const records = measures.filter(
   (row) => row.candidate === candidate.id && row.scope !== 'archive',
 );
+const charts = records.filter((row) => measurePreviews.has('mesure-' + row.id));
 const counts = Object.fromEntries(
   themes.map((theme) => [
     theme.id,
@@ -71,7 +74,7 @@ const countLabel = english
       </span>
     </div>
     <div class="person-title">
-      <h2>{candidate.name}</h2>
+      <h2 id={'candidate-' + candidate.id}>{candidate.name}</h2>
       <p class="person-party" lang={affiliation.lang}>
         {affiliation.name}
       </p>
@@ -106,12 +109,57 @@ const countLabel = english
       />
     ))}
   </div>
-  <p class="person-count" data-person-count data-default-label={countLabel}>
-    {countLabel}
-  </p>
+  <div class="person-count">
+    <span data-person-count data-default-label={countLabel}>
+      {countLabel}
+    </span>
+    {charts.length > 0 && (
+      <a
+        class="person-charts"
+        data-chart-themes={charts.map(({ theme }) => theme).join(' ')}
+        data-chart-candidate={candidate.id}
+        aria-describedby={'candidate-' + candidate.id}
+        href={href + '#theme-' + charts[0].theme}
+        title={
+          english
+            ? 'View proposals with charts'
+            : 'Voir les mesures avec graphique'
+        }
+      >
+        <Icon name="markets" />
+        <span>
+          {charts.length} {english ? 'chart' : 'graphique'}
+          {charts.length > 1 ? 's' : ''}
+        </span>
+      </a>
+    )}
+  </div>
 </article>
 
 <style>
+  .person-charts {
+    display: flex;
+    width: fit-content;
+    max-width: 100%;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.25rem 0.42rem;
+    margin-top: 0.35rem;
+    border-radius: 0.4rem;
+    background: #d7eee6;
+    color: #174e43;
+    font: 600 0.76rem/1.35 var(--sans);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+  .person-charts :global(.icon) {
+    flex: none;
+    width: 1rem;
+    height: 1rem;
+  }
+  .person-charts:is(:hover, :focus-visible) {
+    text-decoration: underline;
+  }
   .portrait-link {
     display: inline-block;
     align-self: start;

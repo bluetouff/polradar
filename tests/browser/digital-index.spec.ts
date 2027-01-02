@@ -78,6 +78,138 @@ test('la rubrique numérique et le changement de sujet fonctionnent au clavier s
 
 for (const edition of [
   {
+    path: '/numerique/',
+    nav: 'Explorer le numérique',
+    links: ['Sujets', 'Candidats', 'Droit', 'Recherche'],
+    candidates: '/numerique/candidats/',
+    search: '/recherche/#type=mesure&theme=numerique',
+    compare: 'comparer/chiffrement/',
+    law: 'ce-qui-changerait/',
+  },
+  {
+    path: '/en/digital/',
+    nav: 'Explore digital policy',
+    links: ['Topics', 'Candidates', 'Current law', 'Search'],
+    candidates: '/en/digital/candidates/',
+    search: '/en/search/#q-local=digital+policy',
+    compare: 'compare/chiffrement/',
+    law: 'law/',
+  },
+]) {
+  test(`les cartes de navigation de ${edition.path} sont visibles et utilisables au clavier`, async ({
+    page,
+  }) => {
+    await page.goto(edition.path);
+    const nav = page.getByRole('navigation', { name: edition.nav });
+    const [topics, candidates, law, search] = edition.links.map((name) =>
+      nav.getByRole('link', { name, exact: true }),
+    );
+    await expect(nav.locator('[aria-current]')).toHaveCount(0);
+    for (const width of [320, 390, 768, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      for (const link of [topics, candidates, law, search]) {
+        await expect(link).toBeInViewport();
+        const bounds = await link.boundingBox();
+        expect(bounds?.width).toBeGreaterThanOrEqual(44);
+        expect(bounds?.height).toBeGreaterThanOrEqual(44);
+        expect(bounds!.x + bounds!.width).toBeLessThanOrEqual(width);
+      }
+    }
+
+    await page.setViewportSize({ width: 320, height: 900 });
+    await topics.focus();
+    expect(
+      await topics.evaluate((el) => getComputedStyle(el).outlineWidth),
+    ).toBe('2px');
+    await page.keyboard.press('Tab');
+    await expect(candidates).toBeFocused();
+    await page.keyboard.press('Tab');
+    await expect(law).toBeFocused();
+    await page.keyboard.press('Tab');
+    await expect(search).toBeFocused();
+    await expect(search).toHaveAttribute('href', edition.search);
+    await law.focus();
+    await page.keyboard.press('Enter');
+    await expect(page.locator('#droit h2')).toBeInViewport();
+    await candidates.focus();
+    await page.keyboard.press('Enter');
+    await expect(page).toHaveURL(edition.candidates);
+  });
+
+  test(`les sous-pages de ${edition.path} indiquent la rubrique active`, async ({
+    page,
+  }) => {
+    const destinations = [
+      edition.path + '#sujets',
+      edition.candidates,
+      edition.path + '#droit',
+    ];
+    const cases = [
+      { url: edition.path + 'protection/', active: 0 },
+      { url: edition.candidates, active: 1 },
+      { url: edition.path + edition.compare, active: 0 },
+      { url: edition.path + edition.law, active: 2 },
+      {
+        url:
+          edition.path + edition.law + 'donnees-personnelles/recommandations/',
+        active: 2,
+      },
+    ];
+    for (const { url, active } of cases) {
+      await page.goto(url);
+      const nav = page.getByRole('navigation', { name: edition.nav });
+      const cards = nav.locator('.mast-card');
+      const selected = nav.locator('[aria-current]');
+      await expect(cards).toHaveText(edition.links.slice(0, 3));
+      await expect(selected).toHaveText(edition.links[active]);
+      await expect(selected).toHaveAttribute(
+        'aria-current',
+        active === 1 ? 'page' : 'true',
+      );
+      for (const width of [320, 1440]) {
+        await page.setViewportSize({ width, height: 900 });
+        await expect(selected.locator('.i-check')).toBeInViewport();
+        const bounds = await cards.evaluateAll((links) =>
+          links.map((link) => {
+            const rect = link.getBoundingClientRect();
+            return {
+              top: rect.top,
+              right: rect.right,
+              width: rect.width,
+              height: rect.height,
+            };
+          }),
+        );
+        expect(new Set(bounds.map(({ top }) => top)).size).toBe(1);
+        for (const box of bounds) {
+          expect(box.right).toBeLessThanOrEqual(width);
+          expect(box.width).toBeGreaterThanOrEqual(44);
+          expect(box.height).toBeGreaterThanOrEqual(44);
+        }
+      }
+      for (const [i, href] of destinations.entries()) {
+        await expect(cards.nth(i)).toHaveAttribute('href', href);
+      }
+    }
+
+    await page.setViewportSize({ width: 320, height: 840 });
+    const nav = page.getByRole('navigation', { name: edition.nav });
+    const topics = nav.getByRole('link', {
+      name: edition.links[0],
+      exact: true,
+    });
+    await topics.press('Enter');
+    await expect(page).toHaveURL(destinations[0]);
+    await expect(page.locator('#sujets h2')).toBeInViewport();
+    const law = nav.getByRole('link', { name: edition.links[2], exact: true });
+    await law.press('Enter');
+    await expect(page).toHaveURL(destinations[2]);
+    await expect(page.locator('#droit h2')).toBeInViewport();
+  });
+}
+
+for (const edition of [
+  {
     home: '/',
     digital: '/numerique/',
     heading: 'Propositions sur le numérique',

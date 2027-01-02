@@ -1,5 +1,5 @@
 ---
-from: 925083b1075b5d402cce69766baf1ea3cafa1da7cc6c7730e82f7c239bfc1ca9
+from: aaa8fa6f79532e4da53586529e577590c120901848c9f93ca09d174c5b61de82
 title: 'Who decides how children in France are placed in care and supported?'
 description: 'Provisional 2025 child welfare figures, the duties of departmental authorities and proposals from the presidential campaigns.'
 ---
@@ -24,6 +24,12 @@ In 2025, **6.8%** more young people received educational support than in 2024, w
 ## What support is available after 18?
 
 The departmental council president decides which of the forms of support listed in the Social Action and Families Code apply. Those covered include adults under 21 who were placed in the care of child welfare services (ASE) before they turned 18 and lack resources or family support. The law excludes those subject to an order to leave France. It also provides for support to finish an academic year already under way. [Social Action and Families Code, Article L222-5](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000049050913)
+
+## What would the December bill change for the 119 helpline?
+
+Parliament completed its adoption of the child protection bill on **17 December 2026**. One article removes the statutory duty on the France enfance protégée public interest group to run the national child protection helpline reached on 119. A decree would set the date of the change between **1 January 2028** and **1 January 2029**. [Senate legislative file](https://www.senat.fr/dossier-legislatif/pjl25-911.html).
+
+MPs referred the bill to the Constitutional Council on **28 December**. They challenge the change because the bill names no replacement operator and sets no statutory qualifications for people who answer calls. The bill is under review. [Referral No. 2026-920 DC, pp. 2 and 3](https://www.conseil-constitutionnel.fr/sites/default/files/2026-12/2026920dc_saisinedep.pdf#page=2).
 
 ## What do the campaigns propose?
 

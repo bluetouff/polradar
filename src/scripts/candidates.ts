@@ -1,3 +1,5 @@
+import { updateChartFilter } from './search-charts';
+import { pageRange } from '../lib/pagination';
 import { domPager } from './pager';
 const controls = document.querySelector<HTMLElement>(
   '[data-candidate-controls]',
@@ -21,6 +23,11 @@ if (controls) {
       '.candidate-gallery [data-search]',
     ),
   ];
+  const chartFilter = controls.querySelector<HTMLLabelElement>(
+    '#registry-chart-filter',
+  )!;
+  const charts = chartFilter.querySelector('input')!;
+  let previousPage = 1;
   const withdrawn = document.querySelector<HTMLElement>(
     '[data-withdrawn-registry]',
   )!;
@@ -46,7 +53,8 @@ if (controls) {
     document.querySelector<HTMLElement>('[data-paged-results]')!,
     restore,
   );
-  function update(write = true) {
+  function update(write = true, toggle = false) {
+    if (write && !toggle) previousPage = 1;
     const selected = allowed.has(theme.value) ? theme.value : '';
     const selectedStatus = statusFilter.value;
     const terms = normalize(query.value.trim());
@@ -54,9 +62,34 @@ if (controls) {
       (!selectedStatus || entry.dataset.status === selectedStatus) &&
       normalize(entry.dataset.search ?? '').includes(terms);
     let visible = 0,
-      documented = 0;
+      documented = 0,
+      withCharts = 0;
     for (const card of cards) {
-      card.hidden = !matchesFilters(card);
+      const matches = matchesFilters(card);
+      const badge = card.querySelector<HTMLAnchorElement>(
+        '[data-chart-themes]',
+      );
+      const chartCount =
+        badge?.dataset
+          .chartThemes!.split(' ')
+          .filter((id) => !selected || id === selected).length ?? 0;
+      if (badge) {
+        badge.hidden = !chartCount;
+        if (chartCount) {
+          const params = new URLSearchParams({
+            candidate: badge.dataset.chartCandidate!,
+            charts: '1',
+          });
+          if (selected) params.set('theme', selected);
+          badge.href =
+            (language === 'en' ? '/en/proposals/' : '/mesures/') + '#' + params;
+          const noun = language === 'en' ? 'chart' : 'graphique';
+          badge.querySelector('span')!.textContent =
+            chartCount + ' ' + noun + (chartCount > 1 ? 's' : '');
+        }
+      }
+      if (matches && chartCount) withCharts++;
+      card.hidden = !matches || (charts.checked && !chartCount);
       if (!card.hidden) visible++;
       const count = selected ? counts.get(card)?.[selected] || 0 : 0;
       if (!card.hidden && count > 0) documented++;
@@ -83,8 +116,10 @@ if (controls) {
             cell.dataset.themeCell === selected ? 'yes' : 'no';
         });
     }
+    updateChartFilter(chartFilter, withCharts);
     const matches = cards.filter((card) => !card.hidden);
-    for (const item of withdrawnItems) item.hidden = !matchesFilters(item);
+    for (const item of withdrawnItems)
+      item.hidden = charts.checked || !matchesFilters(item);
     const shownWithdrawals = withdrawnItems.filter(
       (item) => !item.hidden,
     ).length;
@@ -105,13 +140,19 @@ if (controls) {
       if (selected) params.set('theme', selected);
       if (selectedStatus) params.set('statut', selectedStatus);
       if (query.value.trim()) params.set('q', query.value.trim().slice(0, 200));
-      history.replaceState(
-        null,
-        '',
-        location.pathname + (params.size ? '#' + params : ''),
-      );
+      const url = new URL(location.href);
+      url.searchParams.delete('page');
+      if (charts.checked) {
+        params.set('charts', '1');
+        if (previousPage > 1) params.set('fromPage', String(previousPage));
+      } else if (toggle && previousPage > 1) {
+        url.searchParams.set('page', String(previousPage));
+      }
+      url.hash = params.toString();
+      if (toggle) history.pushState(null, '', url);
+      else history.replaceState(null, '', url);
     }
-    paginate(matches, { reset: write });
+    paginate(matches);
   }
   function restore() {
     const params = new URLSearchParams(location.hash.slice(1));
@@ -122,6 +163,10 @@ if (controls) {
       ? restoredStatus
       : '';
     query.value = (params.get('q') || '').slice(0, 200);
+    charts.checked = params.get('charts') === '1';
+    previousPage = charts.checked
+      ? pageRange(cards.length, params.get('fromPage')).page
+      : 1;
     update(false);
   }
   controls.hidden = false;
@@ -134,6 +179,14 @@ if (controls) {
         view.setAttribute('aria-pressed', String(view === button));
     });
   }
+  charts.addEventListener('change', () => {
+    if (charts.checked)
+      previousPage = pageRange(
+        cards.length,
+        new URLSearchParams(location.search).get('page'),
+      ).page;
+    update(true, true);
+  });
   query.addEventListener('input', () => update());
   theme.addEventListener('change', () => update());
   statusFilter.addEventListener('change', () => update());

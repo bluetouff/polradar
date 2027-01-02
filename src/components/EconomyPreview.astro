@@ -1,0 +1,335 @@
+---
+import type { EconomyContext } from '../lib/economy-context';
+import { accountYears } from '../lib/economy-insights.mjs';
+import { economyCurve, printedNumber } from '../lib/economy.mjs';
+import Icon from './Icon.astro';
+
+interface Props {
+  language: 'fr' | 'en';
+  context: EconomyContext;
+  // The comparator supplies the link when it clones a template for a record.
+  href?: string;
+  title?: string;
+}
+const { context, href } = Astro.props;
+const en = Astro.props.language === 'en';
+const t = (fr: string, english: string) => (en ? english : fr);
+const locale = t('fr-FR', 'en-GB');
+const euros = new Intl.NumberFormat(locale, {
+  style: 'currency',
+  currency: 'EUR',
+});
+const date = new Intl.DateTimeFormat(locale, {
+  day: 'numeric',
+  month: 'short',
+  year: 'numeric',
+  timeZone: 'UTC',
+});
+const first = accountYears[0];
+const latest = accountYears.at(-1)!;
+const percent = (value: string) => printedNumber(value, locale) + t(' %', '%');
+const trend = (key: 'deficit' | 'debt') => {
+  const points = economyCurve(
+    accountYears.map(({ year, values }) => [
+      String(year),
+      String(values[key]),
+      '',
+    ]),
+    'A',
+    108,
+    32,
+    4,
+  )!.segments[0];
+  return {
+    path: points.map(({ x, y }) => x + ',' + y).join(' '),
+    last: points.at(-1)!,
+    series: points.map((p) => p.period + ' ' + percent(p.value)).join(', '),
+  };
+};
+
+const headings = {
+  hundred: [t('Sur 100 €', 'For every €100'), 'euro'],
+  perspectives: [
+    t('Deux chiffres, deux discours', 'Two figures, two stories'),
+    'markets',
+  ],
+  speech: [
+    t(
+      'Le chiffre au moment du discours',
+      'The figure at the time of the speech',
+    ),
+    'microphone',
+  ],
+};
+const { kind } = context;
+const [heading, icon] = headings[kind];
+---
+
+<a
+  href={href}
+  class="comparison-insight"
+  data-economy={kind}
+  title={
+    Astro.props.title ??
+    t(
+      'Voir la carte et ses sources sur la fiche',
+      'Open the chart and sources on the policy record',
+    )
+  }
+>
+  <span class="caption">
+    <Icon name={icon} />
+    <strong>{heading}</strong>
+    <Icon name="arrow" />
+  </span>
+  {context.kind === 'speech' ? (
+    <>
+      <span class="scope">
+        {en ? context.en.period : context.row.period}
+        {context.row.unit === '% du PIB' && t(' · % du PIB', ' · % of GDP')}
+      </span>
+      <span class="figures">
+        {[
+          [
+            context.row.reference.title.split(' · ')[0],
+            context.row.reference.date!,
+            context.row.observed,
+          ],
+          [
+            en ? context.en.speaker : context.row.speaker,
+            context.row.statement.date!,
+            context.row.claimed,
+          ],
+        ].map(([label, day, value]) => (
+          <span class="figure">
+            <strong>{label}</strong>
+            <b>
+              {context.row.unit === 'Md€'
+                ? t(
+                    printedNumber(value, locale) + ' Md€',
+                    '€' + printedNumber(value, locale) + 'bn',
+                  )
+                : percent(value)}
+            </b>
+            <time datetime={day}>{date.format(new Date(day))}</time>
+          </span>
+        ))}
+      </span>
+    </>
+  ) : (
+    <>
+      <span class="scope">
+        {kind === 'hundred'
+          ? t('Dépenses publiques en France', 'Public spending in France')
+          : t('France · % du PIB en ', 'France · % of GDP in ') + latest.year}
+      </span>
+      {kind === 'hundred' ? (
+        <span class="funding">
+          <svg viewBox="0 0 64 64" aria-hidden="true">
+            <g transform="rotate(-90 32 32)" fill="none" stroke-width="9">
+              <circle cx="32" cy="32" r="26" stroke="currentColor" />
+              <circle
+                cx="32"
+                cy="32"
+                r="26"
+                pathLength="100"
+                stroke="var(--gap)"
+                stroke-dasharray={latest.gap + ' 100'}
+              />
+            </g>
+          </svg>
+          <span class="figures">
+            <span class="figure">
+              {t('Recettes', 'Revenue')}
+              <b>{euros.format(latest.covered)}</b>
+            </span>
+            <span class="figure">
+              {t('Déficit', 'Deficit')}
+              <b>{euros.format(latest.gap)}</b>
+            </span>
+          </span>
+        </span>
+      ) : (
+        <span class="figures">
+          {(['deficit', 'debt'] as const).map((key) => {
+            const { path, last, series } = trend(key);
+            return (
+              <span class="figure">
+                {key === 'deficit'
+                  ? t('Déficit', 'Deficit')
+                  : t('Dette', 'Debt')}
+                <b>{percent(last.value)}</b>
+                <svg viewBox="0 0 108 32" role="img" aria-label={series}>
+                  <polygon
+                    points={'4,31 ' + path + ' 104,31'}
+                    fill="currentColor"
+                    opacity=".1"
+                  />
+                  <polyline
+                    points={path}
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.4"
+                    stroke-linejoin="round"
+                  />
+                  <circle cx={last.x} cy={last.y} r="3.6" fill="currentColor" />
+                </svg>
+              </span>
+            );
+          })}
+        </span>
+      )}
+      <span class="source">
+        Insee · {kind === 'perspectives' && first.year + ' → '}
+        {latest.year}
+        {latest.status === 'provisional' && t(' provisoire', ' provisional')}
+      </span>
+    </>
+  )}
+</a>
+<style>
+  .comparison-insight {
+    --tone: light-dark(#046e64, #83e3d4);
+    --gap: light-dark(#ae4516, #ffb389);
+    --rule: color-mix(in srgb, var(--tone) 24%, var(--white));
+    display: grid;
+    min-width: 0;
+    container-type: inline-size;
+    padding: 0.72rem;
+    color: var(--ink);
+    border: 1px solid var(--rule);
+    border-radius: 0.7rem;
+    background: linear-gradient(
+      125deg,
+      color-mix(in srgb, var(--tone) 8%, var(--white)),
+      var(--white)
+    );
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    font: 520 0.8rem/1.3 var(--sans);
+    font-variant-numeric: tabular-nums;
+  }
+  :global(.measure-content) > .comparison-insight {
+    margin-block: 0.65rem;
+  }
+  :global(.measure-list .measure-content) > .comparison-insight {
+    margin-top: 0;
+  }
+  [data-economy='perspectives'] {
+    --tone: light-dark(#245991, #a5ceff);
+  }
+  [data-economy='speech'] {
+    --tone: light-dark(#604492, #d6bcff);
+  }
+  .comparison-insight:is(:hover, :focus-visible) {
+    border-color: var(--tone);
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .caption {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.88rem;
+    letter-spacing: -0.015em;
+  }
+  .caption :global(.icon) {
+    flex: none;
+    color: var(--tone);
+    width: 1rem;
+    height: 1rem;
+  }
+  .caption :global(.icon:last-child) {
+    margin-left: auto;
+  }
+  .scope,
+  .source,
+  time {
+    font-size: 0.73rem;
+    color: var(--muted);
+  }
+  .scope {
+    margin: 0.25rem 0 0.55rem;
+  }
+  .source {
+    margin-top: 0.45rem;
+  }
+  .funding {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+  }
+  .funding > svg {
+    width: 20%;
+    max-width: 3.75rem;
+  }
+  .figures {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .figure {
+    display: grid;
+    align-content: start;
+    gap: 0.1rem;
+    min-width: 0;
+    padding-right: 0.45rem;
+  }
+  .figure + .figure {
+    --tone: var(--gap);
+    padding: 0 0 0 0.7rem;
+    border-left: 1px solid var(--rule);
+  }
+  b,
+  svg {
+    color: var(--tone);
+  }
+  b {
+    font: 680 clamp(1.05rem, 6.2cqi, 1.42rem)/1.2 var(--sans);
+    letter-spacing: -0.04em;
+  }
+  .figure svg {
+    width: 100%;
+    max-width: 8rem;
+    height: auto;
+  }
+  @container (min-width: 27rem) {
+    .figure:has(svg) {
+      grid-template-columns: auto 1fr;
+      column-gap: 0.6rem;
+    }
+    .figure svg {
+      grid-column: 2;
+      grid-row: 1 / 3;
+      place-self: center;
+    }
+  }
+  @container (max-width:15rem) {
+    .funding {
+      gap: 0.4rem;
+    }
+    .figure + .figure {
+      padding-left: 0.4rem;
+    }
+    .figure:first-child {
+      padding-right: 0.25rem;
+    }
+    b {
+      font-size: 0.96rem;
+    }
+  }
+  @container (max-width:12rem) {
+    .figures {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.5rem;
+    }
+    .figure + .figure {
+      padding: 0.4rem 0 0;
+      border-left: 0;
+      border-top: 1px solid var(--rule);
+    }
+    .caption :global(.icon:first-child) {
+      display: none;
+    }
+  }
+</style>

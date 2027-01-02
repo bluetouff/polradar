@@ -1,4 +1,5 @@
 ---
+import { commissionNoticeLink } from '../../../lib/commission-notice-link.mjs';
 import Base from '../../../layouts/Base.astro';
 import RadarCitationReading from '../../../components/RadarCitationReading.astro';
 import VerifierPhrase from '../../../components/VerifierPhrase.astro';
@@ -103,7 +104,10 @@ const request = {
           contredire « toujours ».
         </strong>{' '}
         {changement.temoin.description}.{' '}
-        <a href={changement.temoin.source} rel="noreferrer">
+        <a
+          href={commissionNoticeLink(changement.temoin.source)}
+          rel="noreferrer"
+        >
           {changement.temoin.institut} ·{' '}
           {changement.temoin.titre.replace('Premier tour · ', '')} ↗
         </a>

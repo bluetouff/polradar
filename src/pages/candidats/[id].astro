@@ -1,9 +1,15 @@
 ---
+import { sourceDestination } from '../../lib/source-destination.mjs';
 import ReadingIndex from '../../components/ReadingIndex.astro';
 import PagedResults from '../../components/PagedResults.astro';
 import Base from '../../layouts/Base.astro';
 import MeasureCard from '../../components/MeasureCard.astro';
 import CandidateProgrammeOverview from '../../components/CandidateProgrammeOverview.astro';
+import EconomyContext from '../../components/EconomyContext.astro';
+import CandidateChartFilter from '../../components/CandidateChartFilter.astro';
+import EconomyPreview from '../../components/EconomyPreview.astro';
+import { measurePreviews } from '../../lib/measure-previews';
+import { candidateEconomy } from '../../lib/economy-context';
 import CandidateProfileHeading from '../../components/CandidateProfileHeading.astro';
 import CandidateProfileNav from '../../components/CandidateProfileNav.astro';
 import SourceLinks from '../../components/SourceLinks.astro';
@@ -53,6 +59,7 @@ const records = measures.filter(
   (measure) => measure.candidate === candidate.id,
 );
 const current = records.filter((record) => record.scope !== 'archive');
+const economyContext = candidateEconomy(candidate, current, 'fr');
 const archives = records.filter((record) => record.scope === 'archive');
 const currentScopes = [
   ['campagne', 'campagne'],
@@ -150,6 +157,7 @@ const searchProfile = searchProfiles[candidate.id];
     </a>
   </CandidateProfileHeading>
   <CandidateProfileNav
+    hasEconomy={!!economyContext}
     {candidate}
     proposalsHref="#mesures-du-candidat"
     compareHref={`/comparer/?c=${candidate.id}${candidate.withdrawnOn ? '&archives=1' : ''}`}
@@ -239,6 +247,11 @@ const searchProfile = searchProfiles[candidate.id];
       <span id="mesures-du-profil" aria-hidden="true"></span>
       {current.length ? (
         <PagedResults total={current.length} footerOnly>
+          <CandidateChartFilter
+            slot="filters"
+            language="fr"
+            controls="resultats"
+          />
           <div data-document-list>
             {documented.map((theme) => (
               <section
@@ -255,9 +268,27 @@ const searchProfile = searchProfiles[candidate.id];
                   </span>
                 </header>
                 <div class="measure-list">
-                  {theme.items.map((item) => (
-                    <MeasureCard measure={item} level="h4" sourceFirst />
-                  ))}
+                  {theme.items.map((item) => {
+                    const context = measurePreviews.get(
+                      'mesure-' + item.id,
+                    )?.context;
+                    return (
+                      <MeasureCard
+                        measure={item}
+                        level="h4"
+                        sourceFirst
+                        onProfile
+                      >
+                        {context && (
+                          <EconomyPreview
+                            language="fr"
+                            {context}
+                            href={`/mesures/${item.id}/#repere-economique`}
+                          />
+                        )}
+                      </MeasureCard>
+                    );
+                  })}
                 </div>
               </section>
             ))}
@@ -307,8 +338,12 @@ const searchProfile = searchProfiles[candidate.id];
                   <ol>
                     {review.units.map((unit) => (
                       <li>
-                        <a href={unit.sourceUrl} rel="noreferrer">
-                          {unit.title} ↗
+                        <a
+                          href={sourceDestination(unit.sourceUrl)}
+                          rel="noreferrer"
+                        >
+                          {unit.title}
+                          {sourceDestination(unit.sourceUrl) && ' ↗'}
                         </a>
                         {unit.review === 'sans-engagement-precis' && (
                           <small>Sans engagement précis</small>
@@ -420,6 +455,9 @@ const searchProfile = searchProfiles[candidate.id];
           </div>
         </dl>
       </div>
+      {economyContext && (
+        <EconomyContext context={economyContext} language="fr" />
+      )}
       <CandidateProgrammeOverview records={current} />
       {internationalQuestions.length > 0 && (
         <details class="profile-topic-index">

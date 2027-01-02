@@ -1,6 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import Icon from './Icon.astro';
+import EconomySpeechTimeline from './EconomySpeechTimeline.astro';
+import { debateClaims } from '../lib/economy-insights.mjs';
 import { statements } from '../lib/economy-data';
 import { economicStatementTools, printedNumber } from '../lib/economy.mjs';
 import { candidateById, formatDate, measureById, themeById } from '../lib/data';
@@ -204,6 +206,18 @@ const cases = [...statements].sort((a, b) =>
                 </div>
               )}
             </dl>
+            {debateClaims.includes(row.id) && (
+              <details class="claim-timeline">
+                <summary>
+                  {t(
+                    'Le chiffre au moment du discours',
+                    'The figure at the time of the speech',
+                  )}{' '}
+                  · 2026
+                </summary>
+                <EconomySpeechTimeline claim={row} {language} />
+              </details>
+            )}
             <footer class="economy-links">
               <a href={row.reference.url} rel="noreferrer">
                 <span lang={english ? 'fr' : undefined}>
@@ -284,6 +298,18 @@ const cases = [...statements].sort((a, b) =>
 </Base>
 
 <style>
+  .claim-timeline {
+    max-width: 32rem;
+    color: var(--ink);
+    margin-bottom: 0.8rem;
+  }
+  .claim-timeline summary {
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding-block: 0.45rem;
+    cursor: pointer;
+    color: light-dark(#604492, #d6bcff);
+  }
   .economy-statement-source {
     overflow-wrap: anywhere;
   }

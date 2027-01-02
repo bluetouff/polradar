@@ -83,17 +83,25 @@ async function readBlock<T>(index: Index, position: number) {
   return blockRows[position % index.blockSize] as T;
 }
 
-export function selection(index: Index, filters: URLSearchParams) {
+export function selection(
+  index: Index,
+  filters: URLSearchParams,
+  chartPositions?: Set<number>,
+) {
   const options = Object.fromEntries(filters);
   const positions: number[] = [];
+  const charts: number[] = [];
   const totals = new Map<string, number>();
   index.filters.forEach((row, i) => {
     if (matchesSearchFilters(row, options)) {
-      positions.push(i + (index.offsets?.[i] ?? 0));
+      const position = i + (index.offsets?.[i] ?? 0);
+      if (chartPositions?.has(i)) charts.push(position);
+      else if (chartPositions && options.charts === '1') return;
+      positions.push(position);
       if (row.type) totals.set(row.type, (totals.get(row.type) ?? 0) + 1);
     }
   });
-  return { positions, types: [...totals] };
+  return { positions, types: [...totals], charts };
 }
 
 export async function filterPage<T>(
@@ -106,7 +114,7 @@ export async function filterPage<T>(
   const rows = await Promise.all(
     positions.slice(range.start, range.end).map((i) => readBlock<T>(index, i)),
   );
-  return { range, rows, types };
+  return { range, rows, types, chartCount: matches.charts.length };
 }
 
 // Free text needs all ranking fields. Explicit exports need every matching

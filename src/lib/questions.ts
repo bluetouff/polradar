@@ -886,6 +886,7 @@ const additions: Definition[] = [
       'glucksmann-renforcer-pret-a-taux-zero-acces-propriete-v1',
       'glucksmann-developper-bail-reel-solidaire-acces-propriete-v1',
       'bouamrane-baisser-tva-construction-accession-v1',
+      'attal-achat-en-deux-temps-v2',
       'attal-ref-faciliter-achat-logement-social-locataire-v1',
     ],
   },
@@ -1566,6 +1567,10 @@ const additions: Definition[] = [
       'retailleau-lr-logement-contrats-trajectoire-bassins-vie-v1',
       'attal-ref-renforcer-incitations-maires-construction-logements-v1',
     ],
+    related: {
+      label: 'Suivre le projet de loi logement au Parlement',
+      href: '/breves/lecornu-logement-nouvelle-lecture-senat/',
+    },
   },
   {
     id: 'logement-recours-urbanisme',
@@ -1696,6 +1701,10 @@ const additions: Definition[] = [
       'polony-projet-parquet-national-et-filiere-crimes-sexuels-v1',
       'polony-projet-former-professionnels-protection-enfance-v1',
     ],
+    related: {
+      label: 'Comprendre l’aide sociale à l’enfance et le projet de loi',
+      href: '/dossiers/protection-enfance-decisions-chiffres/',
+    },
   },
   {
     id: 'social-lutte-solitude',
@@ -2044,6 +2053,7 @@ const additions: Definition[] = [
       'crédit immobilier prêt taux portabilité transfert achat résidence principale accession bancaire banque emprunt',
     versions: [
       'retailleau-campagne-transfert-credit-entre-logements-familles-v1',
+      'attal-achat-en-deux-temps-v2',
     ],
   },
   {
@@ -2278,6 +2288,7 @@ const additions: Definition[] = [
       'branco-voie-rearmement-telecoms-par-acquisitions-v1',
       'branco-voie-creer-filiere-robotique-v1',
       'branco-voie-plan-calcul-stmicro-riscv-v1',
+      'attal-travail-puissance-calcul-v3',
       'branco-voie-maitrise-composants-logiciels-intermediaires-v1',
       'branco-voie-tsmc-filiere-euv-v1',
       'branco-voie-poles-numeriques-toulouse-lorraine-v1',
@@ -3123,6 +3134,8 @@ const additions: Definition[] = [
       'polony-psychiatrie-remunerer-pairs-aidants-v1',
       'polony-psychiatrie-transition-jeunes-16-25-ans-v1',
       'renaissance-pouvoir-consulter-un-professionnel-de-sante-mentale-deux-fois-avant-ses-18-v1',
+      'attal-assouplir-mon-soutien-psy-remboursement-v1',
+      'attal-recruter-infirmieres-scolaires-sante-mentale-v1',
     ],
   },
   {
@@ -4281,6 +4294,8 @@ const additions: Definition[] = [
       'tinland-duree-mandats-conseils-municipaux-v1',
       'tinland-evaluation-citoyenne-elus-locaux-v1',
       'rohou-executifs-territoriaux-suffrage-direct-v1',
+      'lisnard-consulter-elus-provinces-referendum-v1',
+      'lisnard-article-72-reglements-application-v1',
     ],
   },
   {
@@ -4418,6 +4433,7 @@ const additions: Definition[] = [
     terms: 'quinquennat septennat durée du mandat présidentiel',
     versions: [
       'branco-retablir-un-mandat-presidentiel-de-sept-ans-v1',
+      'lisnard-retablir-septennat-presidentiel-v3',
       'herlin-septennat-v1',
       'dlf-septennat-referendum-revocatoire-v1',
       'asselineau-soumettre-retour-septennat-au-referendum-v1',
@@ -4498,6 +4514,7 @@ const additions: Definition[] = [
     terms: 'coopération internationale industrie Chine technologie recherche',
     versions: [
       'roussel-institutions-cooperation-recherche-ia-v1',
+      'attal-europe-politique-ia-commune-v2',
       'asselineau-developper-cooperation-industrielle-avec-chine-v1',
     ],
   },
@@ -9395,6 +9412,7 @@ const additionalAnswers: Record<string, string[]> = {
     'retailleau-campagne-deployer-brs-location-accession-v1',
     'place-publique-developper-bail-reel-solidaire-a-grande-echelle-v1',
     'villepin-banque-publique-logement-v1',
+    'attal-achat-en-deux-temps-v2',
     'philippe-exonerer-de-droits-de-mutation-le-premier-achat-immobilier-avant-35-ans-v1',
     'dlf-pret-accession-classes-moyennes-v2',
     'melenchon-credit-acquisition-clauses-antispeculatives-v1',
@@ -9455,6 +9473,7 @@ const additionalAnswers: Record<string, string[]> = {
     'renaissance-climat-caisse-amortissement-dette-ecologique-v1',
   ],
   'sante-sante-mentale': [
+    'attal-prelevement-reseaux-sociaux-sante-mentale-jeunes-v1',
     'agnelli-pr-20c813-v1',
     'agnelli-pr-b6ee02-v1',
     'mourguy-udg-service-public-pedopsychiatrie-entree-maternelle-v1',
@@ -9771,7 +9790,7 @@ const additionalAnswers: Record<string, string[]> = {
     'groupe-rn-ia-charte-mondiale-onu-v1',
     'groupe-rn-ia-abroger-partiellement-ai-act-v1',
     'groupe-rn-ia-derogation-rgpd-entrainement-ia-v1',
-    'attal-regulation-internationale-ia-v1',
+    'attal-regulation-internationale-ia-v2',
     'bonnal-allegement-reglement-europeen-ia-v1',
     'retailleau-lr-loi-execution-ia-derogations-limitees-v1',
   ],
@@ -12547,6 +12566,8 @@ const scopedComplements: Record<string, Record<string, string>> = {
       'Le passage propose d’examiner les difficultés financières des universités et de la recherche avant de fixer les moyens.',
   },
   'numerique-centres-de-calcul': {
+    'attal-travail-puissance-calcul-v3':
+      'Le candidat associe le développement des centres de calcul à un prix de l’électricité stable pendant cinq ans. Il ne propose pas de seuil de consommation ou de règle d’implantation dans ce passage.',
     'hatchikian-groupe-national-du-numerique-cloud-centres-donnees-v1':
       'Le programme définit un opérateur public, sans fixer de norme environnementale ou technique.',
     'dubuisson-datacenters-souverains-outre-mer-v1':

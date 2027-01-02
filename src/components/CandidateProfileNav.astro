@@ -8,6 +8,7 @@ interface Props {
   proposalsHref: string;
   compareHref: string;
   language?: 'fr' | 'en';
+  hasEconomy?: boolean;
 }
 
 const { candidate, proposalsHref, compareHref, language = 'fr' } = Astro.props;
@@ -35,14 +36,26 @@ const documentsPath = en
     <slot />
   </div>
   <div class="profile-tools">
+    {Astro.props.hasEconomy && (
+      <a href={en ? '#economic-context' : '#repere-economique'}>
+        <Icon name="markets" />
+        {en ? 'Economy' : 'Économie'}
+      </a>
+    )}
     <a
       href={compareHref}
       aria-label={
-        en ? undefined : 'Comparer les propositions de ' + candidate.name
+        en
+          ? 'Compare policies'
+          : 'Comparer les propositions de ' + candidate.name
       }
     >
       <Icon name="exchange" />
-      {en ? 'Compare policies' : 'Comparer'}
+      {en
+        ? Astro.props.hasEconomy
+          ? 'Compare'
+          : 'Compare policies'
+        : 'Comparer'}
     </a>
     {(!en || !candidate.withdrawnOn) && (
       <FollowButton

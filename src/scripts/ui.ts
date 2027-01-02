@@ -130,6 +130,7 @@ export function measureCard(
   level: 'h3' | 'h4' = 'h3',
   version?: Corpus['versions'][number],
   scopeNote?: string,
+  context?: HTMLElement,
 ) {
   const candidate = data.candidates.find(
       (row) => row.id === measure.candidate,
@@ -173,7 +174,9 @@ export function measureCard(
   h.append(anchor(measure.title, measurePath + passage));
   content.append(meta, h);
   if (
-    (!compact || version) &&
+    (!compact ||
+      version ||
+      (context && !measure.metrics.length && !measure.amounts.length)) &&
     !sameSentence(measure.title, measure.description)
   )
     content.append(el('p', measure.description));
@@ -233,6 +236,7 @@ export function measureCard(
   }
   if (quantities.childElementCount) content.append(quantities);
   if (scopeNote) content.append(el('p', scopeNote));
+  if (context) content.append(context);
   content.append(links);
   article.append(symbol, content);
   return article;

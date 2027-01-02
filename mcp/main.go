@@ -89,6 +89,17 @@ func noteFailure(ctx context.Context, reason callFailure) {
 	}
 }
 
+func publicCorpusError(err error) error {
+	switch {
+	case errors.Is(err, context.Canceled):
+		return context.Canceled
+	case errors.Is(err, context.DeadlineExceeded):
+		return context.DeadlineExceeded
+	default:
+		return invalidCorpus
+	}
+}
+
 func register[I any](server *mcp.Server, data *store, name, description string, call func(*snapshot, I) (any, bool, error)) {
 	registerContext(server, data, name, description, func(c *snapshot, _ context.Context, args I) (any, bool, error) {
 		return call(c, args)
@@ -108,7 +119,8 @@ func registerContext[I any](server *mcp.Server, data *store, name, description s
 		}
 		c, release, err := data.borrow(ctx)
 		if err != nil {
-			if !errors.Is(err, context.Canceled) && !errors.Is(err, context.DeadlineExceeded) {
+			err = publicCorpusError(err)
+			if err == invalidCorpus {
 				noteFailure(ctx, dataUnavailable)
 			}
 			return nil, output{}, err
@@ -127,8 +139,10 @@ func registerContext[I any](server *mcp.Server, data *store, name, description s
 				err = fmt.Errorf("%w Reprenez la première page sans offset, avec la revisionDuSite de la métadonnée d’erreur dans expectedRevision. À défaut, consultez polradar_corpus.", err)
 			case errors.Is(err, invalidCorpus):
 				noteFailure(ctx, dataUnavailable)
+				err = invalidCorpus
 			case errors.Is(err, context.Canceled), errors.Is(err, context.DeadlineExceeded):
 				noteFailure(ctx, unknownFailure)
+				err = publicCorpusError(err)
 			default:
 				noteFailure(ctx, invalidArguments)
 			}
@@ -274,6 +288,15 @@ func acceptsMCP(values []string) bool {
 	return jsonOK && streamOK
 }
 
+func acceptsJSONBody(header http.Header) bool {
+	if len(header.Values("Content-Type")) != 1 || len(header.Values("Content-Encoding")) != 0 {
+		return false
+	}
+	media, params, err := mime.ParseMediaType(header.Get("Content-Type"))
+	return err == nil && media == "application/json" &&
+		(len(params) == 0 || len(params) == 1 && strings.EqualFold(params["charset"], "utf-8"))
+}
+
 func handler(data *store, activity *usage) http.Handler {
 	transport := protocol(data, activity)
 	limit := new(limits)
@@ -363,8 +386,7 @@ func handler(data *store, activity *usage) http.Handler {
 			json.NewEncoder(w).Encode(v)
 			return
 		}
-		media, params, err := mime.ParseMediaType(r.Header.Get("Content-Type"))
-		if err != nil || media != "application/json" || (params["charset"] != "" && !strings.EqualFold(params["charset"], "utf-8")) || r.Header.Get("Content-Encoding") != "" {
+		if !acceptsJSONBody(r.Header) {
 			w.WriteHeader(415)
 			return
 		}

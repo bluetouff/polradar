@@ -1,0 +1,15 @@
+---
+import Engagements from '../index.astro';
+import { illustratedDossiers } from '../../../lib/dossier-charts';
+import { pagesFor } from '../../../lib/pagination';
+
+export function getStaticPaths() {
+  if (!illustratedDossiers.length) return [];
+  return pagesFor(illustratedDossiers.length).map((page) => ({
+    params: { page: page === 1 ? undefined : 'page/' + page },
+    props: { page },
+  }));
+}
+---
+
+<Engagements page={Astro.props.page} chartsOnly />

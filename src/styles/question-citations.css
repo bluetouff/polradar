@@ -1,0 +1,29 @@
+.q-byline,
+.q-citations small {
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+.q-citations {
+  margin-top: 0.75rem;
+}
+.q-citations summary,
+.q-coverage summary {
+  cursor: pointer;
+  min-height: 32px;
+  color: var(--accent);
+  font-size: 0.88rem;
+  font-weight: 650;
+}
+.q-citations div {
+  margin: 0.55rem 0;
+  padding: 0.65rem 0.85rem;
+  border-left: 3px solid var(--carbon-edge, #8fb2ba);
+  background: var(--carbon-raised, #e7eff1);
+}
+.q-citations p,
+.q-citations a {
+  font-size: 0.82rem;
+}
+.q-citations small {
+  display: block;
+}

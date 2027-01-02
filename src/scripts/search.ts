@@ -1,6 +1,9 @@
+import { sourceDestination } from '../lib/source-destination.mjs';
 import { municipalSearch } from './municipal-search';
 import { catalogue } from './catalogue';
 import { compactSearch } from './search-worker-client';
+import { catalogueInsight, chartIds, hasChart } from './search-insight';
+import { chartPositions, updateChartFilter } from './search-charts';
 import { documentaryAnswer } from './answer-results';
 import { takeSearchHandoff } from './search-handoff';
 import { searchContext, searchStep, serializedFilters } from './search-context';
@@ -15,6 +18,7 @@ import {
   searchResultLabel,
 } from '../lib/search-kinds';
 import type { SearchEntry } from '../lib/search';
+import type { Measure } from '../lib/data';
 const form = document.querySelector<HTMLFormElement>('#search-form')!,
   results = document.querySelector<HTMLElement>('#search-results')!,
   count = document.querySelector<HTMLElement>('#search-count')!;
@@ -37,6 +41,10 @@ document.querySelector('#search-adjust')!.addEventListener('click', () => {
   queryInput.focus();
   queryInput.select();
 });
+const chartLabel = document.querySelector<HTMLLabelElement>(
+  '#search-chart-filter',
+)!;
+const chartsOnly = chartLabel.querySelector('input')!;
 const typeNav = document.querySelector<HTMLElement>('#search-types')!;
 const typeSelect = form.querySelector<HTMLSelectElement>('[name=type]')!;
 const queryInput = form.querySelector<HTMLInputElement>('#search-query')!;
@@ -288,6 +296,10 @@ function searchView() {
           : input.value.trim(),
     );
   }
+  if (chartsOnly.checked) {
+    state.set('charts', '1');
+    names.push('Avec graphique');
+  }
   return { state, title: names.filter(Boolean).join(' · ') };
 }
 
@@ -310,6 +322,7 @@ const selection = catalogue<SearchEntry>({
   count,
   discovery,
   localHistory: true,
+  refinement: chartsOnly,
   initialQuery,
   onSubmit: requestAnswer,
   onRestore: restoreAnswer,
@@ -332,7 +345,13 @@ const selection = catalogue<SearchEntry>({
     renderFilters();
     toolbar.hidden = state === 'discovery';
   },
-  onResults(rows, types) {
+  onResults(rows, types, chartCount) {
+    const initial = discovery.hidden && !searchView().state.size;
+    updateChartFilter(
+      chartLabel,
+      chartCount ??
+        (initial ? chartPositions.size : rows.filter(hasChart).length),
+    );
     const summary = document.querySelector<HTMLElement>('.search-context')!;
     summary.hidden = !discovery.hidden;
     const query = queryInput.value.trim();
@@ -406,41 +425,65 @@ const selection = catalogue<SearchEntry>({
           const { filterIndex, filterPage, selection } =
             await import('./filter-data');
           const index = await filterIndex();
-          const result = await filterPage<{ fr: SearchEntry }>(
-            index,
-            selection(index, filters),
-            page,
-          );
-          return { ...result, rows: result.rows.map((row) => row.fr) };
+          const result = await filterPage<
+            { fr: SearchEntry } & Partial<
+              Pick<Measure, 'scope' | 'description'>
+            >
+          >(index, selection(index, filters, chartPositions), page);
+          // Filtered measures share their block with the full proposal. The
+          // short search excerpt omits its scope and can cut off the figure.
+          return {
+            ...result,
+            rows: result.rows.map(({ fr, scope, description }) =>
+              fr.type === 'mesure' && scope
+                ? { ...fr, scope, summary: description }
+                : fr,
+            ),
+          };
         }
       : undefined,
-  loadPage: compactSearch(),
-  select: (entries, params) =>
-    filterEntries(entries, {
+  loadPage: compactSearch(chartIds),
+  select: (entries, params) => {
+    const matches = filterEntries(entries, {
       ...Object.fromEntries(params),
       q: documentaryKeywords(params.get('q') ?? ''),
-    }),
+    });
+    return params.get('charts') === '1' ? matches.filter(hasChart) : matches;
+  },
   card: (entry) => {
     const article = el('article', undefined, 'advanced-result');
     const symbol = el('span', undefined, 'result-symbol');
     symbol.append(icon(searchIcon(entry.type, entry.theme)));
-    const body = el('div'),
-      h2 = el('h2'),
-      link = anchor(entry.title, entry.url);
-    if (entry.url.startsWith('https:')) {
-      link.target = '_blank';
-      link.rel = 'noopener noreferrer';
+    const body = el('div');
+    const h2 = el('h2');
+    const href = sourceDestination(entry.url);
+    if (href) {
+      const link = anchor(entry.title, href);
+      if (href.startsWith('https:')) {
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+      }
+      h2.append(link);
+    } else {
+      h2.textContent = entry.title;
     }
-    h2.append(link);
     const summary = entry.summary ?? entry.text;
+    const insight = catalogueInsight(entry);
     body.append(
       el('p', searchResultLabel(entry), 'result-meta'),
       h2,
-      el('p', summary.slice(0, 220) + (summary.length > 220 ? '…' : '')),
+      el(
+        'p',
+        insight || summary.length <= 220
+          ? summary
+          : summary.slice(0, 220) + '…',
+      ),
     );
     const arrow = el('span', '↗');
     arrow.setAttribute('aria-hidden', 'true');
-    article.append(symbol, body, arrow);
+    article.append(symbol, body);
+    if (href) article.append(arrow);
+    if (insight) article.append(insight);
     return article;
   },
 });

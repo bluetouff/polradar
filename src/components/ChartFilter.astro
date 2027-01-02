@@ -1,0 +1,95 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  language: 'fr' | 'en';
+  id?: string;
+  controls?: string;
+  form?: string;
+  count?: number;
+  link?: { href: string; active: boolean; count: number };
+}
+const { language, id, controls, form, link, count } = Astro.props;
+const label = language === 'en' ? 'With charts' : 'Avec graphique';
+const remove = language === 'en' ? 'Remove filter' : 'Retirer le filtre';
+---
+
+{link ? (
+  <a
+    {id}
+    class:list={['chart-filter', { active: link.active }]}
+    href={link.href}
+    aria-label={
+      link.active ? label + ' ' + link.count + ' · ' + remove : undefined
+    }
+  >
+    <Icon name="markets" />
+    {label}
+    <span>{link.count}</span>
+    {link.active && <b aria-hidden="true">×</b>}
+  </a>
+) : (
+  <label class="chart-filter" {id} hidden={count === undefined}>
+    <input
+      type="checkbox"
+      {form}
+      name={form ? 'charts' : undefined}
+      value="1"
+      aria-controls={controls}
+    />
+    <Icon name="markets" />
+    {label}
+    <span>{count}</span>
+    <slot />
+  </label>
+)}
+
+<style>
+  .chart-filter {
+    display: inline-flex;
+    justify-self: start;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+    margin-inline-end: auto;
+    min-height: 2.5rem;
+    padding: 0.35rem 0.6rem;
+    border: 1px solid var(--line);
+    border-radius: 0.55rem;
+    background: var(--light);
+    color: var(--ink);
+    font: 600 0.87rem/1.3 var(--sans);
+    cursor: pointer;
+  }
+  a.chart-filter {
+    text-decoration: none;
+  }
+  a.chart-filter:hover {
+    border-color: currentColor;
+  }
+  .chart-filter b {
+    font: 500 1.15rem/1 var(--sans);
+  }
+  .chart-filter.active,
+  .chart-filter:has(:checked) {
+    background: #143b43;
+    color: white;
+  }
+  .chart-filter input {
+    margin: 0;
+    inline-size: 1rem;
+    block-size: 1rem;
+    accent-color: #046e64;
+  }
+  .chart-filter:focus-within {
+    outline: 2px solid var(--ink);
+    outline-offset: 3px;
+  }
+  .chart-filter span {
+    border-radius: 0.3rem;
+    background: #d7eee6;
+    color: #174e43;
+    padding: 0.1rem 0.4rem;
+    font-variant-numeric: tabular-nums;
+  }
+</style>

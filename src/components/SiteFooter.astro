@@ -1,4 +1,5 @@
 ---
+import PublisherLinks from './PublisherLinks.astro';
 import FooterShortcuts from './FooterShortcuts.astro';
 import Icon from './Icon.astro';
 import SupportLink from './SupportLink.astro';
@@ -56,6 +57,7 @@ const legacySection = new Map([
       )}
     </div>
     <FooterShortcuts {language} />
+    <PublisherLinks {language} />
     <nav
       class="footer-columns"
       aria-label={english ? 'Site directory' : 'Plan du site'}

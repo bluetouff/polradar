@@ -1,6 +1,8 @@
 ---
+import { sourceDestination } from '../lib/source-destination.mjs';
 import Base from '../layouts/Base.astro';
 import BriefCards from './BriefCards.astro';
+import BriefChartFilter from './BriefChartFilter.astro';
 import Icon from './Icon.astro';
 import type { briefEditions } from '../lib/brief-editions';
 import { campaignBriefs } from '../lib/briefs';
@@ -134,6 +136,7 @@ const items = en
         ? [
             {
               article: {
+                id: article.id,
                 data: {
                   title: copy.title,
                   description: copy.description,
@@ -275,7 +278,9 @@ const contents = [
       {t('Brèves de campagne', 'Campaign briefs')}
     </h2>
     {items.length > 0 ? (
-      <BriefCards items={items} language={language} lead />
+      <BriefChartFilter {language} items={items}>
+        <BriefCards items={items} language={language} lead />
+      </BriefChartFilter>
     ) : (
       <p>
         {t(
@@ -392,7 +397,7 @@ const contents = [
             <a href={t('/agenda/#', '/en/campaign-agenda/#') + e.id}>
               {t('Agenda', 'Campaign agenda')}
             </a>{' '}
-            · <a href={sourceById(e.source).url}>Source</a>
+            · <a href={sourceDestination(sourceById(e.source).url)}>Source</a>
           </li>
         ))}
       </ul>

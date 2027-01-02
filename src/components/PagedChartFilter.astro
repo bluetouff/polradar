@@ -1,0 +1,64 @@
+---
+import ChartFilter from './ChartFilter.astro';
+import { pageRange } from '../lib/pagination';
+
+interface Props {
+  language: 'fr' | 'en';
+  destination: string;
+  id?: string;
+  page: number;
+  total: number;
+  count: number;
+  active: boolean;
+}
+const {
+  language,
+  destination,
+  id = 'topic-chart-filter',
+  page,
+  total,
+  count,
+  active,
+} = Astro.props;
+const from = !active && page > 1 ? '?fromPage=' + page : '';
+const href = destination + from + '#resultats';
+---
+
+{count > 0 && (
+  <div
+    data-paged-charts
+    data-pages={active ? pageRange(total).pages : undefined}
+  >
+    <ChartFilter {language} {id} link={{ href, active, count }} />
+  </div>
+)}
+
+<script>
+  import { pagePath } from '../lib/pagination';
+
+  // Carry only a valid page number. All destinations come from the static directory.
+  const toolbar = document.querySelector<HTMLElement>(
+    '[data-paged-charts][data-pages]',
+  );
+  const from = Number(new URLSearchParams(location.search).get('fromPage'));
+  if (
+    toolbar &&
+    Number.isSafeInteger(from) &&
+    from > 1 &&
+    from <= Number(toolbar.dataset.pages)
+  ) {
+    const clear = toolbar.querySelector<HTMLAnchorElement>('a.chart-filter')!;
+    clear.pathname = pagePath(clear.pathname, from);
+    for (const link of toolbar
+      .closest('[data-paged-results]')!
+      .querySelectorAll<HTMLAnchorElement>('[data-pager] a[data-page]')) {
+      link.search = '?fromPage=' + from;
+    }
+  }
+</script>
+
+<style>
+  [data-paged-charts] {
+    margin-block: 0.75rem;
+  }
+</style>

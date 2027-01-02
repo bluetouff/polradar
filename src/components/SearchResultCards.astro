@@ -1,5 +1,8 @@
 ---
+import { sourceDestination } from '../lib/source-destination.mjs';
 import Icon from './Icon.astro';
+import EconomyPreview from './EconomyPreview.astro';
+import { measurePreviews } from '../lib/measure-previews';
 import { searchIcon, searchResultLabel } from '../lib/search-kinds';
 import type { SearchEntry } from '../lib/search';
 interface Props {
@@ -8,29 +11,41 @@ interface Props {
 const { entries } = Astro.props;
 ---
 
-{entries.map((entry) => (
-  <article class="advanced-result">
-    <span class="result-symbol">
-      <Icon name={searchIcon(entry.type, entry.theme)} />
-    </span>
-    <div>
-      <p class="result-meta">{searchResultLabel(entry)}</p>
-      <h2>
-        <a
-          href={entry.url}
-          target={entry.url.startsWith('https:') ? '_blank' : undefined}
-          rel={
-            entry.url.startsWith('https:') ? 'noopener noreferrer' : undefined
-          }
-        >
-          {entry.title}
-        </a>
-      </h2>
-      <p>
-        {(entry.summary ?? entry.text).slice(0, 220)}
-        {(entry.summary ?? entry.text).length > 220 ? '…' : ''}
-      </p>
-    </div>
-    <span aria-hidden="true">↗</span>
-  </article>
-))}
+{entries.map((entry) => {
+  const preview = entry.type === 'mesure' && measurePreviews.get(entry.id);
+  const summary = entry.summary ?? entry.text;
+  return (
+    <article class="advanced-result">
+      <span class="result-symbol">
+        <Icon name={searchIcon(entry.type, entry.theme)} />
+      </span>
+      <div>
+        <p class="result-meta">{searchResultLabel(entry)}</p>
+        <h2>
+          <a
+            href={sourceDestination(entry.url)}
+            target={entry.url.startsWith('https:') ? '_blank' : undefined}
+            rel={
+              entry.url.startsWith('https:') ? 'noopener noreferrer' : undefined
+            }
+          >
+            {entry.title}
+          </a>
+        </h2>
+        <p>
+          {preview || summary.length <= 220
+            ? summary
+            : summary.slice(0, 220) + '…'}
+        </p>
+      </div>
+      <span aria-hidden="true">↗</span>
+      {preview && (
+        <EconomyPreview
+          language="fr"
+          context={preview.context}
+          href={entry.url + '#repere-economique'}
+        />
+      )}
+    </article>
+  );
+})}

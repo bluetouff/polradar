@@ -3,6 +3,7 @@ import { englishDocumentAuthor } from '../lib/english-document-author.mjs';
 import { collectiveLabel } from '../lib/attribution.mjs';
 import Base from '../layouts/Base.astro';
 import Icon from './Icon.astro';
+import DigitalSectionNav from './DigitalSectionNav.astro';
 import PagedResults from './PagedResults.astro';
 import { digitalTopics } from '../lib/digital-data';
 import { scopes } from '../lib/data';
@@ -61,6 +62,7 @@ const expressionCandidates = isExpression
     <span>/</span>
     <span>{copy(selection.label)}</span>
   </div>
+  <DigitalSectionNav {language} active="topics" />
   <header class="page-title feature-title">
     <span class="feature-emblem">
       <Icon name={selection.icon} />

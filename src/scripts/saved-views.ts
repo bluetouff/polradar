@@ -55,6 +55,8 @@ export function savedParameters(
       language === 'en' ? 300 : 200,
     );
     if (query) parameters.set('q', query);
+    if (language === 'fr' && input.get('charts') === '1')
+      parameters.set('charts', '1');
     for (const name of ['candidate', 'theme', 'type']) {
       const value = input.get(name) ?? '';
       if (slug(value)) parameters.set(name, value);

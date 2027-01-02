@@ -1,4 +1,5 @@
 ---
+import LatestOpinionStudy from '../../components/LatestOpinionStudy.astro';
 import Base from '../../layouts/Base.astro';
 import Icon from '../../components/Icon.astro';
 import RadarSeries from '../../components/RadarSeries.astro';
@@ -8,6 +9,8 @@ import RadarVariationLink from '../../components/RadarVariationLink.astro';
 import RadarPairs from '../../components/RadarPairs.astro';
 import RadarChronology from '../../components/RadarChronology.astro';
 import RadarContext from '../../components/RadarContext.astro';
+import RadarEconomicClaims from '../../components/RadarEconomicClaims.astro';
+import { hasEconomicClaims } from '../../lib/radar/economic-claims';
 import RadarSelectFallback from '../../components/RadarSelectFallback.astro';
 import { formatDate } from '../../lib/data';
 import {
@@ -93,6 +96,7 @@ const previous = radarCore.archives.find(
         </a>
       </p>
     </header>
+    <LatestOpinionStudy />
     <section
       id="bilan-radar"
       aria-label="Bilan personnel du Radar"
@@ -152,6 +156,11 @@ const previous = radarCore.archives.find(
       <RadarSwitch />
     </RadarSignals>
     <p class="radar-compare-link">
+      {hasEconomicClaims && (
+        <>
+          <a href="#declarations-chiffrees">Déclarations chiffrées</a> ·{' '}
+        </>
+      )}
       <a href="/radar/changements/">Frise des changements</a> ·{' '}
       <a href="/radar/citations/">
         Une affirmation tient-elle encore ? Relire les citations →
@@ -176,6 +185,9 @@ const previous = radarCore.archives.find(
         <a href="#hypotheses">Premier tour</a>
         <a href="#series">Suivre un candidat</a>
         <a href="#chronologie">Dates des sondages</a>
+        {hasEconomicClaims && (
+          <a href="#declarations-chiffrees">Déclarations chiffrées</a>
+        )}
         <a href="#preoccupations-programmes">Priorités déclarées</a>
         <a href="#modifications">Évolutions des programmes</a>
         <a href="#methode">Méthode</a>
@@ -184,6 +196,7 @@ const previous = radarCore.archives.find(
     <RadarPairs />
     <RadarSeries />
     <RadarChronology />
+    <RadarEconomicClaims language="fr" />
     <aside class="radar-coverage" aria-label="Couverture de l’édition">
       <p class="radar-comparability">
         <strong>Premier tour sur 30 jours.</strong>{' '}
