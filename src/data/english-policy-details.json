@@ -22747,7 +22747,10 @@
     "beneficiaries": "The overseas territories, as presented in the candidate’s clip.",
     "timing": "He said he would launch the plan at the start of his term, for five years.",
     "metrics": {
-      "duree-plan-eau": { "label": "Length of the water plan", "unit": "years" }
+      "duree-plan-eau": {
+        "label": "Length of the water plan",
+        "unit": "years"
+      }
     }
   },
   "riner-plafonner-prix-dix-produits-outre-mer": {
@@ -22840,10 +22843,11 @@
     ]
   },
   "samis-constitution-decisions-conventions": {
-    "from": "22f15cec25222ea1aa0bfb55fb50d77e9a46ef0201ca0c243b0613d9f6731592",
+    "from": "8b72aca9c907031125c1202427785161286044a7c206622783bb097547183a26",
     "edition": "Une Autre Voix 2027 · Personal ideas for discussion",
     "locators": [
-      "Democracy and institutions, passage on amending the Constitution."
+      "Proposal to amend the Constitution within the Fifth Republic.",
+      "Draft introduction and proposed Articles 4-1 and 4-4 on citizens’ assembly decisions and how they would be implemented."
     ]
   },
   "samis-laicite-voile": {
@@ -22928,17 +22932,17 @@
     ]
   },
   "samis-maintien-otan-defense-europeenne": {
-    "from": "7fe0a021aebe0d1dcbce5b01c941757bd67194e5da9c7d14dcb3300e773e77e5",
+    "from": "13cf44f917cf55fddf90c6e4196cdd8107038b23355b9a37043538bd139624e3",
     "edition": "Une Autre Voix 2027 · Decisions announced on 28 December 2026",
     "locators": [
-      "Europe and defence, passages on NATO, defence spending and the candidate’s own decisions."
+      "Proposal on staying in NATO and its integrated military command and developing European defence."
     ]
   },
   "samis-poursuite-soutien-ukraine": {
-    "from": "3dbfa44a40745f505911afd2e39e84a5e3ca1d93008affb538d3f2b43a80fb61",
+    "from": "dba5de632c908b4cb6dcfc6a4d51d53619a04fd563dd61070c12c3f9db40d2a3",
     "edition": "Une Autre Voix 2027 · Decisions announced on 28 December 2026",
     "locators": [
-      "Europe and defence, passages on Ukraine and the candidate’s own decisions."
+      "Proposal to continue supplying arms and equipment to Ukraine."
     ]
   },
   "samis-duree-legale-35-heures": {

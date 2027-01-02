@@ -579,7 +579,31 @@
     "beneficiaries": "The overseas territories, as presented in the candidate’s clip.",
     "timing": "He said he would launch the plan at the start of his term, for five years.",
     "metrics": {
-      "duree-plan-eau": { "label": "Length of the water plan", "unit": "years" }
+      "duree-plan-eau": {
+        "label": "Length of the water plan",
+        "unit": "years"
+      }
     }
+  },
+  "samis-constitution-decisions-conventions-v1": {
+    "from": "22f15cec25222ea1aa0bfb55fb50d77e9a46ef0201ca0c243b0613d9f6731592",
+    "edition": "Une Autre Voix 2027 · Personal ideas for discussion",
+    "locators": [
+      "Democracy and institutions, passage on amending the Constitution."
+    ]
+  },
+  "samis-maintien-otan-defense-europeenne-v1": {
+    "from": "7fe0a021aebe0d1dcbce5b01c941757bd67194e5da9c7d14dcb3300e773e77e5",
+    "edition": "Une Autre Voix 2027 · Decisions announced on 28 December 2026",
+    "locators": [
+      "Europe and defence, passages on NATO, defence spending and the candidate’s own decisions."
+    ]
+  },
+  "samis-poursuite-soutien-ukraine-v1": {
+    "from": "3dbfa44a40745f505911afd2e39e84a5e3ca1d93008affb538d3f2b43a80fb61",
+    "edition": "Une Autre Voix 2027 · Decisions announced on 28 December 2026",
+    "locators": [
+      "Europe and defence, passages on Ukraine and the candidate’s own decisions."
+    ]
   }
 }

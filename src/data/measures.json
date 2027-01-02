@@ -352638,9 +352638,9 @@
     "parentId": "samis-2027-institutions",
     "candidate": "samis",
     "theme": "institutions",
-    "revision": 1,
-    "title": "Inscrire dans la Constitution l’obligation d’appliquer les décisions des conventions",
-    "description": "Tristan Samis envisage une révision constitutionnelle pour donner un effet obligatoire aux décisions des conventions citoyennes. Selon lui, ce changement conduirait probablement à une VIe République.",
+    "revision": 2,
+    "title": "Réviser la Ve République pour rendre obligatoires les décisions des conventions citoyennes",
+    "description": "Tristan Samis propose de réviser la Constitution dans le cadre de la Ve République. Dans son projet soumis au débat, une décision de convention qui relève de la loi serait traduite par un vote du Parlement ou, si le texte n’est pas adopté, par un référendum. Il laisse à la première convention citoyenne le soin d’arrêter le projet de révision.",
     "beneficiaries": null,
     "timing": null,
     "financing": null,
@@ -352648,13 +352648,17 @@
     "amounts": [],
     "sourceRefs": [
       {
-        "sourceId": "samis-idees-par-theme",
-        "locator": "Rubrique « Démocratie et institutions », passage sur la modification de la Constitution."
+        "sourceId": "samis-democratie-constitution",
+        "locator": "Proposition de modifier la Constitution dans le cadre de la Ve République."
+      },
+      {
+        "sourceId": "samis-projet-revision-constitution",
+        "locator": "Présentation du projet et propositions d’articles 4-1 et 4-4, sur les décisions des conventions et leur application."
       }
     ],
     "scope": "orientation",
     "edition": "Une Autre Voix 2027 · Pistes personnelles à débattre",
-    "checked": "2026-12-28"
+    "checked": "2027-01-02"
   },
   {
     "id": "samis-laicite-voile",
@@ -353006,9 +353010,9 @@
     "parentId": "samis-2027-europe",
     "candidate": "samis",
     "theme": "europe",
-    "revision": 1,
-    "title": "Rester dans l’OTAN et bâtir une défense européenne autonome",
-    "description": "Tristan Samis présente le maintien dans l’Alliance comme sa décision. Il souhaite une défense européenne capable d’agir de façon autonome et une hausse continue du budget de la défense, surtout dans ce cadre européen.",
+    "revision": 2,
+    "title": "Rester dans l’OTAN et dans son commandement intégré",
+    "description": "Tristan Samis présente le maintien dans l’OTAN et dans son commandement intégré comme sa décision. Il souhaite aussi bâtir une défense européenne autonome et continuer à augmenter fortement le budget de la défense, surtout dans ce cadre européen.",
     "beneficiaries": null,
     "timing": null,
     "financing": null,
@@ -353016,22 +353020,22 @@
     "amounts": [],
     "sourceRefs": [
       {
-        "sourceId": "samis-idees-par-theme",
-        "locator": "Rubrique « Europe et défense », passages sur l’OTAN, le budget de la défense et les décisions du candidat."
+        "sourceId": "samis-europe-defense",
+        "locator": "Proposition sur le maintien dans l’OTAN, le commandement intégré et la défense européenne."
       }
     ],
     "scope": "campagne",
     "edition": "Une Autre Voix 2027 · Décisions annoncées le 28 décembre 2026",
-    "checked": "2026-12-28"
+    "checked": "2027-01-02"
   },
   {
     "id": "samis-poursuite-soutien-ukraine",
     "parentId": "samis-2027-europe",
     "candidate": "samis",
     "theme": "europe",
-    "revision": 1,
-    "title": "Poursuivre le soutien à l’Ukraine",
-    "description": "Tristan Samis présente la poursuite du soutien à l’Ukraine comme sa décision en matière de diplomatie et de défense. La page thématique ne précise ni la forme ni le montant du soutien.",
+    "revision": 2,
+    "title": "Continuer à livrer des armes et du matériel à l’Ukraine",
+    "description": "Tristan Samis présente la poursuite du soutien militaire à l’Ukraine comme sa décision. Il précise que ce soutien passerait par des livraisons d’armes et de matériel.",
     "beneficiaries": null,
     "timing": null,
     "financing": null,
@@ -353039,13 +353043,13 @@
     "amounts": [],
     "sourceRefs": [
       {
-        "sourceId": "samis-idees-par-theme",
-        "locator": "Rubrique « Europe et défense », passages sur l’Ukraine et les décisions du candidat."
+        "sourceId": "samis-europe-defense",
+        "locator": "Proposition sur la poursuite des livraisons d’armes et de matériel à l’Ukraine."
       }
     ],
     "scope": "campagne",
     "edition": "Une Autre Voix 2027 · Décisions annoncées le 28 décembre 2026",
-    "checked": "2026-12-28"
+    "checked": "2027-01-02"
   },
   {
     "id": "samis-duree-legale-35-heures",
@@ -353648,5 +353652,51 @@
     "scope": "campagne",
     "edition": "Lettre aux psychologues du 11 décembre 2026",
     "checked": "2027-01-01"
+  },
+  {
+    "id": "samis-entreprises-et-ia-europeennes",
+    "parentId": "samis-2027-europe",
+    "candidate": "samis",
+    "theme": "europe",
+    "revision": 1,
+    "title": "Développer des entreprises et des IA européennes",
+    "description": "Tristan Samis soumet au débat le développement d’entreprises et d’IA européennes pour limiter la dépendance à des fournisseurs étrangers susceptibles de suspendre l’accès à leurs services.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "samis-numerique-ia",
+        "locator": "Premier point, sur les entreprises et les IA européennes."
+      }
+    ],
+    "scope": "orientation",
+    "edition": "Une Autre Voix 2027 · Pistes personnelles à débattre",
+    "checked": "2027-01-02"
+  },
+  {
+    "id": "samis-premiere-place-calcul-quantique",
+    "parentId": "samis-2027-europe",
+    "candidate": "samis",
+    "theme": "europe",
+    "revision": 1,
+    "title": "Viser la première place dans le calcul quantique",
+    "description": "Tristan Samis soumet au débat un objectif de premier rang pour l’Europe dans le calcul quantique. Il propose de soutenir les chercheurs et les entreprises du secteur.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "samis-numerique-ia",
+        "locator": "Second point, sur le calcul quantique et le soutien aux chercheurs et aux entreprises."
+      }
+    ],
+    "scope": "orientation",
+    "edition": "Une Autre Voix 2027 · Pistes personnelles à débattre",
+    "checked": "2027-01-02"
   }
 ]

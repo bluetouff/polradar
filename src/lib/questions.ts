@@ -5798,7 +5798,7 @@ const additionalAnswers: Record<string, string[]> = {
     'mathieu-convention-controle-impartialite-v1',
     'mlekuz-garants-constituante-v1',
     'mlekuz-constituante-apres-refus-v2',
-    'samis-constitution-decisions-conventions-v1',
+    'samis-constitution-decisions-conventions-v2',
   ],
   'institutions-contributions-citoyennes': [
     'glucksmann-referendum-initiative-citoyenne-deliberatif-v1',
@@ -5973,7 +5973,7 @@ const additionalAnswers: Record<string, string[]> = {
     'philippot-europe-organisations-v1',
     'legendre-maintenir-renforcer-alliances-dont-otan-v1',
     'roussel-paix-sortie-commandement-integre-otan-v2',
-    'samis-maintien-otan-defense-europeenne-v1',
+    'samis-maintien-otan-defense-europeenne-v2',
   ],
   'retraites-regimes-particuliers': [
     'agnelli-pr-d534ee-v1',
@@ -6374,7 +6374,7 @@ const additionalAnswers: Record<string, string[]> = {
     'branco-voie-arreter-livraisons-armes-ukraine-v1',
     'attal-nov28-saisir-avoirs-russes-geles-v1',
     'lalanne-cesser-envois-fonds-ukraine-v1',
-    'samis-poursuite-soutien-ukraine-v1',
+    'samis-poursuite-soutien-ukraine-v2',
   ],
   'europe-accord-mercosur': [
     'agnelli-pr-5fa873-v1',
@@ -10977,6 +10977,8 @@ const additionalAnswers: Record<string, string[]> = {
     'ps-international-renforcer-institutions-palestiniennes-v1',
   ],
   'numerique-souverainete-industrielle': [
+    'samis-entreprises-et-ia-europeennes-v1',
+    'samis-premiere-place-calcul-quantique-v1',
     'agnelli-pr-8d80ab-v1',
     'agnelli-pr-0a02ec-v1',
     'agnelli-pr-aa3fe4-v1',
@@ -11167,7 +11169,7 @@ const additionalAnswers: Record<string, string[]> = {
     'marchal-sortie-progressive-otan-v1',
     'rohou-defense-europeenne-autonome-v1',
     'glucksmann-otan-garantie-securite-autonomie-europeenne-v1',
-    'samis-maintien-otan-defense-europeenne-v1',
+    'samis-maintien-otan-defense-europeenne-v2',
   ],
   'sante-ehpad-qualite': [
     'agnelli-pr-81b09d-v1',
